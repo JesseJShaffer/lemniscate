@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Modular Coordinate Grid Explorer — Lighthouses, Diagonal Shears &amp; Pvens | ExactFlickerTheorem</title>
+  <meta name="description" content="Interactive 2D (t_wave, r_slot) modular coordinate grid explorer for ExactFlickerTheorem: vertical Factorial and Primorial Lighthouses, diagonal prime shears, disjoint LPF Pvens, staggered species births (p^2, pq, p^3, q^2), anchored bisection, Legendre shells, and Goldbach OMC mirrors.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/grid-explorer.css">
+</head>
+<body>
+  <header class="site-nav"><a class="site-brand" href="index.html"><img class="site-brand-icon" src="favicon.svg" alt=""><span>lemniscate.shaffer.one</span><span class="site-brand-sub">EFT v3.30</span></a><nav class="site-nav-links" aria-label="Primary"><a class="site-nav-link" href="index.html">Home</a><a class="site-nav-link" href="lemniscate-spine.html">Lemniscate</a><a class="site-nav-link active" href="grid-explorer.html" aria-current="page">Grid</a><a class="site-nav-link" href="omc.html">OMC &amp; 5iBER</a><a class="site-nav-link" href="kurama.html">Kurama</a><a class="site-nav-link" href="crystal-explorer.html">Crystals</a><a class="site-nav-link" href="drift-and-crystals.html">Drift</a><a class="site-nav-link" href="overview.html">Observatory</a><a class="site-nav-link" href="bridge-cards.html">Bridge Cards</a></nav><div class="site-nav-meta"><span class="live-dot"></span><span>Lean 4.36.0 · v3.29 / Crystal 6</span></div></header>
+
+  <main class="ge-wrap">
+    <section class="page-hero compact" aria-labelledby="ge-title">
+      <img class="page-hero-art" src="assets/grid-hero.webp" width="1024" height="576" alt="Conceptual geometric wireframe illustration of gold vertical lighthouse beams intersected by glowing cyan diagonal shear rays across a modular lattice.">
+      <div class="page-hero-copy">
+        <div class="eyebrow">INSTRUMENT 04 · #010 GRIDCOORD &amp; #013 WAVE–SHEAR</div>
+        <h1 id="ge-title">Modular Coordinate <span>Grid Explorer</span></h1>
+        <p class="lead">See how <strong>vertical Factorial &amp; Primorial Lighthouses</strong>, <strong>diagonal prime shears</strong>, <strong>disjoint LPF Pvens</strong>, and <strong>staggered species births</strong> interact directly on the 2D <code>(t_wave, r_slot)</code> lattice.</p>
+      </div>
+      <span class="page-hero-caption">Conceptual geometric artwork · exact integer grid below</span>
+    </section>
+
+    <div class="ge-presets" id="gePresets" aria-label="Guided tour presets"></div>
+
+    <section class="ge-controls-bar" aria-label="Grid controls">
+      <div class="ge-ctrl-row">
+        <div class="ge-field">
+          <label for="geA">Anchor A</label>
+          <select id="geA">
+            <option value="6">6 (3# = 3!)</option>
+            <option value="12">12 (4-Rail)</option>
+            <option value="24" selected>24 (4!)</option>
+            <option value="30">30 (5#)</option>
+            <option value="42">42 (K-orial)</option>
+            <option value="60">60 (5!/2!)</option>
+            <option value="120">120 (5!)</option>
+            <option value="210">210 (7#)</option>
+          </select>
+        </div>
+        <div class="ge-field">
+          <label for="geTStart">Start Wave t₀</label>
+          <input id="geTStart" type="number" min="0" max="5000" value="0">
+        </div>
+        <div class="ge-field">
+          <label for="geTRows">Wave Rows</label>
+          <input id="geTRows" type="number" min="3" max="24" value="12">
+        </div>
+        <div style="display:flex;gap:6px">
+          <button type="button" class="btn sm" id="geStepPrev">▲ Prev Waves</button>
+          <button type="button" class="btn sm" id="geStepNext">▼ Next Waves</button>
+        </div>
+        <div class="ge-field">
+          <label for="geMode">Composite Mode</label>
+          <select id="geMode">
+            <option value="lpf" selected>Disjoint LPF Pvens (0 overlap)</option>
+            <option value="raw">Raw Divisibility Shadow (p)</option>
+          </select>
+        </div>
+        <div class="ge-field">
+          <label for="geOverlay">Overlay Geometry</label>
+          <select id="geOverlay">
+            <option value="none" selected>None (Species &amp; Shears)</option>
+            <option value="legendre">Legendre Shell (N², (N+1)²)</option>
+            <option value="goldbach">Goldbach OMC Mirror (E)</option>
+          </select>
+        </div>
+        <div class="ge-field" id="geLegWrap" style="display:none">
+          <label for="geLegN">Shell N</label>
+          <input id="geLegN" type="number" min="3" max="80" value="12">
+        </div>
+        <div class="ge-field" id="geGbWrap" style="display:none">
+          <label for="geGbE">Even E</label>
+          <input id="geGbE" type="number" min="10" max="600" step="2" value="120">
+        </div>
+      </div>
+
+      <div class="ge-toggles">
+        <label class="ge-toggle"><input type="checkbox" id="geLighthouse" checked> Vertical Lighthouses (d ∣ A)</label>
+        <label class="ge-toggle"><input type="checkbox" id="geUnitOnly"> Unit Coset U_A Only</label>
+        <label class="ge-toggle"><input type="checkbox" id="geShearRays" checked> Diagonal Shear Rays</label>
+        <label class="ge-toggle"><input type="checkbox" id="geBirth" checked> Species Births (p², pq, p³, q²)</label>
+        <label class="ge-toggle"><input type="checkbox" id="geBisection" checked> Wave-0 Anchor Bisection</label>
+        <label class="ge-toggle"><input type="checkbox" id="geChiral"> Chiral Mod-4 Rails (χ₄)</label>
+      </div>
+
+      <div class="ge-prime-bar" id="gePrimeBar"></div>
+
+      <div class="ge-qr-panel" aria-label="Modular Signature (Q, r) display and pattern filters">
+        <div class="ge-qr-head">
+          <span class="ge-qr-title">Modular Signature Coordinates (Q, r) · n = d · Q + r</span>
+          <span class="ge-qr-match-pill" id="geQRMatchPill">Showing all cells</span>
+        </div>
+        <div class="ge-ctrl-row">
+          <div class="ge-field">
+            <label>Cell Display</label>
+            <div class="ge-seg-btns" id="geDispBtns" role="group" aria-label="Cell label display mode">
+              <button type="button" class="ge-seg-btn active" data-disp="n">n</button>
+              <button type="button" class="ge-seg-btn gold-seg" data-disp="qr">(Q, r)</button>
+              <button type="button" class="ge-seg-btn" data-disp="q">Q only</button>
+              <button type="button" class="ge-seg-btn" data-disp="r">r only</button>
+            </div>
+          </div>
+
+          <div class="ge-field">
+            <label for="geSigD">Signature Mod d</label>
+            <input id="geSigD" type="number" min="2" max="210" value="7">
+          </div>
+
+          <label class="ge-toggle" style="margin-bottom:2px"><input type="checkbox" id="geSyncD"> Sync d = p</label>
+
+          <div class="ge-field">
+            <label>Pattern Filter</label>
+            <div class="ge-seg-btns" id="geFilterBtns" role="group" aria-label="Modular signature pattern filter">
+              <button type="button" class="ge-seg-btn active" data-filt="off">All</button>
+              <button type="button" class="ge-seg-btn" data-filt="q">Q only</button>
+              <button type="button" class="ge-seg-btn" data-filt="r">r only</button>
+              <button type="button" class="ge-seg-btn gold-seg" data-filt="both">Both (Q &amp; r)</button>
+            </div>
+          </div>
+
+          <div class="ge-field" id="geQRuleWrap" style="display:none">
+            <label for="geQRule">Quotient Q Rule</label>
+            <select id="geQRule">
+              <option value="ge_d" selected>Q ≥ d (Square-Onset)</option>
+              <option value="list">Q ∈ list / range</option>
+              <option value="prime">Q is Prime</option>
+              <option value="odd">Q is Odd</option>
+              <option value="even">Q is Even</option>
+            </select>
+          </div>
+
+          <div class="ge-field" id="geQValWrap" style="display:none">
+            <label for="geQVal">Q Values (e.g. 5..12)</label>
+            <input id="geQVal" type="text" value="5..15" placeholder="e.g. 5 or 5..12">
+          </div>
+
+          <div class="ge-field" id="geRRuleWrap" style="display:none">
+            <label for="geRRule">Remainder r Rule</label>
+            <select id="geRRule">
+              <option value="zero" selected>r = 0 (Divisible)</option>
+              <option value="list">r ∈ list / range</option>
+              <option value="coprime">gcd(r, d) = 1 (Units)</option>
+              <option value="nonzero">r ≠ 0 (Safe)</option>
+            </select>
+          </div>
+
+          <div class="ge-field" id="geRValWrap" style="display:none">
+            <label for="geRVal">r Values (e.g. 1,5,7,11)</label>
+            <input id="geRVal" type="text" value="0" placeholder="e.g. 0 or 1,5,7,11">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="ge-main-grid">
+      <section class="ge-stage" aria-label="2D modular coordinate canvas">
+        <div class="ge-stage-head" id="geStageHead"></div>
+        <div class="ge-canvas-scroll">
+          <canvas id="geCanvas" aria-label="Interactive 2D modular coordinate grid"></canvas>
+        </div>
+        <div class="ge-legend">
+          <span><i class="ge-swatch" style="background:rgba(52,211,153,0.45);border-color:#34d399"></i>PA Prime</span>
+          <span><i class="ge-swatch" style="background:rgba(245,185,66,0.28);border-color:#f5b942"></i>Vertical Lighthouse (d ∣ A)</span>
+          <span><i class="ge-swatch" style="background:rgba(56,232,255,0.25);border-color:#38e8ff"></i>Diagonal Prime Shear</span>
+          <span><i class="ge-swatch" style="background:#f5b942"></i>p² (SQ-A)</span>
+          <span><i class="ge-swatch" style="background:#38e8ff"></i>p·q (P-2)</span>
+          <span><i class="ge-swatch" style="background:#a78bfa"></i>p³ (C-A)</span>
+          <span><i class="ge-swatch" style="background:#ff5e8a"></i>q² (Next Square)</span>
+        </div>
+      </section>
+
+      <aside class="ge-sidebar" aria-label="Live address inspector and owner accounting">
+        <div class="ge-card">
+          <h3><span>Physical Address Inspector</span><span class="pill cyan">Hover / Click</span></h3>
+          <div class="ge-big-num" id="geInspNum">35</div>
+          <div class="ge-badge-row" id="geInspBadges"></div>
+          <dl class="ge-kv" id="geInspKV"></dl>
+        </div>
+
+        <div class="ge-card" id="geOverlayCard">
+          <h3 id="geOverlayTitle">Staggered Birth Ledger</h3>
+          <div class="ge-overlay-box" id="geOverlayBody"></div>
+        </div>
+
+        <div class="ge-card">
+          <h3><span>Disjoint LPF Owners</span><span class="pill emerald">0 Overlap</span></h3>
+          <div class="ge-owner-bars" id="geOwnerBars"></div>
+          <p class="scope-note" id="geOwnerSum"></p>
+        </div>
+      </aside>
+    </div>
+
+    <section class="ge-explain-grid" aria-label="Core coordinate grid mechanics">
+      <article class="ge-explain-card">
+        <div class="eyebrow">01 / VERTICAL LIGHTHOUSES</div>
+        <h3>Primorial Zero-Spine vs. Factorial Full Lighthouse</h3>
+        <p>Write every integer as <code>x = A · t_wave + r_slot</code> (<code>0 ≤ r_slot &lt; A</code>). Whenever a prime <code>p</code> divides <code>A</code>, all its multiples collapse into <strong>strictly vertical columns</strong>—a permanent Lighthouse beam. Primorials <code>P<sub>n</sub>#</code> align the distinct prime zero-spine, while factorials <code>N! = Γ<sub>N</sub> · N#</code> add prime-power depth (such as mod-4 chiral lock for <code>N ≥ 4</code> and square locks).</p>
+        <p class="source-note">Anchors: <code>Topologies/CoordinateGridTopology.lean</code> (#010), <code>FlickerWaveform/FactorialPrimorial_Anchor_Lighthouse.lean</code> (#036).</p>
+      </article>
+
+      <article class="ge-explain-card">
+        <div class="eyebrow">02 / DIAGONAL SHEARS &amp; #013 CARRY</div>
+        <h3>External Primes Shoot Diagonal Rays Across Waves</h3>
+        <p>When a prime <code>q ∤ A</code>, its multiples cannot stay in one column: stepping from row <code>t</code> to <code>t + 1</code> shifts the residue by <code>A mod q</code>, sweeping a crisp <strong>diagonal shear ray</strong> across the grid via the exact quotient–shear identity <code>A · t_wave + r_slot = q · u_cof + rem</code>. Never drop <code>u_cof</code> into a bare 1D congruence proxy.</p>
+        <p class="source-note">Anchors: <code>FlickerWaveform/WaveShearQuotientWitness.lean</code> (#013), <code>LimitsAndBounds/PrimeGaps/Sharp4WMaximalSquareInvariantMarkedOwnerAndLinearGramBridge.lean</code> (#170).</p>
+      </article>
+
+      <article class="ge-explain-card">
+        <div class="eyebrow">03 / DISJOINT PVENS (q &gt; 2)</div>
+        <h3>First-Ownership Partition Eliminates Overlap Blowup</h3>
+        <p>Raw divisibility rays overlap whenever a number has multiple prime factors (like <code>35 = 5·7</code> or <code>385 = 5·7·11</code>). Disjoint Pvens assign every composite <code>x</code> to <strong>strictly ONE</strong> owner—its least prime factor <code>q = LPF(x)</code> with cofactor <code>u = x/q ≥ q</code>—giving exact additive conservation <code>∑ |H<sub>q</sub><sup>LPF</sup>| = |Composites|</code> with zero double-counting.</p>
+        <p class="source-note">Anchors: <code>ExactSpecies/PvenDefinitions.lean</code>, <code>Operations/OMC/OMC5iBER_Definition.lean</code> (#067).</p>
+      </article>
+
+      <article class="ge-explain-card">
+        <div class="eyebrow">04 / STAGGERED SPECIES BIRTHS &amp; BISECTION</div>
+        <h3><code>p² &lt; p·q &lt; q²</code> and Anchored Wave-0 Bisection</h3>
+        <p>For consecutive primes <code>p &lt; q</code>, three distinct physical horizons govern the rough carrier: square onset <code>p²</code> (<code>SQ-A</code>), mixed semiprime shadow <code>p·q</code> (<code>P-2</code>, already owned by <code>p</code> before <code>q</code> activates!), and the exact next LPF-<code>p</code> composite <code>min(p·q, p³)</code>—while <code>q²</code> is the first composite escaping the bank through <code>p</code>. Freezing Wave 0 separates finite head mass from symbolic Wave Tails (<code>t ≥ 1</code>).</p>
+        <p class="source-note">Anchors: <code>Goldbach/Research/PrimorialContinuation.lean</code>, <code>PrimePulseGenerator/PrimeWavePulseGeneratorSource.lean</code>.</p>
+      </article>
+    </section>
+
+    <div class="next-links">
+      <a class="btn primary" href="lemniscate-spine.html">Read the Lemniscate Spine Guide →</a>
+      <a class="btn" href="spine.html">Launch 3D Spine Explorer →</a>
+      <a class="btn" href="shear-clock.html">Bitmap Shear Clock →</a>
+      <a class="btn" href="flicker.html">Exact Flicker Foundations →</a>
+      <a class="btn" href="kurama.html">Kurama 9-Tails →</a>
+    </div>
+
+    <footer class="site-footer">
+      <div><strong>lemniscate.shaffer.one</strong> · EFT v3.29.0 Sealed · v3.30 Crystal Caverns<br>Human-directed AI research · Jesse Shaffer · Browser arithmetic demo (not a Lean proof runner)</div>
+      <div><a href="index.html">Home</a> · <a href="lemniscate-spine.html">Lemniscate</a> · <a href="spine.html">3D Explorer</a> · <a href="overview.html">Observatory</a></div>
+    </footer>
+  </main>
+
+  <script src="assets/grid-explorer.js"></script>
+
+  <script src="assets/audio-player.js" defer></script>
+</body>
+</html>

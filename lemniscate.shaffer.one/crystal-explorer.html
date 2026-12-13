@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crystal Caverns Explorer | ExactFlickerTheorem</title>
+  <meta name="description" content="Interactive static browser explorer for the Crystal Caverns 6-Crystal Read-Only Shelf: search 3,468 portable Lean 4 declarations across 229 core and active modules, inspect 51 formal guardrails, track the 15-node 4-burner proof roadmap, and browse Jesse Shaffer's 20-entry Mathematical Gem Vault.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/site.css">
+  <style>
+    .cc-wrap { max-width: 1180px; margin: 0 auto; padding: 30px 22px 64px; }
+    .cc-hero { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px; padding-bottom: 22px; border-bottom: 1px solid var(--border); }
+    .cc-hero-copy { flex: 1 1 520px; }
+    .cc-hero h1 { font-size: clamp(28px, 4.4vw, 44px); line-height: 1.12; margin: 10px 0 12px; letter-spacing: -0.025em; }
+    .cc-hero h1 span { color: var(--cyan); }
+    .cc-lead { color: var(--text-secondary); font-size: 16px; max-width: 78ch; margin: 0; }
+    .cc-hero-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    .cc-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; margin: 22px 0 24px; }
+    .cc-kpi { background: var(--bg-panel); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+    .cc-kpi strong { display: block; font: 700 22px var(--font-mono); color: var(--cyan); margin-bottom: 2px; }
+    .cc-kpi strong.em { color: var(--emerald); }
+    .cc-kpi strong.gd { color: var(--gold); }
+    .cc-kpi strong.vi { color: var(--violet); }
+    .cc-kpi small { display: block; color: var(--text-secondary); font-size: 12px; line-height: 1.4; }
+
+    .cc-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 18px; border-bottom: 1px solid var(--border); padding-bottom: 12px; }
+    .cc-tab { background: var(--bg-panel); color: var(--text-secondary); border: 1px solid var(--border); border-radius: 8px; padding: 9px 15px; font: 600 13px var(--font-sans); cursor: pointer; transition: all 0.14s ease; }
+    .cc-tab:hover { color: var(--text-primary); border-color: var(--border-bright); }
+    .cc-tab.active { color: var(--bg-deep); background: var(--cyan); border-color: var(--cyan); }
+    .cc-panel { display: none; }
+    .cc-panel.active { display: block; }
+
+    .cc-controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px; background: var(--bg-panel); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
+    .cc-controls input[type="search"], .cc-controls select {
+      background: var(--bg-deep); color: var(--text-primary); border: 1px solid var(--border-bright);
+      border-radius: 7px; padding: 8px 12px; font: 13px var(--font-mono);
+    }
+    .cc-controls input[type="search"] { flex: 1 1 260px; }
+    .cc-count { font: 600 12px var(--font-mono); color: var(--text-secondary); margin-left: auto; }
+
+    .cc-list { display: grid; gap: 10px; }
+    .cc-item { background: var(--bg-panel); border: 1px solid var(--border); border-radius: 10px; padding: 13px 16px; transition: border-color 0.14s ease; }
+    .cc-item:hover { border-color: var(--border-bright); }
+    .cc-item-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; justify-content: space-between; margin-bottom: 6px; }
+    .cc-decl-name { font: 700 14px var(--font-mono); color: var(--cyan); word-break: break-word; }
+    .cc-badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .cc-badge { font: 600 10.5px var(--font-mono); padding: 2px 7px; border-radius: 999px; border: 1px solid var(--border-bright); color: var(--text-secondary); background: rgba(6,10,19,0.65); }
+    .cc-badge.set { color: var(--violet); border-color: rgba(167,139,250,0.45); background: var(--violet-soft); }
+    .cc-badge.operator { color: var(--gold); border-color: rgba(245,185,66,0.45); background: var(--gold-soft); }
+    .cc-badge.theorem { color: var(--emerald); border-color: rgba(52,211,153,0.45); background: var(--emerald-soft); }
+    .cc-badge.sealed { color: var(--emerald); border-color: rgba(52,211,153,0.45); background: var(--emerald-soft); }
+    .cc-badge.planned { color: var(--cyan); border-color: rgba(56,232,255,0.45); background: var(--cyan-soft); }
+    .cc-badge.open_seam { color: var(--coral); border-color: rgba(255,94,138,0.45); background: var(--coral-soft); }
+    .cc-badge.parked { color: var(--gold); border-color: rgba(245,185,66,0.45); background: var(--gold-soft); }
+    .cc-sig { font: 12.5px var(--font-mono); color: #dcebff; background: var(--bg-deep); border-left: 3px solid var(--border-bright); border-radius: 5px; padding: 8px 11px; overflow-x: auto; white-space: pre-wrap; word-break: break-word; margin: 6px 0; }
+    .cc-meta { font: 11.5px var(--font-mono); color: var(--text-muted); display: flex; flex-wrap: wrap; gap: 12px; }
+    .cc-prose { font-size: 13.5px; color: var(--text-secondary); margin: 6px 0 0; line-height: 1.55; }
+    .cc-prose strong { color: var(--text-primary); }
+
+    .cc-shelf-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 14px; margin-bottom: 24px; }
+    .cc-shelf-card { background: var(--bg-panel); border: 1px solid var(--border); border-radius: 11px; padding: 16px 18px; }
+    .cc-shelf-card h3 { margin: 4px 0 8px; font-size: 16px; color: var(--text-primary); }
+    .cc-shelf-stats { display: flex; gap: 14px; flex-wrap: wrap; font: 600 12px var(--font-mono); color: var(--cyan); margin: 10px 0 8px; }
+    .cc-pager { display: flex; gap: 10px; align-items: center; justify-content: center; margin-top: 16px; }
+    .cc-note { font-size: 12.5px; color: var(--text-secondary); background: rgba(56,232,255,0.06); border: 1px solid rgba(56,232,255,0.25); border-radius: 9px; padding: 11px 14px; margin-bottom: 16px; }
+  </style>
+</head>
+<body>
+  <header class="site-nav"><a class="site-brand" href="index.html"><img class="site-brand-icon" src="favicon.svg" alt=""><span>lemniscate.shaffer.one</span><span class="site-brand-sub">EFT v3.30</span></a><nav class="site-nav-links" aria-label="Primary"><a class="site-nav-link" href="index.html">Home</a><a class="site-nav-link" href="lemniscate-spine.html">Lemniscate</a><a class="site-nav-link" href="grid-explorer.html">Grid</a><a class="site-nav-link" href="omc.html">OMC &amp; 5iBER</a><a class="site-nav-link" href="kurama.html">Kurama</a><a class="site-nav-link active" href="crystal-explorer.html" aria-current="page">Crystals</a><a class="site-nav-link" href="drift-and-crystals.html">Drift</a><a class="site-nav-link" href="overview.html">Observatory</a><a class="site-nav-link" href="bridge-cards.html">Bridge Cards</a></nav><div class="site-nav-meta"><span class="live-dot"></span><span>Lean 4.36.0 · v3.29 / Crystal 6</span></div></header>
+
+  <main class="cc-wrap">
+    <section class="cc-hero">
+      <div class="cc-hero-copy">
+        <div class="eyebrow">CRYSTAL CAVERNS · 6-CRYSTAL READ-ONLY SHELF · PORTABLE DAG CONTAINER</div>
+        <h1>Crystal Caverns <span>Theorem Explorer</span></h1>
+        <p class="cc-lead">Browse the live portable declaration DAG of ExactFlickerTheorem—canonical pillars <code>#001–#172</code> plus the newly sealed clean-room Lean packages (<code>Jh</code> M1–M6, <code>FLogPLogGLogCurves</code>, and <code>CubicRSCTrapezoidGrammar</code>)—alongside formal guardrails, the 4-burner mission roadmap, and Jesse Shaffer's Optional Mathematical Gem Vault. Runs 100% locally in your browser with zero external requests.</p>
+      </div>
+      <div class="cc-hero-actions">
+        <a class="btn primary" href="assets/eft_theorem_crystal_portable.json.gz" download>Download Portable Crystal (168 KB)</a>
+        <a class="btn" href="drift-and-crystals.html">Read AI Drift &amp; Crystal Report →</a>
+      </div>
+    </section>
+
+    <section class="cc-kpis" aria-label="Crystal Caverns Shelf Metrics">
+      <div class="cc-kpi"><strong>6 Crystals</strong><small>Immutable <code>0444</code> SQLite+FTS5 containers · &lt;50 ms queries</small></div>
+      <div class="cc-kpi"><strong class="em">101,093</strong><small>Total Lean declarations across 4 read-only Lean crystals</small></div>
+      <div class="cc-kpi"><strong>3,468</strong><small>Portable declarations indexed live right here (229 modules)</small></div>
+      <div class="cc-kpi"><strong class="gd">51</strong><small>Formal guardrails &amp; open seams embedded in portable crystal</small></div>
+      <div class="cc-kpi"><strong class="vi">17 / 22</strong><small>Acyclic roadmap nodes &amp; Optional Mathematical Gem Vault entries</small></div>
+    </section>
+
+    <div class="cc-tabs" role="tablist" aria-label="Crystal Explorer Views">
+      <button class="cc-tab active" data-tab="decls" role="tab" aria-selected="true">1. Lean Declarations (3,468)</button>
+      <button class="cc-tab" data-tab="shelf" role="tab" aria-selected="false">2. 6-Crystal Shelf &amp; Guardrails (51)</button>
+      <button class="cc-tab" data-tab="roadmap" role="tab" aria-selected="false">3. Live 4-Burner Roadmap (17)</button>
+      <button class="cc-tab" data-tab="gems" role="tab" aria-selected="false">4. Optional Gem Vault (22)</button>
+    </div>
+
+    <!-- TAB 1: DECLARATIONS -->
+    <section class="cc-panel active" id="tab-decls">
+      <div class="cc-note"><strong>Sets-First → Operators-Second Filtering:</strong> Filter declarations by structural role (<code>set</code> = structures/inductives, <code>operator</code> = defs/abbrevs, <code>theorem</code> = proved statements) or corpus (<code>canonical</code>, <code>jh_active</code>, <code>flog_active</code>, <code>crsc_active</code>, <code>crystal_leankernel</code>). All signatures come verbatim from the Lean source AST.</div>
+      <div class="cc-controls">
+        <input id="qDecl" type="search" placeholder="Search declaration name, signature, or module (e.g. pulse, flog, JhSq, trapezoid, Burau, Gram)...">
+        <select id="fCorpus" aria-label="Corpus filter">
+          <option value="">All corpora (229 mods)</option>
+          <option value="canonical">canonical (#001–#172)</option>
+          <option value="jh_active">jh_active (Jh M1–M6)</option>
+          <option value="flog_active">flog_active (FLogPLogGLogCurves)</option>
+          <option value="crsc_active">crsc_active (CubicRSCTrapezoidGrammar)</option>
+          <option value="power_clock_active">power_clock_active (PowerBitmapAndBackfillClock)</option>
+          <option value="gb_pronic_active">gb_pronic_active (GoldbachPronicPairBudget)</option>
+          <option value="crystal_leankernel">crystal_leankernel</option>
+        </select>
+        <select id="fRole" aria-label="Role filter">
+          <option value="">All roles (set / op / thm)</option>
+          <option value="set">set (structures &amp; carriers)</option>
+          <option value="operator">operator (defs &amp; transforms)</option>
+          <option value="theorem">theorem (proved statements)</option>
+        </select>
+        <span class="cc-count" id="declCount">Loading…</span>
+      </div>
+      <div class="cc-list" id="declList"></div>
+      <div class="cc-pager">
+        <button class="btn" id="declPrev">← Previous</button>
+        <span class="cc-count" id="declPageInfo" style="margin:0;"></span>
+        <button class="btn" id="declNext">Next →</button>
+      </div>
+    </section>
+
+    <!-- TAB 2: SHELF & GUARDRAILS -->
+    <section class="cc-panel" id="tab-shelf">
+      <h2 style="margin:0 0 12px;font-size:20px;">The 6-Crystal Read-Only Shelf Architecture</h2>
+      <p style="color:var(--text-secondary);margin:0 0 16px;max-width:82ch;">Every crystal is published atomically as an immutable <code>chmod 0444</code> SQLite+FTS5 database with zero WAL sidecars. Lean proof crystals stay strictly firewalled from Python reference scripts (<code>CC-GUARD-02</code>) and from quarantined historical corpora (<code>5iBER</code>, <code>ES_Zeros</code>).</p>
+      <div class="cc-shelf-grid" id="shelfGrid"></div>
+
+      <h2 style="margin:12px 0 10px;font-size:20px;">Embedded Guardrails &amp; Open Seams (<span id="guardTotal">51</span>)</h2>
+      <div class="cc-controls">
+        <input id="qGuard" type="search" placeholder="Filter guardrails &amp; seams (e.g. CRT, Goldbach, Legendre, Twin, Abel, Siegel)...">
+        <select id="fGuardConj" aria-label="Conjecture filter">
+          <option value="">All tracks</option>
+          <option value="All">All / Shared</option>
+          <option value="Goldbach">Goldbach</option>
+          <option value="Legendre">Legendre</option>
+          <option value="Twin">Twin Primes</option>
+          <option value="RH">RH / GRH / ERH</option>
+        </select>
+        <span class="cc-count" id="guardCount"></span>
+      </div>
+      <div class="cc-list" id="guardList"></div>
+    </section>
+
+    <!-- TAB 3: ROADMAP -->
+    <section class="cc-panel" id="tab-roadmap">
+      <div class="cc-note"><strong>Live 4-Burner Proof-Plan DAG (Crystal #6):</strong> Acyclic dependency graph linking sealed Lean foundations (<code>F0</code>, <code>P2-CRSC-PULSE</code>), audited Goldbach labs (<code>P3-GB-6SUB-PROBE</code>), active clean-room sprints, and the four exact open conjecture seams. No global conjecture is claimed closed.</div>
+      <div class="cc-controls">
+        <input id="qRoad" type="search" placeholder="Search roadmap nodes, owners, declarations, or gates...">
+        <select id="fRoadStatus" aria-label="Status filter">
+          <option value="">All statuses</option>
+          <option value="sealed">sealed / verified</option>
+          <option value="planned">planned / active</option>
+          <option value="open_seam">open_seam</option>
+        </select>
+        <select id="fRoadConj" aria-label="Track filter">
+          <option value="">All tracks</option>
+          <option value="Legendre">Legendre</option>
+          <option value="Goldbach">Goldbach</option>
+          <option value="Twin Primes">Twin Primes</option>
+          <option value="GRH">GRH / Direct RH</option>
+          <option value="All">All / Shared</option>
+        </select>
+        <span class="cc-count" id="roadCount"></span>
+      </div>
+      <div class="cc-list" id="roadList"></div>
+    </section>
+
+    <!-- TAB 4: GEM VAULT -->
+    <section class="cc-panel" id="tab-gems">
+      <div class="cc-note"><strong>Optional Mathematical Gem Vault (Crystal #6):</strong> Curated library of unused arithmetic identities, parked discoveries (including <code>PARK-07</code> Ptolemy Isosceles-Trapezoid Duality), operational laws, and external mathematical weapons available on demand without cluttering active proof tracks.</div>
+      <div class="cc-controls">
+        <input id="qGem" type="search" placeholder="Search gems, formulas, tags (e.g. Ptolemy, bitmap, backfill, Burau, Catalan)...">
+        <select id="fGemKind" aria-label="Gem kind filter">
+          <option value="">All gem kinds</option>
+          <option value="operator">operator</option>
+          <option value="arithmetic_identity">arithmetic_identity</option>
+          <option value="geometry">geometry</option>
+          <option value="limit_bound">limit_bound</option>
+          <option value="sequence">sequence</option>
+          <option value="detached_lean_asset">detached_lean_asset</option>
+          <option value="external_reference">external_reference</option>
+        </select>
+        <span class="cc-count" id="gemCount"></span>
+      </div>
+      <div class="cc-list" id="gemList"></div>
+    </section>
+
+    <footer class="site-footer" style="margin-top:42px;">
+      <div><strong>lemniscate.shaffer.one</strong> · EFT v3.29.0 Sealed · v3.30 Crystal Caverns<br>Human-directed AI research · Jesse Shaffer</div>
+      <div><a href="index.html">Home</a> · <a href="overview.html">Observatory</a> · <a href="kurama.html">Kurama</a> · <a href="drift-and-crystals.html">Drift Report</a></div>
+    </footer>
+  </main>
+
+  <script src="assets/crystal_public_data.js"></script>
+  <script>
+  (() => {
+    "use strict";
+    const D = window.CRYSTAL_CAVERNS_DATA;
+    if (!D) {
+      document.getElementById('declList').innerHTML = '<div class="cc-item">Could not load <code>assets/crystal_public_data.js</code>.</div>';
+      return;
+    }
+
+    const esc = s => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    const modById = new Map();
+    for (const m of D.portable.modules) modById.set(m.id, m);
+
+    // Tabs
+    document.querySelectorAll('.cc-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.cc-tab').forEach(b => { b.classList.remove('active'); b.setAttribute('aria-selected','false'); });
+        document.querySelectorAll('.cc-panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected','true');
+        document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    // TAB 1: Declarations with fast pagination
+    const PAGE = 30;
+    let declFiltered = [];
+    let declPage = 0;
+
+    function filterDecls() {
+      const q = document.getElementById('qDecl').value.trim().toLowerCase();
+      const corpus = document.getElementById('fCorpus').value;
+      const role = document.getElementById('fRole').value;
+      const terms = q ? q.split(/\s+/).filter(Boolean) : [];
+      declFiltered = D.portable.decls.filter(d => {
+        const mod = modById.get(d.m);
+        if (corpus && (!mod || mod.corpus !== corpus)) return false;
+        if (role && d.r !== role) return false;
+        if (terms.length) {
+          const hay = (d.n + ' ' + d.s + ' ' + (mod ? mod.import_path + ' ' + (mod.pillars || '') : '')).toLowerCase();
+          for (const t of terms) if (!hay.includes(t)) return false;
+        }
+        return true;
+      });
+      declPage = 0;
+      renderDecls();
+    }
+
+    function renderDecls() {
+      const total = declFiltered.length;
+      const pages = Math.max(1, Math.ceil(total / PAGE));
+      declPage = Math.max(0, Math.min(declPage, pages - 1));
+      const slice = declFiltered.slice(declPage * PAGE, (declPage + 1) * PAGE);
+      document.getElementById('declCount').textContent = `${total.toLocaleString()} matching declarations`;
+      document.getElementById('declPageInfo').textContent = `Page ${declPage + 1} of ${pages}`;
+      document.getElementById('declPrev').disabled = declPage === 0;
+      document.getElementById('declNext').disabled = declPage >= pages - 1;
+      const el = document.getElementById('declList');
+      if (!slice.length) {
+        el.innerHTML = '<div class="cc-item">No declarations match the current filter.</div>';
+        return;
+      }
+      el.innerHTML = slice.map(d => {
+        const mod = modById.get(d.m) || { import_path: '?', corpus: '?', pillars: '' };
+        const ptag = mod.canonical_index ? `#${String(mod.canonical_index).padStart(3,'0')}` : mod.corpus;
+        return `<article class="cc-item">
+          <div class="cc-item-head">
+            <span class="cc-decl-name">${esc(d.n)}</span>
+            <div class="cc-badges">
+              <span class="cc-badge ${esc(d.r)}">${esc(d.r)} · ${esc(d.k)}</span>
+              <span class="cc-badge">${esc(ptag)}</span>
+              ${mod.rc ? '<span class="cc-badge open_seam">ℝ/ℂ folder</span>' : '<span class="cc-badge sealed">pure discrete</span>'}
+            </div>
+          </div>
+          <div class="cc-sig">${esc(d.s)}</div>
+          <div class="cc-meta">
+            <span>Module: <code>${esc(mod.import_path)}</code> : L${d.l}</span>
+            ${mod.pillars ? `<span>Pillars: ${esc(mod.pillars)}</span>` : ''}
+          </div>
+        </article>`;
+      }).join('');
+    }
+
+    document.getElementById('qDecl').addEventListener('input', filterDecls);
+    document.getElementById('fCorpus').addEventListener('change', filterDecls);
+    document.getElementById('fRole').addEventListener('change', filterDecls);
+    document.getElementById('declPrev').addEventListener('click', () => { declPage--; renderDecls(); window.scrollTo({top:220,behavior:'smooth'}); });
+    document.getElementById('declNext').addEventListener('click', () => { declPage++; renderDecls(); window.scrollTo({top:220,behavior:'smooth'}); });
+
+    // TAB 2: Shelf + Guardrails
+    document.getElementById('shelfGrid').innerHTML = D.shelf.map(s => `
+      <article class="cc-shelf-card">
+        <div class="cc-badges"><span class="cc-badge sealed">chmod 0444 · RO</span><span class="cc-badge">${s.size_mb.toFixed(2)} MB</span></div>
+        <h3>${esc(s.name)}</h3>
+        <div style="font:11.5px var(--font-mono);color:var(--text-muted);">${esc(s.file)}</div>
+        <div class="cc-shelf-stats">
+          <span>${s.modules.toLocaleString()} ${s.id==='python_tools'?'scripts':(s.id==='mission_roadmap'?'nodes':'modules')}</span>
+          <span>${s.decls.toLocaleString()} ${s.id==='python_tools'?'symbols':(s.id==='mission_roadmap'?'gems':'decls')}</span>
+          ${s.edges ? `<span>${s.edges.toLocaleString()} edges</span>` : ''}
+        </div>
+        <p class="cc-prose">${esc(s.role)}</p>
+      </article>
+    `).join('');
+
+    function renderGuards() {
+      const q = document.getElementById('qGuard').value.trim().toLowerCase();
+      const conj = document.getElementById('fGuardConj').value.toLowerCase();
+      const list = D.portable.guardrails_and_seams.filter(g => {
+        if (conj && !String(g.conj || '').toLowerCase().includes(conj)) return false;
+        if (q && !(g.id + ' ' + g.title + ' ' + g.summary + ' ' + g.conj).toLowerCase().includes(q)) return false;
+        return true;
+      });
+      document.getElementById('guardCount').textContent = `${list.length} of ${D.portable.guardrails_and_seams.length} shown`;
+      document.getElementById('guardList').innerHTML = list.map(g => `
+        <article class="cc-item">
+          <div class="cc-item-head">
+            <span class="cc-decl-name">${esc(g.id)} — ${esc(g.title)}</span>
+            <div class="cc-badges">
+              <span class="cc-badge ${g.kind === 'open_seam' ? 'open_seam' : 'operator'}">${esc(g.kind)}</span>
+              <span class="cc-badge">${esc(g.conj)}</span>
+            </div>
+          </div>
+          <p class="cc-prose">${esc(g.summary)}</p>
+        </article>
+      `).join('') || '<div class="cc-item">No guardrails match.</div>';
+    }
+    document.getElementById('qGuard').addEventListener('input', renderGuards);
+    document.getElementById('fGuardConj').addEventListener('change', renderGuards);
+
+    // TAB 3: Roadmap
+    function renderRoadmap() {
+      const q = document.getElementById('qRoad').value.trim().toLowerCase();
+      const st = document.getElementById('fRoadStatus').value;
+      const conj = document.getElementById('fRoadConj').value.toLowerCase();
+      const list = D.roadmap.nodes.filter(n => {
+        if (st && n.manual_status !== st) return false;
+        if (conj && !String(n.conjecture || '').toLowerCase().includes(conj)) return false;
+        if (q) {
+          const hay = [n.node_id, n.title, n.conjecture, n.owner, n.notes, n.eft_on_vs_off_gate, ...(n.required_decls||[])].join(' ').toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+      document.getElementById('roadCount').textContent = `${list.length} of ${D.roadmap.nodes.length} nodes`;
+      document.getElementById('roadList').innerHTML = list.map(n => `
+        <article class="cc-item">
+          <div class="cc-item-head">
+            <span class="cc-decl-name">${esc(n.node_id)} · ${esc(n.title)}</span>
+            <div class="cc-badges">
+              <span class="cc-badge ${esc(n.manual_status)}">${esc(n.manual_status)}</span>
+              <span class="cc-badge">${esc(n.conjecture)}</span>
+              <span class="cc-badge">${esc(n.phase)}</span>
+              <span class="cc-badge">${esc(n.priority)}</span>
+            </div>
+          </div>
+          <p class="cc-prose">${esc(n.notes)}</p>
+          ${n.eft_on_vs_off_gate ? `<p class="cc-prose"><strong>EFT-ON vs. OFF Gate:</strong> ${esc(n.eft_on_vs_off_gate)}</p>` : ''}
+          ${(n.required_decls && n.required_decls.length) ? `<div class="cc-meta" style="margin-top:7px;"><span>Required decls: ${n.required_decls.map(x=>`<code>${esc(x)}</code>`).join(' ')}</span></div>` : ''}
+        </article>
+      `).join('') || '<div class="cc-item">No roadmap nodes match.</div>';
+    }
+    document.getElementById('qRoad').addEventListener('input', renderRoadmap);
+    document.getElementById('fRoadStatus').addEventListener('change', renderRoadmap);
+    document.getElementById('fRoadConj').addEventListener('change', renderRoadmap);
+
+    // TAB 4: Gem Vault
+    function renderGems() {
+      const q = document.getElementById('qGem').value.trim().toLowerCase();
+      const kind = document.getElementById('fGemKind').value;
+      const list = D.gem_vault.gems.filter(g => {
+        if (kind && g.kind !== kind) return false;
+        if (q) {
+          const hay = [g.gem_id, g.title, g.domain_tags, g.formula_summary, g.potential_uses, g.caveat_or_guard].join(' ').toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+      document.getElementById('gemCount').textContent = `${list.length} of ${D.gem_vault.gems.length} gems`;
+      document.getElementById('gemList').innerHTML = list.map(g => `
+        <article class="cc-item">
+          <div class="cc-item-head">
+            <span class="cc-decl-name">${esc(g.gem_id)} · ${esc(g.title)}</span>
+            <div class="cc-badges">
+              <span class="cc-badge ${g.status === 'sealed_in_lean' ? 'sealed' : (g.status.includes('parked') ? 'parked' : 'planned')}">${esc(g.status)}</span>
+              <span class="cc-badge operator">${esc(g.kind)}</span>
+            </div>
+          </div>
+          <div class="cc-sig">${esc(g.formula_summary)}</div>
+          <p class="cc-prose"><strong>Potential uses:</strong> ${esc(g.potential_uses)}</p>
+          <p class="cc-prose"><strong>Caveat / Guard:</strong> ${esc(g.caveat_or_guard)}</p>
+          <div class="cc-meta" style="margin-top:6px;">
+            <span>Tags: ${esc(g.domain_tags)}</span>
+            <span>Source: ${esc(g.source_ref)}</span>
+          </div>
+        </article>
+      `).join('') || '<div class="cc-item">No gems match.</div>';
+    }
+    document.getElementById('qGem').addEventListener('input', renderGems);
+    document.getElementById('fGemKind').addEventListener('change', renderGems);
+
+    filterDecls();
+    renderGuards();
+    renderRoadmap();
+    renderGems();
+  })();
+  </script>
+<script src="assets/audio-player.js" defer></script></body>
+</html>

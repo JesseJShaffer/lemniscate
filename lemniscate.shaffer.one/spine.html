@@ -1,0 +1,2505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EFT Lemniscate Spine Explorer v3 — inv3D · Cayley–Lambert OMC · F_log · Legendre | lemniscate.shaffer.one</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="stylesheet" href="assets/site.css" />
+  <script src="assets/eft_spine_companion_data.js"></script>
+  <style>
+    html, body {
+      width: 100%; height: 100%;
+      background: var(--bg-deep); color: var(--text-primary);
+      font-family: var(--font-sans); font-size: 12.5px; line-height: 1.42;
+      overflow: hidden;
+    }
+
+    .app-shell {
+      display: flex;
+      width: 100vw;
+      height: calc(100vh - var(--nav-h));
+      overflow: hidden;
+    }
+
+    .stage-column {
+      flex: 1 1 auto; min-width: 0; height: 100%;
+      display: flex; flex-direction: column; position: relative;
+      background: radial-gradient(circle at 50% 48%, #0d172c 0%, #060a13 78%);
+    }
+
+    .stage-wrap {
+      flex: 1 1 auto; position: relative; min-height: 0;
+      overflow: hidden; user-select: none; -webkit-user-select: none;
+    }
+
+    #spineCanvas {
+      display: block; width: 100%; height: 100%;
+      cursor: grab; touch-action: none;
+    }
+    #spineCanvas:active { cursor: grabbing; }
+
+    .flog-ruler-dock {
+      flex: 0 0 88px; height: 88px;
+      background: linear-gradient(180deg, rgba(11, 18, 34, 0.96) 0%, #070c17 100%);
+      border-top: 1px solid var(--border);
+      padding: 6px 14px;
+      display: flex; flex-direction: column; gap: 3px;
+      position: relative; z-index: 6;
+    }
+    .flog-ruler-bar-head {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; font-family: var(--font-mono); font-size: 10.5px;
+    }
+    .flog-ruler-title {
+      color: var(--violet); font-weight: 700; letter-spacing: 0.04em;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .flog-ruler-readout {
+      color: var(--text-secondary); display: flex; gap: 12px; flex-wrap: wrap;
+    }
+    .flog-ruler-readout strong { color: var(--text-primary); }
+
+    #flogRulerCanvas {
+      width: 100%; height: 56px; display: block;
+      cursor: ew-resize; border-radius: 5px;
+      background: rgba(6, 10, 19, 0.72);
+      border: 1px solid rgba(30, 45, 75, 0.85);
+    }
+
+    .canvas-hud-top {
+      position: absolute; top: 12px; left: 12px; right: 56px;
+      display: flex; flex-wrap: wrap; align-items: flex-start;
+      justify-content: space-between; gap: 8px;
+      pointer-events: none; z-index: 5;
+    }
+    .hud-title-card {
+      background: rgba(12, 20, 38, 0.84);
+      border: 1px solid var(--border); border-radius: var(--radius-md);
+      padding: 9px 13px; backdrop-filter: blur(10px);
+      pointer-events: auto; max-width: 540px;
+    }
+    .hud-title {
+      font-size: 13.5px; font-weight: 700; letter-spacing: 0.015em;
+      display: flex; align-items: center; gap: 7px; flex-wrap: wrap;
+    }
+    .hud-pill {
+      font-family: var(--font-mono); font-size: 9.5px; font-weight: 700;
+      padding: 2px 7px; border-radius: 999px;
+      background: var(--cyan-soft); color: var(--cyan);
+      border: 1px solid rgba(56, 232, 255, 0.35);
+      text-transform: uppercase; letter-spacing: 0.05em;
+    }
+    .hud-pill.violet { background: var(--violet-soft); color: var(--violet); border-color: rgba(167, 139, 250, 0.4); }
+    .hud-pill.emerald { background: var(--emerald-soft); color: var(--emerald); border-color: rgba(52, 211, 153, 0.4); }
+    .hud-formula {
+      margin-top: 3px; font-family: var(--font-mono);
+      font-size: 10.5px; color: var(--text-secondary);
+    }
+    .hud-legend {
+      display: flex; flex-wrap: wrap; gap: 9px;
+      background: rgba(12, 20, 38, 0.84); border: 1px solid var(--border);
+      border-radius: var(--radius-md); padding: 7px 11px;
+      backdrop-filter: blur(10px); pointer-events: auto;
+      font-size: 10.5px; color: var(--text-secondary);
+    }
+    .legend-item { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+    .legend-swatch { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+
+    .canvas-hud-bottom {
+      position: absolute; bottom: 10px; left: 12px; right: 12px;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; pointer-events: none; z-index: 5;
+    }
+    .hud-hint {
+      background: rgba(12, 20, 38, 0.8); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 5px 9px;
+      font-size: 10.5px; color: var(--text-muted); backdrop-filter: blur(8px);
+    }
+    .hud-actions { display: flex; gap: 6px; pointer-events: auto; }
+    .hud-btn {
+      background: rgba(12, 20, 38, 0.9); border: 1px solid var(--border);
+      color: var(--text-secondary); border-radius: var(--radius-sm);
+      padding: 5px 10px; font-size: 10.5px; font-weight: 600;
+      cursor: pointer; transition: all 0.14s ease;
+    }
+    .hud-btn:hover { border-color: var(--cyan); color: var(--cyan); background: #14223d; }
+
+    .panel-toggle-btn {
+      position: absolute; top: 12px; right: 12px; z-index: 10;
+      width: 32px; height: 32px; border-radius: var(--radius-sm);
+      border: 1px solid var(--border); background: rgba(12, 20, 38, 0.9);
+      color: var(--text-primary); cursor: pointer; font-size: 14px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .panel-toggle-btn:hover { border-color: var(--cyan); color: var(--cyan); }
+
+    .marker-tooltip {
+      position: absolute; pointer-events: none; z-index: 25;
+      min-width: 255px; max-width: 350px;
+      background: rgba(9, 15, 29, 0.95); border: 1px solid var(--border-bright);
+      border-radius: var(--radius-md); padding: 9px 11px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(56, 232, 255, 0.14);
+      backdrop-filter: blur(12px);
+      opacity: 0; transform: translateY(4px);
+      transition: opacity 0.12s ease, transform 0.12s ease;
+    }
+    .marker-tooltip.visible { opacity: 1; transform: translateY(0); }
+    .tt-head {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; padding-bottom: 5px; margin-bottom: 5px;
+      border-bottom: 1px solid var(--border);
+    }
+    .tt-pair { font-family: var(--font-mono); font-size: 12.5px; font-weight: 700; }
+    .tt-badge {
+      font-family: var(--font-mono); font-size: 9px; font-weight: 700;
+      padding: 2px 5px; border-radius: 4px; text-transform: uppercase;
+    }
+    .tt-grid { display: grid; grid-template-columns: auto 1fr; gap: 3px 10px; font-size: 10.5px; }
+    .tt-k { color: var(--text-muted); }
+    .tt-v { font-family: var(--font-mono); text-align: right; word-break: break-all; }
+
+    .side-panel {
+      width: 446px; flex: 0 0 446px; height: 100%;
+      background: var(--bg-panel); border-left: 1px solid var(--border);
+      display: flex; flex-direction: column; overflow-y: auto; overflow-x: hidden;
+      padding: 12px; gap: 10px;
+      transition: width 0.2s ease, flex-basis 0.2s ease, padding 0.2s ease;
+    }
+    .side-panel.collapsed { width: 0; flex-basis: 0; padding: 0; border-left: none; overflow: hidden; }
+    .side-panel::-webkit-scrollbar, .witness-list::-webkit-scrollbar { width: 6px; }
+    .side-panel::-webkit-scrollbar-thumb, .witness-list::-webkit-scrollbar-thumb { background: var(--border); border-radius: 999px; }
+
+    .seg-tabs {
+      display: grid; background: var(--bg-deep); border: 1px solid var(--border);
+      border-radius: var(--radius-md); padding: 3px; gap: 3px;
+    }
+    .seg-tabs.cols-3 { grid-template-columns: repeat(3, 1fr); }
+    .seg-tabs.cols-2 { grid-template-columns: repeat(2, 1fr); }
+    .seg-tabs.cols-4 { grid-template-columns: repeat(4, 1fr); }
+
+    .seg-btn {
+      background: transparent; border: 1px solid transparent;
+      color: var(--text-secondary); border-radius: 7px;
+      padding: 6px 4px; font-size: 11px; font-weight: 600;
+      cursor: pointer; transition: all 0.15s ease; text-align: center;
+    }
+    .seg-btn:hover { color: var(--text-primary); }
+    .seg-btn.active {
+      background: var(--bg-card); color: var(--cyan);
+      border-color: rgba(56, 232, 255, 0.38);
+      box-shadow: 0 2px 8px rgba(56, 232, 255, 0.1);
+    }
+    .seg-btn.active.violet { color: var(--violet); border-color: rgba(167, 139, 250, 0.45); }
+
+    .card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius-md); padding: 10px 11px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .card-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .card-title {
+      font-size: 10.5px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.08em; color: var(--text-secondary);
+    }
+
+    .status-badge {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 7px 10px; border-radius: var(--radius-sm);
+      font-family: var(--font-mono); font-size: 11px; font-weight: 700;
+      border: 1px solid transparent;
+    }
+    .status-badge.prime { background: var(--emerald-soft); color: var(--emerald); border-color: rgba(52, 211, 153, 0.4); }
+    .status-badge.composite { background: var(--gold-soft); color: var(--gold); border-color: rgba(245, 185, 66, 0.4); }
+    .status-badge.square { background: var(--coral-soft); color: var(--coral); border-color: rgba(255, 94, 138, 0.42); }
+    .status-badge.triple { background: var(--violet-soft); color: var(--violet); border-color: rgba(167, 139, 250, 0.45); }
+    .status-dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; box-shadow: 0 0 8px currentColor; }
+
+    .n-input-row { display: flex; align-items: center; gap: 5px; }
+    .n-field-wrap {
+      display: flex; align-items: center; background: var(--bg-deep);
+      border: 1px solid var(--border); border-radius: var(--radius-sm);
+      padding: 0 8px; flex: 1; height: 32px;
+    }
+    .n-field-wrap:focus-within { border-color: var(--cyan); }
+    .n-label { font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; color: var(--cyan); margin-right: 5px; }
+    .num-input {
+      background: transparent; border: none; color: var(--text-primary);
+      font-family: var(--font-mono); font-size: 13px; font-weight: 700;
+      width: 100%; outline: none;
+    }
+    .step-btn {
+      height: 32px; padding: 0 8px; border-radius: var(--radius-sm);
+      border: 1px solid var(--border); background: var(--bg-deep);
+      color: var(--text-primary); font-family: var(--font-mono);
+      font-size: 11px; font-weight: 600; cursor: pointer;
+    }
+    .step-btn:hover { border-color: var(--cyan); color: var(--cyan); background: var(--bg-card-hover); }
+
+    .prime-nav-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .prime-btn {
+      height: 26px; border-radius: var(--radius-sm);
+      border: 1px solid rgba(52, 211, 153, 0.3); background: rgba(52, 211, 153, 0.08);
+      color: var(--emerald); font-family: var(--font-mono); font-size: 10.5px;
+      font-weight: 600; cursor: pointer;
+    }
+    .prime-btn:hover { background: rgba(52, 211, 153, 0.18); border-color: var(--emerald); }
+
+    .slider-row { display: flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 10.5px; color: var(--text-secondary); }
+    input[type="range"] {
+      -webkit-appearance: none; appearance: none; flex: 1; height: 5px;
+      border-radius: 999px; background: var(--bg-deep); border: 1px solid var(--border);
+      outline: none; cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none; width: 14px; height: 14px; border-radius: 50%;
+      background: var(--cyan); border: 2px solid var(--bg-deep);
+      box-shadow: 0 0 8px rgba(56, 232, 255, 0.6); cursor: pointer;
+    }
+
+    .presets-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+    .preset-btn {
+      background: var(--bg-deep); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 4px 3px; cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; gap: 1px;
+      transition: all 0.13s ease;
+    }
+    .preset-btn:hover { border-color: var(--border-bright); background: var(--bg-card-hover); }
+    .preset-btn.active { border-color: var(--cyan); background: var(--cyan-soft); }
+    .preset-num { font-family: var(--font-mono); font-size: 10.5px; font-weight: 700; color: var(--text-primary); }
+    .preset-tag { font-size: 9px; color: var(--text-muted); white-space: nowrap; }
+    .preset-btn.saito .preset-tag { color: var(--violet); }
+    .preset-btn.guard .preset-tag { color: var(--coral); }
+    .preset-btn.flog .preset-tag { color: var(--gold); }
+
+    .toggles-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 8px; }
+    .toggle-label {
+      display: flex; align-items: center; gap: 6px; font-size: 11px;
+      color: var(--text-secondary); cursor: pointer; padding: 3px 5px; border-radius: 5px;
+    }
+    .toggle-label:hover { background: rgba(255, 255, 255, 0.03); color: var(--text-primary); }
+    .toggle-label input { accent-color: var(--cyan); width: 13px; height: 13px; cursor: pointer; }
+
+    .stat-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
+    .stat-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+    .stat-box {
+      background: var(--bg-deep); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 5px 7px;
+      display: flex; flex-direction: column; gap: 1px;
+    }
+    .stat-k { font-size: 9.5px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .stat-v { font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; color: var(--text-primary); word-break: break-all; }
+
+    .kv-list { display: flex; flex-direction: column; gap: 4px; }
+    .kv-row {
+      display: flex; align-items: baseline; justify-content: space-between; gap: 8px;
+      padding: 4px 7px; background: rgba(6, 10, 19, 0.6);
+      border-radius: 5px; border: 1px solid rgba(29, 45, 75, 0.65);
+    }
+    .kv-key { font-size: 10.5px; color: var(--text-secondary); white-space: nowrap; }
+    .kv-val { font-family: var(--font-mono); font-size: 10.8px; color: var(--text-primary); text-align: right; word-break: break-all; }
+
+    .mono-bar-wrap {
+      background: var(--bg-deep); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 6px 8px;
+    }
+    #monoBarCanvas { width: 100%; height: 34px; display: block; }
+
+    .species-bar {
+      display: flex; height: 14px; border-radius: 4px; overflow: hidden;
+      border: 1px solid var(--border); background: var(--bg-deep);
+    }
+
+    .witness-list {
+      max-height: 215px; overflow-y: auto;
+      display: flex; flex-direction: column; gap: 4px; padding-right: 2px;
+    }
+    .witness-row {
+      display: grid; grid-template-columns: auto 1fr; gap: 4px 8px;
+      padding: 6px 8px; background: var(--bg-deep);
+      border: 1px solid var(--border); border-radius: var(--radius-sm);
+      cursor: pointer; transition: all 0.13s ease;
+    }
+    .witness-row:hover, .witness-row.highlighted {
+      background: var(--bg-card-hover); border-color: var(--cyan);
+    }
+    .witness-pair { font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; display: flex; align-items: center; gap: 5px; }
+    .witness-tag {
+      font-family: var(--font-mono); font-size: 8.5px; font-weight: 700;
+      padding: 1px 4px; border-radius: 4px; text-transform: uppercase;
+    }
+    .tag-trivial { background: rgba(146,166,199,0.14); color: var(--text-secondary); border: 1px solid rgba(146,166,199,0.3); }
+    .tag-proper { background: var(--gold-soft); color: var(--gold); border: 1px solid rgba(245,185,66,0.38); }
+    .tag-lpf { background: var(--cyan-soft); color: var(--cyan); border: 1px solid rgba(56,232,255,0.45); }
+    .tag-apex { background: var(--coral-soft); color: var(--coral); border: 1px solid rgba(255,94,138,0.45); }
+    .tag-triple { background: var(--violet-soft); color: var(--violet); border: 1px solid rgba(167,139,250,0.45); }
+    .witness-meta {
+      grid-column: 1 / -1; display: flex; justify-content: space-between;
+      font-family: var(--font-mono); font-size: 10px; color: var(--text-secondary);
+    }
+
+    .owner-chips {
+      display: flex; flex-wrap: wrap; gap: 4px;
+    }
+    .owner-chip {
+      font-family: var(--font-mono); font-size: 10px; padding: 2px 6px;
+      border-radius: 5px; background: var(--bg-deep); border: 1px solid var(--border);
+      color: var(--text-secondary);
+    }
+    .owner-chip strong { color: var(--gold); }
+
+    .hidden { display: none !important; }
+    .landmark-note {
+      font-size: 10.5px; color: var(--violet); background: var(--violet-soft);
+      border: 1px solid rgba(167, 139, 250, 0.35); border-radius: 5px; padding: 5px 8px;
+    }
+    .r2-inline { display: inline-flex; align-items: center; gap: 4px; font-family: var(--font-mono); font-size: 10.5px; color: var(--text-secondary); }
+    .r2-input {
+      width: 58px; background: var(--bg-deep); border: 1px solid var(--border);
+      border-radius: 4px; color: var(--cyan); font-family: var(--font-mono);
+      font-size: 10.5px; font-weight: 700; padding: 2px 5px; text-align: right; outline: none;
+    }
+
+    @media (max-width: 980px) {
+      html, body { overflow-y: auto; height: auto; }
+      .app-shell { flex-direction: column; height: auto; min-height: calc(100vh - var(--nav-h)); overflow: visible; }
+      .stage-column { height: 68vh; min-height: 460px; flex: none; }
+      .side-panel { width: 100%; flex: none; height: auto; border-left: none; border-top: 1px solid var(--border); overflow: visible; }
+      .side-panel.collapsed { display: none; }
+      .hud-legend { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-nav"><a class="site-brand" href="index.html"><img class="site-brand-icon" src="favicon.svg" alt=""><span>lemniscate.shaffer.one</span><span class="site-brand-sub">EFT v3.30</span></a><nav class="site-nav-links" aria-label="Primary"><a class="site-nav-link" href="index.html">Home</a><a class="site-nav-link" href="lemniscate-spine.html">Lemniscate</a><a class="site-nav-link" href="grid-explorer.html">Grid</a><a class="site-nav-link" href="omc.html">OMC &amp; 5iBER</a><a class="site-nav-link" href="kurama.html">Kurama</a><a class="site-nav-link" href="crystal-explorer.html">Crystals</a><a class="site-nav-link" href="drift-and-crystals.html">Drift</a><a class="site-nav-link" href="overview.html">Observatory</a><a class="site-nav-link" href="bridge-cards.html">Bridge Cards</a></nav><div class="site-nav-meta"><span class="live-dot"></span><span>Lean 4.36.0 · v3.29 / Crystal 6</span></div></header>
+
+  <div class="app-shell">
+    <!-- LEFT MAIN STAGE + INTERACTIVE F_log RULER -->
+    <div class="stage-column">
+      <main class="stage-wrap" id="stageWrap">
+        <canvas id="spineCanvas"></canvas>
+
+        <div class="canvas-hud-top">
+          <div class="hud-title-card">
+            <div class="hud-title">
+              <span id="hudModeTitle">8-Octant 3D V4 Lemniscate Spine</span>
+              <span class="hud-pill" id="hudModePill">inv3D · 10¹⁸ BigInt</span>
+              <span class="hud-pill violet" id="hudScalePill">Scale: Linear</span>
+              <span class="hud-pill emerald" id="hudAssetPill">78,498 Primes</span>
+            </div>
+            <div class="hud-formula" id="hudFormula">
+              inv3D(R²,x,y,z) = R²(x,y,z)/(x²+y²+z²) · λ = r²/r_apex² = 2du/(d²+u²) · du/(d+u)² = (1−t²)/4
+            </div>
+          </div>
+          <div class="hud-legend" id="hudLegend"></div>
+        </div>
+
+        <button class="panel-toggle-btn" id="panelToggleBtn" title="Toggle Inspector Panel">⇄</button>
+
+        <div class="canvas-hud-bottom">
+          <div class="hud-hint" id="hudHint">
+            Drag to orbit · Scroll zoom · Click/drag F_log ruler below (1!→19!) · ←/→ step · Shift+←/→ prime
+          </div>
+          <div class="hud-actions">
+            <button class="hud-btn" id="resetCamBtn" type="button">Reset Cam</button>
+            <button class="hud-btn" id="exportPngBtn" type="button">PNG</button>
+            <button class="hud-btn" id="exportJsonBtn" type="button">JSON</button>
+          </div>
+        </div>
+
+        <div class="marker-tooltip" id="markerTooltip"></div>
+      </main>
+
+      <!-- INTERACTIVE F_log & PRIMORIAL RULER -->
+      <section class="flog-ruler-dock" id="flogRulerDock">
+        <div class="flog-ruler-bar-head">
+          <span class="flog-ruler-title">
+            <span>F_log FACTORIAL &amp; PRIMORIAL RULER (anchor basis #150)</span>
+            <span style="font-weight:400;color:var(--text-muted);">— click or drag to scrub 2 → 10¹⁷</span>
+          </span>
+          <span class="flog-ruler-readout" id="flogRulerReadout"></span>
+        </div>
+        <canvas id="flogRulerCanvas"></canvas>
+      </section>
+    </div>
+
+    <!-- RIGHT INSPECTOR & CONTROLS -->
+    <aside class="side-panel" id="sidePanel">
+      <div class="seg-tabs cols-3" role="tablist">
+        <button class="seg-btn active" id="wsSingle" type="button">Single-N (10¹⁸)</button>
+        <button class="seg-btn" id="wsShell" type="button">Legendre Shell</button>
+        <button class="seg-btn" id="wsGoldbach" type="button">Goldbach OMC</button>
+      </div>
+
+      <!-- ================= SINGLE-N PANEL ================= -->
+      <div id="panelSingle" style="display:flex;flex-direction:column;gap:9px;">
+        <div class="seg-tabs cols-2">
+          <button class="seg-btn" id="tab4Q" type="button">4-Quadrant (!0 Planar)</button>
+          <button class="seg-btn active" id="tab8O" type="button">8-Octant (3D V4 + Triples)</button>
+        </div>
+
+        <div class="seg-tabs cols-3">
+          <button class="seg-btn active" id="scaleLin" type="button">Linear r/r_apex</button>
+          <button class="seg-btn" id="scaleLog" type="button">Log-Radial</button>
+          <button class="seg-btn violet" id="scaleFlog" type="button">F_log Rung Scale</button>
+        </div>
+
+        <div class="status-badge square" id="statusBadge">
+          <span style="display:flex;align-items:center;gap:7px;">
+            <span class="status-dot"></span>
+            <span id="statusText">COMPOSITE — 4 PROPER WITNESSES</span>
+          </span>
+          <span id="statusRail">R0</span>
+        </div>
+
+        <section class="card">
+          <div class="card-header">
+            <span class="card-title">Target Integer N (Exact BigInt ≤ 10¹⁸)</span>
+            <span role="status" id="factorError" style="color:var(--coral);font-size:11px;"></span><span style="font-family:var(--font-mono);font-size:10.5px;color:var(--text-muted);" id="factorSummary">2² · 3²</span>
+          </div>
+          <div class="n-input-row">
+            <button class="step-btn" id="prevNBtn" type="button">−1</button>
+            <div class="n-field-wrap">
+              <span class="n-label">N =</span>
+              <input class="num-input" id="nInput" type="text" inputmode="numeric" value="36" />
+            </div>
+            <button class="step-btn" id="nextNBtn" type="button">+1</button>
+          </div>
+          <div class="prime-nav-row">
+            <button class="prime-btn" id="prevPrimeBtn" type="button">« Prev Prime</button>
+            <button class="prime-btn" id="nextPrimeBtn" type="button">Next Prime »</button>
+          </div>
+          <div class="slider-row">
+            <span style="white-space:nowrap;">Morph xy=N → !0:</span>
+            <input id="morphSlider" type="range" min="0" max="100" step="1" value="100" />
+            <span id="morphVal" style="width:32px;text-align:right;color:var(--cyan);">1.00</span>
+          </div>
+          <div id="landmarkNote" class="landmark-note hidden"></div>
+          <div class="presets-grid" id="presetsGrid"></div>
+        </section>
+
+        <section class="card">
+          <div class="card-header"><span class="card-title">Geometry &amp; EFT Overlays</span></div>
+          <div class="toggles-grid">
+            <label class="toggle-label"><input type="checkbox" id="chkEvenV4" checked /><span id="txtEvenV4">Even Real V4 (+1)</span></label>
+            <label class="toggle-label"><input type="checkbox" id="chkOddV4" checked /><span id="txtOddV4">Odd Imag V4 (−1)</span></label>
+            <label class="toggle-label"><input type="checkbox" id="chkTriples3D" checked /><span>3D a·b·c Triples</span></label>
+            <label class="toggle-label"><input type="checkbox" id="chkHornTorus" checked /><span>Nested Horn Tori</span></label>
+            <label class="toggle-label"><input type="checkbox" id="chkVoidRings" checked /><span>Void &amp; F_log Rings</span></label>
+            <label class="toggle-label"><input type="checkbox" id="chkAutoRotate" checked /><span>Auto-Rotate 3D</span></label>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <span class="card-title" style="color:var(--violet);">F_log · P_log · Anchor Ladder (#150 / #167)</span>
+            <span style="font-family:var(--font-mono);font-size:10.5px;color:var(--violet);" id="flogCoordBadge">Flog* = 4.125</span>
+          </div>
+          <div class="stat-grid-4">
+            <div class="stat-box"><span class="stat-k">flog(N)</span><span class="stat-v" id="valFlogK">4</span></div>
+            <div class="stat-box"><span class="stat-k">plog(N)</span><span class="stat-v" id="valPlogM">3</span></div>
+            <div class="stat-box"><span class="stat-k">kFlog₀</span><span class="stat-v" id="valKFlog0">5</span></div>
+            <div class="stat-box"><span class="stat-k">kFlog₅/32</span><span class="stat-v" id="valKFlog5">165/32</span></div>
+          </div>
+          <div class="kv-list">
+            <div class="kv-row"><span class="kv-key">Factorial Bracket</span><span class="kv-val" id="valFlogBracket">4! ≤ N &lt; 5!</span></div>
+            <div class="kv-row"><span class="kv-key">Mantissa (N−m!)/m!</span><span class="kv-val" id="valFlogMantissa">1/2 (τ = 0.1250)</span></div>
+            <div class="kv-row"><span class="kv-key">Primorial &amp; 4W_N Lift</span><span class="kv-val" id="valPlogBracket">5# = 30 · 4W = 120</span></div>
+            <div class="kv-row"><span class="kv-key">Min Lock A_lock(H,H)</span><span class="kv-val" id="valAlock">—</span></div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <span class="card-title">RSC (N = R·S²·C³) &amp; ℤ[i] Split</span>
+            <span style="font-family:var(--font-mono);font-size:10.5px;color:var(--cyan);" id="speciesLabel">Perfect Square</span>
+          </div>
+          <div class="stat-grid-3">
+            <div class="stat-box"><span class="stat-k">R (ρ=1)</span><span class="stat-v" id="rscR">1</span></div>
+            <div class="stat-box"><span class="stat-k">S (α≥1)</span><span class="stat-v" id="rscS">6</span></div>
+            <div class="stat-box"><span class="stat-k">C (κ=1)</span><span class="stat-v" id="rscC">1</span></div>
+          </div>
+          <div class="mono-bar-wrap">
+            <div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:9.5px;color:var(--text-muted);margin-bottom:2px;">
+              <span>r_triv (1, N)</span>
+              <span style="color:var(--cyan);">15-M5 LPF → √N Monotonicity</span>
+              <span>r_apex (√N)</span>
+            </div>
+            <canvas id="monoBarCanvas"></canvas>
+          </div>
+          <div class="kv-list">
+            <div class="kv-row"><span class="kv-key">LPF · GPF · Ω(N)</span><span class="kv-val" id="rscLpfGpf">LPF=2 · GPF=3 · Ω=4 (λ=+1)</span></div>
+            <div class="kv-row"><span class="kv-key">ℤ[i] Split &amp; Mod-12</span><span class="kv-val" id="rscGauss">0 (mod 12)</span></div>
+            <div class="kv-row"><span class="kv-key">#085 Half1↔Half2 Weld</span><span class="kv-val">bangZero(R,z) = −conj(inv3D_C(R²,z))</span></div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <span class="card-title">Exact Rational inv3D &amp; Cayley–Lambert</span>
+            <label class="r2-inline">R² = <input class="r2-input" id="r2Input" type="number" min="1" max="1000000" value="120" /></label>
+          </div>
+          <div class="kv-list">
+            <div class="kv-row"><span class="kv-key">r_triv² = R⁴/(1+N²)</span><span class="kv-val" id="valRTriv2">14400/1297</span></div>
+            <div class="kv-row"><span class="kv-key">r_apex² = R⁴/(2N)</span><span class="kv-val" id="valRApex2">200</span></div>
+            <div class="kv-row"><span class="kv-key">r_triv / r_apex (2D)</span><span class="kv-val" id="valRatioDec">0.235611</span></div>
+            <div class="kv-row"><span class="kv-key">3D Cube Apex r_c²=R⁴/(3N^{2/3})</span><span class="kv-val" id="valCubeApex">—</span></div>
+            <div class="kv-row"><span class="kv-key">Identity Bridge</span><span class="kv-val" style="color:var(--violet);">λ = r²/r_apex² ⇔ du/(d+u)² = λ/(2(1+λ))</span></div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <span class="card-title">Divisor Witnesses</span>
+            <span style="font-family:var(--font-mono);font-size:10px;color:var(--text-muted);" id="witnessCountMeta"></span>
+          </div>
+          <div class="seg-tabs cols-2">
+            <button class="seg-btn active" id="wtTab2D" type="button">2D Pairs (d·u = N)</button>
+            <button class="seg-btn violet" id="wtTab3D" type="button">3D Triples (a·b·c = N)</button>
+          </div>
+          <p class="scope-note">Exact witness products and pair counts; canvas coordinates and angles are approximate. The 2D display shows up to 1,024 pairs plus a square apex if needed. The 3D display shows up to 180 triples, not a full triple count.</p><div class="witness-list" id="witnessList"></div>
+        </section>
+      </div>
+
+      <!-- ================= LEGENDRE SHELL PANEL ================= -->
+      <div id="panelShell" class="hidden" style="display:flex;flex-direction:column;gap:9px;">
+        <section class="card">
+          <div class="card-header">
+            <span class="card-title">Legendre Shell (M², M² + 2M]</span>
+            <span style="font-family:var(--font-mono);font-size:10.5px;color:var(--cyan);" id="shellSpanBadge">2M = 36</span>
+          </div>
+          <div class="n-input-row">
+            <button class="step-btn" id="shellPrevBtn" type="button">−1</button>
+            <div class="n-field-wrap">
+              <span class="n-label">M =</span>
+              <input class="num-input" id="shellMInput" type="number" min="4" max="250000" value="18" />
+            </div>
+            <button class="step-btn" id="shellNextBtn" type="button">+1</button>
+          </div>
+          <div class="seg-tabs cols-4">
+            <button class="seg-btn" data-w="1" id="wheelW1" type="button">W = 1</button>
+            <button class="seg-btn" data-w="2" id="wheelW2" type="button">W = 2</button>
+            <button class="seg-btn active" data-w="6" id="wheelW6" type="button">W = 6</button>
+            <button class="seg-btn" data-w="30" id="wheelW30" type="button">W = 30</button>
+          </div>
+          <div class="presets-grid" id="shellPresetsGrid">
+            <button class="preset-btn" data-m="18" data-w="2" type="button"><span class="preset-num">18</span><span class="preset-tag">7³ Guard</span></button>
+            <button class="preset-btn" data-m="128" data-w="6" type="button"><span class="preset-num">128</span><span class="preset-tag">v17 Base</span></button>
+            <button class="preset-btn saito" data-m="1045" data-w="2" type="button"><span class="preset-num">1,045</span><span class="preset-tag">W=2 103³</span></button>
+            <button class="preset-btn saito" data-m="112707" data-w="6" type="button"><span class="preset-num">112,707</span><span class="preset-tag">v17 W6 #1</span></button>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <span class="card-title">Seven shell bins (Ω / smoothness), q₉₀ &amp; #169 Cofactor Horizon</span>
+            <span style="font-family:var(--font-mono);font-size:10px;color:var(--emerald);" id="shellTimeBadge"></span>
+          </div>
+          <p class="scope-note">Shell bins use Ω and M-smoothness, not the canonical Fine-14 classifier. Integer shell enumeration is capped at M=250,000; plotted points are sampled.</p><div class="species-bar" id="shellSpeciesBar"></div>
+          <div class="stat-grid-3">
+            <div class="stat-box"><span class="stat-k">Primes P1</span><span class="stat-v" style="color:var(--emerald);" id="shP1">0</span></div>
+            <div class="stat-box"><span class="stat-k">P2_mix</span><span class="stat-v" style="color:var(--gold);" id="shP2">0</span></div>
+            <div class="stat-box"><span class="stat-k">P3+ / Sm</span><span class="stat-v" style="color:var(--coral);" id="shP3">0</span></div>
+          </div>
+          <div class="kv-list" id="shellStatsList"></div>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <span class="card-title">Notable Shell Elements (Click → Inspect)</span>
+            <span style="font-family:var(--font-mono);font-size:10px;color:var(--text-muted);" id="shellListMeta"></span>
+          </div>
+          <div class="witness-list" id="shellNotableList"></div>
+        </section>
+      </div>
+
+      <!-- ================= GOLDBACH OMC PANEL ================= -->
+      <div id="panelGoldbach" class="hidden" style="display:flex;flex-direction:column;gap:9px;">
+        <section class="card">
+          <div class="card-header">
+            <span class="card-title">Goldbach OMC Mirror (E = s + p ≤ 10⁶)</span>
+            <span style="font-family:var(--font-mono);font-size:10.5px;color:var(--cyan);" id="gbMod12Badge">E00 (3!-Anchor)</span>
+          </div>
+          <div class="n-input-row">
+            <button class="step-btn" id="gbPrevBtn" type="button">−2</button>
+            <div class="n-field-wrap">
+              <span class="n-label">E =</span>
+              <input class="num-input" id="gbEInput" type="number" min="12" max="1000000" step="2" value="720" />
+            </div>
+            <button class="step-btn" id="gbNextBtn" type="button">+2</button>
+          </div>
+          <div class="presets-grid" id="gbPresetsGrid">
+            <button class="preset-btn active" data-e="720" type="button"><span class="preset-num">720</span><span class="preset-tag">6! Anchor</span></button>
+            <button class="preset-btn" data-e="5040" type="button"><span class="preset-num">5,040</span><span class="preset-tag">7! Anchor</span></button>
+            <button class="preset-btn flog" data-e="60060" type="button"><span class="preset-num">60,060</span><span class="preset-tag">2·13#</span></button>
+            <button class="preset-btn saito" data-e="518400" type="button"><span class="preset-num">518,400</span><span class="preset-tag">(6!)² SqF</span></button>
+          </div>
+          <a class="btn sm" id="gbOpenShearBtn" href="shear-clock.html?E=720&amp;mode=mur" style="width:100%;">Open E in Bitmap Shear Clock v3 →</a>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <span class="card-title">Full 6-Cardinality OMC &amp; #169 Gram Rank</span>
+            <span style="font-family:var(--font-mono);font-size:10px;color:var(--emerald);" id="gbCheckBadge">EXACT ✓</span>
+          </div>
+          <div class="stat-grid-3">
+            <div class="stat-box"><span class="stat-k">|W_win|</span><span class="stat-v" id="gbWwin">0</span></div>
+            <div class="stat-box"><span class="stat-k">|P_low|</span><span class="stat-v" style="color:var(--cyan);" id="gbPlow">0</span></div>
+            <div class="stat-box"><span class="stat-k">|P_up|</span><span class="stat-v" style="color:var(--cyan);" id="gbPup">0</span></div>
+            <div class="stat-box"><span class="stat-k">|A_miss|</span><span class="stat-v" style="color:var(--gold);" id="gbAmiss">0</span></div>
+            <div class="stat-box"><span class="stat-k">|CC|</span><span class="stat-v" style="color:var(--text-secondary);" id="gbCC">0</span></div>
+            <div class="stat-box"><span class="stat-k">W(E) PA-PA</span><span class="stat-v" style="color:var(--emerald);" id="gbWE">0</span></div>
+          </div>
+          <div class="kv-list" id="gbChiralList"></div>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <span class="card-title">Disjoint LPF Owner Partition (#067)</span>
+            <span style="font-family:var(--font-mono);font-size:10px;color:var(--emerald);" id="gbLpfSumBadge">∑|H_q| = |A_miss| ✓</span>
+          </div>
+          <div class="owner-chips" id="gbOwnerChips"></div>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <span class="card-title">Pure PA-PA Witnesses &amp; Cayley–Lambert</span>
+            <span style="font-family:var(--font-mono);font-size:10px;color:var(--text-muted);" id="gbPairsMeta"></span>
+          </div>
+          <div class="witness-list" id="gbPairsList"></div>
+        </section>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+  (function () {
+    'use strict';
+
+    /* =========================================================================
+       1. COMPANION PRIME ASSET LOADER (78,498 primes <= 1,000,000 + 250k fallback)
+       ========================================================================= */
+    const COMP = window.EFT_SPINE_COMPANION || null;
+    let PRIMES = null;
+    let PRIME_LIMIT = 250000;
+
+    function initPrimeBank() {
+      if (COMP && COMP.halfGapsB64) {
+        const bin = atob(COMP.halfGapsB64);
+        const arr = new Uint32Array(bin.length + 2);
+        arr[0] = 2; arr[1] = 3;
+        let cur = 3;
+        for (let i = 0; i < bin.length; i++) {
+          cur += bin.charCodeAt(i) * 2;
+          arr[i + 2] = cur;
+        }
+        PRIMES = arr;
+        PRIME_LIMIT = COMP.primeLimit || 1000000;
+        return true;
+      }
+      // Standalone fallback sieve up to 250,000 (covers M <= 250,000 safely!)
+      const lim = 250000;
+      const s = new Uint8Array(lim + 1);
+      for (let i = 2; i * i <= lim; i++) {
+        if (!s[i]) for (let j = i * i; j <= lim; j += i) s[j] = 1;
+      }
+      const list = [];
+      for (let i = 2; i <= lim; i++) if (!s[i]) list.push(i);
+      PRIMES = new Uint32Array(list);
+      PRIME_LIMIT = lim;
+      return false;
+    }
+
+    const HAS_COMPANION = initPrimeBank();
+
+    // Canonical Factorial & Primorial BigInt tables up to 21!
+    const FACT_BIG = [1n];
+    for (let k = 1; k <= 21; k++) FACT_BIG.push(FACT_BIG[k - 1] * BigInt(k));
+    const PRIM_LIST = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47];
+    const PRIMORIAL_BIG = [1n];
+    for (let i = 0; i < PRIM_LIST.length; i++) PRIMORIAL_BIG.push(PRIMORIAL_BIG[i] * BigInt(PRIM_LIST[i]));
+
+    /* =========================================================================
+       2. EXACT BIGINT ARITHMETIC, DETERMINISTIC MILLER-RABIN, POLLARD RHO
+       ========================================================================= */
+    function bigAbs(a) { return a < 0n ? -a : a; }
+    function bigGcd(a, b) {
+      a = bigAbs(a); b = bigAbs(b);
+      while (b !== 0n) { const t = a % b; a = b; b = t; }
+      return a === 0n ? 1n : a;
+    }
+    function bigLcm(a, b) {
+      if (a === 0n || b === 0n) return 0n;
+      return (a / bigGcd(a, b)) * b;
+    }
+    function makeFrac(num, den) {
+      if (den === 0n) return { num: 0n, den: 1n };
+      if (den < 0n) { num = -num; den = -den; }
+      if (num === 0n) return { num: 0n, den: 1n };
+      const g = bigGcd(num, den);
+      return { num: num / g, den: den / g };
+    }
+    function fmtFrac(f) {
+      if (f.num === 0n) return '0';
+      if (f.den === 1n) return f.num.toString();
+      const s = f.num.toString() + '/' + f.den.toString();
+      return s;
+    }
+    function fmtBig(n) { return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+
+    // Precision-safe BigInt ratio num/den -> float even for large BigInts
+    function bigRatioFloat(num, den) {
+      if (den === 0n || num === 0n) return 0;
+      const neg = (num < 0n) !== (den < 0n);
+      let a = bigAbs(num), b = bigAbs(den);
+      // Visualization only: site operands are well inside the finite Number exponent range.
+      // Converting separately avoids erasing a small numerator by a common bit shift.
+      const val = Number(a) / Number(b);
+      return neg ? -val : val;
+    }
+
+    function bigIntSqrt(n) {
+      if (n < 2n) return n;
+      let x = 1n << BigInt((n.toString(2).length + 1) >> 1);
+      while (true) {
+        const y = (x + n / x) >> 1n;
+        if (y >= x) return x;
+        x = y;
+      }
+    }
+    function bigIntLog2Floor(n) { return n <= 1n ? 0 : n.toString(2).length - 1; }
+
+    function modPow(base, exp, mod) {
+      let res = 1n;
+      base %= mod;
+      while (exp > 0n) {
+        if (exp & 1n) res = (res * base) % mod;
+        base = (base * base) % mod;
+        exp >>= 1n;
+      }
+      return res;
+    }
+
+    const MR_BASES = [2n, 3n, 5n, 7n, 11n, 13n, 17n, 19n, 23n, 29n, 31n, 37n];
+    function isPrimeBig(n) {
+      if (n < 2n) return false;
+      for (let i = 0; i < MR_BASES.length; i++) {
+        const p = MR_BASES[i];
+        if (n === p) return true;
+        if (n % p === 0n) return false;
+      }
+      if (n < 1681n) return true;
+      let d = n - 1n, s = 0;
+      while ((d & 1n) === 0n) { d >>= 1n; s++; }
+      for (let i = 0; i < MR_BASES.length; i++) {
+        const a = MR_BASES[i];
+        if (a >= n) continue;
+        let x = modPow(a, d, n);
+        if (x === 1n || x === n - 1n) continue;
+        let comp = true;
+        for (let r = 1; r < s; r++) {
+          x = (x * x) % n;
+          if (x === n - 1n) { comp = false; break; }
+        }
+        if (comp) return false;
+      }
+      return true;
+    }
+
+    function pollardRho(n) {
+      if ((n & 1n) === 0n) return 2n;
+      if (n % 3n === 0n) return 3n;
+      for (let c = 1n; c < 64n; c++) {
+        let x = 2n, y = 2n, d = 1n;
+        const f = (v) => (v * v + c) % n;
+        let iter = 0;
+        while (d === 1n && iter < 40000) {
+          x = f(x); y = f(f(y));
+          d = bigGcd(bigAbs(x - y), n);
+          iter++;
+        }
+        if (d > 1n && d < n) return d;
+      }
+      return n;
+    }
+
+    function factorizeBig(n) {
+      const map = new Map();
+      const add = (p, e = 1) => map.set(p, (map.get(p) || 0) + e);
+      let rem = n;
+      for (let i = 0; i < PRIMES.length; i++) {
+        const pNum = PRIMES[i];
+        if (pNum > 10000) break;
+        const p = BigInt(pNum);
+        if (p * p > rem) break;
+        if (rem % p === 0n) {
+          let e = 0;
+          while (rem % p === 0n) { rem /= p; e++; }
+          add(p, e);
+        }
+      }
+      const stack = rem > 1n ? [rem] : [];
+      while (stack.length) {
+        const cur = stack.pop();
+        if (cur <= 1n) continue;
+        if (isPrimeBig(cur)) { add(cur, 1); continue; }
+        const d = pollardRho(cur);
+        if (d === cur) { throw new Error("Factorization unresolved within the browser work budget; no species or primality classification issued."); }
+        stack.push(d, cur / d);
+      }
+      const arr = Array.from(map.entries()).map(([p, e]) => ({ p, e }));
+      arr.sort((a, b) => (a.p < b.p ? -1 : a.p > b.p ? 1 : 0));
+      if (arr.some(f => !isPrimeBig(f.p)) || arr.reduce((v,f)=>v*f.p**BigInt(f.e),1n)!==n) throw new Error("Factor certificate failed.");
+      return arr;
+    }
+
+    function nextPrimeBig(n) {
+      if (n < 2n) return 2n;
+      let k = n + 1n;
+      if (k > 2n && (k & 1n) === 0n) k += 1n;
+      while (!isPrimeBig(k)) k += 2n;
+      return k;
+    }
+    function prevPrimeBig(n) {
+      if (n <= 2n) return 2n;
+      if (n === 3n) return 2n;
+      let k = n - 1n;
+      if ((k & 1n) === 0n) k -= 1n;
+      while (k > 2n && !isPrimeBig(k)) k -= 2n;
+      return k < 2n ? 2n : k;
+    }
+
+    function cornacchiaPrime(p) {
+      if (p === 2n) return [1n, 1n];
+      if (p % 4n !== 1n) return null;
+      let r = 0n;
+      const exp = (p - 1n) >> 2n;
+      for (let g = 2n; g < 200n; g++) {
+        const cand = modPow(g, exp, p);
+        if ((cand * cand) % p === p - 1n) { r = cand; break; }
+      }
+      if (r === 0n) return null;
+      const lim = bigIntSqrt(p);
+      let a = p, b = r;
+      while (b > lim) { const t = a % b; a = b; b = t; }
+      const rem = p - b * b;
+      const c = bigIntSqrt(rem);
+      if (c * c === rem) return b <= c ? [b, c] : [c, b];
+      return null;
+    }
+
+    // Minimal valuation-lock anchor A_lock(H, B) = (prod_{p<=H} p) * lcm(1..B)
+    function computeALock(H, B) {
+      let prim = 1n;
+      for (let i = 0; i < PRIMES.length && PRIMES[i] <= H; i++) prim *= BigInt(PRIMES[i]);
+      let lcmVal = 1n;
+      for (let k = 2; k <= B; k++) lcmVal = bigLcm(lcmVal, BigInt(k));
+      return prim * lcmVal;
+    }
+
+    /* =========================================================================
+       3. WEBSITE F_log / P_log RULER & NATIVE kFlog TICKS (#150 & 29-M2d & #167)
+       ========================================================================= */
+    function flogStarBig(nBig) {
+      if (nBig <= 1n) return 1.0;
+      let m = 1;
+      for (let k = 2; k < FACT_BIG.length; k++) {
+        if (FACT_BIG[k] <= nBig) m = k;
+        else break;
+      }
+      const mf = FACT_BIG[m];
+      const nextF = FACT_BIG[Math.min(m + 1, FACT_BIG.length - 1)];
+      const span = nextF - mf;
+      if (span <= 0n) return m;
+      const tau = Number(((nBig - mf) * 1000000n) / span) / 1000000;
+      return m + Math.min(0.999999, Math.max(0, tau));
+    }
+
+    function flogStarNum(x) {
+      if (x <= 1) return 1.0;
+      let m = 1, mf = 1;
+      while (m < 20 && mf * (m + 1) <= x) { m++; mf *= m; }
+      return m + Math.min(0.999999, Math.max(0, (x - mf) / (mf * m)));
+    }
+
+    function flogStarToBigInt(fs) {
+      const clamped = Math.max(1.0001, Math.min(18.9999, fs));
+      const m = Math.floor(clamped);
+      const tau = clamped - m;
+      const mf = FACT_BIG[m];
+      const span = FACT_BIG[m + 1] - mf;
+      const val = mf + (span * BigInt(Math.round(tau * 1000000))) / 1000000n;
+      return val < 2n ? 2n : val;
+    }
+
+    function computeFlogInfo(nBig) {
+      let m = 0;
+      for (let k = 1; k < FACT_BIG.length; k++) {
+        if (FACT_BIG[k] <= nBig) m = k;
+        else break;
+      }
+      const mFact = FACT_BIG[m];
+      const nextFact = FACT_BIG[Math.min(m + 1, FACT_BIG.length - 1)];
+      const rem = nBig - mFact;
+      const span = nextFact - mFact;
+      const mantissaFrac = makeFrac(rem, mFact);
+      const tau = span > 0n ? Number((rem * 1000000n) / span) / 1000000 : 0;
+      const flogStar = m + tau;
+
+      let pm = 0;
+      for (let i = 1; i < PRIMORIAL_BIG.length; i++) {
+        if (PRIMORIAL_BIG[i] <= nBig) pm = i;
+        else break;
+      }
+      const pLo = PRIMORIAL_BIG[pm];
+      const pHi = PRIMORIAL_BIG[Math.min(pm + 1, PRIMORIAL_BIG.length - 1)];
+      const pNameLo = pm === 0 ? '1' : PRIM_LIST[pm - 1] + '#';
+      const pNameHi = pm < PRIM_LIST.length ? PRIM_LIST[pm] + '#' : '∞';
+      const fourW = 4n * pLo;
+      const H = Math.max(2, m);
+      const aLock = computeALock(H, H);
+
+      const kFlog0 = bigIntLog2Floor(nBig);
+      let kFlog5 = 0;
+      kFlog5 = bigIntLog2Floor(nBig ** 32n);
+
+      return { m, mFact, nextFact, rem, mantissaFrac, tau, flogStar, pm, pLo, pHi, pNameLo, pNameHi, fourW, H, aLock, kFlog0, kFlog5 };
+    }
+
+    /* =========================================================================
+       4. FULL SINGLE-N TARGET ANALYZER (2D PAIRS + 3D TRIPLES + CAYLEY-LAMBERT)
+       ========================================================================= */
+    function analyzeTarget(NBig, R2Num) {
+      const R2b = BigInt(R2Num);
+      const R4b = R2b * R2b;
+      const factors = factorizeBig(NBig);
+
+      let R = 1n, S = 1n, C = 1n, omega = 0;
+      for (const { p, e } of factors) {
+        omega += e;
+        if (e === 1) R *= p;
+        else if (e % 2 === 0) S *= p ** BigInt(e / 2);
+        else { C *= p; if (e > 3) S *= p ** BigInt((e - 3) / 2); }
+      }
+      const parity = omega % 2 === 0 ? 1 : -1;
+      const lpf = factors.length ? factors[0].p : NBig;
+      const gpf = factors.length ? factors[factors.length - 1].p : NBig;
+      const isPrime = omega === 1;
+
+      let species = 'Mixed';
+      if (S === 1n && C === 1n) {
+        species = omega === 1 ? 'Prime (P-1)' : omega === 2 ? 'Semiprime (P-2)' : omega === 3 ? 'Triprime (P-3)' : 'Squarefree (P-' + omega + ')';
+      } else if (R === 1n && C === 1n && S > 1n) species = omega === 2 ? 'Prime Square (p²)' : 'Perfect Square (SQ)';
+      else if (R === 1n && S === 1n && C > 1n) species = omega === 3 ? 'Prime Cube (p³)' : 'Perfect Cube (C³)';
+      else if (R === 1n) species = 'Powerful (S²·C³)';
+      else if (C === 1n) species = 'Mixed (R·S²)';
+      else if (S === 1n) species = 'Mixed (R·C³)';
+      else species = 'Full RSC (R·S²·C³)';
+
+      // Canonical indexed classifier: preserves shared SQ/C sources (source Fine-14 branch order).
+      const k = factors.filter(f=>f.e===1).length;
+      const j = factors.filter(f=>f.e>=2 && (f.e%2===0 || f.e>=5)).length;
+      const ell = factors.filter(f=>f.e>=3 && f.e%2===1).length;
+      const shared = factors.filter(f=>f.e>=5 && f.e%2===1).length;
+      const B = factors.reduce((v,f)=>v+(f.e%2===0?f.e/2:f.e>=3?(f.e-3)/2:0),0);
+      const j0 = j-shared;
+      const fine = !k&&!j&&!ell ? 'UNIT' : !j&&!ell ? (k===1?'P_A':'P_B') : !k&&!ell ? (j===1?(B===1?'SQ_A':'SQ_B'):'SQ_SQ') : !k&&!j0 ? (ell===1?(!shared?'C_A':B===1?'SQ_A_C_A':'SQ_B_C_A'):'C_C') : !ell?'P_SQ':!j0?'P_C':!k?'SQ_C':'P_SQ_C';
+      const indexed = 'P-'+k+' / SQ-'+j+' / C-'+ell+' [shared='+shared+']; B='+B;
+      const supMap = { '0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹' };
+      const toSup = (k) => String(k).split('').map((c) => supMap[c] || c).join('');
+      const factorStr = factors.map((f) => f.e === 1 ? f.p.toString() : f.p.toString() + toSup(f.e)).join(' · ');
+
+      let divs = [1n];
+      for (const { p, e } of factors) {
+        const next = [];
+        let pp = 1n;
+        for (let k = 0; k <= e; k++) {
+          for (let i = 0; i < divs.length; i++) {
+            next.push(divs[i] * pp);
+            
+          }
+          
+          pp *= p;
+        }
+        divs = next;
+      }
+      divs.sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
+
+      const sqrtN = bigIntSqrt(NBig);
+      const Nf = Number(NBig);
+      const rTriv2 = makeFrac(R4b, 1n + NBig * NBig);
+      const rApex2 = makeFrac(R4b, 2n * NBig);
+      const relRTriv = Math.sqrt(bigRatioFloat(2n * NBig, 1n + NBig * NBig));
+      const logSpan = Math.max(1e-9, Math.log(1 / Math.max(1e-18, relRTriv)));
+      const flogSqrtN = flogStarBig(sqrtN);
+
+      const witnesses = [];
+      let properCount = 0;
+      let hasSquareApex = false;
+      for (let i = 0; i < divs.length; i++) {
+        const db = divs[i];
+        if (db > sqrtN) break;
+        const ub = NBig / db;
+        const denom = db * db + ub * ub;
+        const sumDU = db + ub;
+        const gDU = bigGcd(db, ub);
+        const isLpf = db === lpf && !isPrime;
+        const type = db === 1n ? 'trivial' : db === ub ? 'apex' : isLpf ? 'lpf' : 'proper';
+        if (db > 1n) properCount++;
+        if (db === ub) hasSquareApex = true;
+        // Enumerate all physical pairs for exact counts; cap display only, retaining the apex.
+        if (witnesses.length >= 1024 && db !== ub) continue;
+
+        const relR = Math.sqrt(bigRatioFloat(2n * NBig, denom));
+        const logNormR = db === 1n ? 0.14 : 0.14 + 0.86 * Math.min(1, Math.max(0, Math.log(relR / Math.max(1e-18, relRTriv)) / logSpan));
+        const flogNormR = db === 1n ? 0.14 : 0.14 + 0.86 * Math.min(1, Math.max(0, (flogStarBig(db) - 1) / Math.max(1e-6, flogSqrtN - 1)));
+        const delta = Math.PI / 4 - Math.atan2(bigRatioFloat(db, ub), 1);
+
+        // Cayley-Lambert homogeneous coordinates: du/(d+u)^2 = (1-t^2)/4 = lambda / (2(1+lambda))
+        const clT = bigRatioFloat(ub - db, sumDU);
+        const clRatio = makeFrac(NBig, sumDU * sumDU);
+        const lambdaFrac = makeFrac(2n * NBig, denom);
+
+        witnesses.push({
+          id: db.toString() + 'x' + ub.toString(),
+          d: db, u: ub, gDU, type, isLpf,
+          r2Frac: makeFrac(R4b, denom),
+          ratio2Frac: lambdaFrac,
+          clRatio, clT,
+          gapInt: (db * db - 1n) * (ub * ub - 1n),
+          xExact: makeFrac(R2b * db, denom),
+          yExact: makeFrac(R2b * ub, denom),
+          relR, logNormR, flogNormR, delta
+        });
+      }
+
+      // True 3D Divisor Triples: 1 < a <= b <= c with a*b*c = N
+      const triples3D = [];
+      let hasCubeApex = factors.length > 0 && factors.every(f => f.e % 3 === 0);
+      const nonTriv = divs.filter((x) => x > 1n && x < NBig);
+      const rCubeApexRef = 1 / (Math.sqrt(3) * Math.cbrt(Nf));
+      for (let i = 0; i < nonTriv.length && triples3D.length < 180; i++) {
+        const a = nonTriv[i];
+        if (a * a * a > NBig) break;
+        if (NBig % a !== 0n) continue;
+        const remA = NBig / a;
+        for (let j = i; j < nonTriv.length && triples3D.length < 180; j++) {
+          const b = nonTriv[j];
+          if (b * b > remA) break;
+          if (remA % b !== 0n) continue;
+          const c = remA / b;
+          if (c < b) continue;
+          const isCube = a === b && b === c;
+          if (isCube) hasCubeApex = true;
+          const denom3 = a * a + b * b + c * c;
+          const af = Number(a), bf = Number(b), cf = Number(c);
+          const normSqF = af * af + bf * bf + cf * cf;
+          const dirLen = Math.sqrt(normSqF);
+          const relR3 = (1 / dirLen) / rCubeApexRef;
+          triples3D.push({
+            id: a.toString() + 'x' + b.toString() + 'x' + c.toString(),
+            a, b, c, isCube,
+            r2Frac: makeFrac(R4b, denom3),
+            ux: af / dirLen, uy: bf / dirLen, uz: cf / dirLen,
+            relR3,
+            flogA: flogStarBig(a)
+          });
+        }
+      }
+
+      const flog = computeFlogInfo(NBig);
+      const mod12 = Number(NBig % 12n);
+      const mod4 = Number(NBig % 4n);
+      let gaussSplit = null;
+      let gaussText = mod12 + ' (mod 12)';
+      if (isPrime) {
+        if (NBig === 2n) { gaussSplit = [1n, 1n]; gaussText = 'Ramified: 2 = 1² + 1² · R2'; }
+        else if (mod4 === 1) {
+          gaussSplit = cornacchiaPrime(NBig);
+          gaussText = gaussSplit ? 'Splits ℤ[i]: ' + gaussSplit[0] + '² + ' + gaussSplit[1] + '² · R' + mod12 : 'Splits (1 mod 4) · R' + mod12;
+        } else {
+          gaussText = 'Inert ℤ[i] (3 mod 4) · R' + mod12;
+        }
+      } else {
+        const railTag = (mod12 === 1) ? 'Unit R1' : (mod12 === 5 || mod12 === 7 || mod12 === 11) ? 'Prime Rail R' + mod12 : 'Composite R' + mod12;
+        gaussText = railTag + ' · mod 4 = ' + mod4;
+      }
+
+      const cubeApexR2 = (R2Num * R2Num) / (3 * Math.pow(Nf, 2 / 3));
+
+      return {
+        N: NBig, Nf, sqrtN, R2: R2Num, isPrime, hasSquareApex, hasCubeApex,
+        properCount, factors, factorStr, R, S, C, omega, parity, species, fine, indexed,
+        lpf, gpf, mod12, mod4, gaussSplit, gaussText,
+        rTriv2, rApex2, relRTriv, logSpan, flogSqrtN, cubeApexR2,
+        witnesses, triples3D, flog
+      };
+    }
+
+    /* =========================================================================
+       5. LEGENDRE SHELL (M^2, M^2 + 2M] LIVE SEGMENTED SIEVE + #169 COFACTOR HORIZON
+       ========================================================================= */
+    function countPrimesLe(x) {
+      if (x < 2) return 0;
+      let lo = 0, hi = PRIMES.length;
+      while (lo < hi) {
+        const mid = (lo + hi) >> 1;
+        if (PRIMES[mid] <= x) lo = mid + 1; else hi = mid;
+      }
+      return lo;
+    }
+
+    function computeLegendreShell(M, W) {
+      const t0 = performance.now();
+      const safeM = Math.min(M, PRIME_LIMIT);
+      const Mb = BigInt(safeM);
+      const L = Mb * Mb;
+      const Lnum = safeM * safeM;
+      const Q = 2 * safeM;
+      const U = L + BigInt(Q);
+      const Unum = Lnum + Q;
+      const pronicT = Mb * (Mb + 1n);
+
+      const rem = new Float64Array(Q);
+      const lpf = new Uint32Array(Q);
+      const omHead = new Uint8Array(Q);
+      for (let i = 0; i < Q; i++) rem[i] = Lnum + i + 1;
+
+      for (let pi = 0; pi < PRIMES.length; pi++) {
+        const p = PRIMES[pi];
+        if (p > safeM) break;
+        const start = (p - ((Lnum + 1) % p)) % p;
+        for (let idx = start; idx < Q; idx += p) {
+          if (lpf[idx] === 0) lpf[idx] = p;
+          let r = rem[idx];
+          while (r % p === 0) { r /= p; omHead[idx]++; }
+          rem[idx] = r;
+        }
+      }
+
+      const counts = { P1: 0, P2_mix: 0, P3_mix: 0, P3_sm: 0, P4_mix: 0, P4_sm: 0, P5p: 0, total: 0, comps: 0 };
+      const compLpfs = [];
+      const points = [];
+      const strictExceptions = [];
+      const cubes = [];
+      const stride = Math.max(1, Math.floor(Q / 1200));
+      const gcdSmall = (a, b) => { while (b) { const t = a % b; a = b; b = t; } return a; };
+
+      for (let i = 0; i < Q; i++) {
+        const mNum = Lnum + i + 1;
+        if (W > 1 && gcdSmall(mNum % W, W) !== 1) continue;
+        counts.total++;
+        const r = rem[i];
+        const oh = omHead[i];
+        let sp = 'P1', om = 1;
+        if (r === 1) {
+          om = oh;
+          sp = om === 3 ? 'P3_sm' : om === 4 ? 'P4_sm' : 'P5p';
+        } else if (oh === 0) {
+          om = 1; sp = 'P1';
+        } else {
+          om = oh + 1;
+          sp = om === 2 ? 'P2_mix' : om === 3 ? 'P3_mix' : om === 4 ? 'P4_mix' : 'P5p';
+        }
+        counts[sp]++;
+        if (om >= 2) { counts.comps++; compLpfs.push(lpf[i]); }
+        if (om === 3 && r === 1 && lpf[i] * lpf[i] * lpf[i] === mNum) {
+          cubes.push({ m: BigInt(mNum), p: lpf[i] });
+        }
+        if (i % stride === 0 || sp === 'P1' || (om >= 3 && lpf[i] > safeM * 0.015)) {
+          if (points.length < 2200 || (om >= 3 && lpf[i] > Math.cbrt(Lnum) * 0.8)) {
+            points.push({ m: BigInt(mNum), lpf: lpf[i], om, sp, isSmooth: r === 1 });
+          }
+        }
+      }
+
+      compLpfs.sort((a, b) => a - b);
+      const q90 = compLpfs.length ? compLpfs[Math.floor(9 * (compLpfs.length - 1) / 10)] : 0;
+
+      for (let i = 0; i < Q; i++) {
+        const mNum = Lnum + i + 1;
+        if (W > 1 && gcdSmall(mNum % W, W) !== 1) continue;
+        const oh = omHead[i], r = rem[i], om = r === 1 ? oh : oh + 1;
+        if (om >= 3 && lpf[i] > q90) {
+          strictExceptions.push({ m: BigInt(mNum), lpf: lpf[i], om, sp: r === 1 ? 'P' + om + '_sm' : 'P' + om + '_mix' });
+        }
+      }
+
+      // #169 Cofactor Square-Horizon Contraction: p <= min(q-1, floor(sqrt(floor(U/q))))
+      let origChecks = 0, contractedChecks = 0;
+      const piM = countPrimesLe(safeM);
+      for (let idx = 0; idx < piM; idx++) {
+        const q = PRIMES[idx];
+        if (W > 1 && W % q === 0) continue;
+        origChecks += idx;
+        const cofLim = Number(bigIntSqrt(U / BigInt(q)));
+        contractedChecks += Math.min(idx, countPrimesLe(cofLim));
+      }
+      const contractionRatio = contractedChecks > 0 ? (origChecks / contractedChecks) : 1;
+
+      const elapsedMs = (performance.now() - t0).toFixed(1);
+      return {
+        M: safeM, W, L, U, pronicT, counts, q90,
+        cubeMargin: BigInt(q90) ** 3n - U,
+        strictExceptions, cubes, points,
+        origChecks, contractedChecks, contractionRatio, elapsedMs
+      };
+    }
+
+    /* =========================================================================
+       6. GOLDBACH OMC 6-CARDINALITY + DISJOINT LPF PARTITION + CAYLEY-LAMBERT + #169
+       ========================================================================= */
+    function valuationSmall(n, p) {
+      let v = 0;
+      while (n > 0 && n % p === 0) { n = Math.floor(n / p); v++; }
+      return v;
+    }
+
+    function computeGoldbachOMC(E) {
+      const half = E >> 1;
+      const spf = new Uint32Array(E + 1);
+      for (let i = 0; i < PRIMES.length; i++) {
+        const p = PRIMES[i];
+        if (p * p > E) break;
+        for (let j = p * p; j <= E; j += p) {
+          if (spf[j] === 0) spf[j] = p;
+        }
+      }
+      const isPrimeNum = (n) => n >= 2 && spf[n] === 0;
+
+      let W_win = 0, P_low = 0, P_up = 0, A_miss = 0, CC = 0, WE = 0;
+      let W_plus = 0, W_minus = 0;
+      const lpfOwnerCounts = new Map();
+      const pairs = [];
+
+      for (let x = 3; x <= half; x += 2) {
+        const y = E - x;
+        W_win++;
+        const px = isPrimeNum(x);
+        const py = isPrimeNum(y);
+        if (px) P_low++;
+        if (py) P_up++;
+        if (px && py) {
+          WE++;
+          if (x % 4 === 1) W_plus++; else W_minus++;
+          const g = (x === y) ? x : 1;
+          const tVal = (y - x) / E;
+          const lamVal = (2 * x * y) / (x * x + y * y);
+          pairs.push({ x, y, chi4: x % 4 === 1 ? +1 : -1, g, tVal, lamVal });
+        } else if (px && !py) {
+          A_miss++;
+          const owner = spf[y] || y;
+          lpfOwnerCounts.set(owner, (lpfOwnerCounts.get(owner) || 0) + 1);
+        } else if (!px && !py) {
+          CC++;
+        }
+      }
+
+      const ownerEntries = Array.from(lpfOwnerCounts.entries()).sort((a, b) => b[1] - a[1]);
+      let ownerSum = 0;
+      ownerEntries.forEach(([, cnt]) => { ownerSum += cnt; });
+
+      const law1 = P_low === WE + A_miss;
+      const law2 = WE === P_low + P_up - W_win + CC;
+      const lpfExact = ownerSum === A_miss;
+      const mod12 = E % 12;
+      const groupName = (mod12 === 0 || mod12 === 6) ? '3!-Anchor (E00/E06)'
+        : (mod12 === 4 || mod12 === 10) ? 'Extremis (E04/E10)' : 'Square Group (E02/E08)';
+
+      const gramRanks = [2, 3, 5, 7].map((p) => {
+        const v = valuationSmall(E, p);
+        return { p, v, maxRank: v + 2 };
+      });
+
+      return {
+        E, W_win, P_low, P_up, A_miss, CC, WE, W_plus, W_minus,
+        law1, law2, lpfExact, ownerEntries, ownerSum, mod12, groupName, gramRanks, pairs
+      };
+    }
+
+    /* =========================================================================
+       7. 3D GEOMETRY & PRECOMPUTED BUFFERS
+       ========================================================================= */
+    const OCTANTS = [
+      { sx: 1, sy: 1, sz: 1 }, { sx: 1, sy: -1, sz: -1 },
+      { sx: -1, sy: 1, sz: -1 }, { sx: -1, sy: -1, sz: 1 },
+      { sx: -1, sy: -1, sz: -1 }, { sx: -1, sy: 1, sz: 1 },
+      { sx: 1, sy: -1, sz: 1 }, { sx: 1, sy: 1, sz: -1 }
+    ].map((o) => {
+      const isEven = o.sx * o.sy * o.sz === 1;
+      const invS3 = 1 / Math.sqrt(3);
+      const u = [o.sx * invS3, o.sy * invS3, o.sz * invS3];
+      let vx = -u[2] * u[0], vy = -u[2] * u[1], vz = 1 - u[2] * u[2];
+      const vl = Math.hypot(vx, vy, vz);
+      const v = [vx / vl, vy / vl, vz / vl];
+      const signStr = '(' + (o.sx > 0 ? '+' : '−') + ',' + (o.sy > 0 ? '+' : '−') + ',' + (o.sz > 0 ? '+' : '−') + ')';
+      return { ...o, isEven, signStr, u, v, color: isEven ? '#38e8ff' : '#ff5e8a', parityLabel: isEven ? 'Even Real V4 (+1) · +N' : 'Odd Imag V4 (−1) · −N' };
+    });
+
+    const QUADRANTS = [
+      { q: 'I', sx: 1, sy: 1, isPos: true, label: '+N', signStr: '(+,+)', color: '#38e8ff' },
+      { q: 'II', sx: -1, sy: 1, isPos: false, label: '−N', signStr: '(−,+)', color: '#f5b942' },
+      { q: 'III', sx: -1, sy: -1, isPos: true, label: '+N', signStr: '(−,−)', color: '#38e8ff' },
+      { q: 'IV', sx: 1, sy: -1, isPos: false, label: '−N', signStr: '(+,−)', color: '#f5b942' }
+    ];
+
+    const LOBE_SAMPLES = 64;
+    const LOBE_CURVE_2D = [];
+    for (let i = 0; i <= LOBE_SAMPLES; i++) {
+      const s = (i / LOBE_SAMPLES) * 2 - 1;
+      const delta = (Math.PI / 4) * Math.sin(s * (Math.PI / 2));
+      const r = Math.sqrt(Math.max(0, Math.cos(2 * delta)));
+      const phi = Math.PI / 4 + delta;
+      const hT = s * 1.45;
+      LOBE_CURVE_2D.push({
+        x: r * Math.cos(phi), y: r * Math.sin(phi),
+        a: r * Math.cos(delta), b: r * Math.sin(delta),
+        hx: Math.min(1.5, Math.exp(hT) / Math.SQRT2),
+        hy: Math.min(1.5, Math.exp(-hT) / Math.SQRT2),
+        r, delta
+      });
+    }
+
+    const HT_POLOIDAL = [];
+    for (let ui = 0; ui < 16; ui++) {
+      const th = (ui / 16) * Math.PI * 2, ct = Math.cos(th), st = Math.sin(th);
+      const ring = [];
+      for (let vi = 0; vi <= 24; vi++) {
+        const psi = (vi / 24) * Math.PI * 2, rad = 0.5 * (1 + Math.cos(psi));
+        ring.push([rad * ct, rad * st, 0.5 * Math.sin(psi)]);
+      }
+      HT_POLOIDAL.push(ring);
+    }
+    const HT_TOROIDAL = [];
+    for (let vi = 1; vi < 12; vi++) {
+      const psi = (vi / 12) * Math.PI * 2;
+      if (Math.abs(psi - Math.PI) < 0.25) continue;
+      const rad = 0.5 * (1 + Math.cos(psi)), z = 0.5 * Math.sin(psi), ring = [];
+      for (let ui = 0; ui <= 28; ui++) {
+        const th = (ui / 28) * Math.PI * 2;
+        ring.push([rad * Math.cos(th), rad * Math.sin(th), z]);
+      }
+      HT_TOROIDAL.push(ring);
+    }
+
+    /* =========================================================================
+       8. STATE & DOM HOOKS
+       ========================================================================= */
+    const state = {
+      workspace: 'single',
+      N: 36n, R2: 120, mode: '8O', modeBlend: 1, targetBlend: 1,
+      radialScale: 'linear', morphT: 1.0, witnessTab: '2D',
+      showEvenV4: true, showOddV4: true, showTriples3D: true,
+      showHornTorus: true, showVoidRings: true, autoRotate: true,
+      yaw: 0.62, pitch: 0.34, zoom: 1.0,
+      targetYaw: 0.62, targetPitch: 0.34, targetZoom: 1.0,
+      isDragging: false, userInteracting: false, dragLastX: 0, dragLastY: 0,
+      rulerDragging: false, hoveredMarker: null, highlightedPairId: null,
+      data: null, shellM: 18, shellW: 6, shellData: null, gbE: 720, gbData: null,
+      hitTargets: [], lastTime: 0, pulsePhase: 0
+    };
+
+    const $ = (id) => document.getElementById(id);
+    const dom = {
+      stageWrap: $('stageWrap'), canvas: $('spineCanvas'), sidePanel: $('sidePanel'),
+      flogRulerCanvas: $('flogRulerCanvas'), flogRulerReadout: $('flogRulerReadout'),
+      monoBarCanvas: $('monoBarCanvas'),
+      hudModeTitle: $('hudModeTitle'), hudModePill: $('hudModePill'),
+      hudScalePill: $('hudScalePill'), hudAssetPill: $('hudAssetPill'),
+      hudFormula: $('hudFormula'), hudLegend: $('hudLegend'),
+      tooltip: $('markerTooltip'),
+      panelSingle: $('panelSingle'), panelShell: $('panelShell'), panelGoldbach: $('panelGoldbach'),
+      presetsGrid: $('presetsGrid'), landmarkNote: $('landmarkNote'),
+      witnessList: $('witnessList'), witnessCountMeta: $('witnessCountMeta')
+    };
+
+    const ctx = dom.canvas.getContext('2d');
+    const rCtx = dom.flogRulerCanvas.getContext('2d');
+    const mCtx = dom.monoBarCanvas.getContext('2d');
+    let canvasW = 800, canvasH = 600, rulerW = 800, rulerH = 56;
+
+    function resizeAll() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+      const rect = dom.stageWrap.getBoundingClientRect();
+      canvasW = Math.max(200, Math.floor(rect.width));
+      canvasH = Math.max(200, Math.floor(rect.height));
+      dom.canvas.width = Math.floor(canvasW * dpr);
+      dom.canvas.height = Math.floor(canvasH * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const rRect = dom.flogRulerCanvas.getBoundingClientRect();
+      rulerW = Math.max(200, Math.floor(rRect.width));
+      rulerH = Math.max(48, Math.floor(rRect.height));
+      dom.flogRulerCanvas.width = Math.floor(rulerW * dpr);
+      dom.flogRulerCanvas.height = Math.floor(rulerH * dpr);
+      rCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const mRect = dom.monoBarCanvas.getBoundingClientRect();
+      if (mRect.width > 40) {
+        dom.monoBarCanvas.width = Math.floor(mRect.width * dpr);
+        dom.monoBarCanvas.height = Math.floor(34 * dpr);
+        mCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        drawMonoBar();
+      }
+      drawFlogRuler();
+    }
+
+    function mapWitnessR(w) {
+      if (state.radialScale === 'log') return w.logNormR;
+      if (state.radialScale === 'flog') return w.flogNormR;
+      return w.relR;
+    }
+    function mapTrivRingR(d) { return state.radialScale === 'linear' ? d.relRTriv : 0.14; }
+
+    /* =========================================================================
+       9. F_log RULER & MONOTONICITY BAR
+       ========================================================================= */
+    const RULER_MIN_F = 1.0, RULER_MAX_F = 19.0;
+    function flogToX(fs) { return 20 + ((fs - RULER_MIN_F) / (RULER_MAX_F - RULER_MIN_F)) * (rulerW - 40); }
+    function xToFlog(x) { return RULER_MIN_F + Math.max(0, Math.min(1, (x - 20) / (rulerW - 40))) * (RULER_MAX_F - RULER_MIN_F); }
+
+    function drawFlogRuler() {
+      const w = rulerW, h = rulerH, d = state.data;
+      rCtx.clearRect(0, 0, w, h);
+      if (!d) return;
+      const yAxis = 31;
+      rCtx.strokeStyle = 'rgba(94, 118, 160, 0.45)'; rCtx.lineWidth = 1.5;
+      rCtx.beginPath(); rCtx.moveTo(20, yAxis); rCtx.lineTo(w - 20, yAxis); rCtx.stroke();
+
+      const m = d.flog.m;
+      if (m >= 1 && m < 19) {
+        const x0 = flogToX(m), x1 = flogToX(m + 1);
+        rCtx.fillStyle = 'rgba(167, 139, 250, 0.16)';
+        rCtx.fillRect(x0, 12, x1 - x0, 26);
+      }
+
+      for (let i = 1; i < PRIMORIAL_BIG.length; i++) {
+        const fs = flogStarBig(PRIMORIAL_BIG[i]);
+        if (fs < RULER_MIN_F || fs > RULER_MAX_F) continue;
+        const px = flogToX(fs);
+        rCtx.strokeStyle = 'rgba(245, 185, 66, 0.55)'; rCtx.lineWidth = 1;
+        rCtx.beginPath(); rCtx.moveTo(px, yAxis - 13); rCtx.lineTo(px, yAxis - 4); rCtx.stroke();
+        if (i <= 7 || i % 2 === 1) {
+          rCtx.fillStyle = 'rgba(245, 185, 66, 0.72)'; rCtx.font = '600 8.5px monospace'; rCtx.textAlign = 'center';
+          rCtx.fillText(PRIM_LIST[i - 1] + '#', px, 11);
+        }
+      }
+
+      for (let k = 1; k <= 19; k++) {
+        const kx = flogToX(k), isMaster = k === 6 || k === m;
+        rCtx.strokeStyle = isMaster ? '#a78bfa' : 'rgba(149, 170, 208, 0.55)';
+        rCtx.lineWidth = isMaster ? 1.8 : 1;
+        rCtx.beginPath(); rCtx.moveTo(kx, yAxis - 5); rCtx.lineTo(kx, yAxis + 8); rCtx.stroke();
+        rCtx.fillStyle = isMaster ? '#d8c8ff' : 'rgba(149, 170, 208, 0.78)';
+        rCtx.font = (isMaster ? '700 ' : '500 ') + '9.5px monospace'; rCtx.textAlign = 'center';
+        rCtx.fillText(k + '!', kx, yAxis + 20);
+      }
+
+      const markers = [
+        { fs: flogStarBig(d.lpf), color: '#38e8ff' },
+        { fs: flogStarNum(Math.cbrt(d.Nf)), color: '#ff5e8a' },
+        { fs: flogStarBig(d.sqrtN), color: '#f5b942' },
+        { fs: d.flog.flogStar, color: d.isPrime ? '#34d399' : '#ffffff', main: true }
+      ];
+      markers.forEach((mk) => {
+        if (mk.fs < RULER_MIN_F || mk.fs > RULER_MAX_F) return;
+        const mx = flogToX(mk.fs);
+        rCtx.fillStyle = mk.color;
+        if (mk.main) {
+          rCtx.beginPath();
+          rCtx.moveTo(mx, yAxis - 14); rCtx.lineTo(mx + 6, yAxis);
+          rCtx.lineTo(mx, yAxis + 7); rCtx.lineTo(mx - 6, yAxis);
+          rCtx.closePath(); rCtx.fill();
+        } else {
+          rCtx.beginPath(); rCtx.arc(mx, yAxis, 3.3, 0, Math.PI * 2); rCtx.fill();
+        }
+      });
+
+      dom.flogRulerReadout.innerHTML =
+        '<span>N=<strong>' + fmtBig(d.N) + '</strong></span>' +
+        '<span>flog=<strong>' + d.flog.m + '</strong> (Flog*=<strong>' + d.flog.flogStar.toFixed(3) + '</strong>)</span>' +
+        '<span>⌊√N⌋=<strong>' + fmtBig(d.sqrtN) + '</strong></span>' +
+        '<span>LPF=<strong>' + d.lpf.toString() + '</strong></span>';
+    }
+
+    function drawMonoBar() {
+      const d = state.data;
+      if (!d) return;
+      const w = dom.monoBarCanvas.getBoundingClientRect().width;
+      if (w < 40) return;
+      mCtx.clearRect(0, 0, w, 34);
+      const pad = 10, y = 18;
+      mCtx.strokeStyle = 'rgba(94, 118, 160, 0.45)'; mCtx.lineWidth = 2;
+      mCtx.beginPath(); mCtx.moveTo(pad, y); mCtx.lineTo(w - pad, y); mCtx.stroke();
+
+      const xTriv = pad + mapTrivRingR(d) * (w - 2 * pad);
+      mCtx.fillStyle = d.isPrime ? 'rgba(52, 211, 153, 0.25)' : 'rgba(56, 232, 255, 0.1)';
+      mCtx.fillRect(xTriv, y - 6, (w - pad) - xTriv, 12);
+
+      d.witnesses.forEach((wt) => {
+        const x = pad + mapWitnessR(wt) * (w - 2 * pad);
+        mCtx.fillStyle = wt.type === 'apex' ? '#ff5e8a' : wt.isLpf ? '#38e8ff' : wt.type === 'trivial' ? '#95aad0' : '#f5b942';
+        mCtx.beginPath();
+        mCtx.arc(x, y, wt.type === 'apex' || wt.isLpf ? 4.5 : 3.2, 0, Math.PI * 2);
+        mCtx.fill();
+      });
+    }
+
+    /* =========================================================================
+       10. 3D PROJECTION & CANVAS RENDERERS
+       ========================================================================= */
+    function project3D(x, y, z, cx, cy, baseScale) {
+      const cyaw = Math.cos(state.yaw), syaw = Math.sin(state.yaw);
+      const cp = Math.cos(state.pitch), sp = Math.sin(state.pitch);
+      const x1 = x * cyaw - y * syaw;
+      const y1 = x * syaw + y * cyaw;
+      const camY = z * cp - y1 * sp;
+      const camZ = y1 * cp + z * sp;
+      const depth = Math.max(0.35, 4.35 / state.zoom - camZ);
+      const persp = (3.45 / depth) * baseScale;
+      return { sx: cx + x1 * persp, sy: cy - camY * persp, z: camZ, scale: persp };
+    }
+
+    function drawOriginPinch(x, y) {
+      const g = ctx.createRadialGradient(x, y, 1, x, y, 22);
+      g.addColorStop(0, 'rgba(255,255,255,0.96)');
+      g.addColorStop(0.3, 'rgba(56,232,255,0.55)');
+      g.addColorStop(1, 'rgba(56,232,255,0)');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, 22, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(x, y, 3.2, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#e8f0fe'; ctx.font = '700 11px monospace'; ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+      ctx.fillText('!0', x + 7, y + 6);
+    }
+
+    function drawWitnessMarker(x, y, w, isHi, pulse, accent) {
+      if (w.type === 'trivial') {
+        ctx.fillStyle = isHi ? '#fff' : 'rgba(182,200,232,0.8)';
+        ctx.beginPath(); ctx.arc(x, y, isHi ? 5 : 3.2, 0, Math.PI * 2); ctx.fill();
+        return;
+      }
+      if (w.type === 'apex') {
+        const sz = isHi ? 8.5 : 6.4;
+        if (isHi) {
+          ctx.strokeStyle = 'rgba(255,94,138,0.9)'; ctx.lineWidth = 1.6;
+          ctx.beginPath(); ctx.arc(x, y, sz + 5 + pulse * 3, 0, Math.PI * 2); ctx.stroke();
+        }
+        ctx.fillStyle = '#fff0f5'; ctx.strokeStyle = '#ff5e8a'; ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(x, y - sz); ctx.lineTo(x + sz * 0.72, y);
+        ctx.lineTo(x, y + sz); ctx.lineTo(x - sz * 0.72, y);
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+        return;
+      }
+      const r = isHi ? 6.2 : w.isLpf ? 5.0 : 4.0;
+      const col = w.isLpf ? '#38e8ff' : '#f5b942';
+      if (isHi || w.isLpf) {
+        ctx.strokeStyle = isHi ? (accent || col) : 'rgba(56,232,255,0.55)';
+        ctx.lineWidth = isHi ? 1.8 : 1.1;
+        ctx.beginPath(); ctx.arc(x, y, r + 3.5 + (isHi ? pulse * 2.5 : 0), 0, Math.PI * 2); ctx.stroke();
+      }
+      ctx.fillStyle = isHi ? '#ffffff' : col;
+      ctx.strokeStyle = '#060a13'; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    }
+
+    function drawTripleCrystal(x, y, t3, isHi, pulse) {
+      const sz = t3.isCube ? (isHi ? 9.5 : 7.2) : (isHi ? 7.0 : 4.8);
+      if (isHi || t3.isCube) {
+        ctx.strokeStyle = t3.isCube ? 'rgba(255,94,138,0.85)' : 'rgba(167,139,250,0.85)';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.arc(x, y, sz + 4 + pulse * 2.5, 0, Math.PI * 2); ctx.stroke();
+      }
+      ctx.fillStyle = t3.isCube ? '#ff5e8a' : '#a78bfa';
+      ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1.1;
+      ctx.beginPath();
+      for (let i = 0; i < 6; i++) {
+        const ang = (i * Math.PI) / 3 - Math.PI / 6;
+        const px = x + sz * Math.cos(ang), py = y + sz * Math.sin(ang);
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+    }
+
+    function render4Q(alpha, collectHits) {
+      if (alpha <= 0.005) return;
+      const d = state.data, cx = canvasW * 0.5, cy = canvasH * 0.5;
+      const R = Math.min(canvasW, canvasH) * 0.37 * state.zoom, tM = state.morphT;
+      const pulse = 0.5 + 0.5 * Math.sin(state.pulsePhase * 4.2);
+
+      ctx.save(); ctx.globalAlpha = alpha;
+      ctx.strokeStyle = 'rgba(46, 72, 118, 0.2)'; ctx.lineWidth = 1;
+      const step = R * 0.25;
+      if (step > 18) {
+        for (let k = -6; k <= 6; k++) {
+          ctx.beginPath(); ctx.moveTo(cx + k * step, 0); ctx.lineTo(cx + k * step, canvasH); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(0, cy + k * step); ctx.lineTo(canvasW, cy + k * step); ctx.stroke();
+        }
+      }
+      const ax = R * 1.16;
+      ctx.strokeStyle = 'rgba(149, 170, 208, 0.42)'; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(cx - ax, cy); ctx.lineTo(cx + ax, cy); ctx.moveTo(cx, cy + ax); ctx.lineTo(cx, cy - ax); ctx.stroke();
+
+      if (state.showVoidRings && state.radialScale === 'flog' && tM > 0.7) {
+        const maxK = Math.min(18, Math.floor(d.flogSqrtN));
+        for (let k = 2; k <= maxK; k++) {
+          const rk = (0.14 + 0.86 * ((k - 1) / Math.max(1e-6, d.flogSqrtN - 1))) * R;
+          ctx.save(); ctx.setLineDash([2, 4]);
+          ctx.strokeStyle = 'rgba(167, 139, 250, 0.34)'; ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.arc(cx, cy, rk, 0, Math.PI * 2); ctx.stroke();
+          ctx.fillStyle = 'rgba(196, 181, 253, 0.75)'; ctx.font = '600 9.5px monospace'; ctx.textAlign = 'left';
+          ctx.fillText(k + '!', cx + rk * 0.707 + 4, cy + rk * 0.707 + 4);
+          ctx.restore();
+        }
+      }
+
+      const rTrivPx = mapTrivRingR(d) * R;
+      QUADRANTS.forEach((q) => {
+        if (q.isPos && !state.showEvenV4) return;
+        if (!q.isPos && !state.showOddV4) return;
+        ctx.save();
+        ctx.beginPath();
+        for (let i = 0; i < LOBE_CURVE_2D.length; i++) {
+          const p = LOBE_CURVE_2D[i];
+          const lx = tM * p.x + (1 - tM) * p.hx, ly = tM * p.y + (1 - tM) * p.hy;
+          const px = cx + q.sx * lx * R, py = cy - q.sy * ly * R;
+          if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        if (tM > 0.85) {
+          ctx.closePath();
+          ctx.save(); ctx.clip();
+          ctx.beginPath();
+          ctx.arc(cx, cy, R * 1.05, 0, Math.PI * 2, false);
+          ctx.arc(cx, cy, rTrivPx, 0, Math.PI * 2, true);
+          ctx.fillStyle = d.isPrime ? 'rgba(52, 211, 153, 0.16)' : (q.isPos ? 'rgba(56,232,255,0.06)' : 'rgba(245,185,66,0.07)');
+          ctx.fill('evenodd');
+          ctx.restore();
+        }
+        ctx.strokeStyle = q.isPos ? 'rgba(56,232,255,0.22)' : 'rgba(245,185,66,0.22)'; ctx.lineWidth = 6; ctx.stroke();
+        ctx.strokeStyle = q.color; ctx.lineWidth = 2.1; ctx.stroke();
+        ctx.restore();
+
+        ctx.fillStyle = q.isPos ? 'rgba(56,232,255,0.72)' : 'rgba(245,185,66,0.72)';
+        ctx.font = '700 12px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText(q.q + ' (' + q.label + ')', cx + q.sx * 0.52 * R, cy - q.sy * 0.52 * R);
+      });
+
+      if (state.showVoidRings && tM > 0.5) {
+        ctx.save(); ctx.setLineDash([5, 5]);
+        ctx.strokeStyle = 'rgba(149,170,208,0.42)'; ctx.lineWidth = 1.1;
+        ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.stroke();
+        ctx.strokeStyle = d.isPrime ? 'rgba(52,211,153,0.7)' : 'rgba(245,185,66,0.6)'; ctx.lineWidth = 1.3;
+        ctx.beginPath(); ctx.arc(cx, cy, Math.max(2, rTrivPx), 0, Math.PI * 2); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.font = '600 10px monospace'; ctx.textAlign = 'left';
+        ctx.fillStyle = d.isPrime ? '#34d399' : '#f5b942';
+        ctx.fillText('r_triv (' + state.radialScale + ')', cx + Math.max(24, rTrivPx + 6), cy + 12);
+        if (d.isPrime) {
+          ctx.fillStyle = '#34d399'; ctx.font = '700 11px monospace';
+          ctx.fillText('PRIME OUTER-LOBE VOID (0 proper witnesses)', cx + R * 0.35, cy - R * 0.92);
+        }
+        ctx.restore();
+      }
+
+      d.witnesses.forEach((w) => {
+        const isHi = state.highlightedPairId === w.id || (state.hoveredMarker && state.hoveredMarker.id === w.id);
+        const effR = mapWitnessR(w);
+        const phiA = Math.PI / 4 - w.delta, phiB = Math.PI / 4 + w.delta;
+        const pts = w.d === w.u ? [phiA] : [phiA, phiB];
+        const hRatio = Math.max(-1.4, Math.min(1.4, Math.log(Math.max(1e-18, bigRatioFloat(w.d, d.sqrtN || 1n)))));
+        QUADRANTS.forEach((q) => {
+          if (q.isPos && !state.showEvenV4) return;
+          if (!q.isPos && !state.showOddV4) return;
+          pts.forEach((phi) => {
+            const lx = effR * Math.cos(phi), ly = effR * Math.sin(phi);
+            const ex = (phi === phiA ? Math.exp(hRatio) : Math.exp(-hRatio)) / Math.SQRT2;
+            const ey = (phi === phiA ? Math.exp(-hRatio) : Math.exp(hRatio)) / Math.SQRT2;
+            const sx = cx + q.sx * (tM * lx + (1 - tM) * Math.min(1.45, ex)) * R;
+            const sy = cy - q.sy * (tM * ly + (1 - tM) * Math.min(1.45, ey)) * R;
+            drawWitnessMarker(sx, sy, w, isHi, pulse, q.color);
+            if (collectHits) {
+              state.hitTargets.push({ sx, sy, hitRadius: 11, id: w.id, kind: '2D', witness: w, region: 'Q' + q.q + ' ' + q.signStr, accent: q.color });
+            }
+          });
+        });
+      });
+
+      drawOriginPinch(cx, cy);
+      ctx.restore();
+    }
+
+    function render8O(alpha, collectHits) {
+      if (alpha <= 0.005) return;
+      const d = state.data, cx = canvasW * 0.5, cy = canvasH * 0.5;
+      const baseScale = Math.min(canvasW, canvasH) * 0.34;
+      const pulse = 0.5 + 0.5 * Math.sin(state.pulsePhase * 4.2);
+      const drawQueue = [];
+
+      const axL = 1.25;
+      [{ a: [-axL,0,0], b: [axL,0,0], l: '+X' }, { a: [0,-axL,0], b: [0,axL,0], l: '+Y' }, { a: [0,0,-axL], b: [0,0,axL], l: '+Z' }].forEach((ax) => {
+        const p0 = project3D(ax.a[0], ax.a[1], ax.a[2], cx, cy, baseScale);
+        const pm = project3D(0, 0, 0, cx, cy, baseScale);
+        const p1 = project3D(ax.b[0], ax.b[1], ax.b[2], cx, cy, baseScale);
+        drawQueue.push({ z: (p0.z + pm.z) * 0.5, draw: () => { ctx.strokeStyle = 'rgba(149,170,208,0.28)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(p0.sx, p0.sy); ctx.lineTo(pm.sx, pm.sy); ctx.stroke(); } });
+        drawQueue.push({ z: (pm.z + p1.z) * 0.5, draw: () => { ctx.strokeStyle = 'rgba(149,170,208,0.34)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(pm.sx, pm.sy); ctx.lineTo(p1.sx, p1.sy); ctx.stroke(); } });
+        drawQueue.push({ z: p1.z, draw: () => { ctx.fillStyle = 'rgba(182,200,232,0.75)'; ctx.font = '600 10.5px monospace'; ctx.textAlign = 'center'; ctx.fillText(ax.l, p1.sx, p1.sy - 6); } });
+      });
+
+      if (state.showHornTorus) {
+        const torusRadii = [{ r: 1.0, col: 'rgba(122,162,224,', op: 0.14 }];
+        const distinctR = [];
+        for (const w of d.witnesses) {
+          const rr = mapWitnessR(w);
+          if (rr > 0.16 && rr < 0.94 && !distinctR.some((v) => Math.abs(v - rr) < 0.12)) {
+            distinctR.push(rr);
+            if (distinctR.length >= 2) break;
+          }
+        }
+        distinctR.forEach((rr) => torusRadii.push({ r: rr, col: 'rgba(167,139,250,', op: 0.16 }));
+        torusRadii.forEach((tr) => {
+          const R_s = tr.r;
+          HT_POLOIDAL.forEach((ring) => {
+            const pts = ring.map((v) => project3D(v[0] * R_s, v[1] * R_s, v[2] * R_s, cx, cy, baseScale));
+            const zAvg = pts.reduce((s, p) => s + p.z, 0) / pts.length;
+            drawQueue.push({ z: zAvg, draw: () => { ctx.strokeStyle = tr.col + tr.op.toFixed(2) + ')'; ctx.lineWidth = 0.85; ctx.beginPath(); pts.forEach((p, i) => i ? ctx.lineTo(p.sx, p.sy) : ctx.moveTo(p.sx, p.sy)); ctx.stroke(); } });
+          });
+          HT_TOROIDAL.forEach((ring) => {
+            const pts = ring.map((v) => project3D(v[0] * R_s, v[1] * R_s, v[2] * R_s, cx, cy, baseScale));
+            const zAvg = pts.reduce((s, p) => s + p.z, 0) / pts.length;
+            drawQueue.push({ z: zAvg, draw: () => { ctx.strokeStyle = tr.col + (tr.op * 0.85).toFixed(2) + ')'; ctx.lineWidth = 0.8; ctx.beginPath(); pts.forEach((p, i) => i ? ctx.lineTo(p.sx, p.sy) : ctx.moveTo(p.sx, p.sy)); ctx.stroke(); } });
+          });
+        });
+      }
+
+      if (state.showVoidRings) {
+        const addCircle = (r, color, dashed) => {
+          const pts = [];
+          for (let i = 0; i <= 40; i++) {
+            const th = (i / 40) * Math.PI * 2;
+            pts.push(project3D(r * Math.cos(th), r * Math.sin(th), 0, cx, cy, baseScale));
+          }
+          drawQueue.push({ z: 0, draw: () => { ctx.save(); if (dashed) ctx.setLineDash([4, 4]); ctx.strokeStyle = color; ctx.lineWidth = 1.1; ctx.beginPath(); pts.forEach((p, i) => i ? ctx.lineTo(p.sx, p.sy) : ctx.moveTo(p.sx, p.sy)); ctx.stroke(); ctx.restore(); } });
+        };
+        addCircle(1.0, 'rgba(149,170,208,0.38)', true);
+        addCircle(Math.max(0.04, mapTrivRingR(d)), d.isPrime ? 'rgba(52,211,153,0.68)' : 'rgba(245,185,66,0.55)', false);
+        if (state.radialScale === 'flog') {
+          const maxK = Math.min(18, Math.floor(d.flogSqrtN));
+          for (let k = 2; k <= maxK; k++) addCircle(0.14 + 0.86 * ((k - 1) / Math.max(1e-6, d.flogSqrtN - 1)), 'rgba(167,139,250,0.34)', true);
+        }
+      }
+
+      OCTANTS.forEach((oct) => {
+        if (oct.isEven && !state.showEvenV4) return;
+        if (!oct.isEven && !state.showOddV4) return;
+        const u = oct.u, v = oct.v;
+        const lobePts = LOBE_CURVE_2D.map((c) => project3D(c.a * u[0] + c.b * v[0], c.a * u[1] + c.b * v[1], c.a * u[2] + c.b * v[2], cx, cy, baseScale));
+        const zMid = lobePts[LOBE_SAMPLES >> 1].z;
+        const df = Math.max(0.36, Math.min(1.0, 0.7 + zMid * 0.32));
+
+        drawQueue.push({
+          z: zMid,
+          draw: () => {
+            ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+            ctx.strokeStyle = oct.isEven ? 'rgba(56,232,255,' + (0.22 * df).toFixed(2) + ')' : 'rgba(255,94,138,' + (0.22 * df).toFixed(2) + ')';
+            ctx.lineWidth = 6.5 * df; ctx.beginPath(); lobePts.forEach((p, i) => i ? ctx.lineTo(p.sx, p.sy) : ctx.moveTo(p.sx, p.sy)); ctx.stroke();
+            if (d.isPrime) { ctx.strokeStyle = 'rgba(52,211,153,' + (0.3 * df).toFixed(2) + ')'; ctx.lineWidth = 4.0 * df; ctx.stroke(); }
+            ctx.strokeStyle = oct.isEven ? 'rgba(130,244,255,' + (0.95 * df).toFixed(2) + ')' : 'rgba(255,136,170,' + (0.95 * df).toFixed(2) + ')';
+            ctx.lineWidth = 2.0 * df; ctx.stroke();
+          }
+        });
+
+        d.witnesses.forEach((w) => {
+          const isHi = state.highlightedPairId === w.id || (state.hoveredMarker && state.hoveredMarker.id === w.id);
+          const effR = mapWitnessR(w);
+          const dels = w.d === w.u ? [0] : [w.delta, -w.delta];
+          dels.forEach((del) => {
+            const a = effR * Math.cos(del), b = effR * Math.sin(del);
+            const p = project3D(a * u[0] + b * v[0], a * u[1] + b * v[1], a * u[2] + b * v[2], cx, cy, baseScale);
+            drawQueue.push({ z: p.z + 0.02, draw: () => drawWitnessMarker(p.sx, p.sy, w, isHi, pulse, oct.color) });
+            if (collectHits) state.hitTargets.push({ sx: p.sx, sy: p.sy, z: p.z, hitRadius: 10, id: w.id, kind: '2D', witness: w, region: oct.signStr, accent: oct.color });
+          });
+        });
+
+        if (state.showTriples3D && d.triples3D.length > 0) {
+          d.triples3D.forEach((t3) => {
+            const isHi = state.highlightedPairId === t3.id || (state.hoveredMarker && state.hoveredMarker.id === t3.id);
+            const r3 = state.radialScale === 'linear' ? t3.relR3 : Math.max(0.24, Math.min(1.0, 0.24 + 0.76 * Math.pow(t3.relR3, 0.45)));
+            const p = project3D(oct.sx * t3.ux * r3, oct.sy * t3.uy * r3, oct.sz * t3.uz * r3, cx, cy, baseScale);
+            drawQueue.push({ z: p.z + 0.04, draw: () => drawTripleCrystal(p.sx, p.sy, t3, isHi, pulse) });
+            if (collectHits) state.hitTargets.push({ sx: p.sx, sy: p.sy, z: p.z + 0.05, hitRadius: 11, id: t3.id, kind: '3D', triple: t3, region: oct.signStr, accent: '#a78bfa' });
+          });
+        }
+      });
+
+      const op = project3D(0, 0, 0, cx, cy, baseScale);
+      drawQueue.push({ z: op.z + 0.01, draw: () => drawOriginPinch(op.sx, op.sy) });
+      drawQueue.sort((a, b) => a.z - b.z);
+      ctx.save(); ctx.globalAlpha = alpha;
+      for (let i = 0; i < drawQueue.length; i++) drawQueue[i].draw();
+      ctx.restore();
+    }
+
+    function renderLegendreShell() {
+      const sh = state.shellData;
+      if (!sh) return;
+      const cx = canvasW * 0.5, cy = canvasH * 0.5;
+      const R = Math.min(canvasW, canvasH) * 0.39 * state.zoom;
+      const logM = Math.log(Math.max(2, sh.M));
+
+      ctx.save();
+      [QUADRANTS[0], QUADRANTS[2]].forEach((q) => {
+        ctx.beginPath();
+        LOBE_CURVE_2D.forEach((p, i) => {
+          const px = cx + q.sx * p.x * R, py = cy - q.sy * p.y * R;
+          if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        });
+        ctx.closePath();
+        ctx.fillStyle = 'rgba(56,232,255,0.04)'; ctx.fill();
+        ctx.strokeStyle = 'rgba(56,232,255,0.35)'; ctx.lineWidth = 1.6; ctx.stroke();
+      });
+
+      const q90R = (sh.q90 > 1 ? 0.14 + 0.86 * (Math.log(sh.q90) / logM) : 0.14) * R;
+      ctx.setLineDash([6, 4]); ctx.strokeStyle = '#ff5e8a'; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.arc(cx, cy, q90R, 0, Math.PI * 2); ctx.stroke();
+      ctx.setLineDash([]); ctx.fillStyle = '#ff5e8a'; ctx.font = '700 10.5px monospace'; ctx.textAlign = 'left';
+      ctx.fillText('q₉₀ = ' + sh.q90 + ' (90th pct LPF)', cx + q90R * 0.707 + 8, cy - q90R * 0.707);
+
+      const cbrtU = Math.cbrt(Number(sh.U));
+      const cbrtR = (0.14 + 0.86 * (Math.log(cbrtU) / logM)) * R;
+      ctx.setLineDash([3, 4]); ctx.strokeStyle = '#a78bfa'; ctx.lineWidth = 1.3;
+      ctx.beginPath(); ctx.arc(cx, cy, cbrtR, 0, Math.PI * 2); ctx.stroke();
+      ctx.setLineDash([]); ctx.fillStyle = '#a78bfa';
+      ctx.fillText('U¹ᐟ³ ≈ ' + cbrtU.toFixed(1), cx + cbrtR * 0.707 + 8, cy + cbrtR * 0.707);
+
+      const spColor = { P1: '#34d399', P2_mix: '#f5b942', P3_mix: '#38e8ff', P3_sm: '#a78bfa', P4_mix: '#fb923c', P4_sm: '#c084fc', P5p: '#64748b' };
+      const qSpan = 2 * sh.M;
+      sh.points.forEach((pt) => {
+        const offset = Number(pt.m - sh.L) / qSpan;
+        const ang = (Math.PI / 14) + offset * (Math.PI / 2 - Math.PI / 7);
+        const radFrac = pt.sp === 'P1' ? 0.995 : (0.14 + 0.86 * (Math.log(Math.max(2, pt.lpf)) / logM));
+        const r = radFrac * R;
+        const sx = cx + r * Math.cos(ang), sy = cy - r * Math.sin(ang);
+        const isStrict = pt.om >= 3 && pt.lpf > sh.q90;
+        ctx.fillStyle = isStrict ? '#ff5e8a' : (spColor[pt.sp] || '#95aad0');
+        ctx.beginPath(); ctx.arc(sx, sy, isStrict ? 5.2 : pt.sp === 'P1' ? 2.8 : 2.2, 0, Math.PI * 2); ctx.fill();
+        if (isStrict) { ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.4; ctx.stroke(); }
+        if (isStrict || pt.sp === 'P1') state.hitTargets.push({ sx, sy, hitRadius: isStrict ? 10 : 6, id: pt.m.toString(), kind: 'shell', shellPt: pt, isStrict });
+      });
+
+      drawOriginPinch(cx, cy);
+      ctx.restore();
+    }
+
+    function renderGoldbachOMC() {
+      const gb = state.gbData;
+      if (!gb) return;
+      const cx = canvasW * 0.5, cy = canvasH * 0.5;
+      const R = Math.min(canvasW, canvasH) * 0.39 * state.zoom;
+
+      ctx.save();
+      ctx.strokeStyle = 'rgba(56,232,255,0.3)'; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(cx, cy - R * 1.08); ctx.lineTo(cx, cy + R * 1.08); ctx.stroke();
+
+      ctx.fillStyle = 'rgba(149,170,208,0.85)'; ctx.font = '700 11px monospace'; ctx.textAlign = 'center';
+      ctx.fillText('P_low (s ≤ E/2)', cx - R * 0.62, cy - R * 0.94);
+      ctx.fillText('P_up (p = E − s ≥ E/2)', cx + R * 0.62, cy - R * 0.94);
+      ctx.fillStyle = '#34d399';
+      ctx.fillText('Pure PA-PA Mirror Arcs · W(' + gb.E.toLocaleString() + ') = ' + gb.WE.toLocaleString() + ' (W⁺=' + gb.W_plus.toLocaleString() + ' / W⁻=' + gb.W_minus.toLocaleString() + ')', cx, cy + R * 1.08);
+
+      const stride = Math.max(1, Math.floor(gb.pairs.length / 420));
+      for (let i = 0; i < gb.pairs.length; i += stride) {
+        const pr = gb.pairs[i];
+        const frac = pr.x / (gb.E / 2);
+        const angL = Math.PI - frac * (Math.PI * 0.85) + 0.08;
+        const angR = frac * (Math.PI * 0.85) - 0.08;
+        const x1 = cx + R * Math.cos(angL), y1 = cy - R * Math.sin(angL);
+        const x2 = cx + R * Math.cos(angR), y2 = cy - R * Math.sin(angR);
+
+        ctx.strokeStyle = pr.chi4 > 0 ? 'rgba(56, 232, 255, 0.36)' : 'rgba(255, 94, 138, 0.36)';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.moveTo(x1, y1); ctx.quadraticCurveTo(cx, cy, x2, y2); ctx.stroke();
+        ctx.fillStyle = pr.chi4 > 0 ? '#38e8ff' : '#ff5e8a';
+        ctx.beginPath(); ctx.arc(x1, y1, 2.5, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(x2, y2, 2.5, 0, Math.PI * 2); ctx.fill();
+        state.hitTargets.push({ sx: x1, sy: y1, hitRadius: 7, id: pr.x + '+' + pr.y, kind: 'gb', pair: pr });
+      }
+      drawOriginPinch(cx, cy);
+      ctx.restore();
+    }
+
+    /* =========================================================================
+       11. UI SYNCHRONIZATION
+       ========================================================================= */
+    function populatePresets() {
+      const list = (COMP && COMP.landmarks) ? COMP.landmarks : [
+        { n: '35', tag: 'P-2', cat: 'core', note: '5·7 semiprime' },
+        { n: '36', tag: 'Sq Apex', cat: 'core', note: '6² square apex' },
+        { n: '37', tag: 'Prime Void', cat: 'core', note: 'Prime void' },
+        { n: '105', tag: 'P-3 (3D)', cat: 'core', note: '3·5·7 3D triple' },
+        { n: '343', tag: 'Cube 7³', cat: 'guard', note: '7³ cube apex' },
+        { n: '720', tag: '6! Anchor', cat: 'flog', note: '6! factorial anchor' },
+        { n: '518400', tag: '(6!)² SqF', cat: 'saito', note: '518,400 squarorial-factorial' },
+        { n: '12702922231', tag: 'v17 W=6 #1', cat: 'saito', note: '2297·2311·2393' }
+      ];
+      dom.presetsGrid.innerHTML = '';
+      list.forEach((item) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'preset-btn ' + (item.cat || '');
+        b.dataset.n = item.n;
+        b.title = item.note;
+        const shortN = item.n.length > 7 ? item.n.slice(0, 3) + '…' + item.n.slice(-2) : item.n;
+        b.innerHTML = '<span class="preset-num">' + shortN + '</span><span class="preset-tag">' + item.tag + '</span>';
+        dom.presetsGrid.appendChild(b);
+      });
+    }
+
+    function updateHUD() {
+      const assetText = HAS_COMPANION ? '78,498 Primes (≤10⁶)' : 'Standalone Sieve (≤250k)';
+      dom.hudAssetPill.textContent = assetText;
+      $('navAssetMeta').textContent = assetText;
+      const scName = state.radialScale === 'linear' ? 'Linear' : state.radialScale === 'log' ? 'Log-Radial' : 'F_log Rung';
+      dom.hudScalePill.textContent = 'Scale: ' + scName;
+
+      if (state.workspace === 'single') {
+        const is8 = state.mode === '8O';
+        dom.hudModeTitle.textContent = is8 ? '8-Octant 3D V4 Lemniscate + 3D Triples' : '4-Quadrant (!0 Planar) Lemniscate Spine';
+        dom.hudModePill.textContent = is8 ? 'inv3D · 10¹⁸ BigInt' : 'Planar !0 · Morph';
+        dom.hudFormula.textContent = 'inv3D(R²,x,y,z) = R²(x,y,z)/(x²+y²+z²) · λ = r²/r_apex² = 2du/(d²+u²) · du/(d+u)² = (1−t²)/4';
+        dom.hudLegend.innerHTML =
+          '<span class="legend-item"><span class="legend-swatch" style="background:#38e8ff"></span>Even V4 / LPF</span>' +
+          '<span class="legend-item"><span class="legend-swatch" style="background:#ff5e8a"></span>Odd V4 / Sq·Cube Apex</span>' +
+          '<span class="legend-item"><span class="legend-swatch" style="background:#a78bfa"></span>3D a·b·c Triple / F_log</span>' +
+          '<span class="legend-item"><span class="legend-swatch" style="background:#34d399"></span>Prime Void</span>';
+      } else if (state.workspace === 'shell') {
+        dom.hudModeTitle.textContent = 'Legendre Shell (M², M² + 2M] — 9-Species & #169 Cofactor Horizon';
+        dom.hudModePill.textContent = 'M = ' + state.shellM.toLocaleString() + ' · W = ' + state.shellW;
+        dom.hudFormula.textContent = 'Square Cutoff q ≤ M · Radial = log(LPF)/log(M) · Cofactor bank p ≤ min(q−1, ⌊√⌊U/q⌋⌋)';
+        dom.hudLegend.innerHTML =
+          '<span class="legend-item"><span class="legend-swatch" style="background:#34d399"></span>P1 Prime</span>' +
+          '<span class="legend-item"><span class="legend-swatch" style="background:#f5b942"></span>P2_mix</span>' +
+          '<span class="legend-item"><span class="legend-swatch" style="background:#38e8ff"></span>P3_mix</span>' +
+          '<span class="legend-item"><span class="legend-swatch" style="background:#a78bfa"></span>P3_sm</span>' +
+          '<span class="legend-item"><span class="legend-swatch" style="background:#ff5e8a"></span>Strict >q₉₀ Exception</span>';
+      } else {
+        dom.hudModeTitle.textContent = 'Goldbach OMC Mirror — Pure PA-PA, LPF #067 & Cayley–Lambert';
+        dom.hudModePill.textContent = 'E = ' + state.gbE.toLocaleString();
+        dom.hudFormula.textContent = '|P_low| = W(E) + ∑|H_q^LPF| · W(E) = |P_low| + |P_up| − |W_win| + |CC| · gcd(E², sp) = g²';
+        dom.hudLegend.innerHTML =
+          '<span class="legend-item"><span class="legend-swatch" style="background:#38e8ff"></span>W⁺ (s ≡ 1 mod 4)</span>' +
+          '<span class="legend-item"><span class="legend-swatch" style="background:#ff5e8a"></span>W⁻ (s ≡ 3 mod 4)</span>';
+      }
+    }
+
+    function updateSingleInspector() {
+      const d = state.data;
+      if (!d) return;
+      if (document.activeElement !== $('nInput')) $('nInput').value = d.N.toString();
+
+      let matchedNote = '';
+      dom.presetsGrid.querySelectorAll('.preset-btn').forEach((b) => {
+        const hit = b.dataset.n === d.N.toString();
+        b.classList.toggle('active', hit);
+        if (hit) matchedNote = b.title;
+      });
+      if (matchedNote) { dom.landmarkNote.textContent = matchedNote; dom.landmarkNote.classList.remove('hidden'); }
+      else dom.landmarkNote.classList.add('hidden');
+
+      const sb = $('statusBadge');
+      sb.classList.remove('prime', 'composite', 'square', 'triple');
+      if (d.isPrime) { sb.classList.add('prime'); $('statusText').textContent = 'PRIME — NO PROPER 2D OR 3D DIVISOR WITNESSES'; }
+      else if (d.hasCubeApex) { sb.classList.add('triple'); $('statusText').textContent = 'CUBE APEX C³ — ' + d.triples3D.length + ' 3D TRIPLES SHOWN'; }
+      else if (d.hasSquareApex) { sb.classList.add('square'); $('statusText').textContent = 'SQ APEX — ' + d.properCount + ' PROPER 2D · ' + d.triples3D.length + ' 3D SHOWN'; }
+      else if (d.triples3D.length > 0) { sb.classList.add('triple'); $('statusText').textContent = '3D COMPOSITE — ' + d.properCount + ' PROPER 2D · ' + d.triples3D.length + ' 3D SHOWN'; }
+      else { sb.classList.add('composite'); $('statusText').textContent = 'Ω=2 — SEMIPRIME OR PRIME SQUARE (3D EMPTY)'; }
+      $('statusRail').textContent = 'R' + d.mod12;
+
+      $('factorSummary').textContent = d.factorStr;
+      $('speciesLabel').textContent = d.fine + ' · ' + d.indexed; $('speciesLabel').title = 'Coarse shape: ' + d.species;
+      $('rscR').textContent = d.R.toString();
+      $('rscS').textContent = d.S.toString();
+      $('rscC').textContent = d.C.toString();
+      $('rscLpfGpf').textContent = 'LPF=' + d.lpf + ' · GPF=' + d.gpf + ' · Ω=' + d.omega + ' (λ=' + (d.parity > 0 ? '+1' : '−1') + ')';
+      $('rscGauss').textContent = d.gaussText;
+
+      $('flogCoordBadge').textContent = 'Flog* = ' + d.flog.flogStar.toFixed(4);
+      $('valFlogK').textContent = String(d.flog.m);
+      $('valPlogM').textContent = String(d.flog.pm);
+      $('valKFlog0').textContent = String(d.flog.kFlog0);
+      $('valKFlog5').textContent = d.flog.kFlog5 + '/32';
+      $('valFlogBracket').textContent = d.flog.m + '! ≤ N < ' + (d.flog.m + 1) + '!';
+      $('valFlogMantissa').textContent = fmtFrac(d.flog.mantissaFrac) + ' (τ=' + d.flog.tau.toFixed(4) + ')';
+      $('valPlogBracket').textContent = d.flog.pNameLo + ' ≤ N < ' + d.flog.pNameHi + ' · 4W=' + fmtBig(d.flog.fourW);
+      $('valAlock').textContent = 'A_lock(' + d.flog.H + ',' + d.flog.H + ') = ' + fmtBig(d.flog.aLock) + ' (' + d.flog.aLock.toString(2).length + 'b)';
+
+      $('valRTriv2').textContent = fmtFrac(d.rTriv2);
+      $('valRApex2').textContent = fmtFrac(d.rApex2);
+      $('valRatioDec').textContent = d.relRTriv < 1e-4 ? d.relRTriv.toExponential(4) : d.relRTriv.toFixed(6);
+      $('valCubeApex').textContent = d.cubeApexR2 < 0.01 ? d.cubeApexR2.toExponential(4) : d.cubeApexR2.toFixed(4);
+
+      renderWitnessList();
+      drawMonoBar();
+      drawFlogRuler();
+    }
+
+    function renderWitnessList() {
+      const d = state.data;
+      if (!d) return;
+      dom.witnessList.innerHTML = '';
+      const frag = document.createDocumentFragment();
+      if (state.witnessTab === '2D') {
+        dom.witnessCountMeta.textContent = d.witnesses.length + ' / ' + (d.properCount+1) + ' pairs shown (' + d.properCount + ' proper total)';
+        d.witnesses.forEach((w) => {
+          const row = document.createElement('div');
+          row.className = 'witness-row';
+          const tagCls = w.type === 'trivial' ? 'tag-trivial' : w.type === 'apex' ? 'tag-apex' : w.isLpf ? 'tag-lpf' : 'tag-proper';
+          const tagTxt = w.type === 'trivial' ? 'TRIVIAL' : w.type === 'apex' ? 'SQ APEX' : w.isLpf ? 'LPF ★' : 'WITNESS';
+          row.innerHTML =
+            '<div class="witness-pair"><span>(' + w.d + ', ' + w.u + ')</span><span class="witness-tag ' + tagCls + '">' + tagTxt + '</span></div>' +
+            '<div style="text-align:right;font-family:var(--font-mono);font-size:10.5px;color:var(--cyan);">approx. r/r_a=' + (w.relR < 1e-3 ? w.relR.toExponential(2) : w.relR.toFixed(4)) + '</div>' +
+            '<div class="witness-meta"><span>λ=' + fmtFrac(w.ratio2Frac) + ' · t=' + w.clT.toFixed(3) + '</span><span>g=' + w.gDU + ' · Flog*(d)=' + flogStarBig(w.d).toFixed(2) + '</span></div>';
+          row.addEventListener('mouseenter', () => { state.highlightedPairId = w.id; });
+          row.addEventListener('mouseleave', () => { if (state.highlightedPairId === w.id) state.highlightedPairId = null; });
+          frag.appendChild(row);
+        });
+      } else {
+        dom.witnessCountMeta.textContent = d.triples3D.length + ' 3D triples shown (display limit 180; a·b·c=N)';
+        if (d.triples3D.length === 0) {
+          const empty = document.createElement('div');
+          empty.style.cssText = 'padding:12px;text-align:center;color:var(--emerald);font-family:var(--font-mono);font-size:11px;';
+          empty.textContent = d.isPrime ? 'PRIME: 3D Octant Interior EMPTY (Ω = 1)' : 'Ω=2: 3D Octant Interior EMPTY (includes prime squares)';
+          frag.appendChild(empty);
+        } else {
+          d.triples3D.forEach((t3) => {
+            const row = document.createElement('div');
+            row.className = 'witness-row';
+            const tagCls = t3.isCube ? 'tag-apex' : 'tag-triple';
+            const tagTxt = t3.isCube ? 'CUBE APEX' : '3D TRIPLE';
+            row.innerHTML =
+              '<div class="witness-pair"><span>(' + t3.a + ',' + t3.b + ',' + t3.c + ')</span><span class="witness-tag ' + tagCls + '">' + tagTxt + '</span></div>' +
+              '<div style="text-align:right;font-family:var(--font-mono);font-size:10.5px;color:var(--violet);">approx. r₃/r_c=' + t3.relR3.toFixed(4) + '</div>' +
+              '<div class="witness-meta"><span>r²=' + fmtFrac(t3.r2Frac) + '</span><span>Flog*(a)=' + t3.flogA.toFixed(2) + '</span></div>';
+            row.addEventListener('mouseenter', () => { state.highlightedPairId = t3.id; });
+            row.addEventListener('mouseleave', () => { if (state.highlightedPairId === t3.id) state.highlightedPairId = null; });
+            frag.appendChild(row);
+          });
+        }
+      }
+      dom.witnessList.appendChild(frag);
+    }
+
+    function updateShellInspector() {
+      const sh = state.shellData;
+      if (!sh) return;
+      $('shellSpanBadge').textContent = '2M = ' + (2 * sh.M).toLocaleString();
+      $('shellTimeBadge').textContent = sh.elapsedMs + ' ms';
+      $('shP1').textContent = sh.counts.P1.toLocaleString();
+      $('shP2').textContent = sh.counts.P2_mix.toLocaleString();
+      $('shP3').textContent = (sh.counts.P3_mix + sh.counts.P3_sm + sh.counts.P4_mix + sh.counts.P4_sm + sh.counts.P5p).toLocaleString();
+
+      const tot = Math.max(1, sh.counts.total);
+      const segs = [
+        ['P1', sh.counts.P1, '#34d399'],
+        ['P2_mix', sh.counts.P2_mix, '#f5b942'],
+        ['P3_mix', sh.counts.P3_mix, '#38e8ff'],
+        ['P3_sm', sh.counts.P3_sm, '#a78bfa'],
+        ['P4+', sh.counts.P4_mix + sh.counts.P4_sm + sh.counts.P5p, '#fb923c']
+      ];
+      $('shellSpeciesBar').innerHTML = segs.map(([k, v, c]) =>
+        '<div title="' + k + ': ' + v + ' (' + ((100 * v) / tot).toFixed(1) + '%)" style="width:' + ((100 * v) / tot).toFixed(2) + '%;background:' + c + ';"></div>'
+      ).join('');
+
+      $('shellStatsList').innerHTML =
+        '<div class="kv-row"><span class="kv-key">Shell (M², M²+2M] &amp; Pronic T</span><span class="kv-val">(' + fmtBig(sh.L) + ', ' + fmtBig(sh.U) + '] · T=' + fmtBig(sh.pronicT) + '</span></div>' +
+        '<div class="kv-row"><span class="kv-key">Admissible (gcd(m,' + sh.W + ')=1)</span><span class="kv-val">' + sh.counts.total.toLocaleString() + ' slots · ' + sh.counts.comps.toLocaleString() + ' comps</span></div>' +
+        '<div class="kv-row"><span class="kv-key">q₉₀ &amp; Cube Margin (q₉₀³−U)</span><span class="kv-val" style="color:' + (sh.cubeMargin > 0n ? '#34d399' : '#ff5e8a') + ';">q₉₀=' + sh.q90 + ' · ' + (sh.cubeMargin > 0n ? '+' : '') + fmtBig(sh.cubeMargin) + '</span></div>' +
+        '<div class="kv-row"><span class="kv-key">#169 Cofactor Bank Contraction</span><span class="kv-val" style="color:var(--cyan);">' + sh.origChecks.toLocaleString() + ' → ' + sh.contractedChecks.toLocaleString() + ' (' + sh.contractionRatio.toFixed(2) + '×)</span></div>' +
+        '<div class="kv-row"><span class="kv-key">Strict >q₉₀ (Ω ≥ 3) Exceptions</span><span class="kv-val" style="color:' + (sh.strictExceptions.length ? '#ff5e8a' : '#34d399') + ';">' + sh.strictExceptions.length + ' exceptions</span></div>';
+
+      const listEl = $('shellNotableList');
+      listEl.innerHTML = '';
+      const notables = [
+        ...sh.strictExceptions.slice(0, 20).map((e) => ({ m: e.m, tag: 'STRICT >q₉₀', cls: 'tag-apex', info: 'LPF=' + e.lpf + ' · ' + e.sp })),
+        ...sh.cubes.slice(0, 5).map((c) => ({ m: c.m, tag: 'CUBE ' + c.p + '³', cls: 'tag-triple', info: 'Exact prime cube' })),
+        ...sh.points.filter((p) => p.sp === 'P1').slice(0, 15).map((p) => ({ m: p.m, tag: 'P1 PRIME', cls: 'tag-lpf', info: 'Outer-lobe void' }))
+      ];
+      $('shellListMeta').textContent = notables.length + ' shown';
+      notables.forEach((it) => {
+        const row = document.createElement('div');
+        row.className = 'witness-row';
+        row.innerHTML = '<div class="witness-pair"><span>' + fmtBig(it.m) + '</span><span class="witness-tag ' + it.cls + '">' + it.tag + '</span></div>' +
+          '<div style="text-align:right;font-family:var(--font-mono);font-size:10px;color:var(--text-secondary);">' + it.info + '</div>';
+        row.addEventListener('click', () => { setTargetN(it.m); switchWorkspace('single'); });
+        listEl.appendChild(row);
+      });
+    }
+
+    function updateGoldbachInspector() {
+      const gb = state.gbData;
+      if (!gb) return;
+      $('gbMod12Badge').textContent = 'E' + String(gb.mod12).padStart(2, '0') + ' · ' + gb.groupName;
+      $('gbCheckBadge').textContent = (gb.law1 && gb.law2 && gb.lpfExact) ? '2 LAWS + LPF SUM ✓' : 'ERR';
+      $('gbOpenShearBtn').href = 'shear-clock.html?E=' + gb.E + '&mode=mur&owner=lpf';
+      $('gbWwin').textContent = gb.W_win.toLocaleString();
+      $('gbPlow').textContent = gb.P_low.toLocaleString();
+      $('gbPup').textContent = gb.P_up.toLocaleString();
+      $('gbAmiss').textContent = gb.A_miss.toLocaleString();
+      $('gbCC').textContent = gb.CC.toLocaleString();
+      $('gbWE').textContent = gb.WE.toLocaleString();
+
+      const rankTxt = gb.gramRanks.map((g) => 'p=' + g.p + ':≤' + g.maxRank).join(' · ');
+      $('gbChiralList').innerHTML =
+        '<div class="kv-row"><span class="kv-key">Conservation Law 1</span><span class="kv-val">' + gb.P_low.toLocaleString() + ' = ' + gb.WE.toLocaleString() + ' + ' + gb.A_miss.toLocaleString() + ' ✓</span></div>' +
+        '<div class="kv-row"><span class="kv-key">Conservation Law 2</span><span class="kv-val">' + gb.WE.toLocaleString() + ' = ' + gb.P_low.toLocaleString() + '+' + gb.P_up.toLocaleString() + '−' + gb.W_win.toLocaleString() + '+' + gb.CC.toLocaleString() + ' ✓</span></div>' +
+        '<div class="kv-row"><span class="kv-key">Chiral Mod-4 Split W⁺ / W⁻</span><span class="kv-val"><span style="color:#38e8ff;">W⁺=' + gb.W_plus.toLocaleString() + '</span> · <span style="color:#ff5e8a;">W⁻=' + gb.W_minus.toLocaleString() + '</span></span></div>' +
+        '<div class="kv-row"><span class="kv-key">#169 Mirrored Gram rank ≤ v+2</span><span class="kv-val" style="color:var(--violet);">' + rankTxt + '</span></div>';
+
+      $('gbLpfSumBadge').textContent = '∑|H_q|=' + gb.ownerSum.toLocaleString() + (gb.lpfExact ? ' = |A_miss| ✓' : ' ERR');
+      $('gbOwnerChips').innerHTML = gb.ownerEntries.slice(0, 14).map(([q, cnt]) =>
+        '<span class="owner-chip">q=' + q + ': <strong>' + cnt.toLocaleString() + '</strong></span>'
+      ).join('') + (gb.ownerEntries.length > 14 ? '<span class="owner-chip">+' + (gb.ownerEntries.length - 14) + ' owners</span>' : '');
+
+      const listEl = $('gbPairsList');
+      listEl.innerHTML = '';
+      $('gbPairsMeta').textContent = gb.WE.toLocaleString() + ' PA-PA pairs (first 60)';
+      gb.pairs.slice(0, 60).forEach((pr) => {
+        const row = document.createElement('div');
+        row.className = 'witness-row';
+        row.innerHTML =
+          '<div class="witness-pair"><span>' + pr.x.toLocaleString() + ' + ' + pr.y.toLocaleString() + '</span><span class="witness-tag ' + (pr.chi4 > 0 ? 'tag-lpf' : 'tag-apex') + '">' + (pr.chi4 > 0 ? 'χ₄=+1' : 'χ₄=−1') + '</span></div>' +
+          '<div style="text-align:right;font-family:var(--font-mono);font-size:10px;color:var(--emerald);">PA-PA</div>' +
+          '<div class="witness-meta"><span>t=' + pr.tVal.toFixed(4) + ' · λ=' + pr.lamVal.toFixed(4) + '</span><span>gcd(E²,sp)=' + (pr.g * pr.g) + '</span></div>';
+        row.addEventListener('click', () => { setTargetN(BigInt(pr.y)); switchWorkspace('single'); });
+        listEl.appendChild(row);
+      });
+    }
+
+    function setTargetN(nextN) {
+      let nb;
+      try { nb = typeof nextN === 'bigint' ? nextN : BigInt(String(nextN).replace(/[^0-9]/g, '') || '2'); }
+      catch (_) { nb = 2n; }
+      if (nb < 2n) nb = 2n;
+      if (nb > 1000000000000000000n) nb = 1000000000000000000n;
+      let nextData;
+      try { nextData = analyzeTarget(nb, state.R2); }
+      catch (err) { $("factorError").textContent = "N="+nb+": "+err.message+" Previous verified target retained."; $("nInput").value = state.N.toString(); return; }
+      $("factorError").textContent = "";
+      state.N = nb;
+      state.hoveredMarker = null; state.highlightedPairId = null;
+      state.data = nextData;
+      updateSingleInspector();
+      hideTooltip();
+    }
+
+    function setShell(M, W) {
+      state.shellM = Math.max(4, Math.min(Math.min(250000, PRIME_LIMIT), Math.floor(M)));
+      state.shellW = W;
+      $('shellMInput').value = String(state.shellM);
+      ['wheelW1', 'wheelW2', 'wheelW6', 'wheelW30'].forEach((id) => $(id).classList.toggle('active', Number($(id).dataset.w) === W));
+      state.shellData = computeLegendreShell(state.shellM, state.shellW);
+      updateShellInspector();
+      updateHUD();
+    }
+
+    function setGoldbach(E) {
+      let ev = Math.max(12, Math.min(PRIME_LIMIT, Math.floor(E)));
+      if (ev % 2 === 1) ev += 1;
+      state.gbE = ev;
+      $('gbEInput').value = String(ev);
+      state.gbData = computeGoldbachOMC(ev);
+      updateGoldbachInspector();
+      updateHUD();
+    }
+
+    function switchWorkspace(ws) {
+      state.workspace = ws;
+      $('wsSingle').classList.toggle('active', ws === 'single');
+      $('wsShell').classList.toggle('active', ws === 'shell');
+      $('wsGoldbach').classList.toggle('active', ws === 'goldbach');
+      dom.panelSingle.classList.toggle('hidden', ws !== 'single');
+      dom.panelShell.classList.toggle('hidden', ws !== 'shell');
+      dom.panelGoldbach.classList.toggle('hidden', ws !== 'goldbach');
+      if (ws === 'shell' && !state.shellData) setShell(state.shellM, state.shellW);
+      if (ws === 'goldbach' && !state.gbData) setGoldbach(state.gbE);
+      hideTooltip();
+      updateHUD();
+      resizeAll();
+    }
+
+    function showTooltip(hit, x, y) {
+      let html = '';
+      if (hit.kind === '2D') {
+        const w = hit.witness;
+        html = '<div class="tt-head"><span class="tt-pair">2D (' + w.d + ', ' + w.u + ')</span><span class="tt-badge" style="background:rgba(56,232,255,0.16);color:#38e8ff;">' + w.type + '</span></div>' +
+          '<div class="tt-grid">' +
+          '<span class="tt-k">Region</span><span class="tt-v">' + hit.region + '</span>' +
+          '<span class="tt-k">r² (R²=' + state.R2 + ')</span><span class="tt-v">' + fmtFrac(w.r2Frac) + '</span>' +
+          '<span class="tt-k">λ = r²/r_apex²</span><span class="tt-v">' + fmtFrac(w.ratio2Frac) + '</span>' +
+          '<span class="tt-k">Cayley du/(d+u)²</span><span class="tt-v">' + fmtFrac(w.clRatio) + ' (t=' + w.clT.toFixed(4) + ')</span>' +
+          '<span class="tt-k">gcd((d+u)², N)</span><span class="tt-v">' + (w.gDU * w.gDU).toString() + ' (= g²)</span>' +
+          '<span class="tt-k">Gap (d²−1)(u²−1)</span><span class="tt-v">' + fmtBig(w.gapInt) + '</span>' +
+          '</div>';
+      } else if (hit.kind === '3D') {
+        const t = hit.triple;
+        html = '<div class="tt-head"><span class="tt-pair">3D (' + t.a + ', ' + t.b + ', ' + t.c + ')</span><span class="tt-badge" style="background:rgba(167,139,250,0.2);color:#a78bfa;">' + (t.isCube ? 'CUBE APEX' : 'TRIPLE') + '</span></div>' +
+          '<div class="tt-grid">' +
+          '<span class="tt-k">Octant</span><span class="tt-v">' + hit.region + '</span>' +
+          '<span class="tt-k">inv3D r²</span><span class="tt-v">' + fmtFrac(t.r2Frac) + '</span>' +
+          '<span class="tt-k">r₃ / r_cube</span><span class="tt-v">' + t.relR3.toFixed(5) + '</span>' +
+          '<span class="tt-k">Flog*(a)</span><span class="tt-v">' + t.flogA.toFixed(4) + '</span>' +
+          '</div>';
+      } else if (hit.kind === 'shell') {
+        const pt = hit.shellPt;
+        html = '<div class="tt-head"><span class="tt-pair">m = ' + fmtBig(pt.m) + '</span><span class="tt-badge" style="background:rgba(52,211,153,0.16);color:#34d399;">' + pt.sp + '</span></div>' +
+          '<div class="tt-grid">' +
+          '<span class="tt-k">LPF / Ω</span><span class="tt-v">' + (pt.lpf || 'PRIME') + ' / Ω=' + pt.om + '</span>' +
+          '<span class="tt-k">Action</span><span class="tt-v" style="color:#38e8ff;">Click to inspect in 3D</span>' +
+          '</div>';
+      } else if (hit.kind === 'gb') {
+        const pr = hit.pair;
+        const prod = BigInt(pr.x) * BigInt(pr.y);
+        html = '<div class="tt-head"><span class="tt-pair">' + pr.x.toLocaleString() + ' + ' + pr.y.toLocaleString() + '</span><span class="tt-badge" style="background:rgba(52,211,153,0.18);color:#34d399;">PA-PA</span></div>' +
+          '<div class="tt-grid">' +
+          '<span class="tt-k">Chiral χ₄(s)</span><span class="tt-v">' + (pr.chi4 > 0 ? '+1 (1 mod 4)' : '−1 (3 mod 4)') + '</span>' +
+          '<span class="tt-k">Cayley t / λ</span><span class="tt-v">t=' + pr.tVal.toFixed(4) + ' · λ=' + pr.lamVal.toFixed(4) + '</span>' +
+          '<span class="tt-k">W = s·p</span><span class="tt-v">' + fmtBig(prod) + '</span>' +
+          '<span class="tt-k">gcd(E², W)</span><span class="tt-v">' + (pr.g * pr.g) + ' (= g²)</span>' +
+          '</div>';
+      }
+      dom.tooltip.innerHTML = html;
+      dom.tooltip.classList.add('visible');
+      const tw = dom.tooltip.offsetWidth || 260, th = dom.tooltip.offsetHeight || 130;
+      let left = x + 15, top = y - th * 0.45;
+      if (left + tw > canvasW - 10) left = x - tw - 15;
+      if (top + th > canvasH - 10) top = canvasH - th - 10;
+      dom.tooltip.style.left = Math.max(10, left) + 'px';
+      dom.tooltip.style.top = Math.max(10, top) + 'px';
+    }
+    function hideTooltip() { dom.tooltip.classList.remove('visible'); }
+
+    /* =========================================================================
+       12. ANIMATION LOOP, EVENTS & URL QUERY PARAMS
+       ========================================================================= */
+    function renderLoop(ts) {
+      if (!state.lastTime) state.lastTime = ts;
+      const dt = Math.min(0.05, (ts - state.lastTime) / 1000);
+      state.lastTime = ts;
+      state.pulsePhase += dt;
+
+      const bd = state.targetBlend - state.modeBlend;
+      state.modeBlend = Math.abs(bd) > 0.002 ? state.modeBlend + bd * Math.min(1, dt * 8.5) : state.targetBlend;
+      if (state.workspace === 'single' && state.mode === '8O' && state.autoRotate && !state.isDragging && !state.userInteracting) {
+        state.targetYaw += dt * 0.22;
+      }
+      state.yaw += (state.targetYaw - state.yaw) * Math.min(1, dt * 12);
+      state.pitch += (state.targetPitch - state.pitch) * Math.min(1, dt * 12);
+      state.zoom += (state.targetZoom - state.zoom) * Math.min(1, dt * 12);
+
+      ctx.clearRect(0, 0, canvasW, canvasH);
+      state.hitTargets.length = 0;
+
+      if (state.workspace === 'single') {
+        if (1 - state.modeBlend > 0.005) render4Q(1 - state.modeBlend, state.mode === '4Q');
+        if (state.modeBlend > 0.005) render8O(state.modeBlend, state.mode === '8O');
+      } else if (state.workspace === 'shell') {
+        renderLegendreShell();
+      } else {
+        renderGoldbachOMC();
+      }
+      requestAnimationFrame(renderLoop);
+    }
+
+    function bindEvents() {
+      window.addEventListener('resize', resizeAll);
+      $('panelToggleBtn').addEventListener('click', () => { dom.sidePanel.classList.toggle('collapsed'); setTimeout(resizeAll, 220); });
+      $('wsSingle').addEventListener('click', () => switchWorkspace('single'));
+      $('wsShell').addEventListener('click', () => switchWorkspace('shell'));
+      $('wsGoldbach').addEventListener('click', () => switchWorkspace('goldbach'));
+
+      $('tab4Q').addEventListener('click', () => { state.mode = '4Q'; state.targetBlend = 0; $('tab4Q').classList.add('active'); $('tab8O').classList.remove('active'); updateHUD(); });
+      $('tab8O').addEventListener('click', () => { state.mode = '8O'; state.targetBlend = 1; $('tab8O').classList.add('active'); $('tab4Q').classList.remove('active'); updateHUD(); });
+
+      const setScale = (sc) => {
+        state.radialScale = sc;
+        $('scaleLin').classList.toggle('active', sc === 'linear');
+        $('scaleLog').classList.toggle('active', sc === 'log');
+        $('scaleFlog').classList.toggle('active', sc === 'flog');
+        drawMonoBar(); updateHUD();
+      };
+      $('scaleLin').addEventListener('click', () => setScale('linear'));
+      $('scaleLog').addEventListener('click', () => setScale('log'));
+      $('scaleFlog').addEventListener('click', () => setScale('flog'));
+
+      $('wtTab2D').addEventListener('click', () => { state.witnessTab = '2D'; $('wtTab2D').classList.add('active'); $('wtTab3D').classList.remove('active'); renderWitnessList(); });
+      $('wtTab3D').addEventListener('click', () => { state.witnessTab = '3D'; $('wtTab3D').classList.add('active'); $('wtTab2D').classList.remove('active'); renderWitnessList(); });
+
+      $('nInput').addEventListener('change', (e) => setTargetN(e.target.value));
+      $('nInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') setTargetN(e.target.value); });
+      $('prevNBtn').addEventListener('click', () => setTargetN(state.N - 1n));
+      $('nextNBtn').addEventListener('click', () => setTargetN(state.N + 1n));
+      $('prevPrimeBtn').addEventListener('click', () => setTargetN(prevPrimeBig(state.N)));
+      $('nextPrimeBtn').addEventListener('click', () => setTargetN(nextPrimeBig(state.N)));
+
+      $('morphSlider').addEventListener('input', (e) => { state.morphT = Number(e.target.value) / 100; $('morphVal').textContent = state.morphT.toFixed(2); });
+      $('r2Input').addEventListener('change', (e) => {
+        state.R2 = Math.max(1, Math.min(1000000, parseInt(e.target.value, 10) || 120));
+        state.data = analyzeTarget(state.N, state.R2);
+        updateSingleInspector();
+      });
+
+      dom.presetsGrid.addEventListener('click', (e) => {
+        const b = e.target.closest('.preset-btn');
+        if (b && b.dataset.n) setTargetN(b.dataset.n);
+      });
+
+      $('chkEvenV4').addEventListener('change', (e) => { state.showEvenV4 = e.target.checked; });
+      $('chkOddV4').addEventListener('change', (e) => { state.showOddV4 = e.target.checked; });
+      $('chkTriples3D').addEventListener('change', (e) => { state.showTriples3D = e.target.checked; });
+      $('chkHornTorus').addEventListener('change', (e) => { state.showHornTorus = e.target.checked; });
+      $('chkVoidRings').addEventListener('change', (e) => { state.showVoidRings = e.target.checked; });
+      $('chkAutoRotate').addEventListener('change', (e) => { state.autoRotate = e.target.checked; if (e.target.checked) state.userInteracting = false; });
+
+      $('shellMInput').addEventListener('change', (e) => setShell(Number(e.target.value), state.shellW));
+      $('shellPrevBtn').addEventListener('click', () => setShell(state.shellM - 1, state.shellW));
+      $('shellNextBtn').addEventListener('click', () => setShell(state.shellM + 1, state.shellW));
+      ['wheelW1', 'wheelW2', 'wheelW6', 'wheelW30'].forEach((id) => $(id).addEventListener('click', () => setShell(state.shellM, Number($(id).dataset.w))));
+      $('shellPresetsGrid').addEventListener('click', (e) => {
+        const b = e.target.closest('.preset-btn');
+        if (b && b.dataset.m) setShell(Number(b.dataset.m), Number(b.dataset.w));
+      });
+      $('gbEInput').addEventListener('change', (e) => setGoldbach(Number(e.target.value)));
+      $('gbPrevBtn').addEventListener('click', () => setGoldbach(state.gbE - 2));
+      $('gbNextBtn').addEventListener('click', () => setGoldbach(state.gbE + 2));
+      $('gbPresetsGrid').addEventListener('click', (e) => {
+        const b = e.target.closest('.preset-btn');
+        if (b && b.dataset.e) setGoldbach(Number(b.dataset.e));
+      });
+
+      const scrubRuler = (clientX) => {
+        const rect = dom.flogRulerCanvas.getBoundingClientRect();
+        const fs = xToFlog(clientX - rect.left);
+        if (state.workspace !== 'single') switchWorkspace('single');
+        setTargetN(flogStarToBigInt(fs));
+      };
+      dom.flogRulerCanvas.addEventListener('mousedown', (e) => { state.rulerDragging = true; scrubRuler(e.clientX); });
+      window.addEventListener('mousemove', (e) => { if (state.rulerDragging) scrubRuler(e.clientX); });
+      window.addEventListener('mouseup', () => { state.rulerDragging = false; });
+
+      $('resetCamBtn').addEventListener('click', () => { state.targetYaw = 0.62; state.targetPitch = 0.34; state.targetZoom = 1.0; state.userInteracting = false; });
+      $('exportPngBtn').addEventListener('click', () => {
+        const a = document.createElement('a');
+        a.download = 'eft_spine_v3_N' + state.N.toString() + '.png';
+        a.href = dom.canvas.toDataURL('image/png');
+        a.click();
+      });
+      $('exportJsonBtn').addEventListener('click', () => {
+        const d = state.data;
+        const snap = {
+          version: 'EFT-Spine-v3 (site v3.19.0; historical companion data)' ,
+          N: d.N.toString(), R2: d.R2, species: d.species, factorStr: d.factorStr,
+          RSC: { R: d.R.toString(), S: d.S.toString(), C: d.C.toString(), omega: d.omega, parity: d.parity },
+          flog: { m: d.flog.m, flogStar: d.flog.flogStar, mantissa: fmtFrac(d.flog.mantissaFrac), plog: d.flog.pm, fourW: d.flog.fourW.toString(), aLock: d.flog.aLock.toString(), kFlog0: d.flog.kFlog0, kFlog5_over_32: d.flog.kFlog5 },
+          inv3D: { r_triv2: fmtFrac(d.rTriv2), r_apex2: fmtFrac(d.rApex2), relRTriv: d.relRTriv },
+          witnesses2D: d.witnesses.map((w) => ({ d: w.d.toString(), u: w.u.toString(), type: w.type, r2: fmtFrac(w.r2Frac), lambda: fmtFrac(w.ratio2Frac), clRatio: fmtFrac(w.clRatio), clT: w.clT, g: w.gDU.toString(), gap: w.gapInt.toString() })),
+          triples3D: d.triples3D.map((t) => ({ a: t.a.toString(), b: t.b.toString(), c: t.c.toString(), isCube: t.isCube, r2: fmtFrac(t.r2Frac) }))
+        };
+        const a = document.createElement('a');
+        a.download = 'eft_spine_v3_receipt_N' + d.N.toString() + '.json';
+        a.href = URL.createObjectURL(new Blob([JSON.stringify(snap, null, 2)], { type: 'application/json' }));
+        a.click();
+      });
+
+      let downPos = { x: 0, y: 0 };
+      dom.canvas.addEventListener('mousedown', (e) => {
+        state.isDragging = true; state.userInteracting = true;
+        state.dragLastX = e.clientX; state.dragLastY = e.clientY;
+        downPos = { x: e.clientX, y: e.clientY };
+      });
+      window.addEventListener('mousemove', (e) => {
+        if (state.isDragging) {
+          const dx = e.clientX - state.dragLastX, dy = e.clientY - state.dragLastY;
+          state.dragLastX = e.clientX; state.dragLastY = e.clientY;
+          if (state.workspace === 'single' && state.mode === '8O') {
+            state.targetYaw += dx * 0.0085;
+            state.targetPitch = Math.max(-1.45, Math.min(1.45, state.targetPitch + dy * 0.0085));
+          }
+          hideTooltip(); return;
+        }
+        const rect = dom.canvas.getBoundingClientRect();
+        const x = e.clientX - rect.left, y = e.clientY - rect.top;
+        if (x < 0 || y < 0 || x > canvasW || y > canvasH) return;
+        let best = null, bestS = Infinity;
+        for (let i = 0; i < state.hitTargets.length; i++) {
+          const t = state.hitTargets[i];
+          const dist = Math.hypot(x - t.sx, y - t.sy);
+          if (dist <= t.hitRadius) {
+            const sc = dist - (t.z || 0) * 1.5;
+            if (sc < bestS) { bestS = sc; best = t; }
+          }
+        }
+        state.hoveredMarker = best;
+        if (best) { dom.canvas.style.cursor = 'pointer'; showTooltip(best, x, y); }
+        else { dom.canvas.style.cursor = (state.workspace === 'single' && state.mode === '8O') ? 'grab' : 'default'; hideTooltip(); }
+      });
+      window.addEventListener('mouseup', (e) => {
+        if (!state.isDragging) return;
+        state.isDragging = false;
+        if (Math.hypot(e.clientX - downPos.x, e.clientY - downPos.y) < 5 && state.hoveredMarker) {
+          const h = state.hoveredMarker;
+          if (h.kind === 'shell') { setTargetN(h.shellPt.m); switchWorkspace('single'); }
+          else if (h.kind === 'gb') { setTargetN(BigInt(h.pair.y)); switchWorkspace('single'); }
+        }
+      });
+      dom.canvas.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        state.targetZoom = Math.max(0.45, Math.min(3.0, state.targetZoom * (e.deltaY < 0 ? 1.1 : 0.91)));
+      }, { passive: false });
+      dom.canvas.addEventListener('dblclick', () => { state.targetYaw = 0.62; state.targetPitch = 0.34; state.targetZoom = 1.0; });
+
+      window.addEventListener('keydown', (e) => {
+        if (e.target.tagName === 'INPUT') return;
+        if (e.key === 'ArrowRight') { e.preventDefault(); setTargetN(e.shiftKey ? nextPrimeBig(state.N) : state.N + 1n); }
+        else if (e.key === 'ArrowLeft') { e.preventDefault(); setTargetN(e.shiftKey ? prevPrimeBig(state.N) : state.N - 1n); }
+        else if (e.key === ' ') { e.preventDefault(); state.autoRotate = !state.autoRotate; $('chkAutoRotate').checked = state.autoRotate; if (state.autoRotate) state.userInteracting = false; }
+        else if (e.key === '1') setScale('linear');
+        else if (e.key === '2') setScale('log');
+        else if (e.key === '3') setScale('flog');
+      });
+    }
+
+    function applyQueryParams() {
+      const sp = new URLSearchParams(window.location.search);
+      if (sp.has('mode') && sp.get('mode') === '4Q') {
+        state.mode = '4Q'; state.modeBlend = 0; state.targetBlend = 0;
+        $('tab4Q').classList.add('active'); $('tab8O').classList.remove('active');
+      }
+      if (sp.has('n')) setTargetN(sp.get('n'));
+      else setTargetN(36n);
+
+      const ws = sp.get('ws');
+      if (ws === 'shell' || sp.has('shellM')) {
+        const m = Number(sp.get('shellM') || state.shellM);
+        const w = Number(sp.get('shellW') || state.shellW);
+        setShell(m, [1, 2, 6, 30].includes(w) ? w : 6);
+        switchWorkspace('shell');
+      } else if (ws === 'goldbach' || sp.has('gbE')) {
+        const eVal = Number(sp.get('gbE') || state.gbE);
+        setGoldbach(eVal);
+        switchWorkspace('goldbach');
+      }
+    }
+
+    window.onload = function () {
+      populatePresets();
+      bindEvents();
+      applyQueryParams();
+      updateHUD();
+      resizeAll();
+      requestAnimationFrame(renderLoop);
+    };
+  })();
+  </script>
+
+  <script src="assets/audio-player.js" defer></script>
+</body>
+</html>

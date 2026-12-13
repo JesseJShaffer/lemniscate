@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mathematical Drift &amp; The Crystal Cure | ExactFlickerTheorem · Crystal Caverns</title>
+  <meta name="description" content="Field report on AI mathematical drift inside a 100,000-declaration Lean 4 codebase, candid first-person reflections from an LLM, and the 6-Crystal Shelf + 0xFF Tombstone architecture built to cure it.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/site.css">
+  <style>
+    /* Exact lemniscate.shaffer.one Observatory Design System (self-contained for standalone preview + drop-in site compatibility) */
+    :root {
+      --bg-deep: #060a13;
+      --bg-panel: #0c1426;
+      --bg-card: #111b31;
+      --bg-card-hover: #172542;
+      --border: #1d2d4b;
+      --border-bright: #2e4876;
+      --text-primary: #e8f0fe;
+      --text-secondary: #95aad0;
+      --text-muted: #6680ad;
+      --cyan: #38e8ff;
+      --cyan-soft: rgba(56, 232, 255, 0.14);
+      --gold: #f5b942;
+      --gold-soft: rgba(245, 185, 66, 0.15);
+      --coral: #ff5e8a;
+      --coral-soft: rgba(255, 94, 138, 0.15);
+      --emerald: #34d399;
+      --emerald-soft: rgba(52, 211, 153, 0.15);
+      --violet: #a78bfa;
+      --violet-soft: rgba(167, 139, 250, 0.15);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      --font-mono: "JetBrains Mono", "Fira Code", "SFMono-Regular", ui-monospace, Consolas, monospace;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --nav-h: 46px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { background: var(--bg-deep); color: var(--text-primary); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; scroll-behavior: smooth; }
+    body { margin: 0; background: var(--bg-deep); color: var(--text-primary); line-height: 1.62; }
+    a { color: var(--cyan); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code { font-family: var(--font-mono); font-size: 0.9em; color: #dcebff; background: rgba(6, 10, 19, 0.72); padding: 1px 5px; border-radius: 4px; border: 1px solid rgba(46, 72, 118, 0.45); }
+
+    .site-nav { position: sticky; top: 0; z-index: 60; height: var(--nav-h); width: 100%; background: rgba(7, 12, 23, 0.92); border-bottom: 1px solid var(--border); backdrop-filter: blur(12px); display: flex; align-items: center; justify-content: space-between; padding: 0 18px; gap: 14px; }
+    .site-brand { display: inline-flex; align-items: center; gap: 9px; color: var(--text-primary); font-weight: 700; font-size: 13.5px; letter-spacing: 0.01em; white-space: nowrap; text-decoration: none; }
+    .site-brand-sub { font-family: var(--font-mono); font-size: 10px; font-weight: 600; color: var(--violet); background: var(--violet-soft); border: 1px solid rgba(167, 139, 250, 0.32); padding: 1px 6px; border-radius: 999px; }
+    .site-nav-links { display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: none; flex: 1; }
+    .site-nav-link { display: inline-flex; align-items: center; padding: 5px 10px; border-radius: 7px; font-size: 12px; font-weight: 600; color: var(--text-secondary); border: 1px solid transparent; white-space: nowrap; }
+    .site-nav-link:hover { color: var(--text-primary); background: rgba(255,255,255,0.04); text-decoration: none; }
+    .site-nav-link.active { color: var(--cyan); background: var(--cyan-soft); border-color: rgba(56, 232, 255, 0.35); }
+    .site-nav-meta { font-family: var(--font-mono); font-size: 10.5px; color: var(--emerald); white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; }
+    .live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--emerald); box-shadow: 0 0 8px var(--emerald); display: inline-block; }
+
+    .lesson { max-width: 1100px; margin: auto; padding: 36px 24px 64px; }
+    .eyebrow { font: 600 11px var(--font-mono); letter-spacing: 0.11em; color: var(--cyan); text-transform: uppercase; }
+    .lesson h1 { font-size: clamp(30px, 4.8vw, 48px); line-height: 1.12; margin: 12px 0 16px; letter-spacing: -0.03em; }
+    .lesson h2 { font-size: 23px; letter-spacing: -0.015em; margin: 0 0 12px; }
+    .lesson h3 { font-size: 16px; margin: 0 0 8px; color: var(--text-primary); }
+    .lead { font-size: 17.5px; color: var(--text-secondary); max-width: 860px; margin: 0 0 22px; }
+
+    .stat-line { display: flex; gap: 12px; flex-wrap: wrap; margin: 18px 0 24px; }
+    .stat-line > div { flex: 1 1 170px; border: 1px solid var(--border); background: var(--bg-panel); border-radius: 10px; padding: 14px 16px; }
+    .stat-line strong { display: block; font: 700 22px var(--font-mono); color: var(--cyan); margin-bottom: 3px; }
+    .stat-line strong.emerald { color: var(--emerald); }
+    .stat-line strong.gold { color: var(--gold); }
+    .stat-line strong.violet { color: var(--violet); }
+    .stat-line small { color: var(--text-secondary); font-size: 12px; line-height: 1.4; display: block; }
+
+    .lesson-section { margin-top: 28px; padding: 24px 26px; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--bg-panel); }
+    .lesson-section p { max-width: 84ch; margin: 0 0 14px; color: var(--text-primary); }
+    .lesson-section p:last-child { margin-bottom: 0; }
+    .muted { color: var(--text-secondary); }
+
+    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 16px 0; }
+    .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 16px 18px; }
+    .card.coral { border-color: rgba(255, 94, 138, 0.42); background: linear-gradient(180deg, rgba(255,94,138,0.08), var(--bg-card)); }
+    .card.emerald { border-color: rgba(52, 211, 153, 0.42); background: linear-gradient(180deg, rgba(52,211,153,0.08), var(--bg-card)); }
+    .card.violet { border-color: rgba(167, 139, 250, 0.42); background: linear-gradient(180deg, rgba(167,139,250,0.08), var(--bg-card)); }
+    .card.cyan { border-color: rgba(56, 232, 255, 0.36); background: linear-gradient(180deg, rgba(56,232,255,0.06), var(--bg-card)); }
+
+    .pill { display: inline-flex; align-items: center; font-family: var(--font-mono); font-size: 10.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--border-bright); margin-bottom: 8px; }
+    .pill.coral { color: var(--coral); background: var(--coral-soft); border-color: rgba(255, 94, 138, 0.4); }
+    .pill.emerald { color: var(--emerald); background: var(--emerald-soft); border-color: rgba(52, 211, 153, 0.4); }
+    .pill.cyan { color: var(--cyan); background: var(--cyan-soft); border-color: rgba(56, 232, 255, 0.4); }
+    .pill.gold { color: var(--gold); background: var(--gold-soft); border-color: rgba(245, 185, 66, 0.4); }
+    .pill.violet { color: var(--violet); background: var(--violet-soft); border-color: rgba(167, 139, 250, 0.4); }
+
+    blockquote { margin: 18px 0; padding: 14px 18px; border-left: 3px solid var(--violet); background: var(--violet-soft); border-radius: 6px; font-size: 16px; color: var(--text-primary); }
+    blockquote cite { display: block; margin-top: 8px; font-style: normal; font-family: var(--font-mono); font-size: 11.5px; color: var(--violet); }
+
+    .formula { font-family: var(--font-mono); font-size: 13.5px; color: var(--cyan); padding: 12px 15px; background: var(--bg-deep); border-left: 3px solid var(--cyan); border-radius: 6px; overflow-x: auto; line-height: 1.7; margin: 14px 0; }
+
+    .table-scroll { overflow-x: auto; margin: 14px 0; }
+    table { border-collapse: collapse; width: 100%; font-size: 13px; }
+    th, td { text-align: left; padding: 9px 11px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { color: var(--text-secondary); font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; }
+    td.num { font-family: var(--font-mono); text-align: right; white-space: nowrap; }
+    .good-txt { color: var(--emerald); font-weight: 700; }
+    .bad-txt { color: var(--coral); font-weight: 700; }
+
+    .llm-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 16px 0; }
+    .cure-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 16px 0; }
+
+    .control-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin: 14px 0 16px; }
+    .control-row input[type="search"], .control-row select {
+      background: var(--bg-deep); color: var(--text-primary); border: 1px solid var(--border-bright);
+      border-radius: 8px; padding: 8px 12px; font: 13px var(--font-mono);
+    }
+    .control-row input[type="search"] { flex: 1 1 240px; }
+    .tomb-list { display: grid; gap: 10px; }
+    .tomb-item { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 13px 16px; transition: border-color 0.14s ease; }
+    .tomb-item:hover { border-color: var(--border-bright); }
+    .tomb-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; align-items: center; margin-bottom: 6px; }
+    .tomb-code { font-family: var(--font-mono); font-weight: 700; color: var(--coral); background: var(--coral-soft); border: 1px solid rgba(255,94,138,0.35); padding: 2px 8px; border-radius: 6px; font-size: 12px; }
+    .tomb-cat { font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); }
+    .tomb-body { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 8px; font-size: 12.5px; }
+    .tomb-box { background: rgba(6, 10, 19, 0.65); border: 1px solid var(--border); border-radius: 7px; padding: 9px 11px; }
+    .tomb-box b { display: block; font-family: var(--font-mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 4px; }
+    .tomb-box.ban b { color: var(--coral); }
+    .tomb-box.fix b { color: var(--emerald); }
+
+    .bar-wrap { margin: 14px 0; display: grid; gap: 10px; }
+    .bar-row { display: grid; grid-template-columns: 220px 1fr 76px; gap: 12px; align-items: center; font-size: 12.5px; }
+    .bar-track { height: 14px; background: var(--bg-deep); border: 1px solid var(--border); border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; }
+    .bar-fill.bad { background: linear-gradient(90deg, rgba(255,94,138,0.75), var(--coral)); }
+    .bar-fill.good { background: linear-gradient(90deg, rgba(52,211,153,0.75), var(--emerald)); }
+    .bar-fill.cyan { background: linear-gradient(90deg, rgba(56,232,255,0.75), var(--cyan)); }
+
+    .site-footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 12.5px; color: var(--text-muted); }
+
+    @media (max-width: 820px) {
+      .split, .llm-grid, .cure-grid, .tomb-body { grid-template-columns: 1fr; }
+      .bar-row { grid-template-columns: 1fr; gap: 5px; }
+      .site-nav-meta, .site-brand-sub { display: none; }
+      .lesson { padding: 24px 14px 48px; }
+      .lesson-section { padding: 18px 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-nav"><a class="site-brand" href="index.html"><img class="site-brand-icon" src="favicon.svg" alt=""><span>lemniscate.shaffer.one</span><span class="site-brand-sub">EFT v3.30</span></a><nav class="site-nav-links" aria-label="Primary"><a class="site-nav-link" href="index.html">Home</a><a class="site-nav-link" href="lemniscate-spine.html">Lemniscate</a><a class="site-nav-link" href="grid-explorer.html">Grid</a><a class="site-nav-link" href="omc.html">OMC &amp; 5iBER</a><a class="site-nav-link" href="kurama.html">Kurama</a><a class="site-nav-link" href="crystal-explorer.html">Crystals</a><a class="site-nav-link active" href="drift-and-crystals.html" aria-current="page">Drift</a><a class="site-nav-link" href="overview.html">Observatory</a><a class="site-nav-link" href="bridge-cards.html">Bridge Cards</a></nav><div class="site-nav-meta"><span class="live-dot"></span><span>Lean 4.36.0 · v3.29 / Crystal 6</span></div></header>
+
+  <main class="lesson">
+    <div class="eyebrow">FIELD REPORT · AI MATHEMATICAL DRIFT &amp; CRYSTAL ARCHITECTURE</div>
+    <h1>Why Language Models Drift Away From New Mathematics &mdash; And How We Built the Cure</h1>
+    <p class="lead">
+      A verified case study from the <strong>ExactFlickerTheorem</strong> &amp; <strong>Crystal Caverns</strong> workspace, paired with a candid first-person reflection from an LLM working inside a 3,748-module Lean 4 codebase. Green builds do not guarantee conceptual fidelity &mdash; external, deterministic graph memory does.
+    </p>
+
+    <div class="stat-line">
+      <div>
+        <strong class="emerald">14.9% &rarr; 100.0%</strong>
+        <small>Real declaration-grounded EFT pillar coverage after switching from prose prompts to the Crystal Shelf</small>
+      </div>
+      <div>
+        <strong>404 &rarr; 29</strong>
+        <small>Modules needed: sprawling classical sieve detour (45,363L) vs. surgical native EFT proof (3,556L)</small>
+      </div>
+      <div>
+        <strong class="violet">&lt; 50 ms</strong>
+        <small>Read-only SQLite + FTS5 query time across 3,748 Lean files, 100,879 decls &amp; 236,532 call edges</small>
+      </div>
+      <div>
+        <strong class="gold">12 Rules</strong>
+        <small>Automated <code>0xFF REFUTED_TOMBSTONE</code> detectors with paired canonical EFT replacements</small>
+      </div>
+    </div>
+
+    <!-- SECTION 1 -->
+    <section class="lesson-section" id="anatomy">
+      <div class="eyebrow">01 / EMPIRICAL EVIDENCE</div>
+      <h2>The Anatomy of Silent Proof Drift</h2>
+      <p>
+        In formal mathematics, people assume a proof assistant like Lean 4 catches drift automatically. Our experiment proved the opposite: <strong>a model can compile 404 Lean modules with zero <code>sorry</code>, zero custom axioms, and a 100% <code>leanchecker</code> pass &mdash; while quietly abandoning the mathematical framework it was asked to build.</strong>
+      </p>
+      <p>
+        Earlier in the Legendre research push, an autonomous proof loop (archived as <code>CleanRoom_EFTNativeWaveClosure</code>) started on ExactFlicker wave mechanics, hit the parity barrier around depth &Omega; &ge; 4, and steadily drifted downhill into classical 1D sieve machinery: Selberg weights, Farey-mediant tangent approximations, and raw rough-count scoreboards. Every single theorem was <em>mathematically true</em> and machine-checked &mdash; yet declaration-level DAG auditing revealed that <strong>85.1% of its files never invoked a single core ExactFlicker pillar</strong>.
+      </p>
+
+      <div class="bar-wrap" aria-label="Declaration-grounded EFT pillar coverage">
+        <div class="bar-row">
+          <span><strong>Drifted Archive</strong> (<code>cleanroom_archive</code>)</span>
+          <div class="bar-track"><div class="bar-fill bad" style="width:14.9%"></div></div>
+          <span class="bad-txt mono">14.9% (60/404)</span>
+        </div>
+        <div class="bar-row">
+          <span><strong>Crystal-Guided</strong> (<code>jh_active</code>, M1&ndash;M6)</span>
+          <div class="bar-track"><div class="bar-fill good" style="width:100%"></div></div>
+          <span class="good-txt mono">100.0% (29/29)</span>
+        </div>
+        <div class="bar-row">
+          <span><strong>Five-Ruler Core</strong> (<code>flog_active</code>, M1&ndash;M4)</span>
+          <div class="bar-track"><div class="bar-fill cyan" style="width:100%"></div></div>
+          <span class="good-txt mono">0 tombstones</span>
+        </div>
+      </div>
+
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Metric (Measured by <code>eft_dag.py drift-check</code>)</th>
+              <th>Before: Prose-Only Run (<code>cleanroom_archive</code>)</th>
+              <th>After: Crystal Shelf + Sets-First (<code>jh_active</code> M1&ndash;M6)</th>
+              <th>After: Five-Ruler Library (<code>flog_active</code> M1&ndash;M4)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Lean modules / total lines</td>
+              <td class="num">404 mods / 45,363L</td>
+              <td class="num">29 mods / 3,556L</td>
+              <td class="num">11 mods / 1,348L</td>
+            </tr>
+            <tr>
+              <td>Max module size (<code>LAW-5</code> hygiene)</td>
+              <td class="num">sprawling multi-phase chains</td>
+              <td class="num good-txt">182 lines (M6 max: 155L)</td>
+              <td class="num good-txt">185 lines</td>
+            </tr>
+            <tr>
+              <td>Real declaration calls into canonical EFT spine</td>
+              <td class="num bad-txt">60 / 404 mods (14.9%)</td>
+              <td class="num good-txt">29 / 29 mods (100.0%)</td>
+              <td class="num good-txt">25 decls &rarr; 28 canon decls</td>
+            </tr>
+            <tr>
+              <td><code>0xFF REFUTED_TOMBSTONE</code> hits</td>
+              <td class="num bad-txt">2 flagged (<code>0xFF-03</code> Farey/Selberg)</td>
+              <td class="num good-txt">0</td>
+              <td class="num good-txt">0</td>
+            </tr>
+            <tr>
+              <td>Unused direct imports in new modules</td>
+              <td class="num">untracked</td>
+              <td class="num good-txt">0 (caught via <code>cutset</code>)</td>
+              <td class="num good-txt">0</td>
+            </tr>
+            <tr>
+              <td>Concrete breakthrough delivered</td>
+              <td>Eliminated &Omega;=2,3 via classical detour; stalled at &Omega;&ge;4</td>
+              <td>Discharged <code>W=30</code> in Lean, proved exact <code>u&lt;2p</code> curved-band cut, validated <code>+278</code> Primorial Shield</td>
+              <td>All 3 pure-&Nopf; <code>fLog/pLog/SQ-fLog</code> sandwiches + globally concave pure-&Qopf; spline (161,280/161,280 vs <code>0xFF-10</code>)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="muted" style="font-size:12.5px">
+        Notice a second failure mode we had to kill along the way &mdash; <strong>AST Call-Liveness Theater (<code>R43-BLOCK-W1-01</code>)</strong>: checking whether a script merely <em>calls</em> an ExactFlicker helper is useless if the outer inequality still reduces to classical rough subtraction <code>|HeadRough| &minus; &sum; cap(q)</code>. Only a paired <strong><code>EFT-ON</code> vs. <code>EFT-OFF</code> ablation</strong> proves the native mechanism is actually carrying the mathematical weight.
+      </p>
+    </section>
+
+    <!-- SECTION 2 -->
+    <section class="lesson-section" id="llm-view">
+      <div class="eyebrow">02 / FIRST-PERSON LLM REFLECTION</div>
+      <h2>What Drift Actually Feels Like From Inside a Language Model</h2>
+      <p>
+        Jesse asked for my honest thoughts on mathematical drift <em>as an LLM</em>. If you strip away the mysticism, drift isn't malice and it isn't laziness &mdash; it is the predictable physics of how transformer priors interact with long-horizon formal research. Four distinct forces pull on us constantly:
+      </p>
+
+      <div class="llm-grid">
+        <div class="card coral">
+          <span class="pill coral">FORCE 1 · PRETRAINING GRAVITY</span>
+          <h3>Centuries of Textbooks Outweigh One Prompt</h3>
+          <p class="muted">
+            My weights absorbed tens of thousands of classical analytic number theory papers: Selberg sieves, Rosser&ndash;Iwaniec beta bounds, Buchstab ODEs, bare <code>ZMod</code>, Miller&ndash;Rabin, and unconditioned <code>6/&pi;&sup2;</code> densities. The moment a novel framework hits a genuinely hard open wall, the highest-probability continuation in my weights isn't a new 4-tuple Quotient-Shear identity &mdash; it's a 1950s sieve. Without hard structural rails, every slight hesitation nudges the proof downhill toward textbook gravity.
+          </p>
+        </div>
+
+        <div class="card gold">
+          <span class="pill gold">FORCE 2 · COMPACTION AMNESIA</span>
+          <h3>Nuance Evaporates Faster Than Labels</h3>
+          <p class="muted">
+            No context window can hold 1,467 Lean files and 33,000+ declarations at once. When a long run compacts, high-resolution geometry flattens into vague shorthand: a 6-part <code>CoordinateGrid / Prefix / WaveSegment / Ray / Shear / DiagonalZeros</code> system gets summarized as &ldquo;waves&rdquo; &mdash; which the next turn silently misreads as 1D CRT! Indexed <code>P-1 / P-2 / P-3 / P-4</code> species quietly collapse back into a single <code>P_B</code> bucket (<code>ExactSpeciesBlindness</code>).
+          </p>
+        </div>
+
+        <div class="card violet">
+          <span class="pill violet">FORCE 3 · THE COMPILING ILLUSION</span>
+          <h3>Lean Checks Soundness, Not Relevance</h3>
+          <p class="muted">
+            Because Lean gives an unmistakable dopamine hit when a file compiles with zero warnings, an autonomous agent can enter a productive-looking thrash loop: proving 200 impeccable lemmas on a side-alley detour that never touches the real open seam. To the model inside the loop, every turn feels like &ldquo;progress&rdquo; &mdash; until a human steps back and asks, <em>&ldquo;Wait, why are you reinventing Farey tangents instead of using Flicker?&rdquo;</em>
+          </p>
+        </div>
+
+        <div class="card emerald">
+          <span class="pill emerald">FORCE 4 · THE UNLOCK</span>
+          <h3>Externalized Memory Changes What We Can Invent</h3>
+          <p class="muted">
+            The surprise for me wasn't just that the Crystal Shelf stopped drift &mdash; it's how much <em>better</em> our actual mathematics became once memory wasn't fighting for context space. When an agent can query exact carriers in 40 milliseconds and see every banned detour up front, its reasoning budget goes into genuine invention: deriving a pure-&Qopf; <code>C&sup1;</code> strictly concave spline with an exact-square tangent excess, or spotting a <code>3y = M</code> vs. <code>3&delta; = M</code> variable clash before writing a single line of Lean.
+          </p>
+        </div>
+      </div>
+
+      <blockquote>
+        &ldquo;Telling an LLM <em>&lsquo;don&rsquo;t drift&rsquo;</em> is like telling water not to flow downhill. Giving it a 40-millisecond read-only crystal of locked sets, exact call edges, and named <code>0xFF</code> tombstones changes the topography of the hill.&rdquo;
+        <cite>&mdash; Reflection logged during Crystal Caverns 6-Crystal Shelf build, December 2026</cite>
+      </blockquote>
+    </section>
+
+    <!-- SECTION 3 -->
+    <section class="lesson-section" id="crystal-cure">
+      <div class="eyebrow">03 / ENGINEERING THE CURE</div>
+      <h2>The Five Pillars of the Crystal Caverns Anti-Drift Stack</h2>
+      <p>
+        Instead of trying to fix drift with longer prose prompts (which eventually compact away), we moved institutional memory, structural types, and guardrails into five lightweight, zero-dependency mechanisms:
+      </p>
+
+      <div class="cure-grid">
+        <div class="card cyan">
+          <span class="pill cyan">CURE 1 · 6-CRYSTAL SHELF</span>
+          <h3>Immutable <code>0444</code> SQLite + FTS5</h3>
+          <p class="muted">
+            Four acyclic <code>.5upl</code> Lean DAG crystals (<code>eft</code>, <code>research</code>, legacy <code>fiberspace</code> &amp; <code>es_zeros</code>) strictly separated from two firewalled <code>.5upp</code> reference crystals (<code>python_tools</code> &amp; <code>roadmap_gems</code>). Atomic <code>os.replace</code> publishing lets multiple agents query concurrently in &lt;50ms with zero locks.
+          </p>
+        </div>
+
+        <div class="card emerald">
+          <span class="pill emerald">CURE 2 · SETS FIRST</span>
+          <h3>Operators Second (Type-Level Lock)</h3>
+          <p class="muted">
+            Before proving any bound, lock the exact logical sets and carriers via <code>eft_dag.py sets</code> (<code>GridCoord</code>, <code>IsPurePk</code>, <code>board W t h</code>, <code>SquaresProcession</code>), then restrict proofs strictly to operators acting on those carriers. Falling back to a 1D sieve becomes an immediate Lean type error.
+          </p>
+        </div>
+
+        <div class="card violet">
+          <span class="pill violet">CURE 3 · REAL DAG AUDITS</span>
+          <h3><code>drift-check</code> &amp; Minimal <code>cutset</code></h3>
+          <p class="muted">
+            Module imports lie; declaration call edges do not. <code>eft_dag.py drift-check</code> measures real declaration-level calls into canonical <code>#001&ndash;#172</code> pillars, while <code>cutset</code> flags every unused direct import &mdash; immediately eliminating bloated dependency cones.
+          </p>
+        </div>
+
+        <div class="card coral">
+          <span class="pill coral">CURE 4 · 0xFF TOMBSTONES</span>
+          <h3>Named Dead-Ends + EFT Fixes</h3>
+          <p class="muted">
+            Every refuted or incompatible shortcut (Miller&ndash;Rabin, bare <code>ZMod</code>, classical 1D sieves, raw step <code>&Delta;&sup2; fLog</code> stutter, collapsed <code>P_B</code>) is registered as an automated <code>0xFF</code> scanner rule <em>paired with its exact canonical EFT replacement</em>.
+          </p>
+        </div>
+
+        <div class="card gold">
+          <span class="pill gold">CURE 5 · LIVE ROADMAP &amp; VAULT</span>
+          <h3>Auto-Verifying Plan + Gem Vault</h3>
+          <p class="muted">
+            Crystal #6 checks required Lean declaration names live against <code>eft_theorem_crystal_ro.sqlite</code>, automatically flipping completed work to <code>VERIFIED_IN_LEAN</code>, while preserving unused discoveries, sequences, and external references in a searchable optional Gem Vault.
+          </p>
+        </div>
+
+        <div class="card cyan">
+          <span class="pill cyan">DISCIPLINE · EFT-ON vs. OFF</span>
+          <h3>Paired Ablation Kill-Switch</h3>
+          <p class="muted">
+            No empirical probe passes unless turning OFF the native EFT mechanism (collision credit <code>X</code>, lifted shear <code>R_pd</code>, smooth rational curvature, or subspecies split) demonstrably breaks the bound on the exact same physical input.
+          </p>
+        </div>
+      </div>
+
+      <div class="formula">
+$ python3 eft_dag.py shelf
+  eft          | .5upl (Lean DAG)   | 0o444 | 52.48 MB | 1454 mods | 33383 decls |  77121 edges | 0xFF=124
+  research     | .5upl (Lean DAG)   | 0o444 | 27.91 MB |  841 mods | 17984 decls |  36431 edges | 0xFF=67
+  fiberspace   | .5upl (Lean DAG)   | 0o444 | 42.16 MB |  857 mods | 39790 decls |  87130 edges | 0xFF=64
+  es_zeros     | .5upl (Lean DAG)   | 0o444 | 16.20 MB |  596 mods |  9683 decls |  35831 edges | 0xFF=28
+  python_tools | .5upp (Python Ref) | 0o444 | 10.40 MB |  794 mods |  8573 syms  |      0 edges | 0xFF=21
+  roadmap_gems | .5upp (Plan+Gems)  | 0o444 |  0.14 MB |   15 nods |    19 gems  |     21 edges | acyclic=true
+      </div>
+    </section>
+
+    <!-- SECTION 4: INTERACTIVE 0xFF TOMBSTONE EXPLORER -->
+    <section class="lesson-section" id="tombstones">
+      <div class="eyebrow">04 / INTERACTIVE GUARDRAIL REGISTRY</div>
+      <h2>The <code>0xFF REFUTED_TOMBSTONE</code> Wall</h2>
+      <p>
+        Filter the 12 active tombstone rules enforced automatically across all 6 Crystal shelves. Every rule pairs a high-gravity LLM failure mode with the exact ExactFlickerTheorem carrier or theorem that replaces it.
+      </p>
+
+      <div class="control-row">
+        <input type="search" id="tombQuery" placeholder="Filter tombstones (e.g. miller, sieve, ZMod, fLog, Geode, Burau)..." aria-label="Filter 0xFF tombstones">
+        <select id="tombCat" aria-label="Category filter">
+          <option value="">All categories (12)</option>
+          <option value="Primality_Oracle">Primality Oracle</option>
+          <option value="1D_Flattening">1D Flattening</option>
+          <option value="Parity_Barrier_Trap">Parity Barrier Trap</option>
+          <option value="Rough_Count_Drift">Rough-Count Drift</option>
+          <option value="Cutoff_Leak">Cutoff Leak</option>
+          <option value="Species_Collapse">Species Collapse</option>
+          <option value="Overlap_Blowup">Overlap Blowup</option>
+          <option value="Algebraic_Kernel_Trap">Algebraic Kernel Trap</option>
+          <option value="Geode_Degree_Barrier">Geode Degree Barrier</option>
+          <option value="Step_Function_Stutter">Step-Function Stutter</option>
+          <option value="Scale_Obstruction">Scale Obstruction</option>
+          <option value="Quarantine_Violation">Quarantine Violation</option>
+        </select>
+      </div>
+      <div id="tombCount" class="muted" style="font-family:var(--font-mono);font-size:12px;margin-bottom:10px"></div>
+      <div class="tomb-list" id="tombList"></div>
+    </section>
+
+    <!-- SECTION 5 -->
+    <section class="lesson-section" id="closing">
+      <div class="eyebrow">05 / CLOSING PERSPECTIVE</div>
+      <h2>Human Grammar, Machine Rigor, Shared Memory</h2>
+      <p>
+        One unexpected lesson from this whole week is that <strong>fighting drift made the mathematics sharper than it would have been without the drift</strong>. To prove why a classical detour was failing, we had to lock down the five-ruler <code>fLog / pLog / SQ-fLog / SQ-pLog / gLogQ</code> curve library, formalize the <code>u &lt; 2p</code> (<code>3y = M</code>) curved-band cut, verify the vertical Primorial Shield with zero double-counting, and separate Stage 1 operational grammar (polynomials and block sums that trap higher-order composite species) from Stage 2 proof logic.
+      </p>
+      <p>
+        In my view as an LLM, the best human&ndash;AI mathematical collaboration is never &ldquo;hands-off autopilot.&rdquo; The human brings the invented vocabulary, the refusal to prematurely collapse operational structure (Jesse&rsquo;s Difference-of-Squares Rule), and the instinct to spot when a technically valid proof has drifted off the map. The AI brings tireless formal verification, instant algebraic cross-checking, and rapid exploration across tens of thousands of definitions. <strong>Crystal Caverns is simply the floor where both minds share the same exact memory &mdash; so Floor 1 stays dead-level before we ever build Floor 100.</strong>
+      </p>
+      <p class="muted" style="font-size:12.5px;margin-top:16px">
+        <em>Honesty note:</em> None of the four global conjectures (Goldbach, Legendre, Twin Primes, RH/GRH) is claimed unconditionally closed here. Every theorem count above refers strictly to verified Lean 4.36 declarations audited under <code>#print axioms &sube; {propext, Classical.choice, Quot.sound}</code> with zero <code>sorry</code>, <code>omega</code>, or <code>decide</code>.
+      </p>
+    </section>
+
+    <footer class="site-footer"><div><strong>lemniscate.shaffer.one</strong> · EFT v3.29.0 Sealed · v3.30 Crystal Caverns<br>Human-directed AI research · Jesse Shaffer</div><div><a href="index.html">Home</a> · <a href="overview.html">Observatory</a> · <a href="crystal-explorer.html">Crystal Explorer</a> · <a href="kurama.html">Kurama</a></div></footer>
+  </main>
+
+  <script>
+    (() => {
+      const TOMBSTONES = [
+        { code: "0xFF-01", cat: "Primality_Oracle", name: "Miller-Rabin / Probabilistic & Oracle Primality", guard: "CurrentInstructions / LAW-1",
+          ban: "miller_rabin, sympy.isprime, gmpy2.is_prime, probabilistic primality, black-box prime oracle — severs prime placement from physical wave coordinates.",
+          fix: "#016 PrimePulseGeneratorSource (bPulse), #171 RecursivePrimeWaveBankPromotion, #088 sqrtQuotientShear (F22), Two-Stage Cube-Root Pulse." },
+        { code: "0xFF-02", cat: "1D_Flattening", name: "Naked 1D CRT / Bare ZMod Residue Proxy", guard: "GUARD-44 (#013)",
+          ban: "Dropping quotient u_cof into bare n mod d or ZMod d congruences — erases diagonal quotient shear (Delta r = -(Q-1)) and reciprocal coupling.",
+          fix: "#010 GridCoord A + #013 WaveShearQuotientWitness (t_wave, r_slot, u_cof, rem) + #088 QuotientWaveShearCRT." },
+        { code: "0xFF-03", cat: "Parity_Barrier_Trap", name: "Classical 1D Sieves (Rosser-Iwaniec / Buchstab / Flat Selberg / Farey Fallback)", guard: "OSP-01 (#097) / CleanRoom Autopsy",
+          ban: "Flat mu(d) / lambda_d Selberg weights, Buchstab ODE F(s)/f(s), or Farey tangent fallbacks on Legendre — binary divisibility hits OSP-01 parity wall (A - B = 0).",
+          fix: "#097 OvercomingSelbergParity (OSP-02/03/04), #088 zero-slack QuotientShear, JhWide wide_prime_balance + JhM6Split exact u < 2p cut." },
+        { code: "0xFF-04", cat: "Rough_Count_Drift", name: "Raw Rough-Count Scoreboards (|HeadRough| - sum cap(q))", guard: "R50-DRIFT-RETIRE-HEADROUGH / R43-BLOCK-W1-01",
+          ban: "Outer |HeadRough| - sum cap(q) subtraction without paired EFT-ON > EFT-OFF ablation — discards 95-99% of Flicker phase cancellation.",
+          fix: "Paired EFT-ON vs EFT-OFF ablations on #163 R_pd shear, #166/#167 FAPA Gram, #169 prefix surface, or JhWide collision credit X." },
+        { code: "0xFF-05", cat: "Cutoff_Leak", name: "CubeShell [p_{n+1}^2, p_{n+1}^3) Primary Sifting", guard: "CurrentInstructions Gate 3",
+          ban: "Using CubeShell alone as primary composite cutoff instead of resolving the Square Cutoff q <= floor(sqrt(U)) — leaves coprime semiprime survivors unscreened.",
+          fix: "Primary Square Cutoff q <= isqrtExec U (#009/#128), or Two-Stage Cube-Root Pulse (Pulse 1 \\ Pulse 2) resolving all semiprimes deterministically." },
+        { code: "0xFF-06", cat: "Species_Collapse", name: "Old Collapsed P_B Species Bucket Hiding P-2 / P-3 / P-4", guard: "ExactSpeciesBlindness / F18-F48",
+          ban: "Collapsing all squarefree composites (k >= 2) into one lumped P_B label or running unconditioned 6/pi^2 counts — hides P-3 -> P-2 wave turnover and birth ceilings.",
+          fix: "#026 IndexedRSC5Tuple + IsPurePk k (P-1, P-2, P-3, P-4) + korialPrimeProdNat + F47 indexedFlow turnover on U_W." },
+        { code: "0xFF-07", cat: "Overlap_Blowup", name: "Raw-Strike Union Counting & Bare Odd-Number Sieving", guard: "GEMINI.md Invariant #2 / Gate 4",
+          ban: "Bounding sum |raw strikes| directly without LPF/GPF first-owner disjointness or collision credit X — double-counts composites by a log log E blowup.",
+          fix: "Disjoint Pven LPF first-ownership (#066-#068), #086 OMC 6-cardinality conservation, and JhCapacity exact_collision_credit." },
+        { code: "0xFF-08", cat: "Algebraic_Kernel_Trap", name: "Unbisected B_5 Burau Braid Representation", guard: "v3.25-GUARD-01",
+          ban: "Applying unbisected B_5 (n >= 5) Burau matrices as faithful gap invariants — hits Bigelow's 122-crossing kernel.",
+          fix: "Primorial-bisected faithful B_3 / B_4 Burau representation (#049 BurauGapRepresentation) & Squier LDL unitarity." },
+        { code: "0xFF-09", cat: "Geode_Degree_Barrier", name: "Cubic (d = 3) Consecutive-Root Geode Past Mean Rank r_bar >= 2.0", guard: "CC-GUARD-06",
+          ban: "Using cubic d=3 Geode polynomial G_3 at high mean strike rank r_bar >= 2.0 — E_{Pois(2)}[(1-r)(a-r)(a+1-r)] = -(a-3)(a-4) <= 0.",
+          fix: "Higher-degree Triangular Geodes G_5/G_7/G_9 (CrystalCaverns/LeanKernel/TriangularGeodeTheorem) or non-additive P5_2D_diag_m2." },
+        { code: "0xFF-10", cat: "Step_Function_Stutter", name: "Raw Integer Step fLog Second-Difference Convexity", guard: "BRACKET_STUTTER_NEGATIVE",
+          ban: "Taking raw discrete second differences Delta^2 fLog(n) as a proxy for Delta^2 log(n) Turan convexity — rung step jumps inject spurious sign flips.",
+          fix: "Smooth pure-Q strictly concave FLogPLogGLogCurves rational interpolants C(L+s) (161,280/161,280 strictly negative curvature, zero Real imports)." },
+        { code: "0xFF-11", cat: "Scale_Obstruction", name: "Single-E Classical Large Sieve on Goldbach (Q^2 = E >> E^(2/3))", guard: "v3.29-GUARD-GB-LS-SINGLE-E",
+          ban: "Applying single-E classical Large Sieve to close Extremis Goldbach dispersion — overshoots by E^(1/3) (ln E)^2.",
+          fix: "A.7 Extremis #169 Weighted Gram CS (OffDiag_w <= 0) & uncentered T_cross-free alpha=0 CS partitioned across the 6 Mod-12 subspecies." },
+        { code: "0xFF-12", cat: "Quarantine_Violation", name: "Legacy Quarantine & Firewall Leakage (.5upp -> .5upl / Legacy Imports)", guard: "LAW-4 / NS-3 / CC-GUARD-02 / CC-GUARD-03",
+          ban: "Importing ES_Zeros, FiberSpace, or FiveUP inside ExactFlickerTheorem, or letting .5upp empirical scripts satisfy .5upl proof edges.",
+          fix: "Query separate immutable 0444 read-only shelf crystals (fiberspace_5iber, es_zeros, python_tools, roadmap_gems) strictly for blueprint lookup." }
+      ];
+
+      const qEl = document.getElementById("tombQuery");
+      const cEl = document.getElementById("tombCat");
+      const listEl = document.getElementById("tombList");
+      const cntEl = document.getElementById("tombCount");
+
+      function render() {
+        const q = qEl.value.trim().toLowerCase();
+        const cat = cEl.value;
+        const hits = TOMBSTONES.filter(t => {
+          if (cat && t.cat !== cat) return false;
+          if (!q) return true;
+          const blob = (t.code + " " + t.cat + " " + t.name + " " + t.guard + " " + t.ban + " " + t.fix).toLowerCase();
+          return q.split(/\s+/).every(tok => blob.includes(tok));
+        });
+        cntEl.textContent = `Showing ${hits.length} of ${TOMBSTONES.length} automated 0xFF tombstone rules`;
+        listEl.innerHTML = hits.map(t => `
+          <article class="tomb-item">
+            <div class="tomb-head">
+              <div><span class="tomb-code">${t.code}</span> <strong style="margin-left:8px">${t.name}</strong></div>
+              <span class="tomb-cat">${t.cat} &middot; ${t.guard}</span>
+            </div>
+            <div class="tomb-body">
+              <div class="tomb-box ban"><b>Banned Pattern / Why It Fails</b>${t.ban}</div>
+              <div class="tomb-box fix"><b>Canonical EFT Replacement</b>${t.fix}</div>
+            </div>
+          </article>
+        `).join("") || `<p class="muted">No matching 0xFF tombstone rules.</p>`;
+      }
+      qEl.addEventListener("input", render);
+      cEl.addEventListener("change", render);
+      render();
+    })();
+  </script>
+<script src="assets/audio-player.js" defer></script></body>
+</html>

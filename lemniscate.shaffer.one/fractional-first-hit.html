@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>5UP PA–PA Fractional First-Hit Explorer v2 | Mod 420 | lemniscate.shaffer.one</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="stylesheet" href="assets/site.css" />
+  <script src="assets/mod420_records.js"></script>
+  <style>
+    .tool-header {
+      display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+      gap: 14px; margin-bottom: 16px;
+    }
+    .tool-header h1 { margin: 0; font-size: 26px; font-weight: 800; letter-spacing: -0.015em; }
+    .tool-header p { margin: 5px 0 0; color: var(--text-secondary); font-size: 13.5px; max-width: 860px; }
+
+    .audit-banner {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; padding: 10px 14px; border-radius: 10px; margin-bottom: 16px;
+      background: rgba(52, 211, 153, 0.09); border: 1px solid rgba(52, 211, 153, 0.36);
+      font-family: var(--font-mono); font-size: 12px; color: var(--emerald);
+    }
+
+    .controls-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 14px 16px; margin-bottom: 16px;
+      display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; justify-content: space-between;
+    }
+    .controls-left { display: flex; flex-wrap: wrap; gap: 11px; align-items: flex-end; }
+    .controls-right { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    .ctrl-label {
+      display: flex; flex-direction: column; gap: 4px; font-size: 10.5px;
+      font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-secondary);
+    }
+    .ctrl-label select, .ctrl-label input {
+      background: var(--bg-deep); color: var(--text-primary);
+      border: 1px solid var(--border-bright); border-radius: 7px;
+      padding: 7px 10px; font-family: var(--font-mono); font-size: 12px; font-weight: 600;
+      outline: none; min-width: 130px;
+    }
+    .ctrl-label select:focus, .ctrl-label input:focus { border-color: var(--cyan); }
+
+    .kpi-strip {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px;
+      margin-bottom: 16px;
+    }
+    .kpi-mini {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 11px; padding: 12px 15px;
+    }
+    .kpi-mini .v { font-family: var(--font-mono); font-size: 21px; font-weight: 800; line-height: 1.15; }
+    .kpi-mini .k { font-size: 11.5px; color: var(--text-muted); margin-top: 2px; }
+
+    /* Interactive Orbit Chart */
+    .chart-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 14px 16px; margin-bottom: 16px;
+    }
+    .chart-head {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; margin-bottom: 8px;
+    }
+    .chart-legend { display: flex; flex-wrap: wrap; gap: 12px; font-family: var(--font-mono); font-size: 11px; color: var(--text-secondary); }
+    .ch-dot { width: 9px; height: 9px; border-radius: 2px; display: inline-block; margin-right: 5px; vertical-align: middle; }
+    #laneChart { width: 100%; height: 190px; display: block; cursor: pointer; }
+
+    /* Table */
+    .twrap {
+      overflow-x: auto; max-height: 520px;
+      border: 1px solid var(--border); border-radius: 12px; background: var(--bg-card);
+    }
+    table { border-collapse: collapse; width: 100%; font-size: 12px; }
+    th, td { padding: 9px 11px; text-align: left; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    thead th {
+      position: sticky; top: 0; z-index: 2;
+      background: #0d1930; color: var(--text-primary);
+      font-family: var(--font-mono); font-size: 11px;
+    }
+    tbody tr:nth-child(even) { background: rgba(255, 255, 255, 0.02); }
+    tbody tr:hover { background: rgba(56, 232, 255, 0.09); }
+    tbody tr.selected-row { background: rgba(56, 232, 255, 0.16); }
+    .tuple { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 11.5px; }
+    .legend-sub { display: block; font-size: 9.5px; color: var(--text-muted); font-weight: 500; margin-top: 2px; }
+
+    .orbit-tag {
+      display: inline-block; font-family: var(--font-mono); font-size: 10px; font-weight: 700;
+      padding: 2px 6px; border-radius: 4px;
+    }
+    .orb-35 { background: var(--emerald-soft); color: var(--emerald); }
+    .orb-5 { background: var(--cyan-soft); color: var(--cyan); }
+    .orb-7 { background: var(--violet-soft); color: var(--violet); }
+    .orb-1 { background: var(--gold-soft); color: var(--gold); }
+
+    /* Detail Panel */
+    .detail-card {
+      margin-top: 18px;
+      background: var(--bg-card); border: 1px solid var(--border-bright);
+      border-left: 4px solid var(--cyan);
+      border-radius: 12px; padding: 16px 18px;
+    }
+    .detail-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;
+      margin-top: 12px;
+    }
+    .witness-box {
+      background: rgba(6, 10, 19, 0.72); border: 1px solid var(--border);
+      border-radius: 9px; padding: 11px 13px;
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .wb-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .wb-line { font-family: var(--font-mono); font-size: 11.5px; color: var(--text-secondary); line-height: 1.5; }
+    .wb-line strong { color: var(--text-primary); }
+    .wb-links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+
+    .note-card {
+      margin-top: 18px; padding: 14px 16px; border-radius: 10px;
+      background: rgba(12, 20, 38, 0.78); border: 1px solid var(--border);
+      font-size: 13px; color: var(--text-secondary); line-height: 1.6;
+    }
+
+    @media (max-width: 960px) {
+      .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .detail-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-nav"><a class="site-brand" href="index.html"><img class="site-brand-icon" src="favicon.svg" alt=""><span>lemniscate.shaffer.one</span><span class="site-brand-sub">EFT v3.30</span></a><nav class="site-nav-links" aria-label="Primary"><a class="site-nav-link" href="index.html">Home</a><a class="site-nav-link" href="lemniscate-spine.html">Lemniscate</a><a class="site-nav-link" href="grid-explorer.html">Grid</a><a class="site-nav-link" href="omc.html">OMC &amp; 5iBER</a><a class="site-nav-link" href="kurama.html">Kurama</a><a class="site-nav-link" href="crystal-explorer.html">Crystals</a><a class="site-nav-link" href="drift-and-crystals.html">Drift</a><a class="site-nav-link" href="overview.html">Observatory</a><a class="site-nav-link" href="bridge-cards.html">Bridge Cards</a></nav><div class="site-nav-meta"><span class="live-dot"></span><span>Lean 4.36.0 · v3.29 / Crystal 6</span></div></header>
+
+  <main class="page-wrap">
+    <div class="tool-header">
+      <div>
+        <h1>5UP · Exact PA–PA Fractional First-Hit Distances (Mod 420)</h1>
+        <p>
+          Offline explorer for all 70 Mod-420 lanes of the Square Group families <span class="mono">E02 (E ≡ 2 mod 12)</span>
+          and <span class="mono">E08 (E ≡ 8 mod 12)</span> through <span class="mono">E = 10,000,000</span>. For each fractional origin
+          <span class="mono">j·M / q</span> (<span class="mono">E = 2M</span>, <span class="mono">q ∈ {5, 7}</span>), shows the distance
+          <span class="mono">|q·p − j·M| / q</span> to the nearest strict prime + prime pair <span class="mono">p + (E − p) = E</span>
+          (<span class="mono">3 ≤ p &lt; M</span>) as <strong>(min, max, mean, median)</strong>. Pure <span class="mono">PA–PA</span> only—zero Chen-2 or chord proxies.
+        </p>
+      </div>
+    </div>
+
+    <div class="audit-banner" id="auditBanner">
+      <span>Checking embedded witnesses and row metadata (1,400 records / 2,800 witnesses)…</span>
+    </div>
+
+    <!-- CONTROLS -->
+    <section class="controls-card">
+      <div class="controls-left">
+        <label class="ctrl-label">Range
+          <select id="scope">
+            <option value="1M_to_10M">Primary: 1M &lt; E ≤ 10M</option>
+            <option value="14_to_10M">Complete: 14 ≤ E ≤ 10M</option>
+          </select>
+        </label>
+        <label class="ctrl-label">Even Family
+          <select id="family">
+            <option value="E02">E02 (E ≡ 2 mod 12)</option>
+            <option value="E08">E08 (E ≡ 8 mod 12)</option>
+          </select>
+        </label>
+        <label class="ctrl-label">Denominator q
+          <select id="q">
+            <option value="5">Fifths (q = 5)</option>
+            <option value="7">Sevenths (q = 7)</option>
+          </select>
+        </label>
+        <label class="ctrl-label">Local Orbit gcd(E, 35)
+          <select id="orbit">
+            <option value="all">All 35 lanes</option>
+            <option value="35">35 | E (ν₅=1, ν₇=1)</option>
+            <option value="5">5 | E only (ν₅=1)</option>
+            <option value="7">7 | E only (ν₇=1)</option>
+            <option value="1">gcd = 1 (ν₅=2, ν₇=2)</option>
+          </select>
+        </label>
+        <label class="ctrl-label">Sort Lanes
+          <select id="sort">
+            <option value="lane">Ascending E mod 420</option>
+            <option value="worst">Largest maximum distance</option>
+            <option value="mean">Largest mean distance</option>
+            <option value="best">Smallest mean distance</option>
+          </select>
+        </label>
+        <label class="ctrl-label">Filter Lane
+          <input id="searchLane" type="text" placeholder="e.g. 104" style="min-width:95px;width:95px;" />
+        </label>
+      </div>
+      <div class="controls-right">
+        <button class="btn sm" id="exportCsvBtn" type="button">Export CSV</button>
+        <button class="btn sm" id="exportJsonBtn" type="button">Export JSON</button>
+      </div>
+    </section>
+
+    <!-- KPI STRIP -->
+    <section class="kpi-strip">
+      <div class="kpi-mini">
+        <div class="v" style="color:var(--cyan);" id="nlanes">35</div>
+        <div class="k">Visible mod-420 lanes</div>
+      </div>
+      <div class="kpi-mini">
+        <div class="v" style="color:var(--coral);" id="worstMax">—</div>
+        <div class="k" id="worstMaxSub">Worst max distance in view</div>
+      </div>
+      <div class="kpi-mini">
+        <div class="v" style="color:var(--emerald);" id="avgMean">—</div>
+        <div class="k">Average mean distance across view</div>
+      </div>
+      <div class="kpi-mini">
+        <div class="v" style="color:var(--violet);" id="ntargets">—</div>
+        <div class="k">Targets per lane (approx.)</div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE ORBIT COMPRESSION CHART -->
+    <section class="chart-card">
+      <div class="chart-head">
+        <div>
+          <strong style="font-size:13.5px;">Lane-by-Lane Max (translucent) &amp; Mean (solid) First-Hit Distance</strong>
+          <span style="font-size:11.5px;color:var(--text-muted);margin-left:8px;">Click any bar to inspect exact witnesses</span>
+        </div>
+        <div class="chart-legend">
+          <span><span class="ch-dot" style="background:#34d399"></span>35 | E</span>
+          <span><span class="ch-dot" style="background:#38e8ff"></span>5 | E only</span>
+          <span><span class="ch-dot" style="background:#a78bfa"></span>7 | E only</span>
+          <span><span class="ch-dot" style="background:#f5b942"></span>gcd(E,35)=1</span>
+        </div>
+      </div>
+      <canvas id="laneChart"></canvas>
+    </section>
+
+    <!-- MAIN DATA TABLE -->
+    <div class="twrap">
+      <table id="tbl"><thead></thead><tbody></tbody></table>
+    </div>
+
+    <!-- EXACT WITNESS INSPECTOR -->
+    <section id="detail" class="detail-card">
+      <strong>Select a mod-420 lane</strong> in the chart or table above to inspect all exact maximum &amp; minimum PA–PA witnesses, exact reduced rational distances, Cayley–Lambert coordinates, and direct cross-links into Lemniscate Spine &amp; Bitmap Shear Clock.
+    </section>
+
+    <div class="note-card">
+      <strong>Epistemic Scope &amp; Interpretation:</strong>
+      <span class="mono">p</span> is the strict lower prime (<span class="mono">3 ≤ p &lt; M</span>), <span class="mono">E = 2M</span>,
+      and physical distance is <span class="mono">D = |q·p − j·M| / q</span>. In the reported finite dataset, lanes divisible by 5 and/or 7 generally show smaller mean and max distance
+      consistent with local orbit multiplicity contraction (<span class="mono">ν_q(E) = 1</span> instead of <span class="mono">2</span>), and the corresponding local density factor. This does not prove an all-scale distance bound.
+      The 1,400 cells report finite-range extrema through <span class="mono">E = 10,000,000</span>. The embedded witness distances are exact fractions; the means, medians and displayed decimals are rounded. The browser verifies the stored witnesses, not every target contributing to the extrema. An independent draft audit also checked nearest-pair minimality at all 2,800 stored witness targets.
+    </div>
+
+    <footer class="site-footer">
+      <div><strong>lemniscate.shaffer.one</strong> · 5UP Mod-420 Fractional First-Hit Explorer v2 (1,400 exact cells · 2,800 live-verified witnesses)</div>
+      <div class="mono"><a href="index.html">Home</a> · <a href="spine.html">Spine v3</a> · <a href="shear-clock.html">Shear Clock v3</a></div>
+    </footer>
+  </main>
+
+  <script>
+  (function () {
+    'use strict';
+
+    const data = window.EFT_MOD420_RECORDS || [];
+    const meta = window.EFT_MOD420_META || { recordCount: data.length, sourceSha256: '' };
+    const $ = (id) => document.getElementById(id);
+
+    function gcdNum(a, b) {
+      a = Math.abs(a); b = Math.abs(b);
+      while (b) { const t = a % b; a = b; b = t; }
+      return a;
+    }
+
+    function isPrimeNum(n) {
+      if (n < 2) return false;
+      if (n % 2 === 0) return n === 2;
+      if (n % 3 === 0) return n === 3;
+      for (let i = 5; i * i <= n; i += 6) {
+        if (n % i === 0 || n % (i + 2) === 0) return false;
+      }
+      return true;
+    }
+
+    function fmtReducedFrac(num, den) {
+      const a = Math.abs(num);
+      const g = gcdNum(a, den);
+      const rn = a / g, rd = den / g;
+      return rd === 1 ? String(rn) : rn + '/' + rd;
+    }
+
+    // Live deterministic verification of all 2,800 embedded witnesses on load
+    function runLiveAudit() {
+      const t0 = performance.now();
+      let checked = 0, passed = 0;
+      for (let i = 0; i < data.length; i++) {
+        const r = data[i];
+        const q = Number(r.denominator_q), j = Number(r.numerator_j);
+        const Emax = Number(r.max_witness_E), Mmax = Number(r.max_witness_M);
+        const pl1 = Number(r.max_witness_lower_prime), pu1 = Number(r.max_witness_upper_prime);
+        const res1 = Number(r.max_witness_signed_qp_minus_jM);
+        const lane = Number(r.E_mod420), first = Number(r.first_E), last = Number(r.last_E);
+        const validRow = [5,7].includes(q) && j>=1 && j<q && first%420===lane && last%420===lane && (last-first)/420+1===Number(r.N_targets);
+        const rowTarget = E=>validRow && E%2===0 && E%420===lane && E>=first && E<=last;
+        const roundedOK = (res,field)=> Math.abs(Math.round(Number(field)*1000000)*q - Math.abs(res)*1000000)*2<=q;
+        checked++;
+        if (rowTarget(Emax) && pl1>=3 && roundedOK(res1,r.distance_max) && Emax === 2 * Mmax && pl1 + pu1 === Emax && pl1 < Mmax && q * pl1 - j * Mmax === res1 && isPrimeNum(pl1) && isPrimeNum(pu1)) passed++;
+
+        const Emin = Number(r.min_witness_E), Mmin = Emin / 2;
+        const pl2 = Number(r.min_witness_lower_prime), pu2 = Number(r.min_witness_upper_prime);
+        const res2 = Number(r.min_witness_signed_qp_minus_jM);
+        checked++;
+        if (rowTarget(Emin) && pl2>=3 && roundedOK(res2,r.distance_min) && pl2 + pu2 === Emin && pl2 < Mmin && q * pl2 - j * Mmin === res2 && isPrimeNum(pl2) && isPrimeNum(pu2)) passed++;
+      }
+      const ms = (performance.now() - t0).toFixed(1);
+      const ok = data.length === 1400 && meta.recordCount === 1400 && checked === 2800 && passed === checked;
+      const banner = $('auditBanner');
+      banner.style.color = ok ? 'var(--emerald)' : 'var(--coral)';
+      banner.innerHTML =
+        '<span>' + (ok ? '✓ LIVE DETERMINISTIC SELF-AUDIT PASSED: ' : '✗ AUDIT MISMATCH: ') +
+        '<strong>' + passed.toLocaleString() + ' / ' + checked.toLocaleString() + '</strong> exact PA–PA witnesses verified (primality, pair sum, lane/range, residual and rounded distance) in ' + ms + ' ms</span>' +
+        '<span style="color:var(--text-secondary);">Recorded source SHA-256 (not recomputed in browser): ' + (meta.sourceSha256 || '').slice(0, 16) + '…</span>';
+    }
+
+    function orbitCode(lane) { return gcdNum(lane, 35); }
+    function orbitColor(g) { return g === 35 ? '#34d399' : g === 5 ? '#38e8ff' : g === 7 ? '#a78bfa' : '#f5b942'; }
+    function orbitBadge(g) {
+      if (g === 35) return '<span class="orbit-tag orb-35">35 | E</span>';
+      if (g === 5) return '<span class="orbit-tag orb-5">5 | E</span>';
+      if (g === 7) return '<span class="orbit-tag orb-7">7 | E</span>';
+      return '<span class="orbit-tag orb-1">gcd=1</span>';
+    }
+
+    const tupleStr = (x) => '(' + Number(x.distance_min).toFixed(3) + ', ' + Number(x.distance_max).toFixed(3) + ', ' + Number(x.distance_mean).toFixed(3) + ', ' + Number(x.distance_median).toFixed(3) + ')';
+
+    let currentRows = [];
+    let chartBars = [];
+    let selectedLane = null;
+
+    function drawChart(lanes, buckets) {
+      const canvas = $('laneChart');
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const rect = canvas.getBoundingClientRect();
+      const W = Math.max(300, Math.floor(rect.width)), H = 190;
+      canvas.width = Math.floor(W * dpr);
+      canvas.height = Math.floor(H * dpr);
+      const ctx = canvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, W, H);
+      chartBars = [];
+
+      if (lanes.length === 0) return;
+
+      const padL = 44, padR = 12, padT = 14, padB = 26;
+      const plotW = W - padL - padR, plotH = H - padT - padB;
+      const stats = lanes.map((lane) => {
+        const arr = buckets.get(lane);
+        const mx = Math.max(...arr.map((x) => Number(x.distance_max)));
+        const mn = arr.reduce((s, x) => s + Number(x.distance_mean), 0) / arr.length;
+        return { lane, mx, mn, orb: orbitCode(lane) };
+      });
+      const yMax = Math.max(100, Math.ceil(Math.max(...stats.map((s) => s.mx)) / 100) * 100);
+
+      // Horizontal grid lines
+      ctx.strokeStyle = 'rgba(46, 72, 118, 0.35)'; ctx.lineWidth = 1;
+      ctx.fillStyle = '#6680ad'; ctx.font = '600 10px monospace'; ctx.textAlign = 'right';
+      for (let k = 0; k <= 4; k++) {
+        const val = (yMax * k) / 4;
+        const y = padT + plotH - (val / yMax) * plotH;
+        ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(W - padR, y); ctx.stroke();
+        ctx.fillText(Math.round(val).toString(), padL - 6, y + 3);
+      }
+
+      const slotW = plotW / stats.length;
+      const barW = Math.max(5, Math.min(26, slotW * 0.72));
+
+      stats.forEach((st, idx) => {
+        const x = padL + idx * slotW + (slotW - barW) * 0.5;
+        const col = orbitColor(st.orb);
+        const hMax = (st.mx / yMax) * plotH;
+        const hMean = (st.mn / yMax) * plotH;
+
+        ctx.fillStyle = col + '44';
+        ctx.fillRect(x, padT + plotH - hMax, barW, hMax);
+        ctx.strokeStyle = selectedLane === st.lane ? '#ffffff' : col;
+        ctx.lineWidth = selectedLane === st.lane ? 2 : 1;
+        ctx.strokeRect(x, padT + plotH - hMax, barW, hMax);
+
+        // Solid inner mean bar (scaled 5x visually or direct? Keep honest true scale + cap label!)
+        ctx.fillStyle = col;
+        ctx.fillRect(x + 1, padT + plotH - hMean, Math.max(2, barW - 2), hMean);
+
+        if (stats.length <= 22 || idx % 2 === 0 || selectedLane === st.lane) {
+          ctx.fillStyle = selectedLane === st.lane ? '#ffffff' : '#95aad0';
+          ctx.font = '600 9.5px monospace'; ctx.textAlign = 'center';
+          ctx.fillText(String(st.lane), x + barW * 0.5, H - 9);
+        }
+        chartBars.push({ x, w: barW, lane: st.lane });
+      });
+    }
+
+    function showDetails(lane) {
+      selectedLane = Number(lane);
+      const arr = currentRows.filter((r) => Number(r.E_mod420) === selectedLane).sort((x, y) => Number(x.numerator_j) - Number(y.numerator_j));
+      if (!arr.length) return;
+      document.querySelectorAll('#tbl tbody tr').forEach((tr) => tr.classList.toggle('selected-row', Number(tr.dataset.lane) === selectedLane));
+
+      const g35 = orbitCode(selectedLane);
+      const html =
+        '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">' +
+        '<div><strong style="font-size:16px;">' + arr[0].family + ' — E mod 420 = ' + selectedLane + '</strong> ' + orbitBadge(g35) +
+        ' <span class="mono" style="font-size:11.5px;color:var(--text-secondary);margin-left:8px;">Targets: ' + Number(arr[0].N_targets).toLocaleString() +
+        ' · Range [' + Number(arr[0].first_E).toLocaleString() + ', ' + Number(arr[0].last_E).toLocaleString() + ']</span></div>' +
+        '</div>' +
+        '<div class="detail-grid">' +
+        arr.map((r) => {
+          const q = Number(r.denominator_q);
+          const Emax = Number(r.max_witness_E), Mmax = Number(r.max_witness_M);
+          const pl = Number(r.max_witness_lower_prime), pu = Number(r.max_witness_upper_prime);
+          const resMax = Number(r.max_witness_signed_qp_minus_jM);
+          const Emin = Number(r.min_witness_E), plMin = Number(r.min_witness_lower_prime), puMin = Number(r.min_witness_upper_prime);
+          const resMin = Number(r.min_witness_signed_qp_minus_jM);
+          const tCl = ((pu - pl) / Emax).toFixed(5);
+          const chi4 = pl % 4 === 1 ? '+1' : '−1';
+          return '<div class="witness-box">' +
+            '<div class="wb-head"><strong class="mono" style="color:var(--cyan);font-size:13.5px;">Origin ' + r.fraction_of_M + ' · M</strong>' +
+            '<span class="mono" style="font-size:11px;color:var(--gold);">Max D = ' + fmtReducedFrac(resMax, q) + ' (' + Number(r.distance_max).toFixed(3) + ')</span></div>' +
+            '<div class="wb-line">Tuple (min, max, mean, med): <strong>' + tupleStr(r) + '</strong></div>' +
+            '<div class="wb-line">Rank (min, max, mean, med): <strong>(' + r.rank_min + ', ' + r.rank_max + ', ' + Number(r.rank_mean).toFixed(2) + ', ' + Number(r.rank_median).toFixed(1) + ')</strong></div>' +
+            '<div class="wb-line">Max Witness: <strong>E = ' + Emax.toLocaleString() + '</strong> = <strong>' + pl.toLocaleString() + ' + ' + pu.toLocaleString() + '</strong> (signed q·p−j·M = ' + resMax + ', χ₄=' + chi4 + ', t=' + tCl + ')</div>' +
+            '<div class="wb-line">Min Witness: <strong>E = ' + Emin.toLocaleString() + '</strong> = ' + plMin.toLocaleString() + ' + ' + puMin.toLocaleString() + ' (D = ' + fmtReducedFrac(resMin, q) + ', signed = ' + resMin + ')</div>' +
+            '<div class="wb-links">' +
+            '<a class="btn sm" href="spine.html?n=' + pu + '">Inspect p_up in Spine →</a>' +
+            '<a class="btn sm" href="shear-clock.html?E=' + Emax + '&amp;mode=mur&amp;owner=lpf">Open E in Shear Clock →</a>' +
+            '</div></div>';
+        }).join('') +
+        '</div>';
+      $('detail').innerHTML = html;
+      renderChartOnly();
+    }
+
+    let lastLanes = [], lastBuckets = new Map();
+    function renderChartOnly() { drawChart(lastLanes, lastBuckets); }
+
+    function render() {
+      const scope = $('scope').value;
+      const family = $('family').value;
+      const q = Number($('q').value);
+      const orbit = $('orbit').value;
+      const sorting = $('sort').value;
+      const search = $('searchLane').value.trim();
+
+      const rows = data.filter((x) => {
+        if (x.range !== scope || x.family !== family || Number(x.denominator_q) !== q) return false;
+        const lane = Number(x.E_mod420);
+        if (orbit !== 'all' && orbitCode(lane) !== Number(orbit)) return false;
+        if (search && !String(lane).includes(search)) return false;
+        return true;
+      });
+      currentRows = rows;
+
+      const buckets = new Map();
+      for (const r of rows) {
+        const k = Number(r.E_mod420);
+        if (!buckets.has(k)) buckets.set(k, []);
+        buckets.get(k).push(r);
+      }
+
+      const lanes = [...buckets.keys()];
+      lanes.sort((a, b) => {
+        if (sorting === 'lane') return a - b;
+        if (sorting === 'worst') return Math.max(...buckets.get(b).map((x) => +x.distance_max)) - Math.max(...buckets.get(a).map((x) => +x.distance_max));
+        const meanA = buckets.get(a).reduce((s, x) => s + +x.distance_mean, 0) / buckets.get(a).length;
+        const meanB = buckets.get(b).reduce((s, x) => s + +x.distance_mean, 0) / buckets.get(b).length;
+        return sorting === 'mean' ? meanB - meanA : meanA - meanB;
+      });
+
+      lastLanes = lanes; lastBuckets = buckets;
+
+      const tr = $('tbl').querySelector('thead'), tb = $('tbl').querySelector('tbody');
+      tr.innerHTML = '<tr><th>E mod 420</th><th>Orbit</th><th>Targets</th>' +
+        Array.from({ length: q - 1 }, (_, i) => '<th>' + (i + 1) + '/' + q + '<span class="legend-sub">(min, max, mean, med)</span></th>').join('') +
+        '<th>Detail</th></tr>';
+
+      tb.innerHTML = lanes.map((lane) => {
+        const a = buckets.get(lane).sort((x, y) => Number(x.numerator_j) - Number(y.numerator_j));
+        return '<tr data-lane="' + lane + '"><td><strong class="mono">' + lane + '</strong></td><td>' + orbitBadge(orbitCode(lane)) + '</td><td class="mono">' + Number(a[0].N_targets).toLocaleString() + '</td>' +
+          a.map((x) => '<td class="tuple" title="Max at E=' + Number(x.max_witness_E).toLocaleString() + '">' + tupleStr(x) + '</td>').join('') +
+          '<td><button class="btn sm" type="button" data-lane="' + lane + '">Inspect</button></td></tr>';
+      }).join('');
+
+      tb.querySelectorAll('button[data-lane]').forEach((b) => b.addEventListener('click', () => showDetails(b.dataset.lane)));
+
+      $('nlanes').textContent = String(lanes.length);
+      $('ntargets').textContent = rows.length ? Number(rows[0].N_targets).toLocaleString() : '0';
+      if (rows.length) {
+        let bestRow = rows[0];
+        let sumMean = 0;
+        for (const r of rows) {
+          sumMean += Number(r.distance_mean);
+          if (Number(r.distance_max) > Number(bestRow.distance_max)) bestRow = r;
+        }
+        $('worstMax').textContent = Number(bestRow.distance_max).toFixed(3);
+        $('worstMaxSub').textContent = 'Lane ' + bestRow.E_mod420 + ' (' + bestRow.fraction_of_M + ') · E=' + Number(bestRow.max_witness_E).toLocaleString();
+        $('avgMean').textContent = (sumMean / rows.length).toFixed(2);
+      } else {
+        $('worstMax').textContent = '—';
+        $('avgMean').textContent = '—';
+      }
+
+      if (lanes.length && (!selectedLane || !buckets.has(selectedLane))) {
+        showDetails(lanes[0]);
+      } else {
+        renderChartOnly();
+      }
+    }
+
+    $('laneChart').addEventListener('click', (e) => {
+      const rect = $('laneChart').getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      for (const b of chartBars) {
+        if (x >= b.x - 3 && x <= b.x + b.w + 3) { showDetails(b.lane); break; }
+      }
+    });
+
+    $('exportCsvBtn').addEventListener('click', () => {
+      if (!currentRows.length) return;
+      const keys = Object.keys(currentRows[0]);
+      const csv = [keys.join(',')].concat(currentRows.map((r) => keys.map((k) => JSON.stringify(r[k])).join(','))).join('\n');
+      const a = document.createElement('a');
+      a.download = 'eft_mod420_' + $('scope').value + '_' + $('family').value + '_q' + $('q').value + '.csv';
+      a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+      a.click();
+    });
+
+    $('exportJsonBtn').addEventListener('click', () => {
+      const a = document.createElement('a');
+      a.download = 'eft_mod420_' + $('scope').value + '_' + $('family').value + '_q' + $('q').value + '.json';
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(currentRows, null, 2)], { type: 'application/json' }));
+      a.click();
+    });
+
+    for (const k of ['scope', 'family', 'q', 'orbit', 'sort']) $(k).addEventListener('change', render);
+    $('searchLane').addEventListener('input', render);
+    window.addEventListener('resize', renderChartOnly);
+
+    // Apply URL query parameters
+    const sp = new URLSearchParams(window.location.search);
+    if (sp.has('scope') && ['1M_to_10M', '14_to_10M'].includes(sp.get('scope'))) $('scope').value = sp.get('scope');
+    if (sp.has('family') && ['E02', 'E08'].includes(sp.get('family'))) $('family').value = sp.get('family');
+    if (sp.has('q') && ['5', '7'].includes(sp.get('q'))) $('q').value = sp.get('q');
+    if (sp.has('orbit') && ['all', '35', '5', '7', '1'].includes(sp.get('orbit'))) $('orbit').value = sp.get('orbit');
+    if (sp.has('sort') && ['lane', 'worst', 'mean', 'best'].includes(sp.get('sort'))) $('sort').value = sp.get('sort');
+    if (sp.has('lane')) selectedLane = Number(sp.get('lane'));
+
+    runLiveAudit();
+    render();
+  })();
+  </script>
+
+  <script src="assets/audio-player.js" defer></script>
+</body>
+</html>

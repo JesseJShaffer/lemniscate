@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ExactFlickerTheorem — Discrete Arithmetic Geometry &amp; Lean 4.36 Kernel | lemniscate.shaffer.one</title>
+  <meta name="description" content="ExactFlickerTheorem (FTDM / 5UP / OMC / inv3D Lemniscate Spine): machine-checked discrete number theory in Lean 4.36 with interactive geometry, shear-clock, and exact PA-PA explorers." />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="stylesheet" href="assets/site.css" />
+  <style>
+    .hero {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1.18fr) minmax(300px, 0.92fr);
+      gap: 24px;
+      align-items: stretch;
+      padding: 28px 26px;
+      border-radius: 18px;
+      background:
+        radial-gradient(circle at 16% 18%, rgba(56, 232, 255, 0.11), transparent 44%),
+        radial-gradient(circle at 86% 78%, rgba(167, 139, 250, 0.12), transparent 46%),
+        linear-gradient(180deg, #0d162a 0%, #09101f 100%);
+      border: 1px solid var(--border-bright);
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.45);
+      overflow: hidden;
+    }
+
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .hero-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .hero-title {
+      margin: 0;
+      font-size: clamp(28px, 3.8vw, 42px);
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      font-weight: 800;
+    }
+    .hero-title .grad {
+      background: linear-gradient(95deg, #38e8ff 0%, #a78bfa 55%, #ff5e8a 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-lead {
+      margin: 0;
+      color: var(--text-secondary);
+      font-size: 15px;
+      line-height: 1.62;
+      max-width: 650px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .hero-mini-lab {
+      background: radial-gradient(circle at 50% 46%, #11203d 0%, #060a13 80%);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      min-height: 335px;
+    }
+
+    .mini-lab-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(12, 20, 38, 0.85);
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+
+    .mini-canvas-wrap {
+      position: relative;
+      flex: 1 1 auto;
+      min-height: 220px;
+    }
+    #heroLemniscate {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+    }
+    #heroLemniscate:active { cursor: grabbing; }
+
+    .mini-overlay-readout {
+      position: absolute;
+      left: 10px;
+      bottom: 8px;
+      right: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      pointer-events: none;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+    }
+    .mini-chip {
+      background: rgba(6, 10, 19, 0.84);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 3px 7px;
+      color: var(--text-secondary);
+    }
+    .mini-chip strong { color: var(--text-primary); }
+
+    .mini-lab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 8px 10px;
+      border-top: 1px solid var(--border);
+      background: rgba(12, 20, 38, 0.92);
+    }
+    .mini-presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .mini-preset {
+      background: var(--bg-deep);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.13s ease;
+    }
+    .mini-preset:hover { border-color: var(--border-bright); color: var(--text-primary); }
+    .mini-preset.active { border-color: var(--cyan); color: var(--cyan); background: var(--cyan-soft); }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 20px;
+    }
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px 17px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .kpi-val {
+      font-family: var(--font-mono);
+      font-size: 27px;
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+    .kpi-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+    .kpi-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    /* Tool Cards */
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .tool-card {
+      background: linear-gradient(180deg, #111c33 0%, #0d1527 100%);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: border-color 0.16s ease, transform 0.16s ease;
+    }
+    .tool-card:hover {
+      border-color: var(--border-bright);
+      transform: translateY(-2px);
+    }
+    .tool-top {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .tool-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .tool-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 750;
+    }
+    .tool-desc {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+    .tool-features {
+      margin: 0;
+      padding-left: 17px;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .tool-features strong { color: var(--text-primary); }
+    .tool-quick-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding-top: 6px;
+      border-top: 1px solid rgba(29, 45, 75, 0.7);
+    }
+    .quick-chip {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(6, 10, 19, 0.72);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      text-decoration: none;
+    }
+    .quick-chip:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+      text-decoration: none;
+    }
+
+    /* Architecture Pillars */
+    .arch-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .arch-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .arch-title {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 750;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .arch-body {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.58;
+    }
+
+    /* Epistemic Ledger Table */
+    .ledger-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--bg-card);
+    }
+    .ledger-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    .ledger-table th, .ledger-table td {
+      padding: 12px 15px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    .ledger-table th {
+      background: rgba(12, 20, 38, 0.95);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-secondary);
+    }
+    .ledger-table tbody tr:last-child td { border-bottom: none; }
+    .ledger-table tbody tr:hover { background: rgba(56, 232, 255, 0.04); }
+
+    .honesty-callout {
+      margin-top: 16px;
+      padding: 15px 18px;
+      border-radius: 12px;
+      background: rgba(245, 185, 66, 0.08);
+      border: 1px solid rgba(245, 185, 66, 0.34);
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.58;
+    }
+    .honesty-callout strong { color: var(--gold); }
+
+    @media (max-width: 1060px) {
+      .hero { grid-template-columns: 1fr; }
+      .tools-grid { grid-template-columns: 1fr; }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .arch-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+      .hero { padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-nav"><a class="site-brand" href="index.html"><img class="site-brand-icon" src="favicon.svg" alt=""><span>lemniscate.shaffer.one</span><span class="site-brand-sub">EFT v3.30</span></a><nav class="site-nav-links" aria-label="Primary"><a class="site-nav-link" href="index.html">Home</a><a class="site-nav-link" href="lemniscate-spine.html">Lemniscate</a><a class="site-nav-link" href="grid-explorer.html">Grid</a><a class="site-nav-link" href="omc.html">OMC &amp; 5iBER</a><a class="site-nav-link" href="kurama.html">Kurama</a><a class="site-nav-link" href="crystal-explorer.html">Crystals</a><a class="site-nav-link" href="drift-and-crystals.html">Drift</a><a class="site-nav-link active" href="overview.html" aria-current="page">Observatory</a><a class="site-nav-link" href="bridge-cards.html">Bridge Cards</a></nav><div class="site-nav-meta"><span class="live-dot"></span><span>Lean 4.36.0 · v3.29 / Crystal 6</span></div></header>
+
+  <main class="page-wrap">
+    <!-- ==================== HERO ==================== -->
+    <section class="hero">
+      <div class="hero-copy">
+        <div>
+          <div class="hero-pills">
+            <span class="pill cyan">ExactFlickerTheorem · v3.29.0 Sealed + v3.30 Crystals</span>
+            <span class="pill emerald">Pure Discrete ℕ/ℤ/ℚ Spine</span>
+            <span class="pill violet">Exact discrete coordinates</span>
+          </div>
+          <h1 class="hero-title" style="margin-top: 12px;">
+            Discrete Arithmetic Geometry &amp; the <span class="grad">Lemniscate Spine</span>
+          </h1>
+          <p class="hero-lead" style="margin-top: 12px;">
+            <strong>ExactFlickerTheorem (EFT)</strong> is a machine-checked mathematical framework in
+            <strong>Lean 4.36.0</strong> that models primes, composites, divisor geometry, and additive mirror pairs
+            purely through exact integer-division pulses, disjoint Least-Prime-Factor (<strong>LPF</strong>) first-ownership,
+            <strong>Omega–Modular–Complement (OMC)</strong> conservation laws, factorial–primorial coset anchors,
+            and reversible <strong>inv3D</strong> Lemniscate inversion—with source-identified exact arithmetic and explicit raw-strike versus first-owner accounting. The browser explorers are finite, independent implementations, not executions of the Lean proof kernel.
+          </p>
+        </div>
+
+        <div class="formula-box">
+          <strong>Unified OMC &amp; Lemniscate Coordinates:</strong><br/>
+          inv3D(R², x, y, z) = R²(x, y, z) / (x² + y² + z²) &nbsp;·&nbsp;
+          sp / (s + p)² = (1 − t²) / 4 = x / (1 + x)² = λ / (2(1 + λ))<br/>
+          |P_low| = W(E) + |A_miss| = W(E) + ∑<sub>q ≤ √E</sub> |H<sub>q</sub><sup>LPF</sup>(E)| &nbsp;·&nbsp;
+          (a + jW<sub>N</sub>)² ≡ a² (mod 4W<sub>N</sub>) for N ≥ 2, a odd
+        </div>
+
+        <div class="hero-actions">
+          <a class="btn primary" href="spine.html">Launch Lemniscate Spine Explorer v3 →</a>
+          <a class="btn" href="shear-clock.html">Open Bitmap Shear Clock v3</a>
+          <a class="btn" href="fractional-first-hit.html">Browse Mod-420 First-Hit v2</a>
+        </div>
+      </div>
+
+      <!-- LIVE INTERACTIVE MINI LEMNISCATE PREVIEW -->
+      <div class="hero-mini-lab">
+        <div class="mini-lab-head">
+          <span style="color:var(--cyan);font-weight:700;">LIVE inv3D LEMNISCATE PREVIEW</span>
+          <span id="miniSpecies" style="color:var(--gold);">Perfect Square (SQ)</span>
+        </div>
+        <div class="mini-canvas-wrap">
+          <canvas id="heroLemniscate"></canvas>
+          <div class="mini-overlay-readout">
+            <span class="mini-chip" id="miniStats">N = <strong>36</strong> · 2²·3² · Flog* = 4.125</span>
+            <span class="mini-chip" id="miniVoid" style="color:var(--coral);">Sq Apex r = r_apex</span>
+          </div>
+        </div>
+        <div class="mini-lab-bar">
+          <div class="mini-presets" id="miniPresets">
+            <button class="mini-preset active" type="button" data-n="36">36 (6²)</button>
+            <button class="mini-preset" type="button" data-n="37">37 (Prime)</button>
+            <button class="mini-preset" type="button" data-n="105">105 (3D)</button>
+            <button class="mini-preset" type="button" data-n="343">343 (7³)</button>
+            <button class="mini-preset" type="button" data-n="720">720 (6!)</button>
+          </div>
+          <a class="btn sm primary" id="miniOpenFull" href="spine.html?n=36">Inspect N=36 →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VERIFIED KERNEL METRICS ==================== -->
+    <p class="scope-note"><strong>Release snapshot:</strong> the following project-reported v3.19.0 counts and audit statements require the matching build log, commit and axiom-audit manifest for independent reproduction. This website is not a new Lean build receipt. <a href="https://drive.google.com/file/d/1zfFSG0eU9tZMww8KGMImdTyNhgxELjTT/view">Current Tracking Index</a> · <a href="https://drive.google.com/file/d/1adRuluo84tKE2BXN0eI7EKbYW0Q0tu25/view">Set-Theoretic Logical Map</a> · <a href="https://drive.google.com/file/d/1-6UPGpvoYlj-AlTyUMlgImwBTqWjwv_D/view">Closures ledger</a>.</p>
+    <section class="kpi-grid" aria-label="EFT v3.29.0 sealed kernel and v3.30 Crystal Caverns scorecard">
+      <div class="kpi-card">
+        <div class="kpi-val" style="color:var(--cyan);">1,006</div>
+        <div class="kpi-label">Sealed Lean 4.36.0 Modules</div>
+        <div class="kpi-sub">172 canonical modules (#001–#172: 157 pure discrete, 15 Stage-10 ℝ/ℂ) + 834 production research modules (691 zero-debt, 143 baselined).</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val" style="color:var(--emerald);">5,192</div>
+        <div class="kpi-label">Audited Kernel Declarations</div>
+        <div class="kpi-sub">0 sorry · 0 admit · 0 omega · 0 decide · 0 heartbeat overrides · axioms ⊆ {propext, Classical.choice, Quot.sound}.</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val" style="color:var(--violet);">53</div>
+        <div class="kpi-label">Clean-Room v3.30 Lean Modules</div>
+        <div class="kpi-sub">491 theorems across Jh M1–M6 (29), FLogCurves (11), CubicRSC (5), PowerBitmapClock (4), &amp; GoldbachPronicPairBudget (4) — 0 tombstones.</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val" style="color:var(--gold);">6 Crystals</div>
+        <div class="kpi-label">Immutable Read-Only Shelf</div>
+        <div class="kpi-sub">101,093 Lean decls across 4 Lean crystals + 798 firewalled Python scripts + 17-node Roadmap &amp; 22-entry Gem Vault (&lt;50 ms queries).</div>
+      </div>
+    </section>
+
+<section class="section-block" id="pillar36"><div class="section-eyebrow">New in v3.29.0 → v3.30 &amp; Crystal Caverns</div><h2 class="section-title">From preserved coordinates to Crystal-grounded wave &amp; ruler proofs</h2><p class="section-desc">Canonical pillars <code>#171–#172</code> seal Recursive Prime Wave Bank Promotion and Quadratic Strip wave handoff; <code>v3.29.0</code> adds Golden-Ratio <code>(2c-odd)</code> Legendre injectivity, faithful <code>B₄</code> Burau, pointwise Goldbach <code>#169</code> Weighted-Gram CS, Twin BBGKY/<code>w_orth</code> CRT repulsion, and the universal all-<code>d</code> <code>GRH19b</code> Hermite ODE + 95-box tail. Five clean-room <code>v3.30</code> packages (<strong>53 modules, 491 theorems</strong>) verify <code>Jh</code> M1–M6, Five-Ruler Curves, Two-Stage Cube-Root Pulse, Static Valuation Bitmap &amp; Two-Hand Clock, and Goldbach Pronic Pair-Budget—all auto-verified live by the 6-Crystal Read-Only Shelf.</p><div class="hero-actions"><a class="btn primary" href="crystal-explorer.html">Open Crystal Caverns Explorer →</a><a class="btn" href="kurama.html">Updated Kurama &amp; Jh M6</a><a class="btn" href="flog.html#flog-curves">Five-Ruler Curves</a><a class="btn" href="drift-and-crystals.html">AI Drift Field Report</a></div></section><section class="section-block learn-block" id="foundations"><div class="section-eyebrow">Foundations &amp; Research Perspectives</div><h2 class="section-title">Learn the native mathematics &amp; Crystal infrastructure</h2><p class="section-desc">Start from physical placement, contributor structure, mirrored reflection, rulers, and wave obstruction—then browse the live Crystal Caverns theorem DAG and AI drift field report.</p><div class="learn-grid"><a class="learn-card" href="lemniscate-spine.html"><span class="learn-icon" style="color:var(--gold)">00 / SPINE</span><h3>The Lemniscate Spine</h3><p>Closed figure-eight projection of xy=N, four-rail mod-12 carrier and 4-way Cayley–Lambert crosswalk.</p><span>Explore the spine →</span></a><a class="learn-card" href="flicker.html"><span class="learn-icon">01 / POSITION</span><h3>Exact Flicker</h3><p>Integer pulses, exact depth, WaveSets and GPF quotient-zone transport.</p><span>Explore the wave →</span></a><a class="learn-card" href="exact-species.html"><span class="learn-icon">02 / STRUCTURE</span><h3>Exact Species</h3><p>PrimeEX, canonical R(S²)(C³), Fine-14, Nesting-Doll RSC and indexed species.</p><span>Explore the contributors →</span></a><a class="learn-card" href="shield.html"><span class="learn-icon">03 / COVERAGE</span><h3>Shield &amp; Anti-Shield</h3><p>Raw and proper hits, first-missing-prime protection and the Perfect Anti-Shield countercase.</p><span>Explore the mirror →</span></a><a class="learn-card" href="mur.html"><span class="learn-icon">04 / REFLECTION</span><h3>Mirrored Unit Reduction</h3><p>Difference of squares, cubic conservation, exact recovery and the cost of oversimplification.</p><span>Explore the arithmetic →</span></a><a class="learn-card" href="cubic.html"><span class="learn-icon">05 / SOLUTION · NEW</span><h3>Cubic &amp; Trapezoid Pulse</h3><p>Real Fuss–Catalan roots plus the proved Two-Stage Cube-Root Pulse (Pulse₁ \ Pulse₂ = P₁) &amp; Ptolemy duality.</p><span>Explore complex-free routes →</span></a><a class="learn-card conjecture-card" href="bridge-cards.html"><span class="learn-icon">06 / AUTHOR’S CONJECTURE</span><h3>The Bridge Cards</h3><p>Gödel, domain-relative logic, constructive bias, and complementary Extra-Dominal filters.</p><span>Explore the research conjecture →</span></a><a class="learn-card" href="flog.html"><span class="learn-icon">07 / RULERS · NEW</span><h3>fLog, pLog, gLog &amp; Curves</h3><p>Sealed 11-module five-ruler library: factor-of-2 pure-ℕ sandwiches and globally strictly concave rational curves.</p><span>Explore exact log transfer →</span></a><a class="learn-card" href="progression.html"><span class="learn-icon">08 / PROGRESSION</span><h3>Factorial &amp; Primorial Rulers</h3><p>K-orials, depth locks, Vertical Primorial Shields, next-prime discovery and Pₙ₊₁# wave promotion.</p><span>Explore the growing prefix →</span></a><a class="learn-card" href="crystal-explorer.html"><span class="learn-icon" style="color:var(--cyan)">09 / DAG · NEW</span><h3>Crystal Caverns Explorer</h3><p>Search 3,468 portable Lean declarations, 51 guardrails, 17 roadmap nodes, and 22 mathematical gems locally.</p><span>Open Crystal Explorer →</span></a><a class="learn-card" href="drift-and-crystals.html"><span class="learn-icon" style="color:var(--violet)">10 / FIELD REPORT · NEW</span><h3>AI Drift &amp; Crystal Cure</h3><p>Why AI models drift inside giant Lean repos, LLM reflections, and the interactive 0xFF Tombstone Wall.</p><span>Read the field report →</span></a><a class="learn-card" href="grid-explorer.html"><span class="learn-icon" style="color:var(--gold)">11 / LATTICE</span><h3>Modular Coordinate Grid</h3><p>Live vertical lighthouses, diagonal prime shears, disjoint LPF Pvens, and Legendre/Goldbach overlays.</p><span>Launch grid explorer →</span></a></div></section>
+    <!-- ==================== INTERACTIVE LABORATORY SUITE ==================== -->
+    <section class="section-block" id="tools">
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow">Interactive Explorers</div>
+          <h2 class="section-title">Three Self-Contained Mathematical Instruments</h2>
+          <p class="section-desc">
+            The explorers run locally. Integer and BigInt calculations support exact arithmetic checks; drawings, angles, display scales and rounded statistics are numerical representations. The browser uses a bundled prime bank, sieves and bounded factorization routines.
+          </p>
+        </div>
+        <span class="pill emerald">Client-side · exact witnesses</span>
+      </div>
+
+      <div class="tools-grid">
+        <!-- Tool 1: Lemniscate Spine v3 -->
+        <article class="tool-card">
+          <div class="tool-top">
+            <div class="tool-head">
+              <span class="pill cyan">v3 · 78,498 Primes ≤ 10⁶</span>
+              <span class="mono" style="font-size:11px;color:var(--text-muted);">spine.html</span>
+            </div>
+            <h3 class="tool-title">EFT Lemniscate Spine Explorer v3</h3>
+            <p class="tool-desc">
+              Explore 4-Quadrant planar &amp; 8-Octant 3D V4 Lemniscate inversion (<span class="mono">inv3D</span>), true 3D divisor
+              triples (<span class="mono">a·b·c = N</span>), nested Horn Tori, the <span class="mono">F_log / P_log / kFlog</span> ruler,
+              Legendre Shells, and the Goldbach OMC mirror up to <span class="mono">E = 1,000,000</span>.
+            </p>
+            <ul class="tool-features">
+              <li><strong>Single-N up to 10¹⁸:</strong> BigInt factorization with explicit failure handling, RSC (<span class="mono">R·S²·C³</span>), ℤ[i] Cornacchia split, minimal lock <span class="mono">A_lock</span>, &amp; Cayley–Lambert <span class="mono">(t, λ)</span>.</li>
+              <li><strong>Legendre Shell (M², M²+2M]:</strong> exact shell counts in seven coarse Ω/smoothness bins, <span class="mono">q₉₀</span> strict-tail audit, pronic midpoint, &amp; cofactor square-horizon check contraction.</li>
+              <li><strong>Goldbach OMC Mirror:</strong> live 6-cardinality conservation, disjoint LPF owner slices, chiral <span class="mono">W⁺/W⁻</span> split, &amp; display of the stated <span class="mono">#169</span> mirrored Gram upper-bound formula (not a matrix rank computation).</li>
+            </ul>
+          </div>
+          <div>
+            <div class="tool-quick-links">
+              <a class="quick-chip" href="spine.html?n=720">6! = 720</a>
+              <a class="quick-chip" href="spine.html?n=12702922231">v17 W6 #1</a>
+              <a class="quick-chip" href="spine.html?ws=shell&amp;shellM=112707&amp;shellW=6">Shell M=112,707</a>
+              <a class="quick-chip" href="spine.html?ws=goldbach&amp;gbE=518400">OMC E=(6!)²</a>
+            </div>
+            <a class="btn primary" style="width:100%;margin-top:12px;" href="spine.html">Open Lemniscate Spine Explorer v3 →</a>
+          </div>
+        </article>
+
+        <!-- Tool 2: Bitmap Shear Clock v3 -->
+        <article class="tool-card">
+          <div class="tool-top">
+            <div class="tool-head">
+              <span class="pill gold">v3 · BigInt + LPF #067</span>
+              <span class="mono" style="font-size:11px;color:var(--text-muted);">shear-clock.html</span>
+            </div>
+            <h3 class="tool-title">5UP Bitmap Shear Clock v3</h3>
+            <p class="tool-desc">
+              Exact quotient–residual wave lattice visualizing opposing source drift, Mirrored Upper-Rail (MUR) reflection
+              <span class="mono">E − x</span>, raw divisibility vs. disjoint LPF first-ownership, and pure <span class="mono">PA–PA</span> prime pairs.
+            </p>
+            <ul class="tool-features">
+              <li><strong>Multi-Anchor Frames:</strong> switch between <span class="mono">A = 12</span>, <span class="mono">30 (5#)</span>, <span class="mono">120 (4W₅ = 5!)</span>, and <span class="mono">210 (7#)</span>.</li>
+              <li><strong>Full #010/#013 Carrier Readout:</strong> inspect <span class="mono">(t_wave, r_slot, u_cof, rem)</span>, <span class="mono">F37</span> phase shift <span class="mono">Δ(E)</span>, local orbit <span class="mono">ν_p(E)</span>, &amp; <span class="mono">gcd(E², xy) = g²</span>.</li>
+              <li><strong>Verified Evidence Tables:</strong> <span class="mono">10!</span> worst-case <span class="mono">J1</span> mod-210 branches plus Run 45–47 <span class="mono">0%</span>-Z1 bilateral floors through <span class="mono">E = 10¹⁰</span>.</li>
+            </ul>
+          </div>
+          <div>
+            <div class="tool-quick-links">
+              <a class="quick-chip" href="shear-clock.html?E=1440&amp;mode=mur">E=1,440 MUR</a>
+              <a class="quick-chip" href="shear-clock.html?E=518400&amp;mode=mur&amp;owner=lpf">E=518,400 LPF</a>
+              <a class="quick-chip" href="shear-clock.html?E=720&amp;anchor=120&amp;mode=mur">4W₅=120 Frame</a>
+            </div>
+            <a class="btn primary" style="width:100%;margin-top:12px;" href="shear-clock.html">Open Bitmap Shear Clock v3 →</a>
+          </div>
+        </article>
+
+        <!-- Tool 3: Mod-420 Fractional First-Hit v2 -->
+        <article class="tool-card">
+          <div class="tool-top">
+            <div class="tool-head">
+              <span class="pill emerald">v2 · 2,800 Live-Verified Witnesses</span>
+              <span class="mono" style="font-size:11px;color:var(--text-muted);">fractional-first-hit.html</span>
+            </div>
+            <h3 class="tool-title">5UP PA–PA Fractional First-Hit (Mod 420)</h3>
+            <p class="tool-desc">
+              Complete offline explorer across all 70 Mod-420 lanes of <span class="mono">E02</span> and <span class="mono">E08</span> (1,400 exact lane-fraction
+              cells through <span class="mono">E = 10,000,000</span>) measuring nearest strict prime-pair distance to <span class="mono">jM/q</span> for fifths &amp; sevenths.
+            </p>
+            <ul class="tool-features">
+              <li><strong>Live Deterministic Self-Audit:</strong> checks the embedded witnesses for primality, sum <span class="mono">p_low + p_up = E</span>, and exact signed residual <span class="mono">q·p − j·M</span> on all 2,800 witnesses on load.</li>
+              <li><strong>Orbit Comparison Chart:</strong> interactive Canvas view revealing how <span class="mono">5 | E</span>, <span class="mono">7 | E</span>, and <span class="mono">35 | E</span> compress first-hit distances via <span class="mono">ν_q(E) = 1</span>.</li>
+              <li><strong>Cross-Tool Deep Links:</strong> jump from any witness directly into Lemniscate Spine or Bitmap Shear Clock, or export filtered CSV/JSON.</li>
+            </ul>
+          </div>
+          <div>
+            <div class="tool-quick-links">
+              <a class="quick-chip" href="fractional-first-hit.html?family=E08&amp;q=5&amp;sort=worst">Worst Max (1,138.6)</a>
+              <a class="quick-chip" href="fractional-first-hit.html?family=E02&amp;q=7&amp;sort=worst">Sevenths E02</a>
+              <a class="quick-chip" href="fractional-first-hit.html?orbit=35">35 | E Lanes</a>
+            </div>
+            <a class="btn primary" style="width:100%;margin-top:12px;" href="fractional-first-hit.html">Open Mod-420 First-Hit Explorer v2 →</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== CORE MATHEMATICAL ARCHITECTURE ==================== -->
+    <section class="section-block" id="architecture">
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow">Framework Overview</div>
+          <h2 class="section-title">Six Pillars of the ExactFlickerTheorem Spine</h2>
+          <p class="section-desc">
+            The designated discrete proof spine uses natural/integer/rational arithmetic,
+            while quarantined Stage-10 analytic bridges connect EFT carriers to spectral and zeta positivity tests.
+          </p>
+        </div>
+      </div>
+
+      <div class="arch-grid">
+        <div class="arch-card">
+          <h3 class="arch-title">
+            <span>1. Exact RASTER &amp; Zero-Oracle Pulses</span>
+            <span class="pill cyan">#010 · #013 · #016</span>
+          </h3>
+          <p class="arch-body">
+            Instead of sieving with black-box prime tables, EFT builds integer-division pulses (<span class="mono">b_pulse_z</span>) on
+            grid coordinates <span class="mono">A·t_wave + r_slot = d·u_cof + rem</span>. Wave-0 <span class="mono">𝒢₀(N!)</span> transports
+            via <span class="mono">Φ₀→t</span> into a clipped RASTER. A complete prime screen through the square cutoff q² ≤ U, with prime-self handling and a physical window, gives exact composite detection; a truncated bank alone does not certify primality.
+          </p>
+        </div>
+
+        <div class="arch-card">
+          <h3 class="arch-title">
+            <span>2. Disjoint LPF Ownership, GPF Shells &amp; OMC</span>
+            <span class="pill emerald">#067 · OMC5iBER</span>
+          </h3>
+          <p class="arch-body">
+            Every composite receives strictly one owner—its least prime factor <span class="mono">q = LPF(x)</span> with exact cofactor
+            <span class="mono">x = q·m</span> (<span class="mono">LPF(m) ≥ q</span>)—preventing overlapping raw-strike inflation.
+            Goldbach mirror windows preserve all six exact cardinalities <span class="mono">(|W_win|, |P_low|, |P_up|, |A_miss|, |CC|, W(E))</span>,
+            chiral mod-4 split <span class="mono">W⁺ / W⁻</span>, and strict pure <span class="mono">PA–PA</span> witness isolation.
+          </p>
+        </div>
+
+        <div class="arch-card">
+          <h3 class="arch-title">
+            <span>3. Reversible inv3D Lemniscate &amp; Cayley–Lambert OMC</span>
+            <span class="pill violet">#169 · 43-M1a</span>
+          </h3>
+          <p class="arch-body">
+            For positive N and nonzero vectors, pure rational sphere inversion <span class="mono">inv3D</span> maps divisor hyperbolas <span class="mono">xy = N</span> onto a bounded
+            4-quadrant / 8-octant Lemniscate where primes exhibit an empty outer-lobe void outside <span class="mono">r_triv</span>.
+            Homogeneous OMC coordinates <span class="mono">Z² − AZ + B = 0</span> unify Goldbach mirrors (<span class="mono">s+p=E, sp=W</span>) and
+            Legendre rational-slope factor strips (<span class="mono">cq+bu=T, qu=n</span>) with shared-source square absorption
+            <span class="mono">gcd(E², W) = g²</span> and mirrored Gram rank collapse <span class="mono">rank ≤ v_p(E) + 2</span>.
+          </p>
+        </div>
+
+        <div class="arch-card">
+          <h3 class="arch-title">
+            <span>4. Factorial–Primorial Anchors, F_log &amp; 4W_N Lift</span>
+            <span class="pill gold">#150 · #167 · #169</span>
+          </h3>
+          <p class="arch-body">
+            Factorials <span class="mono">N! = Γ_N W_N</span> tile primorial survivor cosets <span class="mono">W_N = N#</span> while adding
+            Legendre exponent depth. For all nonzero integer offsets |h| ≤ B, a sufficient valuation-lock anchor is <span class="mono">A_lock(H,B) = (∏_{p≤H} p)·lcm(1..B)</span>. For just the prime valuations p ≤ H the minimal anchor is <span class="mono">∏_{p≤H} p^(1+⌊log_p B⌋)</span> (p prime, B ≥ 1); these coincide for B ≤ H. The project also studies <span class="mono">A*(H,B)</span>. In addition,
+            <span class="mono">(a + jW_N)² ≡ a² (mod 4W_N)</span> has maximal common modulus over odd a and all integer shifts j (N ≥ 2).
+            Under the cofactor-horizon theorem’s guards, the same-arm check ceiling is <span class="mono">p ≤ min(q−1, ⌊√⌊U/q⌋⌋)</span>.
+          </p>
+        </div>
+
+        <div class="arch-card">
+          <h3 class="arch-title">
+            <span>5. Constructive Hyper-Catalan Geodes &amp; Marked Mane</span>
+            <span class="pill coral">Skill G8 · 43-M1a</span>
+          </h3>
+          <p class="arch-body">
+            Building on the Hyper-Catalan factorization <span class="mono">S − 1 = T·G</span>, EFT formalizes the subtraction-free Geode
+            recurrence <span class="mono">G = 1 + G ∑ t_k(1 + … + S^{k−1})</span>, the reversible <span class="mono">OrderedTree</span>
+            postorder cut/reinsert bijection, and the cancellation-centered limit <span class="mono">G = 1/(1 − ∑ k t_k)</span> on the stated cancellation-centered branch when
+            <span class="mono">∑ t_k = 0</span> and the denominator is invertible, alongside signed-stride <span class="mono">kFlexp</span> and Tutrank unary absorption.
+          </p>
+        </div>
+
+        <div class="arch-card">
+          <h3 class="arch-title">
+            <span>6. Stage-10 Analytic Bridges &amp; Strict Quarantine</span>
+            <span class="pill cyan">LAW-4 · 42-M2a · 43-M2a</span>
+          </h3>
+          <p class="arch-body">
+            The reported LAW-4 architecture keeps designated analytic imports outside the discrete spines. Reported Stage-10 results include
+            unconditional discharge of Wall #1 (Guinand–Weil explicit formula contour shifting), all-degree asymptotic GORZ
+            hyperbolicity for all real primitive Dirichlet characters, effective Tatuzawa / Siegel / Deuring–Heilbronn repulsion,
+            <span class="mono">ζ(σ) ≠ 0</span> on <span class="mono">(1/2, 1)</span>, and pure-rational Fejér sliding-window positivity.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PROVED VS OPEN HONESTY LEDGER ==================== -->
+    <section class="section-block" id="epistemic">
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow">Scientific Honesty &amp; Epistemic Hygiene · v3.29.0 / v3.30</div>
+          <h2 class="section-title">Formal results, finite evidence and open frontiers</h2>
+          <p class="section-desc">
+            The project distinguishes strictly between unconditionally proved Lean theorem statements (Tier A),
+            independently audited finite computational receipts (Tier B), and exact open all-scale mathematical seams.
+          </p>
+        </div>
+        <span class="pill gold">4 Global Conjectures: ALL OPEN</span>
+      </div>
+
+      <div class="ledger-wrap">
+        <table class="ledger-table">
+          <thead>
+            <tr>
+              <th style="width:16%;">Research Track</th>
+              <th style="width:32%;">Tier (A) — Unconditionally Proved in Lean (read hypotheses)</th>
+              <th style="width:26%;">Tier (B) — Audited Finite Certificates &amp; Paired Ablations</th>
+              <th style="width:26%;">Exact Open All-Scale Seam</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Core EFT, Rulers &amp; Crystal Shelf</strong></td>
+              <td><span class="mono">#001–#172</span> canonical pipeline: <span class="mono">ExactFlicker → ∞</span>, <span class="mono">#067</span> OMC 6-card &amp; LPF partition, <span class="mono">#166–#172</span> FAPA, Mirrored Gram, sharp 4W locks, Recursive Wave Bank (<span class="mono">#171</span>), &amp; Quadratic Strip (<span class="mono">#172</span>). Clean-room <strong>FLogPLogGLogCurves</strong> (11 mods, 109 thms) + <strong>PowerBitmapAndBackfillClock</strong> (4 pure-ℕ mods, 51 thms: <span class="mono">ω(x)+|F(A,r)|&lt;k</span>, zero-axiom <span class="mono">extraPulse</span>).</td>
+              <td>161,280/161,280 negative second-difference curvature checks killing <span class="mono">0xFF-10</span>; 6 immutable <span class="mono">0444</span> SQLite+FTS5 Crystals (<span class="mono">101,093</span> Lean decls, <span class="mono">798</span> firewalled Python scripts, 12 <span class="mono">0xFF</span> tombstones).</td>
+              <td>Extending pure-ℚ ruler bounds directly into all-scale density &amp; pair-budget inequalities across the four conjectures.</td>
+            </tr>
+            <tr>
+              <td><strong>Binary Goldbach</strong></td>
+              <td>Contiguous verification: Binary <span class="mono">≤ 223,093,290</span> &amp; Ternary <span class="mono">≤ 319,093,301</span>; 3 MUR (<span class="mono">A1–A3</span>), <span class="mono">A.7</span> Extremis sliver, pointwise <span class="mono">#169</span> Weighted-Gram CS receiver. Clean-room <strong>GoldbachPronicPairBudget</strong> (4 pure-ℕ/ℚ mods, 61 thms): <span class="mono">pronic_sixth_scale</span> (<span class="mono">H ≤ H_+ ≤ (1+2/b)H</span>), <span class="mono">PairMass &lt; Budget ⇔ CS</span>, <span class="mono">6∣k</span> on all <span class="mono">A2/A3</span>, single-shared-late-prime uniqueness, &amp; <span class="mono">same_rung_obstruction</span>.</td>
+              <td><strong>v3.31 labs (257 targets incl. 20 consecutive 10⁸ evens):</strong> Exact Pair-Budget passes <strong>257/257</strong> (<span class="mono">0.32–0.43</span> at 10⁸); Pronic <span class="mono">K(a,2)</span> passes <strong>254/257</strong> (<span class="mono">200/200</span> dense 10⁶–10⁷ &amp; <span class="mono">20/20</span> at 10⁸, <span class="mono">≤1.0253×</span>); <span class="mono">#163</span> signed pair-factor Model 3 clears <strong>257/257</strong> (<span class="mono">0.96–1.06</span> across all 6 congruence slices, <span class="mono">I_cof ≈ 1.0265</span>).</td>
+              <td><strong>Binary Goldbach remains open.</strong> Prove phase-covariant <span class="mono">ρ²</span>-decoupling keeping <span class="mono">T − ∑(2s−q)n_q</span> inside pronic budget past <span class="mono">same_rung_obstruction</span> (observed <span class="mono">≤1.03</span> vs <span class="mono">~1.8×</span> closure headroom above <span class="mono">223.09M</span>; <span class="mono">GB-SEAM-KAPPA</span>).</td>
+            </tr>
+            <tr>
+              <td><strong>Legendre's Conjecture</strong></td>
+              <td>Kurama Tails 1–8 Hardened V2; zero-slack fourth-root bipartite; <strong>v3.29.0:</strong> Golden-Ratio <span class="mono">(2c-odd)</span> <span class="mono">100% Pure_P2_mid ∀ N ≥ 2</span>, faithful <span class="mono">B₄</span> Burau, unconditional <span class="mono">[1, 434]</span> <span class="mono">#172</span> relay. Clean-room <strong>Jh M1–M6</strong> (29 mods, 199 thms): unconditional <span class="mono">W=6, 30</span> discharge (5,004 witnesses), <span class="mono">641 ≤ J₂<sup>□</sup>(210)</span>, promotion monotonicity, <span class="mono">u&lt;2p</span> cut. Clean-room <strong>P2-CRSC-PULSE</strong> (5 mods, 71 thms): <span class="mono">Pulse₁ \ Pulse₂ = P₁</span>.</td>
+              <td><strong>2,638,659</strong> byte-identical replayed blocks (<span class="mono">W ∈ {30, 210, 2,310, 30,030}</span>): dual head holds at <span class="mono">y=37</span> with <span class="mono">u&lt;2p</span> split (<span class="mono">+34</span> dual / <span class="mono">+22</span> triple at <span class="mono">30,030</span>); Vertical Shield at <span class="mono">N=510,510</span> (<span class="mono">+278</span> min margin); Cube-Root Pulse <span class="mono">1,809 − 728 = 1,081</span> primes at <span class="mono">N=10k</span> (0 FP/FN).</td>
+              <td><strong>Legendre's Conjecture remains open.</strong> Prove single remaining relay hypothesis <span class="mono">∀ n ≥ 3, TroughPass n 2</span> on newly reached square-gap starts (or uniform <span class="mono">Pulse₁ &gt; Pulse₂</span> / 2D strip discrepancy <span class="mono">GAP-L1</span>).</td>
+            </tr>
+            <tr>
+              <td><strong>Twin Primes</strong></td>
+              <td>42/42 zero-debt pure-discrete modules: 100% <span class="mono">6k−1</span> &amp; Mod-30 square immunity, <span class="mono">±6⁻¹ mod p</span> automaton, Mod-210 extinction, 5-line <span class="mono">Φ_β(θ)</span> super-solution + <span class="mono">#118</span> receiver; <strong>v3.29.0:</strong> exact BBGKY <span class="mono">N₃ → +(6/(p−2))N₄</span>, <span class="mono">#049</span> linear-limit <span class="mono">τ_obs(0+) &lt; 1</span>, <span class="mono">63/125</span> Mod-35 extinction, &amp; exact <span class="mono">16-M3</span> <span class="mono">w_orth (-4/q²)</span> + 4-pt CRT repulsion.</td>
+              <td>Mod-12 lane tracking under <span class="mono">A = 5,040</span>, 16-pt Gauss–Legendre collar sweeps, and paired BBGKY / <span class="mono">w_orth</span> dispersion checks verifying negative 4-point CRT correlation across stages.</td>
+              <td><strong>Twin Prime Conjecture remains open.</strong> Prove <span class="mono">TWIN-SEAM-C</span> on <span class="mono">θ ≤ 0.65 &lt; 2/3</span> via all-order <span class="mono">#052</span> Palm / <span class="mono">w_orth</span> CRT negative association past 1+2-gap BBGKY.</td>
+            </tr>
+            <tr>
+              <td><strong>Direct RH &amp; ERH / GRH</strong></td>
+              <td>No Siegel zero for <span class="mono">ζ</span> &amp; 35+ discriminants; <span class="mono">GRH57a/b</span> (<span class="mono">1,466.89× K*(D)</span> boost); Guinand–Weil (<span class="mono">ζ, L, ζ_{ℚ(ζ₁₂)}</span>); all-<span class="mono">d</span> GORZ; <strong>v3.29.0:</strong> universal all-<span class="mono">d</span> Hermite 3rd-order ODE, Tschirnhaus <span class="mono">0.25d³</span>, <span class="mono">d ≤ 64</span> ceiling, kernel-verified <strong>95-box</strong> <span class="mono">d=5..10</span> tail (<span class="mono">B1</span>), <span class="mono">V_pole</span> exact-ℚ <span class="mono">LDLᵀ</span>, &amp; <span class="mono">#148</span> backward Abel-2 squarefree ring.</td>
+              <td>Bounded finite Weil PD sweeps (through <span class="mono">B = 3,603,600</span>) and finite ERH conductor cases; <span class="mono">V_pole</span> projected vs. unprojected <span class="mono">(+,+,−)</span> contrast checks. All remain bounded receipts, not all-scale positivity.</td>
+              <td><strong>RH / GRH / ERH remain open.</strong> Direct RH: inter-block <span class="mono">q</span>-phase coherence on <span class="mono">#148</span> Abel-2. ERH/GRH: exclude lone <span class="mono">D_exc ≥ 2.38×10¹¹</span> &amp; discharge all-dim Weil positivity.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="honesty-callout">
+        <strong>Explicit Epistemic Boundary:</strong> ExactFlickerTheorem does <em>not</em> claim unconditional proof of
+        Binary Goldbach, Legendre's Conjecture, the Twin Prime Conjecture, or RH/GRH/ERH. Every page and interactive tool on
+        <span class="mono">lemniscate.shaffer.one</span> separates Lean-verified statements, audited finite receipts, and open symbolic seams.
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div>
+        <strong style="color:var(--text-primary);">lemniscate.shaffer.one</strong> · ExactFlickerTheorem Interactive Observatory
+        (v3.29.0 Sealed · v3.30 Crystal Caverns · Lean 4.36.0)
+      </div>
+      <div class="mono">
+        <a href="spine.html">Spine v3</a> ·
+        <a href="shear-clock.html">Shear Clock v3</a> ·
+        <a href="fractional-first-hit.html">Mod-420 First-Hit v2</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+  (function () {
+    'use strict';
+    const canvas = document.getElementById('heroLemniscate');
+    const ctx = canvas.getContext('2d');
+    const statsEl = document.getElementById('miniStats');
+    const voidEl = document.getElementById('miniVoid');
+    const spEl = document.getElementById('miniSpecies');
+    const openLink = document.getElementById('miniOpenFull');
+
+    const PRESETS = {
+      36:  { factors: '2²·3²', species: 'Perfect Square (SQ)', flog: '4.125', voidTxt: 'Sq Apex r = r_apex', voidCol: '#ff5e8a', isPrime: false, pairs: [[1,36,'triv'],[2,18,'lpf'],[3,12,'prop'],[4,9,'prop'],[6,6,'apex']], triples: [[2,2,9],[2,3,6],[3,3,4]] },
+      37:  { factors: '37 (Prime)', species: 'Prime (P-1 · Splits ℤ[i])', flog: '4.135', voidTxt: 'PRIME OUTER VOID EMPTY', voidCol: '#34d399', isPrime: true,  pairs: [[1,37,'triv']], triples: [] },
+      105: { factors: '3·5·7', species: 'Odd Triprime (P-3)', flog: '4.844', voidTxt: '3D Crystal (3, 5, 7)', voidCol: '#a78bfa', isPrime: false, pairs: [[1,105,'triv'],[3,35,'lpf'],[5,21,'prop'],[7,15,'prop']], triples: [[3,5,7]] },
+      343: { factors: '7³', species: 'Prime Cube (C³)', flog: '5.371667', voidTxt: '3D Cube Apex (7, 7, 7)', voidCol: '#ff5e8a', isPrime: false, pairs: [[1,343,'triv'],[7,49,'lpf']], triples: [[7,7,7]] },
+      720: { factors: '2⁴·3²·5', species: 'Master Anchor 6!', flog: '6.000', voidTxt: '14 Proper 2D · 3D Cloud', voidCol: '#38e8ff', isPrime: false, pairs: [[1,720,'triv'],[2,360,'lpf'],[3,240,'prop'],[4,180,'prop'],[5,144,'prop'],[6,120,'prop'],[8,90,'prop'],[9,80,'prop'],[10,72,'prop'],[12,60,'prop'],[15,48,'prop'],[16,45,'prop'],[18,40,'prop'],[20,36,'prop'],[24,30,'prop']], triples: [[2,18,20],[3,15,16],[4,12,15],[5,12,12],[6,10,12],[8,9,10]] }
+    };
+
+    const OCTANTS = [
+      [1,1,1],[1,-1,-1],[-1,1,-1],[-1,-1,1],
+      [-1,-1,-1],[-1,1,1],[1,-1,1],[1,1,-1]
+    ].map(([sx,sy,sz]) => {
+      const isEven = sx*sy*sz === 1;
+      const s3 = 1/Math.sqrt(3);
+      const u = [sx*s3, sy*s3, sz*s3];
+      let vx = -u[2]*u[0], vy = -u[2]*u[1], vz = 1 - u[2]*u[2];
+      const vl = Math.hypot(vx, vy, vz);
+      return { sx, sy, sz, isEven, u, v: [vx/vl, vy/vl, vz/vl] };
+    });
+
+    const LOBE = [];
+    for (let i = 0; i <= 48; i++) {
+      const s = (i / 48) * 2 - 1;
+      const d = (Math.PI / 4) * Math.sin(s * Math.PI / 2);
+      const r = Math.sqrt(Math.max(0, Math.cos(2 * d)));
+      LOBE.push({ a: r * Math.cos(d), b: r * Math.sin(d) });
+    }
+
+    let curN = 36, yaw = 0.55, pitch = 0.34, dragging = false, lx = 0, ly = 0;
+    let cw = 400, ch = 260;
+
+    function resize() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const rect = canvas.parentElement.getBoundingClientRect();
+      cw = Math.max(200, Math.floor(rect.width));
+      ch = Math.max(200, Math.floor(rect.height));
+      canvas.width = Math.floor(cw * dpr);
+      canvas.height = Math.floor(ch * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function proj(x, y, z, cx, cy, sc) {
+      const cyw = Math.cos(yaw), syw = Math.sin(yaw);
+      const cp = Math.cos(pitch), sp = Math.sin(pitch);
+      const x1 = x * cyw - y * syw;
+      const y1 = x * syw + y * cyw;
+      const camY = z * cp - y1 * sp;
+      const camZ = y1 * cp + z * sp;
+      const persp = (3.4 / Math.max(0.5, 4.2 - camZ)) * sc;
+      return { sx: cx + x1 * persp, sy: cy - camY * persp, z: camZ };
+    }
+
+    function setN(n) {
+      curN = n;
+      const info = PRESETS[n];
+      statsEl.innerHTML = 'N = <strong>' + n + '</strong> · ' + info.factors + ' · Flog* = ' + info.flog;
+      spEl.textContent = info.species;
+      voidEl.textContent = info.voidTxt;
+      voidEl.style.color = info.voidCol;
+      openLink.href = 'spine.html?n=' + n;
+      openLink.textContent = 'Inspect N=' + n + ' →';
+      document.querySelectorAll('.mini-preset').forEach((b) => {
+        b.classList.toggle('active', Number(b.dataset.n) === n);
+      });
+    }
+
+    document.getElementById('miniPresets').addEventListener('click', (e) => {
+      const b = e.target.closest('.mini-preset');
+      if (b) setN(Number(b.dataset.n));
+    });
+
+    canvas.addEventListener('mousedown', (e) => { dragging = true; lx = e.clientX; ly = e.clientY; });
+    window.addEventListener('mousemove', (e) => {
+      if (!dragging) return;
+      yaw += (e.clientX - lx) * 0.01;
+      pitch = Math.max(-1.2, Math.min(1.2, pitch + (e.clientY - ly) * 0.01));
+      lx = e.clientX; ly = e.clientY;
+    });
+    window.addEventListener('mouseup', () => { dragging = false; });
+
+    let last = 0;
+    function frame(ts) {
+      const dt = last ? Math.min(0.05, (ts - last) / 1000) : 0.016;
+      last = ts;
+      if (!dragging) yaw += dt * 0.28;
+
+      ctx.clearRect(0, 0, cw, ch);
+      const cx = cw * 0.5, cy = ch * 0.49;
+      const sc = Math.min(cw, ch) * 0.37;
+      const info = PRESETS[curN];
+      const q = [];
+
+      // Equatorial void ring
+      const ringPts = [];
+      const rTriv = Math.max(0.14, Math.sqrt((2 * curN) / (1 + curN * curN)));
+      for (let i = 0; i <= 36; i++) {
+        const th = (i / 36) * Math.PI * 2;
+        ringPts.push(proj(rTriv * Math.cos(th), rTriv * Math.sin(th), 0, cx, cy, sc));
+      }
+      q.push({ z: 0, draw: () => {
+        ctx.strokeStyle = info.isPrime ? 'rgba(52,211,153,0.62)' : 'rgba(245,185,66,0.45)';
+        ctx.lineWidth = 1.1; ctx.beginPath();
+        ringPts.forEach((p, i) => i ? ctx.lineTo(p.sx, p.sy) : ctx.moveTo(p.sx, p.sy));
+        ctx.stroke();
+      }});
+
+      OCTANTS.forEach((oct) => {
+        const pts = LOBE.map((c) => proj(c.a*oct.u[0] + c.b*oct.v[0], c.a*oct.u[1] + c.b*oct.v[1], c.a*oct.u[2] + c.b*oct.v[2], cx, cy, sc));
+        const zMid = pts[24].z;
+        const df = Math.max(0.35, Math.min(1, 0.72 + zMid * 0.3));
+        q.push({ z: zMid, draw: () => {
+          ctx.strokeStyle = oct.isEven ? 'rgba(56,232,255,' + (0.85 * df).toFixed(2) + ')' : 'rgba(255,94,138,' + (0.85 * df).toFixed(2) + ')';
+          ctx.lineWidth = 1.8 * df; ctx.beginPath();
+          pts.forEach((p, i) => i ? ctx.lineTo(p.sx, p.sy) : ctx.moveTo(p.sx, p.sy));
+          ctx.stroke();
+          if (info.isPrime) {
+            ctx.strokeStyle = 'rgba(52,211,153,' + (0.3 * df).toFixed(2) + ')';
+            ctx.lineWidth = 3.8 * df; ctx.stroke();
+          }
+        }});
+
+        info.pairs.forEach(([d, u, kind]) => {
+          const relR = Math.sqrt((2 * curN) / (d*d + u*u));
+          const delta = Math.PI / 4 - Math.atan2(d, u);
+          const dels = d === u ? [0] : [delta, -delta];
+          dels.forEach((del) => {
+            const a = relR * Math.cos(del), b = relR * Math.sin(del);
+            const p = proj(a*oct.u[0] + b*oct.v[0], a*oct.u[1] + b*oct.v[1], a*oct.u[2] + b*oct.v[2], cx, cy, sc);
+            q.push({ z: p.z + 0.02, draw: () => {
+              ctx.fillStyle = kind === 'apex' ? '#ff5e8a' : kind === 'lpf' ? '#38e8ff' : kind === 'triv' ? 'rgba(182,200,232,0.75)' : '#f5b942';
+              ctx.beginPath();
+              ctx.arc(p.sx, p.sy, kind === 'apex' ? 4.8 : kind === 'lpf' ? 3.8 : 2.6, 0, Math.PI * 2);
+              ctx.fill();
+            }});
+          });
+        });
+
+        const rCubeRef = 1 / (Math.sqrt(3) * Math.cbrt(curN));
+        info.triples.forEach(([a, b, c]) => {
+          const nrm = Math.sqrt(a*a + b*b + c*c);
+          const r3 = (1 / nrm) / rCubeRef;
+          const p = proj(oct.sx*(a/nrm)*r3, oct.sy*(b/nrm)*r3, oct.sz*(c/nrm)*r3, cx, cy, sc);
+          const isCube = a === b && b === c;
+          q.push({ z: p.z + 0.05, draw: () => {
+            ctx.fillStyle = isCube ? '#ff5e8a' : '#a78bfa';
+            ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 0.9;
+            ctx.beginPath(); ctx.arc(p.sx, p.sy, isCube ? 5.2 : 3.6, 0, Math.PI * 2);
+            ctx.fill(); ctx.stroke();
+          }});
+        });
+      });
+
+      const op = proj(0, 0, 0, cx, cy, sc);
+      q.push({ z: op.z + 0.01, draw: () => {
+        const g = ctx.createRadialGradient(op.sx, op.sy, 1, op.sx, op.sy, 16);
+        g.addColorStop(0, 'rgba(255,255,255,0.95)');
+        g.addColorStop(0.4, 'rgba(56,232,255,0.5)');
+        g.addColorStop(1, 'rgba(56,232,255,0)');
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(op.sx, op.sy, 16, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(op.sx, op.sy, 2.5, 0, Math.PI * 2); ctx.fill();
+      }});
+
+      q.sort((a, b) => a.z - b.z);
+      for (let i = 0; i < q.length; i++) q[i].draw();
+      requestAnimationFrame(frame);
+    }
+
+    window.addEventListener('resize', resize);
+    resize();
+    setN(36);
+    requestAnimationFrame(frame);
+  })();
+  </script>
+
+  <script src="assets/audio-player.js" defer></script>
+</body>
+</html>

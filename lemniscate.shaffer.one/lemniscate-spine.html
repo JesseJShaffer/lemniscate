@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Lemniscate Spine | ExactFlickerTheorem</title>
+  <meta name="description" content="Conceptual and mathematical guide to the EFT Lemniscate Spine: inv3D factor-hyperbola inversion, projective closure !0 ↔ ∞, the Four-Rail Mod-12 chiral carrier, and the exact 4-way Cayley–Lambert–OMC–Lemniscate rational crosswalk.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/site.css">
+  <style>
+    .spine-plot-wrap {
+      margin: 16px 0;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--bg-deep);
+      padding: 12px;
+      overflow: hidden;
+    }
+    .spine-plot-wrap svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      max-height: 400px;
+    }
+    .rail-cards {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin: 16px 0;
+    }
+    .rail-card {
+      background: var(--bg-deep);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      min-width: 0;
+    }
+    .rail-card.cyan-rail { border-top: 3px solid var(--cyan); }
+    .rail-card.gold-rail { border-top: 3px solid var(--gold); }
+    .rail-card .rail-mod {
+      font: 700 20px var(--font-mono);
+      margin-bottom: 4px;
+    }
+    .rail-card.cyan-rail .rail-mod { color: var(--cyan); }
+    .rail-card.gold-rail .rail-mod { color: var(--gold); }
+    .rail-card p {
+      margin: 6px 0 0;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+    .crosswalk-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin: 14px 0;
+    }
+    .cw-card {
+      background: var(--bg-deep);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 13px 14px;
+      min-width: 0;
+    }
+    .cw-card small {
+      display: block;
+      font: 600 10.5px var(--font-mono);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+    .cw-card strong {
+      display: block;
+      font: 700 17px var(--font-mono);
+      color: var(--cyan);
+      overflow-wrap: anywhere;
+    }
+    .cw-card span {
+      display: block;
+      font: 12px var(--font-mono);
+      color: var(--text-secondary);
+      margin-top: 4px;
+      overflow-wrap: anywhere;
+    }
+    .preset-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 10px 0 14px;
+    }
+    @media (max-width: 820px) {
+      .rail-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .crosswalk-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-nav"><a class="site-brand" href="index.html"><img class="site-brand-icon" src="favicon.svg" alt=""><span>lemniscate.shaffer.one</span><span class="site-brand-sub">EFT v3.30</span></a><nav class="site-nav-links" aria-label="Primary"><a class="site-nav-link" href="index.html">Home</a><a class="site-nav-link active" href="lemniscate-spine.html" aria-current="page">Lemniscate</a><a class="site-nav-link" href="grid-explorer.html">Grid</a><a class="site-nav-link" href="omc.html">OMC &amp; 5iBER</a><a class="site-nav-link" href="kurama.html">Kurama</a><a class="site-nav-link" href="crystal-explorer.html">Crystals</a><a class="site-nav-link" href="drift-and-crystals.html">Drift</a><a class="site-nav-link" href="overview.html">Observatory</a><a class="site-nav-link" href="bridge-cards.html">Bridge Cards</a></nav><div class="site-nav-meta"><span class="live-dot"></span><span>Lean 4.36.0 · v3.29 / Crystal 6</span></div></header>
+
+  <main class="lesson">
+    <section class="page-hero tall" aria-labelledby="spine-guide-title">
+      <img class="page-hero-art" src="assets/lemniscate-hero.webp" width="1024" height="576" alt="Conceptual geometric wireframe illustration of a cyan and amber double-lobe lemniscate inside a precision astrolabe.">
+      <div class="page-hero-copy">
+        <div class="eyebrow">00 / PROJECTIVE GEOMETRY · THE LEMNISCATE SPINE</div>
+        <h1 id="spine-guide-title">The Lemniscate <span>Spine</span></h1>
+        <p class="lead">Fold the unbounded factor hyperbola <em>xy = N</em> into a single closed figure-eight loop where opposite arithmetic arms, chiral rails, and exact rational coordinates meet at the <code>!0 ↔ ∞</code> pinch point.</p>
+        <div class="page-hero-actions">
+          <a class="btn primary" href="spine.html">Launch 3D Spine Explorer →</a>
+          <a class="btn" href="grid-explorer.html">Open Modular Grid Explorer</a>
+        </div>
+        <div class="page-hero-meta">
+          <span>inv3D inversion</span>
+          <span>Four-Rail Mod-12</span>
+          <span class="gold-tag">4-Way Cayley–Lambert–OMC</span>
+        </div>
+      </div>
+      <span class="page-hero-caption">Conceptual geometric artwork · schematic double-lobe projection</span>
+    </section>
+
+    <section class="lesson-section" id="inversion">
+      <h2>1. From an unbounded hyperbola to a closed projective loop</h2>
+      <p>Every positive integer factorization <strong>N = d · u</strong> sits on the rectangular hyperbola <code>xy = N</code>. In standard Cartesian coordinates, large cofactors drift out toward infinity while tiny divisors hug the axes, making it visually awkward to compare balanced pairs near <code>√N</code> with extreme pairs like <code>(1, N)</code>.</p>
+      <p>The <strong>Lemniscate Spine</strong> applies projective circle inversion (<code>inv3D</code>) centered at the origin. Under inversion, the distant arms of the hyperbola bend inward and close at the origin, converting both the positive branch <code>(d, u)</code> and the sign-flipped reflected branch <code>(−d, −u)</code> into a single compact figure-eight curve:</p>
+      <div class="formula">x·y = N &nbsp; ⟼ &nbsp; (X, Y) = (x / (x² + y²), &nbsp; y / (x² + y²))<br>(X² + Y²)² = X·Y / N &nbsp;&nbsp; (Bernoulli lemniscate tilted along X = Y)<br>Balanced square center: x = y = √N &nbsp; achieves maximum loop radius r<sub>max</sub> = 1 / √(2N)</div>
+      <div class="split">
+        <div>
+          <h3>Why the pinch point matters (<code>!0 ↔ ∞</code>)</h3>
+          <p>As one factor grows without bound and its partner shrinks, the inverted point pulls straight into the pinch point. Both extreme ends of the hyperbola close seamlessly into a bounded topological loop, turning infinite tail decay into a local neighborhood around the spine node.</p>
+        </div>
+        <div>
+          <h3>Dual-lobe symmetry (<code>x ↔ −x</code>)</h3>
+          <p>The cyan and gold lobes preserve sign orientation rather than collapsing <code>+x</code> and <code>−x</code>. In bilateral constructions—such as Goldbach complement arms <code>s</code> and <code>E − s</code> or pronic reflections <code>T − r</code> and <code>T + r</code>—preserving orientation keeps opposite arms distinguishable for exact conservation.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="lesson-section" id="four-rail">
+      <h2>2. The Four-Rail Mod-12 Carrier &amp; Chiral Sign Preservation</h2>
+      <p>Once the primes <code>2</code> and <code>3</code> are absorbed into an anchor divisible by <code>12</code> (including every factorial <code>N!</code> for <code>N ≥ 4</code> and every <code>4W<sub>N</sub></code> square-invariant primorial lock), every remaining prime and rough composite lives strictly on <strong>four unit rails modulo 12</strong>. Crucially, ExactFlickerTheorem never cancels the mod-4 chiral character <code>χ₄</code> across complementary arms.</p>
+      <div class="rail-cards">
+        <article class="rail-card cyan-rail">
+          <div class="rail-mod">12k + 1</div>
+          <span class="pill cyan">χ₄ = +1 · R1</span>
+          <p>Quadratic residue rail (contains all unit squares <code>p² ≡ 1 mod 12</code>). Anchor-aligned with <code>6k + 1</code>.</p>
+        </article>
+        <article class="rail-card cyan-rail">
+          <div class="rail-mod">12k + 5</div>
+          <span class="pill cyan">χ₄ = +1 · R5</span>
+          <p>Square-immune positive-chiral rail: no odd square ever lands on <code>5 mod 12</code>.</p>
+        </article>
+        <article class="rail-card gold-rail">
+          <div class="rail-mod">12k + 7</div>
+          <span class="pill gold">χ₄ = −1 · R7</span>
+          <p>Negative-chiral rail on the <code>6k + 1</code> track; carries primes <code>7, 19, 31, 43…</code> and square-free products.</p>
+        </article>
+        <article class="rail-card gold-rail">
+          <div class="rail-mod">12k + 11</div>
+          <span class="pill gold">χ₄ = −1 · R11</span>
+          <p>Square-immune negative-chiral rail (<code>−1 mod 12</code>); primes <code>11, 23, 47, 59…</code>, mirrored partner to <code>R1</code>.</p>
+        </article>
+      </div>
+      <p class="scope-note">Notice the 3-pair Mod-12 Goldbach split: <code>E ≡ 0, 6 (mod 12)</code> opens both 6-rails with zero Owner-3 shadow; <code>E ≡ 4, 10</code> locks onto square-immune <code>R5/R11</code>; <code>E ≡ 2, 8</code> progressively extinguishes squares as <code>M<sub>N</sub> = 4W<sub>N</sub></code> grows.</p>
+    </section>
+
+    <section class="lesson-section" id="crosswalk">
+      <h2>3. The Exact 4-Way Cayley–Lambert–OMC–Lemniscate Crosswalk</h2>
+      <p>Compiled unconditionally in Pillar 36 (<code>44-M1a</code>, pure <code>ℚ</code> without floating-point roots or complex imports), the Lemniscate Spine is algebraically equivalent to three other native EFT coordinate systems for any positive pair <code>(s, p)</code> with sum <code>E = s + p</code>, product <code>W = s·p</code>, midpoint <code>M = (s + p)/2</code>, and half-offset <code>r = (p − s)/2</code>:</p>
+      <div class="formula">t = (p − s) / (p + s), &nbsp;&nbsp; x = s / p, &nbsp;&nbsp; λ = 2sp / (s² + p²)<br>sp / (s + p)² &nbsp;=&nbsp; (1 − t²) / 4 &nbsp;=&nbsp; x / (1 + x)² &nbsp;=&nbsp; λ / (2(1 + λ))<br><br>Gaussian–Cayley Integer Triple: &nbsp; (u, v, D) = (M² − r², &nbsp; 2Mr, &nbsp; M² + r²), &nbsp;&nbsp; u² + v² = D²<br>Shared-Source Square Absorber: &nbsp; g = gcd(s, p) &nbsp;⟹&nbsp; gcd(E², W) = g² &nbsp;∧&nbsp; gcd(E/g, W/g²) = 1</div>
+      <p>The shared-source identity <code>gcd(E², W) = g²</code> cleanly separates any common factor square from the primitive complement pair <code>(E', W')</code> before evaluating local valuations <code>v<sub>q</sub>(E)</code> and <code>v<sub>q</sub>(W)</code>.</p>
+    </section>
+
+    <section class="lesson-section" id="interactive-lab">
+      <h2>4. Interactive Lemniscate Loop &amp; 4-Way Crosswalk Lab</h2>
+      <div class="split">
+        <div>
+          <h3>A. Exact Factor-Pair Lemniscate Plotter</h3>
+          <p>Inspect any integer <code>N</code> from <code>6</code> to <code>10,000</code>. Every integer factor pair <code>(d, N/d)</code> is plotted directly on the inverted curve <code>inv3D(d, N/d)</code>, highlighting the square-active LPF side (<code>d² ≤ N</code>) in gold and reflected cofactors in cyan.</p>
+          <div class="preset-strip">
+            <button class="btn sm" data-n="36">N = 36 (6²)</button>
+            <button class="btn sm" data-n="120">N = 120 (5!)</button>
+            <button class="btn sm" data-n="210">N = 210 (7#)</button>
+            <button class="btn sm" data-n="420">N = 420</button>
+            <button class="btn sm" data-n="720">N = 720 (6!)</button>
+            <button class="btn sm" data-n="385">N = 385 (5·7·11)</button>
+          </div>
+          <div class="control-row">
+            <label>Integer N (6–10,000)
+              <input id="lsN" type="number" min="6" max="10000" value="36">
+            </label>
+            <button class="btn primary" id="lsRun">Plot Loop</button>
+            <a class="btn" id="lsDeepLink" href="spine.html?n=36">Open in 3D Explorer →</a>
+          </div>
+          <div class="spine-plot-wrap" id="lsSvgWrap"></div>
+          <div class="stat-line" id="lsStats" aria-live="polite"></div>
+          <p class="scope-note" id="lsPairsNote"></p>
+        </div>
+
+        <div>
+          <h3>B. Exact 4-Way Rational Crosswalk &amp; Square Absorber</h3>
+          <p>Enter any two positive integers <code>s</code> and <code>p</code> (for instance a Goldbach pair <code>11 + 19 = 30</code> or a shared-factor pair <code>15 + 25 = 40</code>). Every fraction is computed in exact <code>BigInt</code> arithmetic.</p>
+          <div class="preset-strip">
+            <button class="btn sm cw-preset" data-s="11" data-p="19">11 + 19 (PA–PA)</button>
+            <button class="btn sm cw-preset" data-s="15" data-p="25">15 + 25 (g = 5)</button>
+            <button class="btn sm cw-preset" data-s="7" data-p="23">7 + 23 (R7 + R11)</button>
+            <button class="btn sm cw-preset" data-s="18" data-p="18">18 + 18 (Double root)</button>
+          </div>
+          <div class="control-row">
+            <label>Arm s
+              <input id="cwS" type="number" min="1" max="1000000" value="11">
+            </label>
+            <label>Arm p
+              <input id="cwP" type="number" min="1" max="1000000" value="19">
+            </label>
+            <button class="btn primary" id="cwRun">Verify 4-Way</button>
+          </div>
+          <div class="crosswalk-grid" id="cwGrid" aria-live="polite"></div>
+          <div class="formula" id="cwAbsorber" aria-live="polite"></div>
+          <p class="scope-note">All four coordinate channels are independently evaluated as reduced integer ratios and checked for exact equality. Browser display arithmetic; Lean proof lives in <code>44-M1a</code>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="lesson-section" id="epistemic">
+      <h2>5. Exact Lean Anchors &amp; Honest Epistemic Scope</h2>
+      <p>The Lemniscate Spine provides an exact reversible coordinate geometry and algebraic validation bridge—not a standalone primality oracle. All coordinate identities below are machine-checked in pure discrete <code>ℕ/ℤ/ℚ</code> without continuous imports, while uniform all-scale prime-existence bounds (Goldbach <code>GAP-G1</code> and Legendre Tail 9 <code>GAP-L1</code>) remain honestly open.</p>
+      <p class="source-note">
+        Live kernel anchors:
+        <code>43-M1a</code> (<code>CancellationCenteredGeodeMarkedManeAndLemniscateSpineBridge.lean</code> — Lemniscate Prime Wall, rational slopes, reversible carrier);
+        <code>44-M1a</code> (<code>CayleyLambertOMCPowerQRAndCosetReceiptsBridge.lean</code> — <code>cayley_lambert_four_way_exact</code>, <code>gaussian_cayley_sq_and_pythagorean</code>, <code>omc_product_valuation_split</code>);
+        <code>44-M1d</code> (<code>OMCReconciliationViewAndModularFiberAcyclicityBridge.lean</code> — <code>omc5iBER_gaussian_cayley_reconciliation</code>).
+      </p>
+    </section>
+
+    <div class="next-links">
+      <a class="btn primary" href="spine.html">Launch 3D Lemniscate Spine Explorer →</a>
+      <a class="btn" href="grid-explorer.html">Open Modular Coordinate Grid Explorer →</a>
+      <a class="btn" href="mur.html">Mirrored Unit Reduction →</a>
+      <a class="btn" href="omc.html">OMC &amp; 5iBER Reconciliation →</a>
+      <a class="btn" href="kurama.html">Kurama 9-Tails →</a>
+    </div>
+
+    <footer class="site-footer">
+      <div><strong>lemniscate.shaffer.one</strong> · EFT v3.29.0 Sealed · v3.30 Crystal Caverns<br>Human-directed AI research · Jesse Shaffer</div>
+      <div><a href="index.html">Home</a> · <a href="spine.html">3D Spine Explorer</a> · <a href="grid-explorer.html">Grid Explorer</a> · <a href="overview.html">Observatory</a></div>
+    </footer>
+  </main>
+
+  <script>
+  (() => {
+    const $ = id => document.getElementById(id);
+    const absBI = a => a < 0n ? -a : a;
+    const gcdBI = (a, b) => { a = absBI(a); b = absBI(b); while (b !== 0n) { const t = a % b; a = b; b = t; } return a; };
+    const frac = (n, d) => {
+      if (d < 0n) { n = -n; d = -d; }
+      const g = gcdBI(n, d) || 1n;
+      return [n / g, d / g];
+    };
+    const fmtF = ([n, d]) => d === 1n ? n.toString() : `${n}/${d}`;
+
+    function isPrimeNum(n) {
+      if (n < 2) return false;
+      if (n % 2 === 0) return n === 2;
+      for (let d = 3; d * d <= n; d += 2) if (n % d === 0) return false;
+      return true;
+    }
+
+    function plotLoop() {
+      let N = Math.floor(Number($('lsN').value));
+      if (!Number.isFinite(N) || N < 6) N = 6;
+      if (N > 10000) N = 10000;
+      $('lsN').value = N;
+      $('lsDeepLink').href = `spine.html?n=${N}`;
+
+      const pairs = [];
+      for (let d = 1; d * d <= N; d++) {
+        if (N % d === 0) {
+          pairs.push([d, N / d]);
+          if (d * d !== N) pairs.push([N / d, d]);
+        }
+      }
+      pairs.sort((a, b) => a[0] - b[0]);
+
+      const cx = 250, cy = 195;
+      const rMax = 1 / Math.sqrt(2 * N);
+      const scale = 158 / rMax;
+
+      const pts = [];
+      const steps = 180;
+      const logMin = Math.log(0.15), logMax = Math.log(N / 0.15);
+      for (let i = 0; i <= steps; i++) {
+        const x = Math.exp(logMin + (logMax - logMin) * (i / steps));
+        const y = N / x;
+        const denom = x * x + y * y;
+        const X = cx + (x / denom) * scale;
+        const Y = cy - (y / denom) * scale;
+        pts.push(`${X.toFixed(1)},${Y.toFixed(1)}`);
+      }
+      const posPath = `M ${cx} ${cy} L ` + pts.join(' L ') + ` Z`;
+
+      const negPts = [];
+      for (let i = 0; i <= steps; i++) {
+        const x = Math.exp(logMin + (logMax - logMin) * (i / steps));
+        const y = N / x;
+        const denom = x * x + y * y;
+        const X = cx - (x / denom) * scale;
+        const Y = cy + (y / denom) * scale;
+        negPts.push(`${X.toFixed(1)},${Y.toFixed(1)}`);
+      }
+      const negPath = `M ${cx} ${cy} L ` + negPts.join(' L ') + ` Z`;
+
+      let dots = '';
+      for (const [d, u] of pairs) {
+        const denom = d * d + u * u;
+        const px = cx + (d / denom) * scale;
+        const py = cy - (u / denom) * scale;
+        const nx = cx - (d / denom) * scale;
+        const ny = cy + (u / denom) * scale;
+        const balanced = d === u;
+        const trivial = d === 1 || u === 1;
+        const col = balanced ? '#34d399' : trivial ? '#a78bfa' : d < u ? '#f5b942' : '#38e8ff';
+        const rad = balanced ? 5.8 : trivial ? 4.4 : 4.2;
+        dots += `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${rad}" fill="${col}" stroke="#060a13" stroke-width="1.4"><title>(${d}, ${u}) · ${d}×${u}=${N}</title></circle>`;
+        dots += `<circle cx="${nx.toFixed(1)}" cy="${ny.toFixed(1)}" r="${(rad * 0.85).toFixed(1)}" fill="${col}" opacity="0.65" stroke="#060a13" stroke-width="1"><title>(−${d}, −${u}) reflected</title></circle>`;
+      }
+
+      $('lsSvgWrap').innerHTML = `
+        <svg viewBox="0 0 500 390" role="img" aria-label="Exact inverted lemniscate loop for xy=${N}">
+          <defs>
+            <pattern id="lsGrid" width="25" height="25" patternUnits="userSpaceOnUse">
+              <path d="M25 0H0V25" fill="none" stroke="#182742" stroke-width="0.7"/>
+            </pattern>
+          </defs>
+          <rect x="10" y="10" width="480" height="370" rx="10" fill="url(#lsGrid)"/>
+          <circle cx="${cx}" cy="${cy}" r="158" fill="none" stroke="#2c446d" stroke-dasharray="4 6"/>
+          <line x1="20" y1="${cy}" x2="480" y2="${cy}" stroke="#2f486e" stroke-width="1"/>
+          <line x1="${cx}" y1="20" x2="${cx}" y2="370" stroke="#2f486e" stroke-width="1"/>
+          <line x1="${cx - 140}" y1="${cy + 140}" x2="${cx + 140}" y2="${cy - 140}" stroke="#233759" stroke-dasharray="3 4"/>
+          <path d="${negPath}" fill="rgba(56,232,255,0.08)" stroke="#38e8ff" stroke-width="2"/>
+          <path d="${posPath}" fill="rgba(245,185,66,0.09)" stroke="#f5b942" stroke-width="2.2"/>
+          ${dots}
+          <circle cx="${cx}" cy="${cy}" r="5" fill="#ffffff"/>
+          <text x="22" y="30" fill="#95aad0" font-family="monospace" font-size="11">inv3D(xy = ${N}) · ${pairs.length} ordered pairs</text>
+          <text x="22" y="368" fill="#f5b942" font-family="monospace" font-size="10.5">● d &lt; u (LPF side) &nbsp; </text>
+          <text x="156" y="368" fill="#38e8ff" font-family="monospace" font-size="10.5">● d &gt; u (cofactor) &nbsp;</text>
+          <text x="292" y="368" fill="#34d399" font-family="monospace" font-size="10.5">● √N square &nbsp;</text>
+          <text x="385" y="368" fill="#a78bfa" font-family="monospace" font-size="10.5">● (1, N)</text>
+        </svg>`;
+
+      const properPairs = pairs.filter(([d, u]) => d > 1 && d <= u);
+      const lpf = pairs.find(([d]) => d > 1)?.[0] ?? N;
+      const mod12 = N % 12;
+      const chi4 = N % 2 === 0 ? 'even (0)' : (N % 4 === 1 ? '+1 (1 mod 4)' : '−1 (3 mod 4)');
+      $('lsStats').innerHTML = `
+        <div><strong>${pairs.length}</strong><small>Divisors τ(N)</small></div>
+        <div><strong>${properPairs.length}</strong><small>Proper pairs (2 ≤ d ≤ u)</small></div>
+        <div><strong>${isPrimeNum(N) ? 'PRIME' : 'LPF ' + lpf}</strong><small>Owner status</small></div>
+        <div><strong>${mod12} mod 12</strong><small>χ₄ = ${chi4}</small></div>`;
+      $('lsPairsNote').textContent = `Proper pairs (d ≤ u): ${properPairs.length ? properPairs.map(([d, u]) => `${d}×${u}`).join(', ') : 'None (N is prime — only trivial boundary pair 1×' + N + ')'}.`;
+    }
+
+    function runCrosswalk() {
+      let s = BigInt(Math.max(1, Math.min(1000000, Math.floor(Number($('cwS').value) || 1))));
+      let p = BigInt(Math.max(1, Math.min(1000000, Math.floor(Number($('cwP').value) || 1))));
+      $('cwS').value = s.toString();
+      $('cwP').value = p.toString();
+
+      const E = s + p;
+      const W = s * p;
+      const g = gcdBI(s, p);
+      const g2 = gcdBI(E * E, W);
+      const Ep = E / g, Wp = W / (g * g);
+
+      const yOMC = frac(W, E * E);
+      const tF = frac(p - s, E);
+      const yMur = frac(E * E - (p - s) * (p - s), 4n * E * E);
+      const xF = frac(s, p);
+      const yLam = frac(s * p, (s + p) * (s + p));
+      const lamF = frac(2n * W, s * s + p * p);
+      const yCay = frac(2n * W, 2n * (s * s + p * p + 2n * W));
+
+      // Scaled integer Gaussian-Cayley triple using 2M = E, 2r = p - s
+      const twoM = E, twoR = p - s;
+      const u = twoM * twoM - twoR * twoR;
+      const v = 2n * twoM * twoR;
+      const D = twoM * twoM + twoR * twoR;
+      const pythOK = u * u + v * v === D * D;
+      const allEq = fmtF(yOMC) === fmtF(yMur) && fmtF(yOMC) === fmtF(yLam) && fmtF(yOMC) === fmtF(yCay);
+
+      $('cwGrid').innerHTML = `
+        <div class="cw-card"><small>1 · OMC Ratio sp/(s+p)²</small><strong>${fmtF(yOMC)}</strong><span>E = ${E}, W = ${W}</span></div>
+        <div class="cw-card"><small>2 · MUR (1 − t²)/4</small><strong>${fmtF(yMur)}</strong><span>t = (p−s)/(p+s) = ${fmtF(tF)}</span></div>
+        <div class="cw-card"><small>3 · Lambert x/(1 + x)²</small><strong>${fmtF(yLam)}</strong><span>x = s/p = ${fmtF(xF)}</span></div>
+        <div class="cw-card"><small>4 · Cayley–Lemniscate λ/(2(1+λ))</small><strong>${fmtF(yCay)}</strong><span>λ = 2sp/(s²+p²) = ${fmtF(lamF)}</span></div>`;
+
+      $('cwAbsorber').textContent =
+        `4-Way Exact Identity: ${allEq ? 'EXACT MATCH (' + fmtF(yOMC) + ')' : 'MISMATCH'}\n` +
+        `Shared-Source Square Absorber: g = gcd(${s},${p}) = ${g}  ⇒  gcd(E², W) = ${g2} = g²\n` +
+        `Reduced Primitive Pair: E' = ${Ep}, W' = ${Wp}, gcd(E', W') = ${gcdBI(Ep, Wp)}\n` +
+        `Gaussian–Cayley Triple (scaled ×4): u=${u}, v=${v}, D=${D}  ⇒  u²+v²=D² (${pythOK ? 'TRUE' : 'FALSE'})`;
+    }
+
+    $('lsRun').addEventListener('click', plotLoop);
+    $('lsN').addEventListener('change', plotLoop);
+    document.querySelectorAll('[data-n]').forEach(btn => btn.addEventListener('click', () => {
+      $('lsN').value = btn.dataset.n;
+      plotLoop();
+    }));
+
+    $('cwRun').addEventListener('click', runCrosswalk);
+    $('cwS').addEventListener('change', runCrosswalk);
+    $('cwP').addEventListener('change', runCrosswalk);
+    document.querySelectorAll('.cw-preset').forEach(btn => btn.addEventListener('click', () => {
+      $('cwS').value = btn.dataset.s;
+      $('cwP').value = btn.dataset.p;
+      runCrosswalk();
+    }));
+
+    plotLoop();
+    runCrosswalk();
+  })();
+  </script>
+
+  <script src="assets/audio-player.js" defer></script>
+</body>
+</html>
