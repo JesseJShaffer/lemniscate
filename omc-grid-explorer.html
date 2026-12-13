@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="description" content="Interactive Exact Flicker Theorem explorer for modular signatures, OMC complements, diagonal shear and primorial lighthouse phases.">
+  <title>OMC Grid Lab · Exact Flicker Theorem</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/omc-grid-explorer.css">
+  <script type="module" src="assets/omc-grid-explorer.mjs"></script>
+</head>
+<body>
+  <header class="site-nav"><a class="site-brand" href="index.html"><img class="site-brand-icon" src="favicon.svg" alt=""><span>lemniscate.shaffer.one</span><span class="site-brand-sub">EFT v3.30</span></a><nav class="site-nav-links" aria-label="Primary"><a class="site-nav-link" href="index.html">Home</a><a class="site-nav-link" href="lemniscate-spine.html">Lemniscate</a><a class="site-nav-link" href="grid-explorer.html">Grid</a><a class="site-nav-link" href="coordinate-grid.html">Signed Q/r</a><a class="site-nav-link active" href="omc-grid-explorer.html" aria-current="page">OMC Lab</a><a class="site-nav-link" href="omc.html">OMC &amp; 5iBER</a><a class="site-nav-link" href="kurama.html">Kurama</a><a class="site-nav-link" href="crystal-explorer.html">Crystals</a><a class="site-nav-link" href="drift-and-crystals.html">Drift</a><a class="site-nav-link" href="bibliography.html">Bibliography</a><a class="site-nav-link" href="overview.html">Observatory</a><a class="site-nav-link" href="bridge-cards.html">Bridge Cards</a></nav><div class="site-nav-meta"><span class="live-dot"></span><span>Lean 4.36.0 · v3.30.0 Sealed</span></div></header>
+  <main class="page-wrap lab">
+    <header class="lab-heading">
+      <div>
+        <a class="lab-back" href="coordinate-grid.html">Signed Q/r lesson</a> · <a class="lab-back" href="grid-explorer.html">Main Grid Explorer</a>
+        <h1>OMC Grid Lab</h1>
+        <p>Read the quotient and remainder of every visible cell. Follow a reflected pair, trace a shear across modulus rows, or watch which phases lock at a primorial.</p>
+      </div>
+      <nav class="lab-jump" aria-label="Explorer sections">
+        <a href="#matrix">Grid</a><a href="#omc">OMC</a><a href="#shear">Shear</a><a href="#lighthouse">Lighthouse</a>
+      </nav>
+    </header>
+
+    <section class="lab-panel lab-controls" aria-label="Grid controls">
+      <form id="grid-settings">
+        <div class="lab-fields">
+          <label>Selected integer <var>x</var><input id="grid-x" type="number" min="2" max="1000000" step="1" value="23" required></label>
+          <label>Even OMC target <var>E</var><input id="grid-e" type="number" min="4" max="1000000" step="2" value="60" required></label>
+          <label>Modulus ceiling<input id="grid-ceiling" type="number" min="3" max="37" step="1" value="13" required></label>
+          <label>Signature rows<select id="grid-rows"><option value="full">Full modular</option><option value="prime">Prime modular</option></select></label>
+          <label>Cell display<select id="grid-display"><option value="r">Remainder r</option><option value="qr">Quotient · remainder</option></select></label>
+          <button class="btn primary" type="submit">Update grid</button>
+        </div>
+      </form>
+      <div class="lab-control-bottom">
+        <fieldset class="lab-overlays">
+          <legend>Overlays</legend>
+          <label><input id="layer-omc" type="checkbox" checked> OMC mirror</label>
+          <label><input id="layer-shear" type="checkbox" checked> Shear ray</label>
+          <label><input id="layer-lighthouse" type="checkbox" checked> Lighthouse</label>
+        </fieldset>
+        <div class="lab-presets" aria-label="Example configurations">
+          <button class="btn sm" type="button" data-preset="pair">23 + 37 prime pair</button>
+          <button class="btn sm" type="button" data-preset="owner">11 + 49 obstruction</button>
+        </div>
+      </div>
+      <noscript><p>Enable JavaScript to calculate the modular signature grid and its overlays.</p></noscript>
+    </section>
+
+    <div class="lab-workspace" id="matrix">
+      <section class="lab-panel lab-matrix" aria-labelledby="matrix-title">
+        <div class="lab-panel-head">
+          <div><h2 id="matrix-title">Modular signature grid</h2><p id="grid-range"></p></div>
+          <div class="lab-actions" aria-label="Grid window">
+            <button type="button" class="btn sm" data-pan="-1">Previous 12</button>
+            <button type="button" class="btn sm" data-pan="1">Next 12</button>
+          </div>
+        </div>
+        <p class="lab-caption">Columns are integers. Rows are moduli. Choose a cell to inspect it, or use the arrow keys to move between cells.</p>
+        <div class="lab-legend" aria-label="Grid legend">
+          <span class="key-source">Selected x</span><span class="key-complement">Complement E − x</span>
+          <span class="key-anchor">Lighthouse A</span><span class="key-shear">Diagonal shear</span>
+          <span class="key-factor">Proper zero</span><span class="key-self">Self row m = x</span>
+        </div>
+        <div class="matrix-scroll" tabindex="0" role="region" aria-label="Scrollable modular signature matrix">
+          <table id="signature-matrix" aria-label="Exact modular signature matrix"></table>
+        </div>
+        <p class="lab-caption">A proper zero has <var>r</var> = 0 and 2 ≤ <var>m</var> &lt; <var>x</var>. The self row is a divisibility identity and cannot certify compositeness. Prime-only mode restricts the rows to primes.</p>
+      </section>
+
+      <aside class="lab-panel lab-inspector" aria-labelledby="inspector-title">
+        <h2 id="inspector-title">Cell inspector</h2>
+        <div id="inspector" aria-live="polite"></div>
+        <button id="go-complement" class="btn" type="button">Go to complement</button>
+      </aside>
+    </div>
+
+    <section class="lab-panel lab-demo" id="omc" aria-labelledby="omc-title">
+      <div><h2 id="omc-title">OMC &amp; 5iBER</h2>
+        <p>Reflect the selected integer across <var>M</var> = <var>E</var>/2. The radius <var>R</var> gives the bilateral endpoints <var>M</var> − <var>R</var> and <var>M</var> + <var>R</var>. Each modulus row reflects its remainder by subtracting it from the target phase and reducing modulo that row.</p>
+        <p>For a prime source on the lower arm, OMC inspects the upper complement’s proper prime divisors up to its square root. The least such divisor owns the obstruction. When the complement is prime, the pair is a witness for this target.</p>
+      </div>
+      <div id="omc-details" class="lab-readout"></div>
+    </section>
+
+    <section class="lab-panel lab-demo" id="shear" aria-labelledby="shear-title">
+      <div><h2 id="shear-title">Diagonal shear</h2>
+        <p>The gold overlay starts at <var>x</var> = <var>A</var> in row <var>p</var>. Moving one modulus row and one integer to the right preserves <var>x</var> − <var>m</var> = <var>A</var> − <var>p</var>. Prime-only mode omits the intervening composite rows.</p>
+        <p>When adjacent cells also share a positive quotient <var>Q</var>, increasing both <var>x</var> and <var>m</var> by 1 decreases the remainder by <var>Q</var> − 1. The inspector checks the same-quotient condition at the selected cell.</p>
+        <label class="lab-inline">Start modulus <var>p</var><select id="shear-start"></select></label>
+      </div>
+      <div id="shear-details" class="lab-readout"></div>
+    </section>
+
+    <section class="lab-panel lab-demo" id="lighthouse" aria-labelledby="lighthouse-title">
+      <div><h2 id="lighthouse-title">Primorial lighthouse</h2>
+        <p>Multiply the head primes to form <var>W</var>. At a lighthouse <var>A</var> = <var>kW</var>, every divisor of <var>W</var> has zero phase. Along those rows, shifts by <var>W</var> preserve the remainder. Other rows advance by <var>W</var> mod <var>m</var> and return after <var>m</var>/gcd(<var>m</var>, <var>W</var>) shifts.</p>
+        <p>The factorial at the same cutoff has zero phase through every modulus up to the cutoff. A zero introduced by the multiplier <var>k</var> alone applies at this anchor. The inspector distinguishes it from a phase that repeats every <var>W</var>.</p>
+        <form id="anchor-settings" class="lab-anchor-fields">
+          <label>Head prime<select id="head-prime"><option value="3">3 → W = 6</option><option value="5" selected>5 → W = 30</option><option value="7">7 → W = 210</option><option value="11">11 → W = 2,310</option><option value="13">13 → W = 30,030</option></select></label>
+          <label>Multiplier <var>k</var><input id="anchor-multiple" type="number" min="1" max="166666" step="1" value="1" required></label>
+          <label>Mirror offset <var>s</var><input id="mirror-offset" type="number" min="1" max="28" step="1" value="7" required></label>
+          <button class="btn primary" type="submit">Update lighthouse</button>
+        </form>
+        <div class="lab-actions lab-lighthouse-actions">
+          <button id="go-anchor" class="btn" type="button">Center on lighthouse</button>
+          <button id="advance-wave" class="btn" type="button">Advance x by W</button>
+          <button id="use-anchor-target" class="btn" type="button">Use A ± s as OMC pair</button>
+        </div>
+      </div>
+      <div id="lighthouse-details" class="lab-readout"></div>
+    </section>
+
+    <section class="lab-sources">
+      <h2>Lean sources</h2>
+      <ul>
+        <li><span>Full Modular Signatures</span> and <span>Prime Modular Signatures</span></li>
+        <li><span>OMC5iBER_Definition</span> and <span>Modular Complement Rules</span></li>
+        <li><span>Coordinate Grid Topology</span> and <span>Factorial and Primorial Lighthouse</span></li>
+      </ul>
+    </section>
+    <footer class="site-footer">
+      <span>lemniscate.shaffer.one · v3.30.0 Sealed · Crystal Caverns</span>
+      <span><a href="shear-clock.html">Bitmap Shear Clock</a> · <a href="spine.html">Lemniscate Spine</a> · <a href="omc.html">OMC &amp; 5iBER lesson</a></span>
+    </footer>
+  </main>
+  <script src="assets/audio-player.js" defer></script>
+</body>
+</html>

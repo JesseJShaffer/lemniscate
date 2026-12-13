@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="description" content="Explore the Exact Flicker Theorem coordinate grid, quotient and remainder, and the signed !0 reflection with a live integer grid.">
+  <title>Coordinate Grid · Exact Flicker Theorem</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/coordinate-grid.css">
+  <script type="module" src="assets/coordinate-grid.mjs"></script>
+</head>
+<body>
+  <header class="site-nav"><a class="site-brand" href="index.html"><img class="site-brand-icon" src="favicon.svg" alt=""><span>lemniscate.shaffer.one</span><span class="site-brand-sub">EFT v3.30</span></a><nav class="site-nav-links" aria-label="Primary"><a class="site-nav-link" href="index.html">Home</a><a class="site-nav-link" href="lemniscate-spine.html">Lemniscate</a><a class="site-nav-link" href="grid-explorer.html">Grid</a><a class="site-nav-link active" href="coordinate-grid.html" aria-current="page">Signed Q/r</a><a class="site-nav-link" href="omc-grid-explorer.html">OMC Lab</a><a class="site-nav-link" href="omc.html">OMC &amp; 5iBER</a><a class="site-nav-link" href="kurama.html">Kurama</a><a class="site-nav-link" href="crystal-explorer.html">Crystals</a><a class="site-nav-link" href="drift-and-crystals.html">Drift</a><a class="site-nav-link" href="bibliography.html">Bibliography</a><a class="site-nav-link" href="overview.html">Observatory</a><a class="site-nav-link" href="bridge-cards.html">Bridge Cards</a></nav><div class="site-nav-meta"><span class="live-dot"></span><span>Lean 4.36.0 · v3.30.0 Sealed</span></div></header>
+  <main class="grid-page">
+    <section class="coordinate-hero" aria-labelledby="page-title">
+      <img src="assets/coordinate-loop.webp" alt="" width="2048" height="1152" fetchpriority="high">
+      <div class="coordinate-hero-copy">
+        <p class="eyebrow">Exact Flicker Theorem · Topologies</p>
+        <h1 id="page-title">Coordinate grid</h1>
+        <p>The quotient <var>Q</var> tells you which wave an integer is in. The remainder <var>r</var> tells you which slot it occupies. Keep both and you can recover the integer exactly, even across the <code>!0</code> sign flip.</p>
+        <p class="coordinate-hero-actions">
+          <a class="btn primary" href="omc-grid-explorer.html">Open the OMC Grid Lab</a>
+          <a class="btn" href="#explorer">Try signed Q, r</a>
+          <a class="btn" href="#reflection">See the sign flip</a>
+        </p>
+      </div>
+    </section>
+    <p class="art-caption">The illustration uses the projective loop to bring the two ends of the number line together visually. On the integer grid, the two arms are related by <var>x</var> ↔ −<var>x</var>, with <code>!0</code> marking the fixed origin. <a href="#projection">About the projection</a></p>
+
+    <section class="grid-section" aria-labelledby="address-title">
+      <h2 id="address-title">One integer, one address</h2>
+      <p>Choose a positive anchor <var>A</var>. Every signed integer <var>x</var> has a unique address <strong>(<var>Q</var>, <var>r</var>)</strong>. Compute <var>Q</var> by rounding <var>x</var>/<var>A</var> down, then take <var>r</var> = <var>x</var> − <var>A</var>·<var>Q</var>. Lean calls these fields <code>t_wave</code> and <code>r_slot</code>.</p>
+      <p class="grid-equation"><var>x</var> = <var>A</var>·<var>Q</var> + <var>r</var> <span>0 ≤ <var>r</var> &lt; <var>A</var></span></p>
+      <div class="coordinate-notes">
+        <div><h3><var>Q</var> names the wave</h3><p>Wave <var>Q</var> starts at <var>A</var>·<var>Q</var> and ends at <var>A</var>·(<var>Q</var> + 1) − 1. Adding <var>A</var> advances one wave and preserves the slot.</p></div>
+        <div><h3><var>r</var> names the slot</h3><p>At anchor 12, the integers 5, 17 and 29 all have slot 5. Their wave indices are 0, 1 and 2. The remainder repeats while the quotient carries the position.</p></div>
+      </div>
+    </section>
+
+    <section class="grid-section explorer-panel" id="explorer" aria-labelledby="explorer-title">
+      <h2 id="explorer-title">Q, r explorer</h2>
+      <p>Change the integer or anchor, then compare its cell with the reflected cell. Enter <var>A</var> = 0 to inspect Lean’s zero-modulus case.</p>
+      <form id="grid-explorer" class="grid-controls">
+        <label for="grid-integer"><span>Integer <var>x</var></span>
+          <input id="grid-integer" name="x" type="text" value="17" maxlength="31" inputmode="numeric" autocomplete="off" spellcheck="false">
+        </label>
+        <label for="grid-anchor"><span>Anchor <var>A</var></span>
+          <input id="grid-anchor" name="anchor" type="text" value="12" maxlength="31" inputmode="numeric" autocomplete="off" spellcheck="false">
+        </label>
+        <div class="grid-buttons" aria-label="Change the integer">
+          <button class="btn" type="button" data-step="-1" aria-label="Subtract one from x">−1</button>
+          <button class="btn" type="button" data-step="1" aria-label="Add one to x">+1</button>
+          <button class="btn primary" type="button" id="flip-integer">Flip sign</button>
+        </div>
+        <div class="grid-buttons grid-presets" aria-label="Examples at anchor 12">
+          <span>Examples at <var>A</var> = 12</span>
+          <button class="btn sm" type="button" data-example="17">Off the zero slot</button>
+          <button class="btn sm" type="button" data-example="24">Exact multiple</button>
+          <button class="btn sm" type="button" data-example="0">Origin</button>
+        </div>
+      </form>
+      <p id="grid-error" class="grid-error" role="alert" hidden></p>
+      <div id="grid-result">
+        <div class="coordinate-results" aria-live="polite">
+          <div class="coordinate-result selected"><span>Integer <var>x</var></span><strong id="input-coordinate">(1, 5)</strong><p id="input-equation">17 = 12 × (1) + 5</p></div>
+          <div class="coordinate-result reflected"><span>Reflection −<var>x</var></span><strong id="reflected-coordinate">(−2, 7)</strong><p id="reflected-equation">−17 = 12 × (−2) + 7</p></div>
+        </div>
+        <p class="grid-rule" id="grid-rule">Off the zero slot, borrow one wave and complement the slot.</p>
+        <div class="grid-table-scroll" id="grid-table-scroll" tabindex="0" role="region" aria-label="Scrollable quotient and remainder grid">
+          <table class="coordinate-table" id="coordinate-table"></table>
+        </div>
+      </div>
+      <noscript><p>With <var>A</var> = 12, the address of 17 is (1, 5) and the address of −17 is (−2, 7). Enable JavaScript to explore other integers.</p></noscript>
+    </section>
+
+    <section class="grid-section" id="reflection" aria-labelledby="reflection-title">
+      <h2 id="reflection-title">What the sign flip does</h2>
+      <div class="coordinate-notes">
+        <div><h3>On slot zero</h3><p class="grid-equation">(<var>Q</var>, 0) ↔ (−<var>Q</var>, 0)</p><p>There is no remainder to borrow. At <var>A</var> = 12, 24 is (2, 0) and −24 is (−2, 0).</p></div>
+        <div><h3>Off slot zero</h3><p class="grid-equation">(<var>Q</var>, <var>r</var>) ↔ (−<var>Q</var> − 1, <var>A</var> − <var>r</var>)</p><p>Rewrite −<var>A</var>·<var>Q</var> − <var>r</var> as <var>A</var>·(−<var>Q</var> − 1) + (<var>A</var> − <var>r</var>) to keep the new slot between 0 and <var>A</var> − 1.</p></div>
+      </div>
+      <p>The positive prefix 1 through <var>A</var> − 1 is in wave 0. Reflection puts it in wave −1 with the slots reversed. At anchor 12, 1 reflects from (0, 1) to (−1, 11). Applying the rule twice recovers the starting address.</p>
+      <p>The integer 0 is always at (0, 0). A separate Lean convention sends every input to (0, 0) when the modulus itself is zero. This is the <code>!0</code> absorber, where the original input can no longer be recovered from the pair.</p>
+    </section>
+
+    <section class="grid-section" id="projection" aria-labelledby="projection-title">
+      <h2 id="projection-title">Four rails and the projected loop</h2>
+      <p>At anchor 12, the slots coprime to 12 are <strong>1, 5, 7 and 11</strong>. Those are the four rails in the illustration. Each rail keeps the same slot as <var>Q</var> changes. Negation exchanges 1 with 11 and 5 with 7, with the accompanying wave shift. Primes greater than 3 lie on these rails, and composites can occupy them too.</p>
+      <p>In the projective-circle view, the positive and negative ends meet at one point at infinity. In the project’s sign-carrying double cover, one circuit of the projected circle flips the sign at the seam and a second restores it. The Lean coordinate theorem above describes the exact reflection of finite integer addresses.</p>
+      <span class="coordinate-source">Projective-circle research notes</span>
+    </section>
+
+    <section class="grid-section" aria-labelledby="shear-title">
+      <h2 id="shear-title">From wave address to shear</h2>
+      <p>Keep the grid anchor <var>A</var> fixed and read the same nonnegative integer <var>n</var> in a divisor row <var>d</var>. The grid uses (<code>t_wave</code>, <code>r_slot</code>) and that row uses (<code>u_cof</code>, <code>rem</code>). Lean’s wave–shear witness ties the two coordinates to the same integer.</p>
+      <p class="grid-equation"><var>n</var> = <var>A</var>·<var>Q</var> + <var>r</var> = <var>d</var>·<var>u</var> + <var>s</var> <span>0 ≤ <var>s</var> &lt; <var>d</var></span></p>
+      <p>For example, 35 = 12 × 2 + 11 = 5 × 7 + 0. It sits at wave 2, slot 11 in the anchor grid. In the divisor-5 row it has quotient 7 and zero remainder, so 5 divides 35. A zero in the divisor row can land on a nonzero grid slot.</p>
+      <div class="coordinate-hero-actions">
+        <a class="btn" href="shear-clock.html">Open the Bitmap Shear Clock</a>
+        <a class="btn" href="flicker.html">Continue to Exact Flicker</a>
+      </div>
+    </section>
+
+    <section class="grid-section" aria-labelledby="sources-title">
+      <h2 id="sources-title">Lean sources</h2>
+      <ul class="coordinate-sources">
+        <li><a href="crystal-explorer.html" data-eft-github-placeholder="CoordinateGridTopology.lean" title="ExactFlickerTheorem GitHub source link coming soon — browse declarations in Crystal Explorer">CoordinateGridTopology.lean</a><span><code>toGridCoord</code> and <code>ofGridCoord_toGridCoord</code> define the natural-number address and reconstruct its input.</span></li>
+        <li><a href="crystal-explorer.html" data-eft-github-placeholder="SignedCoordinateGridTopology.lean" title="ExactFlickerTheorem GitHub source link coming soon — browse declarations in Crystal Explorer">SignedCoordinateGridTopology.lean</a><span><code>toSignedGridCoord</code>, <code>toSignedGridCoord_zero_modulus</code> and <code>bangZero_grid_reflection_split</code> establish the signed grid and the two reflection cases.</span></li>
+        <li><a href="crystal-explorer.html" data-eft-github-placeholder="SignedModularSignatures.lean" title="ExactFlickerTheorem GitHub source link coming soon — browse declarations in Crystal Explorer">SignedModularSignatures.lean</a><span><code>reconstruct_signedQRSignatureOf</code> recovers the integer for a positive modulus. The signed negation theorems implement the quotient carry.</span></li>
+        <li><a href="crystal-explorer.html" data-eft-github-placeholder="FiveUP_WaveShear_Quotient_CRT_BridgeGuard.lean" title="ExactFlickerTheorem GitHub source link coming soon — browse declarations in Crystal Explorer">FiveUP_WaveShear_Quotient_CRT_BridgeGuard.lean</a><span><code>WaveShearQuotientWitness</code> retains both addresses. <code>zeroFiberHit_iff_dvd</code> identifies exact divisibility.</span></li>
+      </ul>
+    </section>
+
+    <footer class="site-footer">
+      <span>lemniscate.shaffer.one · v3.30.0 Sealed · Crystal Caverns</span>
+      <span><a href="index.html#learn">Learn</a> · <a href="bibliography.html">Research bibliography</a></span>
+    </footer>
+  </main>
+  <script src="assets/audio-player.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<meta name="description" content="An annotated research bibliography for Exact Flicker Theorem, with sources for Burau gap composition, the original RH, and prime gaps.">
+<title>Research Bibliography | Lemniscate</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/bibliography.css">
+</head>
+<body>
+<a class="bib-skip" href="#main">Skip to content</a>
+<header class="site-nav"><a class="site-brand" href="index.html"><img class="site-brand-icon" src="favicon.svg" alt=""><span>lemniscate.shaffer.one</span><span class="site-brand-sub">EFT v3.30</span></a><nav class="site-nav-links" aria-label="Primary"><a class="site-nav-link" href="index.html">Home</a><a class="site-nav-link" href="lemniscate-spine.html">Lemniscate</a><a class="site-nav-link" href="grid-explorer.html">Grid</a><a class="site-nav-link" href="coordinate-grid.html">Signed Q/r</a><a class="site-nav-link" href="omc-grid-explorer.html">OMC Lab</a><a class="site-nav-link" href="omc.html">OMC &amp; 5iBER</a><a class="site-nav-link" href="kurama.html">Kurama</a><a class="site-nav-link" href="crystal-explorer.html">Crystals</a><a class="site-nav-link" href="drift-and-crystals.html">Drift</a><a class="site-nav-link active" href="bibliography.html" aria-current="page">Bibliography</a><a class="site-nav-link" href="overview.html">Observatory</a><a class="site-nav-link" href="bridge-cards.html">Bridge Cards</a></nav><div class="site-nav-meta"><span class="live-dot"></span><span>Lean 4.36.0 · v3.30.0 Sealed</span></div></header>
+<main id="main" class="bib">
+  <header class="bib-hero">
+    <div class="bib-hero-grid">
+      <div>
+        <p class="bib-kicker">Lemniscate Research Library · EFT v3.30.0</p>
+        <h1>Research Bibliography</h1>
+        <p>External papers and formal libraries, annotated against the Exact Flicker kernel. Start with Burau for gap composition, Jensen for the original RH route, or the prime-gap references for comparisons with the native arithmetic.</p>
+        <nav class="bib-jump" aria-label="Bibliography sections">
+          <a href="#burau">Burau &amp; gap composition</a><a href="#rh">RH &amp; Jensen</a><a href="#primes">Prime gaps &amp; Goldbach</a><a href="#libraries">Lean libraries</a>
+        </nav>
+      </div>
+      <figure class="bib-hero-art">
+        <img src="assets/toroidal-power-tower.jpg" alt="Toroidal PowerTower geometric artwork illustrating nested factorial, primorial, and power-tower layers in ExactFlickerTheorem." loading="eager">
+        <figcaption>Toroidal PowerTower · EFT formal library &amp; research bibliography</figcaption>
+      </figure>
+    </div>
+  </header>
+  <div class="bib-key"><strong>How to read the labels:</strong> <b>External result</b> is a cited result with its own scope. <b>Lean source</b> identifies an exact EFT declaration. <b>Finite replay</b> reports a bounded check. <b>Open</b> marks an unproved continuation. <b>Port candidate</b> is not an accepted import.</div>
+
+  <section id="burau">
+    <h2>Burau and composing gaps</h2>
+    <p class="bib-intro">In EFT, consecutive gaps become a list of lengths. An ordered word acts on that list; when a separating point is removed, its adjacent gaps are joined. The references below distinguish this arithmetic from the classical braid representation.</p>
+    <div class="bib-grid">
+      <article><p class="bib-tag">External result · 1984</p><h3><a href="https://doi.org/10.1090/S0002-9939-1984-0727232-8">Craig C. Squier, <cite>The Burau representation is unitary</cite></a></h3><p>Gives the invariant sesquilinear form behind the classical representation. Read it for preservation under braid actions; it does not prove EFT’s gap-joining or phase-carry laws.</p></article>
+      <article><p class="bib-tag">External result · 1999</p><h3><a href="https://doi.org/10.2140/gt.1999.3.397">Stephen Bigelow, <cite>The Burau representation is not faithful for n = 5</cite></a></h3><p>A limit on what the representation distinguishes: different braids can have the same image. That is a separate question from how arithmetic gap words compose in EFT.</p></article>
+      <article><p class="bib-tag">Lean source · Stage 5 · #049</p><h3><span>EFT, <cite>BurauGapRepresentation.lean</cite></span></h3><p><code>burauBraidWord_length_and_span_invariant</code> preserves list length and total span under the braid-word action. Joining adjacent gaps <em>a</em> and <em>b</em> preserves span but increases the squared-gap sum by 2<em>ab</em>. See <code>burau_energy_crossing_coalesce_and_derivative_bridge</code> and <code>primorialBurauStage_tower_and_cyclic_energy_laws</code> for the staged and cyclic rules.</p></article>
+      <article><p class="bib-tag">Finite replay · Run 41</p><h3><span>EFT, <cite>Run 41 Research Log</cite></span></h3><p>W1 tests wave-segment and staged Burau coalescence; W3 tests a bilateral Burau construction alongside OMC. These exact Python runs exercise the arithmetic on specified frames, not uniform survival of prime gaps or donors.</p></article>
+    </div>
+  </section>
+
+  <section id="rh">
+    <h2>Original RH, Jensen polynomials and positivity</h2>
+    <div class="bib-grid">
+      <article><p class="bib-tag">Foundational paper · 1859</p><h3><a href="https://www.maths.tcd.ie/pub/HistMath/People/Riemann/Zeta/">Bernhard Riemann, <cite>On the Number of Primes Less Than a Given Magnitude</cite></a></h3><p>Original paper and English translation. The EFT research follows the real-zero condition for Ξ(t) in the original formulation.</p></article>
+      <article><p class="bib-tag">External result · 2019</p><h3><a href="https://arxiv.org/abs/1902.07321">Griffin, Ono, Rolen and Zagier, <cite>Jensen polynomials for the Riemann zeta function and other sequences</cite></a></h3><p>The Hermite limit gives eventual hyperbolicity for each fixed degree as the shift increases. That quantifier order does not give hyperbolicity at shift zero for every degree.</p></article>
+      <article><p class="bib-tag">External criterion · 1999</p><h3><a href="https://doi.org/10.1006/jnth.1999.2392">Bombieri and Lagarias, <cite>Complements to Li’s Criterion for the Riemann Hypothesis</cite></a></h3><p>Reference for the equivalence between a zero-location condition and an infinite family of inequalities. It motivates the Li-factor and Weil test-function candidates in the PaperLib audit; the equivalence does not establish positivity for EFT’s full test family.</p></article>
+      <article><p class="bib-tag">Lean implication · Finite replay · Open input</p><h3><span>EFT, <cite>Run 26 shift-zero Jensen findings</cite></span></h3><p>The research receipt reports 465 ξ critical-value checks with the required signs. The tracker separately records the Lean implication <code>polya_1927_xi_jensen_hyperbolicity_implies_rh</code>. The remaining input is a shift-zero proof for the actual ξ moments in every degree.</p></article>
+    </div>
+  </section>
+
+  <section id="primes">
+    <h2>Prime gaps, parity and finite benchmarks</h2>
+    <div class="bib-grid">
+      <article><p class="bib-tag">External result · 2015</p><h3><a href="https://annals.math.princeton.edu/2015/181-1/p07">James Maynard, <cite>Small gaps between primes</cite></a></h3><p>Proves bounded gaps infinitely often, not that gap two occurs infinitely often. Use it to compare bounded-gap methods with the project’s prescribed-shift Twin/Polignac question.</p></article>
+      <article><p class="bib-tag">External scope boundary · 2014 preprint</p><h3><a href="https://arxiv.org/abs/1407.4897">D. H. J. Polymath, <cite>Variants of the Selberg sieve, and bounded intervals containing many primes</cite></a></h3><p>Explains the parity barrier for purely sieve-theoretic methods. EFT’s exact parity and owner accounting is tracked separately from the open, unbounded survival claim.</p></article>
+      <article><p class="bib-tag">External comparison · 2026</p><h3><a href="https://doi.org/10.1080/00029890.2026.2694309">Marc Chamberland and Armin Straub, <cite>Weakening the Legendre Conjecture</cite></a></h3><p>A comparison for weaker prime-between-powers targets. The EFT audit separates unconditional bounds, conditional variants and finite checks. None replaces the required uniform capacity bound on the project’s physical square-shell carrier.</p></article>
+      <article><p class="bib-tag">External finite verification · 2014</p><h3><a href="https://doi.org/10.1090/S0025-5718-2013-02787-1">Oliveira e Silva, Herzog and Pardi, <cite>Empirical verification of the even Goldbach conjecture and computation of prime gaps up to 4 × 10¹⁸</cite></a></h3><p>A reproducible scale benchmark for even Goldbach through 4 × 10¹⁸, not a proof for all even integers. EFT’s open step is uniform non-saturation on the clipped prime-pair carrier.</p></article>
+      <article><p class="bib-tag">Project research · Finite replay</p><h3><span>EFT, <cite>Twin–Polignac source and claim ledger</cite></span></h3><p>Separates native signed-shift and mod-24 parity statements from prospective forecasts and finite replay receipts. Read the ledger for how the supported Selberg comparison was run and which predictions missed.</p></article>
+    </div>
+  </section>
+
+  <section id="libraries">
+    <h2>Formal libraries and EFT’s import audits</h2>
+    <div class="bib-grid">
+      <article><p class="bib-tag">External formal library · Port candidates</p><h3><a href="https://github.com/google-deepmind/formal-papers/tree/main/PaperLib">Google DeepMind, <cite>PaperLib</cite></a></h3><p>The EFT audit ranks Li factors, Weil/Mellin test functions, Jacobsthal covering, Pocklington certificates, Jensen limits and Squier forms. Statement fidelity and transitive axiom dependencies still have to be checked for any individual port. Treat Jensen eventuality as eventuality, not as all-degree shift-zero closure.</p><p><span>Tracking audit: PaperLib Top 20 &amp; import rules</span></p></article>
+      <article><p class="bib-tag">External manuscripts and formal artifacts · Study / port candidates</p><h3><a href="https://github.com/openai/math">OpenAI, <cite>Mathematical manuscripts and proof artifacts</cite></a></h3><p>The EFT extraction audit focuses on weighted prime-number-theorem lemmas, the analytic prime-gap toolbox and Jacobsthal covering. Catalan and Dirichlet-L manuscripts are study references; their results are not presented as EFT theorems. OpenAI describes the collection as research artifacts rather than polished papers.</p><p><span>Tracking audit: OpenAI Math deep dive &amp; extraction map</span></p></article>
+    </div>
+    <div class="bib-key"><strong>EFT import boundary.</strong> No bulk dependencies or custom-axiom proof imports. Preserve native discrete arithmetic; analytic experiments stay in their research namespaces. A candidate only becomes a proof dependency after its exact statement and transitive axiom audit pass inside the receiving kernel.</div>
+  </section>
+  <footer><a href="overview.html#epistemic">Proof and evidence overview</a> <span>·</span> <a href="crystal-explorer.html">Crystal Caverns Explorer</a> <span>·</span> <a href="index.html#research">Research frontier</a></footer>
+</main>
+<script src="assets/audio-player.js" defer></script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 # ExactFlickerTheorem website — v3.19.0 / Pillar 36
 
-**Date:** 2026-12-09. **Scope:** separate static website upgrade using the supplied [v3.19 kernel snapshot](https://drive.google.com/drive/folders/1SamxDTYWhYGSFgi0oTgLDZ_g1JV9psVC). No changes to the canonical Lean kernel or live website.
+**Date:** 2026-12-09. **Scope:** separate static website upgrade using the supplied `v3.19 kernel snapshot` *(ExactFlickerTheorem GitHub link pending)*. No changes to the canonical Lean kernel or live website.
 
 ## Design and attribution
 
@@ -26,18 +26,18 @@ Current split: 155 pure discrete and 15 quarantined canonical modules; 657 zero-
 
 | Source | Use |
 |---|---|
-| Tracking Index: [00_Tracking_Index.md](https://drive.google.com/file/d/1zfFSG0eU9tZMww8KGMImdTyNhgxELjTT/view) | Current release totals and module inventory. |
-| Set-Theoretic Logical Map: [EFT_SetTheoretic_Logical_Map.md](https://drive.google.com/file/d/1adRuluo84tKE2BXN0eI7EKbYW0Q0tu25/view) | Release scope and open frontier. |
-| Master Closures: [Closures.MD](https://drive.google.com/file/d/1-6UPGpvoYlj-AlTyUMlgImwBTqWjwv_D/view) | Build and audit provenance, separation of finite receipts from universal claims. |
-| Guardrails: [Master_Guardrail_Registry.md](https://drive.google.com/file/d/1R3l5TL-ujMZT-kYyu4dgO04QGhQ9j-Y-/view) | 634-rule total and status split (590/40/4). |
-| #170: [Sharp4WMaximalSquareInvariantMarkedOwnerAndLinearGramBridge.lean](https://drive.google.com/file/d/1bsK94q9GHYyvcyM_cUrT4e4UKe9vFOGd/view) | Sharp per-unit 4W invariant, general maximal divisor formula, guarded head-only anchor chain, carried mod-24 transport, weighted forest slack and post-moment linear Gram comparison. |
-| 44-M1a: [CayleyLambertOMCPowerQRAndCosetReceiptsBridge.lean](https://drive.google.com/file/d/1Y0Zo4Yvvc44GQlHccYhtvKRSaeIr_1Va/view) | Four-way rational coordinate crosswalk, shared valuations, cubic endpoint recovery and signed rearrangement. |
-| 44-M1b: [MarkedFacesRowLocal10BAndFirstWaveBracketBridge.lean](https://drive.google.com/file/d/1VIap-FG7VA5SLOrvMaNUJ4ejI7Q2HzXF/view) | Local source-overlap capacity, marked-owner disjointness, first-wave brackets. |
-| 44-M1c: [KuramaTails1To8HardenedV2AndMacroStripV2Bridge.lean](https://drive.google.com/file/d/1g6n60rJg2efrtq9uGg8stQdYd05zaMrY/view) | Hardened Kurama V2 and MacroStripCertificateV2; no claim of universal Tail 9 closure. |
-| 44-M1d: [OMCReconciliationViewAndModularFiberAcyclicityBridge.lean](https://drive.google.com/file/d/1VsSIRF9rOFPKnR07-ytE4bi77SrauVna/view) | Read-only reconciliation view and recovery, residual identities, guarded prime exit, integer cyclotomic capacity, supplied leaf-peeling implies zero discrepancy. |
-| 44-M2a: [All10BWeilAllKDilationAndDiscreteAbelERHBridge.lean](https://drive.google.com/file/d/1v_Jm2j5XFnREZ-xN2cxPH4FH-L5ahwtg/view) | Pure-discrete rotor and Abel receivers; finite receipt boundaries remain explicit. |
-| 44-M3: [Pillar36Run47SaitoV32V319MasterBundle.lean](https://drive.google.com/file/d/13eLOQB0k1YNtN0vUwsRCZJDfzvjJd3kP/view) | Pillar 36 assembly; not a theorem asserting any of the full open conjectures. |
-| #067: [OMC5iBER_Definition.lean](https://drive.google.com/file/d/1Sord5VurwNHTIXm8Wen5AgQP9hvFhS8v/view) | Original canonical complement fiber retained; no canonical churn. |
+| Tracking Index: `00_Tracking_Index.md` *(ExactFlickerTheorem GitHub link pending)* | Current release totals and module inventory. |
+| Set-Theoretic Logical Map: `EFT_SetTheoretic_Logical_Map.md` *(ExactFlickerTheorem GitHub link pending)* | Release scope and open frontier. |
+| Master Closures: `Closures.MD` *(ExactFlickerTheorem GitHub link pending)* | Build and audit provenance, separation of finite receipts from universal claims. |
+| Guardrails: `Master_Guardrail_Registry.md` *(ExactFlickerTheorem GitHub link pending)* | 634-rule total and status split (590/40/4). |
+| #170: `Sharp4WMaximalSquareInvariantMarkedOwnerAndLinearGramBridge.lean` *(ExactFlickerTheorem GitHub link pending)* | Sharp per-unit 4W invariant, general maximal divisor formula, guarded head-only anchor chain, carried mod-24 transport, weighted forest slack and post-moment linear Gram comparison. |
+| 44-M1a: `CayleyLambertOMCPowerQRAndCosetReceiptsBridge.lean` *(ExactFlickerTheorem GitHub link pending)* | Four-way rational coordinate crosswalk, shared valuations, cubic endpoint recovery and signed rearrangement. |
+| 44-M1b: `MarkedFacesRowLocal10BAndFirstWaveBracketBridge.lean` *(ExactFlickerTheorem GitHub link pending)* | Local source-overlap capacity, marked-owner disjointness, first-wave brackets. |
+| 44-M1c: `KuramaTails1To8HardenedV2AndMacroStripV2Bridge.lean` *(ExactFlickerTheorem GitHub link pending)* | Hardened Kurama V2 and MacroStripCertificateV2; no claim of universal Tail 9 closure. |
+| 44-M1d: `OMCReconciliationViewAndModularFiberAcyclicityBridge.lean` *(ExactFlickerTheorem GitHub link pending)* | Read-only reconciliation view and recovery, residual identities, guarded prime exit, integer cyclotomic capacity, supplied leaf-peeling implies zero discrepancy. |
+| 44-M2a: `All10BWeilAllKDilationAndDiscreteAbelERHBridge.lean` *(ExactFlickerTheorem GitHub link pending)* | Pure-discrete rotor and Abel receivers; finite receipt boundaries remain explicit. |
+| 44-M3: `Pillar36Run47SaitoV32V319MasterBundle.lean` *(ExactFlickerTheorem GitHub link pending)* | Pillar 36 assembly; not a theorem asserting any of the full open conjectures. |
+| #067: `OMC5iBER_Definition.lean` *(ExactFlickerTheorem GitHub link pending)* | Original canonical complement fiber retained; no canonical churn. |
 
 ## Mathematical guards retained
 
