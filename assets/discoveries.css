@@ -26,7 +26,7 @@
 }
 .discoveries :focus-visible { outline: 2px solid var(--cyan); outline-offset: 4px; }
 .sr-title { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
-.edition, .proof { scroll-margin-top: calc(var(--nav-h) + 24px); }
+.edition, .edition-hero[id], .proof, .proof h4[id] { scroll-margin-top: calc(var(--nav-h) + 24px); }
 .edition-hero {
   display: grid;
   grid-template-columns: 1.25fr 1fr;
@@ -115,6 +115,13 @@
   .divisor-test { padding: 12px; }
   .choices label { width: 100%; }
   .choices input { font-size: 16px; }
+}
+@media (max-width: 350px) {
+  .site-brand { font-size: 10px; gap: 4px; }
+}
+.site-nav-dropdown { max-height: calc(100dvh - var(--nav-h) - 18px); overflow-y: auto; }
+@media (max-width: 640px) {
+  .site-nav-dropdown { position: fixed; top: calc(var(--nav-h) + 5px); right: 10px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 @media print {
