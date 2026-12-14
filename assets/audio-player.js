@@ -553,4 +553,16 @@
   applyModeClass();
   updateVolumeUI();
   loadCurrentTrack(!state.userPaused && state.playing);
+
+  // Close open Journal nav dropdown when clicking outside or pressing Escape
+  document.addEventListener('click', (e) => {
+    document.querySelectorAll('details.site-nav-menu[open]').forEach((el) => {
+      if (!el.contains(e.target)) el.removeAttribute('open');
+    });
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      document.querySelectorAll('details.site-nav-menu[open]').forEach((el) => el.removeAttribute('open'));
+    }
+  });
 })();
