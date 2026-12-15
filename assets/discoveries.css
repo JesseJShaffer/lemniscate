@@ -206,3 +206,49 @@
 @media print {
   .editions-bar { display: none !important; }
 }
+
+/* Let each chapter keep its own table scroll on very narrow screens. */
+.edition-layout > * { min-width: 0; }
+@media (max-width: 350px) {
+  .edition-pill { font-size: 11.5px; gap: 5px; padding-inline: 6px; }
+  .edition-pill time { font-size: 10.5px; white-space: nowrap; }
+}
+@media (min-width: 1120px) {
+  .editions-bar-left { gap: 6px; }
+  .edition-pill { font-size: 12px; padding-inline: 7px; gap: 5px; }
+}
+
+/* December 14 Legendre edition. The slot labels stay fixed when the wave changes. */
+#wave-210 { scroll-margin-top: calc(var(--nav-h) + 20px); }
+#wave-210 .choices { gap: 6px; align-items: center; }
+#wave-210 .choices button { min-width: 39px; padding: 6px 9px; }
+#wave-210 .choices [aria-pressed="true"] { color: var(--bg-deep); background: var(--cyan); }
+#wave-210 .wave-stats { font-size: .97em; line-height: 1.4; margin-bottom: 12px; }
+#wave-210 .wave-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 6px; }
+#wave-210 .wave-grid button {
+  background: #102842; color: #aed6fe; border: 1px solid #325577;
+  border-radius: 5px; min-height: 35px; min-width: 0; padding: 4px 0;
+  font: 500 14px/1.2 var(--font-mono); cursor: pointer;
+}
+#wave-210 .wave-grid button.prime { background: #362a14; color: #ffce62; border-color: #896729; }
+#wave-210 .wave-grid button:hover { border-color: currentColor; }
+#wave-210 .wave-grid [aria-pressed="true"] { box-shadow: inset 0 0 0 2px currentColor; }
+#wave-210 .wave-key, #wave-210 .wave-scope { color: var(--text-secondary); font-size: 14px; line-height: 1.5; margin: 11px 0; }
+#wave-210 .wave-key strong { color: #ffce62; }
+#wave-210 output { display: block; color: #b4f8dd; font: 14px/1.65 var(--font-mono); padding: 10px 12px; background: #0a2528; border-radius: 5px; }
+#dec-14-2026-legendre .wave-files td:first-child { font: 13px/1.5 var(--font-mono); }
+#dec-14-2026-legendre .wave-files tbody th { color: var(--cyan); }
+@media (max-width: 1050px) {
+  #wave-210 .wave-grid { grid-template-columns: repeat(8, 1fr); }
+}
+@media (max-width: 690px) {
+  #wave-210 .wave-grid { grid-template-columns: repeat(6, 1fr); gap: 5px; }
+  #wave-210 .choices span { flex-basis: 100%; }
+  #wave-210 .choices button { flex: 1; min-width: 0; padding-inline: 0; font-size: 14px; }
+  #dec-14-2026-legendre .wave-files table, #dec-14-2026-legendre .wave-files tbody,
+  #dec-14-2026-legendre .wave-files tr, #dec-14-2026-legendre .wave-files td,
+  #dec-14-2026-legendre .wave-files th { display: block; }
+  #dec-14-2026-legendre .wave-files thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  #dec-14-2026-legendre .wave-files td:first-child { padding-bottom: 0; border-bottom: 0; }
+  #dec-14-2026-legendre .wave-files td, #dec-14-2026-legendre .wave-files th { font-size: 14px; padding: 8px; }
+}
