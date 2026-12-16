@@ -1,0 +1,86 @@
+/* Chapter 04 shares the field journal layout and print palette. */
+#nine {--debit:#ff92ad}
+#nine .loss {color:var(--debit)}
+#nine .gain {color:var(--mint)}
+#nine .ticks {stroke:currentColor;stroke-width:2.7;stroke-linecap:round;fill:none}
+#nine .axis {stroke:var(--muted);stroke-width:1;stroke-dasharray:2 4}
+#nine .stops circle {fill:currentColor}
+#nine .values {font:38px var(--serif);fill:var(--muted)}
+#nine .values .loss,#nine .values .gain {fill:currentColor}
+#nine .origin {color:var(--muted)}
+#story .marked {background:rgba(56,232,255,.07);color:var(--sea)}
+#story .balance-row {display:flex;justify-content:space-between;gap:1em;padding:9px 0;border-top:1px solid var(--rule)}
+.balance-row b {color:#ff92ad;font-family:var(--mono)}
+.balance-row:last-child b {color:var(--mint)}
+#story .sequence {margin:24px 0}
+#story .sequence figcaption {text-align:left;margin-bottom:10px}
+.sequence ol {display:grid;grid-template-columns:repeat(5,1fr);gap:7px;list-style:none;padding:0;margin:0}
+.sequence li {padding:12px 5px 8px;background:#0c192c;border-top:2px solid var(--sea);text-align:center;color:var(--muted);font-size:14px}
+.sequence b {display:block;color:var(--ink);font:clamp(16px,3vw,23px)/1.6 var(--mono)}
+.sequence li:last-child {border-color:var(--mint);background:rgba(52,211,153,.08)}
+.sequence li:last-child b,#reader #margin[data-sign=positive] {color:var(--mint)}
+#reader {scroll-margin-top:70px;font-size:16px}
+#reader[hidden] {display:none}
+#reader button,#reader input {font:inherit;accent-color:var(--sea)}
+#reader button,#shell {color:var(--ink);border:1px solid #446184;background:#101f35;padding:6px 12px;border-radius:7px;min-height:42px}
+#reader button {cursor:pointer;font-size:15px}
+#reader button:enabled:hover {background:#193654;border-color:var(--sea)}
+#reader button:disabled {opacity:.5;cursor:default}
+#reader button[aria-pressed=true] {background:#103043;border-color:var(--sea);color:var(--sea)}
+#reader .choose,.presets,.controls,.stops-row,.return-choices {display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+#reader .choose {margin-top:16px}
+#shell {color-scheme:dark;width:106px;max-width:38%}
+#reader .presets {margin-left:auto}
+#reader .scrub {margin:22px 0 12px;padding-top:16px;border-top:1px solid var(--rule)}
+#reader .controls {gap:15px;margin:8px 0 12px;flex-wrap:nowrap}
+#reader .controls button {min-width:42px;font:20px var(--mono);padding:0}
+#reader input[type=range] {cursor:pointer;flex:1 1 auto;min-width:0;height:34px}
+#reader .stops-row {justify-content:space-between}
+.return-choices {justify-content:space-around;gap:0 12px;margin:16px 0}
+.return-choices label {display:flex;gap:9px;align-items:center;cursor:pointer;padding:8px 0}
+.return-choices input {height:18px;width:18px;margin:0}
+.terms {display:grid;grid-template-columns:repeat(5,1fr);border-block:1px solid var(--rule)}
+.terms div {padding:12px 2px;display:grid;align-content:center;text-align:center}
+.terms b {font:clamp(17px,2.5vw,25px)/1.5 var(--mono);color:var(--ink)}
+.terms span {color:var(--muted);font-size:14px}
+.terms .result {background:#10243d}
+#reader #margin[data-sign=negative] {color:#ff92ad}
+#reader #margin[data-sign=zero] {color:var(--fire)}
+#reader #explain {margin:15px 0 0;text-align:center;font-weight:500}
+@media(max-width:805px){
+  #reader .presets {margin:4px 0 0;flex-basis:100%}
+}
+@media(max-width:600px){
+  #reader .presets {display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+  #reader .stops-row {display:grid;grid-template-columns:.75fr 1.5fr 1.3fr;gap:5px}
+  #reader .stops-row button,#reader .presets button {font-size:13px;padding:4px 2px;line-height:1.3}
+  #reader .return-choices {display:grid;justify-content:start;font-size:15px}
+  .sequence ol {gap:3px}
+  .sequence li {font-size:12px;padding:9px 0}
+  .sequence b {font-size:clamp(12px,3.4vw,16px)}
+  .terms {grid-template-columns:1fr 1fr}
+  .terms .result {grid-column:1/-1}
+  .terms div {padding:7px 2px}
+  .terms b {font-size:21px}
+  #reader .explorer-title {display:grid}
+  #story .eleven-table {font-size:14px}
+}
+@media print {
+  #nine {--debit:#91304c}
+  #nine .opening {grid-template-columns:1fr 1.1fr}
+  #nine .values {font-size:40px}
+  #story .sequence {margin:11pt 0}
+  .sequence li {background:#f1f6fa;font-size:10pt;padding:7pt 0 4pt}
+  .sequence b {font-size:14pt}
+  .balance-row b {color:#91304c}
+  #story .balance-row {padding:5pt 0}
+  #story .leaf .story {font-size:11pt;line-height:1.45}
+  #story .table-box {margin:11pt 0;overflow:visible}
+  #story td,#story th {padding:5pt 6pt}
+  #story .sources {font-size:8.6pt}
+  #story .leaf .story p {margin-bottom:9pt}
+  #story .leaf .gate p {margin:0}
+  #story .leaf .story h2 {font-size:23pt}
+  #story .sequence figcaption {margin-bottom:5pt}
+  #story .leaf .story .label {margin-bottom:7pt}
+}
