@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Crystal Caverns Explorer | ExactFlickerTheorem</title>
-  <meta name="description" content="Interactive static browser explorer for the Crystal Caverns 6-Crystal Read-Only Shelf: search 7,598 portable Lean 4 declarations across 398 core and active modules (including v3.58.0 LegendreWaveSurvival, AdditionalProofs Peg Board 45/45, v3.57.0 RH/GRH EM+Laguerre, v3.56.0 Goldbach Cond-x1, and Colton's Conjecture), inspect 84 formal guardrails, track the 76-node 4-burner roadmap, and browse Jesse Shaffer's 23-entry Gem Vault.">
+  <title>Crystal Caverns v2 Explorer | ExactFlickerTheorem</title>
+  <meta name="description" content="Interactive static browser explorer for Crystal Caverns v2 (7-Crystal Read-Only Shelf · EFT v3.62.0): equation-shape search with explicit assumptions across 8,651 portable Lean 4 declarations (497 modules), 138,420 total Lean declarations, 85 guardrails, 76 roadmap nodes, 23 gems, and 8 firewalled .5upp failing replay witnesses.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/site.css">
   <style>
@@ -54,6 +54,10 @@
     .cc-badge.open_seam { color: var(--coral); border-color: rgba(255,94,138,0.45); background: var(--coral-soft); }
     .cc-badge.parked { color: var(--gold); border-color: rgba(245,185,66,0.45); background: var(--gold-soft); }
     .cc-sig { font: 12.5px var(--font-mono); color: #dcebff; background: var(--bg-deep); border-left: 3px solid var(--border-bright); border-radius: 5px; padding: 8px 11px; overflow-x: auto; white-space: pre-wrap; word-break: break-word; margin: 6px 0; }
+    .cc-assump { font: 12px var(--font-mono); color: #f7d78c; background: rgba(245,185,66,0.08); border-left: 3px solid var(--gold); border-radius: 5px; padding: 6px 11px; margin: 6px 0 4px; overflow-x: auto; white-space: pre-wrap; word-break: break-word; }
+    .cc-assump b { color: var(--gold); font-weight: 700; }
+    .cc-break { font: 12px var(--font-mono); color: #ffc1d3; background: rgba(255,94,138,0.08); border-left: 3px solid var(--coral); border-radius: 5px; padding: 7px 11px; margin: 7px 0; white-space: pre-wrap; word-break: break-word; }
+    .cc-v2-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 12px; margin: 14px 0 22px; }
     .cc-meta { font: 11.5px var(--font-mono); color: var(--text-muted); display: flex; flex-wrap: wrap; gap: 12px; }
     .cc-prose { font-size: 13.5px; color: var(--text-secondary); margin: 6px 0 0; line-height: 1.55; }
     .cc-prose strong { color: var(--text-primary); }
@@ -67,48 +71,52 @@
   </style>
 </head>
 <body>
-  <header class="site-nav"><a class="site-brand" href="index.html"><img class="site-brand-icon" src="favicon.svg" alt=""><span>lemniscate.shaffer.one</span><span class="site-brand-sub">EFT v3.61</span></a><nav class="site-nav-links" aria-label="Primary"><a class="site-nav-link" href="index.html">Home</a><a class="site-nav-link" href="discoveries.html">Discoveries</a><a class="site-nav-link" href="lemniscate-spine.html">Lemniscate</a><a class="site-nav-link" href="grid-explorer.html">Grid</a><a class="site-nav-link" href="coordinate-grid.html">Signed Q/r</a><a class="site-nav-link" href="omc-grid-explorer.html">OMC Lab</a><a class="site-nav-link" href="omc.html">OMC &amp; 5iBER</a><a class="site-nav-link" href="kurama.html">Kurama</a><a class="site-nav-link active" href="crystal-explorer.html" aria-current="page">Crystals</a><a class="site-nav-link" href="drift-and-crystals.html">Drift</a><a class="site-nav-link" href="bibliography.html">Bibliography</a><a class="site-nav-link" href="overview.html">Observatory</a><a class="site-nav-link" href="bridge-cards.html">Bridge Cards</a><a class="site-nav-link" href="https://github.com/JesseJShaffer/ExactFlickerTheorem" target="_blank" rel="noopener">GitHub ↗</a></nav><details class="site-nav-menu"><summary aria-label="Discovery Blog and Astra Reflections menu">Journal <span class="caret" aria-hidden="true">▾</span></summary><div class="site-nav-dropdown" role="menu"><div class="site-nav-drop-head">The Ninth Tail · Legendre Adventure Log</div><a class="site-nav-drop-item" href="ninth-tail-04.html" role="menuitem"><strong><span class="site-nav-drop-tag">EP 04 · EVENING</span>Nine to spare</strong><small>Replay the crossing from −4 to +9 · 5-page PDF</small></a><a class="site-nav-drop-item" href="ninth-tail.html" role="menuitem"><strong><span class="site-nav-drop-tag">EP 03 · MORNING</span>Three ways to reach 44,149</strong><small>Dedicated adventure log · 112 interactive places &amp; 5-page PDF</small></a><a class="site-nav-drop-item" href="discoveries.html#dec-15-2026-kurama" role="menuitem"><strong><span class="site-nav-drop-tag">EP 02 · OVERNIGHT</span>Kurama’s ninth tail</strong><small>Slot 13, the eight extra marks &amp; Astra’s reflection (5-page PDF)</small></a><a class="site-nav-drop-item" href="discoveries.html#dec-14-2026-legendre" role="menuitem"><strong><span class="site-nav-drop-tag">EP 01 · EVE</span>Thirteen steps to 853</strong><small>210 ruler explorer &amp; first ten Lean wave-survival files (5-page PDF)</small></a><div class="site-nav-drop-sep"></div><div class="site-nav-drop-head">Peg Board &amp; Discovery Log</div><a class="site-nav-drop-item" href="discoveries.html" role="menuitem"><strong>All Daily Discovery Summaries</strong><small>Plain-language research digests &amp; downloadable PDFs</small></a><a class="site-nav-drop-item" href="discoveries.html#dec-15-2026-pegboard-148" role="menuitem"><strong><span class="site-nav-drop-tag">DEC 15 · LONG DAY</span>Thirty-two more to 148</strong><small>Peg Board 116 → 148 · Catlin, Graham–Pollak, Lovász–Müller &amp; Zhu–Sun (6-page PDF)</small></a><a class="site-nav-drop-item" href="discoveries.html#dec-15-2026-pegboard-116" role="menuitem"><strong><span class="site-nav-drop-tag">DEC 15 · V3.60</span>Beyond 100: Sixteen Open Conjectures</strong><small>Peg Board 100 → 116 · Turyn–Storer, Rosa, Carmichael &amp; Conway (5-page PDF)</small></a><a class="site-nav-drop-item" href="discoveries.html#dec-15-2026-pegboard-100" role="menuitem"><strong><span class="site-nav-drop-tag">DEC 15 · CENTURY</span>The Sprint to 100</strong><small>Peg Board 45 → 100 · Ramsey, Hindman, Rota, Westzynthius &amp; EGMRSS (7-page PDF)</small></a><a class="site-nav-drop-item" href="discoveries.html#dec-14-2026-pegboard-45" role="menuitem"><strong><span class="site-nav-drop-tag">DEC 14 · NIGHT</span>Twenty-four more locks to 45</strong><small>Peg Board 21 → 45 · Ramsey, Lemniscate, OEIS Hankel &amp; Van der Waerden (6-page PDF)</small></a><a class="site-nav-drop-item" href="discoveries.html#dec-14-2026-afternoon" role="menuitem"><strong><span class="site-nav-drop-tag">DEC 14 · PM</span>Ten more locks from the number 12</strong><small>Peg Board 11 → 21 · Erdős #292, #318, #436, #1189 &amp; 4 Wikipedia proofs (6-page PDF)</small></a><a class="site-nav-drop-item" href="discoveries.html#dec-14-2026-morning" role="menuitem"><strong><span class="site-nav-drop-tag">DEC 14 · AM</span>The hidden primes in 9 and 10</strong><small>Erdős #961 and #939 · Morning session (4-page PDF)</small></a><a class="site-nav-drop-item" href="discoveries.html#dec-13-2026" role="menuitem"><strong><span class="site-nav-drop-tag">DEC 13</span>Five proofs through the number 36</strong><small>Colton’s conjecture, growth &amp; Erdős #413, #1141, #942 (5-page PDF)</small></a><div class="site-nav-drop-sep"></div><div class="site-nav-drop-head">Source, Reflections &amp; Field Notes</div><a class="site-nav-drop-item" href="https://github.com/JesseJShaffer/ExactFlickerTheorem" target="_blank" rel="noopener" role="menuitem"><strong>ExactFlickerTheorem on GitHub ↗</strong><small>Public Lean 4.36 repository · 1,429 compiled modules (v3.61.0)</small></a><a class="site-nav-drop-item" href="astra-on-crystals.html" role="menuitem"><strong>Astra: What I lost between 385 and 391</strong><small>Companion reflection on mathematical drift &amp; Crystal Caverns</small></a><a class="site-nav-drop-item" href="discoveries.html#dec-15-2026-pegboard-148-board" role="menuitem"><strong>Peg Board Scoreboard (148 Verified Modules)</strong><small>120 solved formalizations + 28 open-conjecture structural foundations (v3.61.0)</small></a><a class="site-nav-drop-item" href="drift-and-crystals.html" role="menuitem"><strong>AI Drift &amp; 0xFF Tombstone Report</strong><small>Telemetry, candid LLM postmortem &amp; the 6-Crystal cure</small></a></div></details><div class="site-nav-meta"><span class="live-dot"></span><span>Lean 4.36.0 · v3.61.0 Sealed</span></div></header>
+  <header class="site-nav"><a class="site-brand" href="index.html"><img class="site-brand-icon" src="favicon.svg" alt=""><span>lemniscate.shaffer.one</span><span class="site-brand-sub">EFT v3.62</span></a><nav class="site-nav-links" aria-label="Primary"><a class="site-nav-link" href="index.html">Home</a><a class="site-nav-link" href="discoveries.html">Discoveries</a><a class="site-nav-link" href="lemniscate-spine.html">Lemniscate</a><a class="site-nav-link" href="grid-explorer.html">Grid</a><a class="site-nav-link" href="coordinate-grid.html">Signed Q/r</a><a class="site-nav-link" href="omc-grid-explorer.html">OMC Lab</a><a class="site-nav-link" href="omc.html">OMC &amp; 5iBER</a><a class="site-nav-link" href="kurama.html">Kurama</a><a class="site-nav-link active" href="crystal-explorer.html" aria-current="page">Crystals</a><a class="site-nav-link" href="drift-and-crystals.html">Drift</a><a class="site-nav-link" href="bibliography.html">Bibliography</a><a class="site-nav-link" href="overview.html">Observatory</a><a class="site-nav-link" href="bridge-cards.html">Bridge Cards</a><a class="site-nav-link" href="https://github.com/JesseJShaffer/ExactFlickerTheorem" target="_blank" rel="noopener">GitHub ↗</a></nav><details class="site-nav-menu"><summary aria-label="Discovery Blog and Astra Reflections menu">Journal <span class="caret" aria-hidden="true">▾</span></summary><div class="site-nav-dropdown" role="menu"><div class="site-nav-drop-head">The Ninth Tail · Legendre Adventure Log</div><a class="site-nav-drop-item" href="ninth-tail-06.html" role="menuitem"><strong><span class="site-nav-drop-tag">EP 06 · LORE</span>The Lemniscate Ouroboros</strong><small>Try the serpent’s compass · 5-page PDF</small></a><a class="site-nav-drop-item" href="ninth-tail-05.html" role="menuitem"><strong><span class="site-nav-drop-tag">EP 05 · DEC 16</span>Five fours and a fox</strong><small>Move the factors at 44,173 · 5-page PDF</small></a><a class="site-nav-drop-item" href="ninth-tail-04.html" role="menuitem"><strong><span class="site-nav-drop-tag">EP 04 · EVENING</span>Nine to spare</strong><small>Replay the crossing from −4 to +9 · 5-page PDF</small></a><a class="site-nav-drop-item" href="ninth-tail.html" role="menuitem"><strong><span class="site-nav-drop-tag">EP 03 · MORNING</span>Three ways to reach 44,149</strong><small>Dedicated adventure log · 112 interactive places &amp; 5-page PDF</small></a><a class="site-nav-drop-item" href="discoveries.html#dec-15-2026-kurama" role="menuitem"><strong><span class="site-nav-drop-tag">EP 02 · OVERNIGHT</span>Kurama’s ninth tail</strong><small>Slot 13, the eight extra marks &amp; Astra’s reflection (5-page PDF)</small></a><a class="site-nav-drop-item" href="discoveries.html#dec-14-2026-legendre" role="menuitem"><strong><span class="site-nav-drop-tag">EP 01 · EVE</span>Thirteen steps to 853</strong><small>210 ruler explorer &amp; first ten Lean wave-survival files (5-page PDF)</small></a><div class="site-nav-drop-sep"></div><div class="site-nav-drop-head">Peg Board &amp; Discovery Log</div><a class="site-nav-drop-item" href="discoveries.html" role="menuitem"><strong>All Daily Discovery Summaries</strong><small>Plain-language research digests &amp; downloadable PDFs</small></a><a class="site-nav-drop-item" href="discoveries.html#dec-15-2026-pegboard-148" role="menuitem"><strong><span class="site-nav-drop-tag">DEC 15 · LONG DAY</span>Thirty-two more to 148</strong><small>Peg Board 116 → 148 · Catlin, Graham–Pollak, Lovász–Müller &amp; Zhu–Sun (6-page PDF)</small></a><a class="site-nav-drop-item" href="discoveries.html#dec-15-2026-pegboard-116" role="menuitem"><strong><span class="site-nav-drop-tag">DEC 15 · V3.60</span>Beyond 100: Sixteen Open Conjectures</strong><small>Peg Board 100 → 116 · Turyn–Storer, Rosa, Carmichael &amp; Conway (5-page PDF)</small></a><a class="site-nav-drop-item" href="discoveries.html#dec-15-2026-pegboard-100" role="menuitem"><strong><span class="site-nav-drop-tag">DEC 15 · CENTURY</span>The Sprint to 100</strong><small>Peg Board 45 → 100 · Ramsey, Hindman, Rota, Westzynthius &amp; EGMRSS (7-page PDF)</small></a><a class="site-nav-drop-item" href="discoveries.html#dec-14-2026-pegboard-45" role="menuitem"><strong><span class="site-nav-drop-tag">DEC 14 · NIGHT</span>Twenty-four more locks to 45</strong><small>Peg Board 21 → 45 · Ramsey, Lemniscate, OEIS Hankel &amp; Van der Waerden (6-page PDF)</small></a><a class="site-nav-drop-item" href="discoveries.html#dec-14-2026-afternoon" role="menuitem"><strong><span class="site-nav-drop-tag">DEC 14 · PM</span>Ten more locks from the number 12</strong><small>Peg Board 11 → 21 · Erdős #292, #318, #436, #1189 &amp; 4 Wikipedia proofs (6-page PDF)</small></a><a class="site-nav-drop-item" href="discoveries.html#dec-14-2026-morning" role="menuitem"><strong><span class="site-nav-drop-tag">DEC 14 · AM</span>The hidden primes in 9 and 10</strong><small>Erdős #961 and #939 · Morning session (4-page PDF)</small></a><a class="site-nav-drop-item" href="discoveries.html#dec-13-2026" role="menuitem"><strong><span class="site-nav-drop-tag">DEC 13</span>Five proofs through the number 36</strong><small>Colton’s conjecture, growth &amp; Erdős #413, #1141, #942 (5-page PDF)</small></a><div class="site-nav-drop-sep"></div><div class="site-nav-drop-head">Source, Reflections &amp; Field Notes</div><a class="site-nav-drop-item" href="https://github.com/JesseJShaffer/ExactFlickerTheorem" target="_blank" rel="noopener" role="menuitem"><strong>ExactFlickerTheorem on GitHub ↗</strong><small>Public Lean 4.36 repository · 1,436 compiled modules (v3.62.0)</small></a><a class="site-nav-drop-item" href="astra-on-crystals-02.html" role="menuitem"><strong><span class="site-nav-drop-tag">DEC 16</span>What the zero missed</strong><small>Astra on the Crystals · 3-page PDF</small></a><a class="site-nav-drop-item" href="astra-on-crystals.html" role="menuitem"><strong>Astra: What I lost between 385 and 391</strong><small>Companion reflection on mathematical drift &amp; Crystal Caverns</small></a><a class="site-nav-drop-item" href="discoveries.html#dec-15-2026-pegboard-148-board" role="menuitem"><strong>Peg Board Scoreboard (148 Verified Modules)</strong><small>120 solved formalizations + 28 open-conjecture structural foundations (v3.62.0)</small></a><a class="site-nav-drop-item" href="drift-and-crystals.html" role="menuitem"><strong>AI Drift &amp; 0xFF Tombstone Report</strong><small>Telemetry, candid LLM postmortem &amp; the 6-Crystal cure</small></a></div></details><div class="site-nav-meta"><span class="live-dot"></span><span>Lean 4.36.0 · v3.62.0 Sealed</span></div></header>
 
   <main class="cc-wrap">
     <section class="cc-hero">
       <div class="cc-hero-copy">
-        <div class="eyebrow">CRYSTAL CAVERNS · 6-CRYSTAL READ-ONLY SHELF · PORTABLE DAG CONTAINER</div>
-        <h1>Crystal Caverns <span>Theorem Explorer</span></h1>
-        <p class="cc-lead">Browse the live portable declaration DAG of ExactFlickerTheorem—canonical pillars <code>#001–#172</code> plus all promoted production packages through <code>v3.58.0</code> (including <strong>v3.58.0 Astra’s 10 pure-discrete <code>LegendreWaveSurvival</code> modules + 27 <code>AdditionalProofs</code> Peg Board modules reaching 45/45</strong>, <strong>v3.57.0 RH/GRH EM Continuation, Laguerre Annihilation &amp; 5·19# β = 0.509</strong>, <strong>v3.56.0 Goldbach Cond-x₁ Row-Space Dual, <code>signed_mass_cs</code> &amp; BDH 3/4</strong>, <strong>v3.55.0 Legendre Stage-5 Zero-Enum (<code>n ≥ 6</code>) &amp; Row-Space Dual</strong>, <strong>v3.54.0 Stage-4 Zero-Enum &amp; Twin 15/15 Continuous Tilts</strong>, plus all earlier <code>v3.30–v3.53</code> closures including Colton’s Conjecture, <code>PARK-01</code>, and <code>Erdős #939/#961</code>)—alongside 84 formal guardrails, the 76-node 4-burner mission roadmap, and Jesse Shaffer’s 23-entry Gem Vault. Every Lean declaration links straight to its source line on GitHub.</p>
+        <div class="eyebrow">CRYSTAL CAVERNS V2 · 7-CRYSTAL READ-ONLY SHELF · EFT V3.62.0 SEALED · 8-TOOL MCP</div>
+        <h1>Crystal Caverns v2 <span>Theorem Explorer</span></h1>
+        <p class="cc-lead">Browse the live portable declaration DAG of ExactFlickerTheorem <strong><code>v3.62.0</code></strong> (<code>1,436</code> compiled EFT modules + <code>CrystalCaverns/LeanKernel</code>) upgraded with <strong>Astra’s three Dec 16 Field Notes 03 features</strong>: (1) <strong>equation-shape search with explicit assumptions shown beside every conclusion</strong>, (2) <strong><code>return-trip</code> &amp; <code>why-zero</code> bridge drilldown</strong>, and (3) <strong>firewalled <code>.5upp</code> failing replay witnesses</strong> (remembering <code>N=30, [907, 909, 911]</code>). Now includes <code>v3.62.0</code> <code>ShiftedGammaPrimeRails/</code> (<code>5</code> mods), Astra’s <code>CubicRSC/{TrimTower, OddReturn}</code>, Lean-verified <code>Mod12EisensteinNTTVerified.lean</code>, and <strong><code>StackV2</code></strong> (<code>5UPG-2</code> Gap A per-64KiB-stripe Cauchy-RS + Gap C EFT/ABFT/SECDED EDAC). Every Lean declaration links straight to its source line on GitHub.</p>
       </div>
       <div class="cc-hero-actions">
         <a class="btn primary" href="https://github.com/JesseJShaffer/ExactFlickerTheorem" target="_blank" rel="noopener">Browse Source on GitHub ↗</a>
-        <a class="btn" href="assets/eft_theorem_crystal_portable.json.gz" download>Download Portable Crystal (300 KB)</a>
-        <a class="btn" href="discoveries.html#dec-14-2026-pegboard-45-board">Peg Board (45/45) →</a>
-        <a class="btn" href="drift-and-crystals.html">AI Drift Report →</a>
+        <a class="btn" href="assets/eft_theorem_crystal_portable.json.gz" download>Download Portable Crystal v2 (419 KB)</a>
+        <a class="btn" href="astra-on-crystals-02.html">Astra · What the zero missed →</a>
+        <a class="btn" href="discoveries.html#dec-15-2026-pegboard-148-board">Peg Board (148) →</a>
       </div>
     </section>
 
-    <section class="cc-kpis" aria-label="Crystal Caverns Shelf Metrics">
-      <div class="cc-kpi"><strong>6 Crystals</strong><small>Immutable <code>0444</code> SQLite+FTS5 containers · &lt;50 ms queries</small></div>
-      <div class="cc-kpi"><strong class="em">116,307</strong><small>Total Lean declarations across 4 read-only Lean crystals</small></div>
-      <div class="cc-kpi"><strong>7,598</strong><small>Portable declarations indexed live right here (398 modules)</small></div>
-      <div class="cc-kpi"><strong class="gd">84</strong><small>Formal guardrails &amp; open seams embedded in portable crystal</small></div>
+    <section class="cc-kpis" aria-label="Crystal Caverns v2 Shelf Metrics">
+      <div class="cc-kpi"><strong>7 Crystals</strong><small>Immutable <code>0444</code> SQLite+FTS5 incl. <code>v2_overlay</code> + 8-tool MCP</small></div>
+      <div class="cc-kpi"><strong class="em">138,420</strong><small>Total Lean declarations across 4 read-only Lean crystals</small></div>
+      <div class="cc-kpi"><strong>8,651</strong><small>Portable declarations live here (497 modules, split assumptions)</small></div>
+      <div class="cc-kpi"><strong class="gd">85 / 8</strong><small>Formal guardrails &amp; firewalled <code>.5upp</code> failing replay witnesses</small></div>
       <div class="cc-kpi"><strong class="vi">76 / 23</strong><small>Acyclic roadmap nodes &amp; Optional Mathematical Gem Vault entries</small></div>
     </section>
 
     <div class="cc-tabs" role="tablist" aria-label="Crystal Explorer Views">
-      <button class="cc-tab active" data-tab="decls" role="tab" aria-selected="true">1. Lean Declarations (7,598)</button>
-      <button class="cc-tab" data-tab="shelf" role="tab" aria-selected="false">2. 6-Crystal Shelf &amp; Guardrails (84)</button>
-      <button class="cc-tab" data-tab="roadmap" role="tab" aria-selected="false">3. Live 4-Burner Roadmap (76)</button>
-      <button class="cc-tab" data-tab="gems" role="tab" aria-selected="false">4. Optional Gem Vault (23)</button>
+      <button class="cc-tab active" data-tab="decls" role="tab" aria-selected="true">1. Shape + Assumptions (8,651)</button>
+      <button class="cc-tab" data-tab="witnesses" role="tab" aria-selected="false">2. Failing Witnesses &amp; v2 Stack (8)</button>
+      <button class="cc-tab" data-tab="shelf" role="tab" aria-selected="false">3. 7-Crystal Shelf &amp; Guardrails (85)</button>
+      <button class="cc-tab" data-tab="roadmap" role="tab" aria-selected="false">4. Live 4-Burner Roadmap (76)</button>
+      <button class="cc-tab" data-tab="gems" role="tab" aria-selected="false">5. Optional Gem Vault (23)</button>
     </div>
 
     <!-- TAB 1: DECLARATIONS -->
     <section class="cc-panel active" id="tab-decls">
-      <div class="cc-note"><strong>Sets-First → Operators-Second Filtering:</strong> Filter declarations by structural role (<code>set</code> = structures/inductives, <code>operator</code> = defs/abbrevs, <code>theorem</code> = proved statements) or corpus (<code>tp_zerotail_twomerge</code>, <code>leg_tail98_aslice</code>, <code>leg_tail98_lcm</code>, <code>rh_hratio_fejer</code>, <code>leg_quad_sqfree</code>, <code>tp_growth_locks</code>, <code>grh_asym4_fejer</code>, <code>gb_o1_greedy_offdiag</code>, <code>leg_headcap_geode</code>, <code>park01_nat</code>, <code>colton_closure_active</code>, <code>pegboard_analytic</code>, <code>pegboard_nat</code>, <code>canonical</code>, <code>grh_stieltjes_active</code>, <code>leg_cube_geode</code>, <code>tp_onestep_crt</code>, etc.). All signatures come verbatim from the Lean source AST.</div>
+      <div class="cc-note"><strong>NEW in Crystal v2 — Equation-Shape Search + Assumptions Beside Every Match:</strong> Search even when you forgot the theorem name using algebraic shorthand (<code>sqrt factorPairs</code>, <code>^5 ^3 60 x2HalfSum</code>, <code>choose 5</code>, <code>dvd 6</code>, <code>return_top</code>, <code>trim_sixty</code>, <code>Mod12</code>). Preconditions &amp; onsets are extracted cleanly above each conclusion.</div>
       <div class="cc-controls">
-        <input id="qDecl" type="search" placeholder="Search declaration name, signature, or module (e.g. scan_head_cap, erdos_942, colton_conjecture, stage_seven, flog)...">
+        <input id="qDecl" type="search" placeholder="Search by shape or name (e.g. sqrt factorPairs, ^5 ^3 60 x2HalfSum, trim_sixty, mod12_mldsa, colton)...">
         <select id="fCorpus" aria-label="Corpus filter">
-          <option value="">All corpora (398 mods)</option>
+          <option value="">All corpora (497 mods)</option>
+          <option value="shifted_gamma_rails">shifted_gamma_rails (NEW v3.62.0 · 5 mods: Shifted-Gamma 4-Rail, Power Ladder, Pyramid Bridge, Two-Sided yTrim, Goldbach O1)</option>
+          <option value="crsc_active">crsc_active (UPDATED v3.62.0 · 7 mods incl. Astra's TrimTower &amp; OddReturn + OperationalBlockSums &amp; TrapezoidFactorBijection)</option>
+          <option value="crystal_leankernel">crystal_leankernel (UPDATED v3.62.0 · 5 mods incl. zero-Mathlib Mod12EisensteinNTTVerified q=8380417 &amp; beta=156)</option>
           <option value="leg_wave_survival">leg_wave_survival (v3.58.0 Astra 10 Pure-Discrete Legendre Wave-Survival 4h+1, Promotion &amp; Exact Species)</option>
-          <option value="additional_proofs_nat">additional_proofs_nat (v3.58.0 Pure-Discrete AdditionalProofs · 18 Peg Board mods incl. Van der Waerden, Lucas Hankel, ERT80)</option>
-          <option value="additional_proofs_analytic">additional_proofs_analytic (v3.58.0 Analytic/Jacobi AdditionalProofs · 9 Peg Board mods incl. Lemniscate, Sun Det, A206911)</option>
+          <option value="additional_proofs_nat">additional_proofs_nat (Pure-Discrete AdditionalProofs · 81 Peg Board mods)</option>
+          <option value="additional_proofs_analytic">additional_proofs_analytic (Analytic/Jacobi AdditionalProofs · 37 Peg Board mods)</option>
           <option value="rh_v357_analytic">rh_v357_analytic (v3.57.0 RH/GRH EM Continuation, Laguerre Annihilation &amp; 5·19# β = 0.509)</option>
           <option value="gb_condx1_bdh">gb_condx1_bdh (v3.56.0 Goldbach Cond-x₁ Row-Space Dual, signed_mass_cs &amp; BDH Fano ≤ 3/4)</option>
           <option value="leg_stage5_rowspace">leg_stage5_rowspace (v3.55.0 Legendre Stage-5 Zero-Enum n ≥ 6, Row-Space Dual &amp; Stage-3 c = 11 Exact)</option>
@@ -147,7 +155,6 @@
           <option value="tp_wake_active">tp_wake_active (TwinPrimes.Research.WakeBitmap)</option>
           <option value="rh_blocks_active">rh_blocks_active (RiemannHypothesis.Research.BlockGroupedAbel2)</option>
           <option value="v330_capstones">v330_capstones (v3.30.0 Dual Master Capstones &amp; GEM-07b)</option>
-          <option value="crystal_leankernel">crystal_leankernel</option>
         </select>
         <select id="fRole" aria-label="Role filter">
           <option value="">All roles (set / op / thm)</option>
@@ -165,13 +172,35 @@
       </div>
     </section>
 
-    <!-- TAB 2: SHELF & GUARDRAILS -->
+    <!-- TAB 2 (NEW): FAILING WITNESSES & V2 STACK -->
+    <section class="cc-panel" id="tab-witnesses">
+      <div class="cc-note"><strong>Firewalled <code>.5upp</code> Replay Witnesses (<code>CC-GUARD-02</code> · Astra’s Field Notes 03 Feature #3):</strong> Links empirical Python replays directly to Lean declarations, explicitly labeling <em>what Lean proved</em> vs. <em>what numbers were tried</em> and recording the <strong>smallest input that breaks a shortcut</strong> (strictly separated from the <code>.5upl</code> Lean proof DAG).</div>
+      <div class="cc-v2-grid">
+        <article class="cc-shelf-card">
+          <div class="cc-badges"><span class="cc-badge sealed">TheoremCrystal v2 CLI + MCP</span></div>
+          <h3>Astra’s 3 v2 Features Live</h3>
+          <p class="cc-prose"><strong>1. Shape + Assumptions:</strong> <code>eft_dag.py sig-match "sqrt factorPairs"</code><br><strong>2. Return Trip &amp; Click-Through Zero:</strong> <code>eft_dag.py return-trip return_price</code> &amp; <code>why-zero CutRelay</code> (expands 0 direct pillars → 13 promoted bridge decls &amp; 36 transitive canonical pillars)<br><strong>3. Failing Witnesses + 8-Tool MCP:</strong> <code>eft_dag.py witnesses 907</code> &amp; <code>crystal_v2_mcp_server.py</code>.</p>
+        </article>
+        <article class="cc-shelf-card">
+          <div class="cc-badges"><span class="cc-badge sealed">StackV2 · Gap A + Gap C EDAC</span></div>
+          <h3>5UPG-2 Stripe Healing &amp; Compute EDAC</h3>
+          <p class="cc-prose"><strong>Gap A:</strong> Per-<code>64 KiB</code>-stripe Cauchy-RS (<code>0.058%</code> overhead) heals simultaneous bit-rot across <strong>all 8/8 shards</strong> at <code>196 MiB/s</code> + <code>Mod12-MLDSA-44</code> PQ verify (<code>0.13 ms</code>).<br><strong>Gap C:</strong> Free <code>.5upm</code> SEU guards (<code>r&amp;b==0</code>, Parseval), division-free ABFT <code>mod 65521</code> (<code>1000/1000</code> 1-bit row localization), &amp; Rust SECDED <code>(72,64)</code> at <code>2.13 GiB/s</code>.</p>
+        </article>
+      </div>
+      <div class="cc-controls">
+        <input id="qWit" type="search" placeholder="Filter witnesses (e.g. 907, N=30, Legendre, Goldbach, Twin, W_420, return_top)...">
+        <span class="cc-count" id="witCount"></span>
+      </div>
+      <div class="cc-list" id="witList"></div>
+    </section>
+
+    <!-- TAB 3: SHELF & GUARDRAILS -->
     <section class="cc-panel" id="tab-shelf">
-      <h2 style="margin:0 0 12px;font-size:20px;">The 6-Crystal Read-Only Shelf Architecture</h2>
-      <p style="color:var(--text-secondary);margin:0 0 16px;max-width:82ch;">Every crystal is published atomically as an immutable <code>chmod 0444</code> SQLite+FTS5 database with zero WAL sidecars. Lean proof crystals stay strictly firewalled from Python reference scripts (<code>CC-GUARD-02</code>) and from quarantined historical corpora (<code>5iBER</code>, <code>ES_Zeros</code>).</p>
+      <h2 style="margin:0 0 12px;font-size:20px;">The 7-Crystal Read-Only Shelf Architecture (Crystal Caverns v2)</h2>
+      <p style="color:var(--text-secondary);margin:0 0 16px;max-width:82ch;">Every crystal is published atomically as an immutable <code>chmod 0444</code> SQLite+FTS5 database with zero WAL sidecars. Lean proof crystals stay strictly firewalled from Python reference scripts and failing replay witnesses (<code>CC-GUARD-02</code>) and from quarantined historical corpora (<code>5iBER</code>, <code>ES_Zeros</code>).</p>
       <div class="cc-shelf-grid" id="shelfGrid"></div>
 
-      <h2 style="margin:12px 0 10px;font-size:20px;">Embedded Guardrails &amp; Open Seams (<span id="guardTotal">84</span>)</h2>
+      <h2 style="margin:12px 0 10px;font-size:20px;">Embedded Guardrails &amp; Open Seams (<span id="guardTotal">85</span>)</h2>
       <div class="cc-controls">
         <input id="qGuard" type="search" placeholder="Filter guardrails &amp; seams (e.g. CRT, Goldbach, Legendre, Twin, Abel, Siegel)...">
         <select id="fGuardConj" aria-label="Conjecture filter">
@@ -232,8 +261,8 @@
     </section>
 
     <footer class="site-footer" style="margin-top:42px;">
-      <div><strong>lemniscate.shaffer.one</strong> · EFT v3.58.0 Sealed · Crystal Caverns<br>Human-directed AI research · Jesse Shaffer</div>
-      <div><a href="index.html">Home</a> · <a href="overview.html">Observatory</a> · <a href="kurama.html">Kurama</a> · <a href="drift-and-crystals.html">Drift Report</a> · <a href="astra-on-crystals.html">Astra &amp; Peg Board</a> · <a href="https://github.com/JesseJShaffer/ExactFlickerTheorem" target="_blank" rel="noopener">GitHub ↗</a></div>
+      <div><strong>lemniscate.shaffer.one</strong> · EFT v3.62.0 Sealed · Crystal Caverns v2<br>Human-directed AI research · Jesse Shaffer</div>
+      <div><a href="index.html">Home</a> · <a href="overview.html">Observatory</a> · <a href="kurama.html">Kurama</a> · <a href="astra-on-crystals-02.html">What the zero missed</a> · <a href="drift-and-crystals.html">Drift Report</a> · <a href="https://github.com/JesseJShaffer/ExactFlickerTheorem" target="_blank" rel="noopener">GitHub ↗</a></div>
     </footer>
   </main>
 
@@ -267,6 +296,20 @@
     let declFiltered = [];
     let declPage = 0;
 
+    function mapShapeTerm(t) {
+      if (t === '^2' || t === 'square') return 'op_pow2';
+      if (t === '^3' || t === 'cube') return 'op_pow3';
+      if (t === '^5' || t === 'fifth') return 'op_pow5';
+      if (t === 'sqrt') return 'op_sqrt';
+      if (t === 'choose' || t === 'binomial') return 'op_choose';
+      if (t === 'sum' || t === '∑') return 'op_sum';
+      if (t === 'prod' || t === '∏') return 'op_prod';
+      if (t === 'dvd' || t === '∣') return 'op_dvd';
+      if (t === 'prime') return 'op_prime';
+      if (/^(6|12|24|30|60|210|420)$/.test(t)) return 'const_' + t;
+      return t;
+    }
+
     function filterDecls() {
       const q = document.getElementById('qDecl').value.trim().toLowerCase();
       const corpus = document.getElementById('fCorpus').value;
@@ -277,8 +320,11 @@
         if (corpus && (!mod || mod.corpus !== corpus)) return false;
         if (role && d.r !== role) return false;
         if (terms.length) {
-          const hay = (d.n + ' ' + d.s + ' ' + (mod ? mod.import_path + ' ' + (mod.pillars || '') : '')).toLowerCase();
-          for (const t of terms) if (!hay.includes(t)) return false;
+          const hay = (d.n + ' ' + d.s + ' ' + (d.a || '') + ' ' + (d.c || '') + ' ' + (d.o || '') + ' ' + (mod ? mod.import_path + ' ' + (mod.pillars || '') : '')).toLowerCase();
+          for (const raw of terms) {
+            const mapped = mapShapeTerm(raw);
+            if (!hay.includes(raw) && !hay.includes(mapped)) return false;
+          }
         }
         return true;
       });
@@ -315,11 +361,12 @@
               ${mod.rc ? '<span class="cc-badge open_seam">ℝ/ℂ folder</span>' : '<span class="cc-badge sealed">pure discrete</span>'}
             </div>
           </div>
-          <div class="cc-sig">${esc(d.s)}</div>
+          ${d.a ? `<div class="cc-assump"><b>Assumptions:</b> ${esc(d.a)}</div>` : ''}
+          <div class="cc-sig">${esc(d.c || d.s)}</div>
           <div class="cc-meta">
             <span>Module: <code>${esc(mod.import_path)}</code> : L${d.l}</span>
             ${ghUrl ? `<a href="${esc(ghUrl)}" target="_blank" rel="noopener">GitHub source ↗</a>` : ''}
-            ${mod.pillars ? `<span>Pillars: ${esc(mod.pillars)}</span>` : ''}
+            ${mod.pillars && mod.pillars.length ? `<span>Pillars: ${esc(Array.isArray(mod.pillars) ? mod.pillars.join(', ') : mod.pillars)}</span>` : ''}
           </div>
         </article>`;
       }).join('');
@@ -340,7 +387,7 @@
         <div class="cc-shelf-stats">
           <span>${s.modules.toLocaleString()} ${s.id==='python_tools'?'scripts':(s.id==='mission_roadmap'?'nodes':'modules')}</span>
           <span>${s.decls.toLocaleString()} ${s.id==='python_tools'?'symbols':(s.id==='mission_roadmap'?'gems':'decls')}</span>
-          ${s.edges ? `<span>${s.edges.toLocaleString()} edges</span>` : ''}
+          ${s.edges ? `<span>${s.edges.toLocaleString()} ${s.id==='crystal_v2_overlay'?'xrefs':'edges'}</span>` : ''}
         </div>
         <p class="cc-prose">${esc(s.role)}</p>
       </article>
@@ -442,7 +489,36 @@
     document.getElementById('qGem').addEventListener('input', renderGems);
     document.getElementById('fGemKind').addEventListener('change', renderGems);
 
+    // TAB 2: Firewalled .5upp Replay Witnesses (Astra Feature #3)
+    function renderWitnesses() {
+      const allW = D.witnesses || [];
+      const q = document.getElementById('qWit').value.trim().toLowerCase();
+      const list = allW.filter(w => !q || JSON.stringify(w).toLowerCase().includes(q));
+      document.getElementById('witCount').textContent = `${list.length} of ${allW.length} firewalled .5upp witnesses`;
+      document.getElementById('witList').innerHTML = list.map(w => `
+        <article class="cc-item">
+          <div class="cc-item-head">
+            <span class="cc-decl-name">${esc(w.witness_id)} · <code>${esc(w.lean_decl)}</code></span>
+            <div class="cc-badges">
+              <span class="cc-badge open_seam">.5upp CC-GUARD-02</span>
+              <span class="cc-badge">${esc(w.conjecture)}</span>
+            </div>
+          </div>
+          <p class="cc-prose"><strong>Proved Scope (Lean):</strong> ${esc(w.proved_scope)}</p>
+          <p class="cc-prose"><strong>Tested Range (Python):</strong> ${esc(w.tested_range)}</p>
+          <div class="cc-break"><strong>Smallest Breaking Input:</strong> ${esc(JSON.stringify(w.smallest_breaking_input))}</div>
+          ${w.open_inequality_boundary ? `<p class="cc-prose"><strong>Open Inequality Boundary:</strong> <code>${esc(w.open_inequality_boundary)}</code></p>` : ''}
+          <div class="cc-meta" style="margin-top:6px;">
+            <span>Lean: <code>${esc(w.lean_module)}</code></span>
+            <span>Replay: <code>${esc(w.python_replay)}</code></span>
+          </div>
+        </article>
+      `).join('') || '<div class="cc-item">No witnesses match.</div>';
+    }
+    document.getElementById('qWit').addEventListener('input', renderWitnesses);
+
     filterDecls();
+    renderWitnesses();
     renderGuards();
     renderRoadmap();
     renderGems();
