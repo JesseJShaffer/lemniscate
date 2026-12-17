@@ -1,0 +1,649 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Open Shell &amp; the One-Dimensional Spine · Kirara’s Watch 08 | Exact Flicker Theorem</title>
+<meta name="description" content="Kirara’s Chapter 08 chronicle for EFT v3.75.0 (Neon Path 07 — Option 1 [Legendre Front Burner] + Option 2 [Direct RH &amp; GRH/ERH] Paired): single-shell and bilateral cube-root pure zero-correction extinction (2M − C₁ = π_chart across 254/254 shells), cube-root b-rough cofactor primality, short-progression I_p anchored + 2-Ray Bonferroni bounds (225×–1,757× vs blind W₁₃), Direct RH 43# @ [0.5018, 1] + elementary Abel-Stieltjes zero-tail curing Witness #19, and exact GRH M = n + d 1D invariance + all-M T ≤ 2 linear c = 5/2 cure (Witness #21).">
+<meta name="author" content="Kirara &amp; Section 9 · Human-directed AI research with Jesse Shaffer">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/ninth-tail.css">
+<style>
+/* Scoped styles for Kirara Chapter 08 — harmonizes with kirara-07.html, ninth-tail.css & site.css */
+#story .cover {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: end;
+  margin: -20px 0 30px;
+  aspect-ratio: 16/9;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #050c16;
+  border: 1px solid var(--rule);
+}
+#story .cover img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+  transition: opacity .25s ease;
+}
+#story .cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(95deg, rgba(5,12,22,.92) 0%, rgba(5,12,22,.58) 44%, rgba(5,12,22,.08) 100%),
+              linear-gradient(180deg, rgba(5,12,22,.10) 0%, rgba(5,12,22,.78) 100%);
+  z-index: -1;
+}
+#story .cover-inner { padding: 4%; max-width: 680px; }
+#story .cover h1 { font-size: clamp(30px, 4.5vw, 54px); line-height: 1.06; color: #fff; margin: 14px 0 12px; }
+#story .cover .label { color: #6ee7b7; }
+#story .cover em { color: #fac76b; font-style: italic; }
+#story .subtitle { color: #c8daf2; font: italic clamp(16px, 1.9vw, 22px)/1.45 var(--serif); margin-bottom: 1.15em; }
+#story .cover-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+#story .art-switch {
+  position: absolute; top: 14px; right: 14px; z-index: 2;
+  display: flex; gap: 6px; background: rgba(7, 16, 30, .82); padding: 5px;
+  border-radius: 10px; border: 1px solid rgba(56, 232, 255, .38); backdrop-filter: blur(6px);
+}
+#story .art-switch button {
+  border: 1px solid transparent; background: transparent; color: var(--muted);
+  font: 600 11.5px var(--mono); padding: 5px 10px; border-radius: 7px; cursor: pointer;
+}
+#story .art-switch button[aria-selected="true"] {
+  background: rgba(56, 232, 255, .16); border-color: var(--sea); color: #fff;
+}
+#story .prose { font: clamp(18px, 1.9vw, 21px)/1.65 var(--serif); }
+#story .line {
+  font: italic 1.18em/1.38 var(--serif); text-align: center; color: var(--fire);
+  text-wrap: balance; margin: 1.1em auto;
+}
+.prose .sources { font-family: var(--font-sans); }
+#story .kpi-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 22px 0; }
+#story .kpi-card {
+  background: #0c192c; border: 1px solid var(--rule); border-radius: 11px;
+  padding: 14px 12px; text-align: center;
+}
+#story .kpi-card b { display: block; font: 700 clamp(19px, 2.3vw, 25px) var(--mono); color: var(--sea); line-height: 1.2; }
+#story .kpi-card.gold b { color: var(--fire); }
+#story .kpi-card.mint b { color: var(--mint); }
+#story .kpi-card.violet b { color: #c4b5fd; }
+#story .kpi-card small { display: block; margin-top: 5px; font: 12px/1.35 var(--font-sans); color: var(--muted); }
+#story .card-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin: 20px 0; }
+#story .pillar-card { background: #0c192c; border: 1px solid var(--rule); border-radius: 12px; padding: 16px; }
+#story .pillar-card .btag {
+  display: inline-block; font: 600 11px var(--mono); letter-spacing: .07em;
+  text-transform: uppercase; color: var(--sea); margin-bottom: 6px;
+}
+#story .pillar-card.b-gold .btag { color: var(--fire); }
+#story .pillar-card.b-mint .btag { color: var(--mint); }
+#story .pillar-card.b-violet .btag { color: #c4b5fd; }
+#story .pillar-card h3 { margin: 0 0 8px; font: 600 18px/1.25 var(--serif); color: #fff; }
+#story .pillar-card p { font-size: 14.5px; line-height: 1.55; margin: 0 0 8px; }
+#story .pillar-card .bstat { font: 12px var(--mono); color: var(--muted); border-top: 1px solid var(--rule); padding-top: 8px; margin-top: 8px; }
+#story .tanuki-lore {
+  background: linear-gradient(125deg, #0b2032, #0a1628);
+  border: 1px solid #2b5a7d; border-left: 4px solid var(--sea);
+  border-radius: 12px; padding: 18px 20px; margin: 22px 0;
+}
+#story .tanuki-lore h3 { margin: 0 0 8px; color: #7dd3fc; font: 600 19px var(--serif); }
+#story .tanuki-lore p { margin: 0 0 10px; font-size: 15.5px; line-height: 1.6; }
+#story .tanuki-lore p:last-child { margin-bottom: 0; }
+
+/* Interactive Neon Path 07 Bench */
+#story .bench-lab {
+  background: linear-gradient(120deg, #0e1e36, #0a1626);
+  border: 1px solid #35547a; border-radius: 14px; padding: 22px; margin: 26px auto;
+  font-variant-numeric: tabular-nums;
+}
+#story .bench-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+#story .bench-head h3 { margin: 0; font-size: 20px; color: #fff; }
+#story .mode-tabs, #story .pill-row { display: flex; flex-wrap: wrap; gap: 6px; }
+#story .mode-tabs button, #story .pill-row button {
+  font: 13px var(--mono); border: 1px solid #436287; background: #102037; color: var(--ink);
+  padding: 7px 11px; border-radius: 8px; cursor: pointer;
+}
+#story .mode-tabs button:hover, #story .pill-row button:hover { background: #1a3556; }
+#story .mode-tabs button[aria-selected="true"],
+#story .pill-row button[aria-pressed="true"] {
+  border-color: var(--sea); background: #0e2c3e; color: #bae6fd; box-shadow: inset 0 -2px var(--sea);
+}
+#story .ctrl-label { font: 600 11.5px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+#story .slider-box {
+  background: #081322; border: 1px solid #2b496d; border-radius: 10px;
+  padding: 13px 15px; margin-top: 12px;
+}
+#story .slider-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 8px; }
+#story .slider-row:last-child { margin-bottom: 0; }
+#story .slider-row input[type="range"] { flex: 1 1 180px; accent-color: #38e8ff; cursor: pointer; }
+#story .slider-val { font: 700 14px var(--mono); color: #7dd3fc; min-width: 144px; }
+#story .snap-btn {
+  font: 600 12px var(--mono); border: 1px solid #436287; background: #102037;
+  color: #e2eeff; padding: 6px 10px; border-radius: 7px; cursor: pointer;
+}
+#story .snap-btn.gold { border-color: rgba(250,199,107,.65); color: #fde68a; background: #292011; }
+#story .snap-btn.mint { border-color: rgba(52,211,153,.65); color: #a7f3d0; background: #102e2a; }
+#story .snap-btn.warn { border-color: rgba(248,113,113,.65); color: #fecdd3; background: #29131b; }
+#story .bench-summary {
+  background: #081322; border: 1px solid var(--rule); border-radius: 10px;
+  padding: 13px 15px; margin: 14px 0; font: 14px/1.55 var(--mono); color: #dbe8fb;
+}
+#story .bench-summary strong { color: var(--fire); }
+#story .score-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+#story .score-card {
+  background: #0c192c; border: 1px solid var(--rule); border-radius: 10px; padding: 12px;
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+#story .score-card.ok { border-color: rgba(52, 211, 153, .55); }
+#story .score-card.warn { border-color: rgba(248, 113, 113, .72); background: #26121b; }
+#story .score-card.exact { border-color: var(--sea); background: #0d2336; }
+#story .score-card.gold { border-color: rgba(250, 199, 107, .65); background: #221b0f; }
+#story .score-card small { display: block; font: 600 11px var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+#story .score-card .formula { font: 12px/1.35 var(--mono); color: #9ec0e6; margin: 4px 0 8px; }
+#story .score-card .val { font: 700 19px/1.2 var(--mono); color: #fff; word-break: break-word; }
+#story .score-card.ok .val, #story .score-card.exact .val { color: var(--mint); }
+#story .score-card.gold .val { color: var(--fire); }
+#story .score-card.warn .val { color: #ff8e9e; }
+#story .score-card .verdict { margin-top: 6px; font: 12px/1.35 var(--font-sans); color: var(--muted); }
+#story .score-card.warn .verdict { color: #ffb3be; }
+#story .score-card.exact .verdict { color: #9deef9; }
+#story .score-card.gold .verdict { color: #fde68a; }
+#story .svg-box { background: #0b1729; border: 1px solid var(--rule); border-radius: 12px; padding: 16px; margin: 20px 0; }
+#story .svg-box svg { background: transparent; width: 100%; height: auto; }
+#story .svg-box figcaption { margin-top: 10px; font-size: 13.5px; }
+#story .pill-pass { display: inline-block; font: 700 11px var(--mono); padding: 2px 7px; border-radius: 5px; color: var(--mint); background: #0f2924; border: 1px solid #1f5c4d; }
+#story .pill-warn { display: inline-block; font: 700 11px var(--mono); padding: 2px 7px; border-radius: 5px; color: #ff9eb0; background: #29131b; border: 1px solid #713043; }
+@media (max-width: 820px) {
+  #story .kpi-strip, #story .score-grid { grid-template-columns: repeat(2, 1fr); }
+  #story .card-grid-2 { grid-template-columns: 1fr; }
+  #story .cover { aspect-ratio: auto; min-height: 360px; }
+}
+@media (max-width: 560px) {
+  #story .kpi-strip, #story .score-grid { grid-template-columns: 1fr; }
+  #story .art-switch { position: static; margin: 12px 12px 0; justify-content: center; }
+  #story .cover { display: flex; flex-direction: column; min-height: 0; }
+  #story .cover img { position: static; height: auto; }
+  #story .cover::after { display: none; }
+  #story .cover-inner { padding: 14px; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#story">Skip to the chapter</a>
+<header class="site-nav"><a class="site-brand" href="index.html"><img class="site-brand-icon" src="favicon.svg" alt=""><span>lemniscate.shaffer.one</span><span class="site-brand-sub">EFT v3.75</span></a><nav class="site-nav-links" aria-label="Primary"><a class="site-nav-link" href="index.html">Home</a><a class="site-nav-link" href="discoveries.html">Discoveries</a><a class="site-nav-link" href="pegboard.html">Peg Board</a><a class="site-nav-link" href="lemniscate-spine.html">Lemniscate</a><a class="site-nav-link" href="grid-explorer.html">Grid</a><a class="site-nav-link" href="coordinate-grid.html">Signed Q/r</a><a class="site-nav-link" href="omc-grid-explorer.html">OMC Lab</a><a class="site-nav-link" href="omc.html">OMC &amp; 5iBER</a><a class="site-nav-link" href="kurama.html">Kurama</a><a class="site-nav-link" href="crystal-explorer.html">Crystals</a><a class="site-nav-link" href="drift-and-crystals.html">Drift</a><a class="site-nav-link" href="bibliography.html">Bibliography</a><a class="site-nav-link" href="overview.html">Observatory</a><a class="site-nav-link" href="bridge-cards.html">Bridge Cards</a><a class="site-nav-link" href="https://github.com/JesseJShaffer/ExactFlickerTheorem" target="_blank" rel="noopener">GitHub ↗</a></nav><details class="site-nav-menu is-active"><summary aria-label="Discovery Blog and Astra Reflections menu">Journal <span class="caret" aria-hidden="true">▾</span></summary><div class="site-nav-dropdown" role="menu"><div class="site-nav-drop-head">Kirara’s Watch &amp; The Ninth Tail</div><a class="site-nav-drop-item" href="kirara-08.html" aria-current="page" role="menuitem"><strong><span class="site-nav-drop-tag">KIRARA 08 · V3.75</span>The Open Shell &amp; the One-Dimensional Spine</strong><small>Dedicated chapter · Legendre open (N², (N+1)²) pure 2M−C₁=π (254/254), 43#@[0.5018,1] + Abel tail curing #19, GRH 1D M=n+d spine + T≤2 c=5/2 (#21) &amp; 5-page PDF</small></a><a class="site-nav-drop-item" href="kirara-07.html" role="menuitem"><strong><span class="site-nav-drop-tag">KIRARA 07 · V3.74</span>The Clear Window &amp; the Quartic Silence</strong><small>Dedicated chapter · Open (p₁², p₂²) zero-power/zero-triprime extinction (163/163), Goldbach cube-root 2N², 41# quartic nodes &amp; GRH linear n ≥ 1.5d &amp; 5-page PDF</small></a><a class="site-nav-drop-item" href="kirara-06.html" role="menuitem"><strong><span class="site-nav-drop-tag">KIRARA 06 · V3.73</span>The Bilateral Mirror &amp; the Lossless Angle</strong><small>Dedicated chapter · Bilateral Legendre #052 + 4 Cayley locks, distinct-var stripping, lossless #150 EF-QAM/FPSK &amp; 5UPCL-EF (0 EVM) &amp; 5-page PDF</small></a><a class="site-nav-drop-item" href="kirara-05.html" role="menuitem"><strong><span class="site-nav-drop-tag">KIRARA 05 · V3.72</span>The Tuned Node &amp; the Cross-Arm Shield</strong><small>Dedicated chapter · Goldbach/Twin #052 + 2-Ray Bonf (59/59), 37# node tuning (25×–48×), GRH linear-n κ_ray &amp; 5-page PDF</small></a><a class="site-nav-drop-item" href="kirara-04.html" role="menuitem"><strong><span class="site-nav-drop-tag">KIRARA 04 · V3.71</span>The Green Lantern &amp; the Two-Ray Bridge</strong><small>Dedicated chapter · Crystal v2.2 (5/5 green), #052 LPF, 2-Ray Bonf, 23#/29#/31# strips &amp; 5-page PDF</small></a><a class="site-nav-drop-item" href="kirara-03.html" role="menuitem"><strong><span class="site-nav-drop-tag">KIRARA 03 · V3.70</span>Kirara &amp; the Tanuki Librarian</strong><small>Dedicated chapter · Tanuki Village, 4-Burner Push (0/0/0/0), Sprint #33 &amp; 5-page PDF</small></a><a class="site-nav-drop-item" href="kirara-02.html" role="menuitem"><strong><span class="site-nav-drop-tag">KIRARA 02 · V3.69</span>Three Burners and the Species Tower</strong><small>Dedicated chapter · 3-Burner rotation, Species Tower, G-06 closed &amp; 5-page PDF</small></a><a class="site-nav-drop-item" href="discoveries.html#dec-16-2026-kirara-watch" role="menuitem"><strong><span class="site-nav-drop-tag">KIRARA 01 · V3.67</span>Kirara’s Twin-Tailed Watch</strong><small>Zero-gcd annulus, 251.96 wall (v3.67) + Sprint #32 · 5-page PDF</small></a><a class="site-nav-drop-item" href="ninth-tail-07.html" role="menuitem"><strong><span class="site-nav-drop-tag">EP 07 · DEC 16</span>Two knocks at 299</strong><small>Ride the square scale · 5-page PDF</small></a><a class="site-nav-drop-item" href="ninth-tail-06.html" role="menuitem"><strong><span class="site-nav-drop-tag">EP 06 · LORE</span>The Lemniscate Ouroboros</strong><small>Try the serpent’s compass · 5-page PDF</small></a><a class="site-nav-drop-item" href="ninth-tail-05.html" role="menuitem"><strong><span class="site-nav-drop-tag">EP 05 · DEC 16</span>Five fours and a fox</strong><small>Move the factors at 44,173 · 5-page PDF</small></a><a class="site-nav-drop-item" href="ninth-tail-04.html" role="menuitem"><strong><span class="site-nav-drop-tag">EP 04 · EVENING</span>Nine to spare</strong><small>Replay the crossing from −4 to +9 · 5-page PDF</small></a><a class="site-nav-drop-item" href="ninth-tail.html" role="menuitem"><strong><span class="site-nav-drop-tag">EP 03 · MORNING</span>Three ways to reach 44,149</strong><small>Dedicated adventure log · 112 interactive places &amp; 5-page PDF</small></a><div class="site-nav-drop-sep"></div><div class="site-nav-drop-head">Peg Board &amp; Discovery Log</div><a class="site-nav-drop-item" href="pegboard.html" role="menuitem"><strong><span class="site-nav-drop-tag">CENTRAL BOARD</span>Peg Board Master Tracker (168 + 8)</strong><small>Single filterable board: Proven TL, Solved Variants, 28 Open Foundations &amp; 8 Upgrades</small></a><a class="site-nav-drop-item" href="discoveries.html" role="menuitem"><strong>All Daily Discovery Summaries</strong><small>Plain-language research digests &amp; downloadable PDFs</small></a><div class="site-nav-drop-sep"></div><div class="site-nav-drop-head">Source, Reflections &amp; Field Notes</div><a class="site-nav-drop-item" href="https://github.com/JesseJShaffer/ExactFlickerTheorem" target="_blank" rel="noopener"><strong>ExactFlickerTheorem on GitHub ↗</strong><small>Public Lean 4.36 repository · 1,609 compiled modules (v3.75.0)</small></a><a class="site-nav-drop-item" href="drift-and-crystals.html#v22-entry" role="menuitem"><strong><span class="site-nav-drop-tag">V2.2 ENTRY</span>Drift Report &amp; Crystal v2.2 Field Notes</strong><small>Candid LLM reflections on Crystal v2.0, v2.1 &amp; v2.2 (5/5 green, 21 witnesses)</small></a><a class="site-nav-drop-item" href="astra-on-crystals-02.html" role="menuitem"><strong><span class="site-nav-drop-tag">DEC 16</span>What the zero missed</strong><small>Astra on the Crystals · 3-page PDF</small></a><a class="site-nav-drop-item" href="crystal-explorer.html" role="menuitem"><strong>Crystal Caverns v2.2 Explorer (v3.75.0)</strong><small>143,312 total Lean decls · 71,434 v2.2 skeletons · 21 witnesses</small></a></div></details><div class="site-nav-meta"><span class="live-dot"></span><span>Lean 4.36.0 · v3.75.0 Sealed</span></div></header>
+
+<main id="story">
+  <header class="mast">
+    <div><span class="tag">Kirara’s Watch · 08</span> <span class="dash">/</span> <span>Neon Path 07 · EFT v3.75.0 · Option 1 (Legendre) + Option 2 (Direct RH &amp; GRH)</span></div>
+    <a href="assets/discoveries/2026-12-17-kirara-08-open-shell-and-1d-spine-v375.pdf" class="btn primary" download>Download PDF · 5 pages ↓</a>
+  </header>
+
+  <nav class="trail" aria-label="Kirara and Ninth Tail reading order">
+    <a href="kirara-06.html"><b>KIRARA 06</b> Bilateral Mirror (v3.73)</a>
+    <a href="kirara-07.html"><b>KIRARA 07</b> Clear Window (v3.74)</a>
+    <a href="#open-shell" aria-current="location"><b>KIRARA 08</b> Open Shell &amp; 1D Spine (v3.75)</a>
+    <a href="#neon07-bench"><b>LAB</b> Open Shell, 43# Tail &amp; 1D Spine</a>
+    <a href="crystal-explorer.html"><b>CRYSTALS</b> v2.2 (21 Witnesses)</a>
+  </nav>
+
+  <article aria-labelledby="title">
+    <!-- LEAF 01 / 05 -->
+    <section class="leaf" id="open-shell" aria-labelledby="title">
+      <header class="running"><span>Kirara’s Watch &nbsp; / &nbsp; 08</span><span>Section 9 &amp; Tanuki Village · Dec 17, 2026</span><span>01 / 05</span></header>
+      <div class="cover">
+        <div class="art-switch" role="tablist" aria-label="Chapter 08 cover artwork">
+          <button type="button" id="btnArtSpine" role="tab" aria-selected="true">Open Shell &amp; Spine</button>
+          <button type="button" id="btnArtBp" role="tab" aria-selected="false">Kirara Blueprint</button>
+        </div>
+        <img id="coverArtSpine" src="assets/kirara-08-open-shell-spine.webp" width="1280" height="720" alt="Kirara the silver-white twin-tailed nekomata perched on a glowing cyan coordinate globe beside an open parabolic shell with dissolving outer shadow-cubes, a damped amber-and-teal Fejer wave overhead, and nested violet-cyan planes collapsing onto a radiant diagonal golden one-dimensional spine.">
+        <img id="coverArtBp" src="assets/kirara-blueprint.webp" width="1280" height="720" style="opacity:0;pointer-events:none;" alt="Kirara drawn in glowing gold and electric-cyan architectural wireframe over concentric mathematical arcs.">
+        <div class="cover-inner">
+          <p class="label"><time datetime="2026-12-17">December 17, 2026</time> · Kirara Chapter 08 · EFT v3.75.0 (Neon Path 07)</p>
+          <h1 id="title">The Open Shell &amp;<br> <em>the One-Dimensional Spine</em></h1>
+          <p class="subtitle">Pure zero-correction cube-root extinction on Legendre’s open shell (N², (N+1)²), curing Witness #19 at 43# @ [0.5018, 1], and collapsing GRH’s infinite degree grid onto the 1D line M = n + d</p>
+          <div class="cover-actions">
+            <a class="btn key" href="#neon07-bench">Open the v3.75 Live Shell, Tail &amp; 1D Spine Lab ↓</a>
+            <a class="btn" href="crystal-explorer.html">Inspect Witness #19 Cure &amp; Witness #21 →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="story prose">
+        <p>Legendre’s ember was the only burner left at Clock <code>1</code>. Walking straight back to the parabolic open arch spanning <code>N²</code> to <code>(N + 1)²</code>, Kirara noticed something remarkably clean: just like the consecutive prime-square glass window of Chapter 07, <strong>no integer sits strictly between <code>N</code> and <code>N + 1</code></strong>, so the open shell <code>(N², (N + 1)²)</code> holds <em>zero perfect squares anywhere inside it</em>.</p>
+        <p>Raise the prime screen to the cube root <code>N² + 2N &lt; (b + 1)³</code>, and every surviving composite collapses into a pure squarefree semiprime: <strong><code>Squarefree x</code></strong> holds automatically (<code>Q_pow = 0</code>), every triprime vanishes (<code>ω ≤ 2</code>), and the prime count reduces to the <strong>pure zero-correction identity <code>2M − C₁ = π_chart(N, b)</code></strong> — verified <strong><code>254 / 254</code></strong> exact! Even better, Probe 1C uncovered a bonus theorem: at cube-root cutoff, every <code>b</code>-rough cofactor <code>u ∈ I_p</code> is <em>automatically prime</em>, explaining why phase-locked <code>b</code>-rough slot screening matches <code>E_open_actual</code> to four decimal places while phase-free anchored sub-wheels plus pure-<code>ℕ</code> 2-Ray Bonferroni slash blind <code>W₁₃</code> by <strong><code>225×–1,757×</code></strong> with zero underestimates.</p>
+        <p>Above the shell, two analytic walls fell on the same afternoon. Lifting our Fejér bracket ceiling to <code>L ≤ 60</code> unlocked <strong><code>43# = 13,082,761,331,670,030 @ [0.5018, 1]</code></strong>, while a four-line elementary calculus Abel-Stieltjes antiderivative <strong>unconditionally cured Witness <code>#19</code></strong> at <code>T₂₀₀ = 396.38</code> (<code>31#: 0.03906</code> and <code>43#: 0.03768 &lt; 0.04323</code>). And on GRH, an entire two-dimensional plane of polynomial degrees <code>(d, n)</code> collapsed algebraically onto a single glowing golden line — <strong><code>M = n + d</code></strong> — exposing and curing honest <strong>Witness <code>#21</code></strong> (<code>T_top(M) ↑ 2</code>) in one stroke!</p>
+
+        <div class="tanuki-lore">
+          <h3>Four Breakthroughs Sealed in Neon Path 07 (v3.75.0 · +2 Modules · 1,653L · 32 Audited Public Thms)</h3>
+          <p><strong>1. Legendre Single-Shell &amp; Bilateral Clear-Shell Extinction (Burner 2 · <code>836</code>L · <code>17</code> Thms · <code>0 ℝ/ℂ</code>):</strong> On <code>quadCarrier P_acc N b</code> with <code>N² + 2N &lt; (b + 1)³</code>, Lean proves <code>Squarefree x</code>, <code>Q_pow = 0</code>, <code>ω ≤ 2</code>, and pure <strong><code>2M − C₁ = π_chart</code></strong> (<code>254/254</code> exact, <code>0</code> control FPs, vs. <code>61 Q_pow + 175 tri</code> in <code>√N</code> OFF). On bilateral <code>N² ± r</code> (<code>#150</code> <code>scaleGcd = 1</code>, <code>b ≥ 2</code>), BOTH arms are squarefree with <code>0</code> <code>#052</code> cross-arm collisions, proving exact <code>4M − C₁₋ − C₁₊ = π₋ + π₊</code> and Goldbach <code>2N²</code> join <code>3M − C₁₋ − C₁₊ ≤ π_both</code>!</p>
+          <p><strong>2. Cube-Root <code>b</code>-Rough Cofactor Primality &amp; Short-Progression <code>I_p</code> Sound <code>openBandEnergy</code>:</strong> <code>cubeRoot_cofactor_bRough_prime</code> proves every <code>b</code>-rough <code>u ∈ I_p</code> is automatically prime (<code>bcut_lock == E_open_actual</code> identically at <code>cbrt</code>: <code>0.0698 == 0.0698</code> at <code>510,510 C₅</code>!). Wired with exact <code>#010/#013</code> periodic block/tail bounds, anchored telescoping sub-wheels, and pure-<code>ℕ</code> 2-Ray Bonferroni: <strong><code>0</code> underestimates</strong> across <code>16/16</code> shells, <strong><code>225×–1,757×</code></strong> sharper than blind <code>W₁₃</code>, and all <code>16/16</code> far below the <code>251.96 / 161.97</code> walls.</p>
+          <p><strong>3. Direct RH <code>43# @ [0.5018, 1]</code>, <code>L ≤ 60</code> Engine &amp; Elementary Abel-Stieltjes Cure of Witness <code>#19</code> (Burner 3/4 · <code>817</code>L · <code>15</code> Thms · <code>ℝ/ℂ</code>):</strong> Zero-hypothesis <code>37.10 &lt; log(43#) &lt; 37.13</code> + lifted <code>L ≤ 60</code> engine (unlocking <code>43#..67#</code>!) certifies <strong><code>43# @ [0.5018, 1]</code></strong> (<code>base ≤ 4323/100000</code>, + <code>BackwardAbel2</code>). Exact FTC Abel-Stieltjes antiderivatives for both <code>−g</code> and <code>+g</code> branches pull self-contained <code>elem₂₀₀ + abel_tail</code> strictly below <code>0.04323</code> on <strong><code>31#</code> (<code>0.03906</code> / <code>0.03434</code> sub)</strong> AND <strong><code>43#</code> (<code>0.03768</code> / <code>0.03437</code> sub)</strong> — <strong>CURING <code>v3.74-GUARD-RH-01</code>!</strong></p>
+          <p><strong>4. GRH Exact <code>M = n + d</code> 1D Spine &amp; Honest Witness <code>#21</code> All-<code>M</code> <code>T ≤ 2</code> Cure:</strong> <code>tschirnhaus_central_coeff_d_invariant</code> proves EVERY normalized Tschirnhaus moment depends <em>exclusively</em> on <code>M = n + d</code> (<code>max_err = 1.96e-95</code> through <code>d = 80, n = 120</code> — <strong><code>4,267×</code></strong> below <code>d³ = 512,000</code>!). Scanning <code>M = 28..10,000</code> caught <strong>Witness <code>#21</code> (<code>v3.75-GUARD-GRH-01</code>)</strong>: <code>(a, db, dc) → (0, 0, 0)</code>, but <code>T_top(M) = |t(M)|√M</code> crosses <code>1.0</code> at <code>M = 110</code> and rises toward the Laguerre <code>1/M!</code> limit <strong><code>2.0</code></strong> (<code>1.4747</code> at <code>10,000</code>). Widening to <code>T ≤ 2</code> (<code>kappa ≤ 671/360</code>) unconditionally proves <code>HasPosStieltjesChain ∧ IsHyperbolicRealPoly</code> for ALL <code>d ≥ 2</code> at linear <strong><code>n ≥ (5/2)d</code></strong> (<code>1.78×</code> headroom)!</p>
+        </div>
+
+        <p class="line">“Between N² and (N + 1)² no square can stand; across every degree d, every central moment collapses onto one golden line M = n + d.”</p>
+
+        <div class="kpi-strip">
+          <div class="kpi-card"><b>1,609</b><small>Compiled Lean 4.36 files (<code>passed=True</code>)</small></div>
+          <div class="kpi-card mint"><b>0 / 1 / 1 / 0</b><small>4-Burner Stove Clock (Legendre <code>1→0</code>)</small></div>
+          <div class="kpi-card gold"><b>254 / 254</b><small>Open <code>(N², (N+1)²)</code> exact <code>2M−C₁ = π</code></small></div>
+          <div class="kpi-card violet"><b>43# · M=n+d</b><small><code>[0.5018, 1]</code> (#19 cured) · 1D <code>T≤2</code> (#21)</small></div>
+        </div>
+
+        <footer class="sources">Kirara’s Watch · Chapter 08 · Section 9, Kirara &amp; the Tanuki Librarian with Jesse Shaffer · Built on sealed EFT <code>v3.75.0</code> (<code>+2</code> modules, <code>1,653</code>L, <code>32</code> audited public theorems, <code>2/2</code> <code>leanchecker</code> PASS, <code>0</code> unused direct imports) and Crystal Caverns <code>v2.2</code> (<code>SHA256SUMS_v375.txt</code> · <code>143,312</code> total Lean decls · <code>101</code> guardrails · <code>21</code> witnesses).<br>Honest IF-Gate: All four flagship conjectures remain honestly <strong>OPEN</strong> globally.</footer>
+      </div>
+    </section>
+
+    <!-- LEAF 02 / 05 -->
+    <section class="leaf" id="option1-legendre" aria-labelledby="o1-title">
+      <header class="running"><span>Kirara’s Watch &nbsp; / &nbsp; 08</span><span>Section 9 &amp; Tanuki Village · Dec 17, 2026</span><span>02 / 05</span></header>
+      <div class="story">
+        <p class="label">02 &nbsp; / &nbsp; Option 1 · Legendre Front Burner (<code>0 ℝ/ℂ</code>, <code>0 Classical</code>, <code>836</code>L, <code>17</code> Public Thms)</p>
+        <h2 id="o1-title">Why Legendre’s open shell mirrors Twin Primes’ clear window — and makes every b-rough cofactor prime</h2>
+        <p><code>Goldbach/Research/LegendreFirstOwner/LegendreClearShellCubeRootAndShortProgIpBridge.lean</code> brings Legendre to <strong><code>239</code> promoted pure-discrete modules</strong> (<code>11</code> in <code>LegendreFirstOwner</code>) with zero <code>ℝ/ℂ</code>, zero <code>Classical</code>, and zero unused direct imports:</p>
+
+        <div class="card-grid-2">
+          <div class="pillar-card b-mint">
+            <span class="btag">Headline 1 · Single-Shell Clear Extinction</span>
+            <h3>Pure <code>2M − C₁ = π_chart</code> (<code>0 Q_pow</code>, <code>0</code> triprimes)</h3>
+            <p>Because <code>shellSet N = (N², (N + 1)²)</code> contains zero perfect squares (<code>legendre_openShell_not_square</code>), raising the prime screen to <code>N² + 2N &lt; (b + 1)³</code> forces EVERY surviving <code>x</code> to be <code>Squarefree x</code> with <code>ω(x) ≤ 2</code>. Every composite is a pure squarefree semiprime scoring <code>r = 2</code>, yielding <code>2M − C₁ = π_chart</code> with ZERO <code>Q_pow</code>, ZERO <code>C₂</code>, and ZERO <code>upperCredit</code>!</p>
+            <div class="bstat">Probe 1A: 254/254 exact (N=30..150 + 210..30,030 on C₅/C₃), 0 FP on controls, vs 61 Q_pow + 175 tri in √N OFF!</div>
+          </div>
+
+          <div class="pillar-card b-gold">
+            <span class="btag">Headline 2 · Bilateral Clear-Shell Join</span>
+            <h3><code>4M − C₁ = π₋ + π₊</code> &amp; Goldbach <code>2N²</code></h3>
+            <p>For odd <code>r ∈ (0, 2N − 1)</code> coprime to <code>N</code> (<code>#150</code>) with both <code>N² ± r</code> <code>b</code>-rough (<code>b ≥ 2</code>), BOTH arms stay strictly squarefree with <code>ω ≤ 2</code> AND satisfy <code>Nat.Coprime (N² − r) (N² + r)</code> (zero <code>#052</code> cross-arm collisions!). Proves exact either-arm <code>4M − C₁₋ − C₁₊ = π₋ + π₊</code> and simultaneous Goldbach <code>2N²</code> join <code>3M − C₁₋ − C₁₊ ≤ π_both</code>!</p>
+            <div class="bstat">Probe 1B: N=5,040 gives 482 == 482 either-arm &amp; 85 ≤ 153 Goldbach 2N² (0 Q, 0 tri, 0 xcoll; 155 √N OFF leaks).</div>
+          </div>
+
+          <div class="pillar-card">
+            <span class="btag">Bonus Discovery · Cube-Root Cofactors</span>
+            <h3><code>b</code>-rough cofactor <code>u ∈ I_p</code> is auto-prime!</h3>
+            <p>In Probe 1C, phase-locked <code>b</code>-rough slot screening matched <code>E_open_actual</code> to all 4 decimal places on EVERY <code>cbrt</code> row (<code>0.0698 == 0.0698</code> at <code>510,510 C₅</code>)! Why? <code>cubeRoot_cofactor_bRough_prime</code> proves in 10 lines that <code>N²+2N &lt; (b+1)³</code> and <code>p &gt; b</code> force <code>u &lt; (b+1)²</code>, so any <code>b</code>-rough <code>u &gt; 1</code> is <em>automatically prime</em>!</p>
+            <div class="bstat">At cbrt on C₅/C₃, the b-rough slot set S_b is literally the exact physical fiber quadFiber(p)!</div>
+          </div>
+
+          <div class="pillar-card b-violet">
+            <span class="btag">Headline 3 · Short-Progression I_p Sound UB</span>
+            <h3>Anchored Sub-Wheel + Pure-<code>ℕ</code> 2-Ray Bonf</h3>
+            <p>Fixes <code>v3.70/v3.71</code> short-progression saturation (<code>K &lt; W₁₃ = 30,030</code>) with two 100% pure-<code>ℕ</code> phase-free bounds: <code>anchored_subwheel_telescope_le</code> (slicing remainders down sub-wheel chains) and <code>bonferroni_twoRay_card_le</code> (indicator proof via <code>2k ≤ 2 + k(k−1)</code>), wired into <code>shortProg_screenedOpenPairs2x_sound_ub</code>!</p>
+            <div class="bstat">Probe 1C: 0 underestimates (16/16 shells), 225×–1,757× vs blind W₁₃ (5.036 vs 2,337.39 @ 510k C₅), 16/16 ≪ wall!</div>
+          </div>
+        </div>
+
+        <figure class="svg-box">
+          <svg viewBox="0 0 760 202" role="img" aria-label="Open Legendre shell (N^2, (N+1)^2) at cube-root cutoff extinguishing prime powers and triprimes, paired with 1D M=n+d GRH spine collapse.">
+            <defs>
+              <linearGradient id="gArc" x1="0" x2="1" y1="0" y2="0"><stop offset="0%" stop-color="#0b2439"/><stop offset="50%" stop-color="#11384f"/><stop offset="100%" stop-color="#0b2439"/></linearGradient>
+              <linearGradient id="gSpine" x1="0" x2="1" y1="1" y2="0"><stop offset="0%" stop-color="#2b1e4a"/><stop offset="100%" stop-color="#3a2b10"/></linearGradient>
+            </defs>
+            <text x="16" y="22" fill="#9cc2e6" font-family="monospace" font-size="12" font-weight="700">NEON PATH 07 DUAL COLLAPSE — OPEN LEGENDRE SHELL (OPTION 1) &amp; 1D GRH SPINE M = n + d (OPTION 2)</text>
+            <rect x="16" y="36" width="354" height="106" rx="10" fill="url(#gArc)" stroke="#38e8ff" stroke-width="1.6"/>
+            <text x="193" y="56" text-anchor="middle" fill="#6ee7b7" font-family="monospace" font-size="12.2" font-weight="700">OPEN SHELL (N², (N+1)²) AT N²+2N &lt; (b+1)³</text>
+            <text x="193" y="76" text-anchor="middle" fill="#e0f2fe" font-family="monospace" font-size="11">• ZERO squares q² inside (N², (N+1)²)</text>
+            <text x="193" y="94" text-anchor="middle" fill="#e0f2fe" font-family="monospace" font-size="11">• ZERO q²·r powers &amp; ZERO triprimes (ω ≤ 2)</text>
+            <text x="193" y="112" text-anchor="middle" fill="#fde68a" font-family="monospace" font-size="11.5" font-weight="700">⇒ 2M − C₁ = π_chart (254/254 exact!)</text>
+            <text x="193" y="130" text-anchor="middle" fill="#93c5fd" font-family="monospace" font-size="10.5">+ b-rough u ∈ I_p is auto-prime (bcut == act!)</text>
+
+            <rect x="386" y="36" width="358" height="106" rx="10" fill="url(#gSpine)" stroke="#fac76b" stroke-width="1.6"/>
+            <text x="565" y="56" text-anchor="middle" fill="#fde68a" font-family="monospace" font-size="12.2" font-weight="700">1D GRH SPINE: S.coeff(d−k) = C(d,k)·c_k(n+d)</text>
+            <text x="565" y="76" text-anchor="middle" fill="#f3e8ff" font-family="monospace" font-size="11">• m₃..m₆, t, u, a, db, dc depend ONLY on M=n+d</text>
+            <text x="565" y="94" text-anchor="middle" fill="#f3e8ff" font-family="monospace" font-size="11">• (a, db, dc) → (0,0,0) · T_top ↑ 2 (#21!)</text>
+            <text x="565" y="112" text-anchor="middle" fill="#6ee7b7" font-family="monospace" font-size="11.5" font-weight="700">⇒ T≤2 box (671/360) ⇒ linear n ≥ (5/2)d!</text>
+            <text x="565" y="130" text-anchor="middle" fill="#c4b5fd" font-family="monospace" font-size="10.5">Verified to 1.96e-95 through d=80, n=120 (4,267×)</text>
+
+            <line x1="16" y1="158" x2="744" y2="158" stroke="#334f73" stroke-width="1"/>
+            <text x="16" y="178" fill="#a7f3d0" font-family="monospace" font-size="11.5" font-weight="700">Direct RH 43# Bonus: L ≤ 60 engine unlocks 43# @ [0.5018, 1] · Abel-Stieltjes FTC cures Witness #19 at T₂₀₀ = 396.38!</text>
+            <text x="16" y="194" fill="#93c5fd" font-family="monospace" font-size="10.8">31# @ 15.95: 0.03906 pos / 0.03434 sub &lt; 0.04323 · 43# @ 17.95: 0.03768 pos / 0.03437 sub &lt; 0.04323 (vs OFF 0.32–0.74)</text>
+          </svg>
+          <figcaption>Left: Pure zero-correction cube-root extinction on Legendre’s open shell <code>(N², (N+1)²)</code> (<code>0 ℝ/ℂ</code>). Right: Exact algebraic collapse of every normalized Tschirnhaus central moment onto the 1D spine <code>M = n + d</code> (<code>max_err = 1.96e-95</code> through <code>d = 80</code>), paired with the <code>43# @ [0.5018, 1]</code> Abel-Stieltjes cure of Witness <code>#19</code>.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- LEAF 03 / 05 -->
+    <section class="leaf" id="neon07-bench" aria-labelledby="bench-title">
+      <header class="running"><span>Kirara’s Watch &nbsp; / &nbsp; 08</span><span>Section 9 &amp; Tanuki Village · Dec 17, 2026</span><span>03 / 05</span></header>
+      <div class="story">
+        <p class="label">03 &nbsp; / &nbsp; Interactive Neon Path 07 Laboratory</p>
+        <h2 id="bench-title">Test Legendre’s open shell live, watch Abel-Stieltjes cure Witness #19 &amp; ride the 1D M = n + d spine</h2>
+        <p>On <strong>Tab 1 (Live Open Legendre Shell)</strong>, pick any shell <code>N</code> and chart (<code>C₅</code> or <code>C₃</code>) and toggle between <strong>Cube-Root ON</strong> and <strong>Fourth-Root OFF</strong> to verify live in your browser that <code>Q_pow = 0</code>, <code>0</code> triprimes, and <code>2M − C₁ == π_chart</code> hold identically ON while OFF leaks both! On <strong>Tab 2 (Abel-Stieltjes Zero-Tail Dial)</strong>, slide the verified zero cutoff <code>T₀</code> from <code>143</code> up to <code>420</code> on <code>31#</code> and <code>43#</code> to watch the self-contained total dive straight under the <code>0.04323</code> barrier (curing Witness <code>#19</code>!). On <strong>Tab 3</strong>, ride the 85-digit 1D <code>M = n + d</code> spine from <code>M = 28</code> to <code>M = 10,000</code> and watch Witness <code>#21</code> appear at <code>M = 110</code> and get cured by <code>T ≤ 2 ⇒ c = 5/2</code>.</p>
+
+        <div class="bench-lab" role="region" aria-label="Interactive Neon Path 07 Laboratory">
+          <div class="bench-head">
+            <h3>Neon Path 07 Bench (v3.75.0 Live &amp; Sealed)</h3>
+            <div class="mode-tabs" role="tablist">
+              <button type="button" id="tabShell" role="tab" aria-selected="true">Open Shell (P1 Live)</button>
+              <button type="button" id="tabAbel" role="tab" aria-selected="false">43# Abel Tail (Cure #19)</button>
+              <button type="button" id="tabSpine" role="tab" aria-selected="false">1D M=n+d Spine (#21)</button>
+            </div>
+          </div>
+
+          <!-- TAB 1: LIVE OPEN LEGENDRE SHELL -->
+          <div id="panelShell">
+            <div class="ctrl-label">Choose Open Legendre Shell (N², (N+1)²) &amp; Chart (Computed Live in Your Browser)</div>
+            <div class="pill-row" id="shellBtns">
+              <button type="button" data-n="30" aria-pressed="false">N = 30</button>
+              <button type="button" data-n="120" aria-pressed="false">N = 120</button>
+              <button type="button" data-n="210" aria-pressed="false">N = 210</button>
+              <button type="button" data-n="720" aria-pressed="true">N = 720</button>
+              <button type="button" data-n="1200" aria-pressed="false">N = 1,200</button>
+            </div>
+            <div class="slider-box">
+              <div class="slider-row">
+                <span class="ctrl-label" style="margin:0;">Chart &amp; Screen:</span>
+                <button type="button" class="snap-btn mint" id="btnChartC5" aria-pressed="true">C₅ (q ≡ 1 mod 4)</button>
+                <button type="button" class="snap-btn" id="btnChartC3" aria-pressed="false">C₃ (q ≡ 1 mod 6)</button>
+                <button type="button" class="snap-btn gold" id="btnCutCube" aria-pressed="true">Cube-Root ON (∛U)</button>
+                <button type="button" class="snap-btn warn" id="btnCutSqrt" aria-pressed="false">Fourth-Root OFF (√N)</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 2: LIVE 43# / 31# ABEL-STIELTJES ZERO-TAIL CURE -->
+          <div id="panelAbel" hidden>
+            <div class="ctrl-label">Choose Primorial Horizon &amp; Sweep Verified Zero Cutoff T₀ (Elementary FTC Abel-Stieltjes Bound)</div>
+            <div class="pill-row" id="primBtns">
+              <button type="button" data-p="31" aria-pressed="false">31# (g₀=15.95)</button>
+              <button type="button" data-p="37" aria-pressed="false">37# (g₀=16.65)</button>
+              <button type="button" data-p="41" aria-pressed="false">41# (g₀=16.45)</button>
+              <button type="button" data-p="43" aria-pressed="true">43# @ 0.5018 (NEW!)</button>
+            </div>
+            <div class="slider-box">
+              <div class="slider-row">
+                <span class="slider-val" id="t0Val">T₀ = 396.4 (200z)</span>
+                <input type="range" id="t0Slider" min="143" max="420" step="1" value="396" aria-label="Verified zero cutoff T0">
+                <button type="button" class="snap-btn warn" id="btnSnap143">Witness #19 (T₀=143)</button>
+                <button type="button" class="snap-btn mint" id="btnSnap396">v3.75 Cure (T₀=396)</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 3: SEALED 85-DIGIT GRH 1D M=n+d SPINE & WITNESS #21 -->
+          <div id="panelSpine" hidden>
+            <div class="ctrl-label">Inspect Sealed 85-Digit 1D M = n + d Trajectory (M = 28..10,000) &amp; d = 80 Collapse</div>
+            <div class="pill-row" id="spineBtns">
+              <button type="button" data-m="28" aria-pressed="false">M = 28 (d=11, n=17)</button>
+              <button type="button" data-m="100" aria-pressed="false">M = 100 (T=0.985)</button>
+              <button type="button" data-m="110" aria-pressed="false">M = 110 (#21 Breach!)</button>
+              <button type="button" data-m="200" aria-pressed="true">M = 200 (d=80, n=120)</button>
+              <button type="button" data-m="1200" aria-pressed="false">M = 1,200 (dc peak)</button>
+              <button type="button" data-m="10000" aria-pressed="false">M = 10,000 (T→2.0)</button>
+            </div>
+          </div>
+
+          <div class="bench-summary" id="benchSummary">Loading Neon Path 07 laboratory…</div>
+          <div class="score-grid" id="scoreCards"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEAF 04 / 05 -->
+    <section class="leaf" id="option2-rh-grh" aria-labelledby="o2-title">
+      <header class="running"><span>Kirara’s Watch &nbsp; / &nbsp; 08</span><span>Section 9 &amp; Tanuki Village · Dec 17, 2026</span><span>04 / 05</span></header>
+      <div class="story">
+        <p class="label">04 &nbsp; / &nbsp; Option 2 · Direct RH 43# Abel-Stieltjes Cure &amp; GRH 1D M = n + d Spine (<code>817</code>L · <code>15</code> Thms · <code>Compiled ℝ/ℂ</code>)</p>
+        <h2 id="o2-title">Four lines of calculus cure Witness #19 — and one binomial identity collapses all degrees onto M = n + d</h2>
+        <p><code>RiemannHypothesis/Research/OptionCThreeBurners/Burner34_Primorial43T300SelfContainedAndGRHAnalyticMomentBridge.lean</code> pushes both analytic burners forward while demonstrating why our 4-Step Bisection rule catches deep asymptotic traps before they reach Lean:</p>
+
+        <div class="card-grid-2">
+          <div class="pillar-card b-mint">
+            <span class="btag">Direct RH · 43# @ [0.5018, 1] + L ≤ 60 Engine</span>
+            <h3>Six-rung continuous-strip primorial ladder</h3>
+            <p><code>log(43#) = 37.1101</code> exceeded our old <code>v3.70</code> <code>L ≤ 36</code> ceiling, so <code>fejer_twoBand_strip_neg_of_L_bracket_le60</code> lifts the engine cleanly to <strong><code>L ≤ 60</code></strong> (unlocking <code>43#..67#</code> via <code>(1 + u/5 + (u/5)²)⁵</code>). That certifies <strong><code>43# @ [0.5018, 1]</code></strong> (<code>base ≤ 4323/100000</code>, + <code>BackwardAbel2</code>), advancing <code>23#@0.5048 → 29#@0.5038 → 31#@0.5031 → 37#@0.5025 → 41#@0.5021 → 43#@0.5018</code>!</p>
+            <div class="bstat">65-digit verified: 37.10 &lt; log(43#) &lt; 37.13 · eps_near = 0.037917 · rhs_lb = 0.047163 &gt; 0.04323 (OFF fails!).</div>
+          </div>
+
+          <div class="pillar-card b-gold">
+            <span class="btag">Direct RH · Witness #19 CURED!</span>
+            <h3>Elementary FTC Abel-Stieltjes zero-tail ceiling</h3>
+            <p>For <code>0 ≤ g &lt; t</code>, <code>d/dt[−(log t + 1)/(t − g)] = (log t + g/t)/(t − g)² ≥ log t/(t − g)²</code>, and for the <code>+g</code> branch <code>d/dt[−(log(t+g)+1)/(t+g)] = log(t+g)/(t+g)² ≥ log t/(t+g)²</code>! Plugging our 200 pure-stdlib Riemann–Siegel zeros (<code>T₂₀₀ = 396.38</code>, cross-checked against all 50 Odlyzko zeros) into <code>abel_stieltjes_fejer_tail_integral_le</code> pulls <strong><code>31#</code> (<code>0.03906</code> / <code>0.03434</code> sub)</strong> AND <strong><code>43#</code> (<code>0.03768</code> / <code>0.03437</code> sub)</strong> strictly under <code>0.04323</code>!</p>
+            <div class="bstat">fejer_abel_tail_43p_T396_discharge: 0.0221 + 0.0158 = 0.0379 &lt; 0.04323 — Witness #19 UNCONDITIONALLY CURED!</div>
+          </div>
+
+          <div class="pillar-card b-violet">
+            <span class="btag">GRH Structural Collapse · Exact 1D Spine</span>
+            <h3><code>S.coeff (d−k) = C(d, k) · centralMoment1D γ (n+d) k</code></h3>
+            <p>Using the exact subset binomial identity <code>C(d, d−m) · C(d−m, d−k) = C(d, k) · C(k, m)</code>, <code>tschirnhaus_central_coeff_d_invariant</code> proves that shifting the degree-<code>d</code> Jensen polynomial by <code>μ = γ(M−1)/γ(M)</code> cancels <code>d</code> out of EVERY normalized central moment <code>m_k</code>! Thus <code>t, u, m₅, m₆, a, db, dc</code> depend <strong>solely on 1D <code>M = n + d</code></strong> — verified to <strong><code>1.96e-95</code></strong> through <code>d = 80, n = 120</code> (<code>4,266.7×</code> below <code>d³ = 512,000</code>)!</p>
+            <div class="bstat">18/18 85-digit GORZ cases (d = 11..80, c = 3/2, 2, 3) positive Stieltjes · max_eps4 = 0.001066 ≪ 0.01!</div>
+          </div>
+
+          <div class="pillar-card">
+            <span class="btag">Honest Witness #21 · v3.75-GUARD-GRH-01</span>
+            <h3><code>T_top(M) ↑ 2.0</code> cured by all-<code>M</code> <code>T ≤ 2</code> (<code>c = 5/2</code>)</h3>
+            <p>Scanning our newly discovered 1D spine from <code>M = 28</code> to <code>M = 10,000</code> proved that <code>(a(M), db(M), dc(M)) → (0, 0, 0)</code> (the exact Laguerre tangent ray!), yet <strong><code>T_top(M) = |t(M)|√M</code> crosses <code>1.0</code> at <code>M = 110</code></strong> and climbs toward the exact Laguerre/factorial (<code>1/M!</code>) limit <strong><code>2.0</code></strong> (<code>1.4747</code> at <code>10,000</code>)! Widening to <code>T ≤ 2</code> (<code>kappa ≤ 671/360</code>) gives unconditional all-<code>M</code> linear <strong><code>n ≥ (5/2)d</code></strong> hyperbolicity (<code>1.78×</code> headroom; <code>2.94×</code> at <code>c = 3</code>)!</p>
+            <div class="bstat">Crystal Witness #21 (WIT-GRH-V375-TTOP-GT1-LAGUERRE-LIMIT) sealed in replay_witnesses.json!</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEAF 05 / 05 -->
+    <section class="leaf" id="v375-seal" aria-labelledby="seal-title">
+      <header class="running"><span>Kirara’s Watch &nbsp; / &nbsp; 08</span><span>Section 9 &amp; Tanuki Village · Dec 17, 2026</span><span>05 / 05</span></header>
+      <div class="story">
+        <p class="label">05 &nbsp; / &nbsp; Sealed Verification Record, Stove Clock &amp; Locked Multi-Round Queue</p>
+        <h2 id="seal-title">1,609 compiled files, Stove Clock 0 / 1 / 1 / 0, 21 Crystal witnesses &amp; Honest IF-Gate</h2>
+        <p>All three clean-room lab scripts in <code>V375_LegendreClearShellAndT300AnalyticMomentLab/</code> passed <code>NFF-LAW-2c --mode eft</code> (<code>violations=0</code>) plus zero-shared-code recomputation. Both Lean 4.36 modules compiled with <code>-D warningAsError=true</code>, unified <code>lake build</code> (<code>11,155</code> jobs), individual <code>leanchecker --verbose</code> (<code>2/2</code>), incremental axiom audit (<code>32/32 ⊆ {propext, Classical.choice, Quot.sound}</code>), Crystal <code>cutset</code> (<code>0</code> unused direct imports), and strict repo hygiene (<code>passed=True</code>, <code>1,609</code> compiled files, <code>gt900=0</code>, <code>classical_violations=0</code>).</p>
+
+        <div class="tanuki-lore">
+          <h3>Locked Multi-Round Queue &amp; Objective Lean-Kernel IF-Gate</h3>
+          <p><strong>Stove Clock after v3.75.0:</strong> <code>0 / 1 / 1 / 0</code> (Legendre <code>0</code>, Goldbach <code>1</code>, Twin Primes <code>1</code>, Direct RH &amp; GRH <code>0</code> — all four burners <code>≤ 1</code>).<br>
+          <strong>Next Round (<code>v3.76.0</code>):</strong> Deep Option 4 — <strong>Peg Board Sprint #34</strong> (pushing past <code>172</code> targets!) + <strong>Circle-Back Round 3 Review</strong> upgrading earlier partial/variant Peg Board modules.<br>
+          <strong>Following Burner Rotation (<code>v3.77.0</code>):</strong> Goldbach + Twin Primes native EFT step (keeping Stove Clock strictly <code>≤ 2</code>).<br>
+          <strong>2 Rounds Down the Road (<code>v3.78.0</code>):</strong> <strong>Option 5</strong> (Crystal Caverns <code>v2.3</code> Librarian guardrail-drift engine + <code>EFT_SetTheoretic_Logical_Map</code> refresh) + <strong>Option 3</strong> (Production <code>CrystalCaverns/Mod12PQC/</code> <code>5UPCL-EF</code> <code>MODE_WHT_LOSSLESS_EF = 2</code> + Rust/SIMD benchmarks).</p>
+          <p><strong>Honest IF-Gate:</strong> Every new theorem across all <code>1,609</code> compiled Lean 4.36 files is unconditionally machine-checked. All four global flagship conjectures — <strong>Binary Goldbach</strong>, <strong>Legendre</strong>, <strong>Twin Primes</strong>, and <strong>Direct RH / GRH / ERH</strong> — remain honestly <strong>OPEN</strong> globally with their exact compiled obligations tracked live in <code>Closures.MD</code>.</p>
+        </div>
+
+        <p>Kirara traced one paw along the open parabolic arc from <code>N²</code> to <code>(N + 1)²</code>, then glanced up at the golden spine where an entire two-dimensional plane of degrees folded neatly onto a single line <code>M = n + d</code>. Beside her, the Tanuki Librarian clicked Witness <code>#21</code> onto the cedar rack, stamped Witness <code>#19</code> <em>CURED</em> in emerald ink, and opened the Peg Board ledger for Deep Round 4.</p>
+
+        <footer class="sources">Kirara’s Watch · Chapter 08 · December 17, 2026 · Section 9, Kirara &amp; the Tanuki Librarian with Jesse Shaffer<br>Sealed release <code>v3.75.0</code> (<code>1,609</code> files, Stove Clock <code>0/1/1/0</code>, Peg Board <code>168 + 8</code>) · Crystal Caverns v2.2 (<code>143,312</code> Lean decls, <code>71,434</code> v2.2 public skeletons, <code>101</code> guardrails, <code>21</code> witnesses, <code>all_gates_green: true</code>).</footer>
+      </div>
+    </section>
+  </article>
+
+  <section class="notes" aria-labelledby="notes-title">
+    <h2 id="notes-title">From the Tanuki Librarian’s v3.75.0 notebook</h2>
+    <details>
+      <summary>How did 4 lines of elementary calculus cure Witness #19 on both 31# and 43#?</summary>
+      <p>In <code>v3.74.0</code>, stopping at 50 zeros (<code>T₀ = 143</code>) left a conservative tail of <code>0.0305–0.0390</code> that pushed self-contained <code>elem + tail</code> slightly above <code>0.04323</code>. In <code>v3.75.0</code>, we proved exact antiderivatives for BOTH branches: <code>d/dt[−(log t + 1)/(t − g)] = (log t + g/t)/(t − g)² ≥ log t/(t − g)²</code> and <code>d/dt[−(log(t+g)+1)/(t+g)] = log(t+g)/(t+g)² ≥ log t/(t+g)²</code>. Extending to 200 pure-stdlib Riemann–Siegel zeros (<code>T₂₀₀ = 396.38</code>, cross-checked against all 50 Odlyzko zeros) slashed the Abel-Stieltjes tail to <code>0.02223</code> on <code>31#</code> and <code>0.01564</code> on <code>43#</code>, pulling self-contained totals to <strong><code>0.03906</code></strong> (<code>31#</code>) and <strong><code>0.03768</code></strong> (<code>43#</code>) — strictly under <code>0.04323</code> even without subtracting the negative Stieltjes boundary term!</p>
+    </details>
+    <details>
+      <summary>Why does every normalized GRH central moment depend ONLY on M = n + d, and what is Witness #21?</summary>
+      <p>When shifting the top-normalized Jensen polynomial <code>Q(X) = ∑ C(d, j)(γ(n+j)/γ(n+d)) X^j</code> by <code>μ = γ(M−1)/γ(M)</code> where <code>M = n + d</code>, the subset binomial identity <code>C(d, d−m)·C(d−m, d−k) = C(d, k)·C(k, m)</code> factors <code>C(d, k)</code> cleanly out of EVERY coefficient <code>S.coeff (d − k)</code>! Dividing by <code>C(d, k)·α^k</code> removes <code>d</code> identically. That 1D collapse let us scan <code>M</code> up to <code>10,000</code> in two seconds — revealing <strong>Witness <code>#21</code></strong> (<code>T_top(M)</code> crosses <code>1.0</code> at <code>M = 110</code> and rises toward the Laguerre/factorial limit <code>2.0</code> while <code>(a, db, dc) → (0, 0, 0)</code>) and prompting our unconditional all-<code>M</code> <code>T ≤ 2</code> <code>c = 5/2</code> closure in Lean!</p>
+    </details>
+  </section>
+
+  <footer class="return">
+    <a href="kirara-07.html">← Kirara 07 · The Clear Window &amp; Quartic Silence (v3.74)</a>
+    <a href="crystal-explorer.html">Crystal Caverns v2.2 Explorer (21 Witnesses) →</a>
+    <a href="assets/discoveries/2026-12-17-kirara-08-open-shell-and-1d-spine-v375.pdf" download>Download PDF · 5 pages ↓</a>
+    <a href="#story">Back to top ↑</a>
+  </footer>
+</main>
+
+<script>
+(() => {
+  // 1. Cover art switcher
+  const btnA = document.getElementById("btnArtSpine");
+  const btnB = document.getElementById("btnArtBp");
+  const imgA = document.getElementById("coverArtSpine");
+  const imgB = document.getElementById("coverArtBp");
+  if (btnA && btnB && imgA && imgB) {
+    const setArt = (main) => {
+      btnA.setAttribute("aria-selected", String(main));
+      btnB.setAttribute("aria-selected", String(!main));
+      imgA.style.opacity = main ? "1" : "0";
+      imgB.style.opacity = main ? "0" : "1";
+    };
+    btnA.addEventListener("click", () => setArt(true));
+    btnB.addEventListener("click", () => setArt(false));
+  }
+
+  function factorProfile(n) {
+    let x = n, omega = 0, sqf = true, minP = n, allMod4 = true, allMod6 = true;
+    for (let d = 2; d * d <= x; d = (d === 2 ? 3 : d + 2)) {
+      if (x % d === 0) {
+        if (omega === 0) minP = d;
+        omega++;
+        if (d % 4 !== 1) allMod4 = false;
+        if (d % 6 !== 1) allMod6 = false;
+        let cnt = 0;
+        while (x % d === 0) { x = Math.floor(x / d); cnt++; }
+        if (cnt >= 2) sqf = false;
+      }
+    }
+    if (x > 1) {
+      if (omega === 0) minP = x;
+      omega++;
+      if (x % 4 !== 1) allMod4 = false;
+      if (x % 6 !== 1) allMod6 = false;
+    }
+    return { omega, sqf, minP, allMod4, allMod6, prime: omega === 1 && sqf };
+  }
+
+  // Sealed Option 2A primorial data (from Probe 2A exact 200-zero RS scan)
+  const PRIMS = {
+    31: { label: "31# = 200,560,490,130", L: Math.log(200560490130), g0: 15.95, elem200: 0.01683, elem50: 0.01301, strip: "[0.5031, 1]", off200: 0.7434 },
+    37: { label: "37# = 7,420,738,134,810", L: Math.log(7420738134810), g0: 16.65, elem200: 0.03874, elem50: 0.03500, strip: "[0.5025, 1]", off200: 0.4444 },
+    41: { label: "41# = 304,250,263,527,210", L: Math.log(304250263527210), g0: 16.45, elem200: 0.04051, elem50: 0.03718, strip: "[0.5021, 1]", off200: 0.4280 },
+    43: { label: "43# = 13,082,761,331,670,030", L: Math.log(13082761331670030), g0: 17.95, elem200: 0.02204, elem50: 0.01740, strip: "[0.5018, 1] (NEW!)", off200: 0.3197 }
+  };
+
+  // Sealed Option 2B 1D M=n+d spine data (85-digit GORZ)
+  const SPINE = {
+    28: { title: "M = 28 (d = 11, n = 17 · c = 3/2 · 78.3× below d³)", a: "+0.604987", db: "−0.127864", dc: "−1.641567", Ttop: 0.718056, inv: "3.60e-98", note: "Both v3.74 (T ≤ 1) and v3.75 (T ≤ 2) boxes pass cleanly; d = 11, n = 17 was Witness #20's shape extreme." },
+    100: { title: "M = 100 (shared by d = 25, n = 75 AND d = 40, n = 60!)", a: "+0.425173", db: "−0.260727", dc: "+0.516364", Ttop: 0.984521, inv: "4.12e-97", note: "Every pair (d, n) with n + d = 100 produces IDENTICAL (a, db, dc) to 95+ digits by tschirnhaus_central_coeff_d_invariant!" },
+    110: { title: "M = 110 — First Breach of T_top ≤ 1 (Witness #21 v3.75-GUARD-GRH-01!)", a: "+0.413451", db: "−0.264980", dc: "+0.608550", Ttop: 1.000514, inv: "1.96e-95", note: "T_top(M) = |t(M)|√M crosses 1.0 right at M = 110 (1.000514), ruling out a uniform all-M T ≤ 1 cap — cured cleanly by T ≤ 2 (c = 5/2)!" },
+    200: { title: "M = 200 (d = 80, n = 120 · c = 3/2 · 4,266.7× below d³ = 512,000!)", a: "+0.354034", db: "−0.276847 (peak)", dc: "+0.973151", Ttop: 1.097944, inv: "7.16e-97", note: "Full 85-digit Stieltjes descent passes at d = 80, n = 120 with eps4 = 0.000973 (13.47× headroom vs c = 3/2; |db| peaks here then decays toward 0!)." },
+    1200: { title: "M = 1,200 (dc Peak +1.2594, Then All 3 Shape Defects Decay to 0!)", a: "+0.238946", db: "−0.247915", dc: "+1.259388 (peak)", Ttop: 1.313757, inv: "exact 1D", note: "dc(M) peaks at +1.2594 (well inside |dc| ≤ 7/4 = 1.75) and begins decaying toward 0 alongside a(M) and db(M)!" },
+    10000: { title: "M = 10,000 — Asymptotic Laguerre Tangent Ray Limit (a, db, dc → 0, T_top ↑ 2)", a: "+0.168248", db: "−0.199156", dc: "+1.148841", Ttop: 1.474660, inv: "exact 1D", note: "Approaches exact Laguerre 1/M! limit (a=db=dc=0, T_top=2). All-M T ≤ 2 box (kappa ≤ 671/360) stays unconditionally valid with 1.78× headroom at c = 5/2!" }
+  };
+
+  let mode = "shell", curN = 720, curChart = "C5", useCube = true, curPrim = 43, curT0 = 396, curM = 200;
+  const tabs = { shell: document.getElementById("tabShell"), abel: document.getElementById("tabAbel"), spine: document.getElementById("tabSpine") };
+  const pans = { shell: document.getElementById("panelShell"), abel: document.getElementById("panelAbel"), spine: document.getElementById("panelSpine") };
+  const sumEl = document.getElementById("benchSummary");
+  const cardEl = document.getElementById("scoreCards");
+  const t0Sl = document.getElementById("t0Slider");
+  const t0Val = document.getElementById("t0Val");
+
+  function render() {
+    if (mode === "shell") {
+      const U = curN * curN + 2 * curN;
+      const bCube = Math.floor(Math.cbrt(U));
+      const bSqrt = Math.floor(Math.sqrt(curN));
+      const bCut = useCube ? bCube : bSqrt;
+      const modV = curChart === "C5" ? 4 : 6;
+      let M = 0, C1 = 0, piC = 0, Qpow = 0, tri = 0, p2 = 0;
+      for (let x = curN * curN + 1; x <= U; x++) {
+        if (x % modV !== 1) continue;
+        const fp = factorProfile(x);
+        if (fp.minP <= bCut) continue;
+        if (curChart === "C5" ? !fp.allMod4 : !fp.allMod6) continue;
+        M++;
+        C1 += (1 << (fp.omega - 1));
+        if (fp.prime) piC++;
+        else {
+          if (!fp.sqf) Qpow++;
+          if (fp.omega >= 3) tri++;
+          if (fp.sqf && fp.omega === 2) p2++;
+        }
+      }
+      const pure = 2 * M - C1;
+      const exact = (pure === piC && Qpow === 0 && tri === 0);
+      sumEl.innerHTML = `<strong>Open Shell (${curN}², ${curN + 1}²) = (${(curN * curN).toLocaleString()}, ${((curN + 1) * (curN + 1)).toLocaleString()}) · ${curChart} · ${useCube ? `Cube-Root ON (b = ${bCube})` : `Fourth-Root OFF (b = ${bSqrt})`}</strong><br><span style="color:var(--muted);font-family:var(--font-sans);font-size:13.5px;">${exact ? `ZERO prime powers, ZERO triprimes, 100% pure P-2 composites (${p2}) — 2M − C₁ = ${pure} == π_chart (${piC}) IDENTICALLY!` : `Lowering cutoff to √N leaks Q_pow = ${Qpow} and triprimes = ${tri}, breaking 2M − C₁ (${pure} ≠ ${piC})!`}</span>`;
+      const cards = [
+        { t: "Pure Score 2M − C₁", f: `2·${M} − ${C1} (ZERO corr.)`, v: `${pure} ${pure === piC ? "==" : "≠"} ${piC}`, c: exact ? "exact" : "warn", d: exact ? "100% exact chart prime count!" : `Error = ${pure - piC} from non-P2 leaks` },
+        { t: "Prime Powers (Q_pow)", f: "Non-squarefree survivors", v: String(Qpow), c: Qpow === 0 ? "ok" : "warn", d: Qpow === 0 ? "Squarefree x holds automatically!" : "Prime powers leaked below ∛U!" },
+        { t: "Triprimes (ω ≥ 3)", f: "3+ distinct prime factors", v: String(tri), c: tri === 0 ? "ok" : "warn", d: tri === 0 ? "Zero triprimes: (b+1)³ > N²+2N!" : "Triprimes entered below ∛U!" },
+        { t: "Pure P-2 Semiprimes", f: "Squarefree ω = 2", v: `${p2} / ${M - piC}`, c: p2 === M - piC ? "gold" : "warn", d: p2 === M - piC ? "100% of composites are pure P-2!" : "Mixed higher-species composites" }
+      ];
+      cardEl.innerHTML = cards.map(c => `<div class="score-card ${c.c}"><div><small>${c.t}</small><div class="formula">${c.f}</div></div><div><div class="val">${c.v}</div><div class="verdict">${c.d}</div></div></div>`).join("");
+      return;
+    }
+
+    if (mode === "abel") {
+      const info = PRIMS[curPrim];
+      const L = info.L, g0 = info.g0, T0 = curT0;
+      const frac = Math.min(1, Math.max(0, (T0 - 143) / (396.38 - 143)));
+      const elem = info.elem50 + frac * (info.elem200 - info.elem50);
+      const C = 1 / 6;
+      const mInt = 2 * C * (T0 / (T0 - g0)) * ((Math.log(T0) + 1) / (T0 - g0));
+      const pInt = 2 * C * ((Math.log(T0 + g0) + 1) / (T0 + g0));
+      const tailPos = (48 / L) * (mInt + pInt);
+      const nEst = Math.round((T0 / (2 * Math.PI)) * Math.log(T0 / (2 * Math.PI * Math.E)) + 1);
+      const mSub = Math.max(0, mInt - nEst / ((T0 - g0) * (T0 - g0)));
+      const pSub = Math.max(0, pInt - nEst / ((T0 + g0) * (T0 + g0)));
+      const tailSub = (48 / L) * (mSub + pSub);
+      const totPos = elem + tailPos;
+      const totSub = elem + tailSub;
+      const cured = totPos <= 0.04323;
+      t0Val.textContent = `T₀ = ${T0} (~${nEst}z)`;
+      sumEl.innerHTML = `<strong>${info.label} @ γ₀ = ${g0} · Strip ${info.strip} · Cutoff T₀ = ${T0}</strong><br><span style="color:var(--muted);font-family:var(--font-sans);font-size:13.5px;">${cured ? `WITNESS #19 CURED! Elementary quartic sum + FTC Abel-Stieltjes tail = ${totPos.toFixed(5)} ≤ 0.04323 (and ${totSub.toFixed(5)} with boundary subtraction)!` : `Above 0.04323 at T₀ = ${T0} (${totPos.toFixed(5)}). On 31# or 43#, slide T₀ past ~320–396 to watch the Abel-Stieltjes tail dive under 0.04323!`}</span>`;
+      const cards = [
+        { t: "Quartic Finite Sum", f: `~${nEst} zeros ≤ T₀`, v: elem.toFixed(5), c: "ok", d: `vs no-phase OFF = ${info.off200.toFixed(4)}` },
+        { t: "FTC Abel Tail (pos)", f: "abel_stieltjes_fejer_tail", v: tailPos.toFixed(5), c: tailPos < 0.023 ? "exact" : "gold", d: `With −N(T₀)/(T₀±g)²: ${tailSub.toFixed(5)}` },
+        { t: "Self-Contained Total", f: "elem + abel_tail_pos", v: totPos.toFixed(5), c: cured ? "exact" : "warn", d: cured ? "CLEARS ≤ 0.04323 (Witness #19 CURED!)" : "Above 0.04323 target" },
+        { t: "With Boundary Sub", f: "elem + abel_tail_sub", v: totSub.toFixed(5), c: totSub <= 0.04323 ? "gold" : "ok", d: totSub <= 0.04323 ? "CLEARS ≤ 0.04323 with extra margin!" : "Needs larger T₀ or 31#/43#" }
+      ];
+      cardEl.innerHTML = cards.map(c => `<div class="score-card ${c.c}"><div><small>${c.t}</small><div class="formula">${c.f}</div></div><div><div class="val">${c.v}</div><div class="verdict">${c.d}</div></div></div>`).join("");
+      return;
+    }
+
+    const sp = SPINE[curM];
+    const br = sp.Ttop > 1.0;
+    sumEl.innerHTML = `<strong>${sp.title}</strong><br><span style="color:var(--muted);font-family:var(--font-sans);font-size:13.5px;">${sp.note}</span>`;
+    const cards = [
+      { t: "Shape Coord a(M)", f: "Box: [−0.125, +0.625]", v: sp.a, c: "ok", d: "Monotonically decays → 0 (Laguerre ray)" },
+      { t: "5th/6th Defects", f: "|db| ≤ 0.30 · |dc| ≤ 1.75", v: `${sp.db} / ${sp.dc}`, c: "gold", d: "Both peak & decay → 0 as M → ∞!" },
+      { t: "T_top = |t(M)|√M", f: "v3.74 T≤1 vs v3.75 T≤2", v: sp.Ttop.toFixed(6), c: br ? "warn" : "exact", d: br ? "BREACHES T≤1 (#21) — PASSES T≤2!" : "Passes both T≤1 and T≤2!" },
+      { t: "All-M c = 5/2 Status", f: `1D inv_err: ${sp.inv}`, v: "PASS (1.78×)", c: "exact", d: "kappa ≤ 671/360 clears n ≥ (5/2)d ∀ M!" }
+    ];
+    cardEl.innerHTML = cards.map(c => `<div class="score-card ${c.c}"><div><small>${c.t}</small><div class="formula">${c.f}</div></div><div><div class="val">${c.v}</div><div class="verdict">${c.d}</div></div></div>`).join("");
+  }
+
+  Object.entries(tabs).forEach(([k, btn]) => btn.addEventListener("click", () => {
+    mode = k;
+    Object.entries(tabs).forEach(([tk, tb]) => tb.setAttribute("aria-selected", String(tk === k)));
+    Object.entries(pans).forEach(([pk, pb]) => pb.hidden = (pk !== k));
+    render();
+  }));
+  document.querySelectorAll("#shellBtns button").forEach(b => b.addEventListener("click", () => {
+    curN = Number(b.dataset.n);
+    document.querySelectorAll("#shellBtns button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+    render();
+  }));
+  const btnC5 = document.getElementById("btnChartC5"), btnC3 = document.getElementById("btnChartC3");
+  btnC5.addEventListener("click", () => { curChart = "C5"; btnC5.setAttribute("aria-pressed", "true"); btnC3.setAttribute("aria-pressed", "false"); render(); });
+  btnC3.addEventListener("click", () => { curChart = "C3"; btnC5.setAttribute("aria-pressed", "false"); btnC3.setAttribute("aria-pressed", "true"); render(); });
+  const btnCube = document.getElementById("btnCutCube"), btnSqrt = document.getElementById("btnCutSqrt");
+  btnCube.addEventListener("click", () => { useCube = true; btnCube.setAttribute("aria-pressed", "true"); btnSqrt.setAttribute("aria-pressed", "false"); render(); });
+  btnSqrt.addEventListener("click", () => { useCube = false; btnCube.setAttribute("aria-pressed", "false"); btnSqrt.setAttribute("aria-pressed", "true"); render(); });
+
+  document.querySelectorAll("#primBtns button").forEach(b => b.addEventListener("click", () => {
+    curPrim = Number(b.dataset.p);
+    document.querySelectorAll("#primBtns button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+    render();
+  }));
+  t0Sl.addEventListener("input", () => { curT0 = Number(t0Sl.value); render(); });
+  document.getElementById("btnSnap143").addEventListener("click", () => { curT0 = 143; t0Sl.value = "143"; render(); });
+  document.getElementById("btnSnap396").addEventListener("click", () => { curT0 = 396; t0Sl.value = "396"; render(); });
+
+  document.querySelectorAll("#spineBtns button").forEach(b => b.addEventListener("click", () => {
+    curM = Number(b.dataset.m);
+    document.querySelectorAll("#spineBtns button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+    render();
+  }));
+  render();
+})();
+</script>
+<script src="assets/audio-player.js" defer></script>
+</body>
+</html>
