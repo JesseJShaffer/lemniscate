@@ -1,0 +1,716 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Bilateral Mirror &amp; the Lossless Angle · Kirara’s Watch 06 | Exact Flicker Theorem</title>
+<meta name="description" content="Kirara’s Chapter 06 chronicle for EFT v3.73.0 (Neon Path 05 — Option 1 + Option 4 Paired): distinct-variable multi-variable stripping (m, s, g, d_pyr, t, r) locking N(N±2)+1=(N±1)², all 4 #010/#013/#085/#150 Cayley residual locks, bilateral cross-arm #052 zero crosstalk, v3.73-GUARD-BI-01 (Witness #18), and pure-discrete lossless #150 EF-QAM, Euler-Fraction FPSK &amp; clean-room 5UPCL-EF (0 EVM).">
+<meta name="author" content="Kirara &amp; Section 9 · Human-directed AI research with Jesse Shaffer">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/ninth-tail.css">
+<style>
+/* Scoped styles for Kirara Chapter 06 — harmonizes with kirara-05.html, ninth-tail.css & site.css */
+#story .cover {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: end;
+  margin: -20px 0 30px;
+  aspect-ratio: 16/9;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #050c16;
+  border: 1px solid var(--rule);
+}
+#story .cover img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+  transition: opacity .25s ease;
+}
+#story .cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(95deg, rgba(5,12,22,.92) 0%, rgba(5,12,22,.60) 44%, rgba(5,12,22,.08) 100%),
+              linear-gradient(180deg, rgba(5,12,22,.10) 0%, rgba(5,12,22,.78) 100%);
+  z-index: -1;
+}
+#story .cover-inner { padding: 4%; max-width: 680px; }
+#story .cover h1 { font-size: clamp(30px, 4.6vw, 56px); line-height: 1.06; color: #fff; margin: 14px 0 12px; }
+#story .cover .label { color: #6ee7b7; }
+#story .cover em { color: #fac76b; font-style: italic; }
+#story .subtitle { color: #c8daf2; font: italic clamp(16px, 1.9vw, 22px)/1.45 var(--serif); margin-bottom: 1.15em; }
+#story .cover-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+#story .art-switch {
+  position: absolute; top: 14px; right: 14px; z-index: 2;
+  display: flex; gap: 6px; background: rgba(7, 16, 30, .82); padding: 5px;
+  border-radius: 10px; border: 1px solid rgba(56, 232, 255, .38); backdrop-filter: blur(6px);
+}
+#story .art-switch button {
+  border: 1px solid transparent; background: transparent; color: var(--muted);
+  font: 600 11.5px var(--mono); padding: 5px 10px; border-radius: 7px; cursor: pointer;
+}
+#story .art-switch button[aria-selected="true"] {
+  background: rgba(56, 232, 255, .16); border-color: var(--sea); color: #fff;
+}
+#story .prose { font: clamp(18px, 1.9vw, 21px)/1.65 var(--serif); }
+#story .line {
+  font: italic 1.18em/1.38 var(--serif); text-align: center; color: var(--fire);
+  text-wrap: balance; margin: 1.1em auto;
+}
+.prose .sources { font-family: var(--font-sans); }
+#story .kpi-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 22px 0; }
+#story .kpi-card {
+  background: #0c192c; border: 1px solid var(--rule); border-radius: 11px;
+  padding: 14px 12px; text-align: center;
+}
+#story .kpi-card b { display: block; font: 700 clamp(19px, 2.3vw, 25px) var(--mono); color: var(--sea); line-height: 1.2; }
+#story .kpi-card.gold b { color: var(--fire); }
+#story .kpi-card.mint b { color: var(--mint); }
+#story .kpi-card.violet b { color: #c4b5fd; }
+#story .kpi-card small { display: block; margin-top: 5px; font: 12px/1.35 var(--font-sans); color: var(--muted); }
+#story .card-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin: 20px 0; }
+#story .pillar-card { background: #0c192c; border: 1px solid var(--rule); border-radius: 12px; padding: 16px; }
+#story .pillar-card .btag {
+  display: inline-block; font: 600 11px var(--mono); letter-spacing: .07em;
+  text-transform: uppercase; color: var(--sea); margin-bottom: 6px;
+}
+#story .pillar-card.b-gold .btag { color: var(--fire); }
+#story .pillar-card.b-mint .btag { color: var(--mint); }
+#story .pillar-card.b-violet .btag { color: #c4b5fd; }
+#story .pillar-card h3 { margin: 0 0 8px; font: 600 18px/1.25 var(--serif); color: #fff; }
+#story .pillar-card p { font-size: 14.5px; line-height: 1.55; margin: 0 0 8px; }
+#story .pillar-card .bstat { font: 12px var(--mono); color: var(--muted); border-top: 1px solid var(--rule); padding-top: 8px; margin-top: 8px; }
+#story .tanuki-lore {
+  background: linear-gradient(125deg, #0b2032, #0a1628);
+  border: 1px solid #2b5a7d; border-left: 4px solid var(--sea);
+  border-radius: 12px; padding: 18px 20px; margin: 22px 0;
+}
+#story .tanuki-lore h3 { margin: 0 0 8px; color: #7dd3fc; font: 600 19px var(--serif); }
+#story .tanuki-lore p { margin: 0 0 10px; font-size: 15.5px; line-height: 1.6; }
+#story .tanuki-lore p:last-child { margin-bottom: 0; }
+
+/* Interactive Neon Path 05 Bench */
+#story .bench-lab {
+  background: linear-gradient(120deg, #0e1e36, #0a1626);
+  border: 1px solid #35547a; border-radius: 14px; padding: 22px; margin: 26px auto;
+  font-variant-numeric: tabular-nums;
+}
+#story .bench-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+#story .bench-head h3 { margin: 0; font-size: 20px; color: #fff; }
+#story .mode-tabs, #story .pill-row { display: flex; flex-wrap: wrap; gap: 6px; }
+#story .mode-tabs button, #story .pill-row button {
+  font: 13px var(--mono); border: 1px solid #436287; background: #102037; color: var(--ink);
+  padding: 7px 11px; border-radius: 8px; cursor: pointer;
+}
+#story .mode-tabs button:hover, #story .pill-row button:hover { background: #1a3556; }
+#story .mode-tabs button[aria-selected="true"],
+#story .pill-row button[aria-pressed="true"] {
+  border-color: var(--sea); background: #0e2c3e; color: #bae6fd; box-shadow: inset 0 -2px var(--sea);
+}
+#story .ctrl-label { font: 600 11.5px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+#story .slider-box {
+  background: #081322; border: 1px solid #2b496d; border-radius: 10px;
+  padding: 13px 15px; margin-top: 12px;
+}
+#story .slider-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 8px; }
+#story .slider-row:last-child { margin-bottom: 0; }
+#story .slider-row input[type="range"] { flex: 1 1 180px; accent-color: #38e8ff; cursor: pointer; }
+#story .slider-val { font: 700 14px var(--mono); color: #7dd3fc; min-width: 118px; }
+#story .snap-btn {
+  font: 600 12px var(--mono); border: 1px solid #436287; background: #102037;
+  color: #e2eeff; padding: 6px 10px; border-radius: 7px; cursor: pointer;
+}
+#story .snap-btn.gold { border-color: rgba(250,199,107,.65); color: #fde68a; background: #292011; }
+#story .snap-btn.mint { border-color: rgba(52,211,153,.65); color: #a7f3d0; background: #102e2a; }
+#story .bench-summary {
+  background: #081322; border: 1px solid var(--rule); border-radius: 10px;
+  padding: 13px 15px; margin: 14px 0; font: 14px/1.55 var(--mono); color: #dbe8fb;
+}
+#story .bench-summary strong { color: var(--fire); }
+#story .score-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+#story .score-card {
+  background: #0c192c; border: 1px solid var(--rule); border-radius: 10px; padding: 12px;
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+#story .score-card.ok { border-color: rgba(52, 211, 153, .55); }
+#story .score-card.warn { border-color: rgba(248, 113, 113, .72); background: #26121b; }
+#story .score-card.exact { border-color: var(--sea); background: #0d2336; }
+#story .score-card.gold { border-color: rgba(250, 199, 107, .65); background: #221b0f; }
+#story .score-card small { display: block; font: 600 11px var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+#story .score-card .formula { font: 12px/1.35 var(--mono); color: #9ec0e6; margin: 4px 0 8px; }
+#story .score-card .val { font: 700 19px/1.2 var(--mono); color: #fff; word-break: break-word; }
+#story .score-card.ok .val, #story .score-card.exact .val { color: var(--mint); }
+#story .score-card.gold .val { color: var(--fire); }
+#story .score-card.warn .val { color: #ff8e9e; }
+#story .score-card .verdict { margin-top: 6px; font: 12px/1.35 var(--font-sans); color: var(--muted); }
+#story .score-card.warn .verdict { color: #ffb3be; }
+#story .score-card.exact .verdict { color: #9deef9; }
+#story .score-card.gold .verdict { color: #fde68a; }
+#story .svg-box { background: #0b1729; border: 1px solid var(--rule); border-radius: 12px; padding: 16px; margin: 20px 0; }
+#story .svg-box svg { background: transparent; width: 100%; height: auto; }
+#story .svg-box figcaption { margin-top: 10px; font-size: 13.5px; }
+#story .pill-pass { display: inline-block; font: 700 11px var(--mono); padding: 2px 7px; border-radius: 5px; color: var(--mint); background: #0f2924; border: 1px solid #1f5c4d; }
+#story .pill-warn { display: inline-block; font: 700 11px var(--mono); padding: 2px 7px; border-radius: 5px; color: #ff9eb0; background: #29131b; border: 1px solid #713043; }
+@media (max-width: 820px) {
+  #story .kpi-strip, #story .score-grid { grid-template-columns: repeat(2, 1fr); }
+  #story .card-grid-2 { grid-template-columns: 1fr; }
+  #story .cover { aspect-ratio: auto; min-height: 360px; }
+}
+@media (max-width: 560px) {
+  #story .kpi-strip, #story .score-grid { grid-template-columns: 1fr; }
+  #story .art-switch { position: static; margin: 12px 12px 0; justify-content: center; }
+  #story .cover { display: flex; flex-direction: column; min-height: 0; }
+  #story .cover img { position: static; height: auto; }
+  #story .cover::after { display: none; }
+  #story .cover-inner { padding: 14px; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#story">Skip to the chapter</a>
+<header class="site-nav"><a class="site-brand" href="index.html"><img class="site-brand-icon" src="favicon.svg" alt=""><span>lemniscate.shaffer.one</span><span class="site-brand-sub">EFT v3.73</span></a><nav class="site-nav-links" aria-label="Primary"><a class="site-nav-link" href="index.html">Home</a><a class="site-nav-link" href="discoveries.html">Discoveries</a><a class="site-nav-link" href="pegboard.html">Peg Board</a><a class="site-nav-link" href="lemniscate-spine.html">Lemniscate</a><a class="site-nav-link" href="grid-explorer.html">Grid</a><a class="site-nav-link" href="coordinate-grid.html">Signed Q/r</a><a class="site-nav-link" href="omc-grid-explorer.html">OMC Lab</a><a class="site-nav-link" href="omc.html">OMC &amp; 5iBER</a><a class="site-nav-link" href="kurama.html">Kurama</a><a class="site-nav-link" href="crystal-explorer.html">Crystals</a><a class="site-nav-link" href="drift-and-crystals.html">Drift</a><a class="site-nav-link" href="bibliography.html">Bibliography</a><a class="site-nav-link" href="overview.html">Observatory</a><a class="site-nav-link" href="bridge-cards.html">Bridge Cards</a><a class="site-nav-link" href="https://github.com/JesseJShaffer/ExactFlickerTheorem" target="_blank" rel="noopener">GitHub ↗</a></nav><details class="site-nav-menu is-active"><summary aria-label="Discovery Blog and Astra Reflections menu">Journal <span class="caret" aria-hidden="true">▾</span></summary><div class="site-nav-dropdown" role="menu"><div class="site-nav-drop-head">Kirara’s Watch &amp; The Ninth Tail</div><a class="site-nav-drop-item" href="kirara-06.html" aria-current="page" role="menuitem"><strong><span class="site-nav-drop-tag">KIRARA 06 · V3.73</span>The Bilateral Mirror &amp; the Lossless Angle</strong><small>Dedicated chapter · Bilateral Legendre #052 + 4 Cayley locks, distinct-var stripping, lossless #150 EF-QAM/FPSK &amp; 5UPCL-EF (0 EVM) &amp; 5-page PDF</small></a><a class="site-nav-drop-item" href="kirara-05.html" role="menuitem"><strong><span class="site-nav-drop-tag">KIRARA 05 · V3.72</span>The Tuned Node &amp; the Cross-Arm Shield</strong><small>Dedicated chapter · Goldbach/Twin #052 + 2-Ray Bonf (59/59), 37# node tuning (25×–48×), GRH linear-n κ_ray &amp; 5-page PDF</small></a><a class="site-nav-drop-item" href="kirara-04.html" role="menuitem"><strong><span class="site-nav-drop-tag">KIRARA 04 · V3.71</span>The Green Lantern &amp; the Two-Ray Bridge</strong><small>Dedicated chapter · Crystal v2.2 (5/5 green), #052 LPF, 2-Ray Bonf, 23#/29#/31# strips &amp; 5-page PDF</small></a><a class="site-nav-drop-item" href="kirara-03.html" role="menuitem"><strong><span class="site-nav-drop-tag">KIRARA 03 · V3.70</span>Kirara &amp; the Tanuki Librarian</strong><small>Dedicated chapter · Tanuki Village, 4-Burner Push (0/0/0/0), Sprint #33 &amp; 5-page PDF</small></a><a class="site-nav-drop-item" href="kirara-02.html" role="menuitem"><strong><span class="site-nav-drop-tag">KIRARA 02 · V3.69</span>Three Burners and the Species Tower</strong><small>Dedicated chapter · 3-Burner rotation, Species Tower, G-06 closed &amp; 5-page PDF</small></a><a class="site-nav-drop-item" href="discoveries.html#dec-16-2026-kirara-watch" role="menuitem"><strong><span class="site-nav-drop-tag">KIRARA 01 · V3.67</span>Kirara’s Twin-Tailed Watch</strong><small>Zero-gcd annulus, 251.96 wall (v3.67) + Sprint #32 · 5-page PDF</small></a><a class="site-nav-drop-item" href="ninth-tail-07.html" role="menuitem"><strong><span class="site-nav-drop-tag">EP 07 · DEC 16</span>Two knocks at 299</strong><small>Ride the square scale · 5-page PDF</small></a><a class="site-nav-drop-item" href="ninth-tail-06.html" role="menuitem"><strong><span class="site-nav-drop-tag">EP 06 · LORE</span>The Lemniscate Ouroboros</strong><small>Try the serpent’s compass · 5-page PDF</small></a><a class="site-nav-drop-item" href="ninth-tail-05.html" role="menuitem"><strong><span class="site-nav-drop-tag">EP 05 · DEC 16</span>Five fours and a fox</strong><small>Move the factors at 44,173 · 5-page PDF</small></a><a class="site-nav-drop-item" href="ninth-tail-04.html" role="menuitem"><strong><span class="site-nav-drop-tag">EP 04 · EVENING</span>Nine to spare</strong><small>Replay the crossing from −4 to +9 · 5-page PDF</small></a><a class="site-nav-drop-item" href="ninth-tail.html" role="menuitem"><strong><span class="site-nav-drop-tag">EP 03 · MORNING</span>Three ways to reach 44,149</strong><small>Dedicated adventure log · 112 interactive places &amp; 5-page PDF</small></a><div class="site-nav-drop-sep"></div><div class="site-nav-drop-head">Peg Board &amp; Discovery Log</div><a class="site-nav-drop-item" href="pegboard.html" role="menuitem"><strong><span class="site-nav-drop-tag">CENTRAL BOARD</span>Peg Board Master Tracker (168 + 8)</strong><small>Single filterable board: Proven TL, Solved Variants, 28 Open Foundations &amp; 8 Upgrades</small></a><a class="site-nav-drop-item" href="discoveries.html" role="menuitem"><strong>All Daily Discovery Summaries</strong><small>Plain-language research digests &amp; downloadable PDFs</small></a><div class="site-nav-drop-sep"></div><div class="site-nav-drop-head">Source, Reflections &amp; Field Notes</div><a class="site-nav-drop-item" href="https://github.com/JesseJShaffer/ExactFlickerTheorem" target="_blank" rel="noopener"><strong>ExactFlickerTheorem on GitHub ↗</strong><small>Public Lean 4.36 repository · 1,604 compiled modules (v3.73.0)</small></a><a class="site-nav-drop-item" href="drift-and-crystals.html#v22-entry" role="menuitem"><strong><span class="site-nav-drop-tag">V2.2 ENTRY</span>Drift Report &amp; Crystal v2.2 Field Notes</strong><small>Candid LLM reflections on Crystal v2.0, v2.1 &amp; v2.2 (5/5 green, 18 witnesses)</small></a><a class="site-nav-drop-item" href="astra-on-crystals-02.html" role="menuitem"><strong><span class="site-nav-drop-tag">DEC 16</span>What the zero missed</strong><small>Astra on the Crystals · 3-page PDF</small></a><a class="site-nav-drop-item" href="crystal-explorer.html" role="menuitem"><strong>Crystal Caverns v2.2 Explorer (v3.73.0)</strong><small>143,230 total Lean decls · 71,362 v2.2 skeletons · 18 witnesses</small></a></div></details><div class="site-nav-meta"><span class="live-dot"></span><span>Lean 4.36.0 · v3.73.0 Sealed</span></div></header>
+
+<main id="story">
+  <header class="mast">
+    <div><span class="tag">Kirara’s Watch · 06</span> <span class="dash">/</span> <span>Neon Path 05 · EFT v3.73.0 · Option 1 + Option 4 Paired</span></div>
+    <a href="assets/discoveries/2026-12-17-kirara-06-bilateral-mirrors-and-lossless-angles-v373.pdf" class="btn primary" download>Download PDF · 5 pages ↓</a>
+  </header>
+
+  <nav class="trail" aria-label="Kirara and Ninth Tail reading order">
+    <a href="kirara-04.html"><b>KIRARA 04</b> Two-Ray Bridge</a>
+    <a href="kirara-05.html"><b>KIRARA 05</b> Tuned Node (v3.72)</a>
+    <a href="#bilateral-mirror" aria-current="location"><b>KIRARA 06</b> Bilateral Mirror (v3.73)</a>
+    <a href="#neon05-bench"><b>LAB</b> Live 4-Lock &amp; Strip Bench</a>
+    <a href="crystal-explorer.html"><b>CRYSTALS</b> v2.2 (18 Witnesses)</a>
+  </nav>
+
+  <article aria-labelledby="title">
+    <!-- LEAF 01 / 05 -->
+    <section class="leaf" id="bilateral-mirror" aria-labelledby="title">
+      <header class="running"><span>Kirara’s Watch &nbsp; / &nbsp; 06</span><span>Section 9 &amp; Tanuki Village · Dec 17, 2026</span><span>01 / 05</span></header>
+      <div class="cover">
+        <div class="art-switch" role="tablist" aria-label="Chapter 06 cover artwork">
+          <button type="button" id="btnArtMirror" role="tab" aria-selected="true">Bilateral Mirror</button>
+          <button type="button" id="btnArtBp" role="tab" aria-selected="false">Kirara Blueprint</button>
+        </div>
+        <img id="coverArtMirror" src="assets/kirara-06-bilateral-mirrors.webp" width="1280" height="720" alt="Kirara the twin-tailed nekomata seated on a glowing glass prism at N^2 between a cool cyan arch N^2 - r and an amber-gold arch N^2 + r, her twin luminous tails curving into rational unit circles flanked by a sliced cube and square-pyramid prism on the left and an 8x8 lossless constellation lattice on the right.">
+        <img id="coverArtBp" src="assets/kirara-blueprint.webp" width="1280" height="720" style="opacity:0;pointer-events:none;" alt="Kirara drawn in glowing gold and electric-cyan architectural wireframe over concentric mathematical arcs.">
+        <div class="cover-inner">
+          <p class="label"><time datetime="2026-12-17">December 17, 2026</time> · Kirara Chapter 06 · EFT v3.73.0 (Neon Path 05)</p>
+          <h1 id="title">The Bilateral Mirror &amp;<br> <em>the Lossless Angle</em></h1>
+          <p class="subtitle">Standing directly on N² to inspect both shells at once, peeling solids with five distinct blades, locking four Cayley invariants, and turning QAM &amp; FPSK 100% bit-exact</p>
+          <div class="cover-actions">
+            <a class="btn key" href="#neon05-bench">Open the Live 4-Lock &amp; Stripping Bench ↓</a>
+            <a class="btn" href="crystal-explorer.html">Inspect Witness #18 in Crystal v2.2 →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="story prose">
+        <p>Legendre’s burner had climbed back to Clock <code>1</code>, so Kirara stepped onto the glass prism right at the ridge crest <code>N²</code> — refusing to look only forward into <code>(N², (N+1)²)</code>. Behind her lay the mirror shell <code>((N−1)², N²)</code>; ahead lay <code>(N², (N+1)²)</code>; and Jesse’s two boundary identities — <strong><code>N(N − 2) + 1 = (N − 1)²</code></strong> and <strong><code>N(N + 2) + 1 = (N + 1)²</code></strong> — pinned both arches cleanly to the exact same center.</p>
+        <p>To measure both shells without confusing one geometric cut for another, Kirara first sorted five separate blades onto the drafting table — <code>m</code> for flat <code>X</code>-slices, <code>s</code> for cubic <code>X²</code>-slices, <code>g</code> for L-shaped gnomon peels <code>X(X − g)²</code>, <code>d_pyr</code> for consecutive square layers peeled off <code>Tet(X) + Tet(X − 1)</code>, and <code>t</code> for symmetric two-sided trims — zero overloaded variables anywhere. Then she swept an odd irreducible offset <code>r</code> (<code>#150</code> <code>scaleGcd(r, N) = 1</code>) symmetrically to <code>N² − r</code> and <code>N² + r</code>. Instantly, four exact Cayley residual locks snapped shut: the mirror pair summed to <code>2N²</code>, multiplied to <code>N⁴ − r²</code>, traced an irreducible rational circle <code>(N⁴ − r²)² + (2N²r)² = (N⁴ + r²)²</code>, and erected a <strong>zero-crosstalk <code>#052</code> shield</strong> where no odd prime owner can strike both arms at once.</p>
+        <p>And when she looked to the right side of the blueprint table, that exact same <code>#150</code> Euclidean fraction signature solved a long-standing hardware question: could our lossy WHT-quantized QAM and FPSK channels become <strong>100% lossless</strong>? Yes. Carrying the exact rational pair <code>(Q, r)</code> alongside <code>scaleGcd</code> and an orthogonal integer <code>8×8</code> Walsh–Hadamard transform <code>H₈</code> drove error vector magnitude to <strong><code>0</code></strong> — compressing even a <code>1,000×</code> dynamic-range carrier cleanly by <strong><code>1.858×</code></strong> with zero flattened samples where the old lossy codec crushed <strong><code>496 / 512</code></strong>!</p>
+
+        <div class="tanuki-lore">
+          <h3>Four Discoveries Sealed in Neon Path 05 (v3.73.0 · +2 Pure-Discrete Modules · 936L · 30 Thms)</h3>
+          <p><strong>1. Five-Blade Distinct-Variable Stripping &amp; Bilateral Endpoints:</strong> Every discrete trim now wears its own variable (<code>m, s, g, d_pyr, t, r</code>) — verified across <code>2,928 / 2,928</code> checks and proved unconditionally in Lean 4.36 with zero <code>ℝ/ℂ</code> imports, locking <code>N(N ± 2) + 1 = (N ± 1)²</code> directly to the two-sided odd-tile sum.</p>
+          <p><strong>2. All 4 <code>#010/#013/#085/#150</code> Cayley Residual Locks &amp; Zero Cross-Arm Crosstalk:</strong> On every odd irreducible bilateral offset <code>scaleGcd(r, N) = 1</code>, Lean proves Pythagorean Lock 1, counter-rotating <code>#013</code> Wave-Shear Lock 2, full <code>#150</code> <code>scaleGcd = 1</code> irreducibility Lock 3 on BOTH <code>cos</code> and <code>sin</code>, exact lossless Weierstrass inverse Lock 4 (<code>sin / (1 + cos) = v / u</code>), AND <strong><code>chiLPF(N² − r, q) · chiLPF(N² + r, q) = 0</code></strong> (<code>0</code> collisions across <code>9,357</code> pairs!).</p>
+          <p><strong>3. Catching &amp; Curing <code>v3.73-GUARD-BI-01</code> (Crystal Witness <code>#18</code>):</strong> At the fourth-root cutoff <code>b = ⌊√N⌋ = U^(1/4)</code>, the simultaneous Goldbach <code>2N²</code> join <code>3M − C₁,₋ − C₁,₊ − Q₋ − Q₊</code> dips negative (<code>−6 .. −221</code> on <code>120..5040</code>) because Mertens gives <code>2(e^γ / 4) = e^γ / 2 ≈ 0.8905 &lt; 1</code>. Two verified cures: (a) the <strong>bilateral either-arm Legendre score</strong> stays strongly positive (<code>+16 .. +865</code>), and (b) raising the cutoff to <strong><code>b = ⌊N^(3/5)⌋ = U^(3/10)</code></strong> flips <code>5/5</code> landmarks strictly positive (<code>+7, +2, +15, +33, +27</code>)!</p>
+          <p><strong>4. Pure-Discrete Lossless <code>#150</code> EF-QAM, Euler-Fraction FPSK &amp; Clean-Room <code>5UPCL-EF</code>:</strong> Lean proves bit-exact <code>EFQAMSymbol</code> roundtrip (<code>0</code> EVM vs. <code>1,163</code> dropped scales OFF), terminating <code>rem = 0</code> <code>factorialAnchor</code> Euler-Fraction FPSK (<code>0</code> collisions vs. <code>864</code> naked-1D OFF), and exact integer <code>H₈</code> WHT orthogonality/Parseval + <code>(Q, r)</code> <code>5UPCL-EF</code> roundtrip (<code>5.785×</code> quiet / <code>1.858×</code> <code>1000×</code>-dynamic-range lossless vs. <code>496/512</code> flattened OFF)!</p>
+        </div>
+
+        <p class="line">“Stand at N², keep every blade in its own sheath, lock the rational circle, and neither arm nor bit is ever lost.”</p>
+
+        <div class="kpi-strip">
+          <div class="kpi-card"><b>1,604</b><small>Compiled Lean 4.36 files (<code>passed=True</code>)</small></div>
+          <div class="kpi-card mint"><b>0 / 1 / 1 / 1</b><small>4-Burner Stove Clock (Legendre reset <code>1→0</code>)</small></div>
+          <div class="kpi-card gold"><b>4 / 4 Locks</b><small>Cayley Residual Locks + <code>0</code> Cross-Arm LPF hits</small></div>
+          <div class="kpi-card violet"><b>0 EVM · 5.79×</b><small>Lossless <code>#150</code> EF-QAM &amp; clean-room <code>5UPCL-EF</code></small></div>
+        </div>
+
+        <footer class="sources">Kirara’s Watch · Chapter 06 · Section 9, Kirara &amp; the Tanuki Librarian with Jesse Shaffer · Built on sealed EFT <code>v3.73.0</code> (<code>+2</code> pure-discrete modules, <code>936</code>L, <code>30</code> audited public theorems, <code>2/2</code> <code>leanchecker</code> PASS, <code>0</code> <code>ℝ/ℂ</code>, <code>0</code> unused direct imports) and Crystal Caverns <code>v2.2</code> (<code>SHA256SUMS_v373.txt</code> · <code>143,230</code> total Lean decls · <code>18</code> witnesses).<br>Honest IF-Gate: All four flagship conjectures remain honestly <strong>OPEN</strong> globally.</footer>
+      </div>
+    </section>
+
+    <!-- LEAF 02 / 05 -->
+    <section class="leaf" id="option1-bilateral" aria-labelledby="o1-title">
+      <header class="running"><span>Kirara’s Watch &nbsp; / &nbsp; 06</span><span>Section 9 &amp; Tanuki Village · Dec 17, 2026</span><span>02 / 05</span></header>
+      <div class="story">
+        <p class="label">02 &nbsp; / &nbsp; Option 1 · Front Burner Legendre (<code>0 ℝ/ℂ</code>, <code>495</code>L, <code>19</code> Public Thms)</p>
+        <h2 id="o1-title">Five distinct stripping blades, bilateral zero crosstalk &amp; all four Cayley locks</h2>
+        <p>In <code>Goldbach/Research/LegendreFirstOwner/BilateralLegendreCrossArmAndMultiVarStrippingBridge.lean</code> (<code>238th</code> promoted pure-discrete Legendre/CubicRSC module, <code>5/5</code> direct EFT imports used in Crystal <code>cutset</code>, <code>0</code> <code>Classical</code>), every discrete stripping family keeps its own dedicated symbol — never reusing <code>y</code> across flat slices, gnomons, and pyramids:</p>
+
+        <div class="card-grid-2">
+          <div class="pillar-card">
+            <span class="btag">Distinct-Variable Operational Stripping</span>
+            <h3>Five geometric blades (<code>m, s, g, d_pyr, t</code>)</h3>
+            <p><code>m</code> peels flat <code>X</code>-slices (<code>X² − mX = X(X−m)</code>); <code>s</code> peels cubic <code>X²</code>-slices (<code>X³ − sX² = X²(X−s)</code>); <code>g</code> peels L-shaped gnomons (<code>X(X−g)² = X·∑(2k+1)</code>); <code>d_pyr</code> peels <code>d_pyr</code> consecutive squares from <code>tetraSum X + tetraSum (X−1)</code>; and <code>t</code> trims symmetric odd tiles <code>X(X−2t)</code> + even indices <code>X(X+1−2t)</code>, locking <code>N(N±2)+1 = (N±1)²</code>!</p>
+            <div class="bstat">Probe 1A: 2,928 / 2,928 exact integer identities across X = 4..35 · 0 variable overloading.</div>
+          </div>
+
+          <div class="pillar-card b-mint">
+            <span class="btag">Bilateral #052 Zero-Crosstalk Shield</span>
+            <h3><code>chiLPF(N²−r, q) · chiLPF(N²+r, q) = 0</code></h3>
+            <p>Whenever <code>r</code> is odd and <code>#150</code> <code>scaleGcd(r, N) = 1</code>, <code>bilateral_coprime_of_ef_scaleGcd_one_and_odd</code> proves <code>Nat.Coprime (N²−r) (N²+r)</code> — so no odd prime owner <code>q</code> can divide both arms! On the lower arm, <code>r &lt; 2N − 1</code> also forbids perfect squares inside <code>((N−1)², N²)</code> (<code>499</code> boundary squares cleanly excluded).</p>
+            <div class="bstat">Probe 1B: 96 shells · 9,357 pairs · 0 cross-arm collisions · 0 high triprimes · 0 ON overpays vs 1 OFF.</div>
+          </div>
+
+          <div class="pillar-card b-gold">
+            <span class="btag">All 4 Cayley Residual Locks (#010/#013/#085/#150)</span>
+            <h3>Irreducible rational circle &amp; counter-rotating shear</h3>
+            <p><strong>Lock 1:</strong> <code>(N⁴−r²)² + (2N²r)² = (N⁴+r²)²</code> + sum <code>2N²</code> &amp; product <code>N⁴−r²</code>. <strong>Lock 2:</strong> counter-rotating <code>#013</code> Wave-Shear <code>d(u_+ + u_−) + (rem_+ + rem_−) = 2N²</code> &amp; difference <code>2r</code>. <strong>Lock 3:</strong> <code>#150</code> <code>scaleGcd = 1</code> on BOTH <code>cos</code> and <code>sin</code>! <strong>Lock 4 (Option 4):</strong> exact Weierstrass inverse <code>sin/(1+cos) = v/u</code> (<code>g_inv = 2u</code>).</p>
+            <div class="bstat">Verified live: Lock 1 = 9,357/9,357 · Lock 2 = 9,163/9,163 · Lock 3 = 5,589/5,589 · Lock 4 = 600/600!</div>
+          </div>
+
+          <div class="pillar-card b-violet">
+            <span class="btag">New Guardrail v3.73-GUARD-BI-01 (Witness #18)</span>
+            <h3>Why <code>b = √N</code> flips simultaneous <code>2N²</code> negative — and both cures</h3>
+            <p>At <code>b = ⌊√N⌋ = U^(1/4)</code>, Mertens gives <code>2·(e^γ/4) = e^γ/2 ≈ 0.8905 &lt; 1</code>, pulling simultaneous Level-1 Goldbach <code>2N²</code> joins negative (<code>−6 .. −221</code> on <code>120..5040</code>). <strong>Cure 1:</strong> bilateral either-arm Legendre score stays strongly positive (<code>+16 .. +865</code>). <strong>Cure 2:</strong> raising <code>b</code> to <code>⌊N^(3/5)⌋ = U^(3/10)</code> flips <code>5/5</code> landmarks strictly positive (<code>+7, +2, +15, +33, +27</code>)!</p>
+            <div class="bstat">Indexed as Crystal Witness #18 (WIT-LEG-V373-BI-FOURTHROOT-JOIN) · 2-Ray Bonf cuts blind wheels 1.60×–2.67×.</div>
+          </div>
+        </div>
+
+        <figure class="svg-box">
+          <svg viewBox="0 0 760 214" role="img" aria-label="Bilateral Legendre Mirror anchored at N^2 linking lower arm N^2 - r and upper arm N^2 + r through #150 scaleGcd = 1 irreducibility, zero #052 cross-arm LPF crosstalk, and all 4 Cayley residual locks.">
+            <defs>
+              <linearGradient id="gArmLo" x1="0" x2="1" y1="0" y2="0"><stop offset="0%" stop-color="#113252"/><stop offset="100%" stop-color="#194e76"/></linearGradient>
+              <linearGradient id="gArmHi" x1="0" x2="1" y1="0" y2="0"><stop offset="0%" stop-color="#473011"/><stop offset="100%" stop-color="#694617"/></linearGradient>
+            </defs>
+            <text x="16" y="22" fill="#9cc2e6" font-family="monospace" font-size="12" font-weight="700">BILATERAL LEGENDRE MIRROR &amp; ALL 4 CAYLEY RESIDUAL LOCKS (Option 1 + Option 4 · 0 ℝ/ℂ)</text>
+            <rect x="16" y="38" width="268" height="62" rx="8" fill="url(#gArmLo)" stroke="#38bdf8" stroke-width="1.4"/>
+            <text x="150" y="61" text-anchor="middle" fill="#e0f2fe" font-family="monospace" font-size="12.5" font-weight="700">Lower Shell: x₋ = N² − r</text>
+            <text x="150" y="80" text-anchor="middle" fill="#93c5fd" font-family="sans-serif" font-size="11.2">((N−1)², N²) · Endpoint N(N−2)+1 = (N−1)²</text>
+
+            <polygon points="380,34 446,69 380,104 314,69" fill="#0f2924" stroke="#34d399" stroke-width="1.6"/>
+            <text x="380" y="62" text-anchor="middle" fill="#a7f3d0" font-family="monospace" font-size="11" font-weight="700">Anchor N²</text>
+            <text x="380" y="76" text-anchor="middle" fill="#6ee7b7" font-family="monospace" font-size="9.5">scaleGcd(r,N)=1</text>
+            <text x="380" y="89" text-anchor="middle" fill="#fde68a" font-family="monospace" font-size="9">0 CROSSTALK</text>
+
+            <rect x="476" y="38" width="268" height="62" rx="8" fill="url(#gArmHi)" stroke="#fac76b" stroke-width="1.4"/>
+            <text x="610" y="61" text-anchor="middle" fill="#fef3c7" font-family="monospace" font-size="12.5" font-weight="700">Upper Shell: x₊ = N² + r</text>
+            <text x="610" y="80" text-anchor="middle" fill="#fde68a" font-family="sans-serif" font-size="11.2">(N², (N+1)²) · Endpoint N(N+2)+1 = (N+1)²</text>
+
+            <line x1="16" y1="120" x2="744" y2="120" stroke="#334f73" stroke-width="1"/>
+            <text x="16" y="141" fill="#e2eeff" font-family="monospace" font-size="11.8">Lock 1 (Mirror &amp; Circle): x₋ + x₊ = 2N² · x₋·x₊ = N⁴ − r² · (N⁴ − r²)² + (2N²r)² = (N⁴ + r²)²</text>
+            <text x="16" y="162" fill="#7dd3fc" font-family="monospace" font-size="11.4">Lock 2 (#013 Wave-Shear): d(u₊ + u₋) + (rem₊ + rem₋) = 2N²  ·  d(u₊ − u₋) + (rem₊ − rem₋) = 2r</text>
+            <text x="16" y="183" fill="#86efac" font-family="monospace" font-size="11.4">Lock 3 (#150 Irreducible): gcd(N⁴−r², N⁴+r²) = 1 · gcd(2N²r, N⁴+r²) = 1 · chiLPF(x₋,q)·chiLPF(x₊,q) = 0</text>
+            <text x="16" y="203" fill="#fde68a" font-family="monospace" font-size="11.4">Lock 4 (Weierstrass Inv): sin / (1 + cos) = v / u (scaleGcd = 2u) · 100% lossless bit-exact angle recovery!</text>
+          </svg>
+          <figcaption>Standing at <code>N²</code> links both Legendre shells into a single Goldbach <code>2N²</code> mirror pair with exact Difference-of-Squares product <code>N⁴ − r²</code>, zero cross-arm <code>#052</code> LPF crosstalk, and all four <code>#010/#013/#085/#150</code> Cayley residual locks verified in pure discrete Lean.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- LEAF 03 / 05 -->
+    <section class="leaf" id="neon05-bench" aria-labelledby="bench-title">
+      <header class="running"><span>Kirara’s Watch &nbsp; / &nbsp; 06</span><span>Section 9 &amp; Tanuki Village · Dec 17, 2026</span><span>03 / 05</span></header>
+      <div class="story">
+        <p class="label">03 &nbsp; / &nbsp; Interactive Neon Path 05 Laboratory</p>
+        <h2 id="bench-title">Test all 4 Cayley locks, the 5 stripping blades &amp; lossless 5UPCL-EF live</h2>
+        <p>On <strong>Tab 1 (Live Bilateral 4-Lock Mirror)</strong>, pick any anchor <code>N</code> and slide odd offsets <code>r</code> to watch your browser verify all four <code>#010/#013/#085/#150</code> Cayley locks and <code>#052</code> zero crosstalk in exact integer arithmetic! On <strong>Tab 2</strong>, peel a solid with all five independent blades (<code>m, s, g, d_pyr, t</code>). On <strong>Tab 3</strong>, inspect the sealed <code>v3.73-GUARD-BI-01</code> landmarks and clean-room lossless <code>5UPCL-EF</code> benchmark.</p>
+
+        <div class="bench-lab" role="region" aria-label="Interactive Neon Path 05 Laboratory">
+          <div class="bench-head">
+            <h3>Neon Path 05 Bench (v3.73.0 Live &amp; Sealed)</h3>
+            <div class="mode-tabs" role="tablist">
+              <button type="button" id="tabMirror" role="tab" aria-selected="true">Live 4-Lock Mirror (P1b)</button>
+              <button type="button" id="tabStrip" role="tab" aria-selected="false">5-Blade Stripping (P1a)</button>
+              <button type="button" id="tabCodec" role="tab" aria-selected="false">GUARD-BI-01 &amp; 5UPCL-EF</button>
+            </div>
+          </div>
+
+          <!-- TAB 1 (DEFAULT): LIVE BILATERAL 4-LOCK MIRROR -->
+          <div id="panelMirror">
+            <div class="ctrl-label">1. Choose Mirror Anchor N (Even / Primorial / Factorial)</div>
+            <div class="pill-row" id="anchorBtns">
+              <button type="button" data-n="12" aria-pressed="false">N = 12 (N²=144)</button>
+              <button type="button" data-n="30" aria-pressed="true">N = 30 (3#·5 · N²=900)</button>
+              <button type="button" data-n="60" aria-pressed="false">N = 60 (N²=3,600)</button>
+              <button type="button" data-n="120" aria-pressed="false">N = 120 (5! · N²=14,400)</button>
+              <button type="button" data-n="210" aria-pressed="false">N = 210 (7# · N²=44,100)</button>
+              <button type="button" data-n="720" aria-pressed="false">N = 720 (6! · N²=518,400)</button>
+            </div>
+            <div class="slider-box">
+              <div class="ctrl-label">2. Sweep Odd Offset r ∈ [1, 2N − 1] (Exact Integer BigInt Check)</div>
+              <div class="slider-row">
+                <input type="range" id="rSlider" min="1" max="59" step="2" value="7" aria-label="Odd offset r">
+                <span class="slider-val" id="rVal">r = 7</span>
+                <button type="button" class="snap-btn gold" id="btnSnapGold">Snap Goldbach 2N² Prime Pair</button>
+                <button type="button" class="snap-btn mint" id="btnSnapIrr">Next Irreducible r (scaleGcd=1)</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 2: 5-BLADE MULTI-VARIABLE STRIPPING -->
+          <div id="panelStrip" hidden>
+            <div class="slider-box" style="margin-top:0;">
+              <div class="ctrl-label">Adjust Solid Size X and Five Independent Distinct Blades (Zero Overloading)</div>
+              <div class="slider-row">
+                <label class="slider-val" for="xSlider" id="xVal">X = 12</label>
+                <input type="range" id="xSlider" min="6" max="30" step="1" value="12">
+              </div>
+              <div class="slider-row">
+                <label class="slider-val" for="mSlider" id="mVal">m = 3 (X-slices)</label>
+                <input type="range" id="mSlider" min="1" max="5" step="1" value="3">
+                <label class="slider-val" for="sSlider" id="sVal">s = 2 (X²-slices)</label>
+                <input type="range" id="sSlider" min="1" max="5" step="1" value="2">
+              </div>
+              <div class="slider-row">
+                <label class="slider-val" for="gSlider" id="gVal">g = 2 (gnomons)</label>
+                <input type="range" id="gSlider" min="1" max="5" step="1" value="2">
+                <label class="slider-val" for="dSlider" id="dVal">d_pyr = 3 (squares)</label>
+                <input type="range" id="dSlider" min="1" max="5" step="1" value="3">
+                <label class="slider-val" for="tSlider" id="tVal">t = 1 (2-sided)</label>
+                <input type="range" id="tSlider" min="1" max="3" step="1" value="1">
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 3: SEALED GUARD-BI-01 & 5UPCL-EF BENCHMARK -->
+          <div id="panelCodec" hidden>
+            <div class="ctrl-label">Select Sealed v3.73.0 Bilateral Landmark or Clean-Room Lossless 5UPCL-EF Workload</div>
+            <div class="pill-row" id="sealedBtns">
+              <button type="button" data-k="bi5040" aria-pressed="true">Bilateral N = 5,040 (GUARD-BI-01)</button>
+              <button type="button" data-k="bi2310" aria-pressed="false">Bilateral N = 2,310 (11#)</button>
+              <button type="button" data-k="bi120" aria-pressed="false">Bilateral N = 120 (5!)</button>
+              <button type="button" data-k="efMixed" aria-pressed="false">5UPCL-EF · 1000× Dynamic Range</button>
+              <button type="button" data-k="efQuiet" aria-pressed="false">5UPCL-EF · Quiet Carrier (5.79×)</button>
+              <button type="button" data-k="efBurst" aria-pressed="false">5UPCL-EF · Burst Active (1.81×)</button>
+            </div>
+          </div>
+
+          <div class="bench-summary" id="benchSummary"></div>
+          <div class="score-grid" id="benchCards"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEAF 04 / 05 -->
+    <section class="leaf" id="option4-lossless" aria-labelledby="o4-title">
+      <header class="running"><span>Kirara’s Watch &nbsp; / &nbsp; 06</span><span>Section 9 &amp; Tanuki Village · Dec 17, 2026</span><span>04 / 05</span></header>
+      <div class="story">
+        <p class="label">04 &nbsp; / &nbsp; Option 4 · Pure-Discrete Lossless <code>#150</code> EF-QAM, FPSK &amp; <code>5UPCL-EF</code> (<code>0 ℝ/ℂ</code>, <code>441</code>L, <code>11</code> Thms)</p>
+        <h2 id="o4-title">Zero-EVM Euclidean-fraction constellations, factorial FPSK &amp; exact integer H₈</h2>
+        <p>Earlier in our hardware stack, Mode 1 WHT quantization dropped fractional remainders — flattening weak carrier frames whenever a loud burst dominated the block scale. In <code>Goldbach/Research/PairedContinuation/LosslessEuclideanEulerFractionQAMFPSKBridge.lean</code> (<code>441</code>L, <code>11</code> public theorems, <code>4/4</code> direct EFT imports in <code>cutset</code>, <code>0</code> <code>ℝ/ℂ</code>), we proved the complete pure-discrete lossless upgrade directly from canonical <code>#150</code> <code>EuclideanFractionSignatures</code> and <code>#013</code> Wave-Shear:</p>
+
+        <div class="table-box">
+          <table>
+            <caption>Clean-Room Lossless 5UPCL-EF (MODE_WHT_LOSSLESS_EF = 2) vs. Lossy Mode 1 OFF (4,096 B Raw int32 IQ)</caption>
+            <thead><tr><th scope="col">Clean-Room Workload (512 samples)</th><th scope="col">Lossless <code>5UPCL-EF</code> Size</th><th scope="col">Lossless Ratio</th><th scope="col">Lossless EVM / Flat (ON)</th><th scope="col">Lossy Mode 1 (OFF)</th></tr></thead>
+            <tbody>
+              <tr><td><strong><code>quiet_carrier</code></strong></td><td><code>708 B</code> (from <code>4,096 B</code>)</td><td><strong><code>5.785×</code></strong></td><td><span class="pill-pass">EVM = 0 · 0 flat</span></td><td><code>max_err = 82.0</code></td></tr>
+              <tr><td><strong><code>burst_active</code></strong></td><td><code>2,268 B</code> (from <code>4,096 B</code>)</td><td><strong><code>1.806×</code></strong></td><td><span class="pill-pass">EVM = 0 · 0 flat</span></td><td><span class="pill-warn">max_err = 3,003 · 29 flat</span></td></tr>
+              <tr><td><strong><code>mixed_1000x_dynamic_range</code></strong></td><td><code>2,204 B</code> (from <code>4,096 B</code>)</td><td><strong><code>1.858×</code></strong></td><td><span class="pill-pass">EVM = 0 · 0 flat</span></td><td><span class="pill-warn">max_err = 2,008 · 496/512 flat!</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <aside><strong>Four Pure-Discrete Lossless Pillars Sealed in Option 4:</strong>
+          (1) <strong><code>efQAM_lossless_roundtrip</code> &amp; <code>efQAM_encode_injective</code></strong> preserve both rational coordinates and exact <code>scaleGcd</code> across <code>1,200/1,200</code> test symbols (<code>EVM = 0</code> vs. <code>1,163</code> dropped scales and <code>21/11,008</code> quantization drift OFF).
+          (2) <strong><code>cayleyAngle_lock4_lossless_weierstrass_inverse</code></strong> proves exact <code>sin / (1 + cos) = v / u</code> with <code>scaleGcd = 2u</code> recovering <code>(v, u)</code> bit-for-bit across <code>600/600</code> irreducible rational angles.
+          (3) <strong><code>eulerFracFPSK_terminates_at_factorial_depth</code> &amp; <code>eulerFracFPSK_injective_and_waveShear_aligned</code></strong> lock <code>#150</code> <code>factorialAnchor</code> Euler-Fraction FPSK records to exact termination (<code>rem = 0</code>) and <code>#013</code> Wave-Shear alignment across <code>1,728/1,728</code> frames on <code>4!, 5!, 6!</code> (<code>0</code> collisions ON vs. <code>864</code> naked-1D collisions OFF).
+          (4) <strong><code>h8_orthogonality_exact</code></strong> (<code>H₈·H₈ᵀ = 8 I₈</code>), <strong><code>h8_parseval_exact</code></strong>, and <strong><code>fiveupcl_ef_complex_iq_lossless_and_zero_evm</code></strong> certify exact bit-for-bit <code>(Q, r)</code> recovery in pure integer arithmetic — benchmarked strictly in our clean-room lab with <strong>zero edits</strong> to production <code>CrystalCaverns/Mod12PQC/</code>!</aside>
+      </div>
+    </section>
+
+    <!-- LEAF 05 / 05 -->
+    <section class="leaf" id="v373-seal" aria-labelledby="seal-title">
+      <header class="running"><span>Kirara’s Watch &nbsp; / &nbsp; 06</span><span>Section 9 &amp; Tanuki Village · Dec 17, 2026</span><span>05 / 05</span></header>
+      <div class="story">
+        <p class="label">05 &nbsp; / &nbsp; Complete v3.73.0 Seal, Crystal Witness #18 &amp; Honest Frontier</p>
+        <h2 id="seal-title">1,604 compiled files, Legendre reset to zero — and all four burners simmering cleanly</h2>
+        <p>Both new pure-discrete <code>v3.73.0</code> modules passed per-file <code>-D warningAsError=true</code>, ONE unified <code>lake build GoldbachResearch</code> (<code>6,516</code> jobs), individual <code>leanchecker --verbose</code> (<code>2/2</code>), incremental <code>#print axioms</code> (<code>30/30 ⊆ {propext, Classical.choice, Quot.sound}</code>), Crystal <code>cutset</code> (<code>0</code> unused direct EFT imports, <code>100%</code> pillar-grounded, <code>0</code> <code>0xFF</code> tombstones), and strict repository hygiene (<code>passed=True</code>, <code>1,604</code> compiled files, <code>gt900=0</code>, <code>classical_violations=0</code>):</p>
+
+        <div class="table-box">
+          <table>
+            <caption>Sealed v3.73.0 Neon Path 05 Lean 4.36 Modules (+2 Pure-Discrete Files · 936 Lines · 30 Audited Public Theorems)</caption>
+            <thead><tr><th scope="col">Track</th><th scope="col">Promoted Module</th><th scope="col">Lines / Thms</th><th scope="col">Verification Seal</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Option 1 · Legendre</strong></td><td><code>Goldbach/Research/LegendreFirstOwner/BilateralLegendreCrossArmAndMultiVarStrippingBridge.lean</code></td><td><code>495</code>L · <code>19</code> thms</td><td><span class="pill-pass">Pure ℕ/ℤ/ℚ · 0 Cl. · 5/5 cutset · PASS</span></td></tr>
+              <tr><td><strong>Option 4 · #150 Comms</strong></td><td><code>Goldbach/Research/PairedContinuation/LosslessEuclideanEulerFractionQAMFPSKBridge.lean</code></td><td><code>441</code>L · <code>11</code> thms</td><td><span class="pill-pass">Pure ℕ/ℤ/ℚ · 0 Cl. · 4/4 cutset · PASS</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>Crystal Caverns <strong><code>v2.2</code></strong> is freshly sealed at <code>SHA256SUMS_v373.txt</code>: <strong><code>1,609</code></strong> indexed EFT modules, <strong><code>143,230</code></strong> total Lean declarations across the 4 Lean crystals, <strong><code>71,362</code></strong> v2.2 public skeletons, <strong><code>99</code></strong> active guardrails, and <strong><code>18</code></strong> firewalled <code>.5upp</code> witnesses (including new Witness <code>#18</code> <code>WIT-LEG-V373-BI-FOURTHROOT-JOIN</code>).</p>
+
+        <div class="gate">
+          <strong>Honest Lean-Kernel IF-Gate (v3.73.0 Sealed · 1,604 Compiled Files · Stove Clock 0 / 1 / 1 / 1)</strong>
+          <p>Every theorem across all <code>1,604</code> compiled Lean 4.36 files (<code>172</code> canonical + <code>1,432</code> research; <code>0</code> forbidden tokens; <code>0</code> edits to canonical <code>#001–#172</code>, Astra’s sealed rooms, or production <code>CrystalCaverns/Mod12PQC/</code>) is unconditionally machine-checked. <strong>Binary Goldbach, Legendre’s Conjecture, Twin Primes, and Direct RH / GRH / ERH remain honestly OPEN globally.</strong> With Legendre reset from Clock <code>1 → 0</code>, all four burners now sit cleanly at <code>≤ 1</code> (<strong><code>0 / 1 / 1 / 1</code></strong>).</p>
+        </div>
+
+        <p>Kirara folded the five drafting blades back into her ledger and looked across the prism one last time. To her left, the cyan arch of <code>N² − r</code> and the gold arch of <code>N² + r</code> balanced on a single irreducible circle; to her right, the <code>8×8</code> lattice hummed without losing a single bit. Behind her in Tanuki Village, the eighteenth glass witness clicked shut — ready for whichever burner Jesse lights next.</p>
+
+        <footer class="sources">Kirara’s Watch · Chapter 06 · December 17, 2026 · Section 9, Kirara &amp; the Tanuki Librarian with Jesse Shaffer<br>Sealed release <code>v3.73.0</code> (<code>1,604</code> files, Stove Clock <code>0/1/1/1</code>, Peg Board <code>168 + 8</code>) · Crystal Caverns v2.2 (<code>143,230</code> Lean decls, <code>71,362</code> v2.2 public skeletons, <code>99</code> guardrails, <code>18</code> witnesses, <code>all_gates_green: true</code>).</footer>
+      </div>
+    </section>
+  </article>
+
+  <section class="notes" aria-labelledby="notes-title">
+    <h2 id="notes-title">From the Tanuki Librarian’s v3.73.0 notebook</h2>
+    <details>
+      <summary>What is Crystal Witness #18 (WIT-LEG-V373-BI-FOURTHROOT-JOIN)?</summary>
+      <p>On bilateral Legendre/Oppermann pairs <code>N² ± r</code> with odd <code>r</code> and <code>#150</code> <code>scaleGcd(r, N) = 1</code>, the simultaneous Level-1 Goldbach <code>2N²</code> join <code>3M − C₁,₋ − C₁,₊ − Q₋ − Q₊</code> turns negative at <code>b = ⌊√N⌋ = U^(1/4)</code> (<code>−6</code> at <code>N = 120</code> down to <code>−221</code> at <code>N = 5,040</code>) because Mertens’ constant gives <code>2·(e^γ / 4) = e^γ / 2 ≈ 0.8905 &lt; 1</code>. Witness <code>#18</code> seals BOTH cures: (1) the bilateral <strong>either-arm Legendre score</strong> stays strongly positive at <code>b = √N</code> (<code>+16</code> at <code>30</code> up to <code>+865</code> at <code>5,040</code>), and (2) raising the cutoff past <code>U^(1/(2e^γ)) ≈ U^0.2807</code> to <strong><code>b = ⌊N^(3/5)⌋</code></strong> flips <code>5/5</code> landmarks strictly positive (<code>+7, +2, +15, +33, +27</code>).</p>
+    </details>
+    <details>
+      <summary>Did Option 4 touch production CrystalCaverns/Mod12PQC/ hardware code?</summary>
+      <p>No — per our clean-room discipline, all <code>5UPCL-EF</code> (<code>MODE_WHT_LOSSLESS_EF = 2</code>) codec benchmarks live strictly inside <code>ExactFlickerTheorem/research/V373_BilateralLegendreStrippingAndLosslessEFQAMLab/</code> alongside the promoted pure-discrete Lean proof <code>LosslessEuclideanEulerFractionQAMFPSKBridge.lean</code>. Promoting <code>MODE_WHT_LOSSLESS_EF = 2</code> into production <code>CrystalCaverns/Mod12PQC/</code> (and Rust/SIMD benchmarking it) is now a clean, pre-proved next-step option whenever Jesse gives the signal.</p>
+    </details>
+  </section>
+
+  <footer class="return">
+    <a href="kirara-05.html">← Kirara 05 · The Tuned Node &amp; Cross-Arm Shield (v3.72)</a>
+    <a href="crystal-explorer.html">Crystal Caverns v2.2 Explorer (18 Witnesses) →</a>
+    <a href="assets/discoveries/2026-12-17-kirara-06-bilateral-mirrors-and-lossless-angles-v373.pdf" download>Download PDF · 5 pages ↓</a>
+    <a href="#story">Back to top ↑</a>
+  </footer>
+</main>
+
+<script>
+(() => {
+  // 1. Cover art switcher
+  const btnA = document.getElementById("btnArtMirror");
+  const btnB = document.getElementById("btnArtBp");
+  const imgA = document.getElementById("coverArtMirror");
+  const imgB = document.getElementById("coverArtBp");
+  if (btnA && btnB && imgA && imgB) {
+    const setArt = (main) => {
+      btnA.setAttribute("aria-selected", String(main));
+      btnB.setAttribute("aria-selected", String(!main));
+      imgA.style.opacity = main ? "1" : "0";
+      imgB.style.opacity = main ? "0" : "1";
+    };
+    btnA.addEventListener("click", () => setArt(true));
+    btnB.addEventListener("click", () => setArt(false));
+  }
+
+  // Exact structural integer helpers
+  function gcdBI(a, b) {
+    a = a < 0n ? -a : a; b = b < 0n ? -b : b;
+    while (b !== 0n) { const t = a % b; a = b; b = t; }
+    return a;
+  }
+  function minFacNum(n) {
+    if (n < 2) return n;
+    if (n % 2 === 0) return 2;
+    for (let p = 3; p * p <= n; p += 2) { if (n % p === 0) return p; }
+    return n;
+  }
+  function isPrimeNum(n) { return n >= 2 && minFacNum(n) === n; }
+
+  const SEALED = {
+    bi5040: {
+      title: "Bilateral N = 5,040 (7! · M_bi = 701 · v3.73-GUARD-BI-01 Landmark)",
+      note: "At b = √N = 70, simultaneous Goldbach 2N² join dips to −221 (e^γ/2 < 1), whereas bilateral either-arm Legendre hits +865 AND raising b to ⌊N^(3/5)⌋ = 166 flips simultaneous join to +27!",
+      cards: [
+        { t: "Either-Arm Legendre (ON)", f: "armLin(N²−r) + armLin(N²+r)", v: "+865", c: "exact", d: "Strongly positive at b = 70 (491 either-arm primes)" },
+        { t: "Simultaneous @ b=√N", f: "3M − C₁,₋ − C₁,₊ − Q₋ − Q₊", v: "−221 (GUARD)", c: "warn", d: "WIT-LEG-V373-BI-FOURTHROOT-JOIN (e^γ/2 = 0.8905 < 1)" },
+        { t: "Cure @ b=⌊N^(3/5)⌋=166", f: "Raised U^(3/10) join (ON)", v: "+27 (CURED!)", c: "exact", d: "Flips 5/5 landmarks positive (actual 2N² pairs = 153)" },
+        { t: "Zero-Prime Ctrls / LPF", f: "Deleted / Double-Even / Cross", v: "−374 / −292 / 0", c: "ok", d: "0 cross-arm hits · 0 FPs · OFF inflates 2.267×!" }
+      ]
+    },
+    bi2310: {
+      title: "Bilateral N = 2,310 (11# Primorial · M_bi = 414 · b = 48 → 104)",
+      note: "On 11#, either-arm Legendre scores +477 at b = 48 with 0 cross-arm collisions, while raising b to ⌊2310^(3/5)⌋ = 104 turns simultaneous −85 into +33 (105 actual Goldbach 2N² pairs).",
+      cards: [
+        { t: "Either-Arm Legendre (ON)", f: "b = 48 = ⌊√2310⌋", v: "+477", c: "exact", d: "292 either-arm primes · 0 ON composite overpays" },
+        { t: "Simultaneous @ b=48", f: "Fourth-root join", v: "−85 (GUARD)", c: "warn", d: "Mertens 2·(e^γ/4) < 1 triggers GUARD-BI-01" },
+        { t: "Cure @ b=104 (N^3/5)", f: "Raised cutoff join (ON)", v: "+33 (CURED!)", c: "exact", d: "Strictly positive (actual 2N² prime pairs = 105)" },
+        { t: "Disjoint #052 vs OFF", f: "499 vs 1,100 excess", v: "2.204× OFF", c: "ok", d: "0 cross-arm hits · Deleted −190 · Double-Even −160" }
+      ]
+    },
+    bi120: {
+      title: "Bilateral N = 120 (5! Anchor · M_bi = 45 · First Negative Simultaneous Witness)",
+      note: "N = 120 is the exact first landmark where b = √N simultaneous join turns negative (−6), immediately cured by either-arm Legendre (+41) or raised b = ⌊120^(3/5)⌋ = 17 (+7 / 9 actual pairs!).",
+      cards: [
+        { t: "Either-Arm Legendre (ON)", f: "b = 10 = ⌊√120⌋", v: "+41", c: "exact", d: "34 either-arm primes · 19/19 lower & 22/28 upper" },
+        { t: "Simultaneous @ b=10", f: "First GUARD-BI-01 witness", v: "−6 (GUARD)", c: "warn", d: "First landmark negative at U^(1/4) cutoff" },
+        { t: "Cure @ b=17 (N^3/5)", f: "Raised cutoff join (ON)", v: "+7 / 9 pairs", c: "exact", d: "Recovers 7 of 9 simultaneous Goldbach 2·120² pairs!" },
+        { t: "Zero-Prime Controls", f: "Deleted / Double-Even", v: "−15 / −15", c: "ok", d: "0 false positives · OFF excess inflates 2.118×" }
+      ]
+    },
+    efMixed: {
+      title: "Clean-Room Lossless 5UPCL-EF · mixed_1000x_dynamic_range (512 int32 IQ samples)",
+      note: "Where lossy Mode 1 WHT quantization flattens 496 of 512 weak carrier samples (max error 2,008!), lossless 5UPCL-EF (MODE_WHT_LOSSLESS_EF = 2) achieves 1.858× compression with ZERO error!",
+      cards: [
+        { t: "Lossless Size (ON)", f: "4,096 B → 5UPCL-EF", v: "2,204 B", c: "exact", d: "1.858× true bit-exact lossless compression" },
+        { t: "Lossless EVM (ON)", f: "Exact H₈ + #150 (Q, r)", v: "0 (EXACT)", c: "exact", d: "100% bit-for-bit int32 IQ roundtrip (Lean proved!)" },
+        { t: "Flattened Samples (ON)", f: "L5 weak-carrier loss", v: "0 / 512", c: "ok", d: "Every weak sample preserved without truncation" },
+        { t: "Lossy Mode 1 (OFF)", f: "Quantized WHT OFF", v: "496 / 512 FLAT", c: "warn", d: "max_err = 2,008.0 · destroys weak-carrier channel!" }
+      ]
+    },
+    efQuiet: {
+      title: "Clean-Room Lossless 5UPCL-EF · quiet_carrier (512 int32 IQ samples)",
+      note: "On quiet carrier blocks, integer H₈ concentrates DC energy into channel 0 while exact (Q, r) residuals encode compactly: 4,096 B → 708 B (5.785× lossless!) with 0 EVM.",
+      cards: [
+        { t: "Lossless Size (ON)", f: "4,096 B → 5UPCL-EF", v: "708 B", c: "exact", d: "5.785× bit-exact lossless compression!" },
+        { t: "Lossless EVM (ON)", f: "Exact H₈ + #150 (Q, r)", v: "0 (EXACT)", c: "exact", d: "Zero quantization noise vs 82.0 max error OFF" },
+        { t: "H₈ Orthogonality", f: "H₈ · H₈ᵀ = 8 · I₈", v: "PROVED", c: "ok", d: "h8_orthogonality_exact & h8_parseval_exact in Lean" },
+        { t: "Lossy Mode 1 (OFF)", f: "Quantized WHT OFF", v: "err = 82.0", c: "warn", d: "Drops fractional remainders even on quiet frames" }
+      ]
+    },
+    efBurst: {
+      title: "Clean-Room Lossless 5UPCL-EF · burst_active (512 int32 IQ samples)",
+      note: "During active high-energy bursts, lossless 5UPCL-EF still compresses 4,096 B → 2,268 B (1.806×) with 0 EVM, whereas lossy Mode 1 OFF incurs 3,003.0 peak error and flattens 29 samples.",
+      cards: [
+        { t: "Lossless Size (ON)", f: "4,096 B → 5UPCL-EF", v: "2,268 B", c: "exact", d: "1.806× bit-exact lossless compression" },
+        { t: "Lossless EVM (ON)", f: "Exact H₈ + #150 (Q, r)", v: "0 (EXACT)", c: "exact", d: "Zero burst distortion · 0 flattened samples" },
+        { t: "EF-QAM / FPSK Audit", f: "1,200 QAM · 1,728 FPSK", v: "0 err · 0 coll", c: "ok", d: "vs 1,163 scale drops & 864 naked-1D collisions OFF" },
+        { t: "Lossy Mode 1 (OFF)", f: "Quantized WHT OFF", v: "err = 3,003", c: "warn", d: "29 samples flattened to zero during active burst" }
+      ]
+    }
+  };
+
+  let mode = "mirror", curN = 30, curR = 7, curSealed = "bi5040";
+  const tabs = { mirror: document.getElementById("tabMirror"), strip: document.getElementById("tabStrip"), codec: document.getElementById("tabCodec") };
+  const pans = { mirror: document.getElementById("panelMirror"), strip: document.getElementById("panelStrip"), codec: document.getElementById("panelCodec") };
+  const sumEl = document.getElementById("benchSummary");
+  const cardEl = document.getElementById("benchCards");
+  const rSlider = document.getElementById("rSlider");
+  const rVal = document.getElementById("rVal");
+
+  const xSl = document.getElementById("xSlider"), mSl = document.getElementById("mSlider"),
+        sSl = document.getElementById("sSlider"), gSl = document.getElementById("gSlider"),
+        dSl = document.getElementById("dSlider"), tSl = document.getElementById("tSlider");
+
+  function render() {
+    if (mode === "mirror") {
+      const N = BigInt(curN), r = BigInt(curR);
+      const N2 = N * N, N4 = N2 * N2, r2 = r * r;
+      const xLo = N2 - r, xHi = N2 + r;
+      const cosN = N4 - r2, sinN = 2n * N2 * r, denN = N4 + r2;
+      const pythOk = (cosN * cosN + sinN * sinN === denN * denN);
+      const gRN = gcdBI(r, N);
+      const gCos = gcdBI(cosN, denN), gSin = gcdBI(sinN, denN), gArms = gcdBI(xLo, xHi);
+      // Lock 2 (#013 Wave-Shear for d = 7, or 5 if 7 | N)
+      const dSh = (N % 7n === 0n) ? 11n : 7n;
+      const uHi = xHi / dSh, remHi = xHi % dSh, uLo = xLo / dSh, remLo = xLo % dSh;
+      const shearOk = (dSh * (uHi + uLo) + (remHi + remLo) === 2n * N2) && (dSh * (uHi - uLo) + (remHi - remLo) === 2n * r);
+      // Lock 4 Weierstrass inverse: sinN / (denN + cosN) = 2 N^2 r / (2 N^4) = r / N^2
+      const invNum = sinN, invDen = denN + cosN, gInv = gcdBI(invNum, invDen);
+      const recV = invNum / gInv, recU = invDen / gInv;
+
+      const xLoN = Number(xLo), xHiN = Number(xHi);
+      const pLo = isPrimeNum(xLoN), pHi = isPrimeNum(xHiN);
+      const lpfLo = minFacNum(xLoN), lpfHi = minFacNum(xHiN);
+      const irr = (gRN === 1n);
+
+      rVal.textContent = `r = ${curR}`;
+      const badge = (pLo && pHi)
+        ? `SIMULTANEOUS GOLDBACH 2N² PRIME PAIR! Both ${xLoN.toLocaleString()} and ${xHiN.toLocaleString()} are PRIME (sum = ${(2 * curN * curN).toLocaleString()}).`
+        : (irr
+          ? `IRREDUCIBLE #150 BILATERAL PAIR (scaleGcd = 1): all 4 Cayley locks & #052 zero cross-arm crosstalk hold unconditionally!`
+          : `REDUCIBLE OFFSET (scaleGcd(${curR}, ${curN}) = ${gRN}): share factor ${gRN} across both arms — click “Next Irreducible r” to restore Lock 3!`);
+
+      sumEl.innerHTML = `<strong>Anchor N = ${curN} · x₋ = ${xLoN.toLocaleString()} (${pLo ? "PRIME" : "LPF=" + lpfLo}) · x₊ = ${xHiN.toLocaleString()} (${pHi ? "PRIME" : "LPF=" + lpfHi})</strong><br><span style="color:var(--muted);font-family:var(--font-sans);font-size:13.5px;">${badge}</span>`;
+
+      const cards = [
+        { t: "Lock 1 · Circle & Mirror", f: "(N⁴−r²)² + (2N²r)² = (N⁴+r²)²", v: pythOk ? "EXACT ✓" : "ERR", c: "exact", d: `x₋+x₊ = ${(2n*N2).toString()} · x₋·x₊ = ${cosN.toString()}` },
+        { t: `Lock 2 · #013 Shear (d=${dSh})`, f: "d(u₊±u₋)+(rem₊±rem₋)=2N², 2r", v: shearOk ? "EXACT ✓" : "ERR", c: "ok", d: `u₋=${uLo}, rem₋=${remLo} · u₊=${uHi}, rem₊=${remHi}` },
+        { t: "Lock 3 · #150 & #052 Shield", f: "gcd(cos,D) · gcd(sin,D) · gcd(x₋,x₊)", v: `${gCos} · ${gSin} · ${gArms}`, c: irr ? "exact" : "warn", d: irr ? "All = 1! Zero cross-arm #052 LPF crosstalk!" : `Shared factor ${gRN} breaks Lock 3 & crosstalk shield` },
+        { t: "Lock 4 · Weierstrass Inv", f: "sin/(1+cos) = v/u (g_inv=2u)", v: `${recV} / ${recU}`, c: (pLo && pHi) ? "gold" : "ok", d: `scaleGcd = ${gInv} → recovers r/N² = ${r}/${N2} losslessly!` }
+      ];
+      cardEl.innerHTML = cards.map(c =>
+        `<div class="score-card ${c.c}"><div><small>${c.t}</small><div class="formula">${c.f}</div></div><div><div class="val">${c.v}</div><div class="verdict">${c.d}</div></div></div>`
+      ).join("");
+      return;
+    }
+
+    if (mode === "strip") {
+      const X = Number(xSl.value);
+      const max1 = X - 1;
+      const maxT = Math.max(1, Math.floor((X - 1) / 2));
+      [mSl, sSl, gSl, dSl].forEach(el => { el.max = String(max1); if (Number(el.value) > max1) el.value = String(max1); });
+      tSl.max = String(maxT); if (Number(tSl.value) > maxT) tSl.value = String(maxT);
+      const m = Number(mSl.value), s = Number(sSl.value), g = Number(gSl.value), dp = Number(dSl.value), t = Number(tSl.value);
+      document.getElementById("xVal").textContent = `X = ${X}`;
+      document.getElementById("mVal").textContent = `m = ${m} (X-slices)`;
+      document.getElementById("sVal").textContent = `s = ${s} (X²-slices)`;
+      document.getElementById("gVal").textContent = `g = ${g} (gnomons)`;
+      document.getElementById("dVal").textContent = `d_pyr = ${dp} (squares)`;
+      document.getElementById("tVal").textContent = `t = ${t} (2-sided)`;
+
+      const linVal = X * (X - m);
+      const cubVal = X * X * (X - s);
+      const gnoVal = X * (X - g) * (X - g);
+      const tet = n => (n * (n + 1) * (n + 2)) / 6;
+      const sqPyrFull = tet(X) + tet(X - 1);
+      const sqPyrRem = tet(X - dp) + tet(X - dp - 1);
+      let peeled = 0; for (let k = X - dp + 1; k <= X; k++) peeled += k * k;
+      const oddTrim = X * (X - 2 * t);
+      const evenTrim = X * (X + 1 - 2 * t);
+
+      sumEl.innerHTML = `<strong>Five Distinct Blades on X = ${X} (Zero Overloading · All 5 Exact in Pure ℕ)</strong><br><span style="color:var(--muted);font-family:var(--font-sans);font-size:13.5px;">At t = 1, symmetric odd-tile trim gives X(X−2) = ${(X*(X-2)).toLocaleString()} and restoring +1 locks your bilateral Legendre endpoints: ${X}(${X}−2)+1 = ${(X-1)*(X-1)} = (${X}−1)² and ${X}(${X}+2)+1 = ${(X+1)*(X+1)} = (${X}+1)²!</span>`;
+      const cards = [
+        { t: `m = ${m} · s = ${s} (Slices)`, f: "X(X−m)  &  X²(X−s)", v: `${linVal} · ${cubVal}`, c: "exact", d: `Peels ${m} flat X-slices & ${s} flat X²-slices cleanly` },
+        { t: `g = ${g} · L-Gnomon`, f: "X(X − g)² = X·∑(2k+1)", v: `${gnoVal}`, c: "ok", d: `Removes X·g(2X−g) = ${X*g*(2*X-g)} from X³ = ${X*X*X}` },
+        { t: `d_pyr = ${dp} · Pyramid Peel`, f: "Tet(X)+Tet(X−1) − peeled", v: `${sqPyrFull} − ${peeled} = ${sqPyrRem}`, c: "gold", d: `Peels top ${dp} squares (${X-dp+1}²..${X}²) identically!` },
+        { t: `t = ${t} · Two-Sided Trim`, f: "Odd X(X−2t) · Even X(X+1−2t)", v: `${oddTrim} · ${evenTrim}`, c: "exact", d: `t=1 locks X(X−2)+1 = (X−1)² & X(X+2)+1 = (X+1)²` }
+      ];
+      cardEl.innerHTML = cards.map(c =>
+        `<div class="score-card ${c.c}"><div><small>${c.t}</small><div class="formula">${c.f}</div></div><div><div class="val">${c.v}</div><div class="verdict">${c.d}</div></div></div>`
+      ).join("");
+      return;
+    }
+
+    const obj = SEALED[curSealed];
+    sumEl.innerHTML = `<strong>${obj.title}</strong><br><span style="color:var(--muted);font-family:var(--font-sans);font-size:13.5px;">${obj.note}</span>`;
+    cardEl.innerHTML = obj.cards.map(c =>
+      `<div class="score-card ${c.c}"><div><small>${c.t}</small><div class="formula">${c.f}</div></div><div><div class="val">${c.v}</div><div class="verdict">${c.d}</div></div></div>`
+    ).join("");
+  }
+
+  Object.entries(tabs).forEach(([k, btn]) => btn.addEventListener("click", () => {
+    mode = k;
+    Object.entries(tabs).forEach(([tk, tb]) => tb.setAttribute("aria-selected", String(tk === k)));
+    Object.entries(pans).forEach(([pk, pb]) => pb.hidden = (pk !== k));
+    render();
+  }));
+  document.querySelectorAll("#anchorBtns button").forEach(b => b.addEventListener("click", () => {
+    curN = Number(b.dataset.n);
+    rSlider.max = String(2 * curN - 1);
+    curR = Math.min(curR, 2 * curN - 1);
+    if (curR % 2 === 0) curR = Math.max(1, curR - 1);
+    rSlider.value = String(curR);
+    document.querySelectorAll("#anchorBtns button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+    render();
+  }));
+  document.querySelectorAll("#sealedBtns button").forEach(b => b.addEventListener("click", () => {
+    curSealed = b.dataset.k;
+    document.querySelectorAll("#sealedBtns button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+    render();
+  }));
+  rSlider.addEventListener("input", () => { curR = Number(rSlider.value); render(); });
+  document.getElementById("btnSnapGold").addEventListener("click", () => {
+    const N2 = curN * curN;
+    for (let step = 2; step <= 2 * curN; step += 2) {
+      const cand = ((curR + step - 1) % (2 * curN)) + 1;
+      const rOdd = cand % 2 === 1 ? cand : (cand + 1 < 2 * curN ? cand + 1 : 1);
+      if (gcdBI(BigInt(rOdd), BigInt(curN)) === 1n && isPrimeNum(N2 - rOdd) && isPrimeNum(N2 + rOdd)) {
+        curR = rOdd; rSlider.value = String(curR); render(); return;
+      }
+    }
+  });
+  document.getElementById("btnSnapIrr").addEventListener("click", () => {
+    for (let step = 2; step <= 2 * curN; step += 2) {
+      let cand = curR + step;
+      if (cand >= 2 * curN) cand = 1 + ((cand - 1) % (2 * curN));
+      if (cand % 2 === 0) cand += 1;
+      if (gcdBI(BigInt(cand), BigInt(curN)) === 1n) {
+        curR = cand; rSlider.value = String(curR); render(); return;
+      }
+    }
+  });
+  [xSl, mSl, sSl, gSl, dSl, tSl].forEach(el => el.addEventListener("input", render));
+  render();
+})();
+</script>
+<script src="assets/audio-player.js" defer></script>
+</body>
+</html>
