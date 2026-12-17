@@ -1,0 +1,843 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three Burners and the Species Tower · Kirara’s Watch 02 | Exact Flicker Theorem</title>
+<meta name="description" content="Kirara’s Chapter 02 field journal across EFT v3.68.0 and v3.69.0: the Option C 3-Burner rotation, the Exact-Species Lattice-Annulus Annihilator Tower with zero upperCredit, primitive χ₄/χ₃ closing G-06, the 81× screened lag collapse, and the v3.69.0 Set-Theoretic Map.">
+<meta name="author" content="Kirara &amp; Section 9 · Human-directed AI research with Jesse Shaffer">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/ninth-tail.css">
+<style>
+/* Scoped styles for Kirara Chapter 02 — harmonizes with assets/ninth-tail.css & assets/site.css */
+#story .cover {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: end;
+  margin: -20px 0 30px;
+  aspect-ratio: 16/9;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #050c16;
+  border: 1px solid var(--rule);
+}
+#story .cover img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+  transition: opacity .25s ease;
+}
+#story .cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(95deg, rgba(5,12,22,.88) 0%, rgba(5,12,22,.62) 48%, rgba(5,12,22,.16) 100%),
+              linear-gradient(180deg, rgba(5,12,22,.18) 0%, rgba(5,12,22,.78) 100%);
+  z-index: -1;
+}
+#story .cover-inner {
+  padding: 4%;
+  max-width: 680px;
+}
+#story .cover h1 {
+  font-size: clamp(32px, 4.9vw, 62px);
+  line-height: 1.05;
+  color: #fff;
+  margin: 14px 0 12px;
+}
+#story .cover .label { color: #8ee9f8; }
+#story .cover em { color: #fac76b; font-style: italic; }
+#story .subtitle {
+  color: #c8daf2;
+  font: italic clamp(16px, 1.9vw, 22px)/1.45 var(--serif);
+  margin-bottom: 1.15em;
+}
+#story .cover-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+#story .art-switch {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 2;
+  display: flex;
+  gap: 6px;
+  background: rgba(7, 16, 30, .78);
+  padding: 5px;
+  border-radius: 10px;
+  border: 1px solid rgba(56, 232, 255, .32);
+  backdrop-filter: blur(6px);
+}
+#story .art-switch button {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  font: 600 11.5px var(--mono);
+  padding: 5px 10px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+#story .art-switch button[aria-selected="true"] {
+  background: rgba(56, 232, 255, .14);
+  border-color: var(--sea);
+  color: #fff;
+}
+#story .prose { font: clamp(18px, 1.9vw, 21px)/1.65 var(--serif); }
+#story .line {
+  font: italic 1.22em/1.38 var(--serif);
+  text-align: center;
+  color: var(--fire);
+  text-wrap: balance;
+  margin: 1.1em auto;
+}
+.prose .sources { font-family: var(--font-sans); }
+#story .kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin: 22px 0;
+}
+#story .kpi-card {
+  background: #0c192c;
+  border: 1px solid var(--rule);
+  border-radius: 11px;
+  padding: 14px 12px;
+  text-align: center;
+}
+#story .kpi-card b {
+  display: block;
+  font: 700 clamp(19px, 2.3vw, 25px) var(--mono);
+  color: var(--sea);
+  line-height: 1.2;
+}
+#story .kpi-card.gold b { color: var(--fire); }
+#story .kpi-card.mint b { color: var(--mint); }
+#story .kpi-card small {
+  display: block;
+  margin-top: 5px;
+  font: 12px/1.35 var(--font-sans);
+  color: var(--muted);
+}
+#story .burner-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin: 22px 0;
+}
+#story .burner-card {
+  background: #0c192c;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  padding: 16px;
+}
+#story .burner-card .btag {
+  display: inline-block;
+  font: 600 11px var(--mono);
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  color: var(--sea);
+  margin-bottom: 6px;
+}
+#story .burner-card.b-gold .btag { color: var(--fire); }
+#story .burner-card.b-mint .btag { color: var(--mint); }
+#story .burner-card h3 {
+  margin: 0 0 8px;
+  font: 600 18px/1.25 var(--serif);
+  color: #fff;
+}
+#story .burner-card p {
+  font-size: 14.5px;
+  line-height: 1.55;
+  margin: 0 0 8px;
+}
+#story .burner-card .bstat {
+  font: 12.5px var(--mono);
+  color: var(--muted);
+  border-top: 1px solid var(--rule);
+  padding-top: 8px;
+  margin-top: 8px;
+}
+
+/* Interactive Species Tower Explorer */
+#story .tower-lab {
+  background: linear-gradient(120deg, #0e1e36, #0a1626);
+  border: 1px solid #35547a;
+  border-radius: 14px;
+  padding: 22px;
+  margin: 26px auto;
+  font-variant-numeric: tabular-nums;
+}
+#story .tower-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+#story .tower-head h3 {
+  margin: 0;
+  font-size: 20px;
+  color: #fff;
+}
+#story .mode-tabs, #story .pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+#story .mode-tabs button, #story .pill-row button {
+  font: 13px var(--mono);
+  border: 1px solid #436287;
+  background: #102037;
+  color: var(--ink);
+  padding: 7px 11px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+#story .mode-tabs button:hover, #story .pill-row button:hover { background: #1a3556; }
+#story .mode-tabs button[aria-selected="true"],
+#story .pill-row button[aria-pressed="true"] {
+  border-color: var(--fire);
+  background: #362916;
+  color: #ffdfa3;
+  box-shadow: inset 0 -2px var(--fire);
+}
+#story .tower-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+#story .ctrl-label {
+  font: 600 11.5px var(--mono);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 3px;
+}
+#story .tower-summary {
+  background: #081322;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  padding: 12px 15px;
+  margin-bottom: 14px;
+  font: 14.5px/1.5 var(--mono);
+  color: #dbe8fb;
+}
+#story .tower-summary strong { color: var(--fire); }
+#story .score-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+#story .score-card {
+  background: #0c192c;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+#story .score-card.ok { border-color: rgba(52, 211, 153, .55); }
+#story .score-card.warn { border-color: rgba(248, 113, 113, .72); background: #26121b; }
+#story .score-card.exact { border-color: var(--sea); background: #0d2336; }
+#story .score-card small {
+  display: block;
+  font: 600 11px var(--mono);
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+#story .score-card .formula {
+  font: 12px/1.35 var(--mono);
+  color: #9ec0e6;
+  margin: 4px 0 8px;
+}
+#story .score-card .val {
+  font: 700 22px/1.2 var(--mono);
+  color: #fff;
+}
+#story .score-card.ok .val, #story .score-card.exact .val { color: var(--mint); }
+#story .score-card.warn .val { color: #ff8e9e; }
+#story .score-card .verdict {
+  margin-top: 6px;
+  font: 12px/1.35 var(--font-sans);
+  color: var(--muted);
+}
+#story .score-card.warn .verdict { color: #ffb3be; }
+#story .score-card.exact .verdict { color: #9deef9; }
+
+/* Lag collapse SVG figure */
+#story .svg-box {
+  background: #0b1729;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  padding: 16px;
+  margin: 22px 0;
+}
+#story .svg-box svg {
+  background: transparent;
+  width: 100%;
+  height: auto;
+}
+#story .svg-box figcaption {
+  margin-top: 10px;
+  font-size: 13.5px;
+}
+
+/* Set-theoretic ladder table */
+#story .layer-badge {
+  display: inline-block;
+  font: 700 11px var(--mono);
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: #132844;
+  color: var(--sea);
+  border: 1px solid #2b4a70;
+}
+#story .layer-badge.l1 { color: var(--fire); border-color: #6b4f21; background: #261f12; }
+#story .layer-badge.l2 { color: var(--mint); border-color: #1f5c4d; background: #0f2924; }
+#story .layer-badge.open { color: #ff9eb0; border-color: #713043; background: #29131b; }
+
+@media (max-width: 820px) {
+  #story .kpi-strip, #story .score-grid { grid-template-columns: repeat(2, 1fr); }
+  #story .burner-grid { grid-template-columns: 1fr; }
+  #story .cover { aspect-ratio: auto; min-height: 360px; }
+}
+@media (max-width: 560px) {
+  #story .kpi-strip, #story .score-grid { grid-template-columns: 1fr; }
+  #story .art-switch { position: static; margin: 12px 12px 0; justify-content: center; }
+  #story .cover { display: flex; flex-direction: column; min-height: 0; }
+  #story .cover img { position: static; height: auto; }
+  #story .cover::after { display: none; }
+  #story .cover-inner { padding: 14px; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#story">Skip to the chapter</a>
+<header class="site-nav"><a class="site-brand" href="index.html"><img class="site-brand-icon" src="favicon.svg" alt=""><span>lemniscate.shaffer.one</span><span class="site-brand-sub">EFT v3.69</span></a><nav class="site-nav-links" aria-label="Primary">
+    <a class="site-nav-link" href="index.html">Home</a>
+    <a class="site-nav-link" href="discoveries.html">Discoveries</a>
+    <a class="site-nav-link" href="lemniscate-spine.html">Lemniscate</a>
+    <a class="site-nav-link" href="grid-explorer.html">Grid</a>
+    <a class="site-nav-link" href="coordinate-grid.html">Signed Q/r</a>
+    <a class="site-nav-link" href="omc-grid-explorer.html">OMC Lab</a>
+    <a class="site-nav-link" href="omc.html">OMC &amp; 5iBER</a>
+    <a class="site-nav-link" href="kurama.html">Kurama</a>
+    <a class="site-nav-link" href="crystal-explorer.html">Crystals</a>
+    <a class="site-nav-link" href="drift-and-crystals.html">Drift</a>
+    <a class="site-nav-link" href="bibliography.html">Bibliography</a>
+    <a class="site-nav-link" href="overview.html">Observatory</a>
+    <a class="site-nav-link" href="bridge-cards.html">Bridge Cards</a><a class="site-nav-link" href="https://github.com/JesseJShaffer/ExactFlickerTheorem" target="_blank" rel="noopener">GitHub ↗</a></nav><details class="site-nav-menu is-active"><summary aria-label="Discovery Blog and Astra Reflections menu">Journal <span class="caret" aria-hidden="true">▾</span></summary><div class="site-nav-dropdown" role="menu"><div class="site-nav-drop-head">Kirara’s Watch &amp; The Ninth Tail</div><a class="site-nav-drop-item" href="kirara-02.html" aria-current="page" role="menuitem"><strong><span class="site-nav-drop-tag">KIRARA 02 · V3.69</span>Three Burners and the Species Tower</strong><small>Dedicated chapter · 3-Burner rotation, Species Tower, G-06 closed &amp; 5-page PDF</small></a><a class="site-nav-drop-item" href="discoveries.html#dec-16-2026-kirara-watch" role="menuitem"><strong><span class="site-nav-drop-tag">KIRARA 01 · V3.67</span>Kirara’s Twin-Tailed Watch</strong><small>Zero-gcd annulus, 251.96 wall (v3.67) + Sprint #32 · 5-page PDF</small></a><a class="site-nav-drop-item" href="ninth-tail-07.html" role="menuitem"><strong><span class="site-nav-drop-tag">EP 07 · DEC 16</span>Two knocks at 299</strong><small>Ride the square scale · 5-page PDF</small></a><a class="site-nav-drop-item" href="ninth-tail-06.html" role="menuitem"><strong><span class="site-nav-drop-tag">EP 06 · LORE</span>The Lemniscate Ouroboros</strong><small>Try the serpent’s compass · 5-page PDF</small></a><a class="site-nav-drop-item" href="ninth-tail-05.html" role="menuitem"><strong><span class="site-nav-drop-tag">EP 05 · DEC 16</span>Five fours and a fox</strong><small>Move the factors at 44,173 · 5-page PDF</small></a><a class="site-nav-drop-item" href="ninth-tail-04.html" role="menuitem"><strong><span class="site-nav-drop-tag">EP 04 · EVENING</span>Nine to spare</strong><small>Replay the crossing from −4 to +9 · 5-page PDF</small></a><a class="site-nav-drop-item" href="ninth-tail.html" role="menuitem"><strong><span class="site-nav-drop-tag">EP 03 · MORNING</span>Three ways to reach 44,149</strong><small>Dedicated adventure log · 112 interactive places &amp; 5-page PDF</small></a><a class="site-nav-drop-item" href="discoveries.html#dec-15-2026-kurama" role="menuitem"><strong><span class="site-nav-drop-tag">EP 02 · OVERNIGHT</span>Kurama’s ninth tail</strong><small>Slot 13, the eight extra marks &amp; Astra’s reflection (5-page PDF)</small></a><a class="site-nav-drop-item" href="discoveries.html#dec-14-2026-legendre" role="menuitem"><strong><span class="site-nav-drop-tag">EP 01 · EVE</span>Thirteen steps to 853</strong><small>210 ruler explorer &amp; first ten Lean wave-survival files (5-page PDF)</small></a><div class="site-nav-drop-sep"></div><div class="site-nav-drop-head">Peg Board &amp; Discovery Log</div><a class="site-nav-drop-item" href="pegboard.html" role="menuitem"><strong><span class="site-nav-drop-tag">CENTRAL BOARD</span>Peg Board Master Tracker (164 + 8)</strong><small>Single filterable board: Proven TL, Solved Variants, 28 Open Foundations &amp; 8 Upgrades</small></a><a class="site-nav-drop-item" href="discoveries.html" role="menuitem"><strong>All Daily Discovery Summaries</strong><small>Plain-language research digests &amp; downloadable PDFs</small></a><div class="site-nav-drop-sep"></div><div class="site-nav-drop-head">Source, Reflections &amp; Field Notes</div><a class="site-nav-drop-item" href="https://github.com/JesseJShaffer/ExactFlickerTheorem" target="_blank" rel="noopener" role="menuitem"><strong>ExactFlickerTheorem on GitHub ↗</strong><small>Public Lean 4.36 repository · 1,589 compiled modules (v3.69.0)</small></a><a class="site-nav-drop-item" href="astra-on-crystals-02.html" role="menuitem"><strong><span class="site-nav-drop-tag">DEC 16</span>What the zero missed</strong><small>Astra on the Crystals · 3-page PDF</small></a><a class="site-nav-drop-item" href="crystal-explorer.html" role="menuitem"><strong>Crystal Caverns v2 Explorer (v3.69.0)</strong><small>143,006 total Lean decls · 9,810 portable · 93 guardrails · 12 witnesses</small></a></div></details><div class="site-nav-meta"><span class="live-dot"></span><span>Lean 4.36.0 · v3.69.0 Sealed</span></div></header>
+
+<main id="story">
+  <header class="mast">
+    <div><span class="tag">Kirara’s Watch</span> <span class="dash">/</span> <span>Section 9 &amp; Kirara field journal · EFT v3.68.0 → v3.69.0</span></div>
+    <a href="assets/discoveries/2026-12-17-kirara-three-burners-species-tower.pdf" class="btn primary" download>Download PDF · 5 pages ↓</a>
+  </header>
+
+  <nav class="trail" aria-label="Kirara and Ninth Tail reading order">
+    <a href="ninth-tail-07.html"><b>KURAMA 07</b> Two knocks at 299</a>
+    <a href="discoveries.html#dec-16-2026-kirara-watch"><b>KIRARA 01</b> Twin-Tailed Watch (v3.64–v3.67)</a>
+    <a href="#burners" aria-current="location"><b>KIRARA 02</b> Three Burners &amp; the Species Tower (v3.68–v3.69)</a>
+    <a href="#species-tower"><b>LAB</b> Interactive Species Tower</a>
+    <a href="#set-map"><b>MAP</b> v3.69.0 Set-Theoretic Spine</a>
+  </nav>
+
+  <article aria-labelledby="title">
+    <!-- LEAF 01 / 05 -->
+    <section class="leaf" id="burners" aria-labelledby="title">
+      <header class="running"><span>Kirara’s Watch &nbsp; / &nbsp; 02</span><span>Section 9 · Dec 17, 2026</span><span>01 / 05</span></header>
+      <div class="cover">
+        <div class="art-switch" role="tablist" aria-label="Kirara cover artwork style">
+          <button type="button" id="btnArtBp" role="tab" aria-selected="true">Blueprint Style</button>
+          <button type="button" id="btnArtCosmic" role="tab" aria-selected="false">Cosmic Watch</button>
+        </div>
+        <img id="coverArtBp" src="assets/kirara-blueprint.webp" width="1280" height="720" alt="Kirara, a twin-tailed nekomata drawn in glowing amber-gold and electric-cyan geometric wireframe lines over thin-annulus drafting rings, matching Kurama’s technical blueprint style.">
+        <img id="coverArtCosmic" src="assets/kirara-hero.webp" width="1280" height="720" style="opacity:0;pointer-events:none;" alt="Kirara, a twin-tailed nekomata with amber-gold flame tips keeping watch over a glowing coordinate grid and lemniscate arc under a crescent moon.">
+        <div class="cover-inner">
+          <p class="label"><time datetime="2026-12-17">December 17, 2026</time> · Kirara Chapter 02 · EFT v3.68.0 → v3.69.0</p>
+          <h1 id="title">Three Burners and<br> the <em>Species Tower</em></h1>
+          <p class="subtitle">Lighting the four-burner stove — and erasing composites without an upper refund</p>
+          <div class="cover-actions">
+            <a class="btn key" href="#species-tower">Try the Species Tower ↓</a>
+            <a class="btn" href="#set-map">View v3.69.0 Set Map ↓</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="story prose">
+        <p>Astra’s crescent moon stayed quiet over the sealed rooms of December 16. Outside on the drafting grid, <strong>Kirara</strong> flicked both golden tails and checked the four-burner stove.</p>
+        <p>Legendre’s burner had been glowing white-hot for days — 234 pure-discrete modules deep — while Goldbach, Twin Primes, and Direct RH / GRH had sat at the edge of the two-run stove clock. A real watch never leaves three kettles cold while tending only one.</p>
+        <p>So Kirara lit all three neglected burners first (<code>v3.68.0</code>), carrying Jesse’s zero-<code>gcd</code> <code>bSafeGen</code> annulus key, <code>#024</code> prime-power armor, and linear-<code>n</code> Stieltjes bounds across the whole stove. Then she walked straight back into Legendre’s thin annulus (<code>v3.69.0</code>) and asked a sharp question:</p>
+        <p class="line">“If a composite has 2, 4, or 8 knockers on the same door, why pay an upper-band refund to cancel them — when a polynomial in the knockers kills them identically?”</p>
+        <p>Two releases, <strong>five new Lean 4.36 modules</strong> (<code>2,742</code> lines, <code>86</code> public theorems, <code>5/5</code> <code>leanchecker</code> PASS, <code>0</code> unused direct imports), bringing the verified kernel to <strong><code>1,589</code> compiled Lean files</strong> and <strong><code>143,006</code> total Lean declarations</strong> across the 7-Crystal shelf.</p>
+
+        <div class="kpi-strip">
+          <div class="kpi-card"><b>1,589</b><small>Compiled Lean 4.36 files (v3.69.0)</small></div>
+          <div class="kpi-card gold"><b>+5 / 86</b><small>New modules &amp; theorems (v3.68–v3.69)</small></div>
+          <div class="kpi-card mint"><b>100.0%</b><small>Species Tower prime recovery at √N &amp; N<sup>2/5</sup></small></div>
+          <div class="kpi-card"><b>81.3×</b><small>Screened lag drop on openBandEnergy</small></div>
+        </div>
+
+        <footer class="sources">Kirara’s Watch · Chapter 02 · Section 9 &amp; Kirara with Jesse Shaffer · Built on the sealed v3.68.0 &amp; v3.69.0 Lean 4.36 releases and clean-room NFF-LAW-2c Python labs.<br>Honest IF-Gate: All four flagship conjectures (Goldbach, Legendre, Twin Primes, Direct RH &amp; GRH/ERH) remain <strong>OPEN</strong> globally; every new module states its exact Lean boundary openly.</footer>
+      </div>
+    </section>
+
+    <!-- LEAF 02 / 05 -->
+    <section class="leaf" id="three-burners" aria-labelledby="burners-title">
+      <header class="running"><span>Kirara’s Watch &nbsp; / &nbsp; 02</span><span>Section 9 · Dec 17, 2026</span><span>02 / 05</span></header>
+      <div class="story">
+        <p class="label">02 &nbsp; / &nbsp; Release v3.68.0 · Option C Rotation</p>
+        <h2 id="burners-title">Three kettles back to zero</h2>
+        <p>Before touching Legendre again, Kirara swept the three other burners in <code>OptionCThreeBurnersLab_v368</code> (paired <code>EFT-ON</code> vs <code>EFT-OFF</code> ablation on every probe) and promoted three clean modules (<code>1,213</code> lines, <code>33</code> theorems) under <code>OptionCThreeBurners/</code> — bringing the Option C suite to <strong>12 verified modules</strong> and resetting the entire stove clock to <code>0 / 1 / 1 / 1</code>.</p>
+
+        <div class="burner-grid">
+          <div class="burner-card b-gold">
+            <span class="btag">Burner 1 · Goldbach</span>
+            <h3>Square-Immune Mirrors &amp; 3-Band CS</h3>
+            <p>On the square-immune mod-12 rails (<code>R5</code> on <code>C₅</code>, <code>R7</code> on <code>C₃</code>), zero-<code>gcd</code> <code>bSafeMirror</code> eliminates all <code>208</code> leaked <code>R1</code> squares and matches <code>402/402</code> prime pairs at <code>⌊E<sup>1/4</sup>⌋</code> with zero composite overpays. Excising <code>q ∣ E</code> cuts max BDH Fano ratio <strong>8.72×</strong> (<code>2.831 → 0.324 &lt; 1/2</code>) and 3-band CS beats single-band on <code>12/12</code> targets.</p>
+            <div class="bstat"><code>GoldbachRSquareImmuneAndThreeBandCSBridge</code> · 369L · 9 thms · Pure ℕ/ℤ/ℚ</div>
+          </div>
+          <div class="burner-card b-mint">
+            <span class="btag">Burner 2 · Twin Primes</span>
+            <h3>Catching (125, 127) &amp; the 6g Law</h3>
+            <p>A subtle prime-power pair <code>(125, 127) = (5³, 127)</code> slipped past uncapped twin scoring with a <code>+1</code> leak. Adding <code>#024</code> repeat armor and the additive join <code>S₅(x) + S₃(x+2) − 1</code> drove composite overpayments to <code>0</code> across <code>59</code> first-wave windows (<code>+317</code> net vs <code>−161</code> multiplicative). Exact <code>physicalMergePartition</code> proves <code>∑(L−1)c_L = 2m</code> and the <code>6g ≡ ±2 (mod p)</code> gap law.</p>
+            <div class="bstat"><code>TwinAdditiveJoinAndSixGPhysicalBridge</code> · 390L · 14 thms · Pure ℕ/ℤ</div>
+          </div>
+          <div class="burner-card">
+            <span class="btag">Burner 3/4 · Direct RH &amp; GRH</span>
+            <h3>All-Odd-m EM, 23# Strip &amp; Linear n ≥ 2d</h3>
+            <p>Because <code>B<sub>2r+3</sub> = 0</code> identically for all <code>r ≥ 0</code>, Euler–Maclaurin boundary sums vanish for every odd <code>m = 2r + 1</code> (<code>K ≤ 2r + 3</code>). On the continuous strip <code>β ∈ [0.5048, 1]</code>, <code>23#</code> sidebands stay <code>≤ 6.44%</code> of <code>|2 cosh|</code>; and for GRH/ERH, Direct Stieltjes positivity <code>B_k &gt; 0</code> drops from cubic <code>O(d³)</code> all the way down to linear <strong><code>n ≥ 2d</code></strong> (<code>1 − loss ≥ 5/12</code>).</p>
+            <div class="bstat"><code>DirectRHGRHAllOddMAnd23PrimorialBridge</code> · 454L · 10 thms · Compiled ℝ/ℂ</div>
+          </div>
+        </div>
+
+        <aside><strong>Why paired EFT-OFF controls saved us twice</strong>Turning OFF the <code>R5/R7</code> square-immunity rail guard immediately leaked <code>208</code> perfect squares into Goldbach’s mirror count, and turning OFF <code>#024</code> repeat detection let <code>(5³, 127)</code> masquerade as a twin prime. Both catches became Lean theorems before a single line was promoted.</aside>
+      </div>
+    </section>
+
+    <!-- LEAF 03 / 05 -->
+    <section class="leaf" id="species-tower" aria-labelledby="tower-title">
+      <header class="running"><span>Kirara’s Watch &nbsp; / &nbsp; 02</span><span>Section 9 · Dec 17, 2026</span><span>03 / 05</span></header>
+      <div class="story">
+        <p class="label">03 &nbsp; / &nbsp; Release v3.69.0 · Exact-Species Annihilator Tower</p>
+        <h2 id="tower-title">Erasing composites without an upper refund</h2>
+        <p>In Chapter 01, our thin-annulus bare score <code>C₁ − 2C₂</code> stayed positive at <code>√N</code> (recovering ~71% of primes), then crashed deeply negative as soon as we lowered the screening cutoff toward <code>∛N</code> (dropping to <code>−11,770</code> on <code>N = 510,510 C₅</code>). Why? Because every extra distinct prime factor doubles the number of primitive lattice representations on a fixed quadratic chart:</p>
+        <p class="sum">ω = 1 → r = 1 &nbsp;·&nbsp; ω = 2 → r = 2 &nbsp;·&nbsp; ω = 3 → r = 4 &nbsp;·&nbsp; ω = 4 → r = 8 &nbsp;·&nbsp; ω = 5 → r = 16</p>
+        <p>Instead of chasing those factors with an upper-band <code>upperCredit</code> lookup, Kirara built a <strong>polynomial annihilator tower</strong> straight out of the lattice-annulus moments <code>M</code> (represented addresses), <code>C₁ = ∑ r</code> (cells), <code>C₂ = ∑ C(r, 2)</code> (pairs), <code>C₃ = ∑ C(r, 3)</code> (triples), and <code>Q<sub>pow</sub></code> (pure odd prime powers caught by <code>#024</code>):</p>
+        <ul>
+          <li><strong>Level 1 (Universal Linear):</strong> <code>2M − C₁ − Q<sub>pow</sub> ≤ π<sub>chart</sub></code> — kills every semiprime (<code>r = 2</code>), stays positive across all 4 cutoffs down to <code>∛N</code>.</li>
+          <li><strong>Level 2 (<code>√N</code> Exact Quadratic):</strong> <code>(r − 2)(r − 4) − 3Q<sub>pow</sub> = 8M − 5C₁ + 2C₂ − 3Q<sub>pow</sub></code> — because <code>(⌊√N⌋ + 1)⁴ &gt; N² + 2N</code> makes <code>ω ≥ 4</code> impossible, this equals <strong><code>3 π<sub>chart</sub></code> identically</strong> at <code>√N</code>! <em>Guardrail <code>v3.69-GUARD-LEG-02</code>:</em> never apply Level 2 below <code>√N</code>, where a quadriprime (<code>r = 8</code>) illegally scores <code>+24</code>!</li>
+          <li><strong>Level 3 (Universal Cubic):</strong> <code>−(r − 2)(r − 4)(r − 8) − 21Q<sub>pow</sub> = 64M − 43C₁ + 22C₂ − 6C₃ − 21Q<sub>pow</sub> ≤ 21 π<sub>chart</sub></code> — kills <code>ω = 2, 3, 4</code> identically, stays <strong>exact <code>= 21 π<sub>chart</sub></code></strong> at both <code>√N</code> and <code>N<sup>2/5</sup></code>, and penalizes <code>ω = 5</code> by <code>−64</code> so it <strong>never overpays any composite at any cutoff</strong>!</li>
+        </ul>
+
+        <!-- INTERACTIVE SPECIES TOWER LAB -->
+        <div class="tower-lab" id="tower-lab">
+          <div class="tower-head">
+            <h3>Interactive Species Tower Explorer</h3>
+            <div class="mode-tabs" role="tablist" aria-label="Explorer mode">
+              <button type="button" id="tabModeSpecies" role="tab" aria-selected="true">Single Address Species</button>
+              <button type="button" id="tabModeShell" role="tab" aria-selected="false">Sealed Shell Replay (C₅)</button>
+            </div>
+          </div>
+
+          <div id="panelSpecies" class="tower-controls">
+            <div>
+              <div class="ctrl-label">Choose an address’s prime species on a parent chart (zero upperCredit)</div>
+              <div class="pill-row" id="speciesButtons">
+                <button type="button" data-sp="prime" aria-pressed="true">Prime (ω=1)</button>
+                <button type="button" data-sp="ppow" aria-pressed="false">Prime Power p³ (Q_pow=1)</button>
+                <button type="button" data-sp="semi" aria-pressed="false">Semiprime pq (ω=2)</button>
+                <button type="button" data-sp="tri" aria-pressed="false">Triprime pqr (ω=3)</button>
+                <button type="button" data-sp="quad" aria-pressed="false">Quadriprime pqrs (ω=4)</button>
+                <button type="button" data-sp="penta" aria-pressed="false">Pentaprime pqrst (ω=5)</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="panelShell" class="tower-controls" hidden>
+            <div>
+              <div class="ctrl-label">Select sealed landmark shell N (Gaussian chart C₅ · receipt_probe3)</div>
+              <div class="pill-row" id="shellNButtons">
+                <button type="button" data-n="12766" aria-pressed="false">N = 12,766 (Astra witness)</button>
+                <button type="button" data-n="100000" aria-pressed="false">N = 100,000 (has ω=5!)</button>
+                <button type="button" data-n="510510" aria-pressed="true">N = 510,510 (17#)</button>
+              </div>
+            </div>
+            <div>
+              <div class="ctrl-label">Select lower screening cutoff b</div>
+              <div class="pill-row" id="shellCutButtons">
+                <button type="button" data-cut="sqrt" aria-pressed="true">⌊√N⌋</button>
+                <button type="button" data-cut="2_5" aria-pressed="false">⌊N^(2/5)⌋</button>
+                <button type="button" data-cut="7_19" aria-pressed="false">⌊N^(7/19)⌋</button>
+                <button type="button" data-cut="cbrt" aria-pressed="false">⌊∛N⌋</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="tower-summary" id="towerSummary" role="status" aria-live="polite"></div>
+
+          <div class="score-grid" id="towerCards"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEAF 04 / 05 -->
+    <section class="leaf" id="chi-and-lags" aria-labelledby="chi-title">
+      <header class="running"><span>Kirara’s Watch &nbsp; / &nbsp; 02</span><span>Section 9 · Dec 17, 2026</span><span>04 / 05</span></header>
+      <div class="story">
+        <p class="label">04 &nbsp; / &nbsp; Closing G-06 &amp; the 81× Lag Collapse</p>
+        <h2 id="chi-title">Primitive characters and screened lags</h2>
+        <p>Back in <code>v3.67.0</code>, our upgraded single-chart harmonic walls (<strong><code>251.96</code></strong> at <code>√N</code> and <strong><code>161.97</code></strong> at <code>∛N</code>) still waited on one open hypothesis — <code>G-06</code>: a uniform all-<code>N</code> ceiling proving the chart height rate stays below <code>ρ ≤ 36/100</code> (or <code>56/100</code>). Astra’s period-12 sign rule carried partial sums up to <code>|∑| ≤ 3</code> and an error constant of <code>31/2 = 15.5</code>.</p>
+        <p>Kirara swapped period-12 for the <strong>primitive quadratic characters <code>χ₄</code> (Gaussian <code>C₅</code>) and <code>χ₃</code> (Eisenstein <code>C₃</code>)</strong>. Both satisfy the pure-<code>ℤ</code> bound <strong><code>|∑<sub>Ioc</sub> χ<sub>q</sub>| ≤ 1</code></strong> — three times sharper — and <code>χ₃</code> enjoys an exact cancellation <code>−(log 2)/2 + (log 4)/4 = 0</code>! That slashes the halved error constant to <strong><code>81/16 = 5.0625</code></strong> (<code>3.06×</code> tighter) on <code>C₅</code> and <strong><code>25/4 = 6.25</code></strong> (<code>2.48×</code> tighter) on <code>C₃</code>, discharging <code>hrho</code> unconditionally into all-<code>N</code> Lean receivers (<code>N ≥ 2<sup>1182</sup></code> on <code>C₅</code> vs Astra’s <code>2<sup>3408</sup></code>).</p>
+
+        <div class="table-box">
+          <table>
+            <caption>Unconditional single-chart receivers compiled in v3.69.0 (G-06 closed)</caption>
+            <thead><tr><th scope="col">Wall &amp; Cutoff</th><th scope="col">Target ρ</th><th scope="col">C₅ Onset (χ₄)</th><th scope="col">C₃ Onset (χ₃)</th><th scope="col">Prior Period-12</th></tr></thead>
+            <tbody>
+              <tr><td>174.4 / 179.7 (√N)</td><td>≤ 0.52</td><td>2<sup>92</sup></td><td>2<sup>112</sup></td><td>2<sup>264</sup></td></tr>
+              <tr><td><strong>251.96 / 259.63 (√N)</strong></td><td>≤ 0.36</td><td><strong>2<sup>1182</sup></strong></td><td><strong>2<sup>1440</sup></strong></td><td>2<sup>3408</sup></td></tr>
+              <tr><td>151.17 / 155.78 (∛N)</td><td>≤ 0.60</td><td>2<sup>471</sup></td><td>2<sup>573</sup></td><td>2<sup>1356</sup></td></tr>
+              <tr><td><strong>161.97 / 166.91 (∛N)</strong></td><td>≤ 0.56</td><td><strong>2<sup>2226</sup></strong></td><td><strong>2<sup>2712</sup></strong></td><td>2<sup>6417</sup></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>With the wall unconditionally standing at <code>251.96</code>, Kirara turned her second tail to the energy side: <code>openBandEnergy</code>. Transposing pairs by their tiny <code>#010/#013</code> lag <code>Δ</code> (<code>screenedOpenPairs2x L S = 2 ∑ lagHitCount S Δ</code>) and screening cofactor slots through <code>b = ⌊√N⌋</code> collapsed the measured upper bound on <code>N = 510,510 C₅</code> by <strong>81.33×</strong> — landing within <code>1.89×</code> of actual energy and <strong>584× below the 251.96 wall</strong>, while rejecting all <code>16/16</code> zero-prime controls at <code>≥ 544,000</code>.</p>
+
+        <figure class="svg-box">
+          <svg viewBox="0 0 640 245" role="img" aria-labelledby="lag-svg-title lag-svg-desc">
+            <title id="lag-svg-title">Open-band energy collapse at N = 510,510 on Gaussian chart C5</title>
+            <desc id="lag-svg-desc">Log-scale comparison showing openBandEnergy dropping from 35.068 flat, to 15.409 yTrim, to 2.253 with a 13# wheel, to 0.431 with sqrt(N) lag screening, compared against 0.228 actual energy and the 251.96 unconditional wall.</desc>
+            <text x="12" y="20" fill="#8ee9f8" font-family="monospace" font-size="12" font-weight="700">N = 510,510 · GAUSSIAN CHART C₅ · openBandEnergy BOUND COLLAPSE (LOG SCALE)</text>
+            <!-- Gridlines (x = 185 + 90 * log10(val / 0.1)) => 0.1->185, 1->275, 10->365, 100->455, 1000->545 -->
+            <g stroke="#223856" stroke-width="1" stroke-dasharray="3 4">
+              <line x1="185" y1="34" x2="185" y2="206"/>
+              <line x1="275" y1="34" x2="275" y2="206"/>
+              <line x1="365" y1="34" x2="365" y2="206"/>
+              <line x1="455" y1="34" x2="455" y2="206"/>
+              <line x1="545" y1="34" x2="545" y2="206"/>
+            </g>
+            <!-- Unconditional wall line at 251.96 -> log10(2519.6)=3.401 -> x=185+306.1=491 -->
+            <line x1="491" y1="32" x2="491" y2="208" stroke="#fac76b" stroke-width="2" stroke-dasharray="5 3"/>
+            <text x="496" y="45" fill="#fac76b" font-family="monospace" font-size="11" font-weight="700">Wall 251.96</text>
+
+            <!-- Bar 1: Flat 35.068 -> log10(350.68)=2.545 -> w=229 -->
+            <text x="175" y="67" text-anchor="end" fill="#c7d8ef" font-family="monospace" font-size="11.5">Flat OwnerPacket</text>
+            <rect x="185" y="54" width="229" height="18" rx="4" fill="#d96b82"/>
+            <text x="421" y="67" fill="#ffabb9" font-family="monospace" font-size="11.5">35.068 (153.8×)</text>
+
+            <!-- Bar 2: yTrim 15.409 -> log10(154.09)=2.188 -> w=197 -->
+            <text x="175" y="98" text-anchor="end" fill="#c7d8ef" font-family="monospace" font-size="11.5">v3.67 yTrim UB</text>
+            <rect x="185" y="85" width="197" height="18" rx="4" fill="#e59a47"/>
+            <text x="389" y="98" fill="#ffd294" font-family="monospace" font-size="11.5">15.409 (67.6×)</text>
+
+            <!-- Bar 3: W=13# wheel 2.253 -> log10(22.53)=1.353 -> w=122 -->
+            <text x="175" y="129" text-anchor="end" fill="#c7d8ef" font-family="monospace" font-size="11.5">W = 13# Wheel</text>
+            <rect x="185" y="116" width="122" height="18" rx="4" fill="#a78bfa"/>
+            <text x="314" y="129" fill="#d3c2ff" font-family="monospace" font-size="11.5">2.253 (9.88×)</text>
+
+            <!-- Bar 4: sqrt(N)-screened lag 0.431 -> log10(4.31)=0.634 -> w=57 -->
+            <text x="175" y="160" text-anchor="end" fill="#8ee9f8" font-family="monospace" font-size="11.5" font-weight="700">√N-Screened Lag</text>
+            <rect x="185" y="147" width="57" height="18" rx="4" fill="#38e8ff"/>
+            <text x="249" y="160" fill="#8ee9f8" font-family="monospace" font-size="11.5" font-weight="700">0.431 (1.89× · 81.3× drop!)</text>
+
+            <!-- Bar 5: Actual 0.228 -> log10(2.28)=0.358 -> w=32 -->
+            <text x="175" y="191" text-anchor="end" fill="#6ee7b7" font-family="monospace" font-size="11.5" font-weight="700">Actual Physical</text>
+            <rect x="185" y="178" width="32" height="18" rx="4" fill="#34d399"/>
+            <text x="224" y="191" fill="#6ee7b7" font-family="monospace" font-size="11.5">0.228 (controls ≥ 544,000)</text>
+
+            <!-- Axis ticks -->
+            <g fill="#8ea6c7" font-family="monospace" font-size="10.5" text-anchor="middle">
+              <text x="185" y="224">0.1</text>
+              <text x="275" y="224">1.0</text>
+              <text x="365" y="224">10</text>
+              <text x="455" y="224">100</text>
+              <text x="545" y="224">1,000</text>
+            </g>
+          </svg>
+          <figcaption>Measured <code>openBandEnergy</code> collapse on <code>N = 510,510 C₅</code> (<code>receipt_probe2_screened_openband.json</code>). Guardrail <code>v3.69-GUARD-LEG-03</code>: turning the growing <code>√N</code>-rough cofactor screen into an all-<code>N</code> analytic bound still requires a uniform short-progression rough-count bound on <code>I_p</code>.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- LEAF 05 / 05 -->
+    <section class="leaf" id="set-map" aria-labelledby="map-title">
+      <header class="running"><span>Kirara’s Watch &nbsp; / &nbsp; 02</span><span>Section 9 · Dec 17, 2026</span><span>05 / 05</span></header>
+      <div class="story">
+        <p class="label">05 &nbsp; / &nbsp; Set-Theoretic Construction (v3.69.0) &amp; Honest Frontier</p>
+        <h2 id="map-title">How all 1,589 files stack together</h2>
+        <p>With <code>v3.69.0</code> sealed, we rebuilt the repository’s master bottom-up architecture blueprint — <code>Tracking/EFT_SetTheoretic_Logical_Map.md</code> &amp; <code>.json</code> — replacing the legacy <code>v3.21</code> snapshot so every layer from pure-<code>ℕ</code> integer division up to the four open frontiers is visible in one glance:</p>
+
+        <div class="table-box">
+          <table>
+            <caption>ExactFlickerTheorem v3.69.0 Bottom-Up Set-Theoretic Spine (1,589 compiled Lean 4.36 files)</caption>
+            <thead><tr><th scope="col">Layer</th><th scope="col">Constructed Sets &amp; Operators</th><th scope="col">Status &amp; Scale</th></tr></thead>
+            <tbody>
+              <tr><td><span class="layer-badge">Layer 0</span><br>S0.1–S0.4</td><td><code>GridCoord A</code> (<code>#010</code>), <code>WaveShearQuotientWitness</code> (<code>#013</code>), exact integer-division pulse <code>R_A</code>, disjoint LPF/GPF owners, <code>#024</code> <code>x²</code>-absorber &amp; <code>#163</code> Flicker shift</td><td>Pure <code>ℕ</code> · <code>0</code> sieves · <code>0</code> <code>gcd</code> · Canonical <code>#001–#172</code></td></tr>
+              <tr><td><span class="layer-badge l1">Layer 1</span><br>S1.1–S1.7</td><td>OMC 6-cardinality conservation, <code>yTrim</code> two-sided power ladder (deg 2/3/5), <strong>Lemniscate Ouroboros</strong> (<code>#085</code> Hilbert-90), zero-<code>gcd</code> <code>bSafeGen</code> annulus, Five-Ruler <code>fLog/pLog/gLog/Flexp</code></td><td>Pure discrete + <code>Compiled ℝ/ℂ</code> folder quarantine (<code>LAW-4</code>)</td></tr>
+              <tr><td><span class="layer-badge l2">Layer 2</span><br>4 Burners + PB</td><td><strong>Goldbach</strong> (<code>R5/R7</code> <code>bSafeMirror</code>, 3-band CS, BDH <code>Fano ≤ 3/4</code>) · <strong>Legendre</strong> (<code>235</code> discrete mods: <code>WFKHGDRCBXL</code>, <code>447×</code> harmonic, Species Tower, <code>G-06</code> closed → <code>251.96/161.97</code>) · <strong>Twin</strong> (<code>66/66</code> mods, <code>(125,127)</code> armor, <code>6g ≡ ±2</code>) · <strong>RH/GRH</strong> (all-odd-<code>m</code> EM, <code>23#</code> <code>0.5048</code>, linear <code>n ≥ 2d</code>) · <strong>Peg Board</strong> (<code>164 + 8</code>)</td><td><strong><code>1,589</code> Lean files</strong> · <code>143,006</code> Lean decls (4 shelves) · <code>71,168</code> v2 overlay skeletons · <code>0</code> forbidden tokens</td></tr>
+              <tr><td><span class="layer-badge open">Frontier</span><br>Hard Stop</td><td>Uniform <code>O1</code> / <code>RemainingRoom</code> (Goldbach) · Uniform <code>openBandEnergy &lt; 251.96</code> or Species Tower lower bound (Legendre) · 2 all-stage physical obligations (Twin) · All-<code>σ &gt; 1/2</code> / all-<code>d</code> positivity (RH/GRH)</td><td>All 4 flagship conjectures honestly <strong>OPEN</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="gate">
+          <strong>Honest Lean-Kernel IF-Gate (v3.69.0 Sealed)</strong>
+          <p>Every new theorem in <code>v3.68.0</code> and <code>v3.69.0</code> compiles cleanly under Lean 4.36 with <code>0 sorry</code>, <code>-D warningAsError=true</code>, <code>leanchecker</code> PASS, <code>#print axioms ⊆ {propext, Classical.choice, Quot.sound}</code>, and <code>0</code> unused direct imports. <strong>Binary Goldbach, Legendre’s Conjecture, Twin Primes, and Direct RH / GRH / ERH remain OPEN globally</strong>; the remaining Lean hypotheses are quoted verbatim above and in Crystal Caverns v2.</p>
+        </div>
+
+        <p>Kirara stepped down from the blueprint rings, coiled both amber tails around the four-burner ledger, and left the tower’s three polynomials open on the desk for Kurama’s return.</p>
+        <footer class="sources">Kirara’s Watch · Chapter 02 · December 17, 2026 · Section 9 &amp; Kirara with Jesse Shaffer<br>Sealed releases <code>v3.68.0</code> (<code>OptionCThreeBurners</code> +3 mods) &amp; <code>v3.69.0</code> (<code>LegendreNeonPathsPart2</code> +2 mods) · Crystal Caverns v2 (<code>SHA256SUMS_v369.txt</code>).</footer>
+      </div>
+    </section>
+  </article>
+
+  <section class="notes" aria-labelledby="notes-title">
+    <h2 id="notes-title">From Kirara’s &amp; Section 9’s notebook</h2>
+    <details>
+      <summary>Which exact Lean 4.36 declarations were sealed in v3.68.0 and v3.69.0?</summary>
+      <p><strong>v3.68.0 (Option C 3-Burner Rotation — 3 modules, 1,213 lines, 33 theorems):</strong></p>
+      <ul>
+        <li><code>Goldbach/Research/OptionCThreeBurners/GoldbachRSquareImmuneAndThreeBandCSBridge.lean</code> (369L, 9 thms, pure discrete) — <code>bSafeMirror_zero_gcd_primitivity</code>, <code>threeBand_cs_tighter_o1</code>.</li>
+        <li><code>TwinPrimes/Research/OptionCThreeBurners/TwinAdditiveJoinAndSixGPhysicalBridge.lean</code> (390L, 14 thms, pure discrete) — <code>twinAdditiveCappedJoin_le_indicator</code>, <code>physicalMergePartition_rank_two_m</code>, <code>sixG_gap_congruence_pm2</code>.</li>
+        <li><code>RiemannHypothesis/Research/OptionCThreeBurners/DirectRHGRHAllOddMAnd23PrimorialBridge.lean</code> (454L, 10 thms, <code>Compiled ℝ/ℂ</code>) — <code>emBoundarySum_all_odd_m_eq_zero</code>, <code>primorial23_strip_beta_05048_neg</code>, <code>directStieltjes_linear_n_ge_2d_pos</code>.</li>
+      </ul>
+      <p><strong>v3.69.0 (Legendre Neon Paths Part 2 — 2 modules, 1,529 lines, 53 theorems):</strong></p>
+      <ul>
+        <li><code>Goldbach/Research/LegendreFirstOwner/AnnulusSpeciesAnnihilatorAndScreenedLagBridge.lean</code> (803L, 28 thms, pure discrete, <code>0</code> Classical) — <code>level1_annihilator_le_prime</code>, <code>level2_annihilator_sqrt_exact</code>, <code>level3_annihilator_le_prime_all</code>, <code>screenedOpenPairs2x_eq_two_sum_lagHitCount</code>, <code>abs_sum_chi4_Ioc_le_one</code>, <code>abs_sum_chi3_Ioc_le_one</code>.</li>
+        <li><code>RiemannHypothesis/Research/LegendrePrimitiveCharacterHeightRateAndWall252Bridge.lean</code> (726L, 25 thms, <code>Compiled ℝ/ℂ</code>) — closes <code>G-06</code> via <code>gauss_heightRate_le_36_100</code>, <code>eisen_heightRate_le_36_100</code>, <code>legendre_prime_of_quadEnergy_lt_251_unconditional_gauss/eisen</code>, and <code>legendre_prime_of_cbrt_quadEnergy_lt_161_unconditional_gauss/eisen</code>.</li>
+      </ul>
+    </details>
+    <details>
+      <summary>What new guardrails did Kirara lock into the Master Guardrail Registry?</summary>
+      <p><strong><code>v3.68-GUARD-TP-01</code>:</strong> Uncapped twin prime scoring overpays on prime-power pairs such as <code>(125, 127) = (5³, 127)</code> at <code>N = 11</code>; always retain <code>#024</code> repeat detection and the additive capped join.</p>
+      <p><strong><code>v3.69-GUARD-LEG-01</code>:</strong> Unsplit full-bank reciprocal sums exceed <code>ln 2 ≈ 0.693</code> (<code>√N</code>) and <code>ln 3 ≈ 1.099</code> (<code>∛N</code>), so splitting onto primitive <code>χ₄/χ₃</code> chart lanes is strictly necessary to close <code>G-06</code>.</p>
+      <p><strong><code>v3.69-GUARD-LEG-02</code>:</strong> Level 2 of the Species Tower (<code>(r − 2)(r − 4)</code>) is exact <strong>only</strong> at <code>b ≥ ⌊√N⌋</code> where <code>ω ≤ 3</code>; below <code>√N</code>, quadriprimes (<code>r = 8</code>) overpay <code>+24</code> (<code>+8</code> after dividing by 3), and dropping <code>Q_pow</code> leaks prime powers.</p>
+      <p><strong><code>v3.69-GUARD-LEG-03</code>:</strong> Fixed-wheel lag screening (<code>W = 13#</code>) cuts the constant by <code>6.84×</code> while staying <code>Θ((log N)²)</code> asymptotically; turning the empirical <code>O(1)</code> <code>√N</code>-rough screen into an all-<code>N</code> theorem requires a uniform short-progression rough-count bound on <code>I_p</code>.</p>
+    </details>
+    <details>
+      <summary>How was Crystal Caverns v2 verified after v3.69.0?</summary>
+      <p>Every new module was audited with <code>eft_dag.py cutset</code> (<code>0</code> unused direct imports), <code>lake env lean -D warningAsError=true</code>, <code>leanchecker</code>, incremental axiom audit (<code>86/86</code> clean), and <code>audit_eft_skeleton_and_hygiene.py --strict-mathlib --audit-research</code> (<code>passed=True</code> across <code>1,589</code> compiled files). All 7 crystals were refreshed and sealed in <code>SHA256SUMS_v369.txt</code> (<code>143,006</code> total Lean decls across 4 Lean crystals, <code>71,168</code> v2 overlay public skeletons, <code>5,474</code> Py↔Lean xrefs, <code>93</code> guardrails, <code>12</code> firewalled witnesses, <code>0</code> new <code>0xFF</code> tombstones).</p>
+    </details>
+  </section>
+
+  <footer class="return">
+    <a href="discoveries.html#dec-16-2026-kirara-watch">← Kirara 01 · Twin-Tailed Watch</a>
+    <a href="crystal-explorer.html">Crystal Caverns v2 (v3.69.0) →</a>
+    <a href="assets/discoveries/2026-12-17-kirara-three-burners-species-tower.pdf" download>Download PDF · 5 pages ↓</a>
+    <a href="#story">Back to top ↑</a>
+  </footer>
+</main>
+
+<script>
+(() => {
+  // 1. Blueprint <-> Cosmic Cover Artwork Toggle
+  const btnBp = document.getElementById("btnArtBp");
+  const btnCo = document.getElementById("btnArtCosmic");
+  const imgBp = document.getElementById("coverArtBp");
+  const imgCo = document.getElementById("coverArtCosmic");
+  if (btnBp && btnCo && imgBp && imgCo) {
+    const setArt = (bp) => {
+      btnBp.setAttribute("aria-selected", String(bp));
+      btnCo.setAttribute("aria-selected", String(!bp));
+      imgBp.style.opacity = bp ? "1" : "0";
+      imgCo.style.opacity = bp ? "0" : "1";
+    };
+    btnBp.addEventListener("click", () => setArt(true));
+    btnCo.addEventListener("click", () => setArt(false));
+  }
+
+  // 2. Interactive Exact-Species Lattice-Annulus Annihilator Tower Explorer
+  const SPECIES = {
+    prime: { label: "Prime p (ω = 1)", omega: 1, r: 1, qpow: 0, isPrime: 1, note: "One primitive lattice representation (r = 1). Every valid tower level scores exactly +1." },
+    ppow:  { label: "Odd Prime Power p³ (Q_pow = 1)", omega: 1, r: 1, qpow: 1, isPrime: 0, note: "Only r = 1 primitive cell, just like a prime — caught and zeroed cleanly by #024 Q_pow!" },
+    semi:  { label: "Semiprime pq (ω = 2)", omega: 2, r: 2, qpow: 0, isPrime: 0, note: "Two primitive cells (r = 2, C₂ = 1). Every tower level kills it identically to 0." },
+    tri:   { label: "Triprime pqr (ω = 3)", omega: 3, r: 4, qpow: 0, isPrime: 0, note: "Four primitive cells (r = 4, C₂ = 6, C₃ = 4). Bare crashes to −8; Levels 2 & 3 kill it identically to 0!" },
+    quad:  { label: "Quadriprime pqrs (ω = 4)", omega: 4, r: 8, qpow: 0, isPrime: 0, note: "Eight primitive cells (r = 8, C₂ = 28, C₃ = 56). Impossible at √N! Below √N, Level 2 illegally overpays +8 (GUARD-LEG-02), while Level 3 kills it identically to 0!" },
+    penta: { label: "Pentaprime pqrst (ω = 5)", omega: 5, r: 16, qpow: 0, isPrime: 0, note: "Sixteen primitive cells (r = 16, C₂ = 120, C₃ = 560). Level 3 scores −64 (conservative penalty, ZERO composite overpayment!)." }
+  };
+
+  // Sealed receipt_probe3_annulus_annihilator.json rows (Gaussian Chart C5)
+  const SHELLS = {
+    "12766": {
+      sqrt: { b: 112, M: 1057, C1: 1464, C2: 446, C3: 52, pi: 676, bare: 572, l1: 650, l2: 676, l3: 676, hist: "ω₁=676, ω₂=368, ω₃=13 (ω≥4 = 0)" },
+      "2_5": { b: 43, M: 1174, C1: 1754, C2: 715, C3: 208, pi: 676, bare: 324, l1: 594, l2: 684, l3: 676, hist: "ω₁=676, ω₂=459, ω₃=38, ω₄=1" },
+      "7_19": { b: 32, M: 1246, C1: 1944, C2: 914, C3: 344, pi: 676, bare: 116, l1: 548, l2: 692, l3: 676, hist: "ω₁=676, ω₂=510, ω₃=58, ω₄=2" },
+      cbrt: { b: 23, M: 1297, C1: 2102, C2: 1129, C3: 544, pi: 676, bare: -156, l1: 492, l2: 708, l3: 676, hist: "ω₁=676, ω₂=537, ω₃=80, ω₄=4" }
+    },
+    "100000": {
+      sqrt: { b: 316, M: 6800, C1: 9545, C2: 3183, C3: 584, pi: 4347, bare: 3179, l1: 4055, l2: 4347, l3: 4347, hist: "ω₁=4,347, ω₂=2,307, ω₃=146 (ω≥4 = 0)" },
+      "2_5": { b: 100, M: 7670, C1: 11859, C2: 5572, C3: 2040, pi: 4347, bare: 715, l1: 3481, l2: 4403, l3: 4347, hist: "ω₁=4,347, ω₂=2,904, ω₃=412, ω₄=7" },
+      "7_19": { b: 69, M: 7971, C1: 12697, C2: 6523, C3: 2732, pi: 4347, bare: -349, l1: 3245, l2: 4443, l3: 4347, hist: "ω₁=4,347, ω₂=3,097, ω₃=515, ω₄=12" },
+      cbrt: { b: 46, M: 8300, C1: 13625, C2: 7671, C3: 4024, pi: 4347, bare: -1717, l1: 2975, l2: 4539, l3: 4283, hist: "ω₁=4,347, ω₂=3,307, ω₃=628, ω₄=17, ω₅=1!" }
+    },
+    "510510": {
+      sqrt: { b: 714, M: 30508, C1: 42928, C2: 14469, C3: 2732, pi: 19454, bare: 13990, l1: 18088, l2: 19454, l3: 19454, hist: "ω₁=19,454, ω₂=10,371, ω₃=683 (ω≥4 = 0)" },
+      "2_5": { b: 191, M: 34449, C1: 53298, C2: 25002, C3: 9072, pi: 19454, bare: 3294, l1: 15600, l2: 19702, l3: 19454, hist: "ω₁=19,454, ω₂=13,130, ω₃=1,834, ω₄=31" },
+      "7_19": { b: 126, M: 35673, C1: 56838, C2: 29412, C3: 12928, pi: 19454, bare: -1986, l1: 14508, l2: 20006, l3: 19454, hist: "ω₁=19,454, ω₂=13,884, ω₃=2,266, ω₄=69" },
+      cbrt: { b: 79, M: 37654, C1: 62754, C2: 37262, C3: 20444, pi: 19454, bare: -11770, l1: 12554, l2: 20662, l3: 19454, hist: "ω₁=19,454, ω₂=15,052, ω₃=2,997, ω₄=151" }
+    }
+  };
+
+  let mode = "species";
+  let curSp = "prime";
+  let curN = "510510";
+  let curCut = "sqrt";
+
+  const tabSp = document.getElementById("tabModeSpecies");
+  const tabSh = document.getElementById("tabModeShell");
+  const pSp = document.getElementById("panelSpecies");
+  const pSh = document.getElementById("panelShell");
+  const summary = document.getElementById("towerSummary");
+  const cards = document.getElementById("towerCards");
+
+  const fmt = (x) => (x > 0 ? "+" : "") + x.toLocaleString("en-US");
+  const pct = (v, p) => (100 * v / p).toFixed(2) + "%";
+
+  function render() {
+    if (mode === "species") {
+      const s = SPECIES[curSp];
+      const r = s.r;
+      const c1 = r;
+      const c2 = (r * (r - 1)) / 2;
+      const c3 = (r * (r - 1) * (r - 2)) / 6;
+      const bare = c1 - 2 * c2 - s.qpow;
+      const l1 = 2 - c1 - s.qpow;
+      const l2 = (8 - 5 * c1 + 2 * c2 - 3 * s.qpow) / 3;
+      const l3 = (64 - 43 * c1 + 22 * c2 - 6 * c3 - 21 * s.qpow) / 21;
+      const l2Warn = l2 > s.isPrime;
+
+      summary.innerHTML =
+        `<strong>${s.label}</strong> &nbsp;·&nbsp; M = 1, C₁ = ${c1}, C₂ = ${c2}, C₃ = ${c3}, Q_pow = ${s.qpow}<br>` +
+        `<span style="color:var(--muted);font-family:var(--font-sans);font-size:13.5px;">${s.note}</span>`;
+
+      cards.innerHTML = [
+        {
+          title: "Bare (v3.67)",
+          formula: "C₁ − 2C₂ − Q_pow",
+          val: fmt(bare),
+          cls: bare <= s.isPrime ? (bare === s.isPrime ? "exact" : "ok") : "warn",
+          verdict: bare < 0 ? `Heavy negative penalty (${bare}) on composites` : (bare === s.isPrime ? "Exact on this species" : "Overpays!")
+        },
+        {
+          title: "Level 1 (Universal)",
+          formula: "2M − C₁ − Q_pow",
+          val: fmt(l1),
+          cls: l1 === s.isPrime ? "exact" : "ok",
+          verdict: l1 === s.isPrime ? "Exact (+1 prime / 0 semiprime & p³)" : `Safe conservative floor (${l1} ≤ ${s.isPrime})`
+        },
+        {
+          title: "Level 2 (√N Exact)",
+          formula: "(8M−5C₁+2C₂−3Q)/3",
+          val: fmt(l2),
+          cls: l2Warn ? "warn" : "exact",
+          verdict: l2Warn ? "GUARD-LEG-02 OVERPAY! Forbidden below √N!" : "Exact 100% annihilation for ω ≤ 3"
+        },
+        {
+          title: "Level 3 (Universal)",
+          formula: "(64M−43C₁+22C₂−6C₃−21Q)/21",
+          val: fmt(l3),
+          cls: l3 === s.isPrime ? "exact" : "ok",
+          verdict: l3 === s.isPrime ? "Exact 100% annihilation (ω ≤ 4 & p³)!" : `Safe ≤ ${s.isPrime} (ZERO overpayment!)`
+        }
+      ].map(c =>
+        `<div class="score-card ${c.cls}"><div><small>${c.title}</small><div class="formula">${c.formula}</div></div><div><div class="val">${c.val}</div><div class="verdict">${c.verdict}</div></div></div>`
+      ).join("");
+    } else {
+      const row = SHELLS[curN][curCut];
+      const l2Warn = row.l2 > row.pi;
+      const cutLabel = { sqrt: "⌊√N⌋", "2_5": "⌊N^(2/5)⌋", "7_19": "⌊N^(7/19)⌋", cbrt: "⌊∛N⌋" }[curCut];
+      summary.innerHTML =
+        `<strong>N = ${Number(curN).toLocaleString("en-US")} (C₅)</strong> · Cutoff ${cutLabel} (b = ${row.b}) · Actual primes π = <strong>${row.pi.toLocaleString("en-US")}</strong><br>` +
+        `M = ${row.M.toLocaleString("en-US")}, C₁ = ${row.C1.toLocaleString("en-US")}, C₂ = ${row.C2.toLocaleString("en-US")}, C₃ = ${row.C3.toLocaleString("en-US")} &nbsp;|&nbsp; <span style="color:var(--muted)">${row.hist}</span>`;
+
+      cards.innerHTML = [
+        {
+          title: "Bare (v3.67)",
+          formula: "C₁ − 2C₂",
+          val: row.bare.toLocaleString("en-US"),
+          cls: row.bare < 0 ? "warn" : "ok",
+          verdict: row.bare < 0 ? `Crashes negative (${pct(row.bare, row.pi)}) — GUARD-LEG-01` : `${pct(row.bare, row.pi)} of π`
+        },
+        {
+          title: "Level 1 (Universal)",
+          formula: "2M − C₁ − Q_pow",
+          val: row.l1.toLocaleString("en-US"),
+          cls: "ok",
+          verdict: `${pct(row.l1, row.pi)} of π · ALWAYS positive, 0 overpays`
+        },
+        {
+          title: "Level 2 (√N Only)",
+          formula: "(8M−5C₁+2C₂−3Q)/3",
+          val: row.l2.toLocaleString("en-US"),
+          cls: l2Warn ? "warn" : "exact",
+          verdict: l2Warn ? `OVERPAYS +${(row.l2 - row.pi).toLocaleString("en-US")} (ω=4) — GUARD-LEG-02` : `100.00% EXACT (${row.l2.toLocaleString("en-US")} / ${row.pi.toLocaleString("en-US")})!`
+        },
+        {
+          title: "Level 3 (Universal)",
+          formula: "(64M−43C₁+22C₂−6C₃)/21",
+          val: row.l3.toLocaleString("en-US"),
+          cls: row.l3 === row.pi ? "exact" : "ok",
+          verdict: row.l3 === row.pi ? `100.00% EXACT — ZERO upperCredit!` : `${pct(row.l3, row.pi)} (−64 for lone ω=5, 0 overpays)`
+        }
+      ].map(c =>
+        `<div class="score-card ${c.cls}"><div><small>${c.title}</small><div class="formula">${c.formula}</div></div><div><div class="val">${c.val}</div><div class="verdict">${c.verdict}</div></div></div>`
+      ).join("");
+    }
+  }
+
+  tabSp.addEventListener("click", () => {
+    mode = "species";
+    tabSp.setAttribute("aria-selected", "true");
+    tabSh.setAttribute("aria-selected", "false");
+    pSp.hidden = false; pSh.hidden = true;
+    render();
+  });
+  tabSh.addEventListener("click", () => {
+    mode = "shell";
+    tabSp.setAttribute("aria-selected", "false");
+    tabSh.setAttribute("aria-selected", "true");
+    pSp.hidden = true; pSh.hidden = false;
+    render();
+  });
+
+  document.querySelectorAll("#speciesButtons button").forEach(b => {
+    b.addEventListener("click", () => {
+      curSp = b.dataset.sp;
+      document.querySelectorAll("#speciesButtons button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+      render();
+    });
+  });
+  document.querySelectorAll("#shellNButtons button").forEach(b => {
+    b.addEventListener("click", () => {
+      curN = b.dataset.n;
+      document.querySelectorAll("#shellNButtons button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+      render();
+    });
+  });
+  document.querySelectorAll("#shellCutButtons button").forEach(b => {
+    b.addEventListener("click", () => {
+      curCut = b.dataset.cut;
+      document.querySelectorAll("#shellCutButtons button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+      render();
+    });
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
