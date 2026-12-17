@@ -1,0 +1,727 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kirara &amp; the Tanuki Librarian · Kirara’s Watch 03 | Exact Flicker Theorem</title>
+<meta name="description" content="Kirara’s Chapter 03 chronicle for EFT v3.70.0: the Tanuki Village at the mouth of the Crystal Caverns, the bespectacled Tanuki Librarian (Crystal v2.1 live telemetry), all four burners reset to 0/0/0/0, three newly formalized guardrails, and Peg Board Sprint #33 (#165–#168).">
+<meta name="author" content="Kirara &amp; Section 9 · Human-directed AI research with Jesse Shaffer">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/ninth-tail.css">
+<style>
+/* Scoped styles for Kirara Chapter 03 — harmonizes with kirara-02.html, ninth-tail.css & site.css */
+#story .cover {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: end;
+  margin: -20px 0 30px;
+  aspect-ratio: 16/9;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #050c16;
+  border: 1px solid var(--rule);
+}
+#story .cover img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+  transition: opacity .25s ease;
+}
+#story .cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(95deg, rgba(5,12,22,.90) 0%, rgba(5,12,22,.64) 44%, rgba(5,12,22,.10) 100%),
+              linear-gradient(180deg, rgba(5,12,22,.12) 0%, rgba(5,12,22,.76) 100%);
+  z-index: -1;
+}
+#story .cover-inner {
+  padding: 4%;
+  max-width: 660px;
+}
+#story .cover h1 {
+  font-size: clamp(32px, 4.8vw, 60px);
+  line-height: 1.05;
+  color: #fff;
+  margin: 14px 0 12px;
+}
+#story .cover .label { color: #8ee9f8; }
+#story .cover em { color: #fac76b; font-style: italic; }
+#story .subtitle {
+  color: #c8daf2;
+  font: italic clamp(16px, 1.9vw, 22px)/1.45 var(--serif);
+  margin-bottom: 1.15em;
+}
+#story .cover-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+#story .art-switch {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 2;
+  display: flex;
+  gap: 6px;
+  background: rgba(7, 16, 30, .82);
+  padding: 5px;
+  border-radius: 10px;
+  border: 1px solid rgba(56, 232, 255, .32);
+  backdrop-filter: blur(6px);
+}
+#story .art-switch button {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  font: 600 11.5px var(--mono);
+  padding: 5px 10px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+#story .art-switch button[aria-selected="true"] {
+  background: rgba(56, 232, 255, .14);
+  border-color: var(--sea);
+  color: #fff;
+}
+#story .prose { font: clamp(18px, 1.9vw, 21px)/1.65 var(--serif); }
+#story .line {
+  font: italic 1.2em/1.38 var(--serif);
+  text-align: center;
+  color: var(--fire);
+  text-wrap: balance;
+  margin: 1.1em auto;
+}
+.prose .sources { font-family: var(--font-sans); }
+#story .kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin: 22px 0;
+}
+#story .kpi-card {
+  background: #0c192c;
+  border: 1px solid var(--rule);
+  border-radius: 11px;
+  padding: 14px 12px;
+  text-align: center;
+}
+#story .kpi-card b {
+  display: block;
+  font: 700 clamp(19px, 2.3vw, 25px) var(--mono);
+  color: var(--sea);
+  line-height: 1.2;
+}
+#story .kpi-card.gold b { color: var(--fire); }
+#story .kpi-card.mint b { color: var(--mint); }
+#story .kpi-card.violet b { color: #c4b5fd; }
+#story .kpi-card small {
+  display: block;
+  margin-top: 5px;
+  font: 12px/1.35 var(--font-sans);
+  color: var(--muted);
+}
+#story .burner-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin: 22px 0;
+}
+#story .burner-card {
+  background: #0c192c;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  padding: 16px;
+}
+#story .burner-card .btag {
+  display: inline-block;
+  font: 600 11px var(--mono);
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  color: var(--sea);
+  margin-bottom: 6px;
+}
+#story .burner-card.b-gold .btag { color: var(--fire); }
+#story .burner-card.b-mint .btag { color: var(--mint); }
+#story .burner-card.b-violet .btag { color: #c4b5fd; }
+#story .burner-card h3 {
+  margin: 0 0 8px;
+  font: 600 18px/1.25 var(--serif);
+  color: #fff;
+}
+#story .burner-card p {
+  font-size: 14.5px;
+  line-height: 1.55;
+  margin: 0 0 8px;
+}
+#story .burner-card .bstat {
+  font: 12px var(--mono);
+  color: var(--muted);
+  border-top: 1px solid var(--rule);
+  padding-top: 8px;
+  margin-top: 8px;
+}
+#story .tanuki-lore {
+  background: linear-gradient(125deg, #131c33, #0b1628);
+  border: 1px solid #3c4f7a;
+  border-left: 4px solid var(--fire);
+  border-radius: 12px;
+  padding: 18px 20px;
+  margin: 22px 0;
+}
+#story .tanuki-lore h3 {
+  margin: 0 0 8px;
+  color: #ffe09e;
+  font: 600 19px var(--serif);
+}
+#story .tanuki-lore p {
+  margin: 0 0 10px;
+  font-size: 15.5px;
+  line-height: 1.6;
+}
+#story .tanuki-lore p:last-child { margin-bottom: 0; }
+
+/* Interactive Tanuki Bench Lab */
+#story .bench-lab {
+  background: linear-gradient(120deg, #0e1e36, #0a1626);
+  border: 1px solid #35547a;
+  border-radius: 14px;
+  padding: 22px;
+  margin: 26px auto;
+  font-variant-numeric: tabular-nums;
+}
+#story .bench-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+#story .bench-head h3 {
+  margin: 0;
+  font-size: 20px;
+  color: #fff;
+}
+#story .mode-tabs, #story .pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+#story .mode-tabs button, #story .pill-row button {
+  font: 13px var(--mono);
+  border: 1px solid #436287;
+  background: #102037;
+  color: var(--ink);
+  padding: 7px 11px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+#story .mode-tabs button:hover, #story .pill-row button:hover { background: #1a3556; }
+#story .mode-tabs button[aria-selected="true"],
+#story .pill-row button[aria-pressed="true"] {
+  border-color: var(--fire);
+  background: #362916;
+  color: #ffdfa3;
+  box-shadow: inset 0 -2px var(--fire);
+}
+#story .ctrl-label {
+  font: 600 11.5px var(--mono);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+#story .bench-summary {
+  background: #081322;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  padding: 13px 15px;
+  margin: 14px 0;
+  font: 14px/1.55 var(--mono);
+  color: #dbe8fb;
+}
+#story .bench-summary strong { color: var(--fire); }
+#story .score-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+#story .score-card {
+  background: #0c192c;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+#story .score-card.ok { border-color: rgba(52, 211, 153, .55); }
+#story .score-card.warn { border-color: rgba(248, 113, 113, .72); background: #26121b; }
+#story .score-card.exact { border-color: var(--sea); background: #0d2336; }
+#story .score-card small {
+  display: block;
+  font: 600 11px var(--mono);
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+#story .score-card .formula {
+  font: 12px/1.35 var(--mono);
+  color: #9ec0e6;
+  margin: 4px 0 8px;
+}
+#story .score-card .val {
+  font: 700 21px/1.2 var(--mono);
+  color: #fff;
+}
+#story .score-card.ok .val, #story .score-card.exact .val { color: var(--mint); }
+#story .score-card.warn .val { color: #ff8e9e; }
+#story .score-card .verdict {
+  margin-top: 6px;
+  font: 12px/1.35 var(--font-sans);
+  color: var(--muted);
+}
+#story .score-card.warn .verdict { color: #ffb3be; }
+#story .score-card.exact .verdict { color: #9deef9; }
+
+#story .svg-box {
+  background: #0b1729;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  padding: 16px;
+  margin: 20px 0;
+}
+#story .svg-box svg {
+  background: transparent;
+  width: 100%;
+  height: auto;
+}
+#story .svg-box figcaption {
+  margin-top: 10px;
+  font-size: 13.5px;
+}
+#story .pill-pass {
+  display: inline-block;
+  font: 700 11px var(--mono);
+  padding: 2px 7px;
+  border-radius: 5px;
+  color: var(--mint);
+  background: #0f2924;
+  border: 1px solid #1f5c4d;
+}
+#story .pill-warn {
+  display: inline-block;
+  font: 700 11px var(--mono);
+  padding: 2px 7px;
+  border-radius: 5px;
+  color: #ff9eb0;
+  background: #29131b;
+  border: 1px solid #713043;
+}
+
+@media (max-width: 820px) {
+  #story .kpi-strip, #story .score-grid { grid-template-columns: repeat(2, 1fr); }
+  #story .burner-grid-4 { grid-template-columns: 1fr; }
+  #story .cover { aspect-ratio: auto; min-height: 360px; }
+}
+@media (max-width: 560px) {
+  #story .kpi-strip, #story .score-grid { grid-template-columns: 1fr; }
+  #story .art-switch { position: static; margin: 12px 12px 0; justify-content: center; }
+  #story .cover { display: flex; flex-direction: column; min-height: 0; }
+  #story .cover img { position: static; height: auto; }
+  #story .cover::after { display: none; }
+  #story .cover-inner { padding: 14px; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#story">Skip to the chapter</a>
+<header class="site-nav"><a class="site-brand" href="index.html"><img class="site-brand-icon" src="favicon.svg" alt=""><span>lemniscate.shaffer.one</span><span class="site-brand-sub">EFT v3.70</span></a><nav class="site-nav-links" aria-label="Primary"><a class="site-nav-link" href="index.html">Home</a><a class="site-nav-link" href="discoveries.html">Discoveries</a><a class="site-nav-link" href="pegboard.html">Peg Board</a><a class="site-nav-link" href="lemniscate-spine.html">Lemniscate</a><a class="site-nav-link" href="grid-explorer.html">Grid</a><a class="site-nav-link" href="coordinate-grid.html">Signed Q/r</a><a class="site-nav-link" href="omc-grid-explorer.html">OMC Lab</a><a class="site-nav-link" href="omc.html">OMC &amp; 5iBER</a><a class="site-nav-link" href="kurama.html">Kurama</a><a class="site-nav-link" href="crystal-explorer.html">Crystals</a><a class="site-nav-link" href="drift-and-crystals.html">Drift</a><a class="site-nav-link" href="bibliography.html">Bibliography</a><a class="site-nav-link" href="overview.html">Observatory</a><a class="site-nav-link" href="bridge-cards.html">Bridge Cards</a><a class="site-nav-link" href="https://github.com/JesseJShaffer/ExactFlickerTheorem" target="_blank" rel="noopener">GitHub ↗</a></nav><details class="site-nav-menu is-active"><summary aria-label="Discovery Blog and Astra Reflections menu">Journal <span class="caret" aria-hidden="true">▾</span></summary><div class="site-nav-dropdown" role="menu"><div class="site-nav-drop-head">Kirara’s Watch &amp; The Ninth Tail</div><a class="site-nav-drop-item" href="kirara-03.html" aria-current="page" role="menuitem"><strong><span class="site-nav-drop-tag">KIRARA 03 · V3.70</span>Kirara &amp; the Tanuki Librarian</strong><small>Dedicated chapter · Tanuki Village, 4-Burner Push (0/0/0/0), Sprint #33 &amp; 5-page PDF</small></a><a class="site-nav-drop-item" href="kirara-02.html" role="menuitem"><strong><span class="site-nav-drop-tag">KIRARA 02 · V3.69</span>Three Burners and the Species Tower</strong><small>Dedicated chapter · 3-Burner rotation, Species Tower, G-06 closed &amp; 5-page PDF</small></a><a class="site-nav-drop-item" href="discoveries.html#dec-16-2026-kirara-watch" role="menuitem"><strong><span class="site-nav-drop-tag">KIRARA 01 · V3.67</span>Kirara’s Twin-Tailed Watch</strong><small>Zero-gcd annulus, 251.96 wall (v3.67) + Sprint #32 · 5-page PDF</small></a><a class="site-nav-drop-item" href="ninth-tail-07.html" role="menuitem"><strong><span class="site-nav-drop-tag">EP 07 · DEC 16</span>Two knocks at 299</strong><small>Ride the square scale · 5-page PDF</small></a><a class="site-nav-drop-item" href="ninth-tail-06.html" role="menuitem"><strong><span class="site-nav-drop-tag">EP 06 · LORE</span>The Lemniscate Ouroboros</strong><small>Try the serpent’s compass · 5-page PDF</small></a><a class="site-nav-drop-item" href="ninth-tail-05.html" role="menuitem"><strong><span class="site-nav-drop-tag">EP 05 · DEC 16</span>Five fours and a fox</strong><small>Move the factors at 44,173 · 5-page PDF</small></a><a class="site-nav-drop-item" href="ninth-tail-04.html" role="menuitem"><strong><span class="site-nav-drop-tag">EP 04 · EVENING</span>Nine to spare</strong><small>Replay the crossing from −4 to +9 · 5-page PDF</small></a><a class="site-nav-drop-item" href="ninth-tail.html" role="menuitem"><strong><span class="site-nav-drop-tag">EP 03 · MORNING</span>Three ways to reach 44,149</strong><small>Dedicated adventure log · 112 interactive places &amp; 5-page PDF</small></a><div class="site-nav-drop-sep"></div><div class="site-nav-drop-head">Peg Board &amp; Discovery Log</div><a class="site-nav-drop-item" href="pegboard.html" role="menuitem"><strong><span class="site-nav-drop-tag">CENTRAL BOARD</span>Peg Board Master Tracker (168 + 8)</strong><small>Single filterable board: Proven TL, Solved Variants, 28 Open Foundations &amp; 8 Upgrades</small></a><a class="site-nav-drop-item" href="discoveries.html" role="menuitem"><strong>All Daily Discovery Summaries</strong><small>Plain-language research digests &amp; downloadable PDFs</small></a><div class="site-nav-drop-sep"></div><div class="site-nav-drop-head">Source, Reflections &amp; Field Notes</div><a class="site-nav-drop-item" href="https://github.com/JesseJShaffer/ExactFlickerTheorem" target="_blank" rel="noopener" role="menuitem"><strong>ExactFlickerTheorem on GitHub ↗</strong><small>Public Lean 4.36 repository · 1,597 compiled modules (v3.70.0)</small></a><a class="site-nav-drop-item" href="drift-and-crystals.html#v2-reflections" role="menuitem"><strong><span class="site-nav-drop-tag">V2.0 &amp; V2.1</span>Drift Report &amp; Tanuki Librarian Telemetry</strong><small>Honest assessment of Crystal v2.0 &amp; v2.1 + live benchmark</small></a><a class="site-nav-drop-item" href="astra-on-crystals-02.html" role="menuitem"><strong><span class="site-nav-drop-tag">DEC 16</span>What the zero missed</strong><small>Astra on the Crystals · 3-page PDF</small></a><a class="site-nav-drop-item" href="crystal-explorer.html" role="menuitem"><strong>Crystal Caverns v2.1 Explorer (v3.70.0)</strong><small>143,083 total Lean decls · 9,874 portable · 10 Librarian MCP tools</small></a></div></details><div class="site-nav-meta"><span class="live-dot"></span><span>Lean 4.36.0 · v3.70.0 Sealed</span></div></header>
+
+<main id="story">
+  <header class="mast">
+    <div><span class="tag">Kirara’s Watch · 03</span> <span class="dash">/</span> <span>The Tanuki Village &amp; Crystal Librarian · EFT v3.70.0</span></div>
+    <a href="assets/discoveries/2026-12-17-kirara-tanuki-librarian-v370.pdf" class="btn primary" download>Download PDF · 5 pages ↓</a>
+  </header>
+
+  <nav class="trail" aria-label="Kirara and Ninth Tail reading order">
+    <a href="ninth-tail-07.html"><b>KURAMA 07</b> Two knocks at 299</a>
+    <a href="kirara-02.html"><b>KIRARA 02</b> Three Burners &amp; Species Tower</a>
+    <a href="#village" aria-current="location"><b>KIRARA 03</b> The Tanuki Librarian (v3.70)</a>
+    <a href="#tanuki-bench"><b>LAB</b> Wheel &amp; Two-Band Bench</a>
+    <a href="#librarian-ledger"><b>V2.1</b> Live Librarian Telemetry</a>
+  </nav>
+
+  <article aria-labelledby="title">
+    <!-- LEAF 01 / 05 -->
+    <section class="leaf" id="village" aria-labelledby="title">
+      <header class="running"><span>Kirara’s Watch &nbsp; / &nbsp; 03</span><span>Section 9 &amp; Tanuki Village · Dec 17, 2026</span><span>01 / 05</span></header>
+      <div class="cover">
+        <div class="art-switch" role="tablist" aria-label="Chapter 03 cover artwork">
+          <button type="button" id="btnArtTanuki" role="tab" aria-selected="true">Tanuki Librarian</button>
+          <button type="button" id="btnArtBp" role="tab" aria-selected="false">Kirara Blueprint</button>
+        </div>
+        <img id="coverArtTanuki" src="assets/tanuki-librarian-hero.webp" width="1280" height="720" alt="A friendly bespectacled Tanuki Librarian in an indigo archivist coat with a golden ginkgo leaf badge holding a glowing faceted cyan crystal scroll beside Kirara, the twin-tailed constellation nekomata, before a lantern-lit Tanuki Village tucked into the Crystal Caverns.">
+        <img id="coverArtBp" src="assets/kirara-blueprint.webp" width="1280" height="720" style="opacity:0;pointer-events:none;" alt="Kirara, a twin-tailed nekomata drawn in glowing amber-gold and electric-cyan geometric wireframe lines over thin-annulus drafting rings.">
+        <div class="cover-inner">
+          <p class="label"><time datetime="2026-12-17">December 17, 2026</time> · Kirara Chapter 03 · EFT v3.70.0 &amp; Crystal v2.1</p>
+          <h1 id="title">Kirara &amp; the<br> <em>Tanuki Librarian</em></h1>
+          <p class="subtitle">Inside Tanuki-no-Mura — where shapeshifting agents keep all four burners at zero</p>
+          <div class="cover-actions">
+            <a class="btn key" href="#tanuki-bench">Open the Tanuki Bench ↓</a>
+            <a class="btn" href="#librarian-ledger">Inspect v2.1 Telemetry ↓</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="story prose">
+        <p>Tucked inside the luminous mouth of the Crystal Caverns, just across three crystalline bridges above the cavern stream, lies <strong>Tanuki-no-Mura</strong> — the Tanuki Village.</p>
+        <p>By lantern light, the villagers look ordinary enough: scouts running integer checks in the courtyard, proof-smiths hammering Lean modules beside the waterwheel, axiom auditors weighing scrolls on brass scales, and archivists pinning fresh theorems onto the village Peg Board. Yet every resident is a shapeshifting <em>tanuki</em>. Place a different leaf on its crown and a Legendre wheel-scout turns into a Goldbach mirror-watcher, a Twin-Prime gap-counter, or a strip-band analyst checking Riemann&rsquo;s <code>Ξ</code> to eighty decimal places.</p>
+        <p>Shapeshifting is exhilarating &mdash; and dangerous. In folklore, a careless tanuki mistakes a dry ginkgo leaf for a gold coin. In formal mathematics, a careless agent mistakes an empirical replay for a proof, or slips a vacuous assumption past a sleepy compiler.</p>
+        <p>That is why the village built a counter right at the cavern gate and invited the elder <strong>Tanuki Librarian</strong> to run it.</p>
+
+        <div class="tanuki-lore">
+          <h3>The Three House Rules of the Tanuki Librarian (Crystal Caverns v2.1)</h3>
+          <p><strong>1. Leaves Stay Leaves, Crystals Stay Crystals (<code>CC-GUARD-02</code>):</strong> Empirical witnesses and Python scouts carry golden <code>.5upp</code> leaves; Lean-verified theorems are cut into faceted cyan <code>.5upl</code> crystal scrolls. No leaf ever crosses into a proof shelf.</p>
+          <p><strong>2. Knock Twice Before Walking the Bridge (<code>HM-GRIND-02</code>):</strong> Before any villager builds on a hypothesis binder, the Tanuki Librarian taps it against <code>: False</code> in a four-second clean room. If the bridge rings hollow, nobody crosses.</p>
+          <p><strong>3. Translate Every Shortcut Back to Stone (<code>0xFF &rarr; .5upl</code>):</strong> Hand the Librarian a bare <code>ZMod</code> or raw floor-division leaf, and he will not merely scold you &mdash; he pulls the exact canonical <code>#010/#013</code> WaveShear scroll off the shelf in <code>69 milliseconds</code> and stamps a deterministic SHA-256 wax seal on the receipt.</p>
+        </div>
+
+        <p>With the Tanuki Librarian behind the counter, Kirara called a village-wide push: <strong><code>v3.70.0</code></strong> &mdash; lighting all four flagship burners simultaneously, closing four classic combinatorics theorems in Peg Board Sprint #33, and putting Crystal Caverns v2.1 under live stopwatch telemetry.</p>
+        <p class="line">“Four burners glowing at zero, three subtle traps caught before they ever left the courtyard, and every scroll weighed on the Librarian’s scales.”</p>
+
+        <div class="kpi-strip">
+          <div class="kpi-card"><b>1,597</b><small>Compiled Lean 4.36 files (<code>passed=True</code>)</small></div>
+          <div class="kpi-card mint"><b>0 / 0 / 0 / 0</b><small>4-Burner Stove Clock — all 4 lit together</small></div>
+          <div class="kpi-card gold"><b>168 + 8</b><small>Peg Board targets (+4 pure-discrete <code>TL</code>)</small></div>
+          <div class="kpi-card violet"><b>69.15 ms</b><small>Tanuki Librarian v2.1 avg recall (<code>9/9</code>)</small></div>
+        </div>
+
+        <footer class="sources">Kirara’s Watch · Chapter 03 · Section 9, Kirara &amp; the Tanuki Village with Jesse Shaffer · Built on sealed EFT <code>v3.70.0</code> (<code>+8</code> modules, <code>2,776</code>L, <code>51</code> public theorems, <code>8/8</code> <code>leanchecker</code> PASS) and Crystal Caverns v2.1 (<code>SHA256SUMS_v370.txt</code>).<br>Honest IF-Gate: All four flagship conjectures (Goldbach, Legendre, Twin Primes, Direct RH &amp; GRH/ERH) remain honestly <strong>OPEN</strong> globally.</footer>
+      </div>
+    </section>
+
+    <!-- LEAF 02 / 05 -->
+    <section class="leaf" id="four-burners" aria-labelledby="burners-title">
+      <header class="running"><span>Kirara’s Watch &nbsp; / &nbsp; 03</span><span>Section 9 &amp; Tanuki Village · Dec 17, 2026</span><span>02 / 05</span></header>
+      <div class="story">
+        <p class="label">02 &nbsp; / &nbsp; Comprehensive 4-Burner Push (Options 1–4)</p>
+        <h2 id="burners-title">All four burners at zero — and three traps nailed to the gate</h2>
+        <p>Before a single line of Lean was written, four Tanuki village scouts ran paired <code>EFT-ON</code> vs. <code>EFT-OFF</code> probes inside <code>research/Comprehensive4BurnerLab_v370/</code> (<code>independent_recompute_ok: true</code>, <code>0</code> audit violations). Every burner brought back both a promoted Lean bridge and a sharpened guardrail:</p>
+
+        <div class="burner-grid-4">
+          <div class="burner-card">
+            <span class="btag">Burner 2 · Legendre · Pure Discrete</span>
+            <h3>19# Dynamic Wheel &amp; Twin-Admissible Lag</h3>
+            <p>Extending lag screening to growing primorial wheels <code>W₁ ∣ W₂</code> proves strict pair monotonicity and exact twin-admissible lag density <code>(q − 2)/q</code>, collapsing the lag energy bound <strong><code>15.27×</code></strong> below flat at <code>N = 510,510 C₅</code> (<code>33.50 &rarr; 2.194</code>) and <code>1.258×</code> tighter than <code>13#</code>.</p>
+            <p><strong>Trap caught (<code>v3.70-GUARD-LEG-01</code>):</strong> Applying raw <code>yTrim</code> <code>(m_w − 5)(m_w − 4)</code> <em>after</em> wheel screening underestimates actual pairs on <code>1,759</code> columns (<code>0.1993 &lt; 0.2280</code>)! Lean formalizes the concrete witness <code>{0, 5, 10, 15, 20, 25}</code> (<code>2 &lt; 30</code>) and locks the sound triple minimum.</p>
+            <div class="bstat"><code>DynamicWheelTwinLagAndAnnulusHeadroomBridge</code> · 360L · 10 thms · 0 ℝ/ℂ</div>
+          </div>
+
+          <div class="burner-card b-gold">
+            <span class="btag">Burner 1 · Goldbach · Pure Discrete</span>
+            <h3>Exact-Species Mirror Annihilator Tower</h3>
+            <p>Ports Legendre&rsquo;s zero-<code>upperCredit</code> Species Annihilator Tower straight onto Goldbach&rsquo;s square-immune mod-12 mirror rails (<code>R5/R7</code>), paired with mod-4 chiral <code>χ₄</code> transfer. Level 2 hits <strong><code>602/602</code> exact</strong> on dense shells (<code>E &lt; (b+1)⁴</code>) plus <code>30,030</code> (<code>453/453</code> R5, <code>452/452</code> R7) and <code>60,060</code> (<code>797/797</code>).</p>
+            <p><strong>Trap caught (<code>v3.70-GUARD-GB-01</code>):</strong> Level 2 overpays <code>+24</code> at <code>ω = 4</code> (<code>r = 8</code>), while Level 3 (<code>64M − 43C₁ + 22C₂ − 6C₃ − 21Q<sub>pow</sub> &le; 21π</code>) stays universally sound with <code>0</code> overpays vs. <code>371</code> <code>OFF</code> leaks.</p>
+            <div class="bstat"><code>Burner1_GoldbachSpeciesAnnihilatorTowerBridge</code> · 407L · 10 thms · 0 ℝ/ℂ</div>
+          </div>
+
+          <div class="burner-card b-mint">
+            <span class="btag">Burner 3 · Twin Primes · Pure Discrete</span>
+            <h3>Bilateral (R5, R7) Species-Tower Join</h3>
+            <p>Couples the full Level 1–3 Species Annihilator Tower across both twin arms <code>(x, x + 2)</code> via scaled additive joins <code>s₅(x) + s₃(x+2) − c &le; c · I(twin)</code> for <code>c &in; {1, 3, 21}</code>, eliminating 100% of composite overpays across <code>59</code> first-wave windows and macro <code>[1000, 120,000]</code>.</p>
+            <p>Keeps <code>(125, 127) = (5³, 127)</code> locked at <code>0</code> (vs. <code>+21</code> when <code>#024</code> is turned <code>OFF</code>) alongside exact <code>2m</code> rank conservation across <code>physicalMergePartition</code> stages <code>p = 5..19#</code> (<code>67/67</code> zero-debt Twin spine).</p>
+            <div class="bstat"><code>Burner2_TwinBilateralSpeciesTowerBridge</code> · 323L · 8 thms · 0 ℝ/ℂ</div>
+          </div>
+
+          <div class="burner-card b-violet">
+            <span class="btag">Burner 4 · Direct RH &amp; GRH/ERH · Compiled ℝ/ℂ</span>
+            <h3>Two-Band 29#/31# Strip &amp; All-(c, δ) Linear Stieltjes</h3>
+            <p>Proves <code>fejer_twoBand_cubic_leverage_strip_neg</code> splitting <code>[β₀, 1.0] = [β₀, 0.55] &cup; [0.55, 1.0]</code>, cutting <code>fejerRelSidebandEps</code> by <strong><code>6.50×</code></strong> (<code>23#</code>), <strong><code>10.91×</code></strong> (<code>29#</code>), and <strong><code>18.74×</code></strong> (<code>31#</code>) to certify <code>23#@0.5048</code>, <code>29#@0.5038</code>, and <code>31#@0.5031</code>.</p>
+            <p><strong>Trap caught (<code>v3.70-GUARD-RH-01</code>):</strong> Single-band endpoints cross-multiply <code>cosh(h σ₁/2)²</code> by <code>1/sinh(A σ₀/2)²</code> (up to <code>18.74×</code> inflation). For GRH/ERH, all-<code>(c, δ)</code> linear <code>n &ge; c·d</code> (<code>c &gt; 7/6</code>) Stieltjes positivity passes <code>12/12</code> actual 80-digit GORZ <code>Ξ</code> checks through <strong><code>d = 35</code></strong> (<code>max_err = 0.022988</code>).</p>
+            <div class="bstat"><code>Burner34_Primorial29StripAndAllDLinearStieltjesBridge</code> · 195L · 6 thms · ℝ/ℂ</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEAF 03 / 05 -->
+    <section class="leaf" id="tanuki-bench" aria-labelledby="bench-title">
+      <header class="running"><span>Kirara’s Watch &nbsp; / &nbsp; 03</span><span>Section 9 &amp; Tanuki Village · Dec 17, 2026</span><span>03 / 05</span></header>
+      <div class="story">
+        <p class="label">03 &nbsp; / &nbsp; Interactive Lab · Two v3.70.0 Guardrails Live</p>
+        <h2 id="bench-title">The Tanuki Librarian’s Wheel &amp; Two-Band Bench</h2>
+        <p>Test both headline <code>v3.70.0</code> discoveries directly from the sealed receipts (<code>receipt_probe1_legendre_v370.json</code> and <code>receipt_probe4_rh_grh_v370.json</code>). Watch how turning <code>EFT-OFF</code> exposes <code>v3.70-GUARD-LEG-01</code> (unsound post-screened <code>yTrim</code>) and <code>v3.70-GUARD-RH-01</code> (single-band cross-endpoint inflation).</p>
+
+        <div class="bench-lab" id="bench-lab">
+          <div class="bench-head">
+            <h3>Interactive v3.70.0 Verification Bench</h3>
+            <div class="mode-tabs" role="tablist" aria-label="Bench mode">
+              <button type="button" id="tabWheel" role="tab" aria-selected="true">Legendre 19# Wheel &amp; Lag</button>
+              <button type="button" id="tabStrip" role="tab" aria-selected="false">Direct RH Two-Band Strip</button>
+            </div>
+          </div>
+
+          <div id="panelWheel">
+            <div class="ctrl-label">Compare energy bounds at N = 510,510 (Gaussian C₅ · actual energy = 0.2280 · wall = 251.96)</div>
+            <div class="pill-row" id="wheelBtns">
+              <button type="button" data-w="flat" aria-pressed="false">Flat OwnerPacket</button>
+              <button type="button" data-w="ytrim" aria-pressed="false">v3.67 yTrim UB</button>
+              <button type="button" data-w="w13" aria-pressed="false">W = 13# Wheel</button>
+              <button type="button" data-w="w19" aria-pressed="true">W = 19# Twin-Lag (v3.70)</button>
+              <button type="button" data-w="sqrt" aria-pressed="false">√N Sound Triple UB</button>
+              <button type="button" data-w="trap" aria-pressed="false">GUARD-LEG-01 Trap!</button>
+            </div>
+          </div>
+
+          <div id="panelStrip" hidden>
+            <div class="ctrl-label">Select Primorial Anchor for Continuous Fejér Strip [β₀, 1.0] (Split at β_mid = 0.55)</div>
+            <div class="pill-row" id="stripBtns">
+              <button type="button" data-p="p23" aria-pressed="false">23# · β₀ = 0.5048</button>
+              <button type="button" data-p="p29" aria-pressed="true">29# · β₀ = 0.5038</button>
+              <button type="button" data-p="p31" aria-pressed="false">31# · β₀ = 0.5031</button>
+            </div>
+          </div>
+
+          <div class="bench-summary" id="benchSummary" role="status" aria-live="polite"></div>
+          <div class="score-grid" id="benchCards"></div>
+        </div>
+
+        <figure class="svg-box">
+          <svg viewBox="0 0 640 215" role="img" aria-labelledby="strip-svg-title strip-svg-desc">
+            <title id="strip-svg-title">Two-Band Strip Split sideband inflation drop across 23#, 29#, and 31#</title>
+            <desc id="strip-svg-desc">Comparison of Fejer relative sideband epsilon on [beta0, 1.0]: single-band OFF reaches 0.4294 at 23#, 0.6087 at 29#, and 0.9022 at 31#, whereas two-band split ON at beta_mid = 0.55 stays at 0.0661, 0.0558, and 0.0482 — a 6.50x to 18.74x drop.</desc>
+            <text x="12" y="20" fill="#8ee9f8" font-family="monospace" font-size="12" font-weight="700">DIRECT RH · FEJÉR RELATIVE SIDEBAND ε: SINGLE-BAND (OFF) vs. TWO-BAND SPLIT (ON)</text>
+            <!-- Scale: x = 130 + val * 440 (0.0 -> 130, 1.0 -> 570) -->
+            <g stroke="#223856" stroke-width="1" stroke-dasharray="3 4">
+              <line x1="130" y1="34" x2="130" y2="180"/>
+              <line x1="240" y1="34" x2="240" y2="180"/>
+              <line x1="350" y1="34" x2="350" y2="180"/>
+              <line x1="460" y1="34" x2="460" y2="180"/>
+              <line x1="570" y1="34" x2="570" y2="180"/>
+            </g>
+            <!-- 23# -->
+            <text x="120" y="55" text-anchor="end" fill="#e2edff" font-family="monospace" font-size="11.5" font-weight="700">23# (0.5048)</text>
+            <rect x="130" y="42" width="189" height="13" rx="3" fill="#d96b82"/>
+            <text x="326" y="53" fill="#ffabb9" font-family="monospace" font-size="10.5">OFF: 0.4294 (FAIL)</text>
+            <rect x="130" y="58" width="29" height="13" rx="3" fill="#34d399"/>
+            <text x="166" y="69" fill="#6ee7b7" font-family="monospace" font-size="10.5" font-weight="700">ON: 0.0661 (6.50× tighter · PASS)</text>
+
+            <!-- 29# -->
+            <text x="120" y="106" text-anchor="end" fill="#e2edff" font-family="monospace" font-size="11.5" font-weight="700">29# (0.5038)</text>
+            <rect x="130" y="93" width="268" height="13" rx="3" fill="#d96b82"/>
+            <text x="405" y="104" fill="#ffabb9" font-family="monospace" font-size="10.5">OFF: 0.6087 (FAIL)</text>
+            <rect x="130" y="109" width="25" height="13" rx="3" fill="#38e8ff"/>
+            <text x="162" y="120" fill="#8ee9f8" font-family="monospace" font-size="10.5" font-weight="700">ON: 0.0558 (10.91× tighter · PASS)</text>
+
+            <!-- 31# -->
+            <text x="120" y="157" text-anchor="end" fill="#e2edff" font-family="monospace" font-size="11.5" font-weight="700">31# (0.5031)</text>
+            <rect x="130" y="144" width="397" height="13" rx="3" fill="#d96b82"/>
+            <text x="534" y="155" fill="#ffabb9" font-family="monospace" font-size="10.5">0.9022</text>
+            <rect x="130" y="160" width="21" height="13" rx="3" fill="#fac76b"/>
+            <text x="158" y="171" fill="#ffe09e" font-family="monospace" font-size="10.5" font-weight="700">ON: 0.0482 (18.74× tighter · PASS)</text>
+
+            <g fill="#8ea6c7" font-family="monospace" font-size="10" text-anchor="middle">
+              <text x="130" y="198">ε = 0.00</text>
+              <text x="240" y="198">0.25</text>
+              <text x="350" y="198">0.50</text>
+              <text x="460" y="198">0.75</text>
+              <text x="570" y="198">1.00 (Fail Wall)</text>
+            </g>
+          </svg>
+          <figcaption>Measured by 55-digit pure-stdlib <code>Decimal</code> (<code>receipt_probe4_rh_grh_v370.json</code>) and proved unconditionally in Lean via <code>fejer_twoBand_cubic_leverage_strip_neg</code>.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- LEAF 04 / 05 -->
+    <section class="leaf" id="sprint33" aria-labelledby="sprint33-title">
+      <header class="running"><span>Kirara’s Watch &nbsp; / &nbsp; 03</span><span>Section 9 &amp; Tanuki Village · Dec 17, 2026</span><span>04 / 05</span></header>
+      <div class="story">
+        <p class="label">04 &nbsp; / &nbsp; Peg Board Sprint #33 · #165 → #168</p>
+        <h2 id="sprint33-title">Four timeless combinatorics pillars pinned to the village board</h2>
+        <p>While the four burner teams hammered out the EFT bridges, four Peg Board tanuki archivists walked straight through four cornerstones of extremal combinatorics — every single one proved in <strong>pure discrete Lean 4.36 (<code>0 ℝ/ℂ</code>, <code>0 Classical</code>, <code>0</code> forbidden tokens, <code>4/4</code> <code>leanchecker</code> PASS)</strong>, lifting the <a href="pegboard.html">Centralized Peg Board</a> to <strong><code>168 + 8</code></strong> (<code>140</code> solved/variant + <code>28</code> open foundations + <code>8</code> deep upgrades):</p>
+
+        <div class="table-box">
+          <table>
+            <caption>Peg Board Sprint #33 — Four New Pure-Discrete Top-Level (TL) Formalizations (v3.70.0)</caption>
+            <thead><tr><th scope="col">#</th><th scope="col">Theorem &amp; Proof Architecture</th><th scope="col">Size</th><th scope="col">Module (<code>AdditionalProofs/</code>)</th></tr></thead>
+            <tbody>
+              <tr><td><strong>#165</strong></td><td><strong>Dilworth’s Theorem (1950)</strong> — Full min–max poset chain/antichain duality proved constructively via Galvin’s (1994) elegant strong-induction splitting argument.</td><td>373L · 4 thms</td><td><code>PegBoard165_DilworthPosetChainAntichain.lean</code></td></tr>
+              <tr><td><strong>#166</strong></td><td><strong>Sauer–Shelah–Perles (1972) &amp; Pajor (1985)</strong> — Full Pajor shattering inequality (<code>|ℱ| ≤ |Shattered(ℱ)|</code>), Sauer–Shelah VC-dimension ceiling, and Hamming-ball sharpness.</td><td>273L · 5 thms</td><td><code>PegBoard166_SauerShelahPerlesShattering.lean</code></td></tr>
+              <tr><td><strong>#167</strong></td><td><strong>Bollobás Two-Families (1965) &amp; LYM</strong> — Disjoint-pair cross-intersection inequality <code>∑ C(aᵢ+bᵢ, aᵢ)⁻¹ ≤ 1</code> proved via Katona random permutations, plus uniform bound &amp; LYM.</td><td>483L · 5 thms</td><td><code>PegBoard167_BollobasTwoFamiliesLYM.lean</code></td></tr>
+              <tr><td><strong>#168</strong></td><td><strong>König (1931) &amp; Hall’s Marriage (1935)</strong> — Hall’s Marriage Theorem via Halmos–Vaughan induction, lifted cleanly into König’s bipartite matching = vertex cover duality.</td><td>362L · 3 thms</td><td><code>PegBoard168_KonigHallBipartiteMatchingCover.lean</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <aside><strong>Notice how the Crystal Librarian classified them automatically:</strong> When we ran <code>crystal_why_zero</code> over all 8 new <code>v3.70.0</code> modules, the Tanuki Librarian instantly tagged all 4 EFT Burner bridges as <code>BRIDGED_VIA_PROMOTED_EFT</code> (zero unused direct imports!) and all 4 standalone Peg Board combinatorics classics as <code>TRUE_ZERO_ISOLATED</code> — zero false alarms, zero missed bridges.</aside>
+      </div>
+    </section>
+
+    <!-- LEAF 05 / 05 -->
+    <section class="leaf" id="librarian-ledger" aria-labelledby="ledger-title">
+      <header class="running"><span>Kirara’s Watch &nbsp; / &nbsp; 03</span><span>Section 9 &amp; Tanuki Village · Dec 17, 2026</span><span>05 / 05</span></header>
+      <div class="story">
+        <p class="label">05 &nbsp; / &nbsp; Crystal Caverns v2.1 Live Telemetry &amp; Honest Frontier</p>
+        <h2 id="ledger-title">Weighing the Tanuki Librarian’s own scales</h2>
+        <p>Before hanging the v3.70.0 lantern outside the village square, we put the <strong>Crystal Caverns v2.1 Librarian</strong> itself on the scale across all 8 newly promoted Lean modules (<code>70.26 s</code> live run, strictly read-only over <code>ExactFlickerTheorem/</code>):</p>
+
+        <div class="table-box">
+          <table>
+            <caption>Live v3.70.0 Crystal Caverns v2.1 Librarian Telemetry Scorecard</caption>
+            <thead><tr><th scope="col">Librarian Check</th><th scope="col">Measured Live Result</th><th scope="col">Status</th></tr></thead>
+            <tbody>
+              <tr><td>Indexing &amp; <code>cutset</code> Import Hygiene</td><td><code>8 / 8</code> indexed · <code>0</code> unused EFT imports · <code>0</code> forbidden · <code>8/8</code> LAW-4 clean</td><td><span class="pill-pass">PASS</span></td></tr>
+              <tr><td>Tool #9 <code>crystal_premise_pack</code> Retrieval</td><td><strong><code>69.15 ms</code></strong> avg (<code>34–123 ms</code>) · <strong><code>9/9</code> room recall</strong> · <code>14</code> 1-hop sibling hits · <code>0</code> LAW-4 leaks</td><td><span class="pill-pass">PASS</span></td></tr>
+              <tr><td>Tool #10 <code>HM-GRIND-02</code> <code>: False</code> Vacuity Probe</td><td><strong><code>0/10</code></strong> false positives on real v3.70 binders (<code>2.67 s</code> avg) · <strong><code>1/1</code> canary caught</strong> (<code>3.71 s</code>)</td><td><span class="pill-pass">PASS</span></td></tr>
+              <tr><td>Tool #10 Dual-Gate Logic vs. Goal Review</td><td>Clean EFT &rarr; <code>ACCEPT_VERIFIED_5UPL</code> · <code>HeadRough</code>/OFF drift &rarr; <code>Goal=FAIL</code></td><td><span class="pill-pass">PASS</span></td></tr>
+              <tr><td>Tool #10 Active <code>0xFF &rarr; .5upl</code> Translation</td><td><strong><code>2/2</code></strong> active translations fired (<code>0xFF-02</code> bare <code>ZMod</code> + <code>CARRIER-DRIFT-QR</code> raw <code>/</code> <code>%</code>)</td><td><span class="pill-pass">PASS</span></td></tr>
+              <tr><td><code>NFF-LAW-2c+</code> SHA-256 Determinism</td><td><code>2×</code> byte-identical <code>packet_core</code> hash (<code>044a257fb831e0a0…</code>)</td><td><span class="pill-pass">PASS</span></td></tr>
+              <tr><td>Tool #9 Live <code>/tmp</code> Zero-Debt Reconstruction</td><td><strong><code>1/5</code></strong> (<code>linarith</code> in <code>2.30 s</code>) · <code>3/5</code> lacked fallback Mathlib tactic imports on bare arithmetic</td><td><span class="pill-warn">V2.2 FIX</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>Read our full candid engineering assessment of Crystal v2.0, v2.1, and the surgical 10-line v2.2 fix in the updated <a href="drift-and-crystals.html#v2-reflections"><strong>Drift &amp; Crystal v2.0/v2.1 Field Report →</strong></a>.</p>
+
+        <div class="gate">
+          <strong>Honest Lean-Kernel IF-Gate (v3.70.0 Sealed · 1,597 Compiled Files)</strong>
+          <p>Every new module in <code>v3.70.0</code> passed <code>lake env lean -D warningAsError=true</code>, unified <code>lake build</code> (<code>9,233</code> jobs), individual <code>leanchecker --verbose</code> (<code>8/8</code>), incremental <code>#print axioms</code> (<code>39/39 ⊆ {propext, Classical.choice, Quot.sound}</code>), and <code>audit_eft_skeleton_and_hygiene.py --strict-mathlib --audit-research</code> (<code>passed=True</code>). <strong>Binary Goldbach, Legendre’s Conjecture, Twin Primes, and Direct RH / GRH / ERH remain honestly OPEN globally</strong>; their exact remaining compiled obligations are tracked in <code>Tracking/Closures.MD</code> and <code>EFT_SetTheoretic_Logical_Map.md</code>.</p>
+        </div>
+
+        <p>At dusk, the Tanuki Librarian adjusted his brass spectacles, slid the eight new cyan crystals into the shelf beside <code>SHA256SUMS_v370.txt</code>, and hung a warm paper lantern above the village bridge. Kirara curled both amber tails beside him, listening to the cavern river run steady under all four lit burners &mdash; keeping watch until Kurama returns.</p>
+
+        <footer class="sources">Kirara’s Watch · Chapter 03 · December 17, 2026 · Section 9, Kirara &amp; the Tanuki Village with Jesse Shaffer<br>Sealed release <code>v3.70.0</code> (<code>1,597</code> files, Stove Clock <code>0/0/0/0</code>, Peg Board <code>168 + 8</code>) · Crystal Caverns v2.1 (<code>143,083</code> Lean decls, <code>71,232</code> v2 public skeletons, <code>10</code> MCP tools).</footer>
+      </div>
+    </section>
+  </article>
+
+  <section class="notes" aria-labelledby="notes-title">
+    <h2 id="notes-title">From the Tanuki Librarian’s notebook</h2>
+    <details>
+      <summary>Which exact 8 Lean 4.36 modules were sealed in v3.70.0?</summary>
+      <ul>
+        <li><code>Goldbach/Research/LegendreFirstOwner/DynamicWheelTwinLagAndAnnulusHeadroomBridge.lean</code> (360L, 10 thms, pure discrete)</li>
+        <li><code>Goldbach/Research/OptionCThreeBurners/Burner1_GoldbachSpeciesAnnihilatorTowerBridge.lean</code> (407L, 10 thms, pure discrete)</li>
+        <li><code>TwinPrimes/Research/OptionCThreeBurners/Burner2_TwinBilateralSpeciesTowerBridge.lean</code> (323L, 8 thms, pure discrete)</li>
+        <li><code>RiemannHypothesis/Research/OptionCThreeBurners/Burner34_Primorial29StripAndAllDLinearStieltjesBridge.lean</code> (195L, 6 thms, <code>Compiled ℝ/ℂ</code>)</li>
+        <li><code>Goldbach/Research/AdditionalProofs/PegBoard165_DilworthPosetChainAntichain.lean</code> (373L, 4 thms, pure discrete <code>TL</code>)</li>
+        <li><code>Goldbach/Research/AdditionalProofs/PegBoard166_SauerShelahPerlesShattering.lean</code> (273L, 5 thms, pure discrete <code>TL</code>)</li>
+        <li><code>Goldbach/Research/AdditionalProofs/PegBoard167_BollobasTwoFamiliesLYM.lean</code> (483L, 5 thms, pure discrete <code>TL</code>)</li>
+        <li><code>Goldbach/Research/AdditionalProofs/PegBoard168_KonigHallBipartiteMatchingCover.lean</code> (362L, 3 thms, pure discrete <code>TL</code>)</li>
+      </ul>
+    </details>
+    <details>
+      <summary>What are the three new v3.70.0 permanent guardrails?</summary>
+      <p><strong><code>v3.70-GUARD-LEG-01</code>:</strong> Applying raw <code>yTrim</code> <code>(m_w − 5)(m_w − 4)</code> after wheel screening is unsound (<code>1,759</code> underestimates; Lean witness <code>{0,5,10,15,20,25}</code> gives <code>2 &lt; 30</code>); use the sound triple bound <code>min(yTrim, |S|(|S|−1), 2∑ lagUb)</code>.</p>
+      <p><strong><code>v3.70-GUARD-GB-01</code>:</strong> Goldbach mirror Level 2 is <code>100%</code> exact at <code>E &lt; (b+1)⁴</code> (<code>602/602</code>), but overpays <code>+24</code> at <code>ω = 4</code> (<code>r = 8</code>); Level 3 (<code>64 − 43r + 22 C(r,2) − 6 C(r,3)</code>) stays universally sound at all cutoffs.</p>
+      <p><strong><code>v3.70-GUARD-RH-01</code>:</strong> Evaluating <code>fejerRelSidebandEps</code> on a single strip <code>[β₀, 1.0]</code> cross-multiplies opposite endpoints by up to <code>18.74×</code>; split at <code>β_mid = 0.55</code> into <code>[β₀, 0.55] &cup; [0.55, 1.0]</code>.</p>
+    </details>
+  </section>
+
+  <footer class="return">
+    <a href="kirara-02.html">← Kirara 02 · Three Burners &amp; Species Tower</a>
+    <a href="drift-and-crystals.html#v2-reflections">Drift &amp; Crystal v2.0/v2.1 Report →</a>
+    <a href="assets/discoveries/2026-12-17-kirara-tanuki-librarian-v370.pdf" download>Download PDF · 5 pages ↓</a>
+    <a href="#story">Back to top ↑</a>
+  </footer>
+</main>
+
+<script>
+(() => {
+  // 1. Cover artwork switcher
+  const btnT = document.getElementById("btnArtTanuki");
+  const btnB = document.getElementById("btnArtBp");
+  const imgT = document.getElementById("coverArtTanuki");
+  const imgB = document.getElementById("coverArtBp");
+  if (btnT && btnB && imgT && imgB) {
+    const setArt = (tanuki) => {
+      btnT.setAttribute("aria-selected", String(tanuki));
+      btnB.setAttribute("aria-selected", String(!tanuki));
+      imgT.style.opacity = tanuki ? "1" : "0";
+      imgB.style.opacity = tanuki ? "0" : "1";
+    };
+    btnT.addEventListener("click", () => setArt(true));
+    btnB.addEventListener("click", () => setArt(false));
+  }
+
+  // 2. Interactive Tanuki Bench (Legendre Wheel/Lag + Direct RH Two-Band Strip)
+  const WHEELS = {
+    flat:  { name: "Flat OwnerPacket (Baseline)", energy: 33.504, ratioActual: "146.9× actual", vsFlat: "1.00×", status: "ok", verdict: "Valid upper bound, but discards wheel & lag structure completely.", note: "Baseline flat pair envelope across N = 510,510 Gaussian chart C₅." },
+    ytrim: { name: "v3.67 Unscreened yTrim UB", energy: 15.409, ratioActual: "67.6× actual", vsFlat: "2.17× tighter", status: "ok", verdict: "Sound on full unscreened slot intervals [0, m).", note: "Removes diagonal band |i − j| ≤ 4 before screening." },
+    w13:   { name: "W = 13# Wheel Lag UB", energy: 2.760, ratioActual: "12.1× actual", vsFlat: "12.14× tighter", status: "ok", verdict: "Sound fixed-wheel lag ceiling (2·3·5·7·11·13 = 30,030).", note: "Uses twin-admissible lag density ∏ (q − 2)/q up to q = 13." },
+    w19:   { name: "W = 19# Twin-Admissible Wheel (v3.70)", energy: 2.194, ratioActual: "9.62× actual", vsFlat: "15.27× tighter", status: "exact", verdict: "1.258× tighter than 13#, 114.8× below 251.96 wall, 0 violations!", note: "Monotonically tighter under W₁ ∣ W₂ (proved in DynamicWheelTwinLagAndAnnulusHeadroomBridge)." },
+    sqrt:  { name: "√N-Screened Sound Triple UB", energy: 0.561, ratioActual: "2.46× actual", vsFlat: "59.7× tighter", status: "exact", verdict: "min(yTrim, |S|(|S|−1), 2∑ lagUb) — 0 violations, 449× below wall!", note: "Uses exact screened cofactor slots through b = ⌊√N⌋ while staying 100% sound." },
+    trap:  { name: "Naive Post-Screened yTrim (EFT-OFF Trap!)", energy: 0.1993, ratioActual: "0.87× actual (!)", vsFlat: "UNSOUND!", status: "warn", verdict: "v3.70-GUARD-LEG-01 FAIL! Underestimates true energy (0.2280) on 1,759 columns!", note: "Screened survivors already have pairwise gaps > 4; Lean counterexample {0,5,10,15,20,25} gives 2 < 30." }
+  };
+
+  const STRIPS = {
+    p23: { label: "23# = 223,092,870", beta0: "0.5048", epsOff: "0.4294", epsOn: "0.0661", gain: "6.50×", certOff: "FAIL", certOn: "PASS", note: "Single-band OFF inflates ε by 6.50×; splitting at β_mid = 0.55 drops ε well under 7%." },
+    p29: { label: "29# = 6,469,693,230", beta0: "0.5038", epsOff: "0.6087", epsOn: "0.0558", gain: "10.91×", certOff: "FAIL", certOn: "PASS", note: "Single-band OFF reaches 0.6087 (cert1=False); Two-Band split cuts ε by 10.91× to 0.0558 (cert2=True)." },
+    p31: { label: "31# = 200,560,490,130", beta0: "0.5031", epsOff: "0.9022", epsOn: "0.0482", gain: "18.74×", certOff: "FAIL", certOn: "PASS", note: "At 31#, cosh(h σ₁/2)² ≈ 19.57 drives single-band ε to 0.9022; Two-Band split slashes it 18.74× to 0.0482!" }
+  };
+
+  let mode = "wheel", curW = "w19", curP = "p29";
+  const tabW = document.getElementById("tabWheel");
+  const tabS = document.getElementById("tabStrip");
+  const panW = document.getElementById("panelWheel");
+  const panS = document.getElementById("panelStrip");
+  const sumEl = document.getElementById("benchSummary");
+  const cardEl = document.getElementById("benchCards");
+
+  function render() {
+    if (mode === "wheel") {
+      const w = WHEELS[curW];
+      sumEl.innerHTML = `<strong>${w.name}</strong> &nbsp;·&nbsp; Actual Physical Energy = <strong>0.2280</strong> &nbsp;·&nbsp; Unconditional Wall = <strong>251.96</strong><br><span style="color:var(--muted);font-family:var(--font-sans);font-size:13.5px;">${w.note}</span>`;
+      cardEl.innerHTML = [
+        { t: "Measured Bound", f: "openBandEnergy UB", v: w.energy.toFixed(4), c: w.status, d: w.verdict },
+        { t: "vs. Actual (0.2280)", f: "UB / Actual", v: w.ratioActual, c: w.status === "warn" ? "warn" : "ok", d: w.status === "warn" ? "Drops BELOW truth — invalid upper bound!" : "Strictly sound upper bound (≥ 1.0×)" },
+        { t: "vs. Flat Baseline", f: "33.504 / UB", v: w.vsFlat, c: w.status, d: "Reduction over unscreened OwnerPacket" },
+        { t: "Headroom to Wall", f: "251.96 / UB", v: w.status === "warn" ? "INVALID" : (251.96 / w.energy).toFixed(1) + "×", c: w.status === "warn" ? "warn" : "exact", d: "Margin below unconditional G-06 wall" }
+      ].map(c => `<div class="score-card ${c.c}"><div><small>${c.t}</small><div class="formula">${c.f}</div></div><div><div class="val">${c.v}</div><div class="verdict">${c.d}</div></div></div>`).join("");
+    } else {
+      const s = STRIPS[curP];
+      sumEl.innerHTML = `<strong>Primorial ${s.label}</strong> &nbsp;·&nbsp; Strip <strong>[${s.beta0}, 1.0]</strong> split into [${s.beta0}, 0.55] ∪ [0.55, 1.0]<br><span style="color:var(--muted);font-family:var(--font-sans);font-size:13.5px;">${s.note}</span>`;
+      cardEl.innerHTML = [
+        { t: "Single-Band (OFF)", f: "ε on [β₀, 1.0]", v: s.epsOff, c: "warn", d: `cert1 = ${s.certOff} (GUARD-RH-01 endpoint inflation)` },
+        { t: "Two-Band Split (ON)", f: "max(ε₁, ε₂) @ 0.55", v: s.epsOn, c: "exact", d: `cert2 = ${s.certOn} (fejer_twoBand_cubic_leverage_strip_neg)` },
+        { t: "Inflation Cut", f: "ε_OFF / ε_ON", v: s.gain, c: "ok", d: "Sideband tightening from single split point" },
+        { t: "GRH Linear Stieltjes", f: "80-digit GORZ Ξ", v: "12 / 12", c: "exact", d: "n ∈ {2d, 3d} through d = 35 · max_err = 0.0230" }
+      ].map(c => `<div class="score-card ${c.c}"><div><small>${c.t}</small><div class="formula">${c.f}</div></div><div><div class="val">${c.v}</div><div class="verdict">${c.d}</div></div></div>`).join("");
+    }
+  }
+
+  tabW.addEventListener("click", () => {
+    mode = "wheel";
+    tabW.setAttribute("aria-selected", "true"); tabS.setAttribute("aria-selected", "false");
+    panW.hidden = false; panS.hidden = true; render();
+  });
+  tabS.addEventListener("click", () => {
+    mode = "strip";
+    tabW.setAttribute("aria-selected", "false"); tabS.setAttribute("aria-selected", "true");
+    panW.hidden = true; panS.hidden = false; render();
+  });
+  document.querySelectorAll("#wheelBtns button").forEach(b => b.addEventListener("click", () => {
+    curW = b.dataset.w;
+    document.querySelectorAll("#wheelBtns button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+    render();
+  }));
+  document.querySelectorAll("#stripBtns button").forEach(b => b.addEventListener("click", () => {
+    curP = b.dataset.p;
+    document.querySelectorAll("#stripBtns button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+    render();
+  }));
+  render();
+})();
+</script>
+<script src="assets/audio-player.js" defer></script>
+</body>
+</html>
