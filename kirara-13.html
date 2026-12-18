@@ -1,0 +1,717 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Eightfold Wall, the Lossless Octet &amp; the Twin Rescue · Kirara’s Watch 13 | Exact Flicker Theorem</title>
+<meta name="description" content="Kirara’s Chapter 13 chronicle for EFT v3.81.0 (Rev 2 Inclusive 4-Discipline Post-Probe Lab + Paired Lean 4.36 Harvest + Burners 1 &amp; 3 Port, Stove Clock 0/0/0/1, 1,631 compiled Lean 4.36 files): Order-8 R1(24) doubling every Klein-4 Legendre wall unconditionally up to 1,649.20 (33.6× Astra!); lossless H8 zero-EVM integer Parseval &amp; #146 Quarter-Turn Rotor Ω ≤ 5; 93.51% capacitated matching overcharge cut; and Burners 1 &amp; 3 porting Exact Species Dyadic &amp; integer null_cost to Goldbach (8/8 wins) and Twin Primes (72/72 zero-debt, 299/299 wins rescuing (29², 31²) &amp; (569², 571²)).">
+<meta name="author" content="Kirara &amp; Section 9 · Human-directed AI research with Jesse Shaffer">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/ninth-tail.css">
+<style>
+/* Scoped styles for Kirara Chapter 13 — harmonizes with kirara-12.html, ninth-tail.css & site.css */
+#story .cover {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: end;
+  margin: -20px 0 30px;
+  aspect-ratio: 16/9;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #050c16;
+  border: 1px solid var(--rule);
+}
+#story .cover img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+  transition: opacity .25s ease;
+}
+#story .cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(95deg, rgba(5,12,22,.94) 0%, rgba(5,12,22,.60) 44%, rgba(5,12,22,.08) 100%),
+              linear-gradient(180deg, rgba(5,12,22,.08) 0%, rgba(5,12,22,.78) 100%);
+  z-index: -1;
+}
+#story .cover-inner { padding: 4%; max-width: 680px; }
+#story .cover h1 { font-size: clamp(27px, 4.1vw, 48px); line-height: 1.07; color: #fff; margin: 14px 0 12px; }
+#story .cover .label { color: #6ee7b7; }
+#story .cover em { color: #fac76b; font-style: italic; }
+#story .subtitle { color: #c8daf2; font: italic clamp(15.5px, 1.85vw, 20.5px)/1.45 var(--serif); margin-bottom: 1.15em; }
+#story .cover-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+#story .art-switch {
+  position: absolute; top: 14px; right: 14px; z-index: 2;
+  display: flex; gap: 6px; background: rgba(7, 16, 30, .82); padding: 5px;
+  border-radius: 10px; border: 1px solid rgba(56, 232, 255, .38); backdrop-filter: blur(6px);
+}
+#story .art-switch button {
+  border: 1px solid transparent; background: transparent; color: var(--muted);
+  font: 600 11.5px var(--mono); padding: 5px 10px; border-radius: 7px; cursor: pointer;
+}
+#story .art-switch button[aria-selected="true"] {
+  background: rgba(56, 232, 255, .16); border-color: var(--sea); color: #fff;
+}
+#story .prose { font: clamp(18px, 1.9vw, 21px)/1.65 var(--serif); }
+#story .line {
+  font: italic 1.18em/1.38 var(--serif); text-align: center; color: var(--fire);
+  text-wrap: balance; margin: 1.1em auto;
+}
+.prose .sources { font-family: var(--font-sans); }
+#story .kpi-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 22px 0; }
+#story .kpi-card {
+  background: #0c192c; border: 1px solid var(--rule); border-radius: 11px;
+  padding: 14px 12px; text-align: center;
+}
+#story .kpi-card b { display: block; font: 700 clamp(18px, 2.2vw, 24px) var(--mono); color: var(--sea); line-height: 1.2; }
+#story .kpi-card.gold b { color: var(--fire); }
+#story .kpi-card.mint b { color: var(--mint); }
+#story .kpi-card.violet b { color: #c4b5fd; }
+#story .kpi-card small { display: block; margin-top: 5px; font: 12px/1.35 var(--font-sans); color: var(--muted); }
+#story .card-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin: 20px 0; }
+#story .pillar-card { background: #0c192c; border: 1px solid var(--rule); border-radius: 12px; padding: 16px; }
+#story .pillar-card .btag {
+  display: inline-block; font: 600 11px var(--mono); letter-spacing: .07em;
+  text-transform: uppercase; color: var(--sea); margin-bottom: 6px;
+}
+#story .pillar-card.b-gold .btag { color: var(--fire); }
+#story .pillar-card.b-mint .btag { color: var(--mint); }
+#story .pillar-card.b-violet .btag { color: #c4b5fd; }
+#story .pillar-card h3 { margin: 0 0 8px; font: 600 18px/1.25 var(--serif); color: #fff; }
+#story .pillar-card p { font-size: 14.5px; line-height: 1.55; margin: 0 0 8px; }
+#story .pillar-card .bstat { font: 12px var(--mono); color: var(--muted); border-top: 1px solid var(--rule); padding-top: 8px; margin-top: 8px; }
+#story .tanuki-lore {
+  background: linear-gradient(125deg, #0b2032, #0a1628);
+  border: 1px solid #2b5a7d; border-left: 4px solid var(--sea);
+  border-radius: 12px; padding: 18px 20px; margin: 22px 0;
+}
+#story .tanuki-lore h3 { margin: 0 0 8px; color: #7dd3fc; font: 600 19px var(--serif); }
+#story .tanuki-lore p { margin: 0 0 10px; font-size: 15.5px; line-height: 1.6; }
+#story .tanuki-lore p:last-child { margin-bottom: 0; }
+
+/* Interactive Chapter 13 Eightfold Wall & Lossless Octet Bench */
+#story .bench-lab {
+  background: linear-gradient(120deg, #0e1e36, #0a1626);
+  border: 1px solid #35547a; border-radius: 14px; padding: 22px; margin: 26px auto;
+  font-variant-numeric: tabular-nums;
+}
+#story .bench-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+#story .bench-head h3 { margin: 0; font-size: 20px; color: #fff; }
+#story .mode-tabs, #story .pill-row { display: flex; flex-wrap: wrap; gap: 6px; }
+#story .mode-tabs button, #story .pill-row button {
+  font: 13px var(--mono); border: 1px solid #436287; background: #102037; color: var(--ink);
+  padding: 7px 11px; border-radius: 8px; cursor: pointer;
+}
+#story .mode-tabs button:hover, #story .pill-row button:hover { background: #1a3556; }
+#story .mode-tabs button[aria-selected="true"],
+#story .pill-row button[aria-pressed="true"] {
+  border-color: var(--sea); background: #0e2c3e; color: #bae6fd; box-shadow: inset 0 -2px var(--sea);
+}
+#story .ctrl-label { font: 600 11.5px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+#story .slider-box {
+  background: #081322; border: 1px solid #2b496d; border-radius: 10px;
+  padding: 13px 15px; margin-top: 12px;
+}
+#story .slider-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 8px; }
+#story .slider-row:last-child { margin-bottom: 0; }
+#story .snap-btn {
+  font: 600 12px var(--mono); border: 1px solid #436287; background: #102037;
+  color: #e2eeff; padding: 6px 10px; border-radius: 7px; cursor: pointer;
+}
+#story .snap-btn.gold { border-color: rgba(250,199,107,.65); color: #fde68a; background: #292011; }
+#story .snap-btn.mint { border-color: rgba(52,211,153,.65); color: #a7f3d0; background: #102e2a; }
+#story .snap-btn.warn { border-color: rgba(248,113,113,.65); color: #fecdd3; background: #29131b; }
+#story .snap-btn[aria-pressed="true"] { box-shadow: inset 0 0 0 1px #fff; }
+#story .bench-summary {
+  background: #081322; border: 1px solid var(--rule); border-radius: 10px;
+  padding: 13px 15px; margin: 14px 0; font: 14px/1.55 var(--mono); color: #dbe8fb;
+}
+#story .bench-summary strong { color: var(--fire); }
+#story .score-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+#story .score-card {
+  background: #0c192c; border: 1px solid var(--rule); border-radius: 10px; padding: 12px;
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+#story .score-card.ok { border-color: rgba(52, 211, 153, .55); }
+#story .score-card.warn { border-color: rgba(248, 113, 113, .72); background: #26121b; }
+#story .score-card.exact { border-color: var(--sea); background: #0d2336; }
+#story .score-card.gold { border-color: rgba(250, 199, 107, .65); background: #221b0f; }
+#story .score-card small { display: block; font: 600 11px var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+#story .score-card .formula { font: 12px/1.35 var(--mono); color: #9ec0e6; margin: 4px 0 8px; }
+#story .score-card .val { font: 700 18px/1.2 var(--mono); color: #fff; word-break: break-word; }
+#story .score-card.ok .val, #story .score-card.exact .val { color: var(--mint); }
+#story .score-card.gold .val { color: var(--fire); }
+#story .score-card.warn .val { color: #ff8e9e; }
+#story .score-card .verdict { margin-top: 6px; font: 12px/1.35 var(--font-sans); color: var(--muted); }
+#story .score-card.warn .verdict { color: #ffb3be; }
+#story .score-card.exact .verdict { color: #9deef9; }
+#story .score-card.gold .verdict { color: #fde68a; }
+#story .svg-box { background: #0b1729; border: 1px solid var(--rule); border-radius: 12px; padding: 16px; margin: 20px 0; }
+#story .svg-box svg { background: transparent; width: 100%; height: auto; }
+#story .svg-box figcaption { margin-top: 10px; font-size: 13.5px; }
+@media (max-width: 820px) {
+  #story .kpi-strip, #story .score-grid { grid-template-columns: repeat(2, 1fr); }
+  #story .card-grid-2 { grid-template-columns: 1fr; }
+  #story .cover { aspect-ratio: auto; min-height: 360px; }
+}
+@media (max-width: 560px) {
+  #story .kpi-strip, #story .score-grid { grid-template-columns: 1fr; }
+  #story .art-switch { position: static; margin: 12px 12px 0; justify-content: center; }
+  #story .cover { display: flex; flex-direction: column; min-height: 0; }
+  #story .cover img { position: static; height: auto; }
+  #story .cover::after { display: none; }
+  #story .cover-inner { padding: 14px; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#story">Skip to the chapter</a>
+<header class="site-nav"><a class="site-brand" href="index.html"><img class="site-brand-icon" src="favicon.svg" alt=""><span>lemniscate.shaffer.one</span><span class="site-brand-sub">EFT v3.81</span></a><nav class="site-nav-links" aria-label="Primary"><a class="site-nav-link" href="index.html">Home</a><a class="site-nav-link" href="discoveries.html">Discoveries</a><a class="site-nav-link" href="pegboard.html">Peg Board</a><a class="site-nav-link" href="lemniscate-spine.html">Lemniscate</a><a class="site-nav-link" href="grid-explorer.html">Grid</a><a class="site-nav-link" href="coordinate-grid.html">Signed Q/r</a><a class="site-nav-link" href="omc-grid-explorer.html">OMC Lab</a><a class="site-nav-link" href="omc.html">OMC &amp; 5iBER</a><a class="site-nav-link" href="kurama.html">Kurama</a><a class="site-nav-link" href="crystal-explorer.html">Crystals</a><a class="site-nav-link" href="drift-and-crystals.html">Drift</a><a class="site-nav-link" href="bibliography.html">Bibliography</a><a class="site-nav-link" href="overview.html">Observatory</a><a class="site-nav-link" href="bridge-cards.html">Bridge Cards</a><a class="site-nav-link" href="https://github.com/JesseJShaffer/ExactFlickerTheorem" target="_blank" rel="noopener">GitHub ↗</a></nav><details class="site-nav-menu is-active"><summary aria-label="Discovery Blog and Astra Reflections menu">Journal <span class="caret" aria-hidden="true">▾</span></summary><div class="site-nav-dropdown" role="menu"><div class="site-nav-drop-head">Kirara’s Watch &amp; The Ninth Tail</div><a class="site-nav-drop-item" href="kirara-13.html" aria-current="page" role="menuitem"><strong><span class="site-nav-drop-tag">KIRARA 13 · V3.81</span>The Eightfold Wall, the Lossless Octet &amp; the Twin Rescue</strong><small>Dedicated chapter · Order-8 R1(24) DOUBLED 0-hrho walls (1,649.20 = 33.6× Astra!), lossless H8 EVM=0 Parseval + #146 Rotor Ω≤5, 93.51% matching cut, &amp; Burners 1 &amp; 3 rescuing Twin (29²,31²) &amp; (569²,571²) (72/72 zero-debt!) + 5-page PDF</small></a><a class="site-nav-drop-item" href="kirara-12.html" role="menuitem"><strong><span class="site-nav-drop-tag">KIRARA 12 · V3.80</span>The Parity-Breaking Floor, the Signed 64-Clock &amp; the Forty-Zero Horizon</strong><small>Dedicated chapter · R1(24) + Exact Species Dyadic floor (100/100 beats PZ @ 2M), discrete integer null_cost (36.24 vs 1.75 vs 271.03 Selberg), signed mod-64 99.6% fix, 70.53% matching cut &amp; Burner 4 67# 40-zero + #122 &lt;0.27% Ξ sandwich + 5-page PDF</small></a><a class="site-nav-drop-item" href="kirara-11.html" role="menuitem"><strong><span class="site-nav-drop-tag">KIRARA 11 · V3.79</span>The Twelve-Step Lantern, the Twin Parity Gate &amp; the Unconditional 824.60 Wall</strong><small>Dedicated chapter · Goldbach Mod-6/12 step locks (+305..+2,428 pairs, 53.7×), Twin 71/71 zero-debt Cross-Arm Sum-Parity (64/168 positive), &amp; unconditional χ₁₂ discharging ALL FOUR Legendre walls (824.60/477.40/412.30) + 5-page PDF</small></a><a class="site-nav-drop-item" href="kirara-10.html" role="menuitem"><strong><span class="site-nav-drop-tag">KIRARA 10 · V3.78</span>The Fourfold Gate, the 0.5009 Horizon &amp; the Five-Gap Spine</strong><small>Dedicated chapter · Klein-4 R1 Legendre 824.60 wall &amp; +968 floor@100k, 67#@[0.5009,1] + 40-zero T₁₂₁ discharge, #122 Ξ kernel + 5-gap Laguerre spine &amp; 5-page PDF</small></a><a class="site-nav-drop-item" href="kirara-09.html" role="menuitem"><strong><span class="site-nav-drop-tag">KIRARA 09 · V3.77</span>The Chiral Mirror, the Renamed Lock &amp; the Lossless Wave</strong><small>Dedicated chapter · Goldbach chiralNoSq pure 2M_ch−C₁_ch=π_ch (305/305), 70/70 Twin Primes, Crystal v2.3 Prop 3.1 + Tool #11, Mod12PQC Gate G14 &amp; 5-page PDF</small></a><a class="site-nav-drop-item" href="kirara-08.html" role="menuitem"><strong><span class="site-nav-drop-tag">KIRARA 08 · V3.75</span>The Open Shell &amp; the One-Dimensional Spine</strong><small>Dedicated chapter · Legendre open (N², (N+1)²) pure 2M−C₁=π (254/254), 43#@[0.5018,1] + Abel tail curing #19, GRH 1D M=n+d spine + T≤2 c=5/2 (#21) &amp; 5-page PDF</small></a><a class="site-nav-drop-item" href="kirara-07.html" role="menuitem"><strong><span class="site-nav-drop-tag">KIRARA 07 · V3.74</span>The Clear Window &amp; the Quartic Silence</strong><small>Dedicated chapter · Open (p₁², p₂²) zero-power/zero-triprime extinction (163/163), Goldbach cube-root 2N², 41# quartic nodes &amp; GRH linear n ≥ 1.5d &amp; 5-page PDF</small></a><a class="site-nav-drop-item" href="kirara-06.html" role="menuitem"><strong><span class="site-nav-drop-tag">KIRARA 06 · V3.73</span>The Bilateral Mirror &amp; the Lossless Angle</strong><small>Dedicated chapter · Bilateral Legendre #052 + 4 Cayley locks, distinct-var stripping, lossless #150 EF-QAM/FPSK &amp; 5UPCL-EF (0 EVM) &amp; 5-page PDF</small></a><a class="site-nav-drop-item" href="kirara-05.html" role="menuitem"><strong><span class="site-nav-drop-tag">KIRARA 05 · V3.72</span>The Tuned Node &amp; the Cross-Arm Shield</strong><small>Dedicated chapter · Goldbach/Twin #052 + 2-Ray Bonf (59/59), 37# node tuning (25×–48×), GRH linear-n κ_ray &amp; 5-page PDF</small></a><a class="site-nav-drop-item" href="kirara-04.html" role="menuitem"><strong><span class="site-nav-drop-tag">KIRARA 04 · V3.71</span>The Green Lantern &amp; the Two-Ray Bridge</strong><small>Dedicated chapter · Crystal v2.2 (5/5 green), #052 LPF, 2-Ray Bonf, 23#/29#/31# strips &amp; 5-page PDF</small></a><a class="site-nav-drop-item" href="kirara-03.html" role="menuitem"><strong><span class="site-nav-drop-tag">KIRARA 03 · V3.70</span>Kirara &amp; the Tanuki Librarian</strong><small>Dedicated chapter · Tanuki Village, 4-Burner Push (0/0/0/0), Sprint #33 &amp; 5-page PDF</small></a><a class="site-nav-drop-item" href="kirara-02.html" role="menuitem"><strong><span class="site-nav-drop-tag">KIRARA 02 · V3.69</span>Three Burners and the Species Tower</strong><small>Dedicated chapter · 3-Burner rotation, Species Tower, G-06 closed &amp; 5-page PDF</small></a><a class="site-nav-drop-item" href="discoveries.html#dec-16-2026-kirara-watch" role="menuitem"><strong><span class="site-nav-drop-tag">KIRARA 01 · V3.67</span>Kirara’s Twin-Tailed Watch</strong><small>Zero-gcd annulus, 251.96 wall (v3.67) + Sprint #32 · 5-page PDF</small></a><a class="site-nav-drop-item" href="ninth-tail-07.html" role="menuitem"><strong><span class="site-nav-drop-tag">EP 07 · DEC 16</span>Two knocks at 299</strong><small>Ride the square scale · 5-page PDF</small></a><div class="site-nav-drop-sep"></div><div class="site-nav-drop-head">Peg Board &amp; Discovery Log</div><a class="site-nav-drop-item" href="pegboard.html" role="menuitem"><strong><span class="site-nav-drop-tag">CENTRAL BOARD</span>Peg Board Master Tracker (172 + 12)</strong><small>Single filterable board: Proven TL, Solved Variants, 28 Open Foundations &amp; 12 Upgrades</small></a><a class="site-nav-drop-item" href="discoveries.html" role="menuitem"><strong>All Daily Discovery Summaries</strong><small>Plain-language research digests &amp; downloadable PDFs</small></a><div class="site-nav-drop-sep"></div><div class="site-nav-drop-head">Source, Reflections &amp; Field Notes</div><a class="site-nav-drop-item" href="https://github.com/JesseJShaffer/ExactFlickerTheorem" target="_blank" rel="noopener"><strong>ExactFlickerTheorem on GitHub ↗</strong><small>Public Lean 4.36 repository · 1,631 compiled modules (v3.81.0)</small></a><a class="site-nav-drop-item" href="drift-and-crystals.html#v23-entry" role="menuitem"><strong><span class="site-nav-drop-tag">V2.3 ENTRY</span>Drift Report &amp; Crystal v2.3 Field Notes</strong><small>Complexity-hardened Librarian: 54,367 Prop 3.1 keys, Tool #11 (118 guardrails) &amp; anti-renaming Hall Monitor</small></a><a class="site-nav-drop-item" href="astra-on-crystals-02.html" role="menuitem"><strong><span class="site-nav-drop-tag">DEC 16</span>What the zero missed</strong><small>Astra on the Crystals · 3-page PDF</small></a><a class="site-nav-drop-item" href="crystal-explorer.html" role="menuitem"><strong>Crystal Caverns v2.3 Explorer (v3.81.0)</strong><small>143,972 total Lean decls · 54,367 Prop 3.1 keys · 11 MCP tools · 118 guardrails</small></a></div></details><div class="site-nav-meta"><span class="live-dot"></span><span>Lean 4.36.0 · v3.81.0 Sealed</span></div></header>
+
+<main id="story">
+  <header class="mast">
+    <div><span class="tag">Kirara’s Watch · 13</span> <span class="dash">/</span> <span>Neon Path 12 (v3.81.0) — 4-Discipline Post-Probe Lab · Order-8 R1(24) Doubled Walls &amp; Burners 1 &amp; 3 Rescue</span></div>
+    <a href="assets/discoveries/2026-12-17-kirara-13-eightfold-wall-lossless-rotor-v381.pdf" class="btn primary" download>Download PDF · 5 pages ↓</a>
+  </header>
+
+  <nav class="trail" aria-label="Kirara and Ninth Tail reading order">
+    <a href="kirara-11.html"><b>KIRARA 11</b> Three-Lantern Wall (v3.79)</a>
+    <a href="kirara-12.html"><b>KIRARA 12</b> Parity Floor &amp; 64-Clock (v3.80)</a>
+    <a href="#eightfold-wall" aria-current="location"><b>KIRARA 13</b> Eightfold Wall &amp; Octet (v3.81)</a>
+    <a href="#eightfold13-bench"><b>LAB</b> R1(24) Wall, LIVE H8 &amp; Twin Rescue</a>
+    <a href="crystal-explorer.html"><b>CRYSTALS</b> v2.3 Explorer (118 Guardrails)</a>
+  </nav>
+
+  <article aria-labelledby="title">
+    <!-- LEAF 01 / 05 -->
+    <section class="leaf" id="eightfold-wall" aria-labelledby="title">
+      <header class="running"><span>Kirara’s Watch &nbsp; / &nbsp; 13</span><span>Section 9 &amp; Tanuki Village · Dec 17, 2026</span><span>01 / 05</span></header>
+      <div class="cover">
+        <div class="art-switch" role="tablist" aria-label="Chapter 13 cover artwork">
+          <button type="button" id="btnArtWall" role="tab" aria-selected="true">Eightfold Wall &amp; Octet</button>
+          <button type="button" id="btnArtBp" role="tab" aria-selected="false">Kirara Blueprint</button>
+        </div>
+        <img id="coverArtWall" src="assets/kirara-13-eightfold-wall-lossless-rotor.webp" width="1280" height="720" alt="Kirara the twin-tailed spirit cat perched on a stone observatory parapet beside a towering translucent crystal prism ringed by three interlocking cyan, emerald-mint, and amber-gold rings, a luminous checkerboard cube projecting parallel beams into a four-spoked Quarter-Turn compass rotor, and twin lantern-lit arch bridges spanning the misty gorge above Tanuki Village.">
+        <img id="coverArtBp" src="assets/kirara-blueprint.webp" width="1280" height="720" style="opacity:0;pointer-events:none;" alt="Kirara drawn in glowing gold and electric-cyan architectural wireframe over concentric mathematical arcs.">
+        <div class="cover-inner">
+          <p class="label"><time datetime="2026-12-17">December 17, 2026</time> · Kirara Chapter 13 · EFT v3.81.0 · Neon Path 12</p>
+          <h1 id="title">The Eightfold Wall, the Lossless Octet &amp;<br> <em>the Twin Rescue</em></h1>
+          <p class="subtitle">Order-8 R1(24) doubling every unconditional Legendre wall to 1,649.20 (33.6× Astra!), zero-EVM H8 integer Parseval &amp; #146 Quarter-Turn Rotor Ω ≤ 5, 93.51% capacitated matching cut, and Burners 1 &amp; 3 rescuing Twin (29², 31²) &amp; (569², 571²)</p>
+          <div class="cover-actions">
+            <a class="btn key" href="#eightfold13-bench">Open the Eightfold &amp; H8 Live Bench ↓</a>
+            <a class="btn" href="kirara-12.html">← Read Chapter 12 (Parity Floor &amp; 64-Clock)</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="story prose">
+        <p>Chapter 12 had split Selberg’s parity mirror down the middle — leaving two crisp Legendre seams ahead and an open question from Jesse: could we connect our freshly upgraded lossless <strong>FTDM, Walsh–Hadamard EF-QAM, and <code>6!</code>-FPSK</strong> machinery directly onto those seams, stress-test every external idea without swallowing hidden drift, and carry the Exact Species Dyadic &amp; discrete integer <code>null_cost</code> victories straight over to <strong>Goldbach</strong> and <strong>Twin Primes</strong>? Section 9 launched the 5-worker <strong><code>PostProbe4DisciplineLab_v381</code></strong> across all four mathematical disciplines — Analytic Type-II <code>u</code>-outer, Group-Theoretic PID &amp; Order-8 Mod-24 characters, Set-Theoretic <code>#164+</code> <code>K_{s,t}</code> Turán &amp; capacitated matching, and Spectral FTDM / <code>H8</code> / <code>#146</code> Quarter-Turn Rotor — plus a dedicated Burners 1 &amp; 3 port, then harvested <strong><code>+4</code> zero-debt Lean 4.36 modules</strong> (<code>2,432</code> lines, <code>56</code> audited public theorems / <code>78</code> public decls, <code>4/4</code> <code>leanchecker --verbose</code> PASS, <code>0</code> unused direct EFT imports) lifting ExactFlickerTheorem to <strong><code>1,631</code> compiled Lean files</strong> and Stove Clock <strong><code>0 / 0 / 0 / 1</code></strong>!</p>
+        <p>The mathematical crown jewel snapped into place while formalizing the Order-8 character bank <code>R1(24)</code> (<code>q ≡ 1 mod 24</code>): the two primitive Mod-8 characters obey the exact identity <strong><code>χ₊₈(d) · χ₋₈(d) = χ₋₄(d)</code></strong> for every natural number <code>d</code>! That immediately factors the full eight-character indicator into three positive-semidefinite quadratic gates: <strong><code>(1 + χ₋₃)(1 + χ₊₈)(1 + χ₋₈) ≥ 0</code></strong> everywhere on <code>ℕ</code>. Pairing that factorization with four elementary factorial-convolution character bounds (<code>|S₊₈| ≤ 41/4</code>, <code>|S₋₈| ≤ 9/2</code>, <code>|S₊₂₄| ≤ 21/2</code>, <code>|S₋₂₄| ≤ 9</code> → combined <code>C_{R1(24)} = 4093/320 &lt; 13</code>) discharged <code>hrho</code> <strong>unconditionally</strong> and <strong>DOUBLED EVERY Klein-4 Legendre wall</strong>: <code>824.60 →</code> <strong><code>1,649.20</code></strong> (<code>1,699.44</code> for <code>M ≥ 100</code> — <strong><code>33.6×</code> Astra’s <code>49.024</code> baseline!</strong>) and fixed-<code>M</code> <code>200/11 ≈ 18.182</code> at <code>cbrt(U)</code>; <strong><code>907.06</code> / <code>10</code></strong> at <code>√N</code>; and <strong><code>604.70</code> / <code>20/3</code> + Direct Dyadic Support Fusion</strong> at parity-free <code>N^{1/3}</code>!</p>
+        <p>Just as important was the discipline of keeping every guardrail honest. Across <code>D1–D4</code>, our 4-track adversarial harness logged <strong><code>0</code> control false positives</strong> while catching six sharp structural limits in <code>v3.81-GUARD-LEG-01</code> (including the exact asymptotic crossing of every fixed nested-<code>24p</code> wheel, why unscreened <code>u</code>-outer trades <code>ln b</code> for <code>ln N</code>, the cubic distinct-support sign trap on <code>13/40</code> rows, bare <code>K_{2,2}</code> saturation on thin bipartite graphs, and zero prospective rotor signal in Mod-24 / <code>5!</code>-FPSK bins). Meanwhile, Worker <code>D3</code> slashed <code>R1</code> single-hit matching overcharge by <strong><code>93.51%</code></strong> at <code>N = 295,367</code> (<code>5,134 → 723</code> vs <code>417</code> actual), Module 1 sealed lossless <code>H8</code> (<code>EVM = 0</code>) integer Parseval, <code>6!</code>-FPSK, and the <code>#146</code> Quarter-Turn Rotor <code>Ω ≤ 5</code> horizon (<code>4π = 5 N_i − ∑_{R=i} Ω</code>), and <strong>Module 3 (<code>Burner13</code>)</strong> brought Twin Primes to <strong><code>72 / 72</code> zero-debt</strong> — scoring <strong><code>299 / 299</code> strict <code>null_cost</code> wins over continuous Cauchy</strong> and literally <strong>rescuing <code>(29², 31²)</code> and <code>(569², 571²)</code></strong> where continuous Cauchy had failed!</p>
+
+        <div class="tanuki-lore">
+          <h3>Four Zero-Debt Lean 4.36 Bridges Sealed in v3.81.0 (2,432L · 56 Public Thms / 78 Decls · 0 Unused Direct Imports)</h3>
+          <p><strong>1. Module 1 — <code>LegendreUOuterPIDRotorAndLosslessH8QAMBridge</code> (<code>807</code>L · <code>22</code> Thms · <code>0 ℝ/ℂ</code>):</strong> Proves exact Type-II <code>u</code>-outer transposition, nested-<code>24p</code> phase capacities wired straight into <code>#097</code> <code>ParityBypassCertificate</code>, exact PID norm-product collision bijection + honest cubic sign-trap identity (<code>4 C₁ − 4 C₂ + 3 C₃ = 4|S| + 84 H₈ + 1260 H₁₆</code>), Peg Board <code>#164+</code> <code>K_{2,2}</code>/<code>K_{1,3}</code> incidence, lossless <code>H8</code> <code>EVM = 0</code> Parseval + Mod-24 8-char indicator + <code>6!</code>-FPSK bijection, and <code>#146</code> Quarter-Turn Rotor <code>Ω ≤ 5</code> horizon!</p>
+          <p><strong>2. Module 2A — <code>LegendreMod24PrimitiveCharacterBounds</code> (<code>773</code>L · <code>11</code> Thms · <code>Compiled ℝ/ℂ</code>):</strong> Proves elementary factorial-convolution bounds on all four new primitive Mod-24 characters (<code>|S₊₈| ≤ 41/4</code>, <code>|S₋₈| ≤ 9/2</code>, <code>|S₊₂₄| ≤ 21/2</code>, <code>|S₋₂₄| ≤ 9</code>) plus the exact algebraic bridge <code>chiP8_mul_chiM8_eq_chiM4</code> (<code>10s</code> compile, zero heartbeat overrides!).</p>
+          <p><strong>3. Module 2B — <code>LegendreOrder8R1Mod24UnconditionalWallBridge</code> (<code>421</code>L · <code>12</code> Thms · <code>Compiled ℝ/ℂ</code>):</strong> Proves <code>(1 + χ₋₃)(1 + χ₊₈)(1 + χ₋₈) ≥ 0</code> and <code>heightRate_r1_24Accept_le</code> (<code>C_{R1(24)} = 4093/320 &lt; 13</code>), discharging <code>hrho</code> unconditionally on ALL doubled Order-8 <code>R1(24)</code> walls: <strong><code>1,649.20 / 1,699.44</code> &amp; <code>200/11</code></strong> at <code>cbrt(U)</code> (<code>N ≥ 2^6609</code>), <strong><code>907.06 / 10</code></strong> at <code>√N</code> (<code>N ≥ 2^2828</code>), and <strong><code>604.70 / 20/3</code> + Dyadic Support Fusion</strong> at parity-free <code>N^{1/3}</code> (<code>N ≥ 2^4476</code>)!</p>
+          <p><strong>4. Module 3 — <code>Burner13_GoldbachTwinDyadicAndIntegerNullCostBridge</code> (<code>431</code>L · <code>11</code> Thms · <code>0 ℝ/ℂ</code> · <code>72/72</code> TwinPrimes zero-debt!):</strong> Ports Exact Species Dyadic Support Floors (<code>8/8</code> Goldbach 4th-root wins), Fixed-<code>M</code> flat-energy walls, deterministic <code>INFEASIBLE</code> exhaustion (<code>4/8</code> Goldbach, <code>27</code> Twin), and discrete integer <code>null_cost</code> dominance over continuous Cauchy (<code>299/299</code> Twin wins, rescuing <code>(29², 31²)</code> &amp; <code>(569², 571²)</code>)!</p>
+        </div>
+
+        <p class="line">“Three interlocking rings double every wall in silence; eight crystal facets carry energy without a grain of blur; and integer steps light the twin arches continuous geometry left dark.”</p>
+
+        <div class="kpi-strip">
+          <div class="kpi-card"><b>1,631</b><small>Compiled Lean 4.36 files (<code>72/72</code> Twin zero-debt)</small></div>
+          <div class="kpi-card gold"><b>1,649.20</b><small><code>0-hrho</code> Order-8 <code>R1(24)</code> wall (<strong>33.6×</strong> Astra!)</small></div>
+          <div class="kpi-card mint"><b>299 / 299 · 93.5%</b><small>Twin <code>null_cost</code> wins · <code>D3</code> matching cut</small></div>
+          <div class="kpi-card violet"><b>0 / 0 / 0 / 1</b><small>Stove Clock · <code>54,367</code> Prop 3.1 keys · <code>118</code> guards</small></div>
+        </div>
+
+        <footer class="sources">Kirara’s Watch · Chapter 13 · Section 9, Kirara &amp; the Tanuki Librarian with Jesse Shaffer · Built on sealed EFT <code>v3.81.0</code> (<code>PostProbe4DisciplineLab_v381</code>: <code>5</code> workers <code>D1–D5</code>, <code>7</code> scripts, <code>6</code> receipts, <code>NFF-LAW-2c [PASS]</code>, <code>18/18</code> independent recomputations, <code>0</code> control FPs across <code>deleted/double_even/1+λ</code>; <code>+4</code> zero-debt Lean modules, <code>2,432</code>L, <code>56</code> audited public thms [<code>78</code> decls], <code>4/4</code> <code>leanchecker --verbose</code> PASS, <code>0</code> unused direct EFT imports, Stove Clock <code>0 / 0 / 0 / 1</code>) &amp; Crystal Caverns <code>v2.3</code> (<code>SHA256SUMS_v382.txt</code> · <code>143,972</code> total Lean decls · <code>71,817</code> v2.3 public decls · <code>54,367</code> Prop 3.1 keys · <code>118</code> guardrails · <code>21/21</code> witnesses live · Tool <code>#11</code> clean).<br>Honest IF-Gate: All four flagship conjectures remain honestly <strong>OPEN</strong> globally.</footer>
+      </div>
+    </section>
+
+    <!-- LEAF 02 / 05 -->
+    <section class="leaf" id="four-disciplines" aria-labelledby="fd-title">
+      <header class="running"><span>Kirara’s Watch &nbsp; / &nbsp; 13</span><span>Section 9 &amp; Tanuki Village · Dec 17, 2026</span><span>02 / 05</span></header>
+      <div class="story">
+        <p class="label">02 &nbsp; / &nbsp; Modules 1, 2A &amp; 2B · Four Mathematical Disciplines United (<code>2,001</code>L · <code>45</code> Public Thms)</p>
+        <h2 id="fd-title">How Three Character Rings Doubled Every Wall — &amp; Why Every Honest Guardrail Matters</h2>
+        <p>By running all four mathematical disciplines side by side on the exact same sealed carriers, we harvested every genuine algebraic gain while instantly quarantining every tempting mirage:</p>
+
+        <div class="card-grid-2">
+          <div class="pillar-card b-gold">
+            <span class="btag">Group Theory · Order-8 R1(24)</span>
+            <h3><code>(1 + χ₋₃)(1 + χ₊₈)(1 + χ₋₈) ≥ 0</code></h3>
+            <p>Because <code>χ₊₈ · χ₋₈ = χ₋₄</code> identically on all <code>d : ℕ</code>, the Order-8 indicator over <code>(ℤ/24ℤ)ˣ</code> splits into three nonnegative quadratic factors with zero GRH or Siegel–Walfisz input! Bounding the four new primitive character sums elementarily gives <code>C_{R1(24)} = 4093/320 &lt; 13</code>, cutting asymptotic bank density in half from <code>1/4 → 1/8</code> and <strong>doubling EVERY unconditional wall</strong>: <strong><code>1,649.20</code></strong> (<code>cbrt(U)</code>), <strong><code>907.06</code></strong> (<code>√N</code>), and <strong><code>604.70</code> + Dyadic Fusion</strong> (<code>N^{1/3}</code>)!</p>
+            <div class="bstat">1,649.20 = exact 2× Klein-4 (824.60) = 33.6× Astra Dec 16 (49.024) · Fixed-M: 200/11, 10, 20/3!</div>
+          </div>
+
+          <div class="pillar-card b-mint">
+            <span class="btag">Spectral FTDM · Lossless H8 &amp; #146 Rotor</span>
+            <h3>Zero-EVM Octet &amp; <code>Ω ≤ 5</code> Horizon</h3>
+            <p>On <code>(ℤ/24ℤ)ˣ</code>, the signed <code>8×8</code> Walsh–Hadamard matrix satisfies <code>H8 · H8ᵀ = 8 I₈</code> with exact zero-EVM roundtrip and integer Parseval <code>∑(H8·v)² = 8∑v²</code> (<code>32/32</code> exact; at <code>N = 510,510</code>, DC energy is <strong><code>99.99989%</code></strong> on <code>M</code> and <strong><code>99.98858%</code></strong> on <code>π</code>!), alongside lossless <code>6!</code>-FPSK (<code>14,730</code> roundtrips, <code>0</code> collisions) and the <code>#146</code> Quarter-Turn Rotor horizon <code>Ω ≤ 5</code> giving <strong><code>4π + ∑_{R=i} Ω = 5 N_i</code></strong> (where True Selberg <code>1 + λ</code> vanishes identically with <code>N_i = 0</code>!).</p>
+            <div class="bstat">Honest firewall (v3.81-GUARD-D4-ROTOR): 0/8 prospective rotor signal in Mod-24 H8 or 5!-FPSK bins.</div>
+          </div>
+
+          <div class="pillar-card">
+            <span class="btag">Set Theory · #164+ K_{s,t} &amp; Matching</span>
+            <h3><code>K_{2,2}</code> / <code>K_{1,3}</code> &amp; <code>−93.51%</code> Overcharge</h3>
+            <p>Module 1 wires Peg Board <code>#164+</code> (<code>kovari_sos_turan_Kst_power_bound</code>) directly onto Legendre owner-address incidence graphs, proving <code>K_{2,2}</code>-freeness on <code>(√(2N), N]</code> and <code>K_{1,3}</code>-freeness on <code>(cbrt(U), N]</code> (<code>30/30</code>) while honestly logging bare KST saturation (<code>v3.81-GUARD-D3-KST</code>). Simultaneously, Worker <code>D3</code>’s two-sided <code>T5c</code> (<code>icbrt(N)</code>-rough capacitated flow) cuts <code>R1</code> single-hit overcharge at <code>N = 295,367</code> from <code>5,134 →</code> <strong><code>723</code></strong> vs <code>417</code> actual — a <strong><code>93.51%</code> phantom-strike cut</strong> (<code>0</code> underestimates)!</p>
+            <div class="bstat">Ratio drops from 12.31× (T1 raw) → 4.50× (T2) → 2.26× (T3 19-rough) → 1.734× actual (T5c)!</div>
+          </div>
+
+          <div class="pillar-card b-violet">
+            <span class="btag">Analytic &amp; PID Guardrails · v3.81-GUARD-LEG-01</span>
+            <h3>No Shortcuts Left Unaudited</h3>
+            <p>Worker <code>D1</code> verified <code>48/48</code> exact Type-II <code>u</code>-outer transpositions and wired nested-<code>24p</code> capacities into <code>#097</code> <code>ParityBypassCertificate</code> (hitting <code>INFEASIBLE</code> at <code>2M</code> from <code>W120</code> onward) — while proving every fixed wheel <code>W</code> crosses <code>M ~ N/ln N</code> (<code>W120120</code> at <code>10^{9.80}</code>), <code>α = 1</code> is uniquely scale-invariant, and bare <code>u</code>-outer without screening inner <code>p</code> trades <code>ln b</code> for <code>ln N</code> (<code>0.86×</code>). Worker <code>D2</code> verified <code>40/40</code> PID collision bijections AND caught the cubic support sign trap on <code>13/40</code> rows!</p>
+            <div class="bstat">Pinpoints the real v3.82 Legendre frontier: doubly-screened Type-II (u, p) dispersion + T5c flow on R1(24)!</div>
+          </div>
+        </div>
+
+        <figure class="svg-box">
+          <svg viewBox="0 0 760 212" role="img" aria-label="v3.81.0 4-Discipline Harvest architecture: Module 1 pure-discrete u-outer + PID + H8 + Rotor + Kst, Modules 2A+2B Order-8 R1(24) doubled unconditional 1,649.20 walls, and Module 3 Burners 1 & 3 Goldbach & Twin Primes 72/72 zero-debt rescue.">
+            <defs>
+              <linearGradient id="g13M1" x1="0" x2="1" y1="0" y2="0"><stop offset="0%" stop-color="#0b2a26"/><stop offset="100%" stop-color="#0d2238"/></linearGradient>
+              <linearGradient id="g13M2" x1="0" x2="1" y1="0" y2="0"><stop offset="0%" stop-color="#29200e"/><stop offset="100%" stop-color="#0d2336"/></linearGradient>
+              <linearGradient id="g13M3" x1="0" x2="1" y1="0" y2="0"><stop offset="0%" stop-color="#1b1a3b"/><stop offset="100%" stop-color="#0c243a"/></linearGradient>
+            </defs>
+            <text x="16" y="21" fill="#9cc2e6" font-family="monospace" font-size="11.2" font-weight="700">EFT v3.81.0 — 4-DISCIPLINE LAB (D1–D5) · +4 ZERO-DEBT MODULES (2,432L · 56 THMS) · STOVE 0 / 0 / 0 / 1</text>
+            <rect x="14" y="34" width="234" height="126" rx="10" fill="url(#g13M1)" stroke="#34d399" stroke-width="1.5"/>
+            <text x="131" y="54" text-anchor="middle" fill="#6ee7b7" font-family="monospace" font-size="10.9" font-weight="700">MOD 1 · DISCRETE (0 ℝ/ℂ)</text>
+            <text x="131" y="74" text-anchor="middle" fill="#e0f2fe" font-family="monospace" font-size="10.0">Type-II u-outer + #097 24p</text>
+            <text x="131" y="92" text-anchor="middle" fill="#fde68a" font-family="monospace" font-size="10.0">PID Bijection + Cubic Trap</text>
+            <text x="131" y="110" text-anchor="middle" fill="#6ee7b7" font-family="monospace" font-size="10.0">H8 EVM=0 Parseval + 6!-FPSK</text>
+            <text x="131" y="128" text-anchor="middle" fill="#7dd3fc" font-family="monospace" font-size="10.0">#146 Rotor Ω≤5 · #164+ K_{2,2}</text>
+            <text x="131" y="146" text-anchor="middle" fill="#a7f3d0" font-family="monospace" font-size="9.5">807L · 22 Thms · 93.5% D3 Cut</text>
+
+            <rect x="262" y="34" width="236" height="126" rx="10" fill="url(#g13M2)" stroke="#fac76b" stroke-width="1.5"/>
+            <text x="380" y="54" text-anchor="middle" fill="#fde68a" font-family="monospace" font-size="10.9" font-weight="700">MOD 2A+2B · ORDER-8 (ℝ/ℂ)</text>
+            <text x="380" y="74" text-anchor="middle" fill="#fffbeb" font-family="monospace" font-size="10.0">(1+χ₋₃)(1+χ₊₈)(1+χ₋₈) ≥ 0!</text>
+            <text x="380" y="92" text-anchor="middle" fill="#6ee7b7" font-family="monospace" font-size="10.0">cbrt(U): 1,649.20 (33.6×!)</text>
+            <text x="380" y="110" text-anchor="middle" fill="#fffbeb" font-family="monospace" font-size="10.0">√N: 907.06 · N^{1/3}: 604.70</text>
+            <text x="380" y="128" text-anchor="middle" fill="#7dd3fc" font-family="monospace" font-size="10.0">Flat: 200/11 · 10 · 20/3</text>
+            <text x="380" y="146" text-anchor="middle" fill="#fde68a" font-family="monospace" font-size="9.5">773L + 421L · 23 Thms · 0 hrho</text>
+
+            <rect x="512" y="34" width="234" height="126" rx="10" fill="url(#g13M3)" stroke="#a78bfa" stroke-width="1.5"/>
+            <text x="629" y="54" text-anchor="middle" fill="#c4b5fd" font-family="monospace" font-size="10.9" font-weight="700">MOD 3 · BURNER 1 &amp; 3 (0 ℝ/ℂ)</text>
+            <text x="629" y="74" text-anchor="middle" fill="#f3e8ff" font-family="monospace" font-size="10.0">Goldbach: 8/8 Dyadic &gt; PZ</text>
+            <text x="629" y="92" text-anchor="middle" fill="#6ee7b7" font-family="monospace" font-size="10.0">Goldbach: 4/8 INFEASIBLE</text>
+            <text x="629" y="110" text-anchor="middle" fill="#fde68a" font-family="monospace" font-size="10.0">Twin: 299/299 null_cost Wins</text>
+            <text x="629" y="128" text-anchor="middle" fill="#f3e8ff" font-family="monospace" font-size="10.0">Rescued (29²,31²) &amp; (569²,571²)</text>
+            <text x="629" y="146" text-anchor="middle" fill="#ddd6fe" font-family="monospace" font-size="9.5">431L · 11 Thms · 72/72 Zero-Debt</text>
+
+            <line x1="14" y1="174" x2="746" y2="174" stroke="#334f73" stroke-width="1"/>
+            <text x="16" y="195" fill="#a7f3d0" font-family="monospace" font-size="10.7">1,631 compiled Lean 4.36 files · Stove Clock 0 / 0 / 0 / 1 · Crystal v2.3 Tool #11 clean (118 guardrails, 54,367 Prop 3.1 keys, SHA256SUMS_v382.txt)</text>
+          </svg>
+          <figcaption><code>v3.81.0</code> 4-Discipline + Cross-Burner architecture: pure-discrete <code>u</code>-outer + PID + lossless <code>H8</code>/<code>6!</code>-FPSK + <code>#146</code> Rotor + <code>#164+</code> <code>K_{s,t}</code> paired with doubled unconditional Order-8 <code>R1(24)</code> walls (<code>1,649.20</code>) and Burners 1 &amp; 3 Dyadic / discrete integer <code>null_cost</code> rescues.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- LEAF 03 / 05 -->
+    <section class="leaf" id="eightfold13-bench" aria-labelledby="bench-title">
+      <header class="running"><span>Kirara’s Watch &nbsp; / &nbsp; 13</span><span>Section 9 &amp; Tanuki Village · Dec 17, 2026</span><span>03 / 05</span></header>
+      <div class="story">
+        <p class="label">03 &nbsp; / &nbsp; Interactive Chapter 13 Laboratory</p>
+        <h2 id="bench-title">Compare the doubled <code>1,649.20</code> walls, run Lossless <code>H8</code> &amp; Rotor LIVE, &amp; replay the Twin Rescues</h2>
+        <p>On <strong>Tab 1 (Order-8 <code>R1(24)</code> Walls &amp; Nested-<code>24p</code>)</strong>, compare our new doubled unconditional Order-8 walls (<code>1,649.20</code> / <code>907.06</code> / <code>604.70</code>) against Klein-4 <code>R1</code> and step through <code>D1</code>’s nested-<code>24p</code> wheel progression at <code>N = 2,000,000</code> (including the honest fixed-wheel crossing guardrail!). On <strong>Tab 2 (LIVE <code>H8</code> Octet, <code>#146</code> Rotor &amp; <code>93.51%</code> Cut)</strong>, run the exact <code>8×8</code> Walsh–Hadamard transform, zero-EVM roundtrip, integer Parseval identity, and <code>#146</code> Quarter-Turn Rotor <code>4π + ∑_{R=i} Ω = 5 N_i</code> <strong>LIVE in your browser</strong> (toggling Physical vs. True Selberg <code>1 + λ</code> where <code>N_i = 0</code>!), or inspect <code>D3</code>’s <code>93.51%</code> matching cut at <code>N = 295,367</code>! On <strong>Tab 3 (Burners 1 &amp; 3 Rescue Lab)</strong>, toggle <strong>Discrete Integer <code>null_cost</code> ON</strong> vs. <strong>Continuous Cauchy</strong> vs. <strong>Selberg <code>1 + λ</code></strong> to watch <code>(29², 31²)</code> and <code>(569², 571²)</code> flip from FAIL to PASS!</p>
+
+        <div class="bench-lab" role="region" aria-label="Interactive Chapter 13 Laboratory">
+          <div class="bench-head">
+            <h3>Chapter 13 Live Bench (v3.81.0 · Eightfold Wall, H8 &amp; Twin Rescue)</h3>
+            <div class="mode-tabs" role="tablist">
+              <button type="button" id="tabW8" role="tab" aria-selected="true">Order-8 Walls &amp; 24p</button>
+              <button type="button" id="tabH8" role="tab" aria-selected="false">LIVE H8, Rotor &amp; Matching</button>
+              <button type="button" id="tabB13" role="tab" aria-selected="false">Burners 1 &amp; 3 Rescue</button>
+            </div>
+          </div>
+
+          <!-- TAB 1: ORDER-8 R1(24) WALLS & NESTED-24P -->
+          <div id="panelW8">
+            <div class="ctrl-label">Select Sealed Order-8 R1(24) Unconditional Wall OR Nested-24p Wheel Stage at N = 2,000,000</div>
+            <div class="pill-row" id="w8Btns">
+              <button type="button" data-w="cbrtU" aria-pressed="true">R1(24) @ cbrt(U) (1,649.20!)</button>
+              <button type="button" data-w="sqrtN" aria-pressed="false">R1(24) @ √N (907.06!)</button>
+              <button type="button" data-w="cbrtN" aria-pressed="false">R1(24) @ N^{1/3} (604.70 + Dyadic!)</button>
+              <button type="button" data-w="w120" aria-pressed="false">2M Nested W120 (+48 INFEASIBLE)</button>
+              <button type="button" data-w="w120120" aria-pressed="false">2M Nested W120120 (+4,556!)</button>
+            </div>
+            <div class="slider-box">
+              <div class="slider-row">
+                <span class="ctrl-label" style="margin:0;">Comparison Lens:</span>
+                <button type="button" class="snap-btn mint" id="btnW8On" aria-pressed="true">Order-8 R1(24) ON (v3.81.0 · 0 hrho)</button>
+                <button type="button" class="snap-btn gold" id="btnW8Old" aria-pressed="false">Klein-4 R1 / W24 Baseline</button>
+                <button type="button" class="snap-btn warn" id="btnW8Guard" aria-pressed="false">Honest Guardrail Check (v3.81-GUARD)</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 2: LIVE H8 OCTET, #146 ROTOR & D3 MATCHING -->
+          <div id="panelH8" hidden>
+            <div class="ctrl-label">Compute Lossless H8 Parseval &amp; #146 Quarter-Turn Rotor LIVE in Browser OR Inspect D3 Matching Cut</div>
+            <div class="pill-row" id="h8Btns">
+              <button type="button" data-h="h8_M" aria-pressed="true">LIVE H8 · 510,510 M_supply (99.998% DC)</button>
+              <button type="button" data-h="h8_pi" aria-pressed="false">LIVE H8 · 510,510 π_primes (0 EVM!)</button>
+              <button type="button" data-h="rotor_120" aria-pressed="false">LIVE #146 Rotor · Shell N = 120 (Ω ≤ 5!)</button>
+              <button type="button" data-h="rotor_210" aria-pressed="false">LIVE #146 Rotor · Shell N = 210 (Ω ≤ 5!)</button>
+              <button type="button" data-h="match_295367" aria-pressed="false">D3 Matching · N = 295,367 (−93.51%!)</button>
+            </div>
+            <div class="slider-box">
+              <div class="slider-row">
+                <span class="ctrl-label" style="margin:0;">Live Test Mode:</span>
+                <button type="button" class="snap-btn mint" id="btnH8Phys" aria-pressed="true">Physical / Lossless T5c ON</button>
+                <button type="button" class="snap-btn warn" id="btnH8Ctrl" aria-pressed="false">Selberg 1 + λ (N_i = 0) / Raw T1 OFF</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 3: BURNERS 1 & 3 RESCUE LAB -->
+          <div id="panelB13" hidden>
+            <div class="ctrl-label">Select Sealed Twin Prime Open Window (299/299 Wins) OR Binary Goldbach Target (d5_goldbach_twin_dyadic_nullcost.json)</div>
+            <div class="pill-row" id="b13Btns">
+              <button type="button" data-r="tw_29" aria-pressed="true">Twin (29², 31²) — RESCUED!</button>
+              <button type="button" data-r="tw_569" aria-pressed="false">Twin (569², 571²) — RESCUED!</button>
+              <button type="button" data-r="tw_59" aria-pressed="false">Twin (59², 61²) — INFEASIBLE!</button>
+              <button type="button" data-r="tw_1999" aria-pressed="false">Twin (1999², 2003²)</button>
+              <button type="button" data-r="gb_50000" aria-pressed="false">Goldbach E = 50,000 (INFEASIBLE!)</button>
+              <button type="button" data-r="gb_250002" aria-pressed="false">Goldbach E = 250,002 (+205 Dyadic!)</button>
+            </div>
+            <div class="slider-box">
+              <div class="slider-row">
+                <span class="ctrl-label" style="margin:0;">Receiver Mode:</span>
+                <button type="button" class="snap-btn mint" id="btnB13On" aria-pressed="true">Discrete Integer null_cost + Dyadic ON (v3.81.0)</button>
+                <button type="button" class="snap-btn gold" id="btnB13Old" aria-pressed="false">Continuous Cauchy + Paley–Zygmund</button>
+                <button type="button" class="snap-btn warn" id="btnB13Selb" aria-pressed="false">True Selberg 1 + λ Control (REJECTED!)</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="bench-summary" id="benchSummary"></div>
+          <div class="score-grid" id="scoreCards"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEAF 04 / 05 -->
+    <section class="leaf" id="burners13-rescue" aria-labelledby="b13-title">
+      <header class="running"><span>Kirara’s Watch &nbsp; / &nbsp; 13</span><span>Section 9 &amp; Tanuki Village · Dec 17, 2026</span><span>04 / 05</span></header>
+      <div class="story">
+        <p class="label">04 &nbsp; / &nbsp; Worker D5 + Module 3 · Burners 1 &amp; 3 Port (<code>431</code>L · <code>11</code> Public Thms · <code>0 ℝ/ℂ</code> · <code>72/72</code> TwinPrimes Zero-Debt)</p>
+        <h2 id="b13-title">The Twin Rescue: Why Discrete Integer <code>null_cost</code> Beat Continuous Cauchy <code>299 / 299</code> Times</h2>
+        <p>Porting our Exact Species Dyadic Support Floor and discrete integer <code>null_cost</code> straight from Legendre onto <strong>Binary Goldbach</strong> and <strong>Twin Primes</strong> immediately showed why integer arithmetic beats continuous relaxation on real prime windows — resetting BOTH Burners 1 and 3 back to Stove Clock <strong><code>0</code></strong> with zero false positives on True Selberg <code>1 + λ</code>:</p>
+
+        <div class="card-grid-2">
+          <div class="pillar-card b-gold">
+            <span class="btag">Twin Primes · Window (29², 31²) Rescued</span>
+            <h3>Cauchy Failed (<code>2.567</code>) → <code>null_cost</code> Passed (<code>3.063</code>)!</h3>
+            <p>Inside the open twin-prime-square window <code>(29², 31²) = (841, 961)</code> (<code>M = 8</code>, <code>π_tw = 2</code>), physical dual-arm energy is <strong><code>E_real = 2.5938</code></strong> — sitting <em>above</em> the continuous Cauchy ceiling <code>2.5674</code>! Yet because prime owners must pay discrete integer marginal steps <code>(2k+1)p</code> rather than fractional hits, <code>twin_null_cost_dominates_continuous_cauchy</code> lifts the exact wall to <strong><code>3.0625</code></strong> (<code>+19.3%</code>), certifying the window while rejecting True Selberg <code>1 + λ</code> (<code>4.6111</code>)!</p>
+            <div class="bstat">Rescues a real finite window that continuous Cauchy-Schwarz could NEVER certify!</div>
+          </div>
+
+          <div class="pillar-card b-mint">
+            <span class="btag">Twin Primes · Window (569², 571²) Rescued</span>
+            <h3><code>+69.2%</code> Lift Over Continuous Cauchy!</h3>
+            <p>Even more dramatic: at <code>(569², 571²)</code> (<code>M = 50</code>, <code>π_tw = 21</code>), physical energy is <strong><code>E_real = 3.5092</code></strong> against a continuous Cauchy wall of just <code>2.5875</code> (a clear continuous FAIL!). Discrete integer <code>null_cost</code> leaps all the way to <strong><code>4.3792</code></strong> (<code>+69.2%</code> over Cauchy!), cleanly certifying twin primes while Selberg <code>1 + λ</code> spikes to <strong><code>10.4316</code></strong>! Across all <strong><code>299</code> windows</strong> (<code>p₁ ∈ [11..1,999]</code>), <code>null_cost</code> beat Cauchy <strong><code>299 / 299</code></strong> times, with <code>27</code> deterministic <code>INFEASIBLE</code> windows!</p>
+            <div class="bstat">Twin Primes reaches 72 / 72 zero-debt modules (0 ℝ/ℂ, zero classical-choice opens, 0 FPs)!</div>
+          </div>
+
+          <div class="pillar-card">
+            <span class="btag">Binary Goldbach · Fourth-Root &amp; Cbrt Port</span>
+            <h3><code>8 / 8</code> Dyadic Wins &amp; <code>4 / 8</code> Deterministic <code>INFEASIBLE</code></h3>
+            <p>On Goldbach’s chiral mirror carrier across eight targets from <code>E = 50,000</code> to <code>250,002</code>, <code>goldbach_chiral_dyadic_support_floor</code> beat classical Paley–Zygmund on <strong><code>8 / 8</code></strong> fourth-root benchmarks (<code>+23</code> at <code>50,000</code> up to <strong><code>+205</code></strong> at <code>250,002</code>, and <strong><code>+388</code></strong> at <code>250,002</code> cube-root!), while <code>exists_goldbachPrimePair_of_integer_null_cost_infeasible</code> certified <strong><code>4 / 8</code></strong> cube-root targets (<code>50,000</code>, <code>50,002</code>, <code>100,000</code>, <code>100,004</code>) deterministically with zero energy needed and <code>0</code> Selberg false positives!</p>
+            <div class="bstat">E = 250,002 (4th-root): E_real = 0.4596 vs wall 1.5596 (3.39× margin) vs Selberg 1.6984 (FAIL!).</div>
+          </div>
+
+          <div class="pillar-card b-violet">
+            <span class="btag">Unified Receiver Architecture · All 3 Discrete Burners</span>
+            <h3>One Exact Species Engine, Three Conjectures</h3>
+            <p>With <code>v3.81.0</code>, <strong>Legendre</strong>, <strong>Binary Goldbach</strong>, and <strong>Twin Primes</strong> now share the exact same pure-discrete Exact Species triad in Lean 4.36: (1) power-of-two <strong>Dyadic Support Floors</strong>, (2) zero-circularity <strong>Fixed-<code>M</code> Flat-Energy Walls</strong>, and (3) <strong>Discrete Integer <code>null_cost</code></strong> receivers dominating continuous Cauchy — while Burner 4 (Direct RH + GRH/ERH) sits at Clock <code>1</code>, queued cleanly for the <code>v3.82</code> Burner 4 Reset!</p>
+            <div class="bstat">Stove Clock: 0 / 0 / 0 / 1 — ALL 4 Burners ≤ 1 ("backburner = still cooking")!</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEAF 05 / 05 -->
+    <section class="leaf" id="v381-seal" aria-labelledby="seal-title">
+      <header class="running"><span>Kirara’s Watch &nbsp; / &nbsp; 13</span><span>Section 9 &amp; Tanuki Village · Dec 17, 2026</span><span>05 / 05</span></header>
+      <div class="story">
+        <p class="label">05 &nbsp; / &nbsp; Complete Seal, Stove Clock 0 / 0 / 0 / 1 &amp; Honest IF-Gate</p>
+        <h2 id="seal-title">1,631 compiled files, 56/56 axioms clean, Crystal v2.3 refreshed (<code>SHA256SUMS_v382.txt</code>) &amp; Honest IF-Gate</h2>
+        <p>All <code>7</code> lab scripts and <code>6</code> JSON receipts in <code>PostProbe4DisciplineLab_v381</code> passed <code>NFF-LAW-2c --mode eft</code> with <code>0</code> violations, <code>18/18</code> independent recomputations matched to the last digit with zero shared helpers, all <code>4</code> new zero-debt Lean 4.36 modules passed <code>lake env lean -D warningAsError=true</code>, unified <code>lake build</code> (<code>6,237</code> jobs), sequential <code>leanchecker --verbose</code> (<code>4/4</code>), <code>56/56</code> <code>#print axioms ⊆ {propext, Classical.choice, Quot.sound}</code>, <strong><code>0</code> unused direct EFT imports</strong>, and repo-wide <code>audit_eft_skeleton_and_hygiene.py --strict-mathlib --audit-research</code> (<strong><code>passed=True</code></strong>, <code>1,631</code> compiled Lean files, <code>1,316</code> zero-debt research modules, <strong><code>72/72</code> TwinPrimes zero-debt</strong>, <code>0</code> <code>&gt;900L</code> files, <code>0</code> classical violations). Crystal Caverns <code>v2.3</code> refreshed incrementally with <code>4/4</code> untouched master crystals verified byte-identical in <code>SHA256SUMS_v382.txt</code> (<code>143,972</code> total Lean decls, <code>71,817</code> v2.3 public decls, <code>54,367</code> Prop 3.1 keys, <code>118</code> Tool <code>#11</code> guardrails clean!).</p>
+
+        <div class="tanuki-lore">
+          <h3>Stove Clock &amp; Objective Lean-Kernel IF-Gate (v3.81.0 Sealed)</h3>
+          <p><strong>Stove Clock:</strong> <code>0 / 0 / 0 / 1</code> (Legendre <code>0</code>, Goldbach <code>0</code>, Twin Primes <code>0</code>, Direct RH &amp; GRH <code>1</code> — ALL four burners <code>≤ 1</code>!).<br>
+          <strong>Closed Landmarks:</strong> Colton’s Conjecture <code>OEIS A111291</code> (<code>∀ n : ℕ</code>, <code>0</code> PNT) + Centralized Peg Board Milestone <strong><code>172 + 12</code></strong> (<code>144</code> Solved/Variant + <code>28</code> Open Foundations + <code>12</code> Circle-Back Deep Upgrades).<br>
+          <strong>Honest IF-Gate:</strong> Every new theorem across all <code>1,631</code> compiled Lean 4.36 files is unconditionally machine-checked. All four global flagship conjectures — <strong>Binary Goldbach</strong>, <strong>Legendre</strong>, <strong>Twin Primes</strong>, and <strong>Direct RH / GRH / ERH</strong> — remain honestly <strong>OPEN</strong> globally with their exact compiled obligations tracked verbatim in <code>Closures.MD</code>.</p>
+        </div>
+
+        <p>From the stone parapet above Tanuki Village, Kirara watched the three luminous rings of the Eightfold Wall lock into a single crystal spire — doubling every Legendre ceiling behind her while the lossless <code>8×8</code> octet sent crisp parallel rays straight through the Quarter-Turn compass without a single grain of distortion. Far across the misty valley, two twin lantern arches that continuous approximation had left in shadow flared bright with discrete integer gold — and beyond them, Burner 4’s forty-star horizon and the doubly-screened <code>(u, p)</code> crossing waited cleanly for <code>v3.82</code>.</p>
+
+        <footer class="sources">Kirara’s Watch · Chapter 13 · December 17, 2026 · Section 9, Kirara &amp; the Tanuki Librarian with Jesse Shaffer<br>Sealed release <code>v3.81.0</code> (<code>1,631</code> files, Stove Clock <code>0/0/0/1</code>, <code>72/72</code> TwinPrimes zero-debt, Peg Board <code>172 + 12</code>) · Crystal Caverns <code>v2.3</code> (<code>SHA256SUMS_v382.txt</code> · <code>143,972</code> total Lean decls · <code>71,817</code> v2.3 public decls · <code>54,367</code> Prop 3.1 keys · <code>11</code> MCP tools · <code>118</code> guardrails · <code>21/21</code> witnesses).</footer>
+      </div>
+    </section>
+  </article>
+
+  <section class="notes" aria-labelledby="notes-title">
+    <h2 id="notes-title">From the Tanuki Librarian’s v3.81.0 notebook</h2>
+    <details>
+      <summary>How did χ₊₈ · χ₋₈ = χ₋₄ double every unconditional Legendre wall without assuming GRH?</summary>
+      <p>The four primitive Dirichlet characters mod <code>8</code> and mod <code>24</code> form the Klein-4 complement inside <code>(ℤ/24ℤ)ˣ</code> alongside <code>{1, χ₋₄, χ₋₃, χ₊₁₂}</code>. Because <code>χ₊₈(d) · χ₋₈(d) = χ₋₄(d)</code> holds identically for every natural number <code>d</code>, the full 8-character sum factors pointwise as <code>(1 + χ₋₃)(1 + χ₊₈)(1 + χ₋₈)</code> — which is automatically <code>≥ 0</code> everywhere and equals <code>8</code> precisely when <code>d ≡ 1 (mod 24)</code>! Integrating elementary finite-period step sums via Abel summation bounds all four new character tails (<code>|S₊₈| ≤ 41/4</code>, <code>|S₋₈| ≤ 9/2</code>, <code>|S₊₂₄| ≤ 21/2</code>, <code>|S₋₂₄| ≤ 9</code>), proving <code>heightRate ≤ (1/8) log(log b / log a) + 13 / log a</code> completely unconditionally — halving the asymptotic density and doubling every Klein-4 wall from <code>824.60 → 1,649.20</code>!</p>
+    </details>
+    <details>
+      <summary>Why did discrete integer null_cost rescue Twin (29², 31²) and (569², 571²) where continuous Cauchy failed?</summary>
+      <p>Continuous Cauchy–Schwarz relaxes integer strike counts <code>k_p ∈ ℕ</code> to real numbers <code>x_p ∈ ℝ≥0</code>, allowing an adversary to smear tiny fractional hits <code>x_p = 0.08</code> across thousands of primes at artificially cheap cost <code>p · x_p²</code>. Real prime owners are integers: the very first strike of prime <code>p</code> costs a full <code>1 · p</code>, the second costs <code>3 · p</code>, and the third costs <code>5 · p</code>. Summing the <code>M</code> cheapest legal integer increments strictly raises the exhaustion wall on <code>299 / 299</code> Twin Prime windows — lifting <code>(29², 31²)</code> from <code>2.5674 → 3.0625</code> (above <code>E_real = 2.5938</code>) and <code>(569², 571²)</code> from <code>2.5875 → 4.3792</code> (above <code>E_real = 3.5092</code>) with zero false positives on True Selberg <code>1 + λ</code>!</p>
+    </details>
+  </section>
+
+  <footer class="return">
+    <a href="kirara-12.html">← Kirara 12 · Parity Floor &amp; 64-Clock (v3.80)</a>
+    <a href="crystal-explorer.html">Crystal Caverns v2.3 Explorer (v3.81) →</a>
+    <a href="assets/discoveries/2026-12-17-kirara-13-eightfold-wall-lossless-rotor-v381.pdf" download>Download PDF · 5 pages ↓</a>
+    <a href="#story">Back to top ↑</a>
+  </footer>
+</main>
+
+<script>
+(() => {
+  // 1. Cover art switcher
+  const btnA = document.getElementById("btnArtWall");
+  const btnB = document.getElementById("btnArtBp");
+  const imgA = document.getElementById("coverArtWall");
+  const imgB = document.getElementById("coverArtBp");
+  if (btnA && btnB && imgA && imgB) {
+    const setArt = (main) => {
+      btnA.setAttribute("aria-selected", String(main));
+      btnB.setAttribute("aria-selected", String(!main));
+      imgA.style.opacity = main ? "1" : "0";
+      imgB.style.opacity = main ? "0" : "1";
+    };
+    btnA.addEventListener("click", () => setArt(true));
+    btnB.addEventListener("click", () => setArt(false));
+  }
+
+  // Tab 1: Order-8 R1(24) Doubled Walls & Nested-24p Progression
+  const W8_DATA = {
+    cbrtU: {
+      name: "Order-8 R1(24) @ cbrt(U) — Peak Unconditional Wall",
+      onWall: "1,649.20", onFlat: "200/11 ≈ 18.182", onNote: "1,699.44 for M ≥ 100 · N ≥ 2^6609 · ρ ≤ 11/200 · 33.6× Astra's 49.024!",
+      oldWall: "824.60", oldFlat: "100/11 ≈ 9.091", oldNote: "v3.79/v3.80 Klein-4 R1 quarter-bank wall (N ≥ 2^2190, ρ ≤ 11/100)",
+      phys: "1.748 (2M)", mult: "Exact 2.00× Klein-4 (33.6× Astra!)",
+      guard: "v3.81-GUARD-D1-UOUTER: Unscreened u-outer trades ln b for ln N (0.86× @ 2M); uniform closure needs doubly-screened Type-II (u,p) dispersion!"
+    },
+    sqrtN: {
+      name: "Order-8 R1(24) @ √N — Mid-Band Unconditional Wall",
+      onWall: "907.06", onFlat: "10.000", onNote: "N ≥ 2^2828 · ρ ≤ 1/10 · 0 hrho · exact (1+χ₋₃)(1+χ₊₈)(1+χ₋₈) ≥ 0!",
+      oldWall: "453.53", oldFlat: "5.263 (100/19)", oldNote: "v3.79/v3.80 Klein-4 R1 @ √N baseline (N ≥ 2^1498)",
+      phys: "1.69 (2M)", mult: "Exact 2.00× Klein-4 (18.5× Astra!)",
+      guard: "v3.81-GUARD-D1-ALPHA: α = 1 (w_p = p) is the unique asymptotically scale-invariant weight; α = 1/2 breaks at b = N^{1/3}."
+    },
+    cbrtN: {
+      name: "Order-8 R1(24) @ N^{1/3} (s = 3.00 Parity-Free + Dyadic Fusion!)",
+      onWall: "604.70", onFlat: "20/3 ≈ 6.667", onNote: "N ≥ 2^4476 · ρ ≤ 3/20 · wired directly into Exact Species Dyadic Support Floor!",
+      oldWall: "302.35", oldFlat: "100/29 ≈ 3.448", oldNote: "v3.80 Klein-4 R1 @ N^{1/3} baseline (N ≥ 2^2454)",
+      phys: "1.574 (2M)", mult: "Exact 2.00× Klein-4 + Direct Dyadic M!",
+      guard: "v3.81-GUARD-D2-CUBIC: 4C₁ − 4C₂ + 3C₃ = 4|S| + 84H₈ + 1260H₁₆ exceeds 4|S| whenever H₈ > 0 (caught on 13/40 rows: +21 on 2M R1(24)!)."
+    },
+    w120: {
+      name: "N = 2,000,000 Nested-24p Stage W120 (+5 · #097 ParityBypassCertificate)",
+      onWall: "INFEASIBLE!", onFlat: "Cap 16,138 vs 16,186", onNote: "First nested stage hitting deterministic INFEASIBLE even against 2×C₂ Dyadic floor (+48 margin)!",
+      oldWall: "9.9635 (W24)", oldFlat: "Cap 20,169 vs 16,186", oldNote: "Base W24 leaves −3,983 gap under 2×C₂ Dyadic (still +316 vs real M = 20,485)",
+      phys: "M = 20,485 (π = 17,226)", mult: "Wired into #097 ParityBypassCertificate!",
+      guard: "v3.81-GUARD-D1-WHEEL: Fixed wheel W120 crosses M ~ N/ln N at N ≈ 10^{7.05} (10^{5.57} on 2×C₂) — finite victory, not all-N without growing W!"
+    },
+    w120120: {
+      name: "N = 2,000,000 Nested-24p Stage W120120 (+5,7,11,13 · Peak Finite Bypass)",
+      onWall: "INFEASIBLE!", onFlat: "Cap 11,630 vs 16,186", onNote: "+4,556 deterministic margin above 2×C₂ Dyadic floor (+8,855 above real M = 20,485)!",
+      oldWall: "9.9635 (W24)", oldFlat: "Cap 20,169 (W24)", oldNote: "Nested 5·7·11·13 wheel slashes phase capacity from 20,169 → 11,630 (−42.3%!)",
+      phys: "M = 20,485 (π = 17,226)", mult: "+8,855 margin vs M (+4,556 vs 2×C₂)!",
+      guard: "v3.81-GUARD-D1-WHEEL: Even W120120 crosses M ~ N/ln N at N ≈ 10^{9.80} (10^{7.74} on 2×C₂) — logged honestly in Master_Guardrail_Registry.md!"
+    }
+  };
+
+  // Tab 2: LIVE H8 Octet + #146 Quarter-Turn Rotor + D3 Matching
+  const H8_MAT = [
+    [ 1, 1, 1, 1, 1, 1, 1, 1],
+    [ 1,-1, 1,-1, 1,-1, 1,-1],
+    [ 1, 1,-1,-1, 1, 1,-1,-1],
+    [ 1,-1,-1, 1, 1,-1,-1, 1],
+    [ 1, 1, 1, 1,-1,-1,-1,-1],
+    [ 1,-1, 1,-1,-1, 1,-1, 1],
+    [ 1, 1,-1,-1,-1,-1, 1, 1],
+    [ 1,-1,-1, 1,-1, 1, 1,-1]
+  ];
+  const VEC_H8 = {
+    h8_M:  { label: "N = 510,510 (cbrt(U)) Mod-24 Supply M_supply", v: [8286, 8208, 8196, 8176, 8258, 8243, 8228, 8216] },
+    h8_pi: { label: "N = 510,510 (cbrt(U)) Mod-24 Primes π_primes", v: [4878, 4773, 4840, 4943, 4925, 4878, 4829, 4905] }
+  };
+  function computeLiveH8(vec) {
+    const spec = H8_MAT.map(row => row.reduce((s, c, j) => s + c * vec[j], 0));
+    const rec = vec.map((_, j) => H8_MAT.reduce((s, row, i) => s + row[j] * spec[i], 0) / 8);
+    const maxErr = Math.max(...vec.map((x, j) => Math.abs(x - rec[j])));
+    const lhs = spec.reduce((s, x) => s + x * x, 0);
+    const rhs = 8 * vec.reduce((s, x) => s + x * x, 0);
+    const dcPct = (100 * spec[0] * spec[0]) / lhs;
+    return { spec, rec, maxErr, lhs, rhs, dcPct };
+  }
+  function bigOmegaAndLpf(n) {
+    let x = n, om = 0, lpf = n;
+    for (let d = 2; d * d <= x; d++) {
+      if (x % d === 0) {
+        if (lpf === n) lpf = d;
+        while (x % d === 0) { om++; x = Math.floor(x / d); }
+      }
+    }
+    if (x > 1) { if (lpf === n) lpf = x; om++; }
+    return { om, lpf };
+  }
+  function computeLiveRotor(N, selbergMode) {
+    const b = Math.floor(Math.cbrt(N));
+    let rough = 0, maxOm = 0, pi = 0, Ni = 0, sumOmI = 0, evenCount = 0;
+    for (let x = N * N + 1; x < (N + 1) * (N + 1); x++) {
+      const { om, lpf } = bigOmegaAndLpf(x);
+      if (lpf <= b) continue;
+      if (selbergMode && (om % 2 === 1)) continue; // True Selberg 1+lambda annihilates ALL odd Omega!
+      rough++;
+      if (om > maxOm) maxOm = om;
+      if (om % 2 === 0) evenCount++;
+      if (om === 1) pi++;
+      if (om % 4 === 1) { Ni++; sumOmI += om; }
+    }
+    const lhs = 4 * pi + sumOmI;
+    const rhs = 5 * Ni;
+    return { N, b, rough, maxOm, pi, Ni, sumOmI, lhs, rhs, evenCount };
+  }
+
+  // Tab 3: Burners 1 & 3 Rescue Data (verified from d5_goldbach_twin_dyadic_nullcost.json)
+  const B13_DATA = {
+    tw_29:     { kind: "Twin Primes", name: "Open Twin Window (29², 31²) — RESCUED BY null_cost!", M: 8, pi: 2, eReal: 2.5938, eSelb: 4.6111, wallC: 2.5674, wallNC: "3.0625", cap: 9, dyadicNote: "299/299 strict null_cost gains over Cauchy", statusOld: "FAIL (2.5938 > 2.5674!)", statusNew: "RESCUED! (2.5938 < 3.0625!)" },
+    tw_569:    { kind: "Twin Primes", name: "Open Twin Window (569², 571²) — RESCUED (+69.2%!)", M: 50, pi: 21, eReal: 3.5092, eSelb: 10.4316, wallC: 2.5875, wallNC: "4.3792", cap: 82, dyadicNote: "Continuous Cauchy misses by 35.6%; null_cost clears by +24.8%!", statusOld: "FAIL (3.5092 > 2.5875!)", statusNew: "RESCUED! (3.5092 < 4.3792!)" },
+    tw_59:     { kind: "Twin Primes", name: "Open Twin Window (59², 61²) — Deterministic INFEASIBLE!", M: 9, pi: 5, eReal: 1.2593, eSelb: 6.3750, wallC: 2.7039, wallNC: "INFEASIBLE", cap: 5, dyadicNote: "1 of 27 deterministic INFEASIBLE Twin windows (cap 5 < M = 9!)", statusOld: "PASS (1.2593 < 2.7039)", statusNew: "INFEASIBLE (Zero energy needed!)" },
+    tw_1999:   { kind: "Twin Primes", name: "Open Twin Window (1999², 2003²) — Top of 299-Window Sweep", M: 256, pi: 93, eReal: 2.2827, eSelb: 5.6306, wallC: 2.5416, wallNC: "3.1741", cap: 610, dyadicNote: "null_cost lifts wall +24.9% over Cauchy; 0 / 299 control FPs!", statusOld: "PASS (2.2827 < 2.5416)", statusNew: "STRONG PASS (+39% headroom!)" },
+    gb_50000:  { kind: "Binary Goldbach", name: "Goldbach E = 50,000 (cbrt · Deterministic INFEASIBLE!)", M: 361, pi: 215, eReal: 0.4838, eSelb: 2.9578, wallC: 2.5474, wallNC: "INFEASIBLE", cap: 313, dyadicNote: "PZ = 322 → Dyadic = 361 (+39 gain) · +48 margin over cap 313!", statusOld: "PASS (0.4838 < 2.5474)", statusNew: "INFEASIBLE (+48 deterministic!)" },
+    gb_250002: { kind: "Binary Goldbach", name: "Goldbach E = 250,002 (4th-root · +205 Dyadic Win!)", M: 4533, pi: 2172, eReal: 0.4596, eSelb: 1.6984, wallC: 1.5595, wallNC: "1.5596", cap: 5963, dyadicNote: "PZ = 3,842 → Dyadic = 4,047 (+205 gain! Cbrt gain = +388!)", statusOld: "PASS (PZ = 3,842)", statusNew: "PASS (+205 Dyadic · 3.39× margin!)" }
+  };
+
+  let mode = "w8", curW = "cbrtU", w8Mode = "on", curH = "h8_M", h8Mode = "phys", curR = "tw_29", b13Mode = "on";
+  const tabs = { w8: document.getElementById("tabW8"), h8: document.getElementById("tabH8"), b13: document.getElementById("tabB13") };
+  const pans = { w8: document.getElementById("panelW8"), h8: document.getElementById("panelH8"), b13: document.getElementById("panelB13") };
+  const sumEl = document.getElementById("benchSummary");
+  const cardEl = document.getElementById("scoreCards");
+
+  function render() {
+    if (mode === "w8") {
+      const w = W8_DATA[curW];
+      const isOn = w8Mode === "on", isGuard = w8Mode === "guard";
+      sumEl.innerHTML = `<strong>${w.name}</strong><br><span style="color:var(--muted);font-family:var(--font-sans);font-size:13.5px;">${isGuard ? `HONEST GUARDRAIL: ${w.guard}` : (isOn ? `Order-8 R1(24) ON (v3.81.0): ${w.onNote}` : `Prior Baseline: ${w.oldNote}`)}</span>`;
+      const cards = [
+        { t: isOn ? "Order-8 R1(24) Wall" : "Klein-4 / W24 Baseline", f: isOn ? "0 hrho · Mod-24 8-char" : "v3.79/v3.80 reference", v: isOn ? w.onWall : w.oldWall, c: isGuard ? "warn" : (isOn ? "gold" : "ok"), d: isOn ? w.mult : "Half the Order-8 height!" },
+        { t: "Fixed-M / Cap Bound", f: isOn ? "Order-8 R1(24)" : "Baseline", v: isOn ? w.onFlat : w.oldFlat, c: isOn ? "exact" : "ok", d: isGuard ? "Fixed wheel eventually crosses M!" : "Zero r_p-circularity!" },
+        { t: "Physical 2M Reference", f: "Actual shell @ N = 2M", v: w.phys, c: "ok", d: "0 false positives across 4-track harness!" },
+        { t: "Algebraic Lock", f: "LegendreOrder8R1Mod24", v: "C_{R1(24)} < 13", c: isGuard ? "warn" : "exact", d: "(1+χ₋₃)(1+χ₊₈)(1+χ₋₈) ≥ 0 everywhere!" }
+      ];
+      cardEl.innerHTML = cards.map(c => `<div class="score-card ${c.c}"><div><small>${c.t}</small><div class="formula">${c.f}</div></div><div><div class="val">${c.v}</div><div class="verdict">${c.d}</div></div></div>`).join("");
+      return;
+    }
+
+    if (mode === "h8") {
+      const isPhys = h8Mode === "phys";
+      if (curH === "match_295367") {
+        sumEl.innerHTML = `<strong>Worker D3 · R1 Single-Hit Capacitated Matching Dissection · N = 295,367</strong><br><span style="color:var(--muted);font-family:var(--font-sans);font-size:13.5px;">${isPhys ? "T1 raw owners (5,134) → T2 phase clip (1,875) → T3 19-rough (942) → T5c icbrt(N)-rough flow (723) vs 417 actual first strikes — cutting 4,411 phantom strikes = 93.51% of the overcharge (0 underestimates across 4/4 shells)!" : "Raw Tier-1 independent owner allowance charges 5,134 strikes against only 417 actual single-hit occurrences (+4,717 phantom overcharge = 12.31× actual)!"}</span>`;
+        const cards = [
+          { t: isPhys ? "T5c cbrt(N)-Flow" : "T1 Indep. Owners", f: "Actual first occ = 417", v: isPhys ? "723" : "5,134", c: isPhys ? "gold" : "warn", d: isPhys ? "1.734× actual (0 underestimates!)" : "12.31× actual overcharge!" },
+          { t: "Overcharge Cut", f: "T1 → T5c Capacitated", v: isPhys ? "93.51%" : "0.00% (OFF)", c: isPhys ? "exact" : "warn", d: "−4,411 phantom strikes eliminated!" },
+          { t: "Intermediate Ladder", f: "T2 Clip → T3 19-Rough", v: "1,875 → 942", c: "ok", d: "−88.87% already at 19-rough!" },
+          { t: "Peg Board #164+ Link", f: "K_{2,2} & K_{1,3}-free", v: "30/30 Verified", c: "ok", d: "Bare KST beats trivial 0/30 (D3-KST)" }
+        ];
+        cardEl.innerHTML = cards.map(c => `<div class="score-card ${c.c}"><div><small>${c.t}</small><div class="formula">${c.f}</div></div><div><div class="val">${c.v}</div><div class="verdict">${c.d}</div></div></div>`).join("");
+        return;
+      }
+      if (curH.startsWith("h8_")) {
+        const entry = VEC_H8[curH];
+        const res = computeLiveH8(entry.v);
+        sumEl.innerHTML = `<strong>LIVE Browser H8 Walsh–Hadamard Transform · ${entry.label}</strong><br><span style="color:var(--muted);font-family:var(--font-sans);font-size:13.5px;">Computed LIVE: H8·v = [${res.spec.join(", ")}]. Roundtrip H8ᵀ(H8·v)/8 recovers v with max error = ${res.maxErr} (EVM = 0 exact!). Integer Parseval: ∑(H8·v)² = ${res.lhs.toLocaleString()} = 8·∑v² = ${res.rhs.toLocaleString()} (${res.dcPct.toFixed(5)}% DC energy!).</span>`;
+        const cards = [
+          { t: "Zero-EVM Inverse", f: "max |v − H8ᵀ(H8·v)/8|", v: `${res.maxErr} (EXACT!)`, c: "gold", d: "h8_lossless_inverse_evm_zero in Lean!" },
+          { t: "Integer Parseval", f: "∑(H8·v)² = 8·∑v²", v: res.lhs === res.rhs ? "EXACT MATCH!" : "ERR", c: "exact", d: `${res.lhs.toLocaleString()} identically!` },
+          { t: "DC Energy Share", f: "spec[0]² / ∑ spec²", v: `${res.dcPct.toFixed(5)}%`, c: "ok", d: `DC = ${res.spec[0].toLocaleString()} (nearly uniform!)` },
+          { t: "6!-FPSK & #163 J_c", f: "Companion D4 receipts", v: "14,730 · 1.824×", c: "ok", d: "0 FPSK collisions · 1.824× #163 cancel!" }
+        ];
+        cardEl.innerHTML = cards.map(c => `<div class="score-card ${c.c}"><div><small>${c.t}</small><div class="formula">${c.f}</div></div><div><div class="val">${c.v}</div><div class="verdict">${c.d}</div></div></div>`).join("");
+        return;
+      }
+      const N = curH === "rotor_120" ? 120 : 210;
+      const rt = computeLiveRotor(N, !isPhys);
+      sumEl.innerHTML = `<strong>LIVE Browser #146 Quarter-Turn Rotor (Ω ≤ 5) · Shell (${N}², ${N + 1}²), b = ⌊∛${N}⌋ = ${rt.b}</strong><br><span style="color:var(--muted);font-family:var(--font-sans);font-size:13.5px;">${isPhys ? `Computed LIVE over all ${rt.rough} cbrt(N)-rough integers: max Ω(x) = ${rt.maxOm} ≤ 5, primes π = ${rt.pi}, +i quadrant count N_i = ${rt.Ni}, and 4π + ∑_{R=i} Ω = ${rt.lhs} = 5·N_i = ${rt.rhs} EXACTLY!` : `ADVERSARIAL SELBERG 1 + λ(Ω) CONTROL: annihilating odd Ω leaves ${rt.rough} even-Ω composites (π = 0) and forces N_i = 0 IDENTICALLY (4·0 + 0 = 5·0) — exposing zero primes cleanly!`}</span>`;
+      const cards = [
+        { t: "Exact Rotor Identity", f: "4π + ∑_{R=i} Ω = 5 N_i", v: `${rt.lhs} = ${rt.rhs}`, c: isPhys ? "gold" : "warn", d: isPhys ? "quarterTurn_sum_prime_count_eq!" : "Vanishes identically (0 = 0) on 1+λ!" },
+        { t: "+i Quadrant Count N_i", f: "Ω ≡ 1 (mod 4) rough", v: `${rt.Ni} (π = ${rt.pi})`, c: isPhys ? "exact" : "warn", d: isPhys ? "Every +i survivor has odd Ω ∈ {1, 5}!" : "Selberg 1+λ kills 100% of +i!" },
+        { t: "Max BigOmega Ω(x)", f: "cbrt(N)-rough horizon", v: `${rt.maxOm} ≤ 5`, c: "ok", d: "bigOmega5UP_le_five_of_cbrtN_rough!" },
+        { t: "Honest D4 Firewall", f: "v3.81-GUARD-D4-ROTOR", v: "0/8 Bin Signal", c: "ok", d: "Mod-24 H8 χ²=4.72 · 5!-FPSK χ²=16.67" }
+      ];
+      cardEl.innerHTML = cards.map(c => `<div class="score-card ${c.c}"><div><small>${c.t}</small><div class="formula">${c.f}</div></div><div><div class="val">${c.v}</div><div class="verdict">${c.d}</div></div></div>`).join("");
+      return;
+    }
+
+    const r = B13_DATA[curR];
+    const isOn = b13Mode === "on", isSelb = b13Mode === "selb";
+    const eTxt = isSelb ? r.eSelb.toFixed(4) : r.eReal.toFixed(4);
+    const wTxt = isOn ? r.wallNC : r.wallC.toFixed(4);
+    const oldFail = !isOn && !isSelb && (r.eReal > r.wallC);
+    sumEl.innerHTML = `<strong>${r.name} (${r.kind})</strong><br><span style="color:var(--muted);font-family:var(--font-sans);font-size:13.5px;">${isSelb ? `ADVERSARIAL CONTROL REJECTED: True Selberg 1 + λ(Ω) (0 primes!) spikes to E = ${r.eSelb.toFixed(4)}, failing past BOTH continuous Cauchy (${r.wallC.toFixed(4)}) and discrete integer null_cost (${r.wallNC}) — 0 control false positives!` : (isOn ? `v3.81.0 Discrete Integer null_cost + Dyadic ON: ${r.statusNew} ${r.dyadicNote}` : `Continuous Cauchy + Paley–Zygmund: ${r.statusOld} — ${oldFail ? "CONTINUOUS APPROXIMATION FAILS where discrete integer null_cost PASSES!" : r.dyadicNote}`)}</span>`;
+    const cards = [
+      { t: isSelb ? "Selberg 1+λ Energy" : "Physical E_real", f: `M = ${r.M.toLocaleString()} · π = ${r.pi.toLocaleString()}`, v: eTxt, c: isSelb ? "warn" : (oldFail ? "warn" : "exact"), d: isSelb ? "REJECTED — 0 primes caught!" : (oldFail ? `> Cauchy ${r.wallC.toFixed(4)} (FAILS!)` : `< wall ${wTxt} (PASSES!)`) },
+      { t: isOn ? "Integer null_cost Wall" : "Continuous Cauchy Wall", f: `Phase cap = ${r.cap.toLocaleString()}`, v: wTxt, c: isOn ? "gold" : (oldFail ? "warn" : "ok"), d: isOn ? r.statusNew : r.statusOld },
+      { t: "Burner 1 & 3 Theorem", f: "Burner13_GoldbachTwin...", v: r.kind === "Twin Primes" ? "72/72 Zero-Debt" : "8/8 Dyadic Wins", c: "exact", d: r.dyadicNote },
+      { t: "4-Track Controls", f: "deleted / 2-even / 1+λ", v: "0 False Positives", c: "ok", d: "Stove Clock reset to 0 / 0 / 0 / 1!" }
+    ];
+    cardEl.innerHTML = cards.map(c => `<div class="score-card ${c.c}"><div><small>${c.t}</small><div class="formula">${c.f}</div></div><div><div class="val">${c.v}</div><div class="verdict">${c.d}</div></div></div>`).join("");
+  }
+
+  Object.entries(tabs).forEach(([k, btn]) => btn.addEventListener("click", () => {
+    mode = k;
+    Object.entries(tabs).forEach(([tk, tb]) => tb.setAttribute("aria-selected", String(tk === k)));
+    Object.entries(pans).forEach(([pk, pb]) => pb.hidden = (pk !== k));
+    render();
+  }));
+
+  document.querySelectorAll("#w8Btns button").forEach(b => b.addEventListener("click", () => {
+    curW = b.dataset.w;
+    document.querySelectorAll("#w8Btns button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+    render();
+  }));
+  const wOn = document.getElementById("btnW8On"), wOld = document.getElementById("btnW8Old"), wG = document.getElementById("btnW8Guard");
+  const setW8 = (m) => { w8Mode = m; wOn.setAttribute("aria-pressed", String(m === "on")); wOld.setAttribute("aria-pressed", String(m === "old")); wG.setAttribute("aria-pressed", String(m === "guard")); render(); };
+  wOn.addEventListener("click", () => setW8("on")); wOld.addEventListener("click", () => setW8("old")); wG.addEventListener("click", () => setW8("guard"));
+
+  document.querySelectorAll("#h8Btns button").forEach(b => b.addEventListener("click", () => {
+    curH = b.dataset.h;
+    document.querySelectorAll("#h8Btns button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+    render();
+  }));
+  const hPhys = document.getElementById("btnH8Phys"), hCtrl = document.getElementById("btnH8Ctrl");
+  hPhys.addEventListener("click", () => { h8Mode = "phys"; hPhys.setAttribute("aria-pressed", "true"); hCtrl.setAttribute("aria-pressed", "false"); render(); });
+  hCtrl.addEventListener("click", () => { h8Mode = "ctrl"; hPhys.setAttribute("aria-pressed", "false"); hCtrl.setAttribute("aria-pressed", "true"); render(); });
+
+  document.querySelectorAll("#b13Btns button").forEach(b => b.addEventListener("click", () => {
+    curR = b.dataset.r;
+    document.querySelectorAll("#b13Btns button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+    render();
+  }));
+  const bOn = document.getElementById("btnB13On"), bOld = document.getElementById("btnB13Old"), bSelb = document.getElementById("btnB13Selb");
+  const setB13 = (m) => { b13Mode = m; bOn.setAttribute("aria-pressed", String(m === "on")); bOld.setAttribute("aria-pressed", String(m === "old")); bSelb.setAttribute("aria-pressed", String(m === "selb")); render(); };
+  bOn.addEventListener("click", () => setB13("on")); bOld.addEventListener("click", () => setB13("old")); bSelb.addEventListener("click", () => setB13("selb"));
+
+  render();
+})();
+</script>
+<script src="assets/audio-player.js" defer></script>
+</body>
+</html>
