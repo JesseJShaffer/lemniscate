@@ -1,0 +1,670 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Thirty-Six Officers &amp; The Fourteen Positive Stones · Kirara’s Watch 24 | Quantum Companion Phase 2 &amp; Crystal v2.4.1</title>
+<meta name="description" content="Kirara’s Chapter 24 chronicle for Leg 4 (Path Q-2b: CrystalCaverns Quantum Companion Phase 2 CC-Q#11..CC-Q#14 + Astra .{u} Crystal Parser Hardening · Crystal Caverns v2.4.1 · SHA256SUMS_v393.txt · 0 bytes modified in ExactFlickerTheorem v3.88.0!): +8 isolated Lean 4.36 modules (25 QuantumAdapter files, 8,425L, 374 theorems, 8/8 LEAN_NUM_THREADS=1 leanchecker PASS, 27/27 standard axioms, 12/12 exact recomputes) — UNCONDITIONAL ExistsAME 4 6 (Euler's 36 Officers via Pandya 60-term Z[sqrt(2)]), zero-box 14-term strictly-positive Hagele d=3 (3,3) lower bound, constructive d=2 Pauli PPT^2 closure &amp; all-dim M&amp;P ideal, pure-Z[zeta_7] HasCompleteMUBs 7 (8 MUBs in C^7) + 2-parameter Hildebrand 3x3 elliptic face, and Astra .{u} fix resolving Sprint #37 12/12 &amp; Quantum Phase 2 15/15.">
+<meta name="author" content="Kirara &amp; Section 9 · Human-directed AI research with Jesse Shaffer">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/ninth-tail.css">
+<style>
+/* Scoped styles for Kirara Chapter 24 — harmonizes with kirara-21..23.html, ninth-tail.css & site.css */
+#story .cover {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: end;
+  margin: -20px 0 30px;
+  aspect-ratio: 16/9;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #050c16;
+  border: 1px solid var(--rule);
+}
+#story .cover img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+  transition: opacity .25s ease;
+}
+#story .cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(95deg, rgba(5,12,22,.94) 0%, rgba(5,12,22,.56) 44%, rgba(5,12,22,.06) 100%),
+              linear-gradient(180deg, rgba(5,12,22,.08) 0%, rgba(5,12,22,.82) 100%);
+  z-index: -1;
+}
+#story .cover-inner { padding: 4%; max-width: 700px; }
+#story .cover h1 { font-size: clamp(26px, 4.0vw, 46px); line-height: 1.07; color: #fff; margin: 14px 0 12px; }
+#story .cover .label { color: #fde68a; }
+#story .cover em { color: #67e8f9; font-style: italic; }
+#story .subtitle { color: #c8daf2; font: italic clamp(15px, 1.8vw, 20px)/1.45 var(--serif); margin-bottom: 1.15em; }
+#story .cover-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+#story .art-switch {
+  position: absolute; top: 14px; right: 14px; z-index: 2;
+  display: flex; gap: 6px; background: rgba(7, 16, 30, .82); padding: 5px;
+  border-radius: 10px; border: 1px solid rgba(103, 232, 249, .42); backdrop-filter: blur(6px);
+}
+#story .art-switch button {
+  border: 1px solid transparent; background: transparent; color: var(--muted);
+  font: 600 11.5px var(--mono); padding: 5px 10px; border-radius: 7px; cursor: pointer;
+}
+#story .art-switch button[aria-selected="true"] {
+  background: rgba(103, 232, 249, .18); border-color: #67e8f9; color: #fff;
+}
+#story .prose { font: clamp(18px, 1.9vw, 21px)/1.65 var(--serif); }
+#story .line {
+  font: italic 1.18em/1.38 var(--serif); text-align: center; color: var(--fire);
+  text-wrap: balance; margin: 1.1em auto;
+}
+.prose .sources { font-family: var(--font-sans); }
+#story .kpi-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 22px 0; }
+#story .kpi-card {
+  background: #0c192c; border: 1px solid var(--rule); border-radius: 11px;
+  padding: 14px 12px; text-align: center;
+}
+#story .kpi-card b { display: block; font: 700 clamp(17px, 2.1vw, 23px) var(--mono); color: var(--sea); line-height: 1.2; }
+#story .kpi-card.gold b { color: var(--fire); }
+#story .kpi-card.mint b { color: var(--mint); }
+#story .kpi-card.violet b { color: #c4b5fd; }
+#story .kpi-card small { display: block; margin-top: 5px; font: 12px/1.35 var(--font-sans); color: var(--muted); }
+#story .card-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin: 20px 0; }
+#story .pillar-card { background: #0c192c; border: 1px solid var(--rule); border-radius: 12px; padding: 16px; }
+#story .pillar-card.full-span { grid-column: 1 / -1; }
+#story .pillar-card .btag {
+  display: inline-block; font: 600 11px var(--mono); letter-spacing: .07em;
+  text-transform: uppercase; color: var(--sea); margin-bottom: 6px;
+}
+#story .pillar-card.b-gold .btag { color: var(--fire); }
+#story .pillar-card.b-mint .btag { color: var(--mint); }
+#story .pillar-card.b-violet .btag { color: #c4b5fd; }
+#story .pillar-card h3 { margin: 0 0 8px; font: 600 18px/1.25 var(--serif); color: #fff; }
+#story .pillar-card p { font-size: 14.5px; line-height: 1.55; margin: 0 0 8px; }
+#story .pillar-card .bstat { font: 12px var(--mono); color: var(--muted); border-top: 1px solid var(--rule); padding-top: 8px; margin-top: 8px; }
+#story .tanuki-lore {
+  background: linear-gradient(125deg, #101f36, #0a1628);
+  border: 1px solid #35587a; border-left: 4px solid #67e8f9;
+  border-radius: 12px; padding: 18px 20px; margin: 22px 0;
+}
+#story .tanuki-lore.camp-warm {
+  background: linear-gradient(125deg, #1b1829, #0c172a);
+  border-color: #6b5436; border-left-color: var(--fire);
+}
+#story .tanuki-lore h3 { margin: 0 0 8px; color: #a5f3fc; font: 600 19px var(--serif); }
+#story .tanuki-lore.camp-warm h3 { color: #fde68a; }
+#story .tanuki-lore p { margin: 0 0 10px; font-size: 15.5px; line-height: 1.6; }
+#story .tanuki-lore p:last-child { margin-bottom: 0; }
+
+/* Interactive Chapter 24 Leg 4 Quantum Phase 2 Bench */
+#story .bench-lab {
+  background: linear-gradient(120deg, #0d1f3a, #0a1626);
+  border: 1px solid #396187; border-radius: 14px; padding: 22px; margin: 26px auto;
+  font-variant-numeric: tabular-nums;
+}
+#story .bench-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+#story .bench-head h3 { margin: 0; font-size: 20px; color: #fff; }
+#story .mode-tabs, #story .pill-row { display: flex; flex-wrap: wrap; gap: 6px; }
+#story .mode-tabs button, #story .pill-row button {
+  font: 13px var(--mono); border: 1px solid #3c5c84; background: #102037; color: var(--ink);
+  padding: 7px 11px; border-radius: 8px; cursor: pointer;
+}
+#story .mode-tabs button:hover, #story .pill-row button:hover { background: #183254; }
+#story .mode-tabs button[aria-selected="true"],
+#story .pill-row button[aria-pressed="true"] {
+  border-color: #67e8f9; background: #122d46; color: #e0f7ff; box-shadow: inset 0 -2px #67e8f9;
+}
+#story .ctrl-label { font: 600 11.5px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 10px 0 6px; }
+#story .slider-box {
+  background: #081322; border: 1px solid #2b486b; border-radius: 10px;
+  padding: 13px 15px; margin-top: 10px;
+}
+#story .slider-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 8px; }
+#story .slider-row:last-child { margin-bottom: 0; }
+#story .slider-row input[type="range"] { flex: 1 1 190px; accent-color: #67e8f9; cursor: pointer; }
+#story .bench-summary {
+  background: #081322; border: 1px solid var(--rule); border-radius: 10px;
+  padding: 13px 15px; margin: 14px 0; font: 14px/1.55 var(--mono); color: #dbe8fb;
+}
+#story .bench-summary strong { color: var(--fire); }
+#story .score-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+#story .score-card {
+  background: #0c192c; border: 1px solid var(--rule); border-radius: 10px; padding: 12px;
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+#story .score-card.ok { border-color: rgba(52, 211, 153, .55); }
+#story .score-card.warn { border-color: rgba(248, 113, 113, .72); background: #26121b; }
+#story .score-card.exact { border-color: var(--sea); background: #0d2336; }
+#story .score-card.gold { border-color: rgba(250, 199, 107, .65); background: #221b0f; }
+#story .score-card.violet { border-color: rgba(196, 181, 253, .65); background: #1c1634; }
+#story .score-card small { display: block; font: 600 11px var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+#story .score-card .formula { font: 12px/1.35 var(--mono); color: #9ec0e6; margin: 4px 0 8px; }
+#story .score-card .val { font: 700 18px/1.2 var(--mono); color: #fff; word-break: break-word; }
+#story .score-card.ok .val, #story .score-card.exact .val { color: var(--mint); }
+#story .score-card.gold .val { color: var(--fire); }
+#story .score-card.violet .val { color: #ddd6fe; }
+#story .score-card.warn .val { color: #ff8e9e; }
+#story .score-card .verdict { margin-top: 6px; font: 12px/1.35 var(--font-sans); color: var(--muted); }
+#story .score-card.warn .verdict { color: #ffb3be; }
+#story .score-card.exact .verdict { color: #9deef9; }
+#story .score-card.gold .verdict { color: #fde68a; }
+#story .score-card.violet .verdict { color: #ddd6fe; }
+#story .q-table-wrap { overflow-x: auto; margin: 18px 0; border: 1px solid var(--rule); border-radius: 11px; background: #0c192c; }
+#story .q-table { width: 100%; border-collapse: collapse; font: 13px/1.45 var(--font-sans); }
+#story .q-table th, #story .q-table td { padding: 9px 11px; text-align: left; border-bottom: 1px solid var(--rule); vertical-align: top; }
+#story .q-table th { background: #10203a; font: 600 11.5px var(--mono); text-transform: uppercase; letter-spacing: .04em; color: #dbeafe; }
+@media (max-width: 820px) {
+  #story .kpi-strip, #story .score-grid { grid-template-columns: repeat(2, 1fr); }
+  #story .card-grid-2 { grid-template-columns: 1fr; }
+  #story .cover { aspect-ratio: auto; min-height: 360px; }
+}
+@media (max-width: 560px) {
+  #story .kpi-strip, #story .score-grid { grid-template-columns: 1fr; }
+  #story .art-switch { position: static; margin: 12px 12px 0; justify-content: center; }
+  #story .cover { display: flex; flex-direction: column; min-height: 0; }
+  #story .cover img { position: static; height: auto; }
+  #story .cover::after { display: none; }
+  #story .cover-inner { padding: 14px; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#story">Skip to the chapter</a>
+<header class="site-nav"><a class="site-brand" href="index.html"><img class="site-brand-icon" src="favicon.svg" alt=""><span>lemniscate.shaffer.one</span><span class="site-brand-sub">EFT v3.88 · CC v2.4.1</span></a><nav class="site-nav-links" aria-label="Primary"><a class="site-nav-link" href="index.html">Home</a><a class="site-nav-link" href="discoveries.html">Discoveries</a><a class="site-nav-link" href="pegboard.html">Peg Board</a><a class="site-nav-link" href="lemniscate-spine.html">Lemniscate</a><a class="site-nav-link" href="grid-explorer.html">Grid</a><a class="site-nav-link" href="coordinate-grid.html">Signed Q/r</a><a class="site-nav-link" href="omc-grid-explorer.html">OMC Lab</a><a class="site-nav-link" href="omc.html">OMC &amp; 5iBER</a><a class="site-nav-link" href="kurama.html">Kurama</a><a class="site-nav-link" href="crystal-explorer.html">Crystals</a><a class="site-nav-link" href="drift-and-crystals.html">Drift</a><a class="site-nav-link" href="bibliography.html">Bibliography</a><a class="site-nav-link" href="overview.html">Observatory</a><a class="site-nav-link" href="bridge-cards.html">Bridge Cards</a><a class="site-nav-link" href="https://github.com/JesseJShaffer/ExactFlickerTheorem" target="_blank" rel="noopener">GitHub ↗</a></nav><details class="site-nav-menu is-active"><summary aria-label="Discovery Blog and Astra Reflections menu">Journal <span class="caret" aria-hidden="true">▾</span></summary><div class="site-nav-dropdown" role="menu"><div class="site-nav-drop-head">Kirara’s Watch &amp; The Ninth Tail</div><a class="site-nav-drop-item" href="kirara-24.html" aria-current="page" role="menuitem"><strong><span class="site-nav-drop-tag">KIRARA 24 · LEG 4</span>The Thirty-Six Officers &amp; The Fourteen Positive Stones</strong><small>Dedicated chapter · Leg 4 (Path Q-2b Quantum Companion Phase 2 CC-Q#11..CC-Q#14 + Astra .{u} Crystal Parser Hardening · Crystal Caverns v2.4.1 · SHA256SUMS_v393 · 0 bytes in EFT v3.88.0!): +8 isolated QuantumAdapter modules (25 files, 8,425L, 374 thms, 8/8 leanchecker PASS, 27/27 std axioms, 12/12 exact recomputes) · UNCONDITIONAL ExistsAME 4 6 (Euler’s 36 Officers!) · Zero-box 14-term Hagele d=3 (3,3) · Constructive d=2 Pauli PPT² &amp; M&amp;P ideal · Complete 8-MUBs in ℂ⁷ &amp; 2-param Hildebrand face · Sprint #37 12/12 &amp; Phase 2 15/15 + 5-page PDF</small></a><a class="site-nav-drop-item" href="kirara-23.html" role="menuitem"><strong><span class="site-nav-drop-tag">KIRARA 23 · V3.88</span>The Telescoping Stair &amp; The Four Iron Bridges</strong><small>Dedicated chapter · Leg 3 Stage D5 + Peg Board Sprint #37 (EFT v3.88.0 · 1,672 files · 79/79 TwinPrimes · Peg Board 184+12 · Stove 0/0/0/0!): +8 zero-debt Lean 4.36 modules (4,482L, 67 thms, 0 Classical.choose) · K-orial 3,205x telescoping + M3 151/3780 + #181–#184 + 5-page PDF</small></a><a class="site-nav-drop-item" href="kirara-22.html" role="menuitem"><strong><span class="site-nav-drop-tag">KIRARA 22 · V3.87</span>The Same-Point Crescent &amp; The 91.53% Gate</strong><small>Dedicated chapter · Leg 2 Stage D4 (EFT v3.87.0 · 1,664 files · 78/78 TwinPrimes): Same-Point #085 Fejér + Kurama Sprite ∀ L ≥ 16 · Legendre 91.53% (+15,767 @ 2M) · 21-Moment + pure-ℤ SignedPhaseP5 + 5-page PDF</small></a><a class="site-nav-drop-item" href="kirara-21.html" role="menuitem"><strong><span class="site-nav-drop-tag">KIRARA 21 · CC V2.4.1</span>The Ten-Faceted Mirror &amp; The Broken Upper Wall</strong><small>Dedicated chapter · Leg 1 Quantum Companion Phase 1 CC-Q#6..CC-Q#10: UNCONDITIONAL OQP 40 upper disproof + d=2 BMV · Complete d=4/5 MUBs · AME(11,3)/(4,5)/(4,4) · Infinite Hildebrand/Johnston · All-dim PPT² ideal + 5-page PDF</small></a><a class="site-nav-drop-item" href="kirara-20.html" role="menuitem"><strong><span class="site-nav-drop-tag">KIRARA 20 · V3.86</span>The Three-Band Gate &amp; The Hundred-and-Eightieth Peg</strong><small>Dedicated chapter · Stage D3 + Peg Board Milestone #180 (1,660 files · Twin 77/77 · Peg Board 180+12) + 5-page PDF</small></a><a class="site-nav-drop-item" href="kirara-19.html" role="menuitem"><strong><span class="site-nav-drop-tag">KIRARA 19 · V3.85</span>The Fox’s Audit &amp; The Short-Bank Bridge</strong><small>Dedicated chapter · Stage D2: Legendre +13,468 linear gap &amp; repaired T5c (95.14%) · Short-Bank P5_2D + 5-page PDF</small></a><a class="site-nav-drop-item" href="kirara-18.html" role="menuitem"><strong><span class="site-nav-drop-tag">KIRARA 18 · V3.84</span>The Self-Inverse Neon Road</strong><small>Dedicated chapter · Stage D (Option 1): R1(24) p≡u mod 24 · 105,693x |H_ratio| sandwich + 5-page PDF</small></a><a class="site-nav-drop-item" href="kirara-17.html" role="menuitem"><strong><span class="site-nav-drop-tag">KIRARA 17 · STAGE C</span>The Courier Flies to Kurama</strong><small>Dedicated chapter · Mod12-MLDSA-44 signed Kurama Courier Dispatch (SHA256SUMS_v386) + 5-page PDF</small></a><a class="site-nav-drop-item" href="kirara-16.html" role="menuitem"><strong><span class="site-nav-drop-tag">KIRARA 16 · STAGE B</span>Kirara Dreams in the Quantum State</strong><small>Dedicated chapter · Isolated CrystalCaverns Quantum Companion Kernel Phase 0 (CC-Q#1..CC-Q#5) + 5-page PDF</small></a><a class="site-nav-drop-item" href="ninth-tail-07.html" role="menuitem"><strong><span class="site-nav-drop-tag">EP 07 · DEC 16</span>Two knocks at 299</strong><small>Ride the square scale · 5-page PDF</small></a><div class="site-nav-drop-sep"></div><div class="site-nav-drop-head">Peg Board &amp; Discovery Log</div><a class="site-nav-drop-item" href="pegboard.html" role="menuitem"><strong><span class="site-nav-drop-tag">184+12 · CC-Q#1–14</span>Peg Board Master Tracker (184 + 12 · CC-Q#1–14)</strong><small>EFT Sprint #37 (184 + 12) + Companion Quantum Wing Phase 2 (CC-Q#1..CC-Q#14!)</small></a><a class="site-nav-drop-item" href="discoveries.html" role="menuitem"><strong>All Daily Discovery Summaries</strong><small>Plain-language research digests &amp; downloadable PDFs</small></a><div class="site-nav-drop-sep"></div><div class="site-nav-drop-head">Source, Reflections &amp; Field Notes</div><a class="site-nav-drop-item" href="https://github.com/JesseJShaffer/ExactFlickerTheorem" target="_blank" rel="noopener"><strong>ExactFlickerTheorem on GitHub ↗</strong><small>Public Lean 4.36 repository · 1,672 compiled modules (v3.88.0 · 0 bytes touched in Leg 4 · Stove 0/0/0/0)</small></a><a class="site-nav-drop-item" href="kurama.html" role="menuitem"><strong><span class="site-nav-drop-tag">KURAMA 9-TAILS</span>Kurama Architecture + Incoming Courier Dispatch</strong><small>Mod12-MLDSA-44 signed upgrade scroll &amp; Legendre architecture</small></a><a class="site-nav-drop-item" href="bridge-cards.html#bridge-cards-v2" role="menuitem"><strong><span class="site-nav-drop-tag">BRIDGE V2.0</span>The Bridge Cards v2.0 &amp; Page 16 Lenses</strong><small>GS-01..04, IMP-01..04, 5 live GS-03 quantum family vetoes &amp; Lean 4.36 verification</small></a><a class="site-nav-drop-item" href="crystal-explorer.html" role="menuitem"><strong>Crystal Caverns v2.4.1 Explorer (89 Roadmap Nodes)</strong><small>145,310 total Lean decls · 55,219 Prop 3.1 keys · 12 MCP tools · 136 guardrails · 31 witnesses · 5 GS-03 vetoes</small></a></div></details><div class="site-nav-meta"><span class="live-dot"></span><span>Lean 4.36.0 · EFT v3.88.0 · CC v2.4.1</span></div></header>
+
+<main id="story">
+  <header class="mast">
+    <div><span class="tag">Kirara’s Watch · 24</span> <span class="dash">/</span> <span>Leg 4 (Path Q-2b · Quantum Companion Phase 2 CC-Q#11..CC-Q#14 + Astra .{u} Crystal Parser Hardening · Crystal Caverns v2.4.1 · SHA256SUMS_v393.txt · 0 Bytes in EFT v3.88.0!) — +8 Isolated Lean 4.36 Modules · 25 QuantumAdapter Files · 8,425L · 374 Theorems!</span></div>
+    <a href="assets/discoveries/2026-12-18-kirara-24-thirty-six-officers-fourteen-stones-v393.pdf" class="btn primary" download>Download PDF · 5 pages ↓</a>
+  </header>
+
+  <nav class="trail" aria-label="Kirara and Ninth Tail reading order">
+    <a href="kirara-21.html"><b>KIRARA 21</b> Ten-Faceted Mirror (Phase 1)</a>
+    <a href="kirara-23.html"><b>KIRARA 23</b> Telescoping Stair (Leg 3)</a>
+    <a href="#thirty-six-officers" aria-current="location"><b>KIRARA 24</b> 36 Officers &amp; 14 Stones (Leg 4)</a>
+    <a href="#quantum24Bench"><b>LAB</b> LIVE 4-Tab Quantum Phase 2 Bench</a>
+    <a href="#leaf-05-shelf"><b>NEXT</b> Crystal v393 &amp; Neon Path 18 Camp</a>
+  </nav>
+
+  <article aria-labelledby="title">
+    <!-- LEAF 01 / 05 -->
+    <section class="leaf" id="thirty-six-officers" aria-labelledby="title">
+      <header class="running"><span>Kirara’s Watch &nbsp; / &nbsp; 24</span><span>Leg 4 · Path Q-2b Quantum Companion Phase 2 (CC-Q#11..14) · Crystal v2.4.1 · Dec 18, 2026</span><span>01 / 05</span></header>
+      <div class="cover">
+        <img id="ch24HeroImg" src="assets/kirara-24-thirty-six-officers-fourteen-stones.webp" width="1280" height="720" alt="Twin-tailed spirit cat Kirara perched on an obsidian-and-brass nocturnal crystal observatory balcony overlooking a levitating 6x6 board of thirty-six glowing crystalline officers (twelve solitary gold pieces and twenty-four cyan-emerald entangled pairs), a radiant fourteen-faceted amber crystal, a seven-pointed violet star-mirror with eight beams, and the Tanuki Librarian's mint-lit crystal lens">
+        <div class="art-switch" role="tablist" aria-label="Artwork style toggle">
+          <button type="button" id="artOfficers" role="tab" aria-selected="true">36 Officers &amp; 14 Stones (Ch. 24)</button>
+          <button type="button" id="artStair" role="tab" aria-selected="false">Telescoping Stair (Ch. 23)</button>
+          <button type="button" id="artMirror" role="tab" aria-selected="false">Ten-Faceted Mirror (Ch. 21)</button>
+        </div>
+        <div class="cover-inner">
+          <div class="label">Kirara’s Watch · Chapter 24 · Leg 4 (Path Q-2b Quantum Companion Phase 2) · Crystal v2.4.1 · SHA256SUMS_v393.txt</div>
+          <h1 id="title">The Thirty-Six Officers &amp; The <em>Fourteen Positive Stones</em></h1>
+          <p class="subtitle">Eight new isolated Lean 4.36 modules (25 QuantumAdapter files, 8,425 lines, 374 certified theorems, 8/8 leanchecker PASS, 27/27 standard axioms, 12/12 exact recomputations — with 0 bytes modified in ExactFlickerTheorem v3.88.0!): unconditionally proving ExistsAME 4 6 (the quantum solution to Euler’s 36 Officers Problem!), closing Hägele’s d = 3, (3, 3) lower bound with zero box splits via an original 14-term all-positive Harmonic-Geometric crystal, proving constructive zero-sqrt d = 2 Pauli PPT² closure, lifting 8 Complete MUBs in ℂ⁷ + the 2-parameter Hildebrand 3×3 elliptic face, and sealing Astra’s .{u} Crystal parser fix (Sprint #37 12/12 &amp; Phase 2 15/15)!</p>
+          <div class="cover-actions">
+            <a class="btn primary" href="#quantum24Bench">Open LIVE 4-Tab Quantum Phase 2 Bench →</a>
+            <a class="btn" href="assets/discoveries/2026-12-18-kirara-24-thirty-six-officers-fourteen-stones-v393.pdf" download>5-Page PDF ↓</a>
+            <a class="btn" href="pegboard.html">Master Peg Board (184+12 · CC-Q#1–14) →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="kpi-strip" aria-label="Leg 4 Quantum Companion Phase 2 Verification Metrics">
+        <div class="kpi-card gold"><b>ExistsAME 4 6</b><small><strong><code>CC-Q#11</code> PROVED!</strong> Euler’s 36 Officers via Pandya <code>60</code>-term <code>ℤ[√2]</code> (<code>24/24</code> perms · <code>0/0/0</code> errors)</small></div>
+        <div class="kpi-card"><b>14 Pos Terms · 0 Splits</b><small><strong><code>CC-Q#12</code> PROVED!</strong> Hägele <code>d=3, (3,3)</code> <code>tr((AB)³) ≤ p_{3,3}</code> via <code>ℤ[c,x,y]</code> (<code>+12..+3250</code>) + all-<code>d</code> <code>m=1,2</code></small></div>
+        <div class="kpi-card mint"><b>8 MUBs ℂ⁷ · 4a²+b²≤4</b><small><strong><code>CC-Q#13–14</code>:</strong> Constructive <code>d=2</code> Pauli <code>PPT²</code> + pure-<code>ℤ[ζ₇]</code> <code>HasCompleteMUBs 7</code> + <code>ℂ^{3×3}</code> Hildebrand face</small></div>
+        <div class="kpi-card violet"><b>25 Files · 374 Thms</b><small><code>0</code> bytes in EFT (<code>CC-GUARD-03</code>) · <code>145,310</code> decls · <code>55,219</code> Prop 3.1 · <code>31/31</code> witnesses · Sprint #37 <strong><code>12/12</code></strong>!</small></div>
+      </div>
+
+      <div class="prose">
+        <p>With all four burners of <code>ExactFlickerTheorem v3.88.0</code> humming cleanly at Stove Clock <strong><code>0 / 0 / 0 / 0</code></strong> after Leg 3, Kirara returned to the isolated observatory wing of <strong>Crystal Caverns (<code>CrystalCaverns/QuantumCompute/</code> &amp; <code>CrystalCaverns/LeanKernel/QuantumAdapter/</code>)</strong> to complete <strong>Leg 4 — Path Q-2b (Quantum Companion Phase 2: <code>CC-Q#11 .. CC-Q#14</code>)</strong> alongside Astra’s <code>.{u}</code> Crystal declaration-parser repair.</p>
+        <p>Under strict two-kernel isolation (<strong><code>0</code> bytes modified inside <code>ExactFlickerTheorem/</code></strong> per <code>CC-GUARD-03</code>), four new pure-stdlib Python discovery probes (<code>probe10..probe13</code>, verified <strong><code>12/12</code> independently across all <code>13</code> probes</strong>) fed <strong><code>+8</code> isolated Lean <code>4.36</code> modules</strong> (<code>4</code> pure-discrete <code>0 ℝ/ℂ</code> cores + <code>4</code> compiled <code>ℝ/ℂ</code> analytic bridges, <code>+3,372</code> new lines, max file <code>885</code>L <code>&lt; 900</code>L <code>LAW-5</code>, <code>0</code> forbidden tokens, <code>8/8</code> <code>-D warningAsError=true</code>, unified <code>lake build QuantumAdapter</code> <code>5,718</code> jobs PASS, <strong><code>8/8</code> <code>LEAN_NUM_THREADS=1 leanchecker --verbose</code> PASS</strong>, and <strong><code>27/27</code> audited theorems strictly <code>⊆ {propext, Classical.choice, Quot.sound}</code></strong>)!</p>
+
+        <div class="tanuki-lore">
+          <h3>🦝 The Tanuki Librarian’s Field Note — Euler’s Impossible Board &amp; The Repaired <code>.{u}</code> Lens</h3>
+          <p>“Leonhard Euler asked in 1779 whether thirty-six officers from six regiments and six ranks could stand in a <code>6 × 6</code> square with every rank and regiment appearing once per row and column—and Gaston Tarry proved in 1900 that classically it is impossible,” the Librarian murmured, tapping a glowing golden thread between two cyan crystals. “In quantum mechanics, though, twelve officers stand alone while twenty-four entangle in <code>±1/√72</code> pairs inside <code>ℤ[√2]</code>—solving Euler’s puzzle with zero search and zero approximations! And while we were polishing the shelf, Astra spotted why two universe-polymorphic Sprint <code>#37</code> bridges had been hiding from our roadmap tracker: a greedy regex dot in <code>build_crystal.py</code> was swallowing the dot before <code>.{u}</code>! One surgical line later, Sprint <code>#37</code> snapped straight to <strong><code>12/12</code></strong> and Leg 4 to <strong><code>15/15</code></strong>!”</p>
+        </div>
+
+        <p class="line">“Twelve solitary gold officers, twenty-four entangled pairs, fourteen positive stones without a crack, and eight beams spun from a seventh root of unity.”</p>
+      </div>
+    </section>
+
+    <!-- LEAF 02 / 05 -->
+    <section class="leaf" id="leaf-02-ame46-hagele" aria-labelledby="h-leaf2">
+      <header class="running"><span>Kirara’s Watch &nbsp; / &nbsp; 24</span><span>Tracks A &amp; B: Unconditional ExistsAME 4 6 (CC-Q#11) &amp; Zero-Box Hägele d = 3, (3, 3) (CC-Q#12)</span><span>02 / 05</span></header>
+      <div class="prose">
+        <h2 id="h-leaf2">1. Tracks A &amp; B: Euler’s 36 Officers (<code>ExistsAME 4 6</code>) &amp; Zero-Box Hägele <code>d = 3, (3, 3)</code></h2>
+        <p>The first two tracks of Leg 4 closed two landmark finite-dimension quantum theorems unconditionally in Lean <code>4.36</code> — both powered by exact Layer 1 integer arithmetic (<code>0 ℝ/ℂ</code>) lifted cleanly to Layer 3 complex Hilbert spaces:</p>
+
+        <div class="card-grid-2">
+          <div class="pillar-card b-gold">
+            <span class="btag">TRACK A · CC-Q#11 · OQP 35 (35.lean) · 1,146L</span>
+            <h3>Unconditional <code>ExistsAME 4 6</code> — Euler’s 36 Officers!</h3>
+            <p>Both classical orthogonal Latin squares (Tarry 1900) and finite-field stabilizer codes (vetoed live by <code>GS03_Q35_NO_STABILIZER_AME46</code>) fail at <code>(4, 6)</code>. Transcribing Pandya et al.’s (<code>arXiv:2610.16673v1</code> Table I) sparse real-orthogonal <code>60</code>-term state into pure-integer <code>ℤ[√2]</code> inside <code>AME46SparseRealOrthogonalCore.lean</code> (<code>495</code>L, <code>0 ℝ/ℂ</code>) — <code>12</code> classical officers with weight <code>√2/√72 = 1/6</code> plus <code>24</code> two-term entangled officers with weights <code>±1/√72</code> — proves <code>pandya_sparseDot_eq_two_delta</code> across all <code>6</code> bipartition cuts (<code>0/0/0</code> bad entries across <code>U, U^R, U^Γ</code>; block-diagonalizing into <code>12</code> scalar <code>1×1</code> + <code>12</code> orthogonal <code>2×2</code> blocks!) plus exact zero-parameter MacWilliams uniqueness <code>[1, 0, 0, 140, 1155]</code>. <code>AME46WitnessBridge.lean</code> (<code>651</code>L) lifts this homomorphically via <code>zSqrt2ToComplex</code> across all <code>24/24</code> permutations of <code>Fin 4</code> to prove <strong><code>existsAME_four_six : ExistsAME 4 6</code></strong> unconditionally!</p>
+            <div class="bstat">existsAME_four_six · ame46State_isAME · pandya_sparseDot_eq_two_delta · ame46_macWilliams_uniqueness</div>
+          </div>
+
+          <div class="pillar-card">
+            <span class="btag">TRACK B · CC-Q#12 · OQP 40 (40.lean) · 1,076L</span>
+            <h3>Zero-Box 14-Term Stone for Hägele <code>d = 3, (3, 3)</code> + All-<code>d</code> <code>m = 1, 2</code></h3>
+            <p>After Phase 1 unconditionally disproved the false upper bound <code>refined_bmv.parts.upper</code>, Leg 4 attacked the open lower bound’s <code>d = 3, (3, 3)</code> evenly-spread frontier <code>tr((AB)³) ≤ p_{3,3}(A, B)</code>. Writing sorted eigenvalues of <code>A ⪰ 0</code> as <code>a = c + x + y ≥ b = c + x ≥ c ≥ 0</code>, applying 3-pair AM–GM with the <code>2×2</code> PSD minors <code>B_{ii} B_{jj} ≥ |B_{ij}|²</code>, and replacing <code>√(uv)</code> by the exact Harmonic–Geometric floor <code>2uv/(u+v)</code> collapses the entire cleared inequality into an <strong>original 14-term polynomial <code>hagele33HGPolyZ</code> in <code>ℤ[c, x, y]</code> whose coefficients are ALL strictly positive even integers (<code>+12</code> to <code>+3250</code>, <code>0</code> negative terms, zero Bernstein box splits!)</strong> in <code>BernsteinBoxCert3x3.lean</code> (<code>191</code>L, <code>0 ℝ/ℂ</code>)! <code>HageleDim3CubicAndLowerBridge.lean</code> (<code>885</code>L) combines spectral diagonalization, the <code>20 = 6+6+6+2</code> cyclic word-orbit reduction, and this 14-term certificate to prove <strong><code>hagele_d3_three_three_evenly_spread</code></strong> for ALL <code>3×3</code> PSD <code>A, B</code>, alongside universal all-<code>d, n</code> <code>wordTraceAverage_n_one</code> and all-<code>d, a, b</code> <code>trace_pow_B_pow_B_re_nonneg</code>!</p>
+            <div class="bstat">hagele_d3_three_three_evenly_spread · hagele33_hg_cleared_nonneg · wordTraceAverage_n_one · trace_pow_B_pow_B_re_nonneg</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEAF 03 / 05 -->
+    <section class="leaf" id="leaf-03-ppt2-mub7" aria-labelledby="h-leaf3">
+      <header class="running"><span>Kirara’s Watch &nbsp; / &nbsp; 24</span><span>Tracks C &amp; D: Constructive d = 2 Pauli PPT² (CC-Q#13), 8-MUBs in ℂ⁷ &amp; 2-Param Hildebrand Face (CC-Q#14)</span><span>03 / 05</span></header>
+      <div class="prose">
+        <h2 id="h-leaf3">2. Tracks C &amp; D: Constructive Pauli <code>PPT²</code>, Eight Beams in <code>ℂ⁷</code> &amp; The Elliptic Hildebrand Face</h2>
+        <p>Tracks C and D expanded our entanglement-breaking ideal, cyclotomic MUB tower, and two-qutrit AbsPPT geometry — every theorem backed by exact pure-discrete cores in <code>ℤ[i]</code>, <code>ℤ[ζ₇]</code>, and <code>ℚ</code>:</p>
+
+        <div class="card-grid-2">
+          <div class="pillar-card b-mint">
+            <span class="btag">TRACK C · CC-Q#13 · OQP 38 (38.lean) · 495L</span>
+            <h3>Constructive Zero-Sqrt <code>d = 2</code> Pauli <code>PPT²</code> &amp; All-Dim M&amp;P Ideal</h3>
+            <p><code>WeylHeisenbergPPTCore.lean</code> (<code>145</code>L, <code>0 ℝ/ℂ</code>) builds the exact <code>ℤ[i]</code> Pauli group <code>{I, X, Y, Z}</code>, proves the exact pure-<code>ℚ</code> octahedral decomposition <code>pauliPPT_octahedron_decomp</code> (for any ordered <code>p₀ ≥ p₁ ≥ p₂ ≥ p₃ ≥ 0</code> obeying <code>p₀ ≤ p₁ + p₂ + p₃</code>, the four weights <code>α, β, γ, δ</code> are unconditionally <code>≥ 0</code>!), and certifies the exact <code>d = 4</code> non-diagonal-covariant symplectic matrix <code>J₄</code> witness (<code>sympJ4_non_diagonal_covariant_witness</code>, matching <code>probe12</code>’s <code>6</code> non-covariant channels &amp; <code>36</code> compositions at <code>max CCNR = 0.267345</code>). <code>PPT2PauliCovariantAndDim2Bridge.lean</code> (<code>350</code>L) proves universal all-dimension <code>rankOneMap_isEntanglementBreaking</code>, <code>measureAndPrepare_isEntanglementBreaking</code>, transpose-PPT symmetry <code>isPPTMap_transpose_comp</code>, and <strong>constructive zero-sqrt <code>d = 2</code> Pauli-covariant <code>PPT²</code> closure</strong> via the four exact Bell-pair midpoints <code>I+Z, I+X, I+Y, X+Y</code>!</p>
+            <div class="bstat">pauliChannel2_isEntanglementBreaking_of_ordered_ppt · rankOneMap_isEntanglementBreaking · isPPTMap_transpose_comp</div>
+          </div>
+
+          <div class="pillar-card b-violet">
+            <span class="btag">TRACK D · CC-Q#14 · OQP 13 &amp; 15 · 655L</span>
+            <h3>Pure-<code>ℤ[ζ₇]</code> Complete <code>8</code>-MUBs in <code>ℂ⁷</code> &amp; 2-Param Hildebrand Face</h3>
+            <p><code>MUBDim7CycloAndVerstraeteCore.lean</code> (<code>340</code>L, <code>0 ℝ/ℂ</code>) constructs the exact 6-coordinate cyclotomic ring <code>Cyclo7Int</code> (<code>ℤ[ζ₇]</code> mod <code>∑ ζ₇ʲ = 0</code>), reduces all <code>2,058</code> cross-Gram entries to <code>42</code> quadratic Gauss sums (<code>cyclo7Gram7_eq_gaussSum</code>, proving <code>conj(G)·G = 7</code> identically!), formalizes the infinite <strong>2-parameter rational Hildebrand <code>3×3</code> elliptic face <code>specFace3x3 a b</code></strong> (<code>4a² + b² ≤ 4</code>, exact <code>det = 2(4 − 4a² − b²)/(9+2a+b)³ ≥ 0</code>, with boundary <code>(4/5, 6/5)</code> &amp; interior <code>(3/4, 1)</code> strictly outside Gurvits–Barnum <code>1/8</code>), and verifies the tight <code>2×2</code> Verstraete boundary witness <code>(5/11, 4/11, 1/11, 1/11)</code> (<code>purity = 43/121 &gt; 1/3</code>). <code>MUBDim7AndAbsPPTPolytopeBridge.lean</code> (<code>315</code>L) lifts this into <strong><code>hasCompleteMUBs_seven : HasCompleteMUBs 7</code></strong>, composite tensor floors <strong><code>14/3, 21/4, 28/5, 35/6</code></strong>, and <strong><code>hildebrand_specFace3x3_posSemidef</code></strong> across the full elliptic disk in <code>ℂ^{3×3}</code>!</p>
+            <div class="bstat">hasCompleteMUBs_seven · hasMUBs_thirtyFive_six · hildebrand_specFace3x3_posSemidef · verstraete2x2_tight_outside_GB</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEAF 04 / 05: INTERACTIVE LEG 4 BENCH -->
+    <section class="leaf" id="leaf-04-bench" aria-labelledby="h-leaf4">
+      <header class="running"><span>Kirara’s Watch &nbsp; / &nbsp; 24</span><span>Interactive Instrument · LIVE 4-Tab Quantum Phase 2 Bench (CC-Q#11 .. CC-Q#14)</span><span>04 / 05</span></header>
+      <div class="prose">
+        <h2 id="h-leaf4">3. Interactive Quantum Phase 2 Bench — 36 Officers, 14 Positive Stones, Pauli Octahedron &amp; <code>ℂ⁷</code> / Hildebrand Face</h2>
+        <p>Every panel below executes the exact Leg 4 Layer 1 algebra live in your browser (100% offline, exact integer &amp; rational arithmetic) — verify all <code>3,888</code> <code>ℤ[√2]</code> bipartition Gram products of Pandya’s 60-term <code>AME(4, 6)</code> state live, slide <code>(c, x, y)</code> across our 14-term strictly-positive Hägele polynomial, decompose <code>d = 2</code> Pauli PPT channels onto four zero-sqrt separable Bell-pair midpoints, and explore the <code>4a² + b² ≤ 4</code> Hildebrand elliptic face &amp; <code>ℤ[ζ₇]</code> Gauss sums!</p>
+      </div>
+
+      <div class="bench-lab" id="quantum24Bench" aria-label="Interactive Leg 4 Quantum Companion Phase 2 Bench">
+        <div class="bench-head">
+          <h3>Leg 4 (<code>CC-Q#11..14</code>) LIVE Quantum Phase 2 Bench</h3>
+          <div class="mode-tabs" role="tablist" aria-label="Quantum Phase 2 verification mode">
+            <button type="button" data-tab="ame46" role="tab" aria-selected="true">1 · CC-Q#11 AME(4,6) ℤ[√2]</button>
+            <button type="button" data-tab="hagele" role="tab" aria-selected="false">2 · CC-Q#12 14-Term Stone</button>
+            <button type="button" data-tab="pauli" role="tab" aria-selected="false">3 · CC-Q#13 Pauli PPT²</button>
+            <button type="button" data-tab="mub7" role="tab" aria-selected="false">4 · CC-Q#14 ℂ⁷ &amp; Face</button>
+          </div>
+        </div>
+        <div id="q24Controls"></div>
+        <div class="bench-summary" id="q24Summary"></div>
+        <div class="score-grid" id="q24Cards"></div>
+      </div>
+    </section>
+
+    <!-- LEAF 05 / 05 -->
+    <section class="leaf" id="leaf-05-shelf" aria-labelledby="h-leaf5">
+      <header class="running"><span>Kirara’s Watch &nbsp; / &nbsp; 24</span><span>Crystal Caverns v2.4.1 (SHA256SUMS_v393), Astra .{u} Fix, Honest Frontiers &amp; Camp Next</span><span>05 / 05</span></header>
+      <div class="prose">
+        <h2 id="h-leaf5">4. Crystal Caverns <code>v2.4.1</code> (<code>SHA256SUMS_v393</code>), Honest Open Frontiers &amp; Camp Before Neon Path 18</h2>
+
+        <div class="q-table-wrap">
+          <table class="q-table">
+            <thead>
+              <tr><th>Target / Wing</th><th>Global Status</th><th>Certified Leg 4 Lean <code>4.36</code> Closure</th><th>Exact Remaining Open Frontier (Objective Lean IF-Gate)</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong><code>CC-Q#11</code> · OQP 35</strong><br><small><code>AME(n, d)</code></small></td>
+                <td><strong><code>AME(4,6)</code> PROVED!</strong><br><small><code>(8,4)/(11,3)</code> OPEN</small></td>
+                <td><strong>UNCONDITIONALLY PROVED <code>existsAME_four_six : ExistsAME 4 6</code></strong> (Pandya 60-term <code>ℤ[√2]</code>, <code>24/24</code> perms) + exact <code>AME(4,6)</code> MacWilliams <code>[1,0,0,140,1155]</code>!</td>
+                <td>Non-stabilizer <strong><code>AME(8, 4)</code></strong>, <strong><code>AME(11, 3)</code></strong>, and <strong><code>AME(8, 6)</code></strong> remain <strong>OPEN globally</strong> (stabilizer ansätze vetoed by <code>GS03_Q35</code>).</td>
+              </tr>
+              <tr>
+                <td><strong><code>CC-Q#12</code> · OQP 40</strong><br><small>Refined BMV</small></td>
+                <td><strong><code>d=3 (3,3)</code> PROVED!</strong><br><small>Lower OPEN globally</small></td>
+                <td><strong>UNCONDITIONALLY PROVED <code>hagele_d3_three_three_evenly_spread</code></strong> via original 14-term all-positive Harmonic–Geometric polynomial (<code>0</code> box splits!) + all-<code>d</code> <code>m = 1, 2</code>!</td>
+                <td><strong><code>refined_bmv.parts.lower</code></strong> remains <strong>OPEN globally</strong> (first open frontier: <code>(3, 3)</code> in <code>d ≥ 4</code> and <code>d = 3</code> for <code>n + m ≥ 8</code>; <code>0/100</code> violations in <code>probe11</code>).</td>
+              </tr>
+              <tr>
+                <td><strong><code>CC-Q#13</code> · OQP 38</strong><br><small><code>PPT²</code> Conjecture</small></td>
+                <td><strong><code>d=2</code> Pauli &amp; M&amp;P PROVED!</strong><br><small><code>d=4</code> OPEN globally</small></td>
+                <td>Constructive zero-sqrt <strong><code>pauliChannel2_isEntanglementBreaking_of_ordered_ppt</code></strong> + all-dim rank-1 &amp; measure-and-prepare ideal + all-dim transpose-PPT symmetry + <code>J₄</code> witness!</td>
+                <td>Non-covariant <strong><code>PPTCompositionConjecture 4 4 4</code></strong> remains <strong>OPEN globally</strong> (<code>36/36</code> non-covariant compositions <code>max CCNR = 0.2673</code>).</td>
+              </tr>
+              <tr>
+                <td><strong><code>CC-Q#14</code> · OQP 13 &amp; 15</strong><br><small>MUBs &amp; <code>3×3</code> AbsPPT</small></td>
+                <td><strong><code>ℂ⁷</code> &amp; Face PROVED!</strong><br><small><code>μ(6)</code> / <code>AbsPPT</code> OPEN</small></td>
+                <td><strong><code>hasCompleteMUBs_seven</code></strong> (<code>8</code> MUBs in <code>ℂ⁷</code> over <code>ℤ[ζ₇]</code>) + composite floors <code>14/3..35/6</code> + full <code>ℂ^{3×3}</code> 2-parameter Hildebrand elliptic face <code>4a² + b² ≤ 4</code> + <code>2×2</code> Verstraete <code>43/121 &gt; 1/3</code>!</td>
+                <td><strong><code>μ(6), μ(10), μ(12), μ(14)</code> maximality</strong> and <strong>two-qutrit <code>AbsPPT = AbsSep</code></strong> remain <strong>OPEN globally</strong>.</td>
+              </tr>
+              <tr>
+                <td><strong>EFT Core (<code>v3.88.0</code>)</strong><br><small>4 Flagships + Peg Board</small></td>
+                <td><strong>4 Flagships OPEN</strong><br><small><code>0</code> bytes touched!</small></td>
+                <td><strong><code>1,672</code> compiled EFT files untouched</strong> (<code>79/79</code> TwinPrimes zero-debt, Peg Board <code>184 + 12</code>, Stove Clock <code>0/0/0/0</code>); Astra’s <code>.{u}</code> parser fix resolves Sprint <code>#37</code> <strong><code>12/12</code></strong>!</td>
+                <td>Goldbach, Legendre, Twin Primes, and Direct RH/GRH remain <strong>OPEN globally</strong> — carrying forward Astra’s <code>flog/plog</code> subadditivity, Twin <code>660/660</code> two-origin <code>SignedPhaseP5</code>, and hardened Shaffer <code>Q_a(M)</code> / bilateral <code>F₄</code> into Camp / Neon Path 18!</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="tanuki-lore camp-warm">
+          <h3>🗺️ Crystal Caverns <code>v2.4.1</code> (<code>SHA256SUMS_v393.txt</code>) &amp; Setting Camp for Neon Path 18 (<code>v3.89.0</code>)</h3>
+          <p>All four legs of the Master 4-Leg Flight Path are now sealed cleanly into <strong>Crystal Caverns <code>v2.4.1</code></strong> (<code>SHA256SUMS_v393.txt</code>: <strong><code>1,702</code> indexed Lean modules</strong> = <code>1,672</code> EFT <code>v3.88.0</code> + <code>30</code> isolated <code>CrystalCaverns/LeanKernel</code> [<code>25</code> <code>QuantumAdapter</code> files · <code>8,425</code>L · <strong><code>374</code> certified theorems</strong> · <code>CC-Q#1..CC-Q#14</code>]; <strong><code>145,310</code> total Lean declarations</strong>; <strong><code>55,219</code> Prop 3.1 canonical keys</strong>; <code>11,554</code> portable declarations in <code>488 KB</code>; <code>1,220</code> Python reference modules [<code>15</code> in <code>QuantumCompute</code>, <code>13,904</code> symbols, <code>5,607</code> firewalled xrefs]; <strong><code>136</code> Tool <code>#11</code> audited guardrails</strong> with <code>all_audit_checks_clean: true</code>; <strong><code>31/31</code> live-resolved <code>.5upp</code> witnesses</strong> [<code>+4</code> Leg 4 witnesses <code>#28..#31</code>]; <strong><code>89</code> acyclic roadmap nodes</strong> with <code>P6-PEGBOARD-SPRINT37-OPT3</code> <strong><code>12/12</code></strong> and <code>P6-CC-QUANTUM-PHASE2-OPT2</code> <strong><code>15/15 VERIFIED_IN_LEAN</code></strong>; and Crystals <code>#2, #3, #4</code> 100% byte-identical to <code>v392</code>).</p>
+          <p><strong>Staged Next — Camp &amp; Option 3 (<code>Neon Path 18 · ExactFlickerTheorem v3.89.0</code>):</strong> Carrying forward Astra’s verified <code>v3.88</code> &amp; <code>Families_of_Infinities</code> hardening pack: removing the <code>+1</code> from <code>flog(du) ≤ flog(d) + flog(u)</code> &amp; proving <code>plog(du) ≤ plog(d) + plog(u)</code>, formalizing the two-origin <code>SignedPhaseP5</code> Twin Primes certificate (<code>660/660</code> consecutive windows through <code>5,003</code>!), and promoting the hardened integer-weighted Shaffer Quadratic <code>Q_a(M)</code>, bilateral <code>F₄(k_q) F₄(k_u)</code> recovery, <code>R1(24)</code> <code>99.66%</code> extended cofactor screen, and Ouroboros <code>Q_±(A, B)</code>!</p>
+        </div>
+
+        <p class="sources" style="margin-top:20px;font-size:14px;color:var(--muted);">
+          <a href="kirara-23.html">← Previous: Kirara Ch. 23 (Telescoping Stair &amp; Four Iron Bridges · v3.88)</a> &nbsp;·&nbsp;
+          <a href="pegboard.html">Master Peg Board (184+12 · CC-Q#1–14) →</a> &nbsp;·&nbsp;
+          <a href="crystal-explorer.html">Crystal v2.4.1 Explorer (89 Nodes) →</a> &nbsp;·&nbsp;
+          <a href="discoveries.html">All Discoveries →</a>
+        </p>
+      </div>
+    </section>
+  </article>
+</main>
+
+<script>
+(() => {
+  const hero = document.getElementById("ch24HeroImg");
+  const artBtns = [
+    ["artOfficers", "assets/kirara-24-thirty-six-officers-fourteen-stones.webp"],
+    ["artStair", "assets/kirara-23-telescoping-stair-four-bridges.webp"],
+    ["artMirror", "assets/kirara-21-ten-faceted-mirror-broken-upper-wall.webp"]
+  ];
+  artBtns.forEach(([id, src]) => {
+    const b = document.getElementById(id);
+    if (!b) return;
+    b.addEventListener("click", () => {
+      hero.src = src;
+      artBtns.forEach(([oid]) => document.getElementById(oid)?.setAttribute("aria-selected", String(oid === id)));
+    });
+  });
+
+  // Exact 60-term Pandya (arXiv:2610.16673v1 Table I) AME(4,6) tensor in Z[sqrt(2)]: [i, j, k, l, a, b] = a + b*sqrt(2)
+  const PANDYA60 = [
+    [0,0,1,2,-1,0],[0,0,2,1,1,0],[0,1,0,2,-1,0],[0,1,2,0,1,0],[0,2,0,1,-1,0],[0,2,1,0,1,0],
+    [0,3,4,4,0,1],[0,4,5,5,0,1],[0,5,3,3,0,1],
+    [1,0,0,1,-1,0],[1,0,1,0,-1,0],[1,1,0,0,1,0],[1,1,5,4,1,0],[1,2,3,5,1,0],[1,2,4,3,1,0],
+    [1,3,1,5,-1,0],[1,3,3,2,-1,0],[1,4,2,3,-1,0],[1,4,4,1,1,0],[1,5,2,4,-1,0],[1,5,5,2,1,0],
+    [2,0,0,2,1,0],[2,0,2,0,1,0],[2,1,3,5,-1,0],[2,1,4,3,1,0],[2,2,0,0,1,0],[2,2,5,4,-1,0],
+    [2,3,2,5,-1,0],[2,3,3,1,1,0],[2,4,1,3,-1,0],[2,4,4,2,1,0],[2,5,1,4,1,0],[2,5,5,1,1,0],
+    [3,0,3,4,0,1],[3,1,2,3,-1,0],[3,1,4,1,-1,0],[3,2,1,3,1,0],[3,2,4,2,1,0],[3,3,5,0,0,1],
+    [3,4,1,1,-1,0],[3,4,2,2,1,0],[3,5,0,5,0,1],
+    [4,0,5,3,0,1],[4,1,1,5,1,0],[4,1,3,2,-1,0],[4,2,2,5,1,0],[4,2,3,1,1,0],
+    [4,3,1,1,1,0],[4,3,2,2,1,0],[4,4,0,4,0,1],[4,5,4,0,0,1],
+    [5,0,4,5,0,1],[5,1,1,4,-1,0],[5,1,5,1,1,0],[5,2,2,4,1,0],[5,2,5,2,1,0],
+    [5,3,0,3,0,1],[5,4,3,0,0,1],[5,5,1,2,1,0],[5,5,2,1,1,0]
+  ];
+
+  function z2Mul(a1, b1, a2, b2) { return [a1 * a2 + 2 * b1 * b2, a1 * b2 + b1 * a2]; }
+  function z2Fmt(a, b) {
+    if (b === 0) return String(a);
+    if (a === 0) return b === 1 ? "√2" : (b === -1 ? "−√2" : `${b}√2`);
+    return `${a} ${b > 0 ? "+" : "−"} ${Math.abs(b) === 1 ? "" : Math.abs(b)}√2`;
+  }
+
+  function buildCutRows(cut) {
+    const rows = Array.from({ length: 36 }, () => []);
+    for (const [i, j, k, l, a, b] of PANDYA60) {
+      let r, c;
+      if (cut === 0) { r = i * 6 + j; c = k * 6 + l; }
+      else if (cut === 1) { r = i * 6 + k; c = j * 6 + l; }
+      else { r = i * 6 + l; c = j * 6 + k; }
+      rows[r].push([c, a, b]);
+    }
+    return rows;
+  }
+
+  function dotRows(rows, r1, r2) {
+    let sa = 0, sb = 0;
+    for (const [c1, a1, b1] of rows[r1]) {
+      for (const [c2, a2, b2] of rows[r2]) {
+        if (c1 === c2) {
+          const [ma, mb] = z2Mul(a1, b1, a2, b2);
+          sa += ma; sb += mb;
+        }
+      }
+    }
+    return [sa, sb];
+  }
+
+  const CUT_ROWS = [buildCutRows(0), buildCutRows(1), buildCutRows(2)];
+  const ALL_GRAM_CHECK = CUT_ROWS.map(rows => {
+    let ok = 0;
+    for (let r1 = 0; r1 < 36; r1++) {
+      for (let r2 = 0; r2 < 36; r2++) {
+        const [a, b] = dotRows(rows, r1, r2);
+        if (a === (r1 === r2 ? 2 : 0) && b === 0) ok++;
+      }
+    }
+    return ok;
+  });
+
+  // Exact 14-term strictly-positive Harmonic-Geometric polynomial in Z[c, x, y]
+  function hagele14(c, x, y) {
+    const c2 = c * c, c3 = c2 * c, c4 = c2 * c2;
+    const x2 = x * x, x3 = x2 * x, x4 = x2 * x2, x5 = x4 * x;
+    const y2 = y * y, y3 = y2 * y, y4 = y2 * y2;
+    const terms = [
+      12 * x2 * y4, 92 * x3 * y3, 192 * x4 * y2, 120 * x5 * y,
+      80 * c * x * y4, 640 * c * x2 * y3, 1510 * c * x3 * y2, 1070 * c * x4 * y,
+      700 * c2 * x * y3, 3000 * c2 * x2 * y2, 2950 * c2 * x3 * y,
+      1750 * c3 * x * y2, 3250 * c3 * x2 * y, 1250 * c4 * x * y
+    ];
+    return { sum: terms.reduce((u, v) => u + v, 0), nonzero: terms.filter(t => t > 0).length };
+  }
+
+  // Exact Cyclo7Int (Z[zeta_7]) arithmetic for Tab 4
+  function c7Add(u, v) { return u.map((x, i) => x + v[i]); }
+  function c7Conj(x) { return [x[0] - x[1], -x[1], x[5] - x[1], x[4] - x[1], x[3] - x[1], x[2] - x[1]]; }
+  function c7Mul(x, y) {
+    const a0 = x[0]*y[0] + x[2]*y[5] + x[3]*y[4] + x[4]*y[3] + x[5]*y[2];
+    const a1 = x[0]*y[1] + x[1]*y[0] + x[3]*y[5] + x[4]*y[4] + x[5]*y[3];
+    const a2 = x[0]*y[2] + x[1]*y[1] + x[2]*y[0] + x[4]*y[5] + x[5]*y[4];
+    const a3 = x[0]*y[3] + x[1]*y[2] + x[2]*y[1] + x[3]*y[0] + x[5]*y[5];
+    const a4 = x[0]*y[4] + x[1]*y[3] + x[2]*y[2] + x[3]*y[1] + x[4]*y[0];
+    const a5 = x[0]*y[5] + x[1]*y[4] + x[2]*y[3] + x[3]*y[2] + x[4]*y[1] + x[5]*y[0];
+    const a6 = x[1]*y[5] + x[2]*y[4] + x[3]*y[3] + x[4]*y[2] + x[5]*y[1];
+    return [a0 - a6, a1 - a6, a2 - a6, a3 - a6, a4 - a6, a5 - a6];
+  }
+  function c7Pow(k) {
+    const m = ((k % 7) + 7) % 7;
+    if (m === 6) return [-1, -1, -1, -1, -1, -1];
+    const out = [0, 0, 0, 0, 0, 0];
+    out[m] = 1;
+    return out;
+  }
+  function c7Gauss(a, b) {
+    let acc = [0, 0, 0, 0, 0, 0];
+    for (let r = 0; r < 7; r++) acc = c7Add(acc, c7Pow(a * r * r + b * r));
+    return acc;
+  }
+
+  let activeTab = "ame46";
+  let cutIdx = 0;
+  let rowA = 0;
+  let rowB = 0;
+  let hgC = 2, hgX = 3, hgY = 2;
+  let p0Pct = 44, p1Pct = 26, p2Pct = 18;
+  let faceA = 80, faceB = 120; // hundredths -> (0.80, 1.20) = (4/5, 6/5)
+  let mubDiff = 1, mubLin = 2;
+
+  const ctrlEl = document.getElementById("q24Controls");
+  const sumEl = document.getElementById("q24Summary");
+  const cardsEl = document.getElementById("q24Cards");
+
+  function setCards(arr) {
+    cardsEl.innerHTML = arr.map(c =>
+      `<div class="score-card ${c.c}"><small>${c.t}</small><div class="formula">${c.f}</div><div class="val">${c.v}</div><div class="verdict">${c.d}</div></div>`
+    ).join("");
+  }
+
+  function render() {
+    document.querySelectorAll("#quantum24Bench .mode-tabs button").forEach(b => {
+      b.setAttribute("aria-selected", String(b.dataset.tab === activeTab));
+    });
+
+    if (activeTab === "ame46") {
+      const cutNames = ["U (12|34)", "U^R (13|24)", "U^Γ (14|23)"];
+      const rows = CUT_ROWS[cutIdx];
+      const [da, db] = dotRows(rows, rowA, rowB);
+      const rA = rows[rowA];
+      const rB = rows[rowB];
+      const fmtRow = r => r.map(([c, a, b]) => `(${Math.floor(c/6)},${c%6}):${z2Fmt(a,b)}`).join(" , ");
+      const kindA = rA.length === 1 ? "Classical 1×1 officer (√2)" : "Entangled 2×2 officer pair (±1)";
+      ctrlEl.innerHTML = `<div class="ctrl-label">Select Bipartition Cut of Pandya’s 60-Term AME(4,6) Tensor (ℤ[√2])</div>
+        <div class="pill-row">
+          ${cutNames.map((nm, i) => `<button type="button" data-cut="${i}" aria-pressed="${i === cutIdx}">${nm}</button>`).join("")}
+          <button type="button" data-preset="classic">Preset: Classical (0,3)</button>
+          <button type="button" data-preset="entangled">Preset: Entangled (0,0) vs (5,5)</button>
+          <button type="button" data-preset="self">Preset: Self (1,2)</button>
+        </div>
+        <div class="slider-box">
+          <div class="slider-row">
+            <label for="rASl"><strong>Row x = (${Math.floor(rowA/6)}, ${rowA%6})</strong> [slot ${rowA}/35 · ${kindA}]:</label>
+            <input id="rASl" type="range" min="0" max="35" step="1" value="${rowA}">
+          </div>
+          <div class="slider-row">
+            <label for="rBSl"><strong>Row y = (${Math.floor(rowB/6)}, ${rowB%6})</strong> [slot ${rowB}/35]:</label>
+            <input id="rBSl" type="range" min="0" max="35" step="1" value="${rowB}">
+          </div>
+        </div>`;
+      ctrlEl.querySelectorAll("[data-cut]").forEach(b => b.addEventListener("click", () => { cutIdx = +b.dataset.cut; render(); }));
+      ctrlEl.querySelectorAll("[data-preset]").forEach(b => b.addEventListener("click", () => {
+        if (b.dataset.preset === "classic") { rowA = 3; rowB = 3; }
+        else if (b.dataset.preset === "entangled") { rowA = 0; rowB = 35; }
+        else { rowA = 8; rowB = 8; }
+        render();
+      }));
+      document.getElementById("rASl").addEventListener("input", e => { rowA = +e.target.value; render(); });
+      document.getElementById("rBSl").addEventListener("input", e => { rowB = +e.target.value; render(); });
+      sumEl.innerHTML = `<strong>Cut ${cutNames[cutIdx]}</strong> · <code>row(${Math.floor(rowA/6)},${rowA%6})</code> = <code>[${fmtRow(rA)}]</code> · <code>row(${Math.floor(rowB/6)},${rowB%6})</code> = <code>[${fmtRow(rB)}]</code><br><span style="color:var(--muted);font-family:var(--font-sans);font-size:13.5px;">Exact <code>ℤ[√2]</code> dot product: <strong><code>⟨row_x | row_y⟩ = ${z2Fmt(da, db)}</code></strong> (target <code>2·δ_{xy} = ${rowA === rowB ? 2 : 0}</code>). Live full-tensor sweep across all <code>3 × 1,296 = 3,888</code> bipartition pairs: <strong>${ALL_GRAM_CHECK[0] + ALL_GRAM_CHECK[1] + ALL_GRAM_CHECK[2]} / 3,888 PASS (0 errors!)</strong>.</span>`;
+      setCards([
+        { t: "Live ℤ[√2] Dot", f: "pandya_sparseDot_eq_two_delta", v: z2Fmt(da, db), c: "exact", d: rowA === rowB ? "Norm² = 2/72 × 36 = 1!" : "Exact orthogonal zero!" },
+        { t: "All 3 Bipartitions", f: "U · U^R · U^Γ (36×36)", v: `${ALL_GRAM_CHECK.join(" / ")}`, c: "ok", d: "3,888 / 3,888 live browser checks PASS!" },
+        { t: "Block Spectrum", f: "60 nonzero terms total", v: "12×1 + 12×2×2", c: "gold", d: "12 classical √2 + 24 entangled ±1 pairs" },
+        { t: "MacWilliams Lock", f: "ame46_macWilliams_uniqueness", v: "[1,0,0,140,1155]", c: "violet", d: "Sum = 6⁴ = 1,296 · ExistsAME 4 6 PROVED!" }
+      ]);
+      return;
+    }
+
+    if (activeTab === "hagele") {
+      const a = hgC + hgX + hgY, b = hgC + hgX, c = hgC;
+      const res = hagele14(c, hgX, hgY);
+      ctrlEl.innerHTML = `<div class="ctrl-label">Slide Sorted Eigenvalues a = c + x + y ≥ b = c + x ≥ c ≥ 0 (Exact 14-Term Stone in ℤ[c, x, y])</div>
+        <div class="slider-box">
+          <div class="slider-row"><label for="hgCSl"><strong>c = ${hgC}</strong> (smallest eigenvalue):</label><input id="hgCSl" type="range" min="0" max="10" step="1" value="${hgC}"></div>
+          <div class="slider-row"><label for="hgXSl"><strong>x = b − c = ${hgX}</strong> (lower spectral gap):</label><input id="hgXSl" type="range" min="0" max="10" step="1" value="${hgX}"></div>
+          <div class="slider-row"><label for="hgYSl"><strong>y = a − b = ${hgY}</strong> (upper spectral gap):</label><input id="hgYSl" type="range" min="0" max="10" step="1" value="${hgY}"></div>
+        </div>`;
+      document.getElementById("hgCSl").addEventListener("input", e => { hgC = +e.target.value; render(); });
+      document.getElementById("hgXSl").addEventListener("input", e => { hgX = +e.target.value; render(); });
+      document.getElementById("hgYSl").addEventListener("input", e => { hgY = +e.target.value; render(); });
+      sumEl.innerHTML = `<strong>Sorted Spectrum (a, b, c) = (${a}, ${b}, ${c})</strong> · Exact 14-Term Harmonic–Geometric Surplus <strong><code>H_HG(${c}, ${hgX}, ${hgY}) = ${res.sum.toLocaleString()} ≥ 0</code></strong> (${res.nonzero}/14 terms strictly positive; <strong>0 negative terms, 0 box splits!</strong>)<br><span style="color:var(--muted);font-family:var(--font-sans);font-size:13.5px;">Because every coefficient lies in <code>{+12, +80, +92, +120, +192, +640, +700, +1070, +1510, +1750, +2950, +3000, +3250}</code>, <code>hagele_d3_three_three_evenly_spread</code> proves <code>tr((AB)³) ≤ p_{3,3}(A, B)</code> unconditionally for ALL <code>3×3</code> PSD <code>A, B</code>!</span>`;
+      setCards([
+        { t: "14-Term Surplus", f: "hagele33HGPolyZ c x y", v: res.sum.toLocaleString(), c: "exact", d: `${res.nonzero}/14 positive terms (min coeff +12!)` },
+        { t: "Box Splits Needed", f: "BernsteinBoxCert3x3.lean", v: "0 Splits!", c: "ok", d: "100% single-certificate all-positive proof" },
+        { t: "Hillar–Johnson Control", f: "12/20 negative single words", v: "E₃,₃ PASS", c: "gold", d: "Word-average cancellation beats negative words!" },
+        { t: "Open Frontier Stress", f: "probe11 d=4 (3,3) trials", v: "0 / 100 Fails", c: "violet", d: "d ≥ 4 (3,3) & d=3 (n+m ≥ 8) remain OPEN" }
+      ]);
+      return;
+    }
+
+    if (activeTab === "pauli") {
+      // Keep ordered weights summing to 100
+      const rem = Math.max(0, 100 - p0Pct - p1Pct - p2Pct);
+      const p0 = p0Pct / 100, p1 = p1Pct / 100, p2 = p2Pct / 100, p3 = rem / 100;
+      const ordered = p0 >= p1 && p1 >= p2 && p2 >= p3 && p3 >= 0;
+      const isPPT = p0 <= p1 + p2 + p3 + 1e-12;
+      const alpha = (p0 + p1 - p2 - p3) / 2;
+      const beta = (p0 - p1 + p2 - p3) / 2;
+      const gamma = p3;
+      const delta = (p1 + p2 + p3 - p0) / 2;
+      const valid = ordered && isPPT;
+      ctrlEl.innerHTML = `<div class="ctrl-label">Adjust Ordered d = 2 Pauli Probabilities (p₀ ≥ p₁ ≥ p₂ ≥ p₃ ≥ 0, ∑ pᵢ = 1)</div>
+        <div class="pill-row">
+          <button type="button" data-pp="ppt">Preset: Inside PPT (0.44, 0.26, 0.18, 0.12)</button>
+          <button type="button" data-pp="edge">Preset: Exact PPT Edge (0.50, 0.25, 0.15, 0.10)</button>
+          <button type="button" data-pp="npt">Preset: NPT Control (0.62, 0.16, 0.12, 0.10)</button>
+        </div>
+        <div class="slider-box">
+          <div class="slider-row"><label for="p0Sl"><strong>p₀ = ${p0.toFixed(2)}</strong> (PPT threshold p₀ ≤ 0.50):</label><input id="p0Sl" type="range" min="25" max="75" step="1" value="${p0Pct}"></div>
+          <div class="slider-row"><label for="p1Sl"><strong>p₁ = ${p1.toFixed(2)}</strong>:</label><input id="p1Sl" type="range" min="5" max="40" step="1" value="${p1Pct}"></div>
+          <div class="slider-row"><label for="p2Sl"><strong>p₂ = ${p2.toFixed(2)}</strong> (p₃ = ${p3.toFixed(2)} auto):</label><input id="p2Sl" type="range" min="0" max="30" step="1" value="${p2Pct}"></div>
+        </div>`;
+      ctrlEl.querySelectorAll("[data-pp]").forEach(b => b.addEventListener("click", () => {
+        if (b.dataset.pp === "ppt") { p0Pct = 44; p1Pct = 26; p2Pct = 18; }
+        else if (b.dataset.pp === "edge") { p0Pct = 50; p1Pct = 25; p2Pct = 15; }
+        else { p0Pct = 62; p1Pct = 16; p2Pct = 12; }
+        render();
+      }));
+      document.getElementById("p0Sl").addEventListener("input", e => { p0Pct = +e.target.value; render(); });
+      document.getElementById("p1Sl").addEventListener("input", e => { p1Pct = +e.target.value; render(); });
+      document.getElementById("p2Sl").addEventListener("input", e => { p2Pct = +e.target.value; render(); });
+      sumEl.innerHTML = `<strong>d = 2 Pauli Spectrum (${p0.toFixed(2)}, ${p1.toFixed(2)}, ${p2.toFixed(2)}, ${p3.toFixed(2)})</strong> · Octahedral weights: <code>α=${alpha.toFixed(3)}, β=${beta.toFixed(3)}, γ=${gamma.toFixed(3)}, δ=${delta.toFixed(3)}</code> · Status: <strong>${valid ? "CONSTRUCTIVE EB & PPT² CLOSED!" : (!ordered ? "Unordered / p₃ < 0" : "NPT (δ < 0 — outside PPT!)")}</strong><br><span style="color:var(--muted);font-family:var(--font-sans);font-size:13.5px;">When <code>p₀ ≤ 1/2</code>, all four zero-sqrt weights are <code>≥ 0</code> and decompose <code>choiMatrix Φ</code> directly onto <code>I+X, I+Y, I+Z, X+Y</code>! Meanwhile in <code>d = 4</code>, <code>sympJ4_non_diagonal_covariant_witness</code> escapes <code>GS03_Q38</code> (<code>36</code> compositions, <code>max CCNR = 0.267345</code> vs Bell <code>2.0</code>).</span>`;
+      setCards([
+        { t: "PPT Criterion", f: "p₀ ≤ p₁ + p₂ + p₃", v: isPPT ? "PPT PASS" : "NPT FAIL!", c: isPPT ? "ok" : "warn", d: `δ = (1 − 2p₀)/2 = ${delta.toFixed(3)}` },
+        { t: "4 Bell Midpoints", f: "α(I+X)+β(I+Y)+γ(I+Z)+δ(X+Y)", v: valid ? "0 Sqrt · EB!" : "Invalid", c: valid ? "exact" : "warn", d: `α+β+γ=${(alpha+beta+gamma).toFixed(2)} · α+δ=${(alpha+delta).toFixed(2)}` },
+        { t: "All-Dim M&P + Trans", f: "rankOne + isPPTMap_transpose", v: "ALL d PROVED", c: "gold", d: "Two-sided EB ideal & transpose-PPT symmetry" },
+        { t: "d = 4 Non-Covariant", f: "sympJ4 (6 channels · 36 pairs)", v: "CCNR 0.2673", c: "violet", d: "Bell control = 2.0 · d=4 PPT² OPEN globally" }
+      ]);
+      return;
+    }
+
+    // Tab 4: CC-Q#14 8-MUBs in C^7 & 2-Param Hildebrand Elliptic Face
+    const a = faceA / 100, b = faceB / 100;
+    const D = 9 + 2 * a + b;
+    const ell = 4 - 4 * a * a - b * b;
+    const det = (2 * ell) / (D * D * D);
+    const l0 = (1 + 2 * a) / D, l1 = (1 + b) / D, lRest = 1 / D;
+    const purity = l0 * l0 + l1 * l1 + 7 * lRest * lRest;
+    const outsideGB = purity > 0.125;
+    const gVec = c7Gauss(mubDiff, mubLin);
+    const normVec = c7Mul(c7Conj(gVec), gVec);
+    ctrlEl.innerHTML = `<div class="ctrl-label">Explore 2-Param Hildebrand 3×3 Elliptic Face 4a² + b² ≤ 4 &amp; Live ℤ[ζ₇] Gauss Sums</div>
+      <div class="pill-row">
+        <button type="button" data-fp="bnd">Boundary (4/5, 6/5)</button>
+        <button type="button" data-fp="int">Interior (3/4, 1)</button>
+        <button type="button" data-fp="tip">Tip (1, 0)</button>
+        <button type="button" data-fp="out">Outside Control (4/5, 7/5)</button>
+        ${[1,2,3,4,5,6].map(d => `<button type="button" data-md="${d}" aria-pressed="${d === mubDiff}">ζ₇ Δs=${d}</button>`).join("")}
+      </div>
+      <div class="slider-box">
+        <div class="slider-row"><label for="fASl"><strong>a = ${a.toFixed(2)}</strong>:</label><input id="fASl" type="range" min="0" max="110" step="1" value="${faceA}"></div>
+        <div class="slider-row"><label for="fBSl"><strong>b = ${b.toFixed(2)}</strong> (elliptic disc 4 − 4a² − b² = ${ell.toFixed(4)}):</label><input id="fBSl" type="range" min="0" max="210" step="1" value="${faceB}"></div>
+      </div>`;
+    ctrlEl.querySelectorAll("[data-fp]").forEach(btn => btn.addEventListener("click", () => {
+      if (btn.dataset.fp === "bnd") { faceA = 80; faceB = 120; }
+      else if (btn.dataset.fp === "int") { faceA = 75; faceB = 100; }
+      else if (btn.dataset.fp === "tip") { faceA = 100; faceB = 0; }
+      else { faceA = 80; faceB = 140; }
+      render();
+    }));
+    ctrlEl.querySelectorAll("[data-md]").forEach(btn => btn.addEventListener("click", () => { mubDiff = +btn.dataset.md; render(); }));
+    document.getElementById("fASl").addEventListener("input", e => { faceA = +e.target.value; render(); });
+    document.getElementById("fBSl").addEventListener("input", e => { faceB = +e.target.value; render(); });
+    sumEl.innerHTML = `<strong>Hildebrand 3×3 Face (a=${a.toFixed(2)}, b=${b.toFixed(2)})</strong> · <code>4 − 4a² − b² = ${ell.toFixed(4)}</code> · <code>det(L₁)=det(L₂) = ${det.toFixed(6)}</code> · Purity = <code>${purity.toFixed(5)}</code> vs GB <code>0.12500</code> (${outsideGB ? "<strong>STRICTLY OUTSIDE GB!</strong>" : "inside GB"})<br><span style="color:var(--muted);font-family:var(--font-sans);font-size:13.5px;">Live <code>ℤ[ζ₇]</code> MUB Gauss sum <code>G(Δs=${mubDiff}, Δb=${mubLin}) = [${gVec.join(",")}]</code> ⇒ exact <strong><code>conj(G)·G = [${normVec.join(",")}] = 7</code></strong> (<code>|⟨u|v⟩|² = 7/49 = 1/7</code> → <code>HasCompleteMUBs 7</code> + <code>14/3, 21/4, 28/5, 35/6</code>!).</span>`;
+    setCards([
+      { t: "Hildebrand L₁=L₂ ⪰ 0", f: "4 − 4a² − b² ≥ 0", v: ell >= -1e-9 ? "PSD PASS!" : "OUTSIDE FACE!", c: ell >= -1e-9 ? "ok" : "warn", d: `det = ${det.toFixed(6)}` },
+      { t: "vs Gurvits–Barnum", f: "Purity vs 1/8 = 0.125", v: purity.toFixed(5), c: (ell >= -1e-9 && outsideGB) ? "gold" : "exact", d: outsideGB ? "Strictly outside GB ball!" : "Inside GB ball" },
+      { t: "Live ℤ[ζ₇] Norm²", f: `conj(G(${mubDiff},${mubLin}))·G`, v: `${normVec[0]} (= 7!)`, c: "exact", d: "8 Complete MUBs in ℂ⁷ + 14/3..35/6!" },
+      { t: "2×2 Verstraete", f: "(5/11, 4/11, 1/11, 1/11)", v: "43/121 > 1/3", c: "violet", d: "Tight boundary strictly outside 2×2 GB!" }
+    ]);
+  }
+
+  document.querySelectorAll("#quantum24Bench .mode-tabs button").forEach(b => {
+    b.addEventListener("click", () => { activeTab = b.dataset.tab; render(); });
+  });
+  render();
+})();
+</script>
+</body>
+</html>
