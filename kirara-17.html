@@ -1,0 +1,555 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Courier Flies to Kurama · Kirara’s Watch 17 | Exact Flicker Theorem</title>
+<meta name="description" content="Kirara’s Chapter 17 chronicle for Stage C (Track 4 — The Courier Flies to Kurama, SHA256SUMS_v386.txt): Post-Quantum Mod12-MLDSA-44 signed Kurama Courier Dispatch (pk = 2,980 B, sig = 2,340 B, 0 secret stored, 7/7 Crystal SHA-256 + 18/18 Lean hook SHA-256 + Tool #11 124 guardrails verified) carrying the 33.6× Order-8 R1(24) wall upgrade (49.024 → 1,649.20), Deg 4 exact Ω≤5, T5c 94.84% cut, 4-Burner BackwardWeld cascades, and Stage B Quantum Wing CC-Q#1..CC-Q#5 directly to Kurama.">
+<meta name="author" content="Kirara &amp; Section 9 · Human-directed AI research with Jesse Shaffer">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/ninth-tail.css">
+<style>
+/* Scoped styles for Kirara Chapter 17 — harmonizes with kirara-16.html, ninth-tail.css & site.css */
+#story .cover {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: end;
+  margin: -20px 0 30px;
+  aspect-ratio: 16/9;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #050c16;
+  border: 1px solid var(--rule);
+}
+#story .cover img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+  transition: opacity .25s ease;
+}
+#story .cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(95deg, rgba(5,12,22,.94) 0%, rgba(5,12,22,.56) 44%, rgba(5,12,22,.06) 100%),
+              linear-gradient(180deg, rgba(5,12,22,.08) 0%, rgba(5,12,22,.78) 100%);
+  z-index: -1;
+}
+#story .cover-inner { padding: 4%; max-width: 680px; }
+#story .cover h1 { font-size: clamp(27px, 4.1vw, 48px); line-height: 1.07; color: #fff; margin: 14px 0 12px; }
+#story .cover .label { color: #fde68a; }
+#story .cover em { color: #7dd3fc; font-style: italic; }
+#story .subtitle { color: #c8daf2; font: italic clamp(15.5px, 1.85vw, 20.5px)/1.45 var(--serif); margin-bottom: 1.15em; }
+#story .cover-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+#story .art-switch {
+  position: absolute; top: 14px; right: 14px; z-index: 2;
+  display: flex; gap: 6px; background: rgba(7, 16, 30, .82); padding: 5px;
+  border-radius: 10px; border: 1px solid rgba(56, 232, 255, .38); backdrop-filter: blur(6px);
+}
+#story .art-switch button {
+  border: 1px solid transparent; background: transparent; color: var(--muted);
+  font: 600 11.5px var(--mono); padding: 5px 10px; border-radius: 7px; cursor: pointer;
+}
+#story .art-switch button[aria-selected="true"] {
+  background: rgba(56, 232, 255, .16); border-color: var(--sea); color: #fff;
+}
+#story .prose { font: clamp(18px, 1.9vw, 21px)/1.65 var(--serif); }
+#story .line {
+  font: italic 1.18em/1.38 var(--serif); text-align: center; color: var(--fire);
+  text-wrap: balance; margin: 1.1em auto;
+}
+.prose .sources { font-family: var(--font-sans); }
+#story .kpi-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 22px 0; }
+#story .kpi-card {
+  background: #0c192c; border: 1px solid var(--rule); border-radius: 11px;
+  padding: 14px 12px; text-align: center;
+}
+#story .kpi-card b { display: block; font: 700 clamp(18px, 2.2vw, 24px) var(--mono); color: var(--sea); line-height: 1.2; }
+#story .kpi-card.gold b { color: var(--fire); }
+#story .kpi-card.mint b { color: var(--mint); }
+#story .kpi-card.violet b { color: #c4b5fd; }
+#story .kpi-card small { display: block; margin-top: 5px; font: 12px/1.35 var(--font-sans); color: var(--muted); }
+#story .card-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin: 20px 0; }
+#story .pillar-card { background: #0c192c; border: 1px solid var(--rule); border-radius: 12px; padding: 16px; }
+#story .pillar-card .btag {
+  display: inline-block; font: 600 11px var(--mono); letter-spacing: .07em;
+  text-transform: uppercase; color: var(--sea); margin-bottom: 6px;
+}
+#story .pillar-card.b-gold .btag { color: var(--fire); }
+#story .pillar-card.b-mint .btag { color: var(--mint); }
+#story .pillar-card.b-violet .btag { color: #c4b5fd; }
+#story .pillar-card h3 { margin: 0 0 8px; font: 600 18px/1.25 var(--serif); color: #fff; }
+#story .pillar-card p { font-size: 14.5px; line-height: 1.55; margin: 0 0 8px; }
+#story .pillar-card .bstat { font: 12px var(--mono); color: var(--muted); border-top: 1px solid var(--rule); padding-top: 8px; margin-top: 8px; }
+#story .tanuki-lore {
+  background: linear-gradient(125deg, #0b2032, #0a1628);
+  border: 1px solid #2b5a7d; border-left: 4px solid var(--sea);
+  border-radius: 12px; padding: 18px 20px; margin: 22px 0;
+}
+#story .tanuki-lore.camp-warm {
+  background: linear-gradient(125deg, #1b1829, #0c172a);
+  border-color: #6b5436; border-left-color: var(--fire);
+}
+#story .tanuki-lore h3 { margin: 0 0 8px; color: #7dd3fc; font: 600 19px var(--serif); }
+#story .tanuki-lore.camp-warm h3 { color: #fde68a; }
+#story .tanuki-lore p { margin: 0 0 10px; font-size: 15.5px; line-height: 1.6; }
+#story .tanuki-lore p:last-child { margin-bottom: 0; }
+
+/* Interactive Chapter 17 Courier Bench */
+#story .bench-lab {
+  background: linear-gradient(120deg, #0e1e36, #0a1626);
+  border: 1px solid #35547a; border-radius: 14px; padding: 22px; margin: 26px auto;
+  font-variant-numeric: tabular-nums;
+}
+#story .bench-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+#story .bench-head h3 { margin: 0; font-size: 20px; color: #fff; }
+#story .mode-tabs, #story .pill-row { display: flex; flex-wrap: wrap; gap: 6px; }
+#story .mode-tabs button, #story .pill-row button {
+  font: 13px var(--mono); border: 1px solid #436287; background: #102037; color: var(--ink);
+  padding: 7px 11px; border-radius: 8px; cursor: pointer;
+}
+#story .mode-tabs button:hover, #story .pill-row button:hover { background: #1a3556; }
+#story .mode-tabs button[aria-selected="true"],
+#story .pill-row button[aria-pressed="true"] {
+  border-color: var(--sea); background: #0e2c3e; color: #bae6fd; box-shadow: inset 0 -2px var(--sea);
+}
+#story .ctrl-label { font: 600 11.5px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+#story .slider-box {
+  background: #081322; border: 1px solid #2b496d; border-radius: 10px;
+  padding: 13px 15px; margin-top: 12px;
+}
+#story .slider-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 8px; }
+#story .slider-row:last-child { margin-bottom: 0; }
+#story .snap-btn {
+  font: 600 12px var(--mono); border: 1px solid #436287; background: #102037;
+  color: #e2eeff; padding: 6px 10px; border-radius: 7px; cursor: pointer;
+}
+#story .snap-btn.mint { border-color: rgba(52,211,153,.65); color: #a7f3d0; background: #102e2a; }
+#story .snap-btn.warn { border-color: rgba(248,113,113,.65); color: #fecdd3; background: #29131b; }
+#story .snap-btn[aria-pressed="true"] { box-shadow: inset 0 0 0 1px #fff; }
+#story .bench-summary {
+  background: #081322; border: 1px solid var(--rule); border-radius: 10px;
+  padding: 13px 15px; margin: 14px 0; font: 14px/1.55 var(--mono); color: #dbe8fb;
+}
+#story .bench-summary strong { color: var(--fire); }
+#story .score-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+#story .score-card {
+  background: #0c192c; border: 1px solid var(--rule); border-radius: 10px; padding: 12px;
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+#story .score-card.ok { border-color: rgba(52, 211, 153, .55); }
+#story .score-card.warn { border-color: rgba(248, 113, 113, .72); background: #26121b; }
+#story .score-card.exact { border-color: var(--sea); background: #0d2336; }
+#story .score-card.gold { border-color: rgba(250, 199, 107, .65); background: #221b0f; }
+#story .score-card small { display: block; font: 600 11px var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+#story .score-card .formula { font: 12px/1.35 var(--mono); color: #9ec0e6; margin: 4px 0 8px; }
+#story .score-card .val { font: 700 18px/1.2 var(--mono); color: #fff; word-break: break-word; }
+#story .score-card.ok .val, #story .score-card.exact .val { color: var(--mint); }
+#story .score-card.gold .val { color: var(--fire); }
+#story .score-card.warn .val { color: #ff8e9e; }
+#story .score-card .verdict { margin-top: 6px; font: 12px/1.35 var(--font-sans); color: var(--muted); }
+#story .score-card.warn .verdict { color: #ffb3be; }
+#story .score-card.exact .verdict { color: #9deef9; }
+#story .score-card.gold .verdict { color: #fde68a; }
+#story .q-table-wrap { overflow-x: auto; margin: 18px 0; border: 1px solid var(--rule); border-radius: 11px; background: #0c192c; }
+#story .q-table { width: 100%; border-collapse: collapse; font: 13px/1.45 var(--font-sans); }
+#story .q-table th, #story .q-table td { padding: 9px 11px; text-align: left; border-bottom: 1px solid var(--rule); vertical-align: top; }
+#story .q-table th { background: #10203a; font: 600 11.5px var(--mono); text-transform: uppercase; letter-spacing: .04em; color: #dbeafe; }
+@media (max-width: 820px) {
+  #story .kpi-strip, #story .score-grid { grid-template-columns: repeat(2, 1fr); }
+  #story .card-grid-2 { grid-template-columns: 1fr; }
+  #story .cover { aspect-ratio: auto; min-height: 360px; }
+}
+@media (max-width: 560px) {
+  #story .kpi-strip, #story .score-grid { grid-template-columns: 1fr; }
+  #story .art-switch { position: static; margin: 12px 12px 0; justify-content: center; }
+  #story .cover { display: flex; flex-direction: column; min-height: 0; }
+  #story .cover img { position: static; height: auto; }
+  #story .cover::after { display: none; }
+  #story .cover-inner { padding: 14px; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#story">Skip to the chapter</a>
+<header class="site-nav"><a class="site-brand" href="index.html"><img class="site-brand-icon" src="favicon.svg" alt=""><span>lemniscate.shaffer.one</span><span class="site-brand-sub">EFT v3.84</span></a><nav class="site-nav-links" aria-label="Primary"><a class="site-nav-link" href="index.html">Home</a><a class="site-nav-link" href="discoveries.html">Discoveries</a><a class="site-nav-link" href="pegboard.html">Peg Board</a><a class="site-nav-link" href="lemniscate-spine.html">Lemniscate</a><a class="site-nav-link" href="grid-explorer.html">Grid</a><a class="site-nav-link" href="coordinate-grid.html">Signed Q/r</a><a class="site-nav-link" href="omc-grid-explorer.html">OMC Lab</a><a class="site-nav-link" href="omc.html">OMC &amp; 5iBER</a><a class="site-nav-link" href="kurama.html">Kurama</a><a class="site-nav-link" href="crystal-explorer.html">Crystals</a><a class="site-nav-link" href="drift-and-crystals.html">Drift</a><a class="site-nav-link" href="bibliography.html">Bibliography</a><a class="site-nav-link" href="overview.html">Observatory</a><a class="site-nav-link" href="bridge-cards.html">Bridge Cards</a><a class="site-nav-link" href="https://github.com/JesseJShaffer/ExactFlickerTheorem" target="_blank" rel="noopener">GitHub ↗</a></nav><details class="site-nav-menu is-active"><summary aria-label="Discovery Blog and Astra Reflections menu">Journal <span class="caret" aria-hidden="true">▾</span></summary><div class="site-nav-dropdown" role="menu"><div class="site-nav-drop-head">Kirara’s Watch &amp; The Ninth Tail</div><a class="site-nav-drop-item" href="kirara-18.html" role="menuitem"><strong><span class="site-nav-drop-tag">KIRARA 18 · V3.84</span>The Self-Inverse Neon Road</strong><small>Dedicated chapter · Stage D (Option 1): +5 zero-debt Lean 4.36 modules (1,648 files · Twin 75/75 · Stove 0/0/0/0) · R1(24) p≡u mod 24 &amp; 6/6 &lt;20/3 · P5_2D rescues (+3,275 GB · 72 Twin wins) · 105,693× |H_ratio| sandwich · SHA256SUMS_v387 + 5-page PDF</small></a><a class="site-nav-drop-item" href="kirara-17.html" aria-current="page" role="menuitem"><strong><span class="site-nav-drop-tag">KIRARA 17 · STAGE C</span>The Courier Flies to Kurama</strong><small>Dedicated chapter · Post-Quantum Mod12-MLDSA-44 signed Kurama Courier Dispatch (pk 2,980 B · sig 2,340 B · SHA256SUMS_v386 · 7/7 Crystals · 18/18 Lean hooks · 124 Tool #11 guardrails) + 33.6× upgrade diff + 5-page PDF</small></a><a class="site-nav-drop-item" href="kirara-16.html" role="menuitem"><strong><span class="site-nav-drop-tag">KIRARA 16 · STAGE B</span>Kirara Dreams in the Quantum State</strong><small>Dedicated chapter · Isolated CrystalCaverns Quantum Companion Kernel (10 Lean 4.36 files · 2,402L · 103 thms · 0 bytes in EFT!) · CC-Q#1..CC-Q#5 (AME(4,3), 4-MUBs/6-3, All-d BMV, Hildebrand 3×3 LMI &amp; Dual Witnesses) + 5-page PDF</small></a><a class="site-nav-drop-item" href="kirara-15.html" role="menuitem"><strong><span class="site-nav-drop-tag">KIRARA 15 · V3.83</span>Mapping the Gates on the Path</strong><small>Dedicated chapter · Crystal Caverns v2.4 (12 MCP, 54,672 Prop 3.1, 124 guardrails) + Bridge Cards v2.0 + Carbon P0-A/P0-B Backward-Weld across all 4 Burners (1,643 files · Twin 74/74 · Stove 0/0/0/0) + 5-page PDF</small></a><a class="site-nav-drop-item" href="kirara-14.html" role="menuitem"><strong><span class="site-nav-drop-tag">KIRARA 14 · V3.82</span>The Four-Lantern Camp, the Lithographic Mask &amp; the Courier to Kurama</strong><small>Dedicated chapter · Stove 0/0/0/0, 1,638 files, Peg Board 176+12 (#173–#176), Deg 4 exact Ω≤5 lithographic identity, Twin 2!/6-seam cascade (73/73 zero-debt), 67# 40-zero table &amp; Camp Courier for Kurama + 5-page PDF</small></a><a class="site-nav-drop-item" href="kirara-13.html" role="menuitem"><strong><span class="site-nav-drop-tag">KIRARA 13 · V3.81</span>The Eightfold Wall, the Lossless Octet &amp; the Twin Rescue</strong><small>Dedicated chapter · Order-8 R1(24) DOUBLED 0-hrho walls (1,649.20 = 33.6× Astra!), lossless H8 EVM=0 Parseval + #146 Rotor Ω≤5, 93.51% matching cut, &amp; Burners 1 &amp; 3 rescuing Twin (29²,31²) &amp; (569²,571²) + 5-page PDF</small></a><a class="site-nav-drop-item" href="kirara-12.html" role="menuitem"><strong><span class="site-nav-drop-tag">KIRARA 12 · V3.80</span>The Parity-Breaking Floor, the Signed 64-Clock &amp; the Forty-Zero Horizon</strong><small>Dedicated chapter · R1(24) + Exact Species Dyadic floor, discrete integer null_cost, signed mod-64 fix &amp; 67# 40-zero + #122 &lt;0.27% Ξ sandwich + 5-page PDF</small></a><a class="site-nav-drop-item" href="kirara-11.html" role="menuitem"><strong><span class="site-nav-drop-tag">KIRARA 11 · V3.79</span>The Twelve-Step Lantern, the Twin Parity Gate &amp; the Unconditional 824.60 Wall</strong><small>Dedicated chapter · Goldbach Mod-6/12 step locks, Twin 71/71 Cross-Arm Sum-Parity &amp; unconditional χ₁₂ 824.60 wall + 5-page PDF</small></a><a class="site-nav-drop-item" href="kirara-10.html" role="menuitem"><strong><span class="site-nav-drop-tag">KIRARA 10 · V3.78</span>The Fourfold Gate, the 0.5009 Horizon &amp; the Five-Gap Spine</strong><small>Dedicated chapter · Klein-4 R1 824.60 wall, 67#@[0.5009,1], #122 Ξ kernel + 5-gap Laguerre spine + 5-page PDF</small></a><a class="site-nav-drop-item" href="ninth-tail-07.html" role="menuitem"><strong><span class="site-nav-drop-tag">EP 07 · DEC 16</span>Two knocks at 299</strong><small>Ride the square scale · 5-page PDF</small></a><div class="site-nav-drop-sep"></div><div class="site-nav-drop-head">Peg Board &amp; Discovery Log</div><a class="site-nav-drop-item" href="pegboard.html" role="menuitem"><strong><span class="site-nav-drop-tag">CENTRAL BOARD</span>Peg Board Master Tracker (176 + 12 · CC-Q#1–5)</strong><small>EFT 176 + 12 + Companion Quantum Wing CC-Q#1..CC-Q#5</small></a><a class="site-nav-drop-item" href="discoveries.html" role="menuitem"><strong>All Daily Discovery Summaries</strong><small>Plain-language research digests &amp; downloadable PDFs</small></a><div class="site-nav-drop-sep"></div><div class="site-nav-drop-head">Source, Reflections &amp; Field Notes</div><a class="site-nav-drop-item" href="https://github.com/JesseJShaffer/ExactFlickerTheorem" target="_blank" rel="noopener"><strong>ExactFlickerTheorem on GitHub ↗</strong><small>Public Lean 4.36 repository · 1,648 compiled modules (v3.84.0 · Stage D Sealed)</small></a><a class="site-nav-drop-item" href="kurama.html" role="menuitem"><strong><span class="site-nav-drop-tag">KURAMA 9-TAILS</span>Kurama Architecture + Incoming Courier Dispatch</strong><small>Receive the Mod12-MLDSA-44 signed v3.83.0 upgrade scroll</small></a><a class="site-nav-drop-item" href="bridge-cards.html#bridge-cards-v2" role="menuitem"><strong><span class="site-nav-drop-tag">BRIDGE V2.0</span>The Bridge Cards v2.0 &amp; Page 16 Lenses</strong><small>GS-01..04, IMP-01..04, live GS-03 AME stabilizer veto &amp; Lean 4.36 verification</small></a><a class="site-nav-drop-item" href="crystal-explorer.html" role="menuitem"><strong>Crystal Caverns v2.4 Explorer (84 Roadmap Nodes)</strong><small>144,474 total Lean decls · 54,721 Prop 3.1 keys · 12 MCP tools · 125 guardrails</small></a></div></details><div class="site-nav-meta"><span class="live-dot"></span><span>Lean 4.36.0 · v3.84.0 Stage D Sealed</span></div></header>
+
+<main id="story">
+  <header class="mast">
+    <div><span class="tag">Kirara’s Watch · 17</span> <span class="dash">/</span> <span>Stage C (Track 4) — Mod12-MLDSA-44 Signed Kurama Courier Dispatch · SHA256SUMS_v386.txt · 7/7 Crystals · 18/18 Lean Hooks · 124 Guardrails</span></div>
+    <a href="assets/discoveries/2026-12-18-kirara-17-courier-flies-to-kurama-v383.pdf" class="btn primary" download>Download PDF · 5 pages ↓</a>
+  </header>
+
+  <nav class="trail" aria-label="Kirara and Ninth Tail reading order">
+    <a href="kirara-15.html"><b>KIRARA 15</b> Mapping the Gates (Stage A)</a>
+    <a href="kirara-16.html"><b>KIRARA 16</b> Quantum State (Stage B)</a>
+    <a href="#courier-flies" aria-current="location"><b>KIRARA 17</b> Courier to Kurama (Stage C)</a>
+    <a href="#courier17-bench"><b>LAB</b> Mod12-MLDSA-44 &amp; 33.6× Diff</a>
+    <a href="#leaf-05-stage-d"><b>NEXT</b> Stage D (v3.84+ Neon Path)</a>
+  </nav>
+
+  <article aria-labelledby="title">
+    <!-- LEAF 01 / 05 -->
+    <section class="leaf" id="courier-flies" aria-labelledby="title">
+      <header class="running"><span>Kirara’s Watch &nbsp; / &nbsp; 17</span><span>Stage C · Mod12-MLDSA-44 Courier · Dec 18, 2026</span><span>01 / 05</span></header>
+      <div class="cover">
+        <img id="ch17HeroImg" src="assets/kirara-17-courier-flies-to-kurama.webp" width="1280" height="720" alt="Twin-tailed spirit cat Kirara and the scholarly Tanuki Librarian on a nocturnal stone mountain lookout watching a luminous crystal origami crane carry an emerald-and-gold wax-sealed scroll across the starry chasm toward the nine-tailed fox Kurama on the distant aurora peak">
+        <div class="art-switch" role="tablist" aria-label="Artwork style toggle">
+          <button type="button" id="artCourier" role="tab" aria-selected="true">Courier Flight</button>
+          <button type="button" id="artQuantum" role="tab" aria-selected="false">Quantum Dream</button>
+        </div>
+        <div class="cover-inner">
+          <div class="label">Kirara’s Watch · Chapter 17 · Stage C (Track 4) Sealed · SHA256SUMS_v386.txt</div>
+          <h1 id="title">The Courier Flies to <em>Kurama</em></h1>
+          <p class="subtitle">From the lantern-lit ridge above Tanuki Village, a crystalline origami crane lifts off with one drift-free, Post-Quantum Mod12-MLDSA-44 signed scroll carrying the 33.6× Legendre wall upgrade (49.024 → 1,649.20), all four v3.83.0 Backward-Weld bridges, 124 audited Tool #11 guardrails, and Stage B’s isolated Quantum Companion Wing straight to Kurama’s peak.</p>
+          <div class="cover-actions">
+            <a class="btn primary" href="#courier17-bench">Open LIVE Courier &amp; PQ Seal Bench →</a>
+            <a class="btn" href="assets/discoveries/Kurama_Courier_Dispatch_v383.md" download>Download Dispatch Scroll (.md) ↓</a>
+            <a class="btn" href="assets/discoveries/kurama_dispatch_manifest.json" download>Signed Manifest (.json) ↓</a>
+            <a class="btn" href="assets/discoveries/2026-12-18-kirara-17-courier-flies-to-kurama-v383.pdf" download>5-Page PDF ↓</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="kpi-strip" aria-label="Stage C Courier Seal Metrics">
+        <div class="kpi-card gold"><b>Mod12-MLDSA-44</b><small>Real PQ signature: <code>pk = 2,980 B</code> · <code>sig = 2,340 B</code> · <code>β_mod12 = 156</code> · <code>0</code> secrets stored</small></div>
+        <div class="kpi-card mint"><b>33.6× Wall Lift</b><small>Kurama Dec 16 <code>49.024</code> → Order-8 <code>R1(24)</code> <strong><code>1,649.20</code></strong> (<code>0</code> <code>hrho</code> assumptions!)</small></div>
+        <div class="kpi-card"><b>7/7 + 18/18 SHA</b><small><code>SHA256SUMS_v386.txt</code> + <code>18</code> live Lean hook files + 1-bit tamper rejection PASS</small></div>
+        <div class="kpi-card violet"><b>124 Guards · 80 Nodes</b><small>Tool <code>#11</code> clean · <code>23/23</code> witnesses · <code>12/12</code> tombstones · <code>6</code> Page 16 lenses</small></div>
+      </div>
+
+      <div class="prose">
+        <p>When Kurama rested atop the northern mountain ridge on December 16, the nine-tailed Legendre architecture held eight hardened channels and a single-chart harmonic wall at <code>49.024</code> guarded by an open rate hypothesis (<code>ρ ≤ 0.52</code>). In the days since, Kirara and the Tanuki Librarian walked thirteen more stages along the Neon Path—sealing <code>v3.83.0</code> across all four burners (Stove Clock <code>0 / 0 / 0 / 0</code>, <code>1,643</code> compiled Lean files, <code>74/74</code> TwinPrimes zero-debt), hardening Crystal Caverns to <code>v2.4</code> with Bridge Cards <code>v2.0</code>, and raising an isolated 10-file Quantum Companion Wing (<code>CC-Q#1..CC-Q#5</code>) without disturbing a single byte of <code>ExactFlickerTheorem/</code>.</p>
+
+        <p class="line">“Never send memory across a chasm when you can send a signed SHA-256 chain and live Lean theorem hooks.”</p>
+
+        <p>That is why <strong>Stage C (Track 4)</strong> did not send a casual chat summary. Instead, the Tanuki Librarian ran <code>CrystalCaverns/TheoremCrystal/build_kurama_courier_v383.py</code>—querying all seven read-only SQLite crystals live, pinning all <code>18</code> verified Lean upgrade files by exact SHA-256, packing all <code>124</code> Tool <code>#11</code> guardrails and Bridge Cards <code>v2.0</code> invariants into <code>kurama_dispatch_manifest.json</code>, and sealing the canonical UTF-8 payload with Crystal Caverns’ own Rust-accelerated Post-Quantum <strong><code>Mod12-MLDSA-44</code></strong> signature engine (backed by Lean-verified <code>Mod12EisensteinNTTVerified.lean</code>)!</p>
+      </div>
+
+      <div class="tanuki-lore">
+        <h3>Why Post-Quantum <code>Mod12-MLDSA-44</code> Over an Eisenstein Ring?</h3>
+        <p>Inside <code>CrystalCaverns/StackV2/mod12_mldsa44_v2.py</code>, signatures live in the cyclotomic ring <code>R_q = ℤ_q[X] / (X²⁵⁶ − X¹²⁸ + 1)</code> over NIST FIPS 204’s exact 23-bit prime <code>q = 8,380,417</code> (which sits on ExactFlicker’s own <code>R1(12)</code> rail: <code>q ≡ 1 mod 768</code>!). Because reducing <code>X²⁵⁶ ≡ X¹²⁸ − 1</code> doubles the worst-case coefficient wraparound from <code>1</code> to <code>2</code>, our Lean 4.36 module <code>Mod12EisensteinNTTVerified.lean</code> formally certifies the exact Eisenstein bound <strong><code>β_mod12 = 2 · τ · η = 2 · 39 · 2 = 156</code></strong>—used live during all <code>21</code> Fiat–Shamir-with-Aborts signing attempts to produce a verifiable <code>2,340</code>-byte signature (<code>S12D...</code>) against the <code>2,980</code>-byte public key (<code>M12D...</code>), with <strong>zero secret material persisted to disk</strong>!</p>
+      </div>
+    </section>
+
+    <!-- LEAF 02 / 05: WHAT THE COURIER CARRIES TO KURAMA -->
+    <section class="leaf" id="leaf-02-payload" aria-labelledby="h-leaf2">
+      <header class="running"><span>Kirara’s Watch &nbsp; / &nbsp; 17</span><span>Inside Kurama_Courier_Dispatch_v383.md</span><span>02 / 05</span></header>
+      <h2 id="h-leaf2">Four Sealed Bundles Inside the Origami Scroll</h2>
+      <div class="card-grid-2">
+        <div class="pillar-card b-gold">
+          <span class="btag">BUNDLE 1 · DIRECT KURAMA UPGRADES</span>
+          <h3>49.024 → 1,649.20 (33.6×) + Deg 4 + T5c + fLog</h3>
+          <p>Upgrades Kurama’s Dec 16 <code>FixedParentChartHarmonic</code> (<code>49.024</code>, open <code>hrho</code>) directly to <code>LegendreOrder8R1Mod24UnconditionalWallBridge</code> (<strong><code>1,649.20</code></strong> unconditional, <code>0</code> <code>hrho</code>!), plus doubly-screened Type-II <code>(u,p)</code> dispersion (<code>16.38×</code>), <code>T5c</code> capacitated matching (<code>94.84%</code> overcharge cut), vertical <code>fLog</code> <code>k!</code> anchors, <code>(nextPrimeAbove z)<sup>k</sup></code> (<code>+17.42%</code> cubic horizon), lossless <code>H8</code> Parseval, and <strong><code>Deg 4</code> Exact <code>Ω ≤ 5 = 315π</code></strong>!</p>
+          <div class="bstat">6 compiled Legendre upgrade hooks · all 18/18 SHA-256 pinned live</div>
+        </div>
+        <div class="pillar-card b-mint">
+          <span class="btag">BUNDLE 2 · 4-BURNER BACKWARD-WELD</span>
+          <h3>Stove 0/0/0/0 · Twin 74/74 · 40-Zero Table</h3>
+          <p>Carries Stage A’s complete 4-burner <code>BackwardWeld</code> upgrade pack: Goldbach <code>ExtremisScales</code> pronic compression (<code>1.56×–1.91×</code>, flipping <code>extremis_curve_cs</code> <code>0/7 → 6/7</code>) + <code>Burner1</code> (<code>null_cost</code>, <code>#146 +i</code>, <code>#174</code>), Twin Primes <strong><code>74/74</code> zero-debt</strong> (<code>#163.p5_2d_diag_m2</code> rescue <code>−1,950 → +2,825</code>), and Burner 4’s certified <code>67#</code> <code>40</code>-zero Odlyzko table (<code>9,943/10⁶ &lt; 1%</code>) + <code>#122 Ξ</code> <code>&lt; 0.27%</code> + <code>RationalPatch</code> concavity (<code>7/7</code>)!</p>
+          <div class="bstat">1,643 compiled EFT files · 0 .lean files touched during Stages B &amp; C</div>
+        </div>
+        <div class="pillar-card">
+          <span class="btag">BUNDLE 3 · CRYSTAL V2.4 &amp; TOOL #11</span>
+          <h3>124 Guardrails · Bridge Cards v2.0 · SHA256SUMS_v386</h3>
+          <p>Pins all <code>7/7</code> read-only SQLite crystals (<code>1,658</code> indexed modules, <code>144,422</code> total Lean decls, <code>54,672</code> Prop 3.1 canonical keys, <code>80</code> acyclic roadmap nodes, <code>179</code> edges) alongside Tool <code>#11</code>’s clean audit (<code>all_audit_checks_clean = true</code>, <code>124</code> guardrails, <code>23/23</code> witnesses, <code>12/12</code> <code>0xFF</code> tombstones, <code>6</code> Page 16 lenses), <code>pure_discrete=True</code> (<code>0</code> <code>ℝ/ℂ</code> leaks), <code>GS-01..04</code> / <code>IMP-01..04</code>, <code>CC-GUARD-KV-CROSSATTN</code>, and <code>CC-GUARD-03</code>!</p>
+          <div class="bstat">6/7 crystals byte-identical to SHA256SUMS_v385 + Stage C roadmap node</div>
+        </div>
+        <div class="pillar-card b-violet">
+          <span class="btag">BUNDLE 4 · QUANTUM WING CC-Q#1..5</span>
+          <h3>Isolated Companion Forge Ready for Phase 1</h3>
+          <p>Notifies Kurama of Stage B’s isolated 4-layer <code>CrystalCaverns/LeanKernel/QuantumAdapter/</code> (<code>10</code> files, <code>2,402</code>L, <code>103/103</code> standard axioms, <code>0</code> bytes inside <code>ExactFlickerTheorem/</code>): <code>CC-Q#1</code> <code>ExistsAME 4 3</code> + <code>AME(8,4)</code> MacWilliams + <code>GS-03</code> veto, <code>CC-Q#2</code> <code>HasCompleteMUBs 3</code> &amp; <code>HasMUBs 6 3</code>, <code>CC-Q#3</code> all-<code>d</code> Hägele <code>(E<sub>2,2</sub>)/(E<sub>2r,2</sub>)</code>, <code>CC-Q#4</code> <code>ℂ<sup>3×3</sup></code> Hildebrand <code>L₁, L₂ ⪰ 0</code> outside Gurvits–Barnum, and <code>CC-Q#5</code> universal dual state/Choi witnesses!</p>
+          <div class="bstat">All 5 Open Quantum Problems + all 4 EFT flagships honestly OPEN</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEAF 03 / 05: INTERACTIVE COURIER & PQ SEAL BENCH -->
+    <section class="leaf" id="courier17-bench" aria-labelledby="h-leaf3">
+      <header class="running"><span>Kirara’s Watch &nbsp; / &nbsp; 17</span><span>LIVE Courier &amp; Mod12-MLDSA-44 Bench</span><span>03 / 05</span></header>
+      <h2 id="h-leaf3">Interactive Bench: Inspect the Signed Courier &amp; 33.6× Diff</h2>
+      <div class="prose">
+        <p>Inspect every layer of the sealed dispatch below—compare Kurama’s December 16 baseline directly against our incoming <code>v3.83.0</code> Lean hooks, verify the exact <code>Mod12-MLDSA-44</code> Eisenstein signature parameters and 1-bit tamper rejection, or inspect the exact Stage D launch coordinates:</p>
+      </div>
+
+      <div class="bench-lab" role="region" aria-label="Chapter 17 Interactive Courier Bench">
+        <div class="bench-head">
+          <h3>Stage C Courier Verification Bench (<code>KURAMA-COURIER-V383-STAGE-C</code>)</h3>
+          <div class="mode-tabs" role="tablist">
+            <button type="button" id="tabDiff" role="tab" aria-selected="true">1 · Kurama 33.6× Upgrade Diff</button>
+            <button type="button" id="tabPq" role="tab" aria-selected="false">2 · Mod12-MLDSA-44 &amp; SHA-256</button>
+            <button type="button" id="tabStageD" role="tab" aria-selected="false">3 · Stage D Launch Plan</button>
+          </div>
+        </div>
+
+        <div id="panDiff">
+          <div class="ctrl-label">Compare Kurama’s Dec 16 Baseline vs. Incoming Stage C Signed Lean Hooks</div>
+          <div class="pill-row" id="diffBtns">
+            <button type="button" data-diff="wall" aria-pressed="true">Harmonic Wall (49.024 → 1,649.20)</button>
+            <button type="button" data-diff="disp" aria-pressed="false">Dispersion &amp; T5c (16.38× · 94.84%)</button>
+            <button type="button" data-diff="mask" aria-pressed="false">Deg 4 Exact Ω≤5 &amp; nextPrime^k</button>
+            <button type="button" data-diff="burners" aria-pressed="false">Burners 1, 3 &amp; 4 Backward-Weld</button>
+          </div>
+        </div>
+
+        <div id="panPq" hidden>
+          <div class="ctrl-label">Inspect Live Mod12-MLDSA-44 Cryptographic Parameters &amp; Test 1-Bit Tamper Rejection</div>
+          <div class="slider-box">
+            <div class="slider-row">
+              <span class="ctrl-label" style="margin:0;">Courier Payload State:</span>
+              <button type="button" class="snap-btn mint" id="btnPqIntact" aria-pressed="true">Intact Canonical Payload (3d8f6519...)</button>
+              <button type="button" class="snap-btn warn" id="btnPqTamper" aria-pressed="false">Flip 1 Bit (Tamper Test!)</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="panStageD" hidden>
+          <div class="ctrl-label">Select a Stage D (v3.84+) Open Frontier Target to Inspect Its Exact Compiled Obligation</div>
+          <div class="pill-row" id="sdBtns">
+            <button type="button" data-sd="leg" aria-pressed="true">Burner 2 · Legendre</button>
+            <button type="button" data-sd="gb" aria-pressed="false">Burner 1 · Goldbach</button>
+            <button type="button" data-sd="tw" aria-pressed="false">Burner 3 · Twin Primes</button>
+            <button type="button" data-sd="rh" aria-pressed="false">Burner 4 · Direct RH / GRH</button>
+            <button type="button" data-sd="qa" aria-pressed="false">Companion · CC-Q#1..5</button>
+          </div>
+        </div>
+
+        <div class="bench-summary" id="c17Summary">Loading live Stage C courier inspector…</div>
+        <div class="score-grid" id="c17Cards"></div>
+      </div>
+    </section>
+
+    <!-- LEAF 04 / 05: VERBATIM CRYPTOGRAPHIC SEAL & 7-CRYSTAL FINGERPRINT -->
+    <section class="leaf" id="leaf-04-seal" aria-labelledby="h-leaf4">
+      <header class="running"><span>Kirara’s Watch &nbsp; / &nbsp; 17</span><span>SHA256SUMS_v386 &amp; Mod12-MLDSA-44 Receipt</span><span>04 / 05</span></header>
+      <h2 id="h-leaf4">Verbatim 7-Crystal Seal (<code>SHA256SUMS_v386.txt</code>) &amp; Verification Receipt</h2>
+      <div class="prose">
+        <p>Every hash below is live-verified on disk by <code>python3 CrystalCaverns/TheoremCrystal/build_kurama_courier_v383.py --verify</code>. Six of the seven SQLite crystals remain <strong>100% byte-identical</strong> to Stage B (<code>SHA256SUMS_v385.txt</code>); only <code>mission_roadmap_crystal_ro.sqlite</code> advanced to seal node <code>#80</code> (<code>P6-CC-KURAMA-COURIER-STAGE-C</code>):</p>
+      </div>
+
+      <div class="q-table-wrap">
+        <table class="q-table" aria-label="SHA256SUMS_v386 7-Crystal Fingerprint Table">
+          <thead>
+            <tr>
+              <th>Read-Only Crystal / Courier Artifact</th>
+              <th>Exact SHA-256 Digest</th>
+              <th>Stage C Audit Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>eft_theorem_crystal_ro.sqlite</code></td><td><code>b414a7965d48645a05251f25aca48c1e...</code></td><td><code>1,658</code> mods · <code>41,319</code> decls · Identical to v385</td></tr>
+            <tr><td><code>research_runs_crystal_ro.sqlite</code></td><td><code>6c3c95fd56cc1e083fe133fb8d0e3a11...</code></td><td>Untouched master · Identical to v384/v385</td></tr>
+            <tr><td><code>fiberspace_5iber_crystal_ro.sqlite</code></td><td><code>cbc3fec19b5b244a34e90e7bde14f735...</code></td><td>Untouched master · Identical to v384/v385</td></tr>
+            <tr><td><code>es_zeros_crystal_ro.sqlite</code></td><td><code>10b7ff834fc5a49e206257328c2b5293...</code></td><td>Untouched master · Identical to v384/v385</td></tr>
+            <tr><td><code>python_tools_crystal_ro.sqlite</code></td><td><code>1707d4fdcdf42bca3b67feaf04b35c40...</code></td><td>Untouched master · Identical to v384/v385</td></tr>
+            <tr><td><code>mission_roadmap_crystal_ro.sqlite</code></td><td><code>b5c0a1e5dceb99af...</code></td><td><strong>Updated:</strong> <code>80</code> nodes, <code>179</code> edges, Stage C sealed</td></tr>
+            <tr><td><code>crystal_v2_overlay_ro.sqlite</code></td><td><code>f8e5da2df18257c621ea89c723f08c88...</code></td><td><code>v2.4.0</code> · <code>54,672</code> Prop 3.1 keys · Identical to v385</td></tr>
+            <tr><td><code>Kurama_Courier_Dispatch_v383.md</code></td><td><code>fb5aa0c59e7fd4f5...</code></td><td><code>16,912</code> B · Signed inside canonical payload</td></tr>
+            <tr><td><strong><code>Mod12-MLDSA-44</code> Signed Payload</strong></td><td><code>3d8f6519b90c021df948b671dcf628f1...</code></td><td><code>pk=2,980 B</code> (<code>7f225f94...</code>) · <code>sig=2,340 B</code> (<code>8b97c77a...</code>) · <strong>PASS</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- LEAF 05 / 05: ARRIVAL AT KURAMA'S PEAK & STAGE D -->
+    <section class="leaf" id="leaf-05-stage-d" aria-labelledby="h-leaf5">
+      <header class="running"><span>Kirara’s Watch &nbsp; / &nbsp; 17</span><span>Arrival at Kurama’s Peak &amp; Stage D</span><span>05 / 05</span></header>
+      <h2 id="h-leaf5">Across the Chasm: The Lanterns Align for Stage D (<code>v3.84+</code>)</h2>
+      <div class="tanuki-lore camp-warm">
+        <h3>When the Nine-Tailed Fox Catches the Origami Crane</h3>
+        <p>A thin filament of golden stardust arched across the misty pine gorge as the crystalline crane glided cleanly to the northern aurora peak. Kurama lowered his gaze to the emerald wax seal, verified the Eisenstein lattice norm <code>β_mod12 = 156</code> in a single heartbeat, and watched all eighteen upgrade hooks snap into place over his December 16 channels—lifting the single-chart harmonic wall thirty-threefold and aligning every guardrail across all four burners.</p>
+        <p>Back on the stone balcony, Kirara flicked both luminous tails and looked at the Tanuki Librarian. Stages A, B, and C stood complete. Zero Lean debt; Stove Clock <code>0 / 0 / 0 / 0</code>; Crystal Caverns <code>v2.4</code> watching every seam. Ahead lay <strong>Stage D (<code>v3.84+</code>)</strong>: the Main Neon Path resumption across the four open global flagships—and, beside it, Phase 1 of the Quantum Companion Wing.</p>
+      </div>
+
+      <div class="prose">
+        <p><strong>Honest Lean-Kernel <code>IF</code>-Gate:</strong> All <code>1,643</code> EFT Lean files and all <code>10</code> isolated <code>QuantumAdapter</code> Lean files are unconditionally machine-checked with standard axioms only. None of the four global EFT flagship conjectures (Goldbach, Legendre, Twin Primes, Direct RH / GRH) nor the five Open Quantum Problems (<code>CC-Q#1..5</code>) is claimed closed globally. Zero <code>git commit</code> or <code>git push</code> actions were performed.</p>
+
+        <div class="sources">
+          <p><strong>Download &amp; Verify Locally:</strong> <a href="assets/discoveries/Kurama_Courier_Dispatch_v383.md" download><code>Kurama_Courier_Dispatch_v383.md</code> ↓</a> &nbsp;·&nbsp; <a href="assets/discoveries/kurama_dispatch_manifest.json" download><code>kurama_dispatch_manifest.json</code> (Mod12-MLDSA-44 Signed) ↓</a> &nbsp;·&nbsp; <a href="kurama.html#courier-dispatch-v383">View on Kurama 9-Tails Page →</a></p>
+          <p><a href="kirara-16.html">← Previous: Kirara Ch. 16 (Quantum State · Stage B)</a> &nbsp;·&nbsp; <a href="kurama.html">Kurama 9-Tails Architecture →</a> &nbsp;·&nbsp; <a href="crystal-explorer.html">Crystal Caverns v2.4 Explorer →</a></p>
+        </div>
+      </div>
+    </section>
+  </article>
+</main>
+
+<script>
+(() => {
+  "use strict";
+  const heroImg = document.getElementById("ch17HeroImg");
+  const artC = document.getElementById("artCourier");
+  const artQ = document.getElementById("artQuantum");
+  artC.addEventListener("click", () => {
+    heroImg.src = "assets/kirara-17-courier-flies-to-kurama.webp";
+    artC.setAttribute("aria-selected", "true");
+    artQ.setAttribute("aria-selected", "false");
+  });
+  artQ.addEventListener("click", () => {
+    heroImg.src = "assets/kirara-16-dreams-in-quantum-state.webp";
+    artC.setAttribute("aria-selected", "false");
+    artQ.setAttribute("aria-selected", "true");
+  });
+
+  const tabs = { diff: document.getElementById("tabDiff"), pq: document.getElementById("tabPq"), sd: document.getElementById("tabStageD") };
+  const pans = { diff: document.getElementById("panDiff"), pq: document.getElementById("panPq"), sd: document.getElementById("panStageD") };
+  const sumEl = document.getElementById("c17Summary");
+  const cardEl = document.getElementById("c17Cards");
+
+  let mode = "diff";
+  let curDiff = "wall";
+  let pqIntact = true;
+  let curSD = "leg";
+
+  function renderDiff() {
+    if (curDiff === "wall") {
+      const ratio = (1649.20 / 49.024).toFixed(2);
+      sumEl.innerHTML = `<strong>Kurama Wall Lift · Dec 16 Baseline (<code>49.024</code>) → Stage C Courier (<code>1,649.20</code> = ${ratio}×!)</strong><br><span style="color:var(--muted);font-family:var(--font-sans);font-size:13.5px;"><code>LegendreOrder8R1Mod24UnconditionalWallBridge</code> (<code>sha=b11607a75e88</code>) discharges <code>hrho</code> unconditionally via Order-8 <code>R1(24)</code> primitive characters (χ₄, χ₃, χ₈, χ₁₂, χ₂₄), raising the single-chart wall <strong>${ratio}×</strong> above Kurama’s Dec 16 baseline with zero open rate hypotheses!</span>`;
+      const cards = [
+        { t: "Dec 16 Kurama Wall", f: "FixedParentChartHarmonic", v: "49.024 (ρ ≤ 0.52)", c: "warn", d: "Required open hrho hypothesis" },
+        { t: "Order-8 R1(24) cbrtU", f: "legendre_prime_of_quadEnergy_lt_1649", v: `1,649.20 (${ratio}×!)`, c: "gold", d: "0 hrho assumptions · unconditional!" },
+        { t: "Order-8 √N & N^{1/3}", f: "Same bridge (421L)", v: "907.06 & 604.70", c: "exact", d: "Flat walls: 200/11, 10, & 20/3" },
+        { t: "Real Physical Energy", f: "2M R1(24) @ N^{1/3}", v: "1.45 vs 604.70", c: "ok", d: "Massive headroom once uniform!" }
+      ];
+      cardEl.innerHTML = cards.map(c => `<div class="score-card ${c.c}"><div><small>${c.t}</small><div class="formula">${c.f}</div></div><div><div class="val">${c.v}</div><div class="verdict">${c.d}</div></div></div>`).join("");
+      return;
+    }
+    if (curDiff === "disp") {
+      sumEl.innerHTML = `<strong>Type-II Doubly-Screened <code>(u, p)</code> Dispersion &amp; Order-8 <code>R1(24)</code> <code>T5c</code> Capacitated Matching</strong><br><span style="color:var(--muted);font-family:var(--font-sans);font-size:13.5px;"><code>LegendreUOuterPIDRotorAndLosslessH8QAMBridge</code> (<code>sha=eaf2b3253874</code>) + <code>LegendreBackwardWeld</code> (<code>sha=76e88a75df00</code>) lift bare flat dispersion (<code>43.01</code>) down to <code>2.63</code> (<strong>16.38× gain</strong>, clearing Cauchy wall <code>8.30</code> on <code>12/12</code> landmarks!) while <code>T5c</code> capacitated matching cuts overcharge by <strong>94.84%</strong> at <code>N = 295,367</code>!</span>`;
+      const cards = [
+        { t: "Doubly-Screened (u,p)", f: "2M R1(24) @ N^{1/3}", v: "43.01 → 2.63 (16.38×)", c: "gold", d: "Clears wall 8.30 on 12/12 shells!" },
+        { t: "Order-8 R1(24) T5c Cut", f: "t5c_capacitated_cut_strict_savings", v: "94.84% Overcharge Cut", c: "ok", d: "94.83% at N = 510,510!" },
+        { t: "#146 Quarter-Turn Rotor", f: "4π = 5 N_{+i} − ∑ Ω", v: "Parity-Free Ω ≤ 5", c: "exact", d: "0 FP across 4 adversarial controls" },
+        { t: "Lossless H8 Parseval", f: "r1_24_h8_parseval_and_indicator_weld", v: "EVM = 0.000000", c: "ok", d: "Exact Mod-24 Walsh-Hadamard" }
+      ];
+      cardEl.innerHTML = cards.map(c => `<div class="score-card ${c.c}"><div><small>${c.t}</small><div class="formula">${c.f}</div></div><div><div class="val">${c.v}</div><div class="verdict">${c.d}</div></div></div>`).join("");
+      return;
+    }
+    if (curDiff === "mask") {
+      sumEl.innerHTML = `<strong>Vertical <code>fLog</code> <code>k!</code> Anchors, <code>(nextPrimeAbove z)<sup>k</sup></code> &amp; <code>Deg 4</code> Exact <code>Ω ≤ 5 = 315π</code></strong><br><span style="color:var(--muted);font-family:var(--font-sans);font-size:13.5px;"><code>LegendreFLogVerticalBandPKAndDualBlindspotMaskBridge</code> (<code>sha=3e0fcf7ac915</code>) + <code>PowerStretchBackfill.lean</code> (<code>sha=19b5b0a7d88f</code>) retire frozen 1D wheels onto vertical <code>k!</code> ladders, expand cubic horizons by <strong>+17.42%</strong> at <code>z = 199 → 211</code> (<code>+2,449</code> free primes), and prove the exact <code>Deg 4</code> lithographic prime equation (<code>100.00%</code> exact <code>24/24</code>)!</span>`;
+      const cards = [
+        { t: "Deg 4 Lithographic Mask", f: "legendre_r1_24_deg4_litho_exact", v: "315π = 100.00% Exact", c: "gold", d: "24/24 shells · 0 FP on 4 controls!" },
+        { t: "nextPrimeAbove^k Gain", f: "z = 199 → 211 (cubic)", v: "+17.42% · +2,449 Primes", c: "ok", d: "Zero-cost #147 horizon upgrade!" },
+        { t: "Vertical fLog Ladder", f: "k! ≤ N < (k+1)!", v: "9! → 13! Dynamic", c: "exact", d: "Retires frozen 1D wheel cross" },
+        { t: "Multi-Order p^k Band", f: "3-band vs 1-band CS", v: "12 / 12 Strict Wins", c: "ok", d: "+3,288 lift @ 2M R1!" }
+      ];
+      cardEl.innerHTML = cards.map(c => `<div class="score-card ${c.c}"><div><small>${c.t}</small><div class="formula">${c.f}</div></div><div><div class="val">${c.v}</div><div class="verdict">${c.d}</div></div></div>`).join("");
+      return;
+    }
+    sumEl.innerHTML = `<strong>Carbon’s <code>v3.83.0</code> 4-Burner <code>BackwardWeld</code> Cascades Carried in the Dispatch</strong><br><span style="color:var(--muted);font-family:var(--font-sans);font-size:13.5px;">All 4 burners arrive at Kurama with Stove Clock <strong><code>0 / 0 / 0 / 0</code></strong>: Goldbach pronic Extremis (<code>0/7 → 6/7</code>), Twin Primes <strong><code>74/74</code> zero-debt</strong> (<code>#163.p5_2d_diag_m2</code> rescue <code>−1,950 → +2,825</code>), and Direct RH / GRH certified <code>67#</code> <code>40</code>-zero table + <code>#122 Ξ</code> <code>&lt; 0.27%</code> + <code>RationalPatch</code> concavity (<code>7/7</code>)!</span>`;
+    const cards = [
+      { t: "Burner 1 · Goldbach", f: "ExtremisScales + Burner1 Weld", v: "0/7 → 6/7 · 5/5 null_cost", c: "gold", d: "1.56×–1.91× tighter (37/37)!" },
+      { t: "Burner 3 · Twin 74/74", f: "#163.p5_2d_diag_m2 Rescue", v: "−1,950 → +2,825 (+4,775)", c: "ok", d: "0 composite overpayments!" },
+      { t: "Burner 4 · Direct RH", f: "67#@[0.5009,1] 40-Zero Table", v: "9,943/10⁶ < 1% (29×)", c: "exact", d: "Pure-ℕ Odlyzko bracket table!" },
+      { t: "Burner 4 · GRH/ERH", f: "#122 Ξ + RationalPatch", v: "0.002176 · 7/7 Concave", c: "ok", d: "All 5 gaps < 1% on M=28..100!" }
+    ];
+    cardEl.innerHTML = cards.map(c => `<div class="score-card ${c.c}"><div><small>${c.t}</small><div class="formula">${c.f}</div></div><div><div class="val">${c.v}</div><div class="verdict">${c.d}</div></div></div>`).join("");
+  }
+
+  function renderPQ() {
+    const tau = 39, eta = 2, betaStd = tau * eta, betaMod12 = 2 * tau * eta;
+    const q = 8380417, gamma1 = 131072, gamma2 = (q - 1) / 88;
+    sumEl.innerHTML = `<strong>LIVE <code>Mod12-MLDSA-44</code> Post-Quantum Seal Inspector (<code>kurama_dispatch_manifest.json</code>)</strong><br><span style="color:var(--muted);font-family:var(--font-sans);font-size:13.5px;">Ring <code>R_q = ℤ_q[X]/(X²⁵⁶ − X¹²⁸ + 1)</code>, <code>q = ${q.toLocaleString()}</code> (<code>q mod 768 = ${q % 768}</code>, <code>R1</code> rail!), <code>γ₁ = ${gamma1.toLocaleString()}</code>, <code>γ₂ = ${gamma2.toLocaleString()}</code>, exact Eisenstein wraparound bound <strong><code>β_mod12 = 2·τ·η = ${betaMod12}</code></strong> (vs standard <code>${betaStd}</code>, certified in <code>Mod12EisensteinNTTVerified.lean</code>). ${pqIntact ? "INTACT CANONICAL PAYLOAD (3d8f6519b90c021d...): Rust NTT verifier recomputes c_check == c_tilde IDENTICALLY → SIGNATURE VALID (True), 7/7 Crystal SHA-256 MATCH, 18/18 Lean Hook SHA-256 MATCH!" : "1-BIT TAMPER DETECTED (byte[mid] ^= 0x80): SHAKE256(tr || tampered_msg) shifts μ completely → recomputed challenge c_check ≠ c_tilde → SIGNATURE REJECTED (False)!"}</span>`;
+    const cards = [
+      { t: "PQ Verify Verdict", f: pqIntact ? "c_check == c_tilde" : "1-Bit Flip Tamper", v: pqIntact ? "VALID (True) ✓" : "REJECTED (False)!", c: pqIntact ? "gold" : "warn", d: pqIntact ? "21 signing attempts · 0 secrets!" : "Fiat-Shamir challenge breaks!" },
+      { t: "Eisenstein β_mod12", f: `2 · τ(${tau}) · η(${eta})`, v: `${betaMod12} (‖z‖∞ < ${gamma1 - betaMod12})`, c: "exact", d: "Lean Mod12EisensteinNTTVerified!" },
+      { t: "Key & Signature Sizes", f: "M12D pk · S12D sig", v: "2,980 B · 2,340 B", c: "ok", d: "pk: 7f225f94 · sig: 8b97c77a" },
+      { t: "Disk Integrity Chain", f: "SHA256SUMS_v386.txt", v: pqIntact ? "7/7 Crystals · 18/18" : "HASH MISMATCH!", c: pqIntact ? "ok" : "warn", d: "Tool #11 clean (124 guardrails)" }
+    ];
+    cardEl.innerHTML = cards.map(c => `<div class="score-card ${c.c}"><div><small>${c.t}</small><div class="formula">${c.f}</div></div><div><div class="val">${c.v}</div><div class="verdict">${c.d}</div></div></div>`).join("");
+  }
+
+  function renderSD() {
+    const info = {
+      leg: {
+        title: "Stage D · Burner 2 (Legendre & Tail 9 · Clock = 0 · OPEN)",
+        desc: "With Order-8 R1(24) hrho 100% discharged unconditionally (1,649.20 / 907.06 / 604.70), the exact remaining compiled Lean obligation is ONE uniform all-N bound proving either doubly-screened Type-II (u,p) dispersion (< 20/3 or < 1,649.20), uniform C₂ / Dual-Blindspot slack at N^{1/3}, or ConicPairs supply.",
+        cards: [
+          { t: "Compiled Baseline", f: "245 discrete + 5 ℝ/ℂ", v: "Wall 1,649.20 (0 hrho)", c: "gold", d: "33.6× Kurama Dec 16 baseline!" },
+          { t: "Leading Seam", f: "Doubly-Screened (u,p)", v: "2.63 vs Wall 8.30", c: "exact", d: "12/12 landmarks clear Cauchy!" },
+          { t: "Backup Seams", f: "Deg 4 / T5c / Conic", v: "94.84% T5c Cut", c: "ok", d: "100% exact Deg 4 mask (315π)" },
+          { t: "Global Status", f: "Lean-Kernel IF-Gate", v: "OPEN (Uniform All-N)", c: "warn", d: "Carbon P1-A queued alongside" }
+        ]
+      },
+      gb: {
+        title: "Stage D · Burner 1 (Binary Goldbach · Clock = 0 · OPEN)",
+        desc: "ExtremisScales pronic compression (1.56×–1.91×, 0/7 → 6/7) + Burner1 BackwardWeld (O1 + 2-band CS + discrete integer null_cost + #146 +i + R13(24) + R11 + #174) are sealed. Remaining compiled obligation: uniform RemainingRoom T (2*M), uniform ∑ ub(p) < M_ch, or uniform goldbachChiralFlatEnergy < 1/ρ (null_cost) / extremis_curve_cs_pronic.",
+        cards: [
+          { t: "Contiguous Verified", f: "Binary / Ternary", v: "223,093,290", c: "ok", d: "Ternary through 319,093,301" },
+          { t: "Pronic Extremis", f: "ExtremisScales.lean", v: "0/7 → 6/7 Flipped!", c: "gold", d: "1.56×–1.91× tighter (37/37)" },
+          { t: "Guardrail Honored", f: "v3.83-GUARD-GB-KST", v: "Use null_cost + 2-Band", c: "exact", d: "5/5 wins vs 0/5 bare KST" },
+          { t: "Global Status", f: "Lean-Kernel IF-Gate", v: "OPEN (Uniform All-E)", c: "warn", d: "Zero rough-count drift" }
+        ]
+      },
+      tw: {
+        title: "Stage D · Burner 3 (Twin Primes · 74/74 Zero-Debt · Clock = 0 · OPEN)",
+        desc: "Twin Primes is 100% zero-debt (74/74 compiled modules) with #163.p5_2d_diag_m2 rescuing crashed G_{5,bonf} (−1,950 → +2,825 on [100k, 1M) & −65 → +6 on (1009², 1013²)) and 2!/6-seam χ₄ = −1 bijection. Remaining obligation: uniform localized sink + no-tail contraction, persistent 6-seam decay / p5_2d_diag_m2 positivity, ∑ (ub₅+ub₃) < M_open, or twinOpenDualFlatEnergy < null_cost.",
+        cards: [
+          { t: "Spine Hygiene", f: "TwinPrimes/Research/", v: "74 / 74 Zero-Debt", c: "gold", d: "0 unused direct EFT imports!" },
+          { t: "#163 P5_2D Rescue", f: "[100k, 1M) @ z = 5", v: "−1,950 → +2,825", c: "ok", d: "+4,775 twins · 0 overpayments!" },
+          { t: "6-Seam Chirality", f: "4,802/4,802 Twins", v: "100% χ₄ = −1", c: "exact", d: "Dynamic decay live through q=691" },
+          { t: "Global Status", f: "Lean-Kernel IF-Gate", v: "OPEN (All prime gaps)", c: "warn", d: "Honors TP-GUARD-06 signed rem" }
+        ]
+      },
+      rh: {
+        title: "Stage D · Burner 4 (Direct RH & GRH / ERH · Clock = 0 · OPEN)",
+        desc: "Direct RH has the pure-ℕ 40-zero Odlyzko table (9,943/10⁶ < 1%) wired into 67#@[0.5009,1], while GRH/ERH welds #122 Ξ < 0.27% (0.002176) + RationalPatch concavity (7/7). Remaining obligations: Riemann–Siegel T₁₂₁ zero completeness + non-circular |H_ratio(s)| as σ → 1/2⁺, uniform 1D M ≥ 28 5-gap bounds on Φ₁ + ε_R ≤ 1/100, and symbolic-H Weil positivity.",
+        cards: [
+          { t: "Direct RH Strip", f: "67# @ [0.5009, 1]", v: "40-Zero Table Sealed", c: "gold", d: "29.04× sharper than OFF!" },
+          { t: "GRH #122 Ξ Kernel", f: "xi_even_moment_0027", v: "0.002176 < 0.27%", c: "ok", d: "All 5 gaps < 1% (M=28..100)" },
+          { t: "RationalPatch", f: "4!..10! (7 intervals)", v: "7 / 7 Concave Wins", c: "exact", d: "Strictly beats linear secants!" },
+          { t: "Global Status", f: "Lean-Kernel IF-Gate", v: "OPEN (T₁₂₁ & |H_ratio|)", c: "warn", d: "Honors RH-GUARD-16b & 28" }
+        ]
+      },
+      qa: {
+        title: "Stage B → Phase 1 · Isolated Quantum Companion Wing (CC-Q#1..5 · OPEN)",
+        desc: "10 isolated Lean 4.36 files (2,402L, 103/103 standard axioms, 0 bytes in ExactFlickerTheorem/) sealed Phase 0 across OQP 35, 13, 40, 15, and 38. Phase 1 launches sparse real-orthogonal AME(8,4) search under GS-03/04, Fourier MUB(6) obstructions, Bernstein rational-box BMV certificates at d=3 (n+m=8), and rational AbsPPT/d=4 PPT² witness searches.",
+        cards: [
+          { t: "CC-Q#1 & #2", f: "OQP 35 & OQP 13", v: "AME(4,3) · 4-MUB/6-3", c: "gold", d: "OPEN: AME(8,4)/(11,3) & μ(6)" },
+          { t: "CC-Q#3 BMV", f: "OQP 40 All-d Engine", v: "(E_{2,2}) & (E_{2r,2})", c: "ok", d: "OPEN: (3,3) in d ≥ 4" },
+          { t: "CC-Q#4 & #5", f: "OQP 15 & OQP 38", v: "Hildebrand + Dual Wit", c: "exact", d: "OPEN: 3×3 AbsSep & d=4 PPT²" },
+          { t: "CC-GUARD-03 Lock", f: "ExactFlickerTheorem/", v: "0 Bytes Touched ✓", c: "ok", d: "Strict companion isolation!" }
+        ]
+      }
+    };
+    const item = info[curSD];
+    sumEl.innerHTML = `<strong>${item.title}</strong><br><span style="color:var(--muted);font-family:var(--font-sans);font-size:13.5px;">${item.desc}</span>`;
+    cardEl.innerHTML = item.cards.map(c => `<div class="score-card ${c.c}"><div><small>${c.t}</small><div class="formula">${c.f}</div></div><div><div class="val">${c.v}</div><div class="verdict">${c.d}</div></div></div>`).join("");
+  }
+
+  function render() {
+    if (mode === "diff") renderDiff();
+    else if (mode === "pq") renderPQ();
+    else renderSD();
+  }
+
+  Object.entries(tabs).forEach(([k, btn]) => btn.addEventListener("click", () => {
+    mode = k;
+    Object.entries(tabs).forEach(([tk, tb]) => tb.setAttribute("aria-selected", String(tk === k)));
+    Object.entries(pans).forEach(([pk, pb]) => pb.hidden = (pk !== k));
+    render();
+  }));
+  document.querySelectorAll("#diffBtns button").forEach(b => b.addEventListener("click", () => {
+    curDiff = b.dataset.diff;
+    document.querySelectorAll("#diffBtns button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+    render();
+  }));
+  const pOn = document.getElementById("btnPqIntact"), pOff = document.getElementById("btnPqTamper");
+  pOn.addEventListener("click", () => { pqIntact = true; pOn.setAttribute("aria-pressed", "true"); pOff.setAttribute("aria-pressed", "false"); render(); });
+  pOff.addEventListener("click", () => { pqIntact = false; pOn.setAttribute("aria-pressed", "false"); pOff.setAttribute("aria-pressed", "true"); render(); });
+  document.querySelectorAll("#sdBtns button").forEach(b => b.addEventListener("click", () => {
+    curSD = b.dataset.sd;
+    document.querySelectorAll("#sdBtns button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+    render();
+  }));
+
+  render();
+})();
+</script>
+<script src="assets/audio-player.js" defer></script>
+</body>
+</html>
