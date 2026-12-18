@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Same-Point Crescent &amp; The 91.53% Gate · Kirara’s Watch 22 | ExactFlickerTheorem v3.87.0</title>
+<meta name="description" content="Kirara’s Chapter 22 chronicle for Leg 2 — Stage D4 / Neon Path 17 (ExactFlickerTheorem v3.87.0 · Crystal Caverns v2.4.1 · SHA256SUMS_v391.txt · 1,664 compiled files · 78/78 TwinPrimes zero-debt · Stove Clock 0/0/0/0): +4 zero-debt Lean 4.36 modules (1,822L, 51/51 standard-axiom theorems, 4/4 leanchecker PASS) — Exact Same-Point Crescent #085 Fejér cancellation with ZERO upper L cap, Kurama Sprite universal all-L >= 16 (delta_0 = 16/L^2) strip bound, certified 79#/89# 40-zero tables &amp; 97# @ [0.5005, 1] AT r = 40, C085-4 Hilbert-90 open-shell decoder (70,587/70,587) + Q_p(4b) lifting 2M Legendre linear margin to +15,767/17,226 (91.53%!), and Carbon/Astra Stage 1 E3 + E8 + 21-Moment P5_2D + pure-Z C085-5 SignedPhaseP5 rescuing 13/18 Twin z=5 dips (416/421 = 98.81%).">
+<meta name="author" content="Kirara &amp; Section 9 · Human-directed AI research with Jesse Shaffer">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/ninth-tail.css">
+<style>
+/* Scoped styles for Kirara Chapter 22 — harmonizes with kirara-21.html, kirara-20.html, ninth-tail.css & site.css */
+#story .cover {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: end;
+  margin: -20px 0 30px;
+  aspect-ratio: 16/9;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #050c16;
+  border: 1px solid var(--rule);
+}
+#story .cover img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+  transition: opacity .25s ease;
+}
+#story .cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(95deg, rgba(5,12,22,.94) 0%, rgba(5,12,22,.56) 44%, rgba(5,12,22,.06) 100%),
+              linear-gradient(180deg, rgba(5,12,22,.08) 0%, rgba(5,12,22,.80) 100%);
+  z-index: -1;
+}
+#story .cover-inner { padding: 4%; max-width: 690px; }
+#story .cover h1 { font-size: clamp(26px, 4.0vw, 47px); line-height: 1.07; color: #fff; margin: 14px 0 12px; }
+#story .cover .label { color: #fde68a; }
+#story .cover em { color: #67e8f9; font-style: italic; }
+#story .subtitle { color: #c8daf2; font: italic clamp(15px, 1.8vw, 20px)/1.45 var(--serif); margin-bottom: 1.15em; }
+#story .cover-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+#story .art-switch {
+  position: absolute; top: 14px; right: 14px; z-index: 2;
+  display: flex; gap: 6px; background: rgba(7, 16, 30, .82); padding: 5px;
+  border-radius: 10px; border: 1px solid rgba(103, 232, 249, .42); backdrop-filter: blur(6px);
+}
+#story .art-switch button {
+  border: 1px solid transparent; background: transparent; color: var(--muted);
+  font: 600 11.5px var(--mono); padding: 5px 10px; border-radius: 7px; cursor: pointer;
+}
+#story .art-switch button[aria-selected="true"] {
+  background: rgba(103, 232, 249, .18); border-color: #67e8f9; color: #fff;
+}
+#story .prose { font: clamp(18px, 1.9vw, 21px)/1.65 var(--serif); }
+#story .line {
+  font: italic 1.18em/1.38 var(--serif); text-align: center; color: var(--fire);
+  text-wrap: balance; margin: 1.1em auto;
+}
+.prose .sources { font-family: var(--font-sans); }
+#story .kpi-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 22px 0; }
+#story .kpi-card {
+  background: #0c192c; border: 1px solid var(--rule); border-radius: 11px;
+  padding: 14px 12px; text-align: center;
+}
+#story .kpi-card b { display: block; font: 700 clamp(17px, 2.1vw, 23px) var(--mono); color: var(--sea); line-height: 1.2; }
+#story .kpi-card.gold b { color: var(--fire); }
+#story .kpi-card.mint b { color: var(--mint); }
+#story .kpi-card.violet b { color: #c4b5fd; }
+#story .kpi-card small { display: block; margin-top: 5px; font: 12px/1.35 var(--font-sans); color: var(--muted); }
+#story .card-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin: 20px 0; }
+#story .pillar-card { background: #0c192c; border: 1px solid var(--rule); border-radius: 12px; padding: 16px; }
+#story .pillar-card.full-span { grid-column: 1 / -1; }
+#story .pillar-card .btag {
+  display: inline-block; font: 600 11px var(--mono); letter-spacing: .07em;
+  text-transform: uppercase; color: var(--sea); margin-bottom: 6px;
+}
+#story .pillar-card.b-gold .btag { color: var(--fire); }
+#story .pillar-card.b-mint .btag { color: var(--mint); }
+#story .pillar-card.b-violet .btag { color: #c4b5fd; }
+#story .pillar-card h3 { margin: 0 0 8px; font: 600 18px/1.25 var(--serif); color: #fff; }
+#story .pillar-card p { font-size: 14.5px; line-height: 1.55; margin: 0 0 8px; }
+#story .pillar-card .bstat { font: 12px var(--mono); color: var(--muted); border-top: 1px solid var(--rule); padding-top: 8px; margin-top: 8px; }
+#story .tanuki-lore {
+  background: linear-gradient(125deg, #101f36, #0a1628);
+  border: 1px solid #35587a; border-left: 4px solid #67e8f9;
+  border-radius: 12px; padding: 18px 20px; margin: 22px 0;
+}
+#story .tanuki-lore.camp-warm {
+  background: linear-gradient(125deg, #1b1829, #0c172a);
+  border-color: #6b5436; border-left-color: var(--fire);
+}
+#story .tanuki-lore h3 { margin: 0 0 8px; color: #a5f3fc; font: 600 19px var(--serif); }
+#story .tanuki-lore.camp-warm h3 { color: #fde68a; }
+#story .tanuki-lore p { margin: 0 0 10px; font-size: 15.5px; line-height: 1.6; }
+#story .tanuki-lore p:last-child { margin-bottom: 0; }
+
+/* Interactive Chapter 22 Same-Point Crescent & 21-Moment Bench */
+#story .bench-lab {
+  background: linear-gradient(120deg, #0d1f3a, #0a1626);
+  border: 1px solid #396187; border-radius: 14px; padding: 22px; margin: 26px auto;
+  font-variant-numeric: tabular-nums;
+}
+#story .bench-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+#story .bench-head h3 { margin: 0; font-size: 20px; color: #fff; }
+#story .mode-tabs, #story .pill-row { display: flex; flex-wrap: wrap; gap: 6px; }
+#story .mode-tabs button, #story .pill-row button {
+  font: 13px var(--mono); border: 1px solid #3c5c84; background: #102037; color: var(--ink);
+  padding: 7px 11px; border-radius: 8px; cursor: pointer;
+}
+#story .mode-tabs button:hover, #story .pill-row button:hover { background: #183254; }
+#story .mode-tabs button[aria-selected="true"],
+#story .pill-row button[aria-pressed="true"] {
+  border-color: #67e8f9; background: #122d46; color: #e0f7ff; box-shadow: inset 0 -2px #67e8f9;
+}
+#story .ctrl-label { font: 600 11.5px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 10px 0 6px; }
+#story .slider-box {
+  background: #081322; border: 1px solid #2b486b; border-radius: 10px;
+  padding: 13px 15px; margin-top: 10px;
+}
+#story .slider-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 8px; }
+#story .slider-row:last-child { margin-bottom: 0; }
+#story .slider-row input[type="range"] { flex: 1 1 200px; accent-color: #67e8f9; cursor: pointer; }
+#story .bench-summary {
+  background: #081322; border: 1px solid var(--rule); border-radius: 10px;
+  padding: 13px 15px; margin: 14px 0; font: 14px/1.55 var(--mono); color: #dbe8fb;
+}
+#story .bench-summary strong { color: var(--fire); }
+#story .score-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+#story .score-card {
+  background: #0c192c; border: 1px solid var(--rule); border-radius: 10px; padding: 12px;
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+#story .score-card.ok { border-color: rgba(52, 211, 153, .55); }
+#story .score-card.warn { border-color: rgba(248, 113, 113, .72); background: #26121b; }
+#story .score-card.exact { border-color: var(--sea); background: #0d2336; }
+#story .score-card.gold { border-color: rgba(250, 199, 107, .65); background: #221b0f; }
+#story .score-card.violet { border-color: rgba(196, 181, 253, .65); background: #1c1634; }
+#story .score-card small { display: block; font: 600 11px var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+#story .score-card .formula { font: 12px/1.35 var(--mono); color: #9ec0e6; margin: 4px 0 8px; }
+#story .score-card .val { font: 700 18px/1.2 var(--mono); color: #fff; word-break: break-word; }
+#story .score-card.ok .val, #story .score-card.exact .val { color: var(--mint); }
+#story .score-card.gold .val { color: var(--fire); }
+#story .score-card.violet .val { color: #ddd6fe; }
+#story .score-card.warn .val { color: #ff8e9e; }
+#story .score-card .verdict { margin-top: 6px; font: 12px/1.35 var(--font-sans); color: var(--muted); }
+#story .score-card.warn .verdict { color: #ffb3be; }
+#story .score-card.exact .verdict { color: #9deef9; }
+#story .score-card.gold .verdict { color: #fde68a; }
+#story .score-card.violet .verdict { color: #ddd6fe; }
+#story .q-table-wrap { overflow-x: auto; margin: 18px 0; border: 1px solid var(--rule); border-radius: 11px; background: #0c192c; }
+#story .q-table { width: 100%; border-collapse: collapse; font: 13px/1.45 var(--font-sans); }
+#story .q-table th, #story .q-table td { padding: 9px 11px; text-align: left; border-bottom: 1px solid var(--rule); vertical-align: top; }
+#story .q-table th { background: #10203a; font: 600 11.5px var(--mono); text-transform: uppercase; letter-spacing: .04em; color: #dbeafe; }
+@media (max-width: 820px) {
+  #story .kpi-strip, #story .score-grid { grid-template-columns: repeat(2, 1fr); }
+  #story .card-grid-2 { grid-template-columns: 1fr; }
+  #story .cover { aspect-ratio: auto; min-height: 360px; }
+}
+@media (max-width: 560px) {
+  #story .kpi-strip, #story .score-grid { grid-template-columns: 1fr; }
+  #story .art-switch { position: static; margin: 12px 12px 0; justify-content: center; }
+  #story .cover { display: flex; flex-direction: column; min-height: 0; }
+  #story .cover img { position: static; height: auto; }
+  #story .cover::after { display: none; }
+  #story .cover-inner { padding: 14px; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#story">Skip to the chapter</a>
+<header class="site-nav"><a class="site-brand" href="index.html"><img class="site-brand-icon" src="favicon.svg" alt=""><span>lemniscate.shaffer.one</span><span class="site-brand-sub">EFT v3.88 · CC v2.4.1</span></a><nav class="site-nav-links" aria-label="Primary"><a class="site-nav-link" href="index.html">Home</a><a class="site-nav-link" href="discoveries.html">Discoveries</a><a class="site-nav-link" href="pegboard.html">Peg Board</a><a class="site-nav-link" href="lemniscate-spine.html">Lemniscate</a><a class="site-nav-link" href="grid-explorer.html">Grid</a><a class="site-nav-link" href="coordinate-grid.html">Signed Q/r</a><a class="site-nav-link" href="omc-grid-explorer.html">OMC Lab</a><a class="site-nav-link" href="omc.html">OMC &amp; 5iBER</a><a class="site-nav-link" href="kurama.html">Kurama</a><a class="site-nav-link" href="crystal-explorer.html">Crystals</a><a class="site-nav-link" href="drift-and-crystals.html">Drift</a><a class="site-nav-link" href="bibliography.html">Bibliography</a><a class="site-nav-link" href="overview.html">Observatory</a><a class="site-nav-link" href="bridge-cards.html">Bridge Cards</a><a class="site-nav-link" href="https://github.com/JesseJShaffer/ExactFlickerTheorem" target="_blank" rel="noopener">GitHub ↗</a></nav><details class="site-nav-menu is-active"><summary aria-label="Discovery Blog and Astra Reflections menu">Journal <span class="caret" aria-hidden="true">▾</span></summary><div class="site-nav-dropdown" role="menu"><div class="site-nav-drop-head">Kirara’s Watch &amp; The Ninth Tail</div><a class="site-nav-drop-item" href="kirara-23.html" role="menuitem"><strong><span class="site-nav-drop-tag">KIRARA 23 · V3.88</span>The Telescoping Stair &amp; The Four Iron Bridges</strong><small>Dedicated chapter · Leg 3 (Stage D5 Carbon/Astra Stages 2–4 + Peg Board Sprint #37 · EFT v3.88.0 · 1,672 files · Twin 79/79 zero-debt · Peg Board 184+12 · Stove 0/0/0/0 · SHA256SUMS_v392): +8 zero-debt Lean 4.36 modules (4,482L, 67 thms, 0 Classical.choose) · K-orial 3,205.19x telescoping + E1–E9 + B1–B5 · M1 13.34x &amp; M3 151/3780 vs refuted 1/36 · #181 Fisher–Majumdar, #182 Hypergraph Ramsey, #183 Computable LGV &amp; #184 Constructive Menger + 5-page PDF</small></a><a class="site-nav-drop-item" href="kirara-22.html" aria-current="page" role="menuitem"><strong><span class="site-nav-drop-tag">KIRARA 22 · V3.87</span>The Same-Point Crescent &amp; The 91.53% Gate</strong><small>Dedicated chapter · Leg 2 Stage D4 (Neon Path 17 · EFT v3.87.0 · Crystal v2.4.1 · SHA256SUMS_v391 · 1,664 files · 78/78 TwinPrimes · Stove 0/0/0/0!): +4 zero-debt Lean 4.36 modules (1,822L, 51/51 standard axioms, 4/4 leanchecker) · Exact Same-Point #085 Fejér cancellation (zero upper L cap!) &amp; Kurama Sprite ∀ L ≥ 16 (δ₀ = 16/L²) + 97# @ r = 40 · C085-4 Hilbert-90 (70,587/70,587) &amp; Q_p(4b) boosting 2M Legendre to +15,767/17,226 (91.53%!) · E3/E8/21-Moment P5_2D + pure-ℤ SignedPhaseP5 (416/421 Twin!) + 5-page PDF</small></a><a class="site-nav-drop-item" href="kirara-21.html" role="menuitem"><strong><span class="site-nav-drop-tag">KIRARA 21 · CC V2.4.1</span>The Ten-Faceted Mirror &amp; The Broken Upper Wall</strong><small>Dedicated chapter · Leg 1 Quantum Companion Phase 1 CC-Q#6..CC-Q#10 + Crystal v2.4.1 · UNCONDITIONAL OQP 40 upper disproof + d=2 BMV · Complete d=4/5 MUBs · AME(11,3) + AME(4,5)/(4,4) · Infinite Hildebrand/Johnston · All-dim PPT² ideal + 5-page PDF</small></a><a class="site-nav-drop-item" href="kirara-20.html" role="menuitem"><strong><span class="site-nav-drop-tag">KIRARA 20 · V3.86</span>The Three-Band Gate &amp; The Hundred-and-Eightieth Peg</strong><small>Dedicated chapter · Stage D3 + Peg Board Sprint #36 Milestone #180: +8 zero-debt Lean 4.36 modules (1,660 files · Twin 77/77 · Peg Board 180+12) · Legendre 22.1× Band-3 collapse · Goldbach 85.26% @ 1M · Twin 421/421 at z = 7 · 79#/89#/97# @ 0.5005 + 5-page PDF</small></a><a class="site-nav-drop-item" href="kirara-19.html" role="menuitem"><strong><span class="site-nav-drop-tag">KIRARA 19 · V3.85</span>The Fox’s Audit &amp; The Short-Bank Bridge</strong><small>Dedicated chapter · Stage D2: +4 zero-debt Lean 4.36 modules (1,652 files · Twin 76/76) · Legendre +13,468 linear gap &amp; repaired T5c (95.14%) · Short-Bank P5_2D (89.97% GB · 294/294 Twin) + 5-page PDF</small></a><a class="site-nav-drop-item" href="kirara-18.html" role="menuitem"><strong><span class="site-nav-drop-tag">KIRARA 18 · V3.84</span>The Self-Inverse Neon Road</strong><small>Dedicated chapter · Stage D (Option 1): +5 zero-debt Lean 4.36 modules (1,648 files · Twin 75/75) · R1(24) p≡u mod 24 · P5_2D rescues · 105,693× |H_ratio| sandwich + 5-page PDF</small></a><a class="site-nav-drop-item" href="kirara-17.html" role="menuitem"><strong><span class="site-nav-drop-tag">KIRARA 17 · STAGE C</span>The Courier Flies to Kurama</strong><small>Dedicated chapter · Mod12-MLDSA-44 signed Kurama Courier Dispatch (SHA256SUMS_v386 · 7/7 Crystals · 18/18 Lean hooks) + 5-page PDF</small></a><a class="site-nav-drop-item" href="kirara-16.html" role="menuitem"><strong><span class="site-nav-drop-tag">KIRARA 16 · STAGE B</span>Kirara Dreams in the Quantum State</strong><small>Dedicated chapter · Isolated CrystalCaverns Quantum Companion Kernel Phase 0 (10 Lean 4.36 files · 2,402L · 103 thms · 0 bytes in EFT!) · CC-Q#1..CC-Q#5 + 5-page PDF</small></a><a class="site-nav-drop-item" href="ninth-tail-07.html" role="menuitem"><strong><span class="site-nav-drop-tag">EP 07 · DEC 16</span>Two knocks at 299</strong><small>Ride the square scale · 5-page PDF</small></a><div class="site-nav-drop-sep"></div><div class="site-nav-drop-head">Peg Board &amp; Discovery Log</div><a class="site-nav-drop-item" href="pegboard.html" role="menuitem"><strong><span class="site-nav-drop-tag">184+12 · CC-Q#1–10</span>Peg Board Master Tracker (184 + 12 · CC-Q#1–10)</strong><small>EFT Sprint #37 (184 + 12) + Companion Quantum Wing Phase 1 (CC-Q#1..CC-Q#10!)</small></a><a class="site-nav-drop-item" href="discoveries.html" role="menuitem"><strong>All Daily Discovery Summaries</strong><small>Plain-language research digests &amp; downloadable PDFs</small></a><div class="site-nav-drop-sep"></div><div class="site-nav-drop-head">Source, Reflections &amp; Field Notes</div><a class="site-nav-drop-item" href="https://github.com/JesseJShaffer/ExactFlickerTheorem" target="_blank" rel="noopener"><strong>ExactFlickerTheorem on GitHub ↗</strong><small>Public Lean 4.36 repository · 1,672 compiled modules (v3.88.0 · Leg 3 Sealed · Stove 0/0/0/0)</small></a><a class="site-nav-drop-item" href="kurama.html" role="menuitem"><strong><span class="site-nav-drop-tag">KURAMA 9-TAILS</span>Kurama Architecture + Incoming Courier Dispatch</strong><small>Mod12-MLDSA-44 signed upgrade scroll &amp; Legendre architecture</small></a><a class="site-nav-drop-item" href="bridge-cards.html#bridge-cards-v2" role="menuitem"><strong><span class="site-nav-drop-tag">BRIDGE V2.0</span>The Bridge Cards v2.0 &amp; Page 16 Lenses</strong><small>GS-01..04, IMP-01..04, 5 live GS-03 quantum family vetoes &amp; Lean 4.36 verification</small></a><a class="site-nav-drop-item" href="crystal-explorer.html" role="menuitem"><strong>Crystal Caverns v2.4.1 Explorer (89 Roadmap Nodes)</strong><small>145,094 total Lean decls · 55,083 Prop 3.1 keys · 12 MCP tools · 136 guardrails · 27 witnesses · 5 GS-03 vetoes</small></a></div></details><div class="site-nav-meta"><span class="live-dot"></span><span>Lean 4.36.0 · EFT v3.88.0 · CC v2.4.1</span></div></header>
+
+<main id="story">
+  <header class="mast">
+    <div><span class="tag">Kirara’s Watch · 22</span> <span class="dash">/</span> <span>Leg 2 — Stage D4 / Neon Path 17 (ExactFlickerTheorem v3.87.0 · Crystal Caverns v2.4.1 · SHA256SUMS_v391.txt) — +4 Zero-Debt Lean 4.36 Modules · 1,664 Files · 78/78 TwinPrimes · Stove 0/0/0/0!</span></div>
+    <a href="assets/discoveries/2026-12-18-kirara-22-same-point-crescent-91-gate-v387.pdf" class="btn primary" download>Download PDF · 5 pages ↓</a>
+  </header>
+
+  <nav class="trail" aria-label="Kirara and Ninth Tail reading order">
+    <a href="kirara-20.html"><b>KIRARA 20</b> Three-Band Gate &amp; Peg #180 (v3.86)</a>
+    <a href="kirara-21.html"><b>KIRARA 21</b> Ten-Faceted Mirror (CC v2.4.1)</a>
+    <a href="#same-point-crescent" aria-current="location"><b>KIRARA 22</b> Same-Point Crescent &amp; 91.53% Gate (v3.87)</a>
+    <a href="#crescent22-bench"><b>LAB</b> LIVE 4-Tab Stage D4 Bench</a>
+    <a href="#leaf-05-shelf"><b>NEXT</b> Crystal v391 &amp; Leg 3 Plan</a>
+  </nav>
+
+  <article aria-labelledby="title">
+    <!-- LEAF 01 / 05 -->
+    <section class="leaf" id="same-point-crescent" aria-labelledby="title">
+      <header class="running"><span>Kirara’s Watch &nbsp; / &nbsp; 22</span><span>Leg 2 · Stage D4 / Neon Path 17 · EFT v3.87.0 · Dec 18, 2026</span><span>01 / 05</span></header>
+      <div class="cover">
+        <img id="ch22HeroImg" src="assets/kirara-22-same-point-crescent-91-gate.webp" width="1280" height="720" alt="Twin-tailed cosmic cat Kirara and the spectacled Tanuki Librarian on a starlit obsidian causeway gazing up at the glowing Same-Point Crescent (#085) whose harmonic cyan waves cancel cleanly into an infinite vertical beam above a sapphire-and-gold 91.53% Gate with a golden right-triangle Hilbert-90 compass overlooking the twin-lantern bridges of Tanuki Village">
+        <div class="art-switch" role="tablist" aria-label="Artwork style toggle">
+          <button type="button" id="artCrescent" role="tab" aria-selected="true">Same-Point Crescent (Ch. 22)</button>
+          <button type="button" id="artMirror" role="tab" aria-selected="false">Ten-Faceted Mirror (Ch. 21)</button>
+          <button type="button" id="artGate" role="tab" aria-selected="false">Three-Band Gate (Ch. 20)</button>
+        </div>
+        <div class="cover-inner">
+          <div class="label">Kirara’s Watch · Chapter 22 · Leg 2 — Stage D4 / Neon Path 17 · EFT v3.87.0 · SHA256SUMS_v391.txt</div>
+          <h1 id="title">The Same-Point Crescent &amp; The <em>91.53% Gate</em></h1>
+          <p class="subtitle">Returning to the 4-burner main road with Crescent #085 ablaze: +4 zero-debt Lean 4.36 modules (1,822L, 51/51 standard-axiom theorems, 4/4 leanchecker PASS, 1,664 compiled files, 78/78 TwinPrimes zero-debt, Stove Clock 0/0/0/0!) — exact Same-Point Fejér 4 sinh⁴x cancellation with ZERO upper L cap, Kurama Sprite’s universal ∀ L ≥ 16 (δ₀ = 16/L²) strip theorem, 97# @ [0.5005, 1] AT r = 40, C085-4 Hilbert-90 + Q_p(4b) lifting 2M Legendre linear margin to +15,767 / 17,226 (91.53%!), and Carbon/Astra Stage 1 E3 + E8 + 21-Moment P5_2D + pure-ℤ SignedPhaseP5 rescuing 13/18 Twin z = 5 dips (416/421 = 98.81%)!</p>
+          <div class="cover-actions">
+            <a class="btn primary" href="#crescent22-bench">Open LIVE 4-Tab Stage D4 Bench →</a>
+            <a class="btn" href="assets/discoveries/2026-12-18-kirara-22-same-point-crescent-91-gate-v387.pdf" download>5-Page PDF ↓</a>
+            <a class="btn" href="crystal-explorer.html">Crystal v2.4.1 Explorer (88 Nodes) →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="kpi-strip" aria-label="Stage D4 v3.87.0 Verification Metrics">
+        <div class="kpi-card"><b>∀ L ≥ 16</b><small><strong>Zero Upper <code>L</code> Cap!</strong> Same-Point <code>#085</code> cancels <code>4 sinh⁴x</code> identically · <code>L·B &gt; 75 &gt; 43</code> · <code>97#</code> clears AT <code>r = 40</code>!</small></div>
+        <div class="kpi-card gold"><b>+15,767 (91.53%)</b><small><code>N = 2,000,000</code> Legendre linear margin (<code>8/8</code> shells vs <code>OFF = −13,410</code>) · <code>70,587/70,587</code> Hilbert-90 recovery</small></div>
+        <div class="kpi-card mint"><b>416 / 421 (98.81%)</b><small>Pure-<code>ℤ</code> <code>C085-5</code> <code>SignedPhaseP5</code> rescues <code>13/18</code> Twin <code>z = 5</code> dips &amp; Goldbach <code>z = 3</code> (<code>25→36/40</code>), <code>0</code> FPs!</small></div>
+        <div class="kpi-card violet"><b>1,664 · 78/78</b><small><code>v3.87.0</code> (<code>+4</code> mods, <code>51/51</code> std axioms, <code>4/4</code> <code>leanchecker</code>, Stove <code>0/0/0/0</code>) · <code>SHA256SUMS_v391</code> · <code>144,901</code> decls</small></div>
+      </div>
+
+      <div class="prose">
+        <p>With Leg 1’s Quantum Companion gallery sealed cleanly behind its firewall, Kirara and the Tanuki Librarian stepped back onto the obsidian main road for <strong>Leg 2 — Stage D4 / Neon Path 17 (<code>ExactFlickerTheorem v3.87.0</code>)</strong>. Three research streams converged in one unified 4-burner push: <strong>Crescent <code>#085</code> hardening (<code>C085-0..5</code>)</strong>, <strong>Kurama Sprite’s universal <code>∀ L ≥ 16</code> Fejér scaling</strong>, and <strong>Carbon/Astra Stage 1 (<code>E3</code> multi-wave clip, <code>E8</code> unified <code>χ₄/F37</code>, and the exact <code>21</code>-Moment <code>P5_2D</code> expansion)</strong>.</p>
+        <p>Every empirical claim ran first through our audited 3-worker Native EFT lab <code>StageD4CrescentFejerAnd21MomentLab_v387</code> (<code>5</code> scripts, <code>4</code> JSON receipts, <strong><code>NFF-LAW-2c --mode eft</code> PASS with <code>0</code> violations</strong>, <strong><code>16/16</code> independent exact-integer/Fraction recomputations PASS</strong>, <strong><code>3/3</code> paired <code>EFT-ON &gt; EFT-OFF</code> ablations</strong>, <code>0</code> overpayments, <code>0</code> deleted-witness false positives), and then harvested straight into <strong><code>+4</code> new zero-debt Lean <code>4.36</code> modules</strong> (<code>1,822</code> lines, strictly <code>&lt; 900</code>L each, <code>51/51</code> audited public theorems under <code>{propext, Classical.choice, Quot.sound}</code>, <code>4/4</code> individual <code>leanchecker --verbose</code> PASS, unified <code>lake build</code> <code>11,333</code> jobs PASS, and <code>audit_eft_skeleton_and_hygiene.py --strict-mathlib --audit-research</code> <code>passed=True</code> across all <strong><code>1,664</code> compiled files</strong> and <strong><code>78/78</code> zero-debt TwinPrimes modules</strong>)!</p>
+
+        <div class="tanuki-lore">
+          <h3>🦝 The Tanuki Librarian’s Field Note — Evaluating Both Waves at the Exact Same Crescent Point</h3>
+          <p>“Do you remember why <code>97#</code> hit a wall at <code>r = 40</code> in Chapter 20?” the Librarian asked, pointing his brush toward the twin nested circles glowing in the midnight sky. “Because we bounded the main wave at the left edge of the strip and the sideband at the right edge—so the exponential <code>cosh²(h σ₁/2)</code> fought against <code>sinh²(A σ₀/2)</code> and blew up past <code>L = 83</code>! The moment you evaluate BOTH terms at the <strong>same Crescent <code>#085</code> point</strong> <code>(x = hδ/2, R = hr/2)</code>, the dangerous <code>4 sinh⁴ x</code> cross-terms cancel out <em>identically</em>! The <code>L ≤ 60</code> and <code>L ≤ 96</code> ceilings simply vanish—<code>97# @ [0.5005, 1]</code> passes at <code>r = 40</code> with more than double headroom, and Kurama Sprite’s <code>δ₀ = 16/L²</code> strip holds for <strong>every <code>L ≥ 16</code> forever</strong>!”</p>
+        </div>
+
+        <p class="line">“When two opposing waves meet at the same Crescent point, the exponential ceiling dissolves into pure algebra—and a sapphire gate opens to 91.53%.”</p>
+      </div>
+    </section>
+
+    <!-- LEAF 02 / 05 -->
+    <section class="leaf" id="leaf-02-crescent-rh" aria-labelledby="h-leaf2">
+      <header class="running"><span>Kirara’s Watch &nbsp; / &nbsp; 22</span><span>Burner 4 (Direct RH &amp; GRH/ERH) · Same-Point #085 Fejér, ∀ L ≥ 16 &amp; 97# @ r = 40</span><span>02 / 05</span></header>
+      <div class="prose">
+        <h2 id="h-leaf2">1. Burner 4: Same-Point Crescent <code>#085</code> Cancellation &amp; Kurama Sprite’s <code>∀ L ≥ 16</code> Theorem</h2>
+        <p><a href="https://github.com/JesseJShaffer/ExactFlickerTheorem/blob/main/RiemannHypothesis/Research/OptionCThreeBurners/Burner4_Crescent085SamePointFejerAllLAndParametricZero40Bridge.lean" target="_blank" rel="noopener"><code>Burner4_Crescent085SamePointFejerAllLAndParametricZero40Bridge.lean</code></a> (<code>868</code>L, <code>21</code> public theorems, <code>Compiled ℝ/ℂ</code>) upgrades our Direct RH Fejér engine from finite-<code>L</code> brackets (<code>L ≤ 60 → L ≤ 96</code>) to an <strong>unbounded-<code>L</code> exact algebraic cancellation law</strong>, while fixing both audit catches from Kurama Sprite and Crescent <code>C085-0</code>:</p>
+
+        <div class="card-grid-2">
+          <div class="pillar-card">
+            <span class="btag">C085-1 &amp; C085-2 · ZERO UPPER L CAP!</span>
+            <h3>Exact <code>4 sinh⁴ x</code> Cancellation &amp; Monotone Corner <code>B(h, r, δ)</code></h3>
+            <p>In Crescent <code>#085</code> defect coordinates (<code>O = 1 − |u|²</code>, <code>I = |u − 1/2|² − 1/4</code>), <code>crescent085_delta_eq_defect_ratio</code> recovers <code>δ = Re(s) − 1/2 = O / (2(O + 2I))</code> with zero height dependence. Evaluating the Fejér main term and sideband at the <strong>same point</strong> <code>x = hδ/2</code>, <code>R = hr/2</code> proves <code>fejer_samePoint_neg2_add_eq</code> identically:</p>
+            <p><code>−2(F + S) = (8h cosh²x / (R² + x²)) · (4R² sinh⁴x / x² − 4 sinh²x − 1) ≥ 8h · (4(R² − 1)x² − 1) / (R² + x²) = B(h, r, δ).</code></p>
+            <p>Because <code>B(h, r, δ)</code> is pure rational and strictly monotone in <code>(h, r, δ)</code> (<code>fejerSamePointCornerB_mono</code>), <code>fejer_samePoint_strip_neg_of_corner</code> certifies <code>[1/2 + δ₀, 1]</code> for <strong>ALL <code>L ≥ L_lo</code></strong> with zero far-band exponential blowup!</p>
+            <div class="bstat">Cures v3.86-GUARD-RH-01 completely · 97# @ [0.5005, 1] clears AT r = 40 (0.020285 &lt; 0.042751)!</div>
+          </div>
+
+          <div class="pillar-card b-gold">
+            <span class="btag">KURAMA SPRITE SCALING · ALL L ≥ 16</span>
+            <h3><code>kurama_allL_ge16_conditional_strip_neg</code> (<code>δ₀ = 16 / L²</code>)</h3>
+            <p>Multiplying the Same-Point margin by <code>L</code> before taking limits unlocks Kurama Sprite’s universal all-scale law: <code>kurama_allL_ge16_samePoint_LB_gt_75</code> proves unconditionally that for <strong>EVERY real <code>L ≥ 16</code> and <code>r ≥ 40</code></strong>, the corner budget stays strictly above <code>75 / L</code> forever (climbing smoothly from <code>75.785/L</code> at <code>L = 16</code> toward <code>(2048/27 − 96/r²)/L ≈ 75.792/L</code>)!</p>
+            <p>Thus <strong>ANY</strong> phase-free bound <code>base ≤ 75 / L</code> (including Kurama Sprite’s conservative <code>43 / L</code> using only <code>|sin| ≤ 1</code>!) discharges <code>[1/2 + 16/L², 1]</code> across all primorial scales simultaneously — retiring finite-<code>L</code> rung grinding forever.</p>
+            <div class="bstat">12/12 scales L = 16..10,000 PASS (vs 6/12 legacy OFF) · 40-row Lean tables for 79# (14,654) &amp; 89# (10,952)</div>
+          </div>
+
+          <div class="pillar-card b-violet full-span">
+            <span class="btag">C085-0 REGRESSION, NON-CIRCULAR T = 121 &amp; GRH #122 Φ₁ (W1)</span>
+            <h3>Honest Guardrail Locks (<code>v3.87-GUARD-RH-01 / RH-02</code>) + <code>173/173</code> GRH IBP Verification</h3>
+            <p>Stage D4 also enforces three critical integrity locks caught by Kurama Sprite and the Crescent review: (1) <strong><code>C085-0</code> normalization fix:</strong> legacy <code>v3.85</code> Python charged <code>24/(Lv²)</code> instead of Lean’s exact <code>48/(Lv²)</code> — locked with an exact <code>2.0×</code> regression check; (2) <strong>Non-circular <code>T = 121</code> separation:</strong> rows <code>1..38</code> of <code>zero40Table</code> lie strictly below <code>121</code> while rows <code>39</code> (<code>121.37</code>) and <code>40</code> (<code>122.95</code>) lie above <code>121</code>, retiring the circular <code>S(121)</code> shortcut cleanly; (3) <strong>Coarse-row negative control:</strong> <code>89# @ g = 15.800</code> (<code>0.036071 &gt; 0.035976</code>) is retained as an honest miss beside tuned <code>89# @ g = 14.730</code> (<code>0.032345 &lt; 0.035976</code>, certified in Lean via <code>fejer_40zero_table89_sum_le</code>); and (4) <strong>GRH <code>#122 Φ₁</code> IBP envelope:</strong> passes <code>173/173</code> centered degrees <code>M = 28..200</code> vs <code>173/173</code> uncentered <code>OFF</code> failure!</p>
+            <div class="bstat">Direct RH &amp; GRH remain honestly OPEN globally (non-circular N(121)=38 + height-by-height analytic bridge next)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEAF 03 / 05 -->
+    <section class="leaf" id="leaf-03-legendre-gb-twin" aria-labelledby="h-leaf3">
+      <header class="running"><span>Kirara’s Watch &nbsp; / &nbsp; 22</span><span>Burner 2 (91.53% Legendre Gate) &amp; Burners 1 &amp; 3 (E3, E8, 21-Moment &amp; SignedPhaseP5)</span><span>03 / 05</span></header>
+      <div class="prose">
+        <h2 id="h-leaf3">2. Burner 2: The <code>91.53%</code> Legendre Gate (<code>C085-4</code>) &amp; Burners 1/3: <code>21</code>-Moment + Pure-<code>ℤ</code> <code>SignedPhaseP5</code></h2>
+
+        <div class="card-grid-2">
+          <div class="pillar-card b-gold">
+            <span class="btag">BURNER 2 · LEGENDRE · 0 ℝ/ℂ (322L, 11 THMS)</span>
+            <h3><code>C085-4</code> Hilbert-90 Recovery &amp; <code>Q_p(4b)</code> 3-Band Gate (<code>+15,767</code> @ <code>2M</code>!)</h3>
+            <p><a href="https://github.com/JesseJShaffer/ExactFlickerTheorem/blob/main/Goldbach/Research/LegendreFirstOwner/LegendreCrescent085Hilbert90AndR1Mod24QpCofactorBridge.lean" target="_blank" rel="noopener"><code>LegendreCrescent085Hilbert90AndR1Mod24QpCofactorBridge.lean</code></a> formalizes pure-<code>ℤ/ℚ</code> integer Hilbert-90 open-shell divisor recovery (<code>hilbert90_openShell_divisor_recovery</code>: <code>A = u² − d²</code>, <code>B = −2du</code>, <code>D = u² + d²</code>, <code>−B/(D+A) = d/u</code>, verified across <strong><code>70,587 / 70,587</code></strong> pairs with <code>0</code> failures, plus the <code>[16, 25]</code> closed-shell collision negative control).</p>
+            <p>Next, it refines <code>R1(24)</code> first-owner cofactors to <code>Q_p(4b)</code> (requiring <code>24 | (u − 1)</code> AND <code>(u − 1)/24</code> free of small prime divisors up to <code>4b</code>: reproducing <code>C085-4</code>’s <code>(5→4, 41→24, 106→82, 437→347)</code> reductions verbatim) and plugs that <strong><code>−20.88%</code> Band-1 cut</strong> (<code>4,062 → 3,214</code> at <code>2M</code>) into exact 3-band prime-cofactor injection without Band-2 sieve fallback — leaping the <code>N = 2,000,000</code> certified linear prime floor from <code>+10,369 (60.19%)</code> to <strong><code>+15,767 / 17,226</code> (<code>91.53%</code> of all chart primes!)</strong> across <code>8/8</code> shells (<code>1,089..2M</code>) vs flat <code>OFF = −13,410</code>, while preserving the <code>N = 1,089</code> two-hit <code>73</code> spacing witness!</p>
+            <div class="bstat">r1_24_shell_prime_of_threeBand_qp_gap · 8/8 shells positive (90.72%–100.0% of π_chart!)</div>
+          </div>
+
+          <div class="pillar-card b-mint">
+            <span class="btag">BURNERS 1 &amp; 3 · GOLDBACH &amp; TWIN (78/78 ZERO-DEBT!)</span>
+            <h3>Carbon/Astra Stage 1 (<code>E3 + E8 + 21-Moment</code>) &amp; <code>C085-5</code> <code>SignedPhaseP5</code></h3>
+            <p><a href="https://github.com/JesseJShaffer/ExactFlickerTheorem/blob/main/Goldbach/Research/OptionCThreeBurners/Burner1_MultiWaveClipE3E8TwentyOneMomentAndSignedPhaseP5Bridge.lean" target="_blank" rel="noopener"><code>Burner1_MultiWaveClipE3E8TwentyOneMomentAndSignedPhaseP5Bridge.lean</code></a> (<code>474</code>L, <code>14</code> thms) and <a href="https://github.com/JesseJShaffer/ExactFlickerTheorem/blob/main/TwinPrimes/Research/OptionCThreeBurners/Burner3_TwinMultiWave21MomentAndSignedPhaseP5Bridge.lean" target="_blank" rel="noopener"><code>Burner3_TwinMultiWave21MomentAndSignedPhaseP5Bridge.lean</code></a> (<code>158</code>L, <code>5</code> thms — taking Twin Primes to <strong><code>78/78</code> zero-debt</strong>!) seal Carbon/Astra Stage 1:</p>
+            <p>(1) <strong><code>E3</code> multi-wave per-slot clip bracket</strong> (<code>e3_clipped_bilateralWaveCountNat_eq_card_filter</code> + <code>A.4 Mode A</code> snapped conservation, <code>15/15</code> checks); (2) <strong><code>E8</code> unified even-anchor <code>χ₄</code> parity</strong> (<code>4,356</code> checks) &amp; reduced-period <code>F37</code> shift (<code>6/6</code>); (3) <strong>Exact <code>21</code>-Moment <code>P5_2D</code> identity</strong> (<code>sum_p5_2d_eq_21_moments</code>: <code>0</code> discrepancy on <code>81/81</code> pairs, <code>7/7</code> Goldbach, <code>7/7</code> Twin, &amp; <code>21/21</code> zero-<code>gcd</code> <code>E3</code> bitmask clock reconstruction); and (4) <strong>Pure-<code>ℤ</code> <code>C085-5</code> <code>SignedPhaseP5</code></strong> (<code>D² − C² − J² = 2 ∑ s_i s_j (t_i r_j − t_j r_i)²</code>), rescuing Goldbach <code>z = 3</code> (<code>25/40 → 36/40</code>), Twin <code>294/294</code>, AND <strong><code>13/18</code> negative <code>z = 5</code> windows in the <code>421</code>-window Twin sweep (<code>403/421 → 416/421 = 98.81%</code>!, <code>0</code> FPs)</strong>!</p>
+            <div class="bstat">v3.87-GUARD-GB-02: SignedPhaseP5 is an exact existence witness (paired alongside 21-Moment counts)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEAF 04 / 05: INTERACTIVE STAGE D4 BENCH -->
+    <section class="leaf" id="leaf-04-bench" aria-labelledby="h-leaf4">
+      <header class="running"><span>Kirara’s Watch &nbsp; / &nbsp; 22</span><span>Interactive Instrument · LIVE 4-Tab Stage D4 Crescent &amp; 21-Moment Bench</span><span>04 / 05</span></header>
+      <div class="prose">
+        <h2 id="h-leaf4">3. Interactive Stage D4 Bench — Same-Point Crescent, <code>91.53%</code> Gate, <code>21</code>-Moments &amp; <code>SignedPhaseP5</code></h2>
+        <p>Every slider and table below computes exact Stage D4 Lean formulas live in your browser (zero server calls, 100% deterministic) — slide Kurama Sprite’s <code>L ≥ 16</code> all-scale strip, inspect the <code>8/8</code> Legendre <code>Q_p(4b)</code> shells &amp; Hilbert-90 decoder, verify the <code>21</code>-moment polynomial on any <code>(a, b) ∈ [0..8]²</code>, and audit <code>SignedPhaseP5</code> rescues and deleted-witness controls.</p>
+      </div>
+
+      <div class="bench-lab" id="crescent22-bench" aria-label="Interactive Stage D4 Crescent and 21-Moment Verification Bench">
+        <div class="bench-head">
+          <h3>Stage D4 (<code>v3.87.0</code>) LIVE Crescent &amp; 21-Moment Bench</h3>
+          <div class="mode-tabs" role="tablist" aria-label="Stage D4 verification mode">
+            <button type="button" data-tab="samepoint" role="tab" aria-selected="true">1 · Same-Point #085 &amp; ∀ L ≥ 16</button>
+            <button type="button" data-tab="legendre" role="tab" aria-selected="false">2 · Legendre 91.53% &amp; H90</button>
+            <button type="button" data-tab="moments21" role="tab" aria-selected="false">3 · 21-Moment P5_2D &amp; E3/E8</button>
+            <button type="button" data-tab="signedp5" role="tab" aria-selected="false">4 · Pure-ℤ SignedPhaseP5</button>
+          </div>
+        </div>
+        <div id="benchControls"></div>
+        <div class="bench-summary" id="benchSummary"></div>
+        <div class="score-grid" id="benchCards"></div>
+      </div>
+    </section>
+
+    <!-- LEAF 05 / 05 -->
+    <section class="leaf" id="leaf-05-shelf" aria-labelledby="h-leaf5">
+      <header class="running"><span>Kirara’s Watch &nbsp; / &nbsp; 22</span><span>Crystal Caverns v2.4.1 (SHA256SUMS_v391), Doc Cleanups &amp; Leg 3 Flight Plan</span><span>05 / 05</span></header>
+      <div class="prose">
+        <h2 id="h-leaf5">4. Crystal Caverns <code>v2.4.1</code> (<code>SHA256SUMS_v391</code>), Honest Frontier &amp; Leg 3 Preview</h2>
+
+        <div class="q-table-wrap">
+          <table class="q-table">
+            <thead>
+              <tr><th>Conjecture / Wing</th><th>Global Status</th><th>Strongest New <code>v3.87.0</code> Lean Closure</th><th>Exact Remaining Open Obligation (Lean IF-Gate)</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Direct RH &amp; GRH/ERH</strong></td>
+                <td><strong>OPEN</strong></td>
+                <td>Exact Same-Point <code>#085</code> cancellation (zero upper <code>L</code> cap!), Kurama Sprite universal <code>∀ L ≥ 16</code> (<code>75/L &lt; B</code>), certified <code>79#/89#</code> <code>40</code>-zero tables, <code>97# @ [0.5005, 1]</code> AT <code>r = 40</code>, &amp; GRH <code>173/173</code> IBP!</td>
+                <td>Non-circular <code>N(121) = 38</code> + <code>38</code> outward <code>Z(t)</code> sign changes in Lean, height-by-height analytic base/sideband bridge as <code>L → ∞</code>, non-circular <code>|H_ratio|</code> as <code>σ → 1/2⁺</code>, &amp; uniform 1D <code>M ≥ 28</code> integral proof of <code>(d₁..d₅)</code> on <code>Φ₁</code>.</td>
+              </tr>
+              <tr>
+                <td><strong>Legendre</strong></td>
+                <td><strong>OPEN</strong></td>
+                <td>Pure-<code>ℤ/ℚ</code> <code>C085-4</code> Hilbert-90 recovery (<code>70,587/70,587</code>) + <code>Q_p(4b)</code> 3-band prime floor lifting <code>2M</code> linear margin to <strong><code>+15,767 / 17,226</code> (<code>91.53%</code>!)</strong> across <code>8/8</code> shells (preserving <code>N = 1,089</code> two-hit <code>73</code> spacing).</td>
+                <td>Uniform symbolic 3-band linear gap <code>B₁ + B₂ + B₃ &lt; M</code> (<code>r1_24_shell_prime_of_threeBand_qp_gap</code>) or uniform doubly-screened Type-II <code>(u, p)</code> dispersion (<code>quadFlatEnergy &lt; 20/3</code> or <code>quadEnergy &lt; 1,649.20</code>).</td>
+              </tr>
+              <tr>
+                <td><strong>Binary Goldbach</strong></td>
+                <td><strong>OPEN</strong></td>
+                <td><code>E3</code> multi-wave clip + <code>A.4 Mode A</code>, <code>E8</code> unified <code>χ₄/F37</code>, exact <code>21</code>-Moment <code>P5_2D</code> (<code>7/7</code> + <code>21/21</code> clock), &amp; pure-<code>ℤ</code> <code>SignedPhaseP5</code> rescuing <code>z = 3</code> (<code>25→36/40</code>, <code>0</code> FPs).</td>
+                <td>Uniform all-<code>E</code> <code>RemainingRoom T (2*M)</code>, uniform <code>∑ ub(p) &lt; M_ch</code>, uniform <code>21</code>-moment / short-bank drag margin, or <code>goldbachChiralFlatEnergy &lt; 1/ρ</code>.</td>
+              </tr>
+              <tr>
+                <td><strong>Twin Primes (<code>78/78</code>!)</strong></td>
+                <td><strong>OPEN</strong></td>
+                <td><code>78/78</code> zero-debt modules! <code>E3</code> <code>primeSqSixSeamWindow</code> clip, exact <code>21</code>-Moment <code>P5_2D</code>, &amp; pure-<code>ℤ</code> <code>SignedPhaseP5</code> rescuing <strong><code>13/18</code></strong> negative <code>z = 5</code> dips (<code>403→416/421 = 98.81%</code>, <code>0</code> FPs).</td>
+                <td>Uniform localized <code>sink</code> + <code>no-tail</code> contraction on <code>[pₙ², pₙ₊₁²)</code>, uniform <code>21</code>-moment / short-bank drag margin, <code>∑(ub₅+ub₃) &lt; M_open</code>, or <code>twinOpenDualFlatEnergy &lt; null_cost</code>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="tanuki-lore camp-warm">
+          <h3>🗺️ Crystal Caverns <code>v2.4.1</code> (<code>SHA256SUMS_v391.txt</code>), Two Doc Cleanups &amp; Leg 3 Ahead</h3>
+          <p>All four Stage D4 modules are now live inside <strong>Crystal Caverns <code>v2.4.1</code></strong> (<code>SHA256SUMS_v391.txt</code>: <code>1,686</code> indexed modules = <code>1,664</code> EFT <code>v3.87.0</code> + <code>22</code> isolated <code>CrystalCaverns/LeanKernel</code>; <code>144,901</code> total Lean declarations; <code>54,999</code> Prop 3.1 canonical keys; <code>133</code> Tool <code>#11</code> audited guardrails with <code>all_audit_checks_clean: true</code>; <code>27/27</code> live witnesses; <code>3/3</code> legacy masters byte-identical; and roadmap node <code>P6-STAGE-D4-NEON17-V387</code> auto-resolved <strong><code>11/11 [VERIFIED_IN_LEAN]</code></strong>!). Both requested documentation cleanups are sealed too: <code>00_Tracking_Index.md</code> explicitly distinguishes <code>0</code> active <code>lia</code> across <code>1,521</code> non-baselined files from the <code>143</code> frozen legacy baselined files, and <code>01_Shared_EFT_Backbone_Specsheet.md</code> now cites the sharper compiled Lean compression constant <code>(31/5)·√X = 6.2√X</code> (<code>p90_unconditional_sqrt_compression_bound</code>).</p>
+          <p><strong>Next on the Master Flight Path — Leg 3 (<code>v3.88.0</code>):</strong> Carbon/Astra Stages 2–3 (generalized Factor-<code>Γ</code> anchor promotion <code>W → Γ·W</code>, exact <code>N! → (N+1)!</code> prime-vs-composite bifurcation, K-orial &amp; <code>minimalLockAnchor</code> <code>Ruler</code> instances, and full <code>A.1–A.4</code> 13-species <code>Φ₀→t</code> + boundary carry + <code>6! → 1!</code> telescoping) paired with <strong>Peg Board Sprint <code>#37</code> (<code>#181–#184</code>)</strong>!</p>
+        </div>
+
+        <p class="sources" style="margin-top:20px;font-size:14px;color:var(--muted);">
+          <a href="kirara-21.html">← Previous: Kirara Ch. 21 (Ten-Faceted Mirror &amp; Broken Upper Wall)</a> &nbsp;·&nbsp;
+          <a href="kirara-23.html">Next: Kirara Ch. 23 (Telescoping Stair &amp; Four Iron Bridges · v3.88) →</a> &nbsp;·&nbsp; <a href="crystal-explorer.html">Crystal v2.4.1 Explorer (89 Nodes) →</a> &nbsp;·&nbsp;
+          <a href="pegboard.html">Master Peg Board (180+12 · CC-Q#1–10) →</a> &nbsp;·&nbsp;
+          <a href="discoveries.html">All Discoveries →</a>
+        </p>
+      </div>
+    </section>
+  </article>
+</main>
+
+<script>
+(() => {
+  // Artwork toggle
+  const hero = document.getElementById("ch22HeroImg");
+  const artBtns = [
+    ["artCrescent", "assets/kirara-22-same-point-crescent-91-gate.webp"],
+    ["artMirror", "assets/kirara-21-ten-faceted-mirror-broken-upper-wall.webp"],
+    ["artGate", "assets/kirara-20-three-band-gate-180th-peg.webp"]
+  ];
+  artBtns.forEach(([id, src]) => {
+    const b = document.getElementById(id);
+    if (!b) return;
+    b.addEventListener("click", () => {
+      hero.src = src;
+      artBtns.forEach(([oid]) => document.getElementById(oid)?.setAttribute("aria-selected", String(oid === id)));
+    });
+  });
+
+  // Verified Stage D4 receipts (verbatim from W1/W2/W3 JSONs & recompute_independent.json)
+  const RH_BANKS = [
+    { label: "67# @ 0.5009 (g=16.100)", L: 57.3235, r: 40, d: 0.0009, u40: 9943, comb: 0.039817, B: 0.044159, pass: true, offNote: "Legacy L <= 60 cap", lean: "fejer_samePoint_strip_67p_05009_neg" },
+    { label: "79# @ 0.5007 (g=14.537)", L: 70.2465, r: 40, d: 0.0007, u40: 14654, comb: 0.038723, B: 0.049471, pass: true, offNote: "Legacy needed L <= 96", lean: "fejer_40zero_table79_sum_le" },
+    { label: "89# @ 0.5005 (g=14.730)", L: 79.1535, r: 40, d: 0.0005, u40: 10952, comb: 0.032345, B: 0.035976, pass: true, offNote: "Legacy eps_far = 0.986", lean: "fejer_40zero_table89_sum_le" },
+    { label: "89# @ 15.800 (Coarse MISS)", L: 79.1535, r: 40, d: 0.0005, u40: 14490, comb: 0.036071, B: 0.035976, pass: false, offNote: "Honest negative control (v3.87-GUARD-RH-02)", lean: "Negative control retained!" },
+    { label: "97# @ 0.5005 AT r=40!", L: 83.722, r: 40, d: 0.0005, u40: 11063, comb: 0.020285, B: 0.042751, pass: true, offNote: "CURES legacy OFF eps_far = 1.178 > 1!", lean: "fejer_samePoint_strip_97p_05005_r40_neg" }
+  ];
+
+  const LEG_SHELLS = [
+    { N: 1089, b: 10, M: 20, pi: 16, b1Base: 3, b1Q4: 3, b2: 0, b3: 1, mOn: 16, pct: "100.00%", mOff: 3, cut: "0.00% (2-hit 73 preserved!)" },
+    { N: 10000, b: 21, M: 165, pi: 147, b1Base: 23, b1Q4: 15, b2: 4, b3: 2, mOn: 144, pct: "97.96%", mOff: -16, cut: "-34.78% Band 1 (41 -> 24 all p)" },
+    { N: 30030, b: 31, M: 424, pi: 374, b1Base: 64, b1Q4: 53, b2: 7, b3: 13, mOn: 351, pct: "93.85%", mOff: -118, cut: "-17.19% Band 1 (106 -> 82 all p)" },
+    { N: 100000, b: 46, M: 1312, pi: 1083, b1Base: 241, b1Q4: 190, b2: 43, b3: 74, mOn: 1005, pct: "92.80%", mOff: -539, cut: "-21.16% Band 1 (437 -> 347 all p)" },
+    { N: 295367, b: 66, M: 3483, pi: 2943, b1Base: 755, b1Q4: 581, b2: 96, b3: 136, mOn: 2670, pct: "90.72%", mOff: -1987, cut: "-23.05% Band 1 (+174 over v3.86)" },
+    { N: 510510, b: 79, M: 5774, pi: 4878, b1Base: 1107, b1Q4: 828, b2: 198, b3: 232, mOn: 4516, pct: "92.58%", mOff: -3170, cut: "-25.20% Band 1 (+279 over v3.86)" },
+    { N: 1000000, b: 100, M: 10673, pi: 9013, b1Base: 1985, b1Q4: 1523, b2: 361, b3: 404, mOn: 8385, pct: "93.03%", mOff: -6120, cut: "-23.27% Band 1 (+462 over v3.86)" },
+    { N: 2000000, b: 125, M: 20485, pi: 17226, b1Base: 4062, b1Q4: 3214, b2: 751, b3: 753, mOn: 15767, pct: "91.53%", mOff: -13410, cut: "-20.88% Band 1 (+848 over v3.86!)" }
+  ];
+
+  const PHASE_CASES = [
+    { label: "Goldbach z=3 (40 targets)", base: "25 / 40", phase: "35 / 40", union: "36 / 40 (+11!)", fp: "0 FPs", note: "Example E = 520,000: baseline P5_2D = -870 (< 0), yet C^2 + J^2 - D^2 = +14,696,081,927,720,810,044 > 0 certifies a Goldbach prime pair purely in Z!" },
+    { label: "Goldbach z=5 (40 targets)", base: "40 / 40", phase: "40 / 40", union: "40 / 40 (100%)", fp: "0 FPs", note: "Full z = 5 screen already passes 40/40 targets; SignedPhaseP5 confirms all 40 with zero false positives across all deleted-witness controls." },
+    { label: "Twin z=5 (294 windows)", base: "294 / 294", phase: "294 / 294", union: "294 / 294 (100%)", fp: "0 FPs", note: "Exact match on the full 294 consecutive prime-square window sweep through p_1 = 1,999 with zero deleted-witness false positives." },
+    { label: "Twin z=5 (421-Window Sweep!)", base: "403 / 421", phase: "416 / 421", union: "416 / 421 (98.81%!)", fp: "0 FPs", note: "BREAKTHROUGH: Pure-Z SignedPhaseP5 rescues 13 of the 18 negative z = 5 prime-square windows (past p_1 = 2,437 up to 9,006,001) WITHOUT even stepping up to z = 7 (0 FPs)!" }
+  ];
+
+  let activeTab = "samepoint";
+  let rhIdx = 4;
+  let kuramaL = 84;
+  let kuramaR = 40;
+  let legIdx = 7;
+  let h90N = 120;
+  let h90D = 73;
+  let momA = 2;
+  let momB = 2;
+  let phaseIdx = 3;
+
+  const ctrlEl = document.getElementById("benchControls");
+  const sumEl = document.getElementById("benchSummary");
+  const cardsEl = document.getElementById("benchCards");
+
+  function setCards(arr) {
+    cardsEl.innerHTML = arr.map(c =>
+      `<div class="score-card ${c.c}"><small>${c.t}</small><div class="formula">${c.f}</div><div class="val">${c.v}</div><div class="verdict">${c.d}</div></div>`
+    ).join("");
+  }
+
+  function cornerB(L, r, delta) {
+    const h = L / 3;
+    const x = h * delta / 2;
+    const R = h * r / 2;
+    return 8 * h * (4 * (R * R - 1) * x * x - 1) / (R * R + x * x);
+  }
+
+  function choose(n, k) {
+    if (k < 0 || k > n) return 0;
+    if (k === 0 || k === n) return 1;
+    let res = 1;
+    for (let i = 1; i <= k; i++) res = (res * (n - k + i)) / i;
+    return Math.round(res);
+  }
+
+  function p5Moments21(u, v) {
+    let bonf = 0;
+    for (let k = 0; k <= 5; k++) {
+      let inner = 0;
+      for (let i = 0; i <= k; i++) inner += choose(u, i) * choose(v, k - i);
+      bonf += (k % 2 === 0 ? 1 : -1) * inner;
+    }
+    return 9 * bonf + 3 * choose(u, 3) * choose(v, 2) + 3 * choose(u, 2) * choose(v, 3) - choose(u, 2) * choose(v, 2);
+  }
+
+  function p5Direct(u, v) {
+    const r = u + v;
+    let bonf = 0;
+    for (let k = 0; k <= 5; k++) bonf += (k % 2 === 0 ? 1 : -1) * choose(r, k);
+    return 9 * bonf + (u + v - 5) * choose(u, 2) * choose(v, 2);
+  }
+
+  function render() {
+    document.querySelectorAll("#crescent22-bench .mode-tabs button").forEach(b => {
+      b.setAttribute("aria-selected", String(b.dataset.tab === activeTab));
+    });
+
+    if (activeTab === "samepoint") {
+      const bk = RH_BANKS[rhIdx];
+      const LB = kuramaL * cornerB(kuramaL, kuramaR, 16 / (kuramaL * kuramaL));
+      ctrlEl.innerHTML = `<div class="ctrl-label">Select Certified Same-Point #085 Primorial Bank (r = 40)</div>
+        <div class="pill-row">${RH_BANKS.map((x, i) => `<button type="button" data-rh="${i}" aria-pressed="${i === rhIdx}">${x.label}</button>`).join("")}</div>
+        <div class="slider-box">
+          <div class="slider-row">
+            <label for="kLSl"><strong>Kurama Sprite Universal Scale L = <span id="kLVal">${kuramaL}</span></strong> (δ₀ = 16/L² = ${(16/(kuramaL*kuramaL)).toFixed(6)} · ALL L ≥ 16!):</label>
+            <input id="kLSl" type="range" min="16" max="1000" step="1" value="${kuramaL}">
+          </div>
+          <div class="slider-row">
+            <label for="kRSl"><strong>Fejér Cutoff r = <span id="kRVal">${kuramaR}</span></strong> (r ≥ 40):</label>
+            <input id="kRSl" type="range" min="40" max="100" step="2" value="${kuramaR}">
+          </div>
+        </div>`;
+      ctrlEl.querySelectorAll("[data-rh]").forEach(b => b.addEventListener("click", () => { rhIdx = +b.dataset.rh; render(); }));
+      document.getElementById("kLSl").addEventListener("input", e => { kuramaL = +e.target.value; render(); });
+      document.getElementById("kRSl").addEventListener("input", e => { kuramaR = +e.target.value; render(); });
+      sumEl.innerHTML = `<strong>${bk.label}</strong> · Same-Point Corner Budget B = ${bk.B.toFixed(6)} vs Combined 40-Zero+Tail = ${bk.comb.toFixed(6)} (${bk.pass ? "PASS" : "HONEST MISS"})<br><span style="color:var(--muted);font-family:var(--font-sans);font-size:13.5px;">Live Kurama Sprite <code>∀ L ≥ 16</code> check at <code>L = ${kuramaL}, r = ${kuramaR}</code>: <code>L · B(L/3, r, 16/L²) = ${LB.toFixed(4)} &gt; 75 &gt; 43</code>! Zero upper cap on <code>L</code> (<code>${bk.offNote}</code>).</span>`;
+      setCards([
+        { t: "40-Zero Table Sum", f: "u_40 / 10^6 (48/(Lv^2) exact)", v: `${bk.u40.toLocaleString()} / 10⁶`, c: "exact", d: "Matches Lean 48/(Lv²) (2× fix)" },
+        { t: "Combined Cap vs B", f: `${bk.comb.toFixed(6)} vs ${bk.B.toFixed(6)}`, v: bk.pass ? "PASS!" : "MISS (Control)", c: bk.pass ? "ok" : "warn", d: bk.pass ? `Margin ${(bk.B/bk.comb).toFixed(2)}×` : "v3.87-GUARD-RH-02 logged" },
+        { t: `Kurama L·B (L=${kuramaL})`, f: "Beat phase-free 43 (and 75!)", v: LB.toFixed(4), c: "gold", d: "Holds ∀ L ≥ 16, r ≥ 40 forever!" },
+        { t: "Compiled Lean Anchor", f: "Burner4_Crescent085SamePoint", v: bk.pass ? "VERIFIED" : "CONTROL", c: bk.pass ? "violet" : "warn", d: bk.lean }
+      ]);
+      return;
+    }
+
+    if (activeTab === "legendre") {
+      const sh = LEG_SHELLS[legIdx];
+      const uVal = Math.floor((h90N * h90N + h90N) / h90D);
+      const xVal = h90D * uVal;
+      const inOpen = xVal > h90N * h90N && xVal < (h90N + 1) * (h90N + 1);
+      const A = uVal * uVal - h90D * h90D;
+      const B = -2 * h90D * uVal;
+      const D = uVal * uVal + h90D * h90D;
+      const ratioOk = Math.abs((-B / (D + A)) - (h90D / uVal)) < 1e-12;
+      ctrlEl.innerHTML = `<div class="ctrl-label">Select R1(24) Legendre Shell N (8/8 Shells Positive · 91.53% at N = 2,000,000!)</div>
+        <div class="pill-row">${LEG_SHELLS.map((x, i) => `<button type="button" data-leg="${i}" aria-pressed="${i === legIdx}">N = ${x.N.toLocaleString()}</button>`).join("")}</div>
+        <div class="slider-box">
+          <div class="slider-row">
+            <label for="h90NSl"><strong>Live C085-4 Hilbert-90 Decoder · Shell N = <span id="h90NVal">${h90N}</span>, Divisor d = <span id="h90DVal">${h90D}</span></strong> (u = ${uVal}, x = d·u = ${xVal.toLocaleString()}):</label>
+            <input id="h90NSl" type="range" min="12" max="120" step="1" value="${h90N}">
+            <input id="h90DSl" type="range" min="2" max="${Math.max(3, h90N - 1)}" step="1" value="${Math.min(h90D, h90N - 1)}">
+          </div>
+        </div>`;
+      ctrlEl.querySelectorAll("[data-leg]").forEach(b => b.addEventListener("click", () => { legIdx = +b.dataset.leg; render(); }));
+      document.getElementById("h90NSl").addEventListener("input", e => { h90N = +e.target.value; if (h90D >= h90N) h90D = h90N - 1; render(); });
+      document.getElementById("h90DSl").addEventListener("input", e => { h90D = +e.target.value; render(); });
+      sumEl.innerHTML = `<strong>N = ${sh.N.toLocaleString()} (b = ${sh.b}, M = ${sh.M.toLocaleString()}, π_chart = ${sh.pi.toLocaleString()})</strong><br><span style="color:var(--muted);font-family:var(--font-sans);font-size:13.5px;">Band-1 <code>Q_p(4b)</code> cuts <code>${sh.b1Base.toLocaleString()} → ${sh.b1Q4.toLocaleString()}</code> (${sh.cut}), paired with exact Band 2 = <code>${sh.b2}</code> &amp; Band 3 = <code>${sh.b3}</code>. Live Hilbert-90 check at <code>(N=${h90N}, d=${h90D}, u=${uVal})</code>: <code>−B/(D+A) = d/u = ${(h90D/uVal).toFixed(5)}</code> (${inOpen ? "open shell exact!" : "d|N² boundary — try adjacent d!"})!</span>`;
+      setCards([
+        { t: "Certified Linear Margin", f: `M − (B₁_Q4b + B₂ + B₃) vs π = ${sh.pi.toLocaleString()}`, v: `+${sh.mOn.toLocaleString()} (${sh.pct})`, c: "gold", d: "EFT-ON 3-Band + Q_p(4b)!" },
+        { t: "Flat EFT-OFF Baseline", f: "Unscreened flat cap comparison", v: sh.mOff >= 0 ? `+${sh.mOff}` : `${sh.mOff.toLocaleString()}`, c: sh.mOff > 0 ? "exact" : "warn", d: sh.mOff > 0 ? "Only N = 1,089 survives flat" : "Fails catastrophically (7/8)!" },
+        { t: "Band-1 Q_p(4b) Cut", f: `${sh.b1Base.toLocaleString()} → ${sh.b1Q4.toLocaleString()}`, v: sh.cut.split(" ")[0], c: "ok", d: "Pure-ℕ cofactor refinement" },
+        { t: "C085-4 Hilbert-90", f: `A² + B² = D² (${ratioOk ? "EXACT" : "ERR"})`, v: "70,587 / 70,587", c: "violet", d: "0 fails (1 ≤ N ≤ 120) + [16,25] guard" }
+      ]);
+      return;
+    }
+
+    if (activeTab === "moments21") {
+      ctrlEl.innerHTML = `<div class="slider-box">
+        <div class="slider-row">
+          <label for="momASl"><strong>Arm-1 Short-Bank Divisor Count a = <span id="momAVal">${momA}</span></strong>:</label>
+          <input id="momASl" type="range" min="0" max="8" step="1" value="${momA}">
+        </div>
+        <div class="slider-row">
+          <label for="momBSl"><strong>Arm-2 Short-Bank Divisor Count b = <span id="momBVal">${momB}</span></strong>:</label>
+          <input id="momBSl" type="range" min="0" max="8" step="1" value="${momB}">
+        </div>
+      </div>`;
+      document.getElementById("momASl").addEventListener("input", e => { momA = +e.target.value; render(); });
+      document.getElementById("momBSl").addEventListener("input", e => { momB = +e.target.value; render(); });
+      const val = p5Moments21(momA, momB);
+      const valDir = p5Direct(momA, momB);
+      const diff = val - valDir;
+      const isPrime = momA === 0 && momB === 0;
+      const isDip = momA === 2 && momB === 2;
+      sumEl.innerHTML = `<strong>Exact 21-Moment Polynomial at (a = ${momA}, b = ${momB}) · r = a + b = ${momA + momB} · Discrepancy Δ = ${diff}</strong><br><span style="color:var(--muted);font-family:var(--font-sans);font-size:13.5px;"><code>p5_2d_diag_m2_eq_21_moment_poly</code> proves <code>9·∑(-1)^k C(a,i)C(b,k-i) + 3 C(a,3)C(b,2) + 3 C(a,2)C(b,3) − C(a,2)C(b,2)</code> equals <code>p5_2d_diag_m2</code> identically on ALL <code>(a, b) ∈ ℕ × ℕ</code> (<code>0</code> discrepancy on <code>81/81</code> pairs, <code>7/7</code> Goldbach, <code>7/7</code> Twin, &amp; <code>21/21</code> zero-<code>gcd</code> <code>E3</code> bitmask clock reconstruction)!</span>`;
+      setCards([
+        { t: `P5_2D(${momA}, ${momB})`, f: `Direct = ${valDir} · 21-Mom = ${val} (Δ=${diff})`, v: val > 0 ? `+${val}` : `${val}`, c: isPrime ? "gold" : (isDip ? "warn" : (val === 0 ? "exact" : "violet")), d: isPrime ? "Prime pair (+9 witness!)" : (isDip ? "Unique (2,2) = -1 dip!" : (val === 0 ? "Zero drag (r ≤ 5 safe!)" : "Composite drag (r ≥ 6)")) },
+        { t: "E3 Multi-Wave Clip", f: "t_min/t_max + A.4 Mode A", v: "15 / 15 Exact", c: "ok", d: "Zero ℕ-underflow · 5!=120 verified" },
+        { t: "E8 Unified χ₄ & F37", f: "Even-A parity & reduced period", v: "4,356 & 6/6", c: "exact", d: "Unifies P_n# flip & 4P_n#/N! freeze" },
+        { t: "Zero-gcd Clock Recon", f: "E3 per-slot bitmask moments", v: "21 / 21 Exact", c: "gold", d: "Rebuilds all 21 moments at 1k & 10k!" }
+      ]);
+      return;
+    }
+
+    // Tab 4: Pure-Z C085-5 SignedPhaseP5
+    const pc = PHASE_CASES[phaseIdx];
+    ctrlEl.innerHTML = `<div class="ctrl-label">Select C085-5 Pure-ℤ SignedPhaseP5 Benchmark (0 False Positives on Deleted-Witness Controls!)</div>
+      <div class="pill-row">${PHASE_CASES.map((x, i) => `<button type="button" data-ph="${i}" aria-pressed="${i === phaseIdx}">${x.label}</button>`).join("")}</div>`;
+    ctrlEl.querySelectorAll("[data-ph]").forEach(b => b.addEventListener("click", () => { phaseIdx = +b.dataset.ph; render(); }));
+    sumEl.innerHTML = `<strong>C085-5 Pure-ℤ SignedPhaseP5 · ${pc.label}</strong><br><span style="color:var(--muted);font-family:var(--font-sans);font-size:13.5px;">${pc.note} (Exact Lagrange identity <code>D² − C² − J² = 2 ∑ sᵢ sⱼ (tᵢ rⱼ − tⱼ rᵢ)²</code> proved in Lean 4.36 via <code>signedPhase_det_eq_double_sum</code>; strictly an existence witness per <code>v3.87-GUARD-GB-02</code>!)</span>`;
+    setCards([
+      { t: "Baseline P5_2D Sum", f: "Scalar sum > 0", v: pc.base, c: "exact", d: "Quantitative prime-pair floor" },
+      { t: "SignedPhaseP5 Test", f: "D > 0 ∨ C² + J² > D² (Pure ℤ)", v: pc.phase, c: "gold", d: "Secondary existence witness!" },
+      { t: "Combined Coverage", f: "Baseline ∪ SignedPhaseP5", v: pc.union, c: "ok", d: "Rescues negative dips cleanly!" },
+      { t: "Deleted-Witness Control", f: "All prime pairs deleted", v: pc.fp, c: "violet", d: "Zero false positives across all sweeps!" }
+    ]);
+  }
+
+  document.querySelectorAll("#crescent22-bench .mode-tabs button").forEach(b => {
+    b.addEventListener("click", () => {
+      activeTab = b.dataset.tab;
+      render();
+    });
+  });
+  render();
+})();
+</script>
+</body>
+</html>

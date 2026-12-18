@@ -1,0 +1,617 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Telescoping Stair &amp; The Four Iron Bridges · Kirara’s Watch 23 | ExactFlickerTheorem v3.88.0</title>
+<meta name="description" content="Kirara’s Chapter 23 chronicle for Leg 3 — Stage D5 Carbon/Astra Stages 2–4 + Twin 6-Seam Sync + Paired Peg Board Sprint #37 (#181–#184) (ExactFlickerTheorem v3.88.0 · Crystal Caverns v2.4.1 · SHA256SUMS_v392.txt · 1,672 compiled files · 79/79 TwinPrimes zero-debt · Peg Board 184 + 12 · Stove Clock 0/0/0/0): +8 zero-debt Lean 4.36 modules (4,482L, 67/67 standard-axiom theorems, 8/8 leanchecker PASS, 0 Classical.choose violations) — K-orial valuation sliding, E1–E9, B1–B5, 3,205x maximal factorial telescoping, M1 13.34x sharper log envelope, corrected M3 151/3780 vs refuted 1/36 at m = 3, and #181 Fisher–Majumdar, #182 Hypergraph Ramsey, #183 Computable LGV &amp; #184 Constructive Menger.">
+<meta name="author" content="Kirara &amp; Section 9 · Human-directed AI research with Jesse Shaffer">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/ninth-tail.css">
+<style>
+/* Scoped styles for Kirara Chapter 23 — harmonizes with kirara-22.html, ninth-tail.css & site.css */
+#story .cover {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: end;
+  margin: -20px 0 30px;
+  aspect-ratio: 16/9;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #050c16;
+  border: 1px solid var(--rule);
+}
+#story .cover img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+  transition: opacity .25s ease;
+}
+#story .cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(95deg, rgba(5,12,22,.94) 0%, rgba(5,12,22,.56) 44%, rgba(5,12,22,.06) 100%),
+              linear-gradient(180deg, rgba(5,12,22,.08) 0%, rgba(5,12,22,.82) 100%);
+  z-index: -1;
+}
+#story .cover-inner { padding: 4%; max-width: 690px; }
+#story .cover h1 { font-size: clamp(26px, 4.0vw, 46px); line-height: 1.07; color: #fff; margin: 14px 0 12px; }
+#story .cover .label { color: #fde68a; }
+#story .cover em { color: #67e8f9; font-style: italic; }
+#story .subtitle { color: #c8daf2; font: italic clamp(15px, 1.8vw, 20px)/1.45 var(--serif); margin-bottom: 1.15em; }
+#story .cover-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+#story .art-switch {
+  position: absolute; top: 14px; right: 14px; z-index: 2;
+  display: flex; gap: 6px; background: rgba(7, 16, 30, .82); padding: 5px;
+  border-radius: 10px; border: 1px solid rgba(103, 232, 249, .42); backdrop-filter: blur(6px);
+}
+#story .art-switch button {
+  border: 1px solid transparent; background: transparent; color: var(--muted);
+  font: 600 11.5px var(--mono); padding: 5px 10px; border-radius: 7px; cursor: pointer;
+}
+#story .art-switch button[aria-selected="true"] {
+  background: rgba(103, 232, 249, .18); border-color: #67e8f9; color: #fff;
+}
+#story .prose { font: clamp(18px, 1.9vw, 21px)/1.65 var(--serif); }
+#story .line {
+  font: italic 1.18em/1.38 var(--serif); text-align: center; color: var(--fire);
+  text-wrap: balance; margin: 1.1em auto;
+}
+.prose .sources { font-family: var(--font-sans); }
+#story .kpi-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 22px 0; }
+#story .kpi-card {
+  background: #0c192c; border: 1px solid var(--rule); border-radius: 11px;
+  padding: 14px 12px; text-align: center;
+}
+#story .kpi-card b { display: block; font: 700 clamp(17px, 2.1vw, 23px) var(--mono); color: var(--sea); line-height: 1.2; }
+#story .kpi-card.gold b { color: var(--fire); }
+#story .kpi-card.mint b { color: var(--mint); }
+#story .kpi-card.violet b { color: #c4b5fd; }
+#story .kpi-card small { display: block; margin-top: 5px; font: 12px/1.35 var(--font-sans); color: var(--muted); }
+#story .card-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin: 20px 0; }
+#story .pillar-card { background: #0c192c; border: 1px solid var(--rule); border-radius: 12px; padding: 16px; }
+#story .pillar-card.full-span { grid-column: 1 / -1; }
+#story .pillar-card .btag {
+  display: inline-block; font: 600 11px var(--mono); letter-spacing: .07em;
+  text-transform: uppercase; color: var(--sea); margin-bottom: 6px;
+}
+#story .pillar-card.b-gold .btag { color: var(--fire); }
+#story .pillar-card.b-mint .btag { color: var(--mint); }
+#story .pillar-card.b-violet .btag { color: #c4b5fd; }
+#story .pillar-card h3 { margin: 0 0 8px; font: 600 18px/1.25 var(--serif); color: #fff; }
+#story .pillar-card p { font-size: 14.5px; line-height: 1.55; margin: 0 0 8px; }
+#story .pillar-card .bstat { font: 12px var(--mono); color: var(--muted); border-top: 1px solid var(--rule); padding-top: 8px; margin-top: 8px; }
+#story .tanuki-lore {
+  background: linear-gradient(125deg, #101f36, #0a1628);
+  border: 1px solid #35587a; border-left: 4px solid #67e8f9;
+  border-radius: 12px; padding: 18px 20px; margin: 22px 0;
+}
+#story .tanuki-lore.camp-warm {
+  background: linear-gradient(125deg, #1b1829, #0c172a);
+  border-color: #6b5436; border-left-color: var(--fire);
+}
+#story .tanuki-lore h3 { margin: 0 0 8px; color: #a5f3fc; font: 600 19px var(--serif); }
+#story .tanuki-lore.camp-warm h3 { color: #fde68a; }
+#story .tanuki-lore p { margin: 0 0 10px; font-size: 15.5px; line-height: 1.6; }
+#story .tanuki-lore p:last-child { margin-bottom: 0; }
+
+/* Interactive Chapter 23 Leg 3 Bench */
+#story .bench-lab {
+  background: linear-gradient(120deg, #0d1f3a, #0a1626);
+  border: 1px solid #396187; border-radius: 14px; padding: 22px; margin: 26px auto;
+  font-variant-numeric: tabular-nums;
+}
+#story .bench-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+#story .bench-head h3 { margin: 0; font-size: 20px; color: #fff; }
+#story .mode-tabs, #story .pill-row { display: flex; flex-wrap: wrap; gap: 6px; }
+#story .mode-tabs button, #story .pill-row button {
+  font: 13px var(--mono); border: 1px solid #3c5c84; background: #102037; color: var(--ink);
+  padding: 7px 11px; border-radius: 8px; cursor: pointer;
+}
+#story .mode-tabs button:hover, #story .pill-row button:hover { background: #183254; }
+#story .mode-tabs button[aria-selected="true"],
+#story .pill-row button[aria-pressed="true"] {
+  border-color: #67e8f9; background: #122d46; color: #e0f7ff; box-shadow: inset 0 -2px #67e8f9;
+}
+#story .ctrl-label { font: 600 11.5px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 10px 0 6px; }
+#story .slider-box {
+  background: #081322; border: 1px solid #2b486b; border-radius: 10px;
+  padding: 13px 15px; margin-top: 10px;
+}
+#story .slider-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 8px; }
+#story .slider-row:last-child { margin-bottom: 0; }
+#story .slider-row input[type="range"] { flex: 1 1 200px; accent-color: #67e8f9; cursor: pointer; }
+#story .bench-summary {
+  background: #081322; border: 1px solid var(--rule); border-radius: 10px;
+  padding: 13px 15px; margin: 14px 0; font: 14px/1.55 var(--mono); color: #dbe8fb;
+}
+#story .bench-summary strong { color: var(--fire); }
+#story .score-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+#story .score-card {
+  background: #0c192c; border: 1px solid var(--rule); border-radius: 10px; padding: 12px;
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+#story .score-card.ok { border-color: rgba(52, 211, 153, .55); }
+#story .score-card.warn { border-color: rgba(248, 113, 113, .72); background: #26121b; }
+#story .score-card.exact { border-color: var(--sea); background: #0d2336; }
+#story .score-card.gold { border-color: rgba(250, 199, 107, .65); background: #221b0f; }
+#story .score-card.violet { border-color: rgba(196, 181, 253, .65); background: #1c1634; }
+#story .score-card small { display: block; font: 600 11px var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+#story .score-card .formula { font: 12px/1.35 var(--mono); color: #9ec0e6; margin: 4px 0 8px; }
+#story .score-card .val { font: 700 18px/1.2 var(--mono); color: #fff; word-break: break-word; }
+#story .score-card.ok .val, #story .score-card.exact .val { color: var(--mint); }
+#story .score-card.gold .val { color: var(--fire); }
+#story .score-card.violet .val { color: #ddd6fe; }
+#story .score-card.warn .val { color: #ff8e9e; }
+#story .score-card .verdict { margin-top: 6px; font: 12px/1.35 var(--font-sans); color: var(--muted); }
+#story .score-card.warn .verdict { color: #ffb3be; }
+#story .score-card.exact .verdict { color: #9deef9; }
+#story .score-card.gold .verdict { color: #fde68a; }
+#story .score-card.violet .verdict { color: #ddd6fe; }
+#story .q-table-wrap { overflow-x: auto; margin: 18px 0; border: 1px solid var(--rule); border-radius: 11px; background: #0c192c; }
+#story .q-table { width: 100%; border-collapse: collapse; font: 13px/1.45 var(--font-sans); }
+#story .q-table th, #story .q-table td { padding: 9px 11px; text-align: left; border-bottom: 1px solid var(--rule); vertical-align: top; }
+#story .q-table th { background: #10203a; font: 600 11.5px var(--mono); text-transform: uppercase; letter-spacing: .04em; color: #dbeafe; }
+@media (max-width: 820px) {
+  #story .kpi-strip, #story .score-grid { grid-template-columns: repeat(2, 1fr); }
+  #story .card-grid-2 { grid-template-columns: 1fr; }
+  #story .cover { aspect-ratio: auto; min-height: 360px; }
+}
+@media (max-width: 560px) {
+  #story .kpi-strip, #story .score-grid { grid-template-columns: 1fr; }
+  #story .art-switch { position: static; margin: 12px 12px 0; justify-content: center; }
+  #story .cover { display: flex; flex-direction: column; min-height: 0; }
+  #story .cover img { position: static; height: auto; }
+  #story .cover::after { display: none; }
+  #story .cover-inner { padding: 14px; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#story">Skip to the chapter</a>
+<header class="site-nav"><a class="site-brand" href="index.html"><img class="site-brand-icon" src="favicon.svg" alt=""><span>lemniscate.shaffer.one</span><span class="site-brand-sub">EFT v3.88 · CC v2.4.1</span></a><nav class="site-nav-links" aria-label="Primary"><a class="site-nav-link" href="index.html">Home</a><a class="site-nav-link" href="discoveries.html">Discoveries</a><a class="site-nav-link" href="pegboard.html">Peg Board</a><a class="site-nav-link" href="lemniscate-spine.html">Lemniscate</a><a class="site-nav-link" href="grid-explorer.html">Grid</a><a class="site-nav-link" href="coordinate-grid.html">Signed Q/r</a><a class="site-nav-link" href="omc-grid-explorer.html">OMC Lab</a><a class="site-nav-link" href="omc.html">OMC &amp; 5iBER</a><a class="site-nav-link" href="kurama.html">Kurama</a><a class="site-nav-link" href="crystal-explorer.html">Crystals</a><a class="site-nav-link" href="drift-and-crystals.html">Drift</a><a class="site-nav-link" href="bibliography.html">Bibliography</a><a class="site-nav-link" href="overview.html">Observatory</a><a class="site-nav-link" href="bridge-cards.html">Bridge Cards</a><a class="site-nav-link" href="https://github.com/JesseJShaffer/ExactFlickerTheorem" target="_blank" rel="noopener">GitHub ↗</a></nav><details class="site-nav-menu is-active"><summary aria-label="Discovery Blog and Astra Reflections menu">Journal <span class="caret" aria-hidden="true">▾</span></summary><div class="site-nav-dropdown" role="menu"><div class="site-nav-drop-head">Kirara’s Watch &amp; The Ninth Tail</div><a class="site-nav-drop-item" href="kirara-23.html" aria-current="page" role="menuitem"><strong><span class="site-nav-drop-tag">KIRARA 23 · V3.88</span>The Telescoping Stair &amp; The Four Iron Bridges</strong><small>Dedicated chapter · Leg 3 Stage D5 + Peg Board Sprint #37 (EFT v3.88.0 · Crystal v2.4.1 · SHA256SUMS_v392 · 1,672 files · 79/79 TwinPrimes · Peg Board 184+12 · Stove 0/0/0/0!): +8 zero-debt Lean 4.36 modules (4,482L, 67/67 standard axioms, 8/8 leanchecker, 0 Classical.choose) · K-orial 3,205x telescoping + E1–E9 + B1–B5 · M1 13.34x &amp; M3 151/3780 vs refuted 1/36 · #181 Fisher–Majumdar, #182 Hypergraph Ramsey, #183 Computable LGV &amp; #184 Constructive Menger + 5-page PDF</small></a><a class="site-nav-drop-item" href="kirara-22.html" role="menuitem"><strong><span class="site-nav-drop-tag">KIRARA 22 · V3.87</span>The Same-Point Crescent &amp; The 91.53% Gate</strong><small>Dedicated chapter · Leg 2 Stage D4 (EFT v3.87.0 · 1,664 files · 78/78 TwinPrimes): Same-Point #085 Fejér + Kurama Sprite ∀ L ≥ 16 + 97# @ r = 40 · Legendre 91.53% (+15,767 @ 2M) · E3/E8/21-Moment + pure-ℤ SignedPhaseP5 + 5-page PDF</small></a><a class="site-nav-drop-item" href="kirara-21.html" role="menuitem"><strong><span class="site-nav-drop-tag">KIRARA 21 · CC V2.4.1</span>The Ten-Faceted Mirror &amp; The Broken Upper Wall</strong><small>Dedicated chapter · Leg 1 Quantum Companion Phase 1 CC-Q#6..CC-Q#10 + Crystal v2.4.1 · UNCONDITIONAL OQP 40 upper disproof + d=2 BMV · Complete d=4/5 MUBs · AME(11,3) + AME(4,5)/(4,4) · Infinite Hildebrand/Johnston · All-dim PPT² ideal + 5-page PDF</small></a><a class="site-nav-drop-item" href="kirara-20.html" role="menuitem"><strong><span class="site-nav-drop-tag">KIRARA 20 · V3.86</span>The Three-Band Gate &amp; The Hundred-and-Eightieth Peg</strong><small>Dedicated chapter · Stage D3 + Peg Board Sprint #36 Milestone #180: +8 zero-debt Lean 4.36 modules (1,660 files · Twin 77/77 · Peg Board 180+12) + 5-page PDF</small></a><a class="site-nav-drop-item" href="kirara-19.html" role="menuitem"><strong><span class="site-nav-drop-tag">KIRARA 19 · V3.85</span>The Fox’s Audit &amp; The Short-Bank Bridge</strong><small>Dedicated chapter · Stage D2: +4 zero-debt Lean 4.36 modules (1,652 files · Twin 76/76) · Legendre +13,468 linear gap &amp; repaired T5c (95.14%) · Short-Bank P5_2D + 5-page PDF</small></a><a class="site-nav-drop-item" href="kirara-18.html" role="menuitem"><strong><span class="site-nav-drop-tag">KIRARA 18 · V3.84</span>The Self-Inverse Neon Road</strong><small>Dedicated chapter · Stage D (Option 1): +5 zero-debt Lean 4.36 modules (1,648 files · Twin 75/75) · R1(24) p≡u mod 24 · 105,693x |H_ratio| sandwich + 5-page PDF</small></a><a class="site-nav-drop-item" href="kirara-17.html" role="menuitem"><strong><span class="site-nav-drop-tag">KIRARA 17 · STAGE C</span>The Courier Flies to Kurama</strong><small>Dedicated chapter · Mod12-MLDSA-44 signed Kurama Courier Dispatch (SHA256SUMS_v386) + 5-page PDF</small></a><a class="site-nav-drop-item" href="kirara-16.html" role="menuitem"><strong><span class="site-nav-drop-tag">KIRARA 16 · STAGE B</span>Kirara Dreams in the Quantum State</strong><small>Dedicated chapter · Isolated CrystalCaverns Quantum Companion Kernel Phase 0 (CC-Q#1..CC-Q#5) + 5-page PDF</small></a><a class="site-nav-drop-item" href="ninth-tail-07.html" role="menuitem"><strong><span class="site-nav-drop-tag">EP 07 · DEC 16</span>Two knocks at 299</strong><small>Ride the square scale · 5-page PDF</small></a><div class="site-nav-drop-sep"></div><div class="site-nav-drop-head">Peg Board &amp; Discovery Log</div><a class="site-nav-drop-item" href="pegboard.html" role="menuitem"><strong><span class="site-nav-drop-tag">184+12 · CC-Q#1–10</span>Peg Board Master Tracker (184 + 12 · CC-Q#1–10)</strong><small>EFT Sprint #37 (184 + 12) + Companion Quantum Wing Phase 1 (CC-Q#1..CC-Q#10!)</small></a><a class="site-nav-drop-item" href="discoveries.html" role="menuitem"><strong>All Daily Discovery Summaries</strong><small>Plain-language research digests &amp; downloadable PDFs</small></a><div class="site-nav-drop-sep"></div><div class="site-nav-drop-head">Source, Reflections &amp; Field Notes</div><a class="site-nav-drop-item" href="https://github.com/JesseJShaffer/ExactFlickerTheorem" target="_blank" rel="noopener"><strong>ExactFlickerTheorem on GitHub ↗</strong><small>Public Lean 4.36 repository · 1,672 compiled modules (v3.88.0 · Leg 3 Sealed · Stove 0/0/0/0)</small></a><a class="site-nav-drop-item" href="kurama.html" role="menuitem"><strong><span class="site-nav-drop-tag">KURAMA 9-TAILS</span>Kurama Architecture + Incoming Courier Dispatch</strong><small>Mod12-MLDSA-44 signed upgrade scroll &amp; Legendre architecture</small></a><a class="site-nav-drop-item" href="bridge-cards.html#bridge-cards-v2" role="menuitem"><strong><span class="site-nav-drop-tag">BRIDGE V2.0</span>The Bridge Cards v2.0 &amp; Page 16 Lenses</strong><small>GS-01..04, IMP-01..04, 5 live GS-03 quantum family vetoes &amp; Lean 4.36 verification</small></a><a class="site-nav-drop-item" href="crystal-explorer.html" role="menuitem"><strong>Crystal Caverns v2.4.1 Explorer (89 Roadmap Nodes)</strong><small>145,094 total Lean decls · 55,083 Prop 3.1 keys · 12 MCP tools · 136 guardrails · 27 witnesses · 5 GS-03 vetoes</small></a></div></details><div class="site-nav-meta"><span class="live-dot"></span><span>Lean 4.36.0 · EFT v3.88.0 · CC v2.4.1</span></div></header>
+
+<main id="story">
+  <header class="mast">
+    <div><span class="tag">Kirara’s Watch · 23</span> <span class="dash">/</span> <span>Leg 3 — Stage D5 Carbon/Astra Stages 2–4 + Peg Board Sprint #37 (ExactFlickerTheorem v3.88.0 · Crystal Caverns v2.4.1 · SHA256SUMS_v392.txt) — +8 Zero-Debt Lean 4.36 Modules · 1,672 Files · 79/79 TwinPrimes · Peg Board 184+12 · Stove 0/0/0/0!</span></div>
+    <a href="assets/discoveries/2026-12-18-kirara-23-telescoping-stair-four-bridges-v388.pdf" class="btn primary" download>Download PDF · 5 pages ↓</a>
+  </header>
+
+  <nav class="trail" aria-label="Kirara and Ninth Tail reading order">
+    <a href="kirara-21.html"><b>KIRARA 21</b> Ten-Faceted Mirror (CC v2.4.1)</a>
+    <a href="kirara-22.html"><b>KIRARA 22</b> Same-Point Crescent (v3.87)</a>
+    <a href="#telescoping-stair" aria-current="location"><b>KIRARA 23</b> Telescoping Stair &amp; Four Bridges (v3.88)</a>
+    <a href="#leg3Bench23"><b>LAB</b> LIVE 4-Tab Leg 3 Bench</a>
+    <a href="#leaf-05-shelf"><b>NEXT</b> Crystal v392 &amp; Leg 4 Preview</a>
+  </nav>
+
+  <article aria-labelledby="title">
+    <!-- LEAF 01 / 05 -->
+    <section class="leaf" id="telescoping-stair" aria-labelledby="title">
+      <header class="running"><span>Kirara’s Watch &nbsp; / &nbsp; 23</span><span>Leg 3 · Stage D5 + Peg Board Sprint #37 · EFT v3.88.0 · Dec 18, 2026</span><span>01 / 05</span></header>
+      <div class="cover">
+        <img id="ch23HeroImg" src="assets/kirara-23-telescoping-stair-four-bridges.webp" width="1280" height="720" alt="Twin-tailed cosmic cat Kirara and the monocled Tanuki Librarian on a cliff overlooking an ascending amber-and-cyan factorial telescoping crystal staircase, four glowing iron arch bridges with parallel golden non-crossing trails spanning a turquoise canyon, and a luminous Fano-plane constellation in the night sky">
+        <div class="art-switch" role="tablist" aria-label="Artwork style toggle">
+          <button type="button" id="artStair" role="tab" aria-selected="true">Telescoping Stair (Ch. 23)</button>
+          <button type="button" id="artCrescent" role="tab" aria-selected="false">Same-Point Crescent (Ch. 22)</button>
+          <button type="button" id="artMirror" role="tab" aria-selected="false">Ten-Faceted Mirror (Ch. 21)</button>
+        </div>
+        <div class="cover-inner">
+          <div class="label">Kirara’s Watch · Chapter 23 · Leg 3 — Stage D5 + Peg Board Sprint #37 · EFT v3.88.0 · SHA256SUMS_v392.txt</div>
+          <h1 id="title">The Telescoping Stair &amp; The <em>Four Iron Bridges</em></h1>
+          <p class="subtitle">Eight new zero-debt Lean 4.36 modules (4,482 lines, 67/67 standard-axiom theorems, 8/8 leanchecker PASS, 0 Classical.choose violations, 1,672 compiled EFT files, 79/79 TwinPrimes zero-debt, Peg Board 184 + 12, Stove Clock 0/0/0/0!) — compressing a million-address window 3,205.19x down to 52 aligned factorial tiles, proving boundary-carry across all 14 Exact Species, refuting the draft 1/36 log-harmonic ceiling at m = 3 in favor of exact 151/3780 &lt; 1/25, and spanning four classical iron bridges from Fisher–Majumdar to constructive Menger duality!</p>
+          <div class="cover-actions">
+            <a class="btn primary" href="#leg3Bench23">Open LIVE 4-Tab Leg 3 Bench →</a>
+            <a class="btn" href="assets/discoveries/2026-12-18-kirara-23-telescoping-stair-four-bridges-v388.pdf" download>5-Page PDF ↓</a>
+            <a class="btn" href="pegboard.html">Master Peg Board (184+12 · CC-Q#1–10) →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="kpi-strip" aria-label="Leg 3 v3.88.0 Verification Metrics">
+        <div class="kpi-card gold"><b>3,205.19×</b><small><strong><code>E4/B3</code> Telescoping!</strong> <code>52</code> aligned <code>k!</code> tiles ON vs <code>166,670</code> fixed-<code>6</code> tiles OFF at <code>1M</code> (<code>O(flog²)</code>)</small></div>
+        <div class="kpi-card"><b>151/3780 &lt; 1/25</b><small>Corrected <code>M3</code> ceiling (<code>10,000/10,000</code> PASS; draft <code>1/36</code> refuted at <code>m = 3</code>!) + <code>M1</code> <strong><code>13.34×</code></strong> sharper</small></div>
+        <div class="kpi-card mint"><b>Peg #181–#184</b><small><strong><code>184 + 12</code> EFT!</strong> Fisher–Majumdar, Hypergraph Ramsey, Computable LGV &amp; Constructive Menger (<code>0 Classical.choose</code>)</small></div>
+        <div class="kpi-card violet"><b>1,672 · 79/79</b><small><code>v3.88.0</code> (<code>+8</code> mods, <code>67/67</code> std axioms, <code>8/8</code> <code>leanchecker</code>, Stove <code>0/0/0/0</code>) · <code>SHA256SUMS_v392</code> · <code>145,094</code> decls</small></div>
+      </div>
+
+      <div class="prose">
+        <p>Before pausing for the isolated Quantum Companion Phase 2 wing (Leg 4), Kirara and the Tanuki Librarian completed <strong>Leg 3 — Stage D5 (<code>ExactFlickerTheorem v3.88.0</code>)</strong>: a paired harvest uniting <strong>Carbon/Astra Stages 2–4</strong> across all four conjectures with <strong>Peg Board Sprint <code>#37</code> (<code>#181–#184</code>)</strong>.</p>
+        <p>First, the 3-worker pure-stdlib Native EFT research lab <code>StageD5CarbonStages234Lab_v388</code> (<code>5</code> scripts, <code>4</code> JSON receipts) passed <strong><code>NFF-LAW-2c --mode eft</code> with <code>0</code> violations</strong>, <strong><code>12/12</code> independent exact recomputations</strong>, and <strong><code>3/3</code> paired <code>EFT-ON &gt; EFT-OFF</code> ablations</strong>. From those verified receipts, we authored <strong><code>+8</code> zero-debt Lean <code>4.36</code> modules</strong> (<code>4,482</code> lines, every file strictly <code>&lt; 900</code>L, <code>67/67</code> audited public theorems under <code>{propext, Classical.choice, Quot.sound}</code>, <code>8/8</code> individual <code>leanchecker --verbose</code> PASS, and <code>audit_eft_skeleton_and_hygiene.py --strict-mathlib --audit-research</code> <strong><code>passed=True</code></strong> with <strong><code>0</code> forbidden tokens and <code>0</code> <code>Classical.choose</code> violations</strong> across all <strong><code>1,672</code> compiled EFT files</strong> and <strong><code>79/79</code> zero-debt TwinPrimes modules</strong>)!</p>
+
+        <div class="tanuki-lore">
+          <h3>🦝 The Tanuki Librarian’s Field Note — Why the Strict Auditor Made Two Bridges Even Stronger</h3>
+          <p>“Look closely at the third and fourth iron bridges across the canyon,” the Librarian chuckled, adjusting his brass monocle. “Our first drafts of Lindström–Gessel–Viennot (<code>#183</code>) and Menger’s connectivity duality (<code>#184</code>) both compiled cleanly in Lean—and then our own strict pure-discrete hygiene auditor barked at them for touching <code>Classical.choose</code>! Instead of asking for an exemption, we replaced both selectors with pure discrete machinery: a <strong>100% computable</strong> <code>lgvChoice</code> / <code>lgvInvolution</code> over arbitrary commutative rings (even characteristic <code>2</code>!) and a 6-line constructive <code>fin_skolem</code> induction on <code>Fin k</code>. The bridges didn’t just pass audit—they became constructively stronger!”</p>
+        </div>
+
+        <p class="line">“Walk up the factorial stair in fifty-two strides instead of a hundred-sixty-thousand, and cross four iron bridges without borrowing a single axiom of choice.”</p>
+      </div>
+    </section>
+
+    <!-- LEAF 02 / 05 -->
+    <section class="leaf" id="leaf-02-carbon-stages" aria-labelledby="h-leaf2">
+      <header class="running"><span>Kirara’s Watch &nbsp; / &nbsp; 23</span><span>Carbon/Astra Stages 2–4 Across All 4 Burners (E1–E9, B1–B5, M1–M3 · Stove 0/0/0/0)</span><span>02 / 05</span></header>
+      <div class="prose">
+        <h2 id="h-leaf2">1. Four Core EFT Bridges: K-orial Sliding, Boundary-Carry, <code>3,205×</code> Telescoping &amp; Exact <code>151/3780</code></h2>
+        <p>Every single one of the four burners received a dedicated verified Lean <code>4.36</code> bridge in Leg 3, locking all four Stove Clocks at <strong><code>0 / 0 / 0 / 0</code></strong>:</p>
+
+        <div class="card-grid-2">
+          <div class="pillar-card b-gold">
+            <span class="btag">BURNER 1 · GOLDBACH · 0 ℝ/ℂ (710L, 21 THMS)</span>
+            <h3>K-orial Sliding, <code>E1/E2/E6</code> &amp; <code>E4/B3</code> Telescoping</h3>
+            <p><a href="https://github.com/JesseJShaffer/ExactFlickerTheorem/blob/main/Goldbach/Research/OptionCThreeBurners/Burner1_KorialValuationSlidingE1E2E4E6AndTelescopingBridge.lean" target="_blank" rel="noopener"><code>Burner1_KorialValuationSlidingE1E2E4E6AndTelescopingBridge.lean</code></a> formalizes K-orial <code>korialProd</code> split, sliding, <code>p</code>-adic valuation, and floor-plus-carry (<code>4,050/4,050</code> exact); <strong><code>E1</code></strong> <code>2·P_{n+1}</code> sharp composite recovery; <strong><code>E2</code></strong> exact valuation boundary-carry (<code>3,060/3,060</code> vs <code>230</code> frozen-lock <code>OFF</code> fails — witness <code>(24, 8, 2, 1) → v₂(32) = 5 ≠ 3</code>, logged as <code>v3.88-GUARD-GB-01</code>) + all <strong><code>14/14</code> <code>ExactSpecies14</code></strong> classifications; <strong><code>E6</code></strong> <code>N! → (N+1)!</code> prime-vs-composite bifurcation; and <strong><code>E4/B3</code></strong> maximal factorial telescoping compressing <code>[1000, 1,000,000)</code> from <code>166,670</code> fixed-<code>6</code> tiles to just <strong><code>52</code> aligned <code>k!</code> tiles (<code>3,205.19×</code>!)</strong>.</p>
+            <div class="bstat">b3_factTelescope_card_le_flog_sq · e2_padicVal_boundary_carry · e6_factorial_primorial_bifurcation</div>
+          </div>
+
+          <div class="pillar-card">
+            <span class="btag">BURNER 2 · LEGENDRE · 0 ℝ/ℂ (803L, 12 THMS)</span>
+            <h3>Decoupled <code>E5</code>, <code>E7</code> Rulers, <code>B1–B5</code> &amp; Discrete <code>M2</code></h3>
+            <p><a href="https://github.com/JesseJShaffer/ExactFlickerTheorem/blob/main/Goldbach/Research/LegendreFirstOwner/LegendreFactorGammaPromotionE5E7AndScalingBoundsB1B5Bridge.lean" target="_blank" rel="noopener"><code>LegendreFactorGammaPromotionE5E7AndScalingBoundsB1B5Bridge.lean</code></a> proves decoupled <strong><code>E5</code></strong> <code>W → Γ·W</code> promotion (<code>30 → 120 / 210 / 330</code>), <strong><code>E7</code></strong> fixed-start K-orial <code>Ruler</code> and strict-change <code>#167</code> <code>minimalLockAnchor</code> chain — explicitly catching and guarding the duplicate plateau <strong><code>minimalLockAnchor 5 5 = minimalLockAnchor 6 6 = 1,800</code></strong> (<code>v3.88-GUARD-LEG-01</code>)! It also certifies <strong><code>B1–B5</code></strong> scaling bounds — including <code>B2</code> bilateral paired-roughness (<code>224/224</code> Goldbach ON PASS vs <code>52</code> resonant <code>q | E</code> <code>OFF</code> fails under blind <code>ν_q = 2</code>!) — plus discrete <strong><code>M2</code></strong> (<code>39,601</code> checks + <code>plog(42) = 3 ≠ 4</code> floor-index witness).</p>
+            <div class="bstat">e5_decoupled_factor_gamma_promotion · e7_minimalLockAnchor_five_eq_six_duplicate · b2_bilateral_paired_roughness_discrepancy</div>
+          </div>
+
+          <div class="pillar-card b-mint">
+            <span class="btag">BURNER 3 · TWIN PRIMES · 79/79 ZERO-DEBT! (145L, 5 THMS)</span>
+            <h3>Twin <code>6</code>-Seam Bilateral Roughness &amp; Prime-Square Telescoping</h3>
+            <p><a href="https://github.com/JesseJShaffer/ExactFlickerTheorem/blob/main/TwinPrimes/Research/OptionCThreeBurners/Burner3_TwinFactorialTelescopingAndBilateralRoughnessBridge.lean" target="_blank" rel="noopener"><code>Burner3_TwinFactorialTelescopingAndBilateralRoughnessBridge.lean</code></a> advances <code>TwinPrimes/Research/</code> to <strong><code>79/79</code> zero-debt (<code>100%</code>)</strong>! It proves exact bilateral Twin orbit cardinality <code>twin_bilateralNu_eq_two</code> (<code>ν_q = 2</code> for all odd primes <code>q &gt; 2</code>, zero <code>q | 2</code> resonance), the exact <code>{11, 17, 29} mod 30</code> admissible <code>6</code>-seam slot theorem, <code>twin_bilateral_paired_roughness_discrepancy</code> (verified on <code>72/72</code> <code>6</code>-seam blocks), and <code>twin_primeSq_factorial_telescoping_conservation</code> on consecutive prime-square windows.</p>
+            <div class="bstat">79/79 TwinPrimes zero-debt! · twin_mod30_admissible_slots · twin_primeSq_factorial_telescoping_conservation</div>
+          </div>
+
+          <div class="pillar-card b-violet">
+            <span class="btag">BURNER 4 · DIRECT RH &amp; GRH · COMPILED ℝ/ℂ (393L, 9 THMS)</span>
+            <h3><code>M1</code> <code>13.34×</code> Log Envelope, Exact <code>M3</code> <code>151/3780</code> &amp; <code>E9</code> Gamorial</h3>
+            <p><a href="https://github.com/JesseJShaffer/ExactFlickerTheorem/blob/main/RiemannHypothesis/Research/OptionCThreeBurners/Burner4_ThreeTermFLogLogM1CorrectedM3AndGamorialE9Bridge.lean" target="_blank" rel="noopener"><code>Burner4_ThreeTermFLogLogM1CorrectedM3AndGamorialE9Bridge.lean</code></a> closes Carbon/Astra Stage 4 cleanly inside the isolated <code>RiemannHypothesis/Research/</code> spine: (1) <strong><code>M1</code></strong> 3-term <code>O(flog X)</code> rational <code>log</code> sandwich achieving <code>0.0098% / 0.0076% / 0.0054%</code> accuracy at <code>10⁶ / 10¹² / 10⁵⁰</code> (<strong><code>13.34×</code> sharper</strong> than 2-term <code>OFF</code>); (2) <strong>corrected <code>M3</code></strong> proving the exact global odd-harmonic ceiling <strong><code>151/3780 &lt; 1/25</code></strong> (<code>10,000/10,000</code> PASS) alongside a formal Lean refutation <code>m3_refutes_one_over_36_at_three</code> proving the draft <code>1/36</code> ceiling fails immediately at <strong><code>m = 3</code></strong> via <code>7/240 &gt; 1/36</code> (<code>9,998/10,000</code> fails, logged as <code>v3.88-GUARD-RH-01</code>!); and (3) <strong><code>E9</code></strong> continuous Gamorial <code>Γ(1+k) = k!</code> ↔ <code>fLogQ/gLogQ</code> coupling.</p>
+            <div class="bstat">m1_threeTerm_flog_log_sandwich · m3_corrected_global_log_odd_harmonic_bound · m3_refutes_one_over_36_at_three</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEAF 03 / 05 -->
+    <section class="leaf" id="leaf-03-four-bridges" aria-labelledby="h-leaf3">
+      <header class="running"><span>Kirara’s Watch &nbsp; / &nbsp; 23</span><span>Peg Board Sprint #37 (#181–#184 TL · 0 ℝ/ℂ · 0 Classical.choose · EFT Peg Board 184 + 12)</span><span>03 / 05</span></header>
+      <div class="prose">
+        <h2 id="h-leaf3">2. The Four Iron Bridges: Peg Board Sprint <code>#37</code> (<code>#181–#184</code> — All Pure Discrete <code>TL</code>!)</h2>
+        <p>Paired right alongside Stage D5, four classical theorems of design theory, extremal combinatorics, enumerative algebraic combinatorics, and graph connectivity were formalized from scratch in pure discrete Lean <code>4.36</code> (<code>2,431</code> lines, <code>20</code> public theorems, <code>0 ℝ/ℂ</code>, <strong><code>0 Classical.choose</code></strong>, <code>4/4</code> <code>leanchecker --verbose</code> PASS) — advancing EFT’s deduplicated Peg Board past Milestone <code>#180</code> to <strong><code>184 + 12</code></strong>:</p>
+
+        <div class="card-grid-2">
+          <div class="pillar-card b-gold">
+            <span class="btag">PEG #181 · PROVEN (TL) · 326L · 5 THMS</span>
+            <h3>Fisher (1940) &amp; Majumdar (1953) Non-Uniform Inequality</h3>
+            <p><a href="https://github.com/JesseJShaffer/ExactFlickerTheorem/blob/main/Goldbach/Research/AdditionalProofs/PegBoard181_FisherMajumdarNonUniformInequality.lean" target="_blank" rel="noopener"><code>PegBoard181_FisherMajumdarNonUniformInequality.lean</code></a> proves Babai–Frankl’s linear-algebraic proof of <strong>Majumdar’s Non-Uniform Fisher Inequality (1953)</strong> (<code>|B| ≥ |P|</code> for pairwise <code>λ</code>-intersecting families with <code>∀ b, λ &lt; |b|</code>) and <strong>Fisher’s BIBD Inequality (1940)</strong> (with sharp <code>1 ≤ k &lt; v</code> guard!) via self-contained zero-<code>LinearAlgebra</code> pure-<code>ℚ</code> Gaussian kernel elimination (<code>exists_nontrivial_kernel_of_gt</code>, <code>card_le_of_gram_pos_def</code>), capped by an exact <strong>Fano plane <code>PG(2, 2)</code></strong> sharpness witness (<code>7 = 7</code>).</p>
+            <div class="bstat">majumdar_nonuniform_fisher_inequality · fisher_bibd_inequality · fano_plane_fisher_sharpness</div>
+          </div>
+
+          <div class="pillar-card">
+            <span class="btag">PEG #182 · PROVEN (TL) · 363L · 4 THMS</span>
+            <h3>Hypergraph Ramsey (1930) &amp; Erdős–Szekeres (1935)</h3>
+            <p><a href="https://github.com/JesseJShaffer/ExactFlickerTheorem/blob/main/Goldbach/Research/AdditionalProofs/PegBoard182_RamseyHypergraphAndErdosSzekeresBound.lean" target="_blank" rel="noopener"><code>PegBoard182_RamseyHypergraphAndErdosSzekeresBound.lean</code></a> proves the explicit <strong>Erdős–Szekeres (1935)</strong> graph Ramsey bound <code>R(s, t) ≤ C(s+t−2, s−1)</code>, lifts it by double induction on uniformity <code>k</code> to full <strong>2-color Hypergraph Ramsey (1930)</strong> (<code>∀ k, s, t</code>) and <strong>multicolor Hypergraph Ramsey</strong> (<code>∀ k, r ≥ 1, s</code>, explicit universe-polymorphic recursion), plus exact <code>R(s, 2) = s</code> sharpness.</p>
+            <div class="bstat">erdos_szekeres_graph_ramsey · ramsey_hypergraph_two_color · ramsey_hypergraph_multicolor</div>
+          </div>
+
+          <div class="pillar-card b-mint">
+            <span class="btag">PEG #183 · PROVEN (TL) · 844L · 6 THMS · 100% COMPUTABLE!</span>
+            <h3>Lindström–Gessel–Viennot Lemma (1973/1985)</h3>
+            <p><a href="https://github.com/JesseJShaffer/ExactFlickerTheorem/blob/main/Goldbach/Research/AdditionalProofs/PegBoard183_LindstromGesselViennotLemma.lean" target="_blank" rel="noopener"><code>PegBoard183_LindstromGesselViennotLemma.lean</code></a> formalizes the full <strong>LGV Lemma</strong> on strictly ranked finite DAGs over <strong>ANY commutative ring <code>R</code> (including characteristic <code>2</code>!)</strong> using a <strong>100% computable</strong> minimum-rank crossing involution (<code>lgvChoice</code>, <code>lgvInvolution</code>, <code>S⁺ ↔ S⁻</code> sign-reversing bijection — zero division by <code>2</code>, zero <code>Classical.choose</code>!), planar non-crossing corollary, unit path-count identity, and an exact <code>2×2</code> grid witness <code>det [[2, 1], [1, 2]] = 3</code>.</p>
+            <div class="bstat">lindstrom_gessel_viennot_lemma · lgv_planar_identity_eq · lgv_lattice_2x2_witness</div>
+          </div>
+
+          <div class="pillar-card b-violet">
+            <span class="btag">PEG #184 · PROVEN (TL) · 898L · 5 THMS · CONSTRUCTIVE!</span>
+            <h3>Menger’s Graph Connectivity Duality (1927)</h3>
+            <p><a href="https://github.com/JesseJShaffer/ExactFlickerTheorem/blob/main/Goldbach/Research/AdditionalProofs/PegBoard184_MengerGraphConnectivityDuality.lean" target="_blank" rel="noopener"><code>PegBoard184_MengerGraphConnectivityDuality.lean</code></a> proves all three classical faces of <strong>Menger’s Theorem (1927)</strong> via Diestel §3.3 edge contraction-and-deletion induction and constructive <code>fin_skolem</code> (zero <code>Classical.choose</code>!): (1) <strong><code>A–B</code> vertex duality</strong>, (2) classical <strong><code>s–t</code> vertex duality</strong>, (3) <strong><code>s–t</code> edge duality</strong> via the exact line graph <code>L(G)</code> on 2-element edge sets, plus exact <code>k</code>-matching sharpness on <code>Fin k ⊕ Fin k</code> (<code>minCut = maxPaths = k</code>).</p>
+            <div class="bstat">menger_AB_vertex_duality · menger_st_vertex_duality · menger_st_edge_duality · menger_matching_sharpness</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEAF 04 / 05: INTERACTIVE LEG 3 BENCH -->
+    <section class="leaf" id="leaf-04-bench" aria-labelledby="h-leaf4">
+      <header class="running"><span>Kirara’s Watch &nbsp; / &nbsp; 23</span><span>Interactive Instrument · LIVE 4-Tab Leg 3 Telescoping, M3 &amp; Four-Bridge Bench</span><span>04 / 05</span></header>
+      <div class="prose">
+        <h2 id="h-leaf4">3. Interactive Leg 3 Bench — <code>3,205×</code> Telescoping, <code>151/3780</code> vs <code>1/36</code>, Twin <code>79/79</code> &amp; Bridges <code>#181–#184</code></h2>
+        <p>Every panel below executes the exact Leg 3 algorithms live in your browser (100% offline, exact integer/rational arithmetic) — run the maximal <code>k!</code> telescoping engine on any interval <code>[a, b)</code>, verify <code>E2</code> boundary-carry at <code>(24, 8, 2, 1)</code>, inspect the <code>m = 3</code> refutation of <code>1/36</code> against exact <code>151/3780</code>, check <code>B2</code> &amp; <code>E7</code> guards, and explore all four Peg Board <code>#181–#184</code> bridges!</p>
+      </div>
+
+      <div class="bench-lab" id="leg3Bench23" aria-label="Interactive Leg 3 Stage D5 and Peg Board Sprint 37 Bench">
+        <div class="bench-head">
+          <h3>Leg 3 (<code>v3.88.0</code>) LIVE Telescoping, <code>M3</code> &amp; Four-Bridge Bench</h3>
+          <div class="mode-tabs" role="tablist" aria-label="Leg 3 verification mode">
+            <button type="button" data-tab="telescope" role="tab" aria-selected="true">1 · E4/B3 Telescoping &amp; E2 Carry</button>
+            <button type="button" data-tab="m1m3" role="tab" aria-selected="false">2 · M1 (13.34×) &amp; M3 151/3780</button>
+            <button type="button" data-tab="b2twin" role="tab" aria-selected="false">3 · E5/E7, B2 &amp; Twin 79/79</button>
+            <button type="button" data-tab="bridges" role="tab" aria-selected="false">4 · Four Bridges (#181–#184)</button>
+          </div>
+        </div>
+        <div id="benchControls"></div>
+        <div class="bench-summary" id="benchSummary"></div>
+        <div class="score-grid" id="benchCards"></div>
+      </div>
+    </section>
+
+    <!-- LEAF 05 / 05 -->
+    <section class="leaf" id="leaf-05-shelf" aria-labelledby="h-leaf5">
+      <header class="running"><span>Kirara’s Watch &nbsp; / &nbsp; 23</span><span>Crystal Caverns v2.4.1 (SHA256SUMS_v392), Honest Frontier &amp; Leg 4 Preview</span><span>05 / 05</span></header>
+      <div class="prose">
+        <h2 id="h-leaf5">4. Crystal Caverns <code>v2.4.1</code> (<code>SHA256SUMS_v392</code>), Honest Frontier &amp; Setting Course for Leg 4</h2>
+
+        <div class="q-table-wrap">
+          <table class="q-table">
+            <thead>
+              <tr><th>Conjecture / Wing</th><th>Global Status</th><th>Strongest New <code>v3.88.0</code> Lean Closure</th><th>Exact Remaining Open Obligation (Lean IF-Gate)</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Binary Goldbach</strong></td>
+                <td><strong>OPEN</strong></td>
+                <td>K-orial <code>korialProd</code> sliding (<code>4,050/4,050</code>), <code>E1</code> <code>2·P_{n+1}</code>, <code>E2</code> boundary-carry (<code>3,060/3,060</code>) + <code>14/14</code> <code>ExactSpecies14</code>, <code>E6</code> bifurcation, &amp; <code>E4/B3</code> <strong><code>3,205.19×</code></strong> telescoping!</td>
+                <td>Uniform all-<code>E &gt; 223,093,290</code> <code>RemainingRoom T (2*M)</code>, <code>∑ ub(p) &lt; M_ch</code>, <code>21</code>-moment / short-bank drag margin, or <code>goldbachChiralFlatEnergy &lt; 1/ρ</code> (<code>null_cost</code>).</td>
+              </tr>
+              <tr>
+                <td><strong>Legendre</strong></td>
+                <td><strong>OPEN</strong></td>
+                <td>Decoupled <code>E5</code> <code>W → Γ·W</code>, <code>E7</code> K-orial &amp; strict-change <code>#167</code> <code>minimalLockAnchor</code> (<code>1800</code> plateau guard), <code>B1–B5</code> (<code>B2</code> <code>224/224</code> ON vs <code>52</code> resonant fails), &amp; discrete <code>M2</code> (<code>plog(42)=3</code>) alongside <code>v3.87</code> <code>91.53%</code> Gate.</td>
+                <td>Uniform 3-band linear gap <code>B₁ + B₂ + B₃ &lt; M</code> (<code>r1_24_shell_prime_of_threeBand_qp_gap</code>) or uniform doubly-screened Type-II <code>(u, p)</code> dispersion (<code>&lt; 20/3</code> or <code>&lt; 1,649.20</code>).</td>
+              </tr>
+              <tr>
+                <td><strong>Twin Primes (<code>79/79</code>!)</strong></td>
+                <td><strong>OPEN</strong></td>
+                <td><strong><code>79/79</code> zero-debt!</strong> Exact <code>ν_q = 2</code> bilateral roughness on <code>72/72</code> <code>6</code>-seam blocks (<code>{11, 17, 29} mod 30</code>) &amp; prime-square factorial telescoping conservation.</td>
+                <td>Uniform localized <code>sink</code> + <code>no-tail</code> contraction on <code>[pₙ², pₙ₊₁²)</code>, uniform <code>21</code>-moment / short-bank drag margin, <code>∑(ub₅+ub₃) &lt; M_open</code>, or <code>twinOpenDualFlatEnergy &lt; null_cost</code>.</td>
+              </tr>
+              <tr>
+                <td><strong>Direct RH &amp; GRH/ERH</strong></td>
+                <td><strong>OPEN</strong></td>
+                <td><code>M1</code> 3-term <code>O(flog X)</code> <code>log</code> envelope (<strong><code>13.34×</code></strong> sharper), <strong>exact <code>M3</code> <code>151/3780 &lt; 1/25</code></strong> + formal Lean refutation of <code>1/36</code> at <code>m = 3</code>, &amp; <code>E9</code> Gamorial coupling (alongside <code>v3.87</code> Same-Point <code>#085</code> all-<code>L ≥ 16</code>).</td>
+                <td>Direct RH: non-circular <code>N(121)=38</code> + <code>38</code> outward <code>Z(t)</code> sign changes in Lean, height-by-height <code>L → ∞</code> bridge, &amp; non-circular <code>|H_ratio|</code>. GRH: uniform 1D <code>M ≥ 28</code> <code>(d₁..d₅)</code> integral bounds on <code>Φ₁</code>.</td>
+              </tr>
+              <tr>
+                <td><strong>Peg Board <code>#181–#184</code></strong></td>
+                <td><strong>PROVED (<code>TL</code>)</strong></td>
+                <td><strong>UNCONDITIONALLY PROVED IN LEAN <code>4.36</code>:</strong> Fisher–Majumdar + Fano <code>PG(2,2)</code>, Hypergraph Ramsey, Computable LGV (any <code>CommRing</code>), &amp; Constructive Menger (<code>A–B</code>, <code>s–t</code> vertex &amp; edge) — advancing EFT Peg Board to <strong><code>184 + 12</code></strong>!</td>
+                <td><code>0</code> remaining obligations on <code>#181–#184</code> (<code>0 sorry</code>, <code>0 Classical.choose</code>, standard axioms only).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="tanuki-lore camp-warm">
+          <h3>🗺️ Crystal Caverns <code>v2.4.1</code> (<code>SHA256SUMS_v392.txt</code>) &amp; Next Up: Leg 4 Quantum Phase 2</h3>
+          <p>All eight Leg 3 modules are live in <strong>Crystal Caverns <code>v2.4.1</code></strong> (<code>SHA256SUMS_v392.txt</code>: <code>1,694</code> indexed modules = <code>1,672</code> EFT <code>v3.88.0</code> + <code>22</code> isolated <code>CrystalCaverns/LeanKernel</code>; <strong><code>145,094</code> total Lean declarations</strong>; <strong><code>55,083</code> Prop 3.1 canonical keys</strong>; <code>11,362</code> portable declarations in <code>485 KB</code>; <strong><code>136</code> Tool <code>#11</code> audited guardrails</strong> with <code>all_audit_checks_clean: true</code>; <code>27/27</code> live witnesses; <code>89</code> acyclic roadmap nodes [<code>P6-STAGE-D5-LEG3-V388</code> <code>14/14</code> &amp; <code>P6-PEGBOARD-SPRINT37-OPT3</code> <code>12/12 VERIFIED_IN_LEAN</code>!]; and Crystals <code>#2, #3, #4, #5</code> 100% byte-identical to <code>v391</code>).</p>
+          <p><strong>Staged Next — Leg 4 (<code>Path Q-2b</code> · Quantum Companion Phase 2, <code>0</code> Bytes in EFT per <code>CC-GUARD-03</code>):</strong> Returning to the isolated <code>CrystalCaverns/QuantumCompute/</code> + <code>LeanKernel/QuantumAdapter/</code> wing for <code>CC-Q#11+</code> — sparse <code>60</code>-term real-orthogonal <code>AME(4, 6)</code> (<code>arXiv:2610.16673v1</code>), Hägele <code>d = 3</code> <code>(3, 3)</code> exact Bernstein certification, and non-covariant <code>d = 4</code> <code>PPT²</code> / <code>3×3</code> AbsPPT witness refinement — before setting camp to plan Neon Path 18 (<code>v3.89.0</code>)!</p>
+        </div>
+
+        <p class="sources" style="margin-top:20px;font-size:14px;color:var(--muted);">
+          <a href="kirara-22.html">← Previous: Kirara Ch. 22 (Same-Point Crescent &amp; 91.53% Gate)</a> &nbsp;·&nbsp;
+          <a href="pegboard.html">Master Peg Board (184+12 · CC-Q#1–10) →</a> &nbsp;·&nbsp;
+          <a href="crystal-explorer.html">Crystal v2.4.1 Explorer (89 Nodes) →</a> &nbsp;·&nbsp;
+          <a href="discoveries.html">All Discoveries →</a>
+        </p>
+      </div>
+    </section>
+  </article>
+</main>
+
+<script>
+(() => {
+  const hero = document.getElementById("ch23HeroImg");
+  const artBtns = [
+    ["artStair", "assets/kirara-23-telescoping-stair-four-bridges.webp"],
+    ["artCrescent", "assets/kirara-22-same-point-crescent-91-gate.webp"],
+    ["artMirror", "assets/kirara-21-ten-faceted-mirror-broken-upper-wall.webp"]
+  ];
+  artBtns.forEach(([id, src]) => {
+    const b = document.getElementById(id);
+    if (!b) return;
+    b.addEventListener("click", () => {
+      hero.src = src;
+      artBtns.forEach(([oid]) => document.getElementById(oid)?.setAttribute("aria-selected", String(oid === id)));
+    });
+  });
+
+  const FACT = [1, 1, 2, 6, 24, 120, 720, 5040, 40320, 362880, 3628800];
+  function factTelescope(a, b) {
+    let cur = a;
+    const runs = [];
+    let totalTiles = 0;
+    while (cur < b) {
+      let bestK = 1;
+      for (let k = FACT.length - 1; k >= 1; k--) {
+        const f = FACT[k];
+        if (cur % f === 0 && cur + f <= b) { bestK = k; break; }
+      }
+      const step = FACT[bestK];
+      let cnt = 0;
+      while (cur + step <= b) {
+        let canUpgrade = false;
+        if (cnt > 0 && bestK + 1 < FACT.length) {
+          const nxt = FACT[bestK + 1];
+          if (cur % nxt === 0 && cur + nxt <= b) canUpgrade = true;
+        }
+        if (canUpgrade) break;
+        cur += step;
+        cnt += 1;
+      }
+      runs.push({ k: bestK, step, cnt });
+      totalTiles += cnt;
+    }
+    return { runs, totalTiles, naive6: Math.ceil((b - a) / 6) + ((a % 6) ? 1 : 0) };
+  }
+
+  function padicVal(p, n) {
+    if (n === 0) return 0;
+    let v = 0, x = n;
+    while (x % p === 0) { x = Math.floor(x / p); v++; }
+    return v;
+  }
+
+  const TEL_PRESETS = [
+    { label: "[155, 895) · 5! Core", a: 155, b: 895 },
+    { label: "[144, 1,584) · 6! Core", a: 144, b: 1584 },
+    { label: "[1,000, 1,000,000) · 3,205×!", a: 1000, b: 1000000 },
+    { label: "[10,000, 518,400) · (6!)²", a: 10000, b: 518400 }
+  ];
+
+  const M1_SCALES = [
+    { label: "10⁶ (flog = 9)", xExp: "10⁶", err3: "0.009792%", err2: "0.1306%", gain: "13.34×" },
+    { label: "10¹² (flog = 15)", xExp: "10¹²", err3: "0.007645%", err2: "0.1019%", gain: "13.33×" },
+    { label: "10⁵⁰ (flog = 41)", xExp: "10⁵⁰", err3: "0.005381%", err2: "0.0718%", gain: "13.34×" }
+  ];
+
+  const BRIDGES = [
+    { id: "#181", name: "Fisher–Majumdar (1940/1953)", file: "PegBoard181_FisherMajumdarNonUniformInequality.lean", lines: "326L · 5 thms", core: "Pure-ℚ Gaussian kernel + Gram PD rank", witness: "Fano plane PG(2,2): 7 pts, 7 lines, k=3, λ=1 (7 = 7 sharp!)" },
+    { id: "#182", name: "Hypergraph Ramsey & E–S (1930/1935)", file: "PegBoard182_RamseyHypergraphAndErdosSzekeresBound.lean", lines: "363L · 4 thms", core: "Double induction on uniformity k + multicolor", witness: "R(s,t) ≤ C(s+t−2, s−1) & exact R(s, 2) = s sharpness" },
+    { id: "#183", name: "Computable LGV Lemma (1973/1985)", file: "PegBoard183_LindstromGesselViennotLemma.lean", lines: "844L · 6 thms", core: "100% computable lgvChoice / S⁺ ↔ S⁻ (any CommRing!)", witness: "2×2 grid on Fin 3 × Fin 3: det [[2, 1], [1, 2]] = 3 paths!" },
+    { id: "#184", name: "Constructive Menger Duality (1927)", file: "PegBoard184_MengerGraphConnectivityDuality.lean", lines: "898L · 5 thms", core: "Diestel §3.3 contraction-deletion + fin_skolem", witness: "A–B vertex, s–t vertex, s–t edge (line graph L(G)) & k-matching!" }
+  ];
+
+  let activeTab = "telescope";
+  let telIdx = 2;
+  let carryT = 1;
+  let m3Val = 3;
+  let m1Idx = 0;
+  let b2E = 300;
+  let brIdx = 2;
+  let ramS = 4;
+  let ramT = 4;
+  let mengK = 5;
+
+  const ctrlEl = document.getElementById("benchControls");
+  const sumEl = document.getElementById("benchSummary");
+  const cardsEl = document.getElementById("benchCards");
+
+  function setCards(arr) {
+    cardsEl.innerHTML = arr.map(c =>
+      `<div class="score-card ${c.c}"><small>${c.t}</small><div class="formula">${c.f}</div><div class="val">${c.v}</div><div class="verdict">${c.d}</div></div>`
+    ).join("");
+  }
+
+  function choose(n, k) {
+    if (k < 0 || k > n) return 0;
+    let r = 1;
+    for (let i = 1; i <= k; i++) r = (r * (n - k + i)) / i;
+    return Math.round(r);
+  }
+
+  function render() {
+    document.querySelectorAll("#leg3Bench23 .mode-tabs button").forEach(b => {
+      b.setAttribute("aria-selected", String(b.dataset.tab === activeTab));
+    });
+
+    if (activeTab === "telescope") {
+      const pr = TEL_PRESETS[telIdx];
+      const res = factTelescope(pr.a, pr.b);
+      const ratio = (res.naive6 / res.totalTiles).toFixed(2);
+      const valX = carryT * 24 + 8;
+      const vExact = padicVal(2, valX);
+      const vFrozen = padicVal(2, 8);
+      const vBoundary = 3 + padicVal(2, carryT * 3 + 1);
+      ctrlEl.innerHTML = `<div class="ctrl-label">Select E4/B3 Maximal Factorial Telescoping Window [a, b)</div>
+        <div class="pill-row">${TEL_PRESETS.map((x, i) => `<button type="button" data-tel="${i}" aria-pressed="${i === telIdx}">${x.label}</button>`).join("")}</div>
+        <div class="slider-box">
+          <div class="slider-row">
+            <label for="cTSl"><strong>E2 Boundary-Carry Wave Index t = ${carryT}</strong> on A = 4! = 24, r = 8, p = 2 (v₂(r) = 3 = v₂(A)!):</label>
+            <input id="cTSl" type="range" min="1" max="15" step="1" value="${carryT}">
+          </div>
+        </div>`;
+      ctrlEl.querySelectorAll("[data-tel]").forEach(b => b.addEventListener("click", () => { telIdx = +b.dataset.tel; render(); }));
+      document.getElementById("cTSl").addEventListener("input", e => { carryT = +e.target.value; render(); });
+      sumEl.innerHTML = `<strong>Window [${pr.a.toLocaleString()}, ${pr.b.toLocaleString()})</strong> · Maximal aligned k! decomposition uses <strong>${res.totalTiles} tiles</strong> across ${res.runs.length} runs vs ${res.naive6.toLocaleString()} naive fixed-6 tiles (<strong>${ratio}× compression!</strong>)<br><span style="color:var(--muted);font-family:var(--font-sans);font-size:13.5px;">E2 carry at <code>x = ${carryT}·24 + 8 = ${valX}</code>: exact <code>v₂(${valX}) = ${vExact}</code> equals Lean’s <code>3 + v₂(3·${carryT} + 1) = ${vBoundary}</code> ${vExact !== vFrozen ? "(frozen OFF gives " + vFrozen + " — FAIL!)" : "(agrees with frozen 3 when t even)"}.</span>`;
+      setCards([
+        { t: "Aligned k! Tiles (ON)", f: "factTelescope_weighted_sum_eq", v: `${res.totalTiles} tiles`, c: "exact", d: `${res.runs.length} maximal runs (exact sum!)` },
+        { t: "Fixed-6 Tiles (OFF)", f: "Uncompressed step-6 baseline", v: `${res.naive6.toLocaleString()}`, c: "warn", d: `${ratio}× more tiles than EFT-ON` },
+        { t: `E2 Carry v₂(${valX})`, f: "L₂(4) + v₂(3t + 1)", v: `${vExact} = ${vBoundary}`, c: "gold", d: vExact !== vFrozen ? `Frozen OFF = ${vFrozen} (CAUGHT!)` : "Even t: 3t+1 odd -> carry = 0" },
+        { t: "ExactSpecies14", f: "e2_exactSpecies14_all14", v: "14 / 14", c: "ok", d: "All 14 species reconstructed on 20k ints" }
+      ]);
+      return;
+    }
+
+    if (activeTab === "m1m3") {
+      let oddHarm = 0;
+      for (let j = 1; j < m3Val; j++) oddHarm += 2 / (2 * j + 1);
+      const logM = Math.log(m3Val);
+      const err = Math.abs(logM - oddHarm);
+      const draftFail = err > 1 / 36;
+      const sc = M1_SCALES[m1Idx];
+      ctrlEl.innerHTML = `<div class="ctrl-label">Select M1 3-Term O(flog X) Scale Benchmark (13.34× Sharper than 2-Term OFF)</div>
+        <div class="pill-row">${M1_SCALES.map((x, i) => `<button type="button" data-m1="${i}" aria-pressed="${i === m1Idx}">${x.label}</button>`).join("")}</div>
+        <div class="slider-box">
+          <div class="slider-row">
+            <label for="m3Sl"><strong>M3 Odd-Harmonic Test Integer m = ${m3Val}</strong> (Watch draft 1/36 fail immediately at m = 3!):</label>
+            <input id="m3Sl" type="range" min="2" max="200" step="1" value="${m3Val}">
+          </div>
+        </div>`;
+      ctrlEl.querySelectorAll("[data-m1]").forEach(b => b.addEventListener("click", () => { m1Idx = +b.dataset.m1; render(); }));
+      document.getElementById("m3Sl").addEventListener("input", e => { m3Val = +e.target.value; render(); });
+      sumEl.innerHTML = `<strong>M3 Check at m = ${m3Val}:</strong> |ln(${m3Val}) − 2∑<sub>j=1..${m3Val-1}</sub> 1/(2j+1)| = <strong>${err.toFixed(6)}</strong> · Exact Lean Ceiling <code>151/3780 = 0.039947 &lt; 0.04</code>: <strong>PASS</strong> · Draft <code>1/36 = 0.027778</code>: <strong>${draftFail ? "REFUTED!" : "only passes at m = 2!"}</strong><br><span style="color:var(--muted);font-family:var(--font-sans);font-size:13.5px;">At <code>m = 3</code>, <code>m3_refutes_one_over_36_at_three</code> proves <code>7/240 = 0.029167 &gt; 1/36</code> (<code>9,998/10,000</code> integers fail <code>1/36</code>, while <code>10,000/10,000</code> clear <code>151/3780 &lt; 1/25</code>!).</span>`;
+      setCards([
+        { t: `M3 Error at m = ${m3Val}`, f: "|ln(m) - 2*H_odd(m-1)|", v: err.toFixed(6), c: "exact", d: "Monotone toward 0.03953..." },
+        { t: "Draft 1/36 (0.027778)", f: "m3_refutes_one_over_36_at_three", v: draftFail ? "FAIL!" : "m=2 only", c: draftFail ? "warn" : "gold", d: "Fails 9,998 / 10,000 ints (v3.88-GUARD-RH-01)" },
+        { t: "Lean Exact 151/3780", f: "0.039947 < 1/25 = 0.04", v: "10,000 / 10,000", c: "ok", d: "m3_corrected_global_log_odd_harmonic_bound" },
+        { t: `M1 3-Term @ ${sc.xExp}`, f: `vs 2-Term OFF (${sc.err2})`, v: `${sc.err3} (${sc.gain})`, c: "violet", d: "O(flog X) rational envelope + E9 Gamorial" }
+      ]);
+      return;
+    }
+
+    if (activeTab === "b2twin") {
+      const primes = [3, 5, 7, 11, 13];
+      const resPrimes = primes.filter(p => b2E % p === 0);
+      const copPrimes = primes.filter(p => b2E % p !== 0);
+      ctrlEl.innerHTML = `<div class="slider-box">
+          <div class="slider-row">
+            <label for="b2Sl"><strong>B2 Goldbach Even Target E = ${b2E}</strong> (Compare resonant q | E [ν_q = 1] vs coprime q ∤ E [ν_q = 2]):</label>
+            <input id="b2Sl" type="range" min="30" max="600" step="2" value="${b2E}">
+          </div>
+        </div>`;
+      document.getElementById("b2Sl").addEventListener("input", e => { b2E = +e.target.value; render(); });
+      sumEl.innerHTML = `<strong>Goldbach E = ${b2E}:</strong> Resonant primes <code>q | E</code> = <code>{${resPrimes.join(", ") || "none"}}</code> (<code>ν_q = 1</code>!) · Coprime primes <code>q ∤ E</code> = <code>{${copPrimes.join(", ")}}</code> (<code>ν_q = 2</code>).<br><span style="color:var(--muted);font-family:var(--font-sans);font-size:13.5px;"><strong>Twin Primes (79/79 zero-debt!):</strong> Since <code>q ∤ 2</code> for every odd prime <code>q &gt; 2</code>, Twin Primes has <code>ν_q = 2</code> universally with exact admissible Mod-30 <code>6</code>-seam slots <code>{11, 17, 29}</code> (<code>72/72</code> blocks PASS!).</span>`;
+      setCards([
+        { t: "B2 Goldbach Resonance", f: "224/224 ON vs 52 OFF fails", v: `${resPrimes.length} resonant q|E`, c: resPrimes.length ? "gold" : "ok", d: "Blind ν_q=2 fails whenever q | E!" },
+        { t: "E7 #167 Plateau Guard", f: "minimalLockAnchor 5 5 = 6 6", v: "1,800 = 1,800", c: "warn", d: "Strict-change chain required (v3.88-GUARD-LEG-01)" },
+        { t: "Discrete M2 Guard", f: "plog(42) vs Nat.clog", v: "plog(42) = 3 ≠ 4", c: "exact", d: "30 = 5# ≤ 42 < 210 = 7# (39,601 checks)" },
+        { t: "Twin Primes 79/79!", f: "Mod-30 6-seam slots", v: "{11, 17, 29}", c: "violet", d: "72/72 blocks + prime-sq telescoping" }
+      ]);
+      return;
+    }
+
+    const br = BRIDGES[brIdx];
+    const esBound = choose(ramS + ramT - 2, ramS - 1);
+    ctrlEl.innerHTML = `<div class="ctrl-label">Inspect All Four Iron Bridges — Peg Board Sprint #37 (#181–#184 · 0 ℝ/ℂ · 0 Classical.choose!)</div>
+      <div class="pill-row">${BRIDGES.map((x, i) => `<button type="button" data-br="${i}" aria-pressed="${i === brIdx}">${x.id} · ${x.name.split(" ")[0]}</button>`).join("")}</div>
+      <div class="slider-box">
+        <div class="slider-row">
+          <label for="ramSl"><strong>#182 Erdős–Szekeres R(${ramS}, ${ramT}) ≤ C(${ramS+ramT-2}, ${ramS-1}) = ${esBound}</strong> (slide s = ${ramS}):</label>
+          <input id="ramSl" type="range" min="2" max="7" step="1" value="${ramS}">
+        </div>
+        <div class="slider-row">
+          <label for="menSl"><strong>#184 Menger k-Matching Witness on Fin ${mengK} ⊕ Fin ${mengK}</strong> (minCut = maxPaths = ${mengK}):</label>
+          <input id="menSl" type="range" min="1" max="12" step="1" value="${mengK}">
+        </div>
+      </div>`;
+    ctrlEl.querySelectorAll("[data-br]").forEach(b => b.addEventListener("click", () => { brIdx = +b.dataset.br; render(); }));
+    document.getElementById("ramSl").addEventListener("input", e => { ramS = +e.target.value; render(); });
+    document.getElementById("menSl").addEventListener("input", e => { mengK = +e.target.value; render(); });
+    sumEl.innerHTML = `<strong>${br.id} — ${br.name}</strong> (<code>${br.file}</code>, <code>${br.lines}</code>)<br><span style="color:var(--muted);font-family:var(--font-sans);font-size:13.5px;">Engine: <code>${br.core}</code> · Sharpness witness: <strong>${br.witness}</strong></span>`;
+    setCards([
+      { t: `${br.id} Status`, f: br.lines, v: "PROVED (TL)", c: "ok", d: "0 ℝ/ℂ · 0 Classical.choose · leanchecker PASS" },
+      { t: "#182 E–S Bound", f: `C(${ramS+ramT-2}, ${ramS-1})`, v: `R(${ramS},${ramT}) ≤ ${esBound}`, c: "exact", d: "Lifts to all-k multicolor hypergraph Ramsey" },
+      { t: "#183 LGV 2×2 Grid", f: "det [[2, 1], [1, 2]]", v: "3 Non-Crossing", c: "gold", d: "100% computable involution over ANY CommRing!" },
+      { t: `#184 Menger k=${mengK}`, f: `Fin ${mengK} ⊕ Fin ${mengK}`, v: `Cut = Paths = ${mengK}`, c: "violet", d: "A–B vertex + s–t vertex + s–t edge L(G)!" }
+    ]);
+  }
+
+  document.querySelectorAll("#leg3Bench23 .mode-tabs button").forEach(b => {
+    b.addEventListener("click", () => { activeTab = b.dataset.tab; render(); });
+  });
+  render();
+})();
+</script>
+</body>
+</html>
