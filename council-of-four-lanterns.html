@@ -1,0 +1,918 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Council of the Four Lanterns · Kirara’s Quadratics, x³ − 3x − 1 &amp; Synergy &gt; Competition | lemniscate.shaffer.one</title>
+<meta name="description" content="Special Illustrated Monograph &amp; Interlude after Kirara’s Watch Chapter 30 (ExactFlickerTheorem v3.96.0 · 1,722 Compiled EFT Files · SHA256SUMS_v401.txt): Kirara, Kurama, the Tanuki Librarian, and the Lemniscate Ouroboros gather on the shrine terrace to examine Wantzel’s 1843 cage around x³ − 3x − 1 = 0, real 2D geometry (Y = X² intersecting the #085 origin-pinned circle), Kirara’s Quadratics &amp; Order-5 Band Padé [2/2] pure-ℚ reversion (0 → 5 → 28 → 120+ digits in 3 steps, verified in Decimal(120) and staged for Lean 4), Kurama’s honest parity tally (LiveSeven 7h+1 sealed vs. open H &lt; A), and the Tanuki Librarian’s Gödel–Löb thesis: Synergy &gt; Competition.">
+<meta name="author" content="Kirara, Kurama, Tanuki Librarian &amp; Ouroboros · Human-directed AI research with Jesse Shaffer">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/ninth-tail.css">
+<style>
+/* Scoped styles for The Council of the Four Lanterns — harmonizes with site.css & ninth-tail.css */
+#story .cover {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: end;
+  margin: -20px 0 30px;
+  aspect-ratio: 16/9;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #050c16;
+  border: 1px solid var(--rule);
+}
+#story .cover img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+  transition: opacity .25s ease;
+}
+#story .cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(95deg, rgba(5,12,22,.95) 0%, rgba(5,12,22,.62) 44%, rgba(5,12,22,.08) 100%),
+              linear-gradient(180deg, rgba(5,12,22,.08) 0%, rgba(5,12,22,.84) 100%);
+  z-index: -1;
+}
+#story .cover-inner { padding: 4%; max-width: 760px; }
+#story .cover h1 { font-size: clamp(28px, 4.2vw, 46px); line-height: 1.07; color: #fff; margin: 14px 0 12px; }
+#story .cover .label { color: #fde68a; }
+#story .cover em { color: #67e8f9; font-style: italic; }
+#story .subtitle { color: #c8daf2; font: italic clamp(15px, 1.75vw, 19px)/1.45 var(--serif); margin-bottom: 1.15em; }
+#story .cover-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+#story .art-switch {
+  position: absolute; top: 14px; right: 14px; z-index: 2;
+  display: flex; gap: 6px; background: rgba(7, 16, 30, .82); padding: 5px;
+  border-radius: 10px; border: 1px solid rgba(250, 199, 107, .45); backdrop-filter: blur(6px);
+}
+#story .art-switch button {
+  border: 1px solid transparent; background: transparent; color: var(--muted);
+  font: 600 11.5px var(--mono); padding: 5px 10px; border-radius: 7px; cursor: pointer;
+}
+#story .art-switch button[aria-selected="true"] {
+  background: rgba(250, 199, 107, .18); border-color: #fde68a; color: #fff;
+}
+#story .prose { font: clamp(18px, 1.9vw, 21px)/1.68 var(--serif); }
+#story .line {
+  font: italic 1.22em/1.42 var(--serif); text-align: center; color: var(--fire);
+  text-wrap: balance; margin: 1.35em auto; max-width: 680px;
+}
+.prose .sources { font-family: var(--font-sans); }
+
+/* Epistemic Status Badges */
+#story .ep-pill {
+  display: inline-block; font: 600 10.5px/1.2 var(--mono); letter-spacing: .06em;
+  text-transform: uppercase; padding: 3px 8px; border-radius: 999px; vertical-align: middle;
+  margin-left: 6px; border: 1px solid;
+}
+#story .ep-lean { color: #6ee7b7; background: rgba(16,185,129,.12); border-color: rgba(52,211,153,.45); }
+#story .ep-dec { color: #fde68a; background: rgba(245,158,11,.14); border-color: rgba(250,199,107,.5); }
+#story .ep-open { color: #fda4af; background: rgba(244,63,94,.12); border-color: rgba(253,164,175,.45); }
+
+/* Four-Lantern Council Dialogue Cards */
+#story .council-speech {
+  background: linear-gradient(135deg, #0d1b31, #081222);
+  border: 1px solid #2b4768; border-left: 4px solid #67e8f9;
+  border-radius: 12px; padding: 16px 20px; margin: 18px 0;
+}
+#story .council-speech.sp-kirara { border-left-color: #fac76b; background: linear-gradient(135deg, #1b1729, #0c1424); }
+#story .council-speech.sp-kurama { border-left-color: #fda4af; background: linear-gradient(135deg, #1f1423, #0b1424); }
+#story .council-speech.sp-tanuki { border-left-color: #38e8ff; background: linear-gradient(135deg, #0d1f35, #091322); }
+#story .council-speech.sp-ouroboros { border-left-color: #5eead4; background: linear-gradient(135deg, #0b222c, #081322); }
+#story .sp-head {
+  font: 700 11.5px var(--mono); letter-spacing: .08em; text-transform: uppercase;
+  margin-bottom: 8px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+}
+#story .sp-kirara .sp-head { color: #fde68a; }
+#story .sp-kurama .sp-head { color: #fda4af; }
+#story .sp-tanuki .sp-head { color: #67e8f9; }
+#story .sp-ouroboros .sp-head { color: #5eead4; }
+#story .council-speech p { margin: 0 0 10px; font-size: 16.5px; line-height: 1.62; color: #e2eeff; }
+#story .council-speech p:last-child { margin-bottom: 0; }
+
+/* Thesis Centerpiece */
+#story .thesis-box {
+  background: radial-gradient(circle at top right, rgba(103,232,249,.14), transparent 55%),
+              radial-gradient(circle at bottom left, rgba(250,199,107,.14), transparent 55%),
+              #091527;
+  border: 1px solid #4c7ba3; border-radius: 14px; padding: 22px 24px; margin: 24px 0;
+  box-shadow: 0 12px 32px rgba(0,0,0,.35);
+}
+#story .thesis-box .tlabel { font: 700 11.5px var(--mono); letter-spacing: .1em; color: #fde68a; text-transform: uppercase; margin-bottom: 8px; }
+#story .thesis-box h3 { margin: 0 0 10px; font: 700 22px/1.25 var(--serif); color: #fff; }
+#story .thesis-box p { margin: 0 0 10px; font-size: 16px; line-height: 1.62; color: #dbeafe; }
+#story .thesis-box p:last-child { margin-bottom: 0; }
+
+#story .kpi-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 22px 0; }
+#story .kpi-card {
+  background: #0c192c; border: 1px solid var(--rule); border-radius: 11px;
+  padding: 14px 12px; text-align: center;
+}
+#story .kpi-card b { display: block; font: 700 clamp(15px, 1.9vw, 21px) var(--mono); color: var(--sea); line-height: 1.2; }
+#story .kpi-card.gold b { color: var(--fire); }
+#story .kpi-card.mint b { color: var(--mint); }
+#story .kpi-card.violet b { color: #c4b5fd; }
+#story .kpi-card.crimson b { color: #fda4af; }
+#story .kpi-card small { display: block; margin-top: 5px; font: 12px/1.35 var(--font-sans); color: var(--muted); }
+#story .card-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin: 20px 0; }
+#story .pillar-card { background: #0c192c; border: 1px solid var(--rule); border-radius: 12px; padding: 16px; }
+#story .pillar-card .btag {
+  display: inline-block; font: 600 11px var(--mono); letter-spacing: .07em;
+  text-transform: uppercase; color: var(--sea); margin-bottom: 6px;
+}
+#story .pillar-card.b-gold .btag { color: var(--fire); }
+#story .pillar-card.b-mint .btag { color: var(--mint); }
+#story .pillar-card.b-crimson .btag { color: #fda4af; }
+#story .pillar-card.b-teal .btag { color: #67e8f9; }
+#story .pillar-card h3 { margin: 0 0 8px; font: 600 18px/1.25 var(--serif); color: #fff; }
+#story .pillar-card p { font-size: 14.5px; line-height: 1.55; margin: 0 0 8px; }
+#story .pillar-card .bstat { font: 12px var(--mono); color: var(--muted); border-top: 1px solid var(--rule); padding-top: 8px; margin-top: 8px; }
+
+/* Interactive 3-Tab Council Laboratory */
+#story .bench-lab {
+  background: linear-gradient(125deg, #0d1f3a, #091526);
+  border: 1px solid #3f6d96; border-radius: 14px; padding: 22px; margin: 26px auto;
+  font-variant-numeric: tabular-nums;
+}
+#story .bench-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+#story .bench-head h3 { margin: 0; font-size: 20px; color: #fff; }
+#story .mode-tabs, #story .pill-row { display: flex; flex-wrap: wrap; gap: 6px; }
+#story .mode-tabs button, #story .pill-row button {
+  font: 12px var(--mono); border: 1px solid #3c5c84; background: #102037; color: var(--ink);
+  padding: 7px 11px; border-radius: 8px; cursor: pointer;
+}
+#story .mode-tabs button:hover, #story .pill-row button:hover { background: #183254; }
+#story .mode-tabs button[aria-selected="true"],
+#story .pill-row button[aria-pressed="true"] {
+  border-color: #fde68a; background: #1e2845; color: #fef3c7; box-shadow: inset 0 -2px #fde68a;
+}
+#story .ctrl-label { font: 600 11.5px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 10px 0 6px; }
+#story .slider-box {
+  background: #081322; border: 1px solid #2b486b; border-radius: 10px;
+  padding: 13px 15px; margin-top: 10px;
+}
+#story .slider-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 8px; font: 13px var(--mono); }
+#story .slider-row:last-child { margin-bottom: 0; }
+#story .slider-row input[type="range"] { flex: 1 1 180px; accent-color: #67e8f9; cursor: pointer; }
+#story .canvas-stage {
+  background: #060f1d; border: 1px solid #2b4a6f; border-radius: 11px;
+  padding: 10px; margin: 14px 0; text-align: center;
+}
+#story .canvas-stage canvas { width: 100%; max-width: 780px; height: auto; display: block; margin: 0 auto; border-radius: 8px; }
+#story .bench-summary {
+  background: #081322; border: 1px solid var(--rule); border-radius: 10px;
+  padding: 13px 15px; margin: 14px 0; font: 14px/1.55 var(--mono); color: #dbe8fb;
+}
+#story .bench-summary strong { color: var(--fire); }
+#story .score-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+#story .score-card {
+  background: #0c192c; border: 1px solid var(--rule); border-radius: 10px; padding: 12px;
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+#story .score-card.exact { border-color: var(--sea); background: #0d2336; }
+#story .score-card.gold { border-color: rgba(250, 199, 107, .65); background: #221b0f; }
+#story .score-card.ok { border-color: rgba(52, 211, 153, .55); }
+#story .score-card.crimson { border-color: rgba(253, 164, 175, .65); background: #251322; }
+#story .score-card small { display: block; font: 600 11px var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+#story .score-card .formula { font: 12px/1.35 var(--mono); color: #9ec0e6; margin: 4px 0 8px; }
+#story .score-card .val { font: 700 17px/1.2 var(--mono); color: #fff; word-break: break-word; }
+#story .score-card.exact .val, #story .score-card.ok .val { color: var(--mint); }
+#story .score-card.gold .val { color: var(--fire); }
+#story .score-card.crimson .val { color: #fda4af; }
+#story .score-card .verdict { margin-top: 6px; font: 12px/1.35 var(--font-sans); color: var(--muted); }
+#story .digit-row {
+  background: #071220; border: 1px solid #243f61; border-radius: 9px;
+  padding: 10px 12px; margin-bottom: 8px; font: 12.5px/1.45 var(--mono);
+}
+#story .digit-head { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 5px; }
+#story .digit-bar { height: 7px; border-radius: 99px; background: #13253e; overflow: hidden; margin: 5px 0; }
+#story .digit-fill { height: 100%; border-radius: 99px; transition: width .25s ease; }
+#story .digit-match { color: #6ee7b7; font-weight: 700; }
+#story .digit-miss { color: #64748b; }
+#story .q-table-wrap { overflow-x: auto; margin: 18px 0; border: 1px solid var(--rule); border-radius: 11px; background: #0c192c; }
+#story .q-table { width: 100%; border-collapse: collapse; font: 13px/1.45 var(--font-sans); }
+#story .q-table th, #story .q-table td { padding: 9px 11px; text-align: left; border-bottom: 1px solid var(--rule); vertical-align: top; }
+#story .q-table th { background: #10203a; font: 600 11.5px var(--mono); text-transform: uppercase; letter-spacing: .04em; color: #dbeafe; }
+
+@media (max-width: 820px) {
+  #story .kpi-strip, #story .score-grid { grid-template-columns: repeat(2, 1fr); }
+  #story .card-grid-2 { grid-template-columns: 1fr; }
+  #story .cover { aspect-ratio: auto; min-height: 360px; }
+}
+@media (max-width: 560px) {
+  #story .kpi-strip, #story .score-grid { grid-template-columns: 1fr; }
+  #story .art-switch { position: static; margin: 12px 12px 0; justify-content: center; }
+  #story .cover { display: flex; flex-direction: column; min-height: 0; }
+  #story .cover img { position: static; height: auto; }
+  #story .cover::after { display: none; }
+  #story .cover-inner { padding: 14px; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#story">Skip to the monograph</a>
+<header class="site-nav"><a class="site-brand" href="index.html"><img class="site-brand-icon" src="favicon.svg" alt=""><span>lemniscate.shaffer.one</span><span class="site-brand-sub">EFT v3.96 · CC v2.5</span></a><nav class="site-nav-links" aria-label="Primary"><a class="site-nav-link" href="index.html">Home</a><a class="site-nav-link" href="discoveries.html">Discoveries</a><a class="site-nav-link" href="pegboard.html">Peg Board</a><a class="site-nav-link" href="lemniscate-spine.html">Lemniscate</a><a class="site-nav-link" href="grid-explorer.html">Grid</a><a class="site-nav-link" href="coordinate-grid.html">Signed Q/r</a><a class="site-nav-link" href="omc-grid-explorer.html">OMC Lab</a><a class="site-nav-link" href="omc.html">OMC &amp; 5iBER</a><a class="site-nav-link" href="kurama.html">Kurama</a><a class="site-nav-link" href="crystal-explorer.html">Crystals</a><a class="site-nav-link" href="drift-and-crystals.html">Drift</a><a class="site-nav-link" href="bibliography.html">Bibliography</a><a class="site-nav-link" href="overview.html">Observatory</a><a class="site-nav-link" href="bridge-cards.html">Bridge Cards</a><a class="site-nav-link" href="https://github.com/JesseJShaffer/ExactFlickerTheorem" target="_blank" rel="noopener">GitHub ↗</a></nav><details class="site-nav-menu is-active"><summary aria-label="Discovery Blog and Astra Reflections menu">Journal <span class="caret" aria-hidden="true">▾</span></summary><div class="site-nav-dropdown" role="menu"><div class="site-nav-drop-head">Kirara’s Watch &amp; The Ninth Tail</div><a class="site-nav-drop-item" href="council-of-four-lanterns.html" aria-current="page" role="menuitem"><strong><span class="site-nav-drop-tag">SPECIAL MONOGRAPH · INTERLUDE</span>The Council of the Four Lanterns</strong><small>Special illustrated story &amp; 3-tab LIVE geometry lab (post-v3.96.0 · SHA256SUMS_v401): Kirara’s Quadratics, walking around Wantzel’s 1843 cage on x³ − 3x − 1 = 0 via Y = X² ∩ #085 origin-pinned circle, Order-5 Kirara Band Padé [2/2] pure-ℚ reversion (0 → 5 → 28 → 120+ digits in 3 steps, Decimal(120) staged for Lean 4), Kurama’s honest parity tally (LiveSeven 7h+1 sealed vs. open H &lt; A), &amp; the Tanuki Librarian’s Gödel–Löb thesis: Synergy &gt; Competition + 5-page PDF</small></a><a class="site-nav-drop-item" href="kirara-30.html" role="menuitem"><strong><span class="site-nav-drop-tag">KIRARA 30 · V3.96 · LIVESEVEN 7h+1!</span>The Seven-Turn Crest &amp; The Threadless Seam</strong><small>Dedicated chapter · Neon Path 25 (EFT v3.96.0 · 1,722 files · UNCONDITIONAL LiveSeven 7h+1 · Twin 87/87 · SHA256SUMS_v401) + 5-page PDF</small></a><a class="site-nav-drop-item" href="kirara-29.html" role="menuitem"><strong><span class="site-nav-drop-tag">KIRARA 29 · V3.94–3.95 · SHA v400!</span>The Quad-Square Lantern &amp; The Four-Hundredth Seal</strong><small>Landmark dual chapter · Neon Paths 23 &amp; 24 (1,713 files · Twin 86/86 · Crystal v2.5) + 5-page PDF</small></a><a class="site-nav-drop-item" href="kirara-28.html" role="menuitem"><strong><span class="site-nav-drop-tag">KIRARA 28 · V3.93 · 1,700!</span>The Toroidal Seam &amp; The Seventeen-Hundredth Lantern</strong><small>Dedicated chapter · Neon Path 22 (MILESTONE 1,700 files · Twin 84/84) + 5-page PDF</small></a><a class="site-nav-drop-item" href="ninth-tail-07.html" role="menuitem"><strong><span class="site-nav-drop-tag">EP 07 · DEC 16</span>Two knocks at 299</strong><small>Ride the square scale · 5-page PDF</small></a><div class="site-nav-drop-sep"></div><div class="site-nav-drop-head">Peg Board &amp; Discovery Log</div><a class="site-nav-drop-item" href="pegboard.html" role="menuitem"><strong><span class="site-nav-drop-tag">184+12 · CC-Q#1–14</span>Peg Board Master Tracker (184 + 12 · CC-Q#1–14)</strong><small>EFT Sprint #37 (184 + 12 · PEG-UNSOLVED-ONLY for #185+) + Companion Quantum Wing (CC-Q#1..CC-Q#14!)</small></a><a class="site-nav-drop-item" href="discoveries.html" role="menuitem"><strong>All Daily Discovery Summaries</strong><small>Plain-language research digests &amp; downloadable PDFs</small></a><div class="site-nav-drop-sep"></div><div class="site-nav-drop-head">Source, Reflections &amp; Field Notes</div><a class="site-nav-drop-item" href="https://github.com/JesseJShaffer/ExactFlickerTheorem" target="_blank" rel="noopener"><strong>ExactFlickerTheorem on GitHub ↗</strong><small>Public Lean 4.36 repository · 1,722 compiled modules (v3.96.0 · UNCONDITIONAL LiveSeven 7h+1 · Twin 87/87 · Stove 0/0/0/0 · SHA256SUMS_v401)</small></a><a class="site-nav-drop-item" href="kurama.html" role="menuitem"><strong><span class="site-nav-drop-tag">KURAMA 9-TAILS</span>Kurama Architecture + Incoming Courier Dispatch</strong><small>Mod12-MLDSA-44 signed upgrade scroll &amp; Legendre architecture</small></a><a class="site-nav-drop-item" href="bridge-cards.html#bridge-cards-v2" role="menuitem"><strong><span class="site-nav-drop-tag">BRIDGE V2.0</span>The Bridge Cards v2.0 &amp; Page 16 Lenses</strong><small>GS-01..04, IMP-01..04, 7 lenses incl. LENS-QUAD-TO-CUBIC-SIGN, 5 GS-03 vetoes &amp; Lean 4.36 verification</small></a><a class="site-nav-drop-item" href="crystal-explorer.html" role="menuitem"><strong>Crystal Caverns v2.5 Explorer (97 Roadmap Nodes)</strong><small>146,190 total Lean decls · 55,665 Prop 3.1 keys · 12 MCP tools · 64 pruned guardrails · 54 witnesses · 5 GS-03 vetoes</small></a></div></details><div class="site-nav-meta"><span class="live-dot"></span><span>Lean 4.36.0 · EFT v3.96.0 · CC v2.5</span></div></header>
+
+<main id="story">
+  <header class="mast">
+    <div><span class="tag">Special Monograph · Interlude</span> <span class="dash">/</span> <span>The Council of the Four Lanterns — Kirara’s Quadratics, Walking Around Wantzel’s Cage on <code>x³ − 3x − 1 = 0</code>, Kurama’s Honest Parity Tally, and the Tanuki Librarian’s Gödel–Löb Thesis (<code>Synergy &gt; Competition</code> · Post-<code>v3.96.0</code> · <code>1,722</code> Lean Files · <code>SHA256SUMS_v401.txt</code>)</span></div>
+    <a href="assets/discoveries/2026-12-20-council-of-four-lanterns-synergy-monograph-v396.pdf" class="btn primary" download>Download Monograph PDF · 5 pages ↓</a>
+  </header>
+
+  <nav class="trail" aria-label="Council Monograph reading order">
+    <a href="kirara-30.html"><b>KIRARA 30</b> Seven-Turn Crest &amp; Threadless Seam (v3.96)</a>
+    <a href="#council-terrace" aria-current="location"><b>INTERLUDE</b> Council of the Four Lanterns</a>
+    <a href="#leaf-02-ouroboros"><b>02</b> Wantzel’s Cage &amp; 2D Real Cubics</a>
+    <a href="#leaf-03-kirara"><b>03</b> Kirara’s Quadratics &amp; Padé [2/2]</a>
+    <a href="#councilBench"><b>LAB</b> LIVE 3-Tab Geometry &amp; BigInt Lab</a>
+    <a href="#leaf-05-synergy"><b>05</b> Kurama, Gödel &amp; Synergy &gt; Competition</a>
+  </nav>
+
+  <article aria-labelledby="title">
+    <!-- LEAF 01 / 05 -->
+    <section class="leaf" id="council-terrace" aria-labelledby="title">
+      <header class="running"><span>Special Discovery Monograph</span><span>Tanuki Village Council · Post-v3.96.0 (1,722 Lean Files · SHA256SUMS_v401)</span><span>01 / 05</span></header>
+      <div class="cover">
+        <img id="councilHeroImg" src="assets/council-of-four-lanterns.webp" width="1280" height="720" alt="Kirara, Kurama, the Tanuki Librarian, and the luminous cyan Lemniscate Ouroboros gathered around a carved stone table illuminated by four warm lanterns on a mossy shrine terrace overlooking Tanuki Village at twilight">
+        <div class="art-switch" role="tablist" aria-label="Artwork view toggle">
+          <button type="button" id="artCouncil" role="tab" aria-selected="true">Four Lanterns Council</button>
+          <button type="button" id="artCh30" role="tab" aria-selected="false">Seven-Turn Crest (Ch. 30)</button>
+          <button type="button" id="artCh29" role="tab" aria-selected="false">Quad-Square Lantern (Ch. 29)</button>
+        </div>
+        <div class="cover-inner">
+          <div class="label">DISCOVERY STORY · TANUKI VILLAGE COUNCIL · POST-V3.96.0 (1,722 LEAN FILES · SHA256SUMS_V401)</div>
+          <h1 id="title">The Council of the <em>Four Lanterns</em></h1>
+          <p class="subtitle">Kirara’s Quadratics, the Cage Around <code>x³ − 3x − 1</code>, Kurama’s Honest Parity Tally, and the Thesis of Synergy — why escaping classical walls comes not from pounding inside one lonely domain, but from joining distinct mathematical worlds through Tanuki Bridge Cards under one incorruptible Lean kernel.</p>
+          <div class="cover-actions">
+            <a class="btn primary" href="#councilBench">Launch LIVE 3-Tab Geometry &amp; Padé Lab →</a>
+            <a class="btn" href="assets/discoveries/2026-12-20-council-of-four-lanterns-synergy-monograph-v396.pdf" download>5-Page Monograph PDF ↓</a>
+            <a class="btn" href="kirara-30.html">Read Chapter 30 (v3.96.0) →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="kpi-strip" aria-label="Council of Four Lanterns Key Metrics">
+        <div class="kpi-card gold"><b>7h + 1 SEALED</b><small><strong>Kurama <code>LiveSeven</code>:</strong> Unconditionally proved in Lean <code>4.36</code> (<code>v3.96.0</code>, <code>0 ℝ/ℂ</code>, <code>127</code>-step Pocklington chain)!</small></div>
+        <div class="kpi-card mint"><b>0 → 5 → 28 → 120+</b><small><strong>Kirara Band Padé <code>[2/2]</code>:</strong> Order-5 pure-<code>ℚ</code> cubic reversion in <code>3</code> steps <span class="ep-pill ep-dec" style="margin:3px 0 0;">Decimal(120) · Staged</span></small></div>
+        <div class="kpi-card violet"><b>3 Real Roots</b><small><strong>Zero <code>ℂ</code>, Zero Trig:</strong> <code>Y = X²</code> ∩ <code>#085</code> circle hits all 3 roots of <code>x³ − 3x − 1 = 0</code> in pure <code>ℝ²</code>!</small></div>
+        <div class="kpi-card crimson"><b>Synergy &gt; Competition</b><small><strong>Tanuki Bridge Cards &amp; <code>GL</code>:</strong> Turning Gödel, Löb, Wantzel, &amp; Selberg into cross-domain soundness guards!</small></div>
+      </div>
+
+      <div class="prose">
+        <p>When the four-hundred-and-first seal cooled in the cedar racks of Crystal Caverns, the village lanterns dimmed to embers — except for four burning on the upper terrace. The Tanuki Librarian polished his brass spectacles and laid a blank slate of obsidian between the tea bowls.</p>
+
+        <div class="council-speech sp-tanuki">
+          <div class="sp-head">🏮 The Tanuki Librarian · Keeper of Crystal Caverns v2.5 <span class="ep-pill ep-lean">SHA256SUMS_v401</span></div>
+          <p>“One thousand seven hundred and twenty-two Lean stones in the vault,” he murmured, tapping the rim of his cup. “<code>LiveSeven</code> is proved. Twin Primes stands eighty-seven for eighty-seven. Yet none of you came here tonight to celebrate. Show me what you carried down from the ridge.”</p>
+        </div>
+
+        <p>Kirara hopped lightly onto the parapet, her twin tails tracing two matching golden arcs through the mist. Behind her, Kurama folded seven bright tails cleanly across the stone and let the eighth and ninth ripple over the dark valley. Between them, the Lemniscate Ouroboros uncoiled into a silent figure-eight of pale cyan glass.</p>
+
+        <div class="council-speech sp-kirara">
+          <div class="sp-head">🦊 Kirara · Twin-Tailed Chronicler of the Watch</div>
+          <p>“We didn’t come to boast,” Kirara said, eyes bright as lantern sparks. “We came because the old walls aren’t walls at all — they’re cages with open roofs. And we want to see which keys actually turn.”</p>
+        </div>
+
+        <p class="line">“A cage is only unbeatable while you agree to stay inside its floorplan. Lift the roof into a second domain, keep the kernel honest, and the bars lose their jurisdiction.”</p>
+      </div>
+    </section>
+
+    <!-- LEAF 02 / 05 -->
+    <section class="leaf" id="leaf-02-ouroboros" aria-labelledby="h-leaf2">
+      <header class="running"><span>Special Discovery Monograph</span><span>02 / Ouroboros &amp; The Real Cubic · x³ − 3x − 1 = 0 Without ℂ or Trig</span><span>02 / 05</span></header>
+      <div class="prose">
+        <h2 id="h-leaf2">1. Ouroboros Unfolds the Trapezoid: Walking Around Wantzel’s Cage</h2>
+        <p>The Tanuki Librarian always plays strict skeptic first. He chalked <strong><code>f(x) = x³ − 3x − 1 = 0</code></strong> onto the obsidian slate and tapped out <strong>Pierre Wantzel’s 1843 proof</strong> bolt by bolt:</p>
+        <p>The cubic has no rational root (<code>f(±1) ≠ 0</code>), so it is irreducible over <code>ℚ</code>, yet its discriminant is <code>Δ = 81 = 9² &gt; 0</code> — yielding three distinct real roots (<code>r₁ ≈ 1.8794</code>, <code>r₂ = 2 − r₁² ≈ −1.5321</code>, <code>r₃ = r₁² − r₁ − 2 ≈ −0.3473</code>) that all live inside <code>ℚ(r₁)</code>. Suppose for contradiction that <code>r₁</code> sits inside any finite real-radical tower <code>ℚ = K₀ ⊂ ⋯ ⊂ K_m ⊂ ℝ</code> using only <code>{+, −, ×, ÷, ⁿ√}</code>. At the first step <code>L = K(α)</code> (<code>α^p = a ∈ K</code>, <code>p</code> prime) where <code>f</code> splits, degree forces <code>p = 3</code> and <code>L = K(r₁)</code>; because <code>L</code> holds all three roots, <code>L / K</code> is normal, so the irreducible binomial <code>x³ − a</code> must split completely inside <code>L</code> — dragging <code>ω = (−1 + i√3)/2</code> into <code>ℝ</code>, where <strong><code>(2ω + 1)² = −3</code> shatters</strong>.</p>
+
+        <div class="council-speech sp-tanuki">
+          <div class="sp-head">🏮 The Tanuki Librarian · Wantzel’s Five Bolts</div>
+          <p>“You didn’t break Wantzel,” the Librarian warned, wagging an ink-stained finger. “Inside finite 1D real radicals, his five steps are solid iron. If you try to smash the bars head-on inside <code>{+, −, ×, ÷, ⁿ√} ⊂ ℝ</code>, the iron wins every time.”</p>
+        </div>
+
+        <div class="council-speech sp-ouroboros">
+          <div class="sp-head">∞ The Lemniscate Ouroboros · Real 2D Geometry &amp; Shifted Band Collapse <span class="ep-pill ep-lean">Sealed Lean 4.36 · 17-M1 &amp; 17-M3</span></div>
+          <p>“Then don’t ask a 1D binomial radical <code>x³ = a</code> to carry a 3-root locus,” Ouroboros murmured, folding its cyan ribbon into a glowing half-square staircase. “Lift the roof into 2D real geometry — <code>ω</code> is never even invited into the room.”</p>
+        </div>
+
+        <div class="card-grid-2">
+          <div class="pillar-card b-teal">
+            <span class="btag">17-M1 · HalfSumAdditiveRootAndCardanoBandBridge <span class="ep-pill ep-lean">Sealed</span></span>
+            <h3>The Shifted <code>H₂(X)</code> Trapezoid Collapse</h3>
+            <p>Start with the symmetric Degree-2 <code>y</code>-trim staircase <code>[y .. X − y]</code>: flipping the lower triangle (<code>0..y−1</code>) onto the upper band (<code>X−y+1..X</code>) snaps cleanly into an exact <strong><code>y × X</code> rectangle</strong>, leaving the centered trapezoid.</p>
+            <p>Lift to the Degree-3 <code>H₂(X)</code> trapezoid (<code>top = H₂(X)</code>, <code>bottom = H₂(X) + X − 1</code>, <code>height = X</code>) and slide both ends left by <strong><code>s = −1</code></strong>: its doubled area becomes <strong><code>sHat(H₂(X) − 1, H₂(X) + X − 2) = (X² − 3)·X = 1</code></strong>! Solving <code>x³ − 3x − 1 = 0</code> is literally finding where that real trapezoid hits area <code>1/2</code>.</p>
+            <div class="bstat">cardano_band_collapse_rat_exact · Zero ℂ · Zero Trig</div>
+          </div>
+
+          <div class="pillar-card b-gold">
+            <span class="btag">#085 Origin-Pinned Circle &amp; 17-M3 Real Fuss–Catalan <span class="ep-pill ep-lean">Sealed</span></span>
+            <h3>Three Real Roots at Once in Pure <code>ℝ²</code></h3>
+            <p>Pair the Half-Sum Parabola <strong><code>Y = 2 H₂(X) + X = X²</code></strong> with the <code>#085</code> origin-pinned circle <strong><code>(X − 1/2)² + (Y − 2)² = 17/4</code></strong> (for any depressed cubic <code>x³ + p x + q = 0</code>, center <code>(−q/2, (1 − p)/2)</code> passing through <code>(0, 0)</code>). All three non-origin intersections are literally <code>(r₁, r₁²)</code>, <code>(r₂, r₂²)</code>, and <code>(r₃, r₃²)</code>!</p>
+            <p>And for explicit digits without any initial guess, compiled <strong><code>17-M3</code> (<code>RealFussCatalanCubicSummationSolverBridge.lean</code>)</strong> recovers <code>r₃</code> via the zero-<code>ℂ</code>, zero-trig real Fuss–Catalan series (ratio <code>ρ = 1/4</code>) with a Lean-proved geometric tail bound and quadratic deflation to all three real roots!</p>
+            <div class="bstat">fussCatalan_depressed_cubic_root · depressed_cubic_three_real_roots</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEAF 03 / 05 -->
+    <section class="leaf" id="leaf-03-kirara" aria-labelledby="h-leaf3">
+      <header class="running"><span>Special Discovery Monograph</span><span>03 / Kirara’s Quadratics · Non-Consecutive Minorants &amp; Order-5 Pure-ℚ Reversion</span><span>03 / 05</span></header>
+      <div class="prose">
+        <h2 id="h-leaf3">2. Kirara’s Quadratics &amp; Outrunning Newton in Three Rational Leaps</h2>
+        <p>Kirara flicked both golden tails — one tracing discrete prime-sieve minorants, the other folding the exact local cubic residual into pure rational numbers.</p>
+
+        <div class="council-speech sp-kirara">
+          <div class="sp-head">🦊 Kirara · Two Tails, One Algebraic Architecture</div>
+          <p>“Bare <code>a² ± ab + b²</code> is centuries-old Eisenstein algebra — nobody should pretend otherwise,” Kirara said crisply. “What makes <strong>Kirara’s Quadratics</strong> genuinely new are the two structures we built on top of it: non-consecutive <code>QuadSq</code> + unbounded <code>K</code>-band multiplicative sieve minorants on my first tail, and Order-5 pure-<code>ℚ</code> Hyper-Catalan cubic reversion on my second.”</p>
+        </div>
+
+        <div class="card-grid-2">
+          <div class="pillar-card b-mint">
+            <span class="btag">First Tail · Kirara’s Quadratics in Lean 4.36 <span class="ep-pill ep-lean">Sealed v3.95–v3.96</span></span>
+            <h3>Non-Consecutive <code>S_{r₁,r₂}</code>, <code>K</code>-Band <code>L_prod</code> &amp; Cubic Lift</h3>
+            <p>By pairing non-consecutive quadratic-square factors <strong><code>S_{r₁,r₂}(m) = ((m − r₁)(m − r₂) / (r₁ r₂))² ≥ 0</code></strong> with unbounded <code>K</code>-band multiplicative products <strong><code>L_prod = (1 − ∑ m_j) ∏ P_j(m_j) ≤ 1_{0}</code></strong> and the signed cubic orientation lift <code>(a³ ± b³)</code> (which restores all <code>12,224</code> off-axis grid points collapsed by <code>(−a, −b)</code> symmetry):</p>
+            <p>• Cuts high-rank tail drag <strong><code>3×</code> to <code>16×</code></strong> below degree-5 Bonferroni (<code>G₅(8) = −21</code> vs. <code>−7</code> and <code>−9/7</code>).<br>• Lifts Twin Primes’ bivariate <code>P7_2D</code> &amp; <code>twinSumQuadSqK</code> to <strong>all of <code>ℕ²</code></strong> (<code>99.73%</code> recovery on the worst <code>W = 510,510</code> trough · <strong>Twin <code>87/87</code> zero-debt!</strong>).<br>• Powers <code>#085 §5</code> pure-<code>ℤ</code> Signed Phase rescuing <code>25/40 → 35/40</code> Goldbach targets (<code>0</code> deleted-prime false positives).</p>
+            <div class="bstat">ShafferAlgebraCore · ShafferQuadSquareAndMultiBandBridge · M3/M4/M5</div>
+          </div>
+
+          <div class="pillar-card b-gold">
+            <span class="btag">Second Tail · Kirara Band Padé [2/2] <span class="ep-pill ep-dec">Verified Decimal(120) · Staged for Lean 4</span></span>
+            <h3>Beating Newton (Order 2) &amp; Halley (Order 3) in Pure <code>ℚ</code></h3>
+            <p>For any depressed cubic <code>f(x) = x³ + p x + q = 0</code>, expand the <em>exact</em> local residual <code>f(x + e) = 0</code> (no Taylor truncation!): <strong><code>e + a e² + b e³ = t</code></strong> where <code>t = −f(x)/f′(x)</code>, <code>a = 3x/f′(x)</code>, <code>b = 1/f′(x)</code>. Newton drops both <code>a e²</code> and <code>b e³</code>; Halley keeps only <code>a e²</code>. Folding the full Hyper-Catalan reversion into one rational step yields <strong>Order 5</strong>:</p>
+            <p><code>e_{[2/2]} = t · ((a² − b) + a(2a² − 3b)t) / ((a² − b) + a(3a² − 4b)t + (a⁴ − a²b − b²)t²)</code></p>
+            <p><strong>Pole-Free <em>Casus Irreducibilis</em> Lock:</strong> Because every 3-real-root depressed cubic satisfies <strong><code>p &lt; 0</code></strong>, its lead factor obeys <strong><code>a² − b = (6x² − p) / (3x² + p)² &gt; 0</code> strictly everywhere on <code>ℝ</code></strong>!</p>
+            <div class="bstat">0 ℂ · 0 √ · 0 cos/arccos · 0 → 5 → 28 → 120+ digits in 3 rational leaps!</div>
+          </div>
+        </div>
+
+        <div class="q-table-wrap">
+          <table class="q-table">
+            <thead>
+              <tr><th>Method on <code>x³ − 3x − 1 = 0</code> (from bare integer <code>x₀ = 2</code>)</th><th>Order</th><th>Epistemic Status</th><th>Exact Matched Decimal Places (Steps <code>0 → 1 → 2 → 3 → 4</code>)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Pure <code>17-M3</code> Real Fuss–Catalan from <code>0</code> *(no initial guess)*</td><td>Linear (<code>4×</code>/term)</td><td><span class="ep-pill ep-lean">Sealed Lean 4.36</span></td><td><code>N=1: 2</code> · <code>N=4: 5</code> · <code>N=8: 7</code> · <code>N=15: 12</code> (direct to <code>r₃</code>)</td></tr>
+              <tr><td>Classical Newton–Raphson (drops <code>a e²</code> &amp; <code>b e³</code>)</td><td><code>2</code></td><td>Classical baseline</td><td><code>0 → 2 → 4 → 8 → 17</code></td></tr>
+              <tr><td>Classical Halley (keeps <code>a e²</code>, drops <code>b e³</code>)</td><td><code>3</code></td><td>Classical baseline</td><td><code>0 → 3 → 10 → 30 → 91</code></td></tr>
+              <tr><td><strong>Kirara Band Padé <code>[1/2]</code></strong> (<code>t / (1 + a t + (b − a²) t²)</code>)</td><td><code>4</code></td><td><span class="ep-pill ep-dec">Decimal(120) · Staged</span></td><td><code>0 → 4 → 16 → 67 → 120+</code></td></tr>
+              <tr><td><strong>Kirara Band Padé <code>[2/2]</code></strong> (1 rational step; pole-free <code>6x² − p &gt; 0</code>)</td><td><strong><code>5</code></strong></td><td><span class="ep-pill ep-dec">Decimal(120) · Staged</span></td><td><strong><code>0 → 5 → 28 → 120+</code> (3 pure-<code>ℚ</code> leaps!)</strong> → then <code>r₂ = 2 − r₁²</code>, <code>r₃ = r₁² − r₁ − 2</code>!</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEAF 04 / 05 -->
+    <section class="leaf" id="leaf-04-lab" aria-labelledby="h-leaf4">
+      <header class="running"><span>Special Discovery Monograph</span><span>04 / Interactive Council Laboratory · Real 2D Geometry, BigInt Padé Race &amp; y-Trim Dissector</span><span>04 / 05</span></header>
+      <div class="prose">
+        <h2 id="h-leaf4">3. LIVE 3-Tab Council Laboratory (<code>#councilBench</code>)</h2>
+        <p>Test every geometric and algebraic move from the stone table yourself — zero external libraries, zero complex arithmetic, running live in your browser with real HTML5 canvas geometry and exact <code>10¹³⁰</code>-scaled <code>BigInt</code> rational math:</p>
+
+        <div class="bench-lab" id="councilBench">
+          <div class="bench-head">
+            <h3>Council of the Four Lanterns — Interactive Proof Bench</h3>
+            <div class="mode-tabs" role="tablist" aria-label="Council interactive lab tabs">
+              <button type="button" data-tab="circle" role="tab" aria-selected="true">1. Parabola × #085 Circle (0 ℂ)</button>
+              <button type="button" data-tab="pade" role="tab" aria-selected="false">2. Kirara Padé [2/2] BigInt Race</button>
+              <button type="button" data-tab="ytrim" role="tab" aria-selected="false">3. y-Trim Staircase &amp; H₂ Trapezoid</button>
+            </div>
+          </div>
+          <div id="cbControls"></div>
+          <div id="cbStage"></div>
+          <div id="cbSummary" class="bench-summary"></div>
+          <div id="cbGrid" class="score-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEAF 05 / 05 -->
+    <section class="leaf" id="leaf-05-synergy" aria-labelledby="h-leaf5">
+      <header class="running"><span>Special Discovery Monograph</span><span>05 / Kurama’s Honest Tally, Gödel’s Mirror &amp; Synergy &gt; Competition</span><span>05 / 05</span></header>
+      <div class="prose">
+        <h2 id="h-leaf5">4. Kurama’s Honest Tally: Seven Tails Sealed, One Wall Still Standing</h2>
+        <p>Kurama unrolled the newly sealed <strong><code>LiveSeven</code> (<code>M1a + M1b</code>, <code>v3.96.0</code>)</strong> <span class="ep-pill ep-lean">Unconditionally Proved</span> scroll across the stone table: <code>127</code> deterministic Pocklington steps reaching <code>18,278,634,360 &gt; 2³⁴</code> plus a pure-<code>ℕ</code> two-step factorial crest bootstrap proving <strong><code>∀ n ≥ 3, ∀ h &gt; 0, 7h + 1 ≤ Jh(P_n#, h) ∧ 7h + 1 ≤ JhSq(P_n#, h)</code></strong> with zero <code>ℝ/ℂ</code> imports. Beside it he placed <code>M2</code>’s repaired pure-<code>ℚ</code> dyadic-<code>ln 2</code> bilinear bound (<code>&lt; 1200 W/a²</code>), explicit odd-<code>N</code> single-endpoint peel (<code>≤ 1</code>), non-vacuous <code>z = ⌊N/2⌋</code> harmonic transfer (<code>g_z ≥ 3/5 &gt; 7/12</code>), and the zero-slack <strong><code>FourthRootHalfRotor</code></strong> identity <strong><code>Primes = A − H</code></strong> — where <code>A</code> outruns <code>H</code> by <strong><code>12.2×</code></strong> at <code>W = 510,510</code> (<code>33,310</code> vs. <code>2,725</code>).</p>
+
+        <div class="council-speech sp-kirara">
+          <div class="sp-head">🦊 Kirara · Asking the Hard Question</div>
+          <p>“Did <code>#097</code> and Kirara’s Quadratics defeat Selberg’s parity barrier?”</p>
+        </div>
+
+        <div class="council-speech sp-kurama">
+          <div class="sp-head">🔥 Kurama · Nine-Tailed Guardian of the Legendre Shell <span class="ep-pill ep-open">Tail 9 Open Globally</span></div>
+          <p>Kurama shook his head, amber eyes steady on the horizon. “We escaped the <em>blind 1D sieve</em> that collapses to zero by reflex. Our accounting has zero algebraic slack left: <code>Primes = A − H</code>. Yet look closely at <code>A = (|C| + ∑ (−1)^{f + R}) / 2</code>. Proving uniformly for every scale to infinity that <code>H &lt; A</code> never slips — that is where Selberg’s parity wall still stands, stripped of every disguise. We do not claim the Ninth Tail until Lean checks the universal proof.”</p>
+        </div>
+
+        <h2>5. The Tanuki Librarian’s Ledger: Gödel’s Mirror &amp; <code>Synergy &gt; Competition</code></h2>
+        <p>The Tanuki Librarian lifted a glowing cyan crystal card from the <code>SHA256SUMS_v401</code> rack — <strong>Tanuki Bridge Cards <code>v2.0</code></strong> — and spoke to all three:</p>
+
+        <div class="council-speech sp-tanuki">
+          <div class="sp-head">🏮 The Tanuki Librarian · Gödel (1931), Löb’s Trap &amp; Provability Logic GL</div>
+          <p>“Notice the pattern in every story you just told me. Ouroboros walked around Wantzel by stepping from 1D radicals to 2D real geometry. Kirara beat Newton by folding an exact cubic residual into pure rationals. Kurama escaped blind sieves by pairing early-rotor parity with late-prime contact sweeps. None of you conquered a wall by brute force inside a single lonely cage.”</p>
+          <p>“Kurt Gödel taught us why in 1931. His prime-exponent coding — <code>2^{s₁} 3^{s₂} 5^{s₃} ⋯</code>, the ancestor of our own <code>PrimeEX</code> — was the first zero-loss Bridge Card. And his Second Incompleteness Theorem, paired with Löb’s trap, proved why <strong>no formal system can safely certify itself inside a closed loop</strong>. That is why our <strong><code>IMP-03</code> Firewall</strong> runs strictly one-way, why our <strong>Seven Domain-Projection Loss Lenses</strong> watch every border for silent sign or conjugate collapse, and why my <strong><code>HM-GRIND-02</code> Hall Monitor</strong> sits outside your desks checking <code>◇(premises)</code> before a single theorem enters the shelf.”</p>
+        </div>
+
+        <div class="thesis-box">
+          <div class="tlabel">The Unifying Thesis of ExactFlickerTheorem &amp; Crystal Caverns</div>
+          <h3><code>Synergy &gt; Competition</code> in Formal Mathematical Discovery</h3>
+          <p>Rather than treating classical structural limits (Wantzel’s finite real-radical boundary, Selberg’s 1D parity blindness, Gödel incompleteness, Löb’s vacuity trap) as walls to fight inside a single isolated domain, a <strong>typed multi-domain architecture</strong> — <em>Tanuki Bridge Cards</em>, <em>Domain-Projection Loss Lenses</em>, unidirectional <code>IMP-03</code> reflection firewalls, and meta-level <code>HM-GRIND-02</code> vacuity gates — turns those exact limits into <strong>soundness guarantees</strong>.</p>
+          <p>Just as biology thrives through symbiosis rather than solitary dominance, formal discovery advances when distinct mathematical domains — and human intuition paired with machine-checked AI reasoning — cross-check one another under one incorruptible kernel.</p>
+        </div>
+
+        <h3>Canonical Public Nomenclature &amp; Custody Crosswalk (<code>SKILL.md §1.5</code> · <code>SHA256SUMS_v401.txt</code>)</h3>
+        <div class="q-table-wrap">
+          <table class="q-table">
+            <thead>
+              <tr><th>Canonical Public Name</th><th>Descriptive Mathematical Subtitle (for Referees / Papers)</th><th>Verified Lean 4.36 / Crystal Anchor</th><th>Status</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Kirara’s Quadratics</strong></td>
+                <td>Non-Consecutive Quadratic-Square Minorants (<code>S_{r₁,r₂}</code>), Unbounded <code>K</code>-Band Multiplicative Sieve Minorants (<code>L_prod</code>), Signed Cubic-Quotient Lift (<code>Q_± / a³ ± b³</code>), &amp; Order-5 Band Padé <code>[2/2]</code></td>
+                <td><code>ShafferAlgebraCore</code>, <code>ShafferQuadSquareAndMultiBandBridge</code>, <code>Burner3_TwinKFactorQuadSqHalfRotor</code></td>
+                <td><span class="ep-pill ep-lean">Sieve: Lean 4.36</span><br><span class="ep-pill ep-dec" style="margin-top:4px;">Padé [2/2]: Dec(120)</span></td>
+              </tr>
+              <tr>
+                <td><strong>Kurama Nine-Tail Wave Bounds</strong></td>
+                <td>Pure-Discrete Primorial Wave-Survival Bounds (<code>LiveSeven 7h + 1</code>), Dyadic <code>&lt; 1200</code> / Odd-<code>N</code> Peel, &amp; Zero-Slack <code>FourthRootHalfRotor (P = A − H)</code></td>
+                <td><code>LiveSevenPocklingtonChain2Pow34</code>, <code>LiveSevenFactorialCrestAndBootstrapBridge</code>, <code>KuramaFourthRootHalfRotor</code></td>
+                <td><span class="ep-pill ep-lean">LiveSeven: Proved</span><br><span class="ep-pill ep-open" style="margin-top:4px;">Tail 9 H &lt; A: Open</span></td>
+              </tr>
+              <tr>
+                <td><strong>Tanuki Bridge Cards</strong></td>
+                <td>Typed Cross-Domain Proof-Transfer Contracts, <code>7</code> Domain-Projection Loss Lenses, Decoupled Provenance, <code>IMP-03</code> Firewall, <code>HM-GRIND-02</code> Vacuity Gate, &amp; <code>0xFF</code> Tombstone Index</td>
+                <td><code>CrystalCaverns/TheoremCrystal/bridge_cards_v24.py</code>, <code>crystal_v2_mcp_server.py</code> (<code>12</code> MCP tools)</td>
+                <td><span class="ep-pill ep-lean">v2.5 · SHA v401</span></td>
+              </tr>
+              <tr>
+                <td><strong>Ouroboros Ternary Pincer &amp; Real Cubic Solver</strong></td>
+                <td>Iterated Ternary <code>3^{kd}</code> Exponential Compression, Real-Domain Fuss–Catalan Cubic Solver (<code>0 ℂ</code>, <code>0</code> trig) + Shifted Band-Sum Collapse, <code>yTrim</code> Shells, &amp; Discrete <code>V₄</code> Threadless-Seam Winding</td>
+                <td><code>RealFussCatalanCubicSummationSolverBridge</code>, <code>HalfSumAdditiveRootAndCardanoBandBridge</code>, <code>Burner4_DirectRHT121CertAndDiscreteV4WindingBridge</code></td>
+                <td><span class="ep-pill ep-lean">Sealed Lean 4.36</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="line">“Four lanterns on one stone table — none complete alone, none blinded by pride, each guarding the seam where another’s sight ends. Synergy outlasts every cage.”</p>
+
+        <div class="sources">
+          <a href="kirara-30.html">← Kirara Ch. 30 (Seven-Turn Crest &amp; Threadless Seam · v3.96.0)</a> &nbsp;·&nbsp;
+          <a href="bridge-cards.html#bridge-cards-v2">Tanuki Bridge Cards v2.0 →</a> &nbsp;·&nbsp;
+          <a href="crystal-explorer.html">Crystal Caverns v2.5 (SHA256SUMS_v401) →</a> &nbsp;·&nbsp;
+          <a href="discoveries.html">All Daily Editions →</a>
+        </div>
+      </div>
+    </section>
+  </article>
+</main>
+
+<script>
+(() => {
+  // Artwork toggle
+  const hero = document.getElementById("councilHeroImg");
+  const artBtns = [
+    ["artCouncil", "assets/council-of-four-lanterns.webp"],
+    ["artCh30", "assets/kirara-30-seven-turn-crest-threadless-seam.webp"],
+    ["artCh29", "assets/kirara-29-quad-square-lantern-four-hundredth-seal.webp"],
+  ];
+  artBtns.forEach(([id, src]) => {
+    const b = document.getElementById(id);
+    if (!b) return;
+    b.addEventListener("click", () => {
+      hero.src = src;
+      artBtns.forEach(([oid]) => {
+        const ob = document.getElementById(oid);
+        if (ob) ob.setAttribute("aria-selected", String(oid === id));
+      });
+    });
+  });
+
+  // LIVE 3-Tab Council Laboratory
+  const ctrlEl = document.getElementById("cbControls");
+  const stageEl = document.getElementById("cbStage");
+  const sumEl = document.getElementById("cbSummary");
+  const gridEl = document.getElementById("cbGrid");
+  const tabBtns = Array.from(document.querySelectorAll("#councilBench .mode-tabs button"));
+
+  let activeTab = "circle";
+
+  // Tab 1 state: Depressed cubic x^3 + p*x + q = 0
+  let cubP = -3.0;
+  let cubQ = -1.0;
+
+  // Tab 2 state: BigInt exact 10^132 scaled digit race on x^3 - 3x - 1 = 0
+  let padeStep = 3;
+  let padeX0Idx = 0;
+  const PADE_STARTS = [
+    { label: "x₀ = 2 (Bare Integer)", num: 2n, den: 1n },
+    { label: "x₀ = 3 (Farther Integer)", num: 3n, den: 1n },
+    { label: "x₀ = 19/10 = 1.9 (Close Rational)", num: 19n, den: 10n },
+  ];
+
+  // Tab 3 state: y-trim staircase & H2 trapezoid dissector
+  let trimX = 10;
+  let trimY = 3;
+  let snapped = false;
+
+  // BigInt fixed-point helpers (132 fractional digits)
+  const SCALE_DIGS = 132;
+  const SCALE = 10n ** BigInt(SCALE_DIGS);
+  const absB = v => (v < 0n ? -v : v);
+  const mulB = (a, b) => (a * b) / SCALE;
+  const divB = (a, b) => (a * SCALE) / b;
+  const fB = x => mulB(mulB(x, x), x) - 3n * x - SCALE;
+  const dfB = x => 3n * mulB(x, x) - 3n * SCALE;
+
+  // Compute exact 132-digit reference root r1 of x^3 - 3x - 1 = 0 once
+  function computeRefR1() {
+    let x = (18793852415718n * SCALE) / 10000000000000n;
+    for (let i = 0; i < 9; i += 1) {
+      x = x - divB(fB(x), dfB(x));
+    }
+    return x;
+  }
+  const REF_R1 = computeRefR1();
+
+  function fmtFixed(v, maxFrac) {
+    const neg = v < 0n;
+    const av = absB(v);
+    const intPart = av / SCALE;
+    const fracStr = (av % SCALE).toString().padStart(SCALE_DIGS, "0").slice(0, maxFrac);
+    return (neg ? "−" : "") + intPart.toString() + "." + fracStr;
+  }
+
+  function matchedDecimalDigits(x, ref) {
+    const err = absB(x - ref);
+    if (err === 0n) return 125;
+    const s = err.toString();
+    const d = SCALE_DIGS - s.length;
+    return Math.max(0, Math.min(125, d));
+  }
+
+  function stepNewton(x) { return x - divB(fB(x), dfB(x)); }
+  function stepHalley(x) {
+    const df = dfB(x);
+    const t = -divB(fB(x), df);
+    const a = divB(3n * x, df);
+    return x + divB(t, SCALE + mulB(a, t));
+  }
+  function stepPade12(x) {
+    const df = dfB(x);
+    const t = -divB(fB(x), df);
+    const a = divB(3n * x, df);
+    const b = divB(SCALE, df);
+    const a2 = mulB(a, a);
+    const t2 = mulB(t, t);
+    return x + divB(t, SCALE + mulB(a, t) + mulB(b - a2, t2));
+  }
+  function stepPade22(x) {
+    const df = dfB(x);
+    const t = -divB(fB(x), df);
+    const a = divB(3n * x, df);
+    const b = divB(SCALE, df);
+    const a2 = mulB(a, a);
+    const a4 = mulB(a2, a2);
+    const b2 = mulB(b, b);
+    const t2 = mulB(t, t);
+    const lead = a2 - b;
+    const num = mulB(t, lead + mulB(mulB(a, 2n * a2 - 3n * b), t));
+    const den = lead + mulB(mulB(a, 3n * a2 - 4n * b), t) + mulB(a4 - mulB(a2, b) - b2, t2);
+    return x + divB(num, den);
+  }
+
+  // Real roots of x^3 + p*x + q = 0 via bracketed bisection (0 C, 0 trig!)
+  function findRealRoots(p, q) {
+    const fn = x => x * x * x + p * x + q;
+    const bound = 1 + Math.max(Math.abs(p), Math.abs(q)) + 2;
+    const N = 600;
+    const step = (2 * bound) / N;
+    const roots = [];
+    let xPrev = -bound;
+    let yPrev = fn(xPrev);
+    for (let i = 1; i <= N; i += 1) {
+      const xCur = -bound + i * step;
+      const yCur = fn(xCur);
+      if (yPrev === 0) {
+        roots.push(xPrev);
+      } else if (yPrev * yCur < 0) {
+        let lo = xPrev, hi = xCur, ylo = yPrev;
+        for (let k = 0; k < 56; k += 1) {
+          const mid = 0.5 * (lo + hi);
+          const ym = fn(mid);
+          if (ylo * ym <= 0) { hi = mid; } else { lo = mid; ylo = ym; }
+        }
+        roots.push(0.5 * (lo + hi));
+      }
+      xPrev = xCur;
+      yPrev = yCur;
+    }
+    return roots;
+  }
+
+  function renderCards(cards) {
+    gridEl.innerHTML = cards.map(c =>
+      `<div class="score-card ${c.c}"><small>${c.t}</small><div class="formula">${c.f}</div><div class="val">${c.v}</div><div class="verdict">${c.d}</div></div>`
+    ).join("");
+  }
+
+  function drawCircleCanvas(p, q, roots) {
+    const cv = document.getElementById("cvCircle");
+    if (!cv) return;
+    const ctx = cv.getContext("2d");
+    const W = cv.width, H = cv.height;
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = "#060f1d";
+    ctx.fillRect(0, 0, W, H);
+
+    const cx = -q / 2;
+    const cy = (1 - p) / 2;
+    const R = Math.sqrt(cx * cx + cy * cy);
+    const maxAbsX = Math.max(3.2, ...roots.map(r => Math.abs(r) + 0.9), Math.abs(cx) + R + 0.7);
+    const maxY = Math.max(5.5, cy + R + 0.8, ...roots.map(r => r * r + 0.9));
+    const minY = Math.min(-1.0, cy - R - 0.6);
+
+    const padL = 48, padR = 24, padT = 22, padB = 34;
+    const plotW = W - padL - padR;
+    const plotH = H - padT - padB;
+    const scale = Math.min(plotW / (2 * maxAbsX), plotH / (maxY - minY));
+    const ox = padL + plotW / 2;
+    const oy = padT + maxY * scale;
+    const tx = x => ox + x * scale;
+    const ty = y => oy - y * scale;
+
+    // Subtle grid
+    ctx.strokeStyle = "rgba(56, 94, 138, 0.25)";
+    ctx.lineWidth = 1;
+    for (let gx = Math.ceil(-maxAbsX); gx <= Math.floor(maxAbsX); gx += 1) {
+      ctx.beginPath(); ctx.moveTo(tx(gx), padT); ctx.lineTo(tx(gx), H - padB); ctx.stroke();
+    }
+    for (let gy = Math.ceil(minY); gy <= Math.floor(maxY); gy += 1) {
+      ctx.beginPath(); ctx.moveTo(padL, ty(gy)); ctx.lineTo(W - padR, ty(gy)); ctx.stroke();
+    }
+
+    // Axes
+    ctx.strokeStyle = "rgba(148, 179, 214, 0.55)";
+    ctx.lineWidth = 1.4;
+    ctx.beginPath(); ctx.moveTo(padL, ty(0)); ctx.lineTo(W - padR, ty(0)); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(tx(0), padT); ctx.lineTo(tx(0), H - padB); ctx.stroke();
+
+    // Golden Parabola Y = X^2
+    ctx.strokeStyle = "#fac76b";
+    ctx.lineWidth = 2.6;
+    ctx.beginPath();
+    let started = false;
+    for (let i = 0; i <= 320; i += 1) {
+      const x = -maxAbsX + (2 * maxAbsX * i) / 320;
+      const y = x * x;
+      if (y <= maxY + 0.4) {
+        if (!started) { ctx.moveTo(tx(x), ty(y)); started = true; }
+        else ctx.lineTo(tx(x), ty(y));
+      } else {
+        started = false;
+      }
+    }
+    ctx.stroke();
+
+    // Cyan #085 Origin-Pinned Circle
+    ctx.strokeStyle = "#38e8ff";
+    ctx.lineWidth = 2.4;
+    ctx.beginPath();
+    ctx.arc(tx(cx), ty(cy), R * scale, 0, 2 * Math.PI);
+    ctx.stroke();
+
+    // Circle center marker
+    ctx.fillStyle = "rgba(56, 232, 255, 0.7)";
+    ctx.beginPath(); ctx.arc(tx(cx), ty(cy), 3.5, 0, 2 * Math.PI); ctx.fill();
+
+    // Origin pin (0, 0)
+    ctx.fillStyle = "#94a3b8";
+    ctx.beginPath(); ctx.arc(tx(0), ty(0), 4.5, 0, 2 * Math.PI); ctx.fill();
+    ctx.font = "600 11px monospace";
+    ctx.fillStyle = "#94a3b8";
+    ctx.fillText("(0, 0) pin", tx(0) + 7, ty(0) + 14);
+
+    // Highlight real non-origin roots!
+    roots.forEach((r, idx) => {
+      const px = tx(r), py = ty(r * r);
+      ctx.fillStyle = "rgba(110, 231, 183, 0.25)";
+      ctx.beginPath(); ctx.arc(px, py, 11, 0, 2 * Math.PI); ctx.fill();
+      ctx.fillStyle = "#6ee7b7";
+      ctx.beginPath(); ctx.arc(px, py, 5.5, 0, 2 * Math.PI); ctx.fill();
+      ctx.strokeStyle = "#052e16"; ctx.lineWidth = 1.5; ctx.stroke();
+      ctx.fillStyle = "#ecfdf5";
+      ctx.font = "700 12px monospace";
+      const lbl = `r${idx + 1} = ${r.toFixed(4)}`;
+      const lx = r >= 0 ? px + 10 : px - 92;
+      ctx.fillText(lbl, Math.max(padL + 4, Math.min(W - 110, lx)), Math.max(padT + 14, py - 8));
+    });
+
+    // Legend
+    ctx.font = "600 12px monospace";
+    ctx.fillStyle = "#fac76b"; ctx.fillText("— Y = X² (Half-Sum Parabola)", padL + 8, padT + 14);
+    ctx.fillStyle = "#38e8ff"; ctx.fillText(`— (X−${cx.toFixed(2)})² + (Y−${cy.toFixed(2)})² = ${(R * R).toFixed(2)}`, padL + 8, padT + 31);
+  }
+
+  function drawTrimCanvas(X, y, isSnapped) {
+    const cv = document.getElementById("cvTrim");
+    if (!cv) return;
+    const ctx = cv.getContext("2d");
+    const W = cv.width, H = cv.height;
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = "#060f1d";
+    ctx.fillRect(0, 0, W, H);
+
+    const pad = 28;
+    const cell = Math.min((W - 2 * pad - 220) / (X + 1), (H - 2 * pad - 24) / (X + 1));
+    const bx = pad + 12;
+    const by = pad + 18;
+
+    if (!isSnapped) {
+      for (let k = 0; k <= X; k += 1) {
+        const isLower = k < y;
+        const isUpper = k > X - y;
+        const fill = isLower ? "rgba(250, 199, 107, 0.85)"
+                   : isUpper ? "rgba(253, 164, 175, 0.82)"
+                   : "rgba(56, 232, 255, 0.78)";
+        for (let c = 0; c < k; c += 1) {
+          ctx.fillStyle = fill;
+          ctx.fillRect(bx + c * cell + 1, by + k * cell + 1, cell - 2, cell - 2);
+        }
+      }
+      ctx.font = "600 12px monospace";
+      ctx.fillStyle = "#fde68a"; ctx.fillText(`Lower Triangle (0..${y - 1}): area = ${(y * (y - 1)) / 2}`, bx + (X + 1) * cell + 18, by + 30);
+      ctx.fillStyle = "#67e8f9"; ctx.fillText(`Middle Trapezoid (${y}..${X - y}): area = ${(X * (X - 2 * y + 1)) / 2}`, bx + (X + 1) * cell + 18, by + 56);
+      ctx.fillStyle = "#fda4af"; ctx.fillText(`Upper Band (${X - y + 1}..${X}): area = ${y * X - (y * (y - 1)) / 2}`, bx + (X + 1) * cell + 18, by + 82);
+      ctx.fillStyle = "#cbd5e1"; ctx.fillText(`Total staircase = X(X+1)/2 = ${(X * (X + 1)) / 2}`, bx + (X + 1) * cell + 18, by + 114);
+      ctx.fillStyle = "#6ee7b7"; ctx.fillText(`Click "Snap" to merge Lower + Upper`, bx + (X + 1) * cell + 18, by + 144);
+      ctx.fillText(`into an exact ${y} × ${X} = ${y * X} rectangle!`, bx + (X + 1) * cell + 18, by + 162);
+    } else {
+      // Top block: snapped y x X rectangle!
+      for (let r = 0; r < y; r += 1) {
+        const upperLen = X - r;
+        const lowerLen = r;
+        for (let c = 0; c < upperLen; c += 1) {
+          ctx.fillStyle = "rgba(253, 164, 175, 0.85)";
+          ctx.fillRect(bx + c * cell + 1, by + r * cell + 1, cell - 2, cell - 2);
+        }
+        for (let c = 0; c < lowerLen; c += 1) {
+          ctx.fillStyle = "rgba(250, 199, 107, 0.90)";
+          ctx.fillRect(bx + (upperLen + c) * cell + 1, by + r * cell + 1, cell - 2, cell - 2);
+        }
+      }
+      ctx.strokeStyle = "#fde68a"; ctx.lineWidth = 2;
+      ctx.strokeRect(bx, by, X * cell, y * cell);
+
+      // Below: middle trimmed trapezoid
+      const my = by + (y + 1.2) * cell;
+      for (let k = y; k <= X - y; k += 1) {
+        const row = k - y;
+        for (let c = 0; c < k; c += 1) {
+          ctx.fillStyle = "rgba(56, 232, 255, 0.80)";
+          ctx.fillRect(bx + c * cell + 1, my + row * cell + 1, cell - 2, cell - 2);
+        }
+      }
+      ctx.font = "700 12.5px monospace";
+      ctx.fillStyle = "#fde68a"; ctx.fillText(`SNAPPED! Exact y × X = ${y} × ${X} = ${y * X} Rectangle`, bx + (X + 1) * cell + 18, by + 28);
+      ctx.font = "600 12px monospace";
+      ctx.fillStyle = "#fda4af"; ctx.fillText(`Every row (X−r) + r = ${X} identically!`, bx + (X + 1) * cell + 18, by + 54);
+      ctx.fillStyle = "#67e8f9"; ctx.fillText(`Middle Trapezoid = ${(X * (X - 2 * y + 1)) / 2}`, bx + (X + 1) * cell + 18, by + 88);
+      ctx.fillStyle = "#6ee7b7"; ctx.fillText(`2·Mid + 2yX − X = ${X * (X - 2 * y + 1) + 2 * y * X - X} = ${X}²!`, bx + (X + 1) * cell + 18, by + 120);
+      ctx.fillStyle = "#c4b5fd"; ctx.fillText(`Degree-3 H₃(${X}) = (${X}³−${X})/2 = ${(X * X * X - X) / 2}`, bx + (X + 1) * cell + 18, by + 152);
+    }
+  }
+
+  function render() {
+    tabBtns.forEach(b => b.setAttribute("aria-selected", String(b.dataset.tab === activeTab)));
+
+    if (activeTab === "circle") {
+      const roots = findRealRoots(cubP, cubQ);
+      const disc = -4 * cubP * cubP * cubP - 27 * cubQ * cubQ;
+      const cx = -cubQ / 2, cy = (1 - cubP) / 2, R2 = cx * cx + cy * cy;
+      ctrlEl.innerHTML = `<div class="ctrl-label">Tab 1 — Pure ℝ² Geometric Solver: Y = X² Intersecting #085 Origin-Pinned Circle (0 ℂ · 0 Trig)</div>
+        <div class="pill-row">
+          <button type="button" data-pres="-3,-1" aria-pressed="${cubP === -3 && cubQ === -1}">x³ − 3x − 1 = 0 (Wantzel Classic)</button>
+          <button type="button" data-pres="-6,-2" aria-pressed="${cubP === -6 && cubQ === -2}">x³ − 6x − 2 = 0</button>
+          <button type="button" data-pres="-4,-1" aria-pressed="${cubP === -4 && cubQ === -1}">x³ − 4x − 1 = 0</button>
+          <button type="button" data-pres="-1,-2" aria-pressed="${cubP === -1 && cubQ === -2}">x³ − x − 2 = 0 (1 Real Root)</button>
+        </div>
+        <div class="slider-box">
+          <div class="slider-row"><span>Linear coeff <code>p = ${cubP.toFixed(2)}</code>:</span><input id="slCubP" type="range" min="-6" max="-0.5" step="0.25" value="${cubP}"></div>
+          <div class="slider-row"><span>Constant coeff <code>q = ${cubQ.toFixed(2)}</code>:</span><input id="slCubQ" type="range" min="-3.5" max="3.5" step="0.25" value="${cubQ}"></div>
+        </div>`;
+      stageEl.innerHTML = `<div class="canvas-stage"><canvas id="cvCircle" width="760" height="360"></canvas></div>`;
+      drawCircleCanvas(cubP, cubQ, roots);
+      const isCasus = disc > 0;
+      sumEl.innerHTML = `<strong>Depressed Cubic: <code>x³ ${cubP < 0 ? "−" : "+"} ${Math.abs(cubP).toFixed(2)}x ${cubQ < 0 ? "−" : "+"} ${Math.abs(cubQ).toFixed(2)} = 0</code></strong> · Discriminant <code>Δ = −4p³ − 27q² = ${disc.toFixed(2)}</code> → <strong>${isCasus ? "CASUS IRREDUCIBILIS (3 Distinct Real Roots in ℝ²!)" : "1 Real Root Regime"}</strong><br><span style="color:var(--muted);font-family:var(--font-sans);font-size:13.5px;">Because <code>(X − ${cx.toFixed(2)})² + (Y − ${cy.toFixed(2)})² = ${R2.toFixed(2)}</code> meets <code>Y = X²</code> directly in <code>ℝ²</code>, <code>ω</code> never enters the plane — zero <code>ℂ</code>, zero <code>cos/arccos</code>!</span>`;
+      renderCards([
+        { t: "Real Roots Hit", f: "Y = X² ∩ Circle", v: `${roots.length} Roots`, c: isCasus ? "exact" : "ok", d: roots.map(r => r.toFixed(4)).join(" , ") },
+        { t: "Circle Center", f: "(−q/2, (1−p)/2)", v: `(${cx.toFixed(2)}, ${cy.toFixed(2)})`, c: "gold", d: `Radius² = ${R2.toFixed(3)} (pinned at 0,0)` },
+        { t: "Discriminant Δ", f: "−4p³ − 27q²", v: disc.toFixed(1), c: isCasus ? "crimson" : "ok", d: isCasus ? "Δ > 0 → Wantzel 1D radical trap!" : "Δ ≤ 0 → 1 real root" },
+        { t: "Pole-Free Lock", f: "6x² − p > 0", v: `≥ ${(-cubP).toFixed(2)} > 0`, c: "exact", d: "p < 0 guarantees a² − b > 0 ∀ x ∈ ℝ!" },
+      ]);
+      ctrlEl.querySelectorAll("[data-pres]").forEach(b => b.addEventListener("click", () => {
+        const [np, nq] = b.dataset.pres.split(",").map(Number);
+        cubP = np; cubQ = nq; render();
+      }));
+      document.getElementById("slCubP").addEventListener("input", e => { cubP = Number(e.target.value); render(); });
+      document.getElementById("slCubQ").addEventListener("input", e => { cubQ = Number(e.target.value); render(); });
+      return;
+    }
+
+    if (activeTab === "pade") {
+      const st = PADE_STARTS[padeX0Idx];
+      const x0 = (st.num * SCALE) / st.den;
+      const methods = [
+        { name: "Newton (Order 2)", fn: stepNewton, col: "#94a3b8" },
+        { name: "Halley (Order 3)", fn: stepHalley, col: "#38e8ff" },
+        { name: "Kirara Band Padé [1/2] (Order 4)", fn: stepPade12, col: "#6ee7b7" },
+        { name: "Kirara Band Padé [2/2] (Order 5)", fn: stepPade22, col: "#fac76b" },
+      ];
+      const refStr = fmtFixed(REF_R1, 46);
+      const results = methods.map(m => {
+        let cur = x0;
+        const trace = [matchedDecimalDigits(cur, REF_R1)];
+        for (let k = 0; k < padeStep; k += 1) {
+          cur = m.fn(cur);
+          trace.push(matchedDecimalDigits(cur, REF_R1));
+        }
+        return { ...m, cur, digs: trace[trace.length - 1], trace };
+      });
+      const r1Best = results[3].cur;
+      const r2Best = 2n * SCALE - mulB(r1Best, r1Best);
+      const r3Best = mulB(r1Best, r1Best) - r1Best - 2n * SCALE;
+
+      ctrlEl.innerHTML = `<div class="ctrl-label">Tab 2 — Live 132-Digit BigInt Pure-ℚ Race on x³ − 3x − 1 = 0 (Verified Decimal(120) · Staged for Lean 4)</div>
+        <div class="pill-row">${PADE_STARTS.map((s, i) => `<button type="button" data-x0="${i}" aria-pressed="${i === padeX0Idx}">${s.label}</button>`).join("")}</div>
+        <div class="slider-box">
+          <div class="slider-row"><span>Iteration step <code>k = ${padeStep}</code>:</span><input id="slPk" type="range" min="0" max="4" value="${padeStep}"></div>
+        </div>`;
+
+      stageEl.innerHTML = results.map(r => {
+        const curStr = fmtFixed(r.cur, 46);
+        let pref = 0;
+        while (pref < curStr.length && pref < refStr.length && curStr[pref] === refStr[pref]) pref += 1;
+        const pct = Math.min(100, (r.digs / 120) * 100);
+        const digLbl = r.digs >= 120 ? "120+ exact digits!" : `${r.digs} exact decimal places`;
+        return `<div class="digit-row">
+          <div class="digit-head"><strong style="color:${r.col}">${r.name}</strong><span>${digLbl} (${r.trace.map(d => d >= 120 ? "120+" : d).join(" → ")})</span></div>
+          <div class="digit-bar"><div class="digit-fill" style="width:${pct}%;background:${r.col}"></div></div>
+          <div><span class="digit-match">${curStr.slice(0, pref)}</span><span class="digit-miss">${curStr.slice(pref)}</span></div>
+        </div>`;
+      }).join("");
+
+      sumEl.innerHTML = `<strong>Exact Target <code>r₁ = ${refStr}…</code></strong> · After <strong><code>k = ${padeStep}</code></strong> pure-<code>ℚ</code> leaps from <code>${st.label}</code>, <strong>Kirara Band Padé <code>[2/2]</code></strong> locks <strong><code>${results[3].digs >= 120 ? "120+" : results[3].digs}</code> digits</strong> vs. Newton’s <code>${results[0].digs}</code>!<br><span style="color:var(--muted);font-family:var(--font-sans);font-size:13.5px;"><strong>Pure Multiplication Recovery of All 3 Roots (Zero <code>ℂ</code>, Zero <code>√</code>):</strong> <code>r₂ = 2 − r₁² = ${fmtFixed(r2Best, 18)}…</code> · <code>r₃ = r₁² − r₁ − 2 = ${fmtFixed(r3Best, 18)}…</code></span>`;
+      renderCards([
+        { t: "Newton (Order 2)", f: `Step k = ${padeStep}`, v: `${results[0].digs >= 120 ? "120+" : results[0].digs} digs`, c: "ok", d: "Tangent line only" },
+        { t: "Halley (Order 3)", f: `Step k = ${padeStep}`, v: `${results[1].digs >= 120 ? "120+" : results[1].digs} digs`, c: "ok", d: "Quadratic curvature only" },
+        { t: "Kirara [1/2] (Ord 4)", f: "1 division", v: `${results[2].digs >= 120 ? "120+" : results[2].digs} digs`, c: "exact", d: "t / (1 + at + (b−a²)t²)" },
+        { t: "Kirara [2/2] (Ord 5)", f: "Exact cubic residual", v: `${results[3].digs >= 120 ? "120+" : results[3].digs} digs`, c: "gold", d: "120+ digits in 3 steps from x₀=2!" },
+      ]);
+      ctrlEl.querySelectorAll("[data-x0]").forEach(b => b.addEventListener("click", () => { padeX0Idx = Number(b.dataset.x0); render(); }));
+      document.getElementById("slPk").addEventListener("input", e => { padeStep = Number(e.target.value); render(); });
+      return;
+    }
+
+    const maxY = Math.max(1, Math.floor(trimX / 2));
+    if (trimY > maxY) trimY = maxY;
+    const h2 = (trimX * (trimX - 1)) / 2;
+    const midTrap = (trimX * (trimX - 2 * trimY + 1)) / 2;
+    const rectArea = trimY * trimX;
+    const h3 = (trimX * trimX * trimX - trimX) / 2;
+    const shiftedArea = (trimX * trimX - 3) * trimX;
+
+    ctrlEl.innerHTML = `<div class="ctrl-label">Tab 3 — y-Trim Staircase Dissection &amp; Degree-3 H₂(X) Shifted Trapezoid (17-M1 Sealed in Lean 4.36)</div>
+      <div class="pill-row">
+        <button type="button" id="btnSnap" aria-pressed="${snapped}">${snapped ? "✓ Snapped: Lower + Upper = y × X Rectangle (Click to Unfold)" : "Snap Lower Triangle + Upper Band → y × X Rectangle!"}</button>
+      </div>
+      <div class="slider-box">
+        <div class="slider-row"><span>Grid size <code>X = ${trimX}</code>:</span><input id="slTx" type="range" min="4" max="16" value="${trimX}"></div>
+        <div class="slider-row"><span>Symmetric peel <code>y = ${trimY}</code> (<code>1 ≤ y ≤ ⌊X/2⌋</code>):</span><input id="slTy" type="range" min="1" max="${maxY}" value="${trimY}"></div>
+      </div>`;
+    stageEl.innerHTML = `<div class="canvas-stage"><canvas id="cvTrim" width="760" height="330"></canvas></div>`;
+    drawTrimCanvas(trimX, trimY, snapped);
+    sumEl.innerHTML = `<strong>Symmetric <code>y</code>-Peel Identity (<code>X = ${trimX}, y = ${trimY}</code>):</strong> <code>2·MidTrapezoid + 2·y·X − X = 2(${midTrap}) + 2(${rectArea}) − ${trimX} = <strong>${trimX * trimX} = ${trimX}²</strong></code>!<br><span style="color:var(--muted);font-family:var(--font-sans);font-size:13.5px;"><strong>Degree-3 Shifted Trapezoid (<code>s = −1</code>):</strong> <code>top = H₂(${trimX}) − 1 = ${h2 - 1}</code>, <code>bottom = ${h2 + trimX - 2}</code>, <code>height = ${trimX}</code> → doubled area <code>(X² − 3)·X = ${shiftedArea.toLocaleString()}</code> (hits <code>1</code> at the 3 real roots of <code>x³ − 3x − 1 = 0</code>!).</span>`;
+    renderCards([
+      { t: "Snapped Rect", f: "Lower + Upper", v: `${trimY} × ${trimX} = ${rectArea}`, c: "gold", d: "Exact rectangle for all X, y!" },
+      { t: "Mid Trapezoid", f: "X(X − 2y + 1) / 2", v: `${midTrap}`, c: "exact", d: `2·Mid + 2yX − X = ${trimX * trimX}` },
+      { t: "Half-Sum H₂(X)", f: "X(X − 1) / 2", v: `${h2}`, c: "ok", d: `Lifts to H₃(${trimX}) = ${h3}` },
+      { t: "Shifted s = −1", f: "(X² − 3) · X", v: shiftedArea.toLocaleString(), c: "crimson", d: "Hits 1 at x³ − 3x − 1 = 0!" },
+    ]);
+    document.getElementById("btnSnap").addEventListener("click", () => { snapped = !snapped; render(); });
+    document.getElementById("slTx").addEventListener("input", e => { trimX = Number(e.target.value); render(); });
+    document.getElementById("slTy").addEventListener("input", e => { trimY = Number(e.target.value); render(); });
+  }
+
+  tabBtns.forEach(b => b.addEventListener("click", () => { activeTab = b.dataset.tab; render(); }));
+  render();
+})();
+</script>
+</body>
+</html>
