@@ -121,9 +121,16 @@
     return m + ':' + (s < 10 ? '0' + s : String(s));
   }
 
+  function isMainLandingPage() {
+    if (document.querySelector('main.landing')) return true;
+    const p = (window.location.pathname || '').replace(/\/+$/, '');
+    return p === '' || p === '/lemniscate' || /(?:^|\/)index\.html$/i.test(p);
+  }
+
+  const isLanding = isMainLandingPage();
   const state = loadState();
   const audio = new Audio();
-  audio.preload = state.userPaused ? 'none' : 'auto';
+  audio.preload = (isLanding || state.userPaused) ? 'none' : 'auto';
   audio.volume = state.volume;
   audio.muted = state.muted;
 
@@ -212,7 +219,10 @@
     '<span class="eft-audio-top-icon" aria-hidden="true">▶</span>' +
     '<span class="eft-audio-top-label">Music</span>';
   const siteNav = document.querySelector('header.site-nav');
-  if (siteNav) {
+  const siteNavRight = siteNav ? siteNav.querySelector('.site-nav-right') : null;
+  if (siteNavRight) {
+    siteNavRight.appendChild(topBtn);
+  } else if (siteNav) {
     siteNav.appendChild(topBtn);
   } else {
     topBtn.classList.add('eft-audio-top-fallback');
@@ -294,7 +304,9 @@
     elTitle.textContent = track.title;
     elSub.textContent = playingNow
       ? 'Playing · Shuffle ' + (state.pos + 1) + '/' + TRACKS.length
-      : (waitingForGesture ? 'Soundtrack ready · tap anywhere or ▶' : 'Paused · Click ▶ to resume');
+      : (waitingForGesture
+        ? 'Soundtrack ready · tap anywhere or ▶'
+        : (isLanding ? 'Quiet on Home · Click ▶ to play' : 'Paused · Click ▶ to resume'));
     elDur.textContent = Number.isFinite(audio.duration) && audio.duration > 0
       ? formatTime(audio.duration)
       : track.duration;
@@ -549,12 +561,46 @@
   window.addEventListener('pagehide', saveState);
   window.addEventListener('beforeunload', saveState);
 
-  // Initialize UI and autoplay by default until the visitor explicitly presses Pause
+  // Initialize UI: stay quietly paused on the main landing screen unless clicked,
+  // and auto-start on all other screens until the visitor explicitly presses Pause.
   applyModeClass();
   updateVolumeUI();
-  loadCurrentTrack(!state.userPaused && state.playing);
+  loadCurrentTrack(!isLanding && !state.userPaused);
 
-  // Close open Journal nav dropdown when clicking outside or pressing Escape
+  // Mutual exclusion + viewport-safe alignment for all header dropdown menus (Labs, Vaults, Journal)
+  function positionDropdown(detailsEl) {
+    const drop = detailsEl.querySelector('.site-nav-dropdown');
+    if (!drop) return;
+    if (detailsEl.classList.contains('site-nav-group-menu')) {
+      drop.style.left = '0px';
+      drop.style.right = 'auto';
+      const rect = drop.getBoundingClientRect();
+      const vw = window.innerWidth || document.documentElement.clientWidth || 1024;
+      if (rect.right > vw - 10) {
+        const shift = Math.min(rect.right - (vw - 10), rect.left - 10);
+        drop.style.left = (-Math.max(0, Math.round(shift))) + 'px';
+      }
+    } else if (siteNav) {
+      const navRect = siteNav.getBoundingClientRect();
+      drop.style.top = Math.round(navRect.bottom + 6) + 'px';
+    }
+  }
+
+  document.querySelectorAll('details.site-nav-menu').forEach((menu) => {
+    menu.addEventListener('toggle', () => {
+      if (!menu.open) return;
+      document.querySelectorAll('details.site-nav-menu[open]').forEach((other) => {
+        if (other !== menu) other.removeAttribute('open');
+      });
+      positionDropdown(menu);
+    });
+  });
+
+  window.addEventListener('resize', () => {
+    document.querySelectorAll('details.site-nav-menu[open]').forEach(positionDropdown);
+  });
+
+  // Close open nav dropdowns when clicking outside or pressing Escape
   document.addEventListener('click', (e) => {
     document.querySelectorAll('details.site-nav-menu[open]').forEach((el) => {
       if (!el.contains(e.target)) el.removeAttribute('open');
