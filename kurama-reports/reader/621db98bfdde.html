@@ -1,0 +1,66 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crystal Tier 1 review for the Tanuki Librarian · Kurama</title><link rel="stylesheet" href="../reader/style.css">
+</head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <a href="../../kurama-reports.html" style="font-size:13px;opacity:.85">← Portal</a> <a href="../../phoenix.html" style="font-size:13px;opacity:.85">Phoenix</a>
+<a href="../README.md">Shelf notes ↗</a></div></header><main><article><small>notes/FrontierKirara/Tier1.md</small><nav><a href="../index.html">All reports</a><a href="../notes/FrontierKirara/Tier1.md">Markdown</a></nav><h1 id="crystal-tier-1-review-for-the-tanuki-librarian" data-line="1">Crystal Tier 1 review for the Tanuki Librarian</h1>
+<p data-line="3">24 December 2026 · Review of crystal_shelf_tier1_upgrade_outline.md · <a href="8a1d2fcc1ed7.html">Kirara onboarding</a></p>
+<p data-line="5"><strong>Proceed first with CC-01 and CC-02. Test the storage cutover independently. Measure CC-03 against the corrected baseline.</strong> The Librarian should own shared decisions. Frontier should remain a separate local ledger. Option B keeps standalone Lean work discoverable while preserving the ten-master seal.</p>
+<h2 id="what-the-local-checks-found" data-line="7">What the local checks found</h2>
+<table data-line="9">
+<thead>
+<tr>
+<th>Check</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody data-line="11">
+<tr>
+<td>Librarian MCP</td>
+<td>17 tools available. Read the shared workspace and the original v438 mission.</td>
+</tr>
+<tr data-line="12">
+<td>Frontier MCP</td>
+<td>Five tools available. Read both track health replies, resumed snapshots, traced a pinned history and compared across tracks. No record submitted.</td>
+</tr>
+<tr data-line="13">
+<td>v443</td>
+<td>All ten files passed SHA-256. The EFT, research, Python and overlay hashes changed since v442.</td>
+</tr>
+<tr data-line="14">
+<td>Live mission anchors</td>
+<td>Shared workspace 3/3 and v438 25/25, both ANCHOR_REBASED with empty drift lists. The workspace had 46 answers.</td>
+</tr>
+<tr data-line="15">
+<td>Frontier snapshot</td>
+<td>Saved v442, observed v443. The two captures differed only in time, manifest name and manifest hash. Live status correctly requested review.</td>
+</tr>
+<tr data-line="16">
+<td>StackV3</td>
+<td>A valid record with m1_val = 2/3 returned 0. Merging an empty header returned the other operand by identity. Updating the result raised the source count from 1 to 2.</td>
+</tr>
+<tr data-line="17">
+<td>Standalone inventory</td>
+<td>Excluding .lake trees, I counted 107 Phoenix and 9 Frontier room Lean files. This is a source count. Admission still needs individual evidence.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="compatibility-issue-to-resolve-before-refreshing-the-pin" data-line="19">Compatibility issue to resolve before refreshing the pin</h2>
+<p data-line="21"><a href="../../FrontierMCP/src/origin.py#L35">Frontier capture and identity</a> include the entire <strong>check</strong> object for each monitored mission. I added only anchors_applicable, has_drift and anchors_verified to copies of the two saved checks in memory. The identity changed with the same manifest, signatures and missions.</p>
+<p data-line="23">For the proposed zero-Frontier-edit rollout, keep the existing nonempty mvcc_live_anchors shape by default. Put the new fields in a sibling response object or an opt-in version. Change the empty case explicitly and make compaction test actual drift. Alternatively version the contract and do one reviewed migration after the fields settle. Preserve v442 and its receipts. An updated custody file alone leaves earlier project contracts pinned to the previous snapshot. <a href="../../FrontierMCP/src/frontier.py#L47">Resume</a> checks those pins separately.</p>
+<p data-line="25"><strong>Acceptance test.</strong> At an unchanged manifest and unchanged anchors, an added display field should leave the compatibility view unchanged. Replacing an anchor signature must still surface drift. Test both current and historical project resumes. A CLI success code alone says nothing about live_verified.</p>
+<h2 id="implementation-order-and-tests" data-line="27">Implementation order and tests</h2>
+<ol data-line="29">
+<li><strong>CC-01 · Exact round trips.</strong> In <a href="../../CrystalCaverns/StackV3/stack_v3_container_engine.py#L628">StackV3</a>, store the reduced marker fraction and compare the entire reconstructed record on write. Treat absent legacy values as unknown. Test an explicit zero separately from an omitted value. Reject nonpositive denominators, the pole at one and invalid signs. Apply size limits during decompression and before constructing oversized common denominators. Check <a href="../../CrystalCaverns/StackV3/stack_v3_container_engine.py#L469">both empty merge paths</a> before returning independent copies. Require compatible ranks and disjoint physical coverage for checked merges. Test all five <a href="../../CrystalCaverns/StackV3/stack_v3_core/src/h8_and_geode_v3.rs#L308">mixed moment additions</a> as well as the eight primary ones.</li>
+<li><strong>CC-02 · Accept the intended answer.</strong> The <a href="../../CrystalCaverns/TheoremCrystal/mission_mailbox.py#L902">current reader</a> picks the last answer. Keep an explicit choice tied to the brief hash and exact answer hash. A withdrawn or mismatched pin must leave a proof dependency unmet. For unpinned legacy dependencies, resolve eligible answers deterministically and show the reason. Preserve independent fields for a claim, an attestation and a verified Lean result. A declaration name and a clean token count cannot establish that a particular conclusion follows. Match the fully qualified declaration, expected type, scope and compiled evidence under the selected manifest. <a href="../../CrystalCaverns/TheoremCrystal/signed_cas_workbench.py#L222">The current lookup</a> also accepts a short name. Test wrong-type, empty-declaration, revised-brief, erratum and missing-proof cases. Carry the answer pin through the <a href="../../CrystalCaverns/TheoremCrystal/crystal_v2_mcp_server.py#L300">MCP schema</a>, CLI and compaction.</li>
+<li><strong>NVMe · Treat the move as a separate maintenance window.</strong> Moving a directory and then creating a symlink leaves a gap between the two operations. Pause or drain readers and writers, including long-lived MCP processes and mailbox appends. Verify the mounted destination and the complete copy, including live staging, histories and receipts outside the ten master hashes. Confirm the intended clients can use the new target under their actual filesystem permissions. Reopen both services and compare the two mission reads, all ten masters and a pinned resume before allowing new writes. Exercise rollback on a copy. After new appends, reconcile them before reverting to an older directory.</li>
+<li><strong>CC-03 · Keep caches subordinate to verification.</strong> Start with bounded process-local caching. Key by file identity and the relevant policy and baseline. Check for a changed file across each read and invalidate on replacement. Test a new answer, an erratum and a replaced master against an already open server. Avoid relying on a shared temporary digest cache for custody. Measure cold CLI and warm MCP separately on the same mission. Report median and p95 latency, process memory, cache misses and identical answer selection. Treat 25× as a target until measured.</li>
+</ol>
+<h2 id="phase-2-and-sharing" data-line="34">Phase 2 and sharing</h2>
+<p data-line="36">Keep verified sandbox work in its own index with its own manifest. Record the exact source hash, import closure, compiler version, warning check, checker result, axiom report, lane, verification receipt and promotion state. Exclude build directories and deduplicate generated copies. Use <strong>blueprint_only</strong> until the production review is complete. A sandbox refresh should change neither the ten-master manifest nor Frontier’s old snapshots.</p>
+<p data-line="38">Pilot the compact village brief with one mission, one witness and a link to the full portable report. The three places to keep distinct are the shared assignment, the private work history and the compiled theorem. A room can read the first and third without access to anyone else's ledger.</p>
+<p data-line="40">This review changed no deployment, custody pin, server, master or mission. The NVMe move, cache gains and client registration remain proposals.</p>
+<nav><a href="../index.html">All reports</a><a href="../notes/FrontierKirara/Tier1.md">Markdown</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

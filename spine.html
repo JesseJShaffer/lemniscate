@@ -8,17 +8,27 @@
   <link rel="stylesheet" href="assets/site.css" />
   <script src="assets/eft_spine_companion_data.js"></script>
   <style>
-    html, body {
+    html {
       width: 100%; height: 100%;
       background: var(--bg-deep); color: var(--text-primary);
       font-family: var(--font-sans); font-size: 12.5px; line-height: 1.42;
       overflow: hidden;
     }
+    body {
+      width: 100%; height: 100vh; height: 100dvh;
+      margin: 0;
+      display: flex; flex-direction: column;
+      background: var(--bg-deep); color: var(--text-primary);
+      font-family: var(--font-sans); font-size: 12.5px; line-height: 1.42;
+      overflow: hidden;
+    }
+    .site-nav { flex: 0 0 auto; }
 
     .app-shell {
       display: flex;
-      width: 100vw;
-      height: calc(100vh - var(--nav-h));
+      width: 100%;
+      flex: 1 1 auto;
+      min-height: 0;
       overflow: hidden;
     }
 
@@ -360,8 +370,12 @@
       font-size: 10.5px; font-weight: 700; padding: 2px 5px; text-align: right; outline: none;
     }
 
+    @media (max-width: 1280px) {
+      .side-panel { width: 360px; flex: 0 0 360px; }
+    }
+
     @media (max-width: 980px) {
-      html, body { overflow-y: auto; height: auto; }
+      html, body { overflow-y: auto; height: auto; display: block; }
       .app-shell { flex-direction: column; height: auto; min-height: calc(100vh - var(--nav-h)); overflow: visible; }
       .stage-column { height: 68vh; min-height: 460px; flex: none; }
       .side-panel { width: 100%; flex: none; height: auto; border-left: none; border-top: 1px solid var(--border); overflow: visible; }
@@ -1957,7 +1971,8 @@
     function updateHUD() {
       const assetText = HAS_COMPANION ? '78,498 Primes (≤10⁶)' : 'Standalone Sieve (≤250k)';
       dom.hudAssetPill.textContent = assetText;
-      $('navAssetMeta').textContent = assetText;
+      const navMetaEl = $('navAssetMeta');
+      if (navMetaEl) navMetaEl.textContent = assetText;
       const scName = state.radialScale === 'linear' ? 'Linear' : state.radialScale === 'log' ? 'Log-Radial' : 'F_log Rung';
       dom.hudScalePill.textContent = 'Scale: ' + scName;
 
@@ -2492,9 +2507,13 @@
     window.onload = function () {
       populatePresets();
       bindEvents();
+      resizeAll();
       applyQueryParams();
       updateHUD();
       resizeAll();
+      if (typeof ResizeObserver !== 'undefined') {
+        new ResizeObserver(() => resizeAll()).observe(dom.stageWrap);
+      }
       requestAnimationFrame(renderLoop);
     };
   })();

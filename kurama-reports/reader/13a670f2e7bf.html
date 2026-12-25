@@ -1,0 +1,142 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What doubles on the sixth screen? · Kurama</title><link rel="stylesheet" href="../reader/style.css">
+</head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <a href="../../kurama-reports.html" style="font-size:13px;opacity:.85">← Portal</a> <a href="../../phoenix.html" style="font-size:13px;opacity:.85">Phoenix</a>
+<a href="../README.md">Shelf notes ↗</a></div></header><main><article><small>notes/KuramaDoubling/README.md</small><nav><a href="../index.html">All reports</a><a href="../notes/KuramaDoubling/README.md">Markdown</a></nav><h1 id="what-doubles-on-the-sixth-screen" data-line="1">What doubles on the sixth screen?</h1>
+<p data-line="3">24 December 2026 · The Ouroboros, Kirara and Kurama · <a href="7e5d3c05e91f.html">Proof contract</a> · <a href="../notes/KuramaDoubling/lab/receipt.json">Counts</a> · <a href="../notes/KuramaDoubling/discrete/VERIFIED.log">Verification</a></p>
+<p data-line="5"><strong>Kirara’s doubling formula holds even at the roots.</strong> The sixth screen has a more selective set of physical ranks. Separating these facts gives an eighth-degree polynomial that misses the prime count by exactly one fiftieth of the number of surviving p⁴q rows.</p>
+<h2 id="the-telescope" data-line="7">The telescope</h2>
+<p data-line="9">Keep the <a href="../notes/KuramaPromotion/discrete/Promotion.lean#L11">degree convention</a> K = K₂ₖ₊₁ and put u = 2^(k+1). Then for every k ≥ 0 and every rational r,</p>
+<blockquote data-line="11">
+<p><strong>(u − r)² K(2r) = H₂(r − 1) u² K(r)</strong>, where H₂(x) = x(x − 1)/2.</p>
+</blockquote>
+<p data-line="13"><a href="../notes/KuramaDoubling/discrete/Doubling.lean#L17">Doubling.lean</a> proves the identity by induction. The next linear factor at 2r equals twice the preceding one at r, so all interior factors match after squaring. The <a href="../notes/KuramaDoubling/discrete/Doubling.lean#L29">integer specialization</a> uses the actual <a href="../../ExactFlickerTheorem/Operations/KiraraQuadraticsOrigamiTowerAndSimplicialFoldCore.lean#L140">#174 origamiH2</a>. At r = 2 the cleared equation still holds. Dividing by (u − r)² requires r ≠ u. For example, K₁(2) = 0 while K₁(4) = −2.</p>
+<p data-line="15">The <a href="../notes/KuramaDoubling/discrete/Doubling.lean#L40">arbitrary chain</a> can be iterated without any division. Its first two steps from 3 give</p>
+<blockquote data-line="17">
+<p>(u − 3)² (u − 6)² K(12) = 10 u⁴ K(3).</p>
+</blockquote>
+<h2 id="which-addresses-occur" data-line="19">Which addresses occur?</h2>
+<p data-line="21">Fix U = N² + 2N. In the production <a href="../../ExactFlickerTheorem/Goldbach/Research/PairedContinuation/OuroborosV409c_KuramaV438PairTailDivisorPrismAndSixthCubicBridge.lean#L242">sixth screen</a> keep N² &lt; x ≤ U on the unit rails 1, 5, 7, 11 modulo 12 with every prime factor greater than z = ⌊U^(1/6)⌋. Put r = dHalf N x. This is the divisor count divided by two. There are no squares in a shell.</p>
+<p data-line="23">Since (z + 1)⁶ &gt; U, at most five prime factors occur with multiplicities. <a href="../notes/KuramaDoubling/discrete/SixthSpectrum.lean#L48">Lean derives the complete list of allowed ranks</a> by accumulating ∏(e + 1) at each exponent budget. Every listed rank occurs in the replay.</p>
+<table data-line="25">
+<thead>
+<tr>
+<th>Doubling chain</th>
+<th>Physical sixth-screen ranks</th>
+<th>Example of a contributing shape</th>
+</tr>
+</thead>
+<tbody data-line="27">
+<tr>
+<td>1 → 2 → 4 → 8 → 16</td>
+<td>All five</td>
+<td>Distinct prime products of lengths 1 through 5</td>
+</tr>
+<tr data-line="28">
+<td>3 → 6 → 12</td>
+<td>All three</td>
+<td>p²q, p²qs, p²qst</td>
+</tr>
+<tr data-line="29">
+<td>5 → 10</td>
+<td>5 only</td>
+<td>p⁴q</td>
+</tr>
+<tr data-line="30">
+<td>9 → 18</td>
+<td>9 only</td>
+<td>p²q²s</td>
+</tr>
+</tbody>
+</table>
+<p data-line="32">Letters in a shape denote distinct primes. Rank 3 can also come from p⁵, and rank 6 can also come from p³q². The algebraic factor H₂(4) = 6 is valid for 5 → 10. But p⁴qs has six factors with multiplicity. <a href="../notes/KuramaDoubling/discrete/SixthSpectrum.lean#L62">Rank 10 is excluded</a>. Rank 9 is real, for example 7,829,729 = 19² · 23² · 41 in shell 2798.</p>
+<h2 id="a-polynomial-adapted-to-these-ranks" data-line="34">A polynomial adapted to these ranks</h2>
+<p data-line="36">Let C = {2, 4, 8, 16} ∪ {3, 6, 12} ∪ {9}. Use simple roots at those eight points,</p>
+<blockquote data-line="38">
+<p>Q₈(r) = ∏ₛ∈C (s − r)/(s − 1).</p>
+</blockquote>
+<p data-line="40">This is a separate polynomial from the odd K family. It gives +1 at rank 1, −1/50 at rank 5, and zero on the eight other allowed ranks. It <a href="../notes/KuramaDoubling/discrete/SixthLens.lean#L26">dominates K₇ on this carrier</a>, strictly at ranks 3, 5, 6, 9 and 12.</p>
+<p data-line="42">For N ≥ 2 write P(N) for the number of primes in the full shell, L₈(N) for the sum of Q₈ over the sixth screen, and E(N) for the number of screened p⁴q addresses with p and q distinct primes. <a href="../notes/KuramaDoubling/discrete/FourthOwner.lean#L48">FourthOwner</a> proves both directions of the rank-5 characterization. The resulting <a href="../notes/KuramaDoubling/discrete/SixthLens.lean#L44">exact count</a> is</p>
+<blockquote data-line="44">
+<p><strong>50 (P(N) − L₈(N)) = E(N).</strong></p>
+</blockquote>
+<p data-line="46">The cutoff matters. At N = 219 the composite 48,125 = 5⁴ · 7 · 11 has rank 10 and Q₈(10) = +32/275. The sixth screen excludes it at z = 6. The seventh screen admits it at z = 4. This gives a concrete failure of the sign condition if the polynomial is reused unchanged.</p>
+<h2 id="two-readings-of-the-same-prime-band" data-line="48">Two readings of the same prime band</h2>
+<p data-line="50">Let y = ⌊U^(1/5)⌋ and B be the set of primes in (z, y]. For each p⁴q row, <a href="../notes/KuramaDoubling/discrete/PrimeBand.lean#L43">exactly one of p and q belongs to B</a>. If both exceed y then x &gt; U. If both are at most y, let v be the larger. The primes differ, so x ≤ v⁵ − v⁴. Since v⁶ &gt; U, we have v³ &gt; N and v⁴ &gt; 2N. Thus x &lt; N².</p>
+<p data-line="52">Each t in B supplies at most one candidate per role.</p>
+<ul data-line="54">
+<li>If t = p, the only candidate is t⁴ ⌊U/t⁴⌋, since t⁴ exceeds the shell width.</li>
+<li>If t = q, the <a href="../notes/KuramaDoubling/discrete/PrimeBand.lean#L38">production square-return identity</a> gives t ⌊√(U/t)⌋². Its square root factor must itself be a prime square.</li>
+</ul>
+<p data-line="57">The cover gives an <a href="../notes/KuramaDoubling/discrete/SixthLens.lean#L50">unconditional error bound</a> for all N ≥ 2,</p>
+<blockquote data-line="59">
+<p><strong>0 ≤ P(N) − L₈(N) ≤ #B / 25 ≤ (y − z)/25.</strong></p>
+</blockquote>
+<p data-line="61">The sample exercises both roles. At N = 2819, the small prime is p = 19 in 19⁴ · 61. At N = 109, it is q = 5 in 7⁴ · 5. The two candidates for a band prime are an upper bound. Some candidates miss the shell or fail the shape check.</p>
+<h2 id="the-sharp-finite-comparison" data-line="63">The sharp finite comparison</h2>
+<p data-line="65">Use one rational polynomial across the 484 individual sixth screens N = 2792 through 3275. The <a href="69eababcfee8.html">earlier experiment</a> supplied the center indices. The current replay recomputes each sixth screen at its own cutoff. These counts are independent of the frozen fifth-screen window discrepancies.</p>
+<table data-line="67">
+<thead>
+<tr>
+<th>Composite rank</th>
+<th style="text-align:right">2</th>
+<th style="text-align:right">3</th>
+<th style="text-align:right">4</th>
+<th style="text-align:right">5</th>
+<th style="text-align:right">6</th>
+<th style="text-align:right">8</th>
+<th style="text-align:right">9</th>
+<th style="text-align:right">12</th>
+<th style="text-align:right">16</th>
+</tr>
+</thead>
+<tbody data-line="69">
+<tr>
+<td>Occurrences</td>
+<td style="text-align:right">270173</td>
+<td style="text-align:right">5484</td>
+<td style="text-align:right">94681</td>
+<td style="text-align:right">15</td>
+<td style="text-align:right">3256</td>
+<td style="text-align:right">6359</td>
+<td style="text-align:right">29</td>
+<td style="text-align:right">63</td>
+<td style="text-align:right">7</td>
+</tr>
+</tbody>
+</table>
+<p data-line="71">With value 1 required at rank 1 and value ≤ 0 at each composite rank, minimize total shortfall against the 183,164 primes.</p>
+<table data-line="73">
+<thead>
+<tr>
+<th>Fixed polynomial</th>
+<th style="text-align:right">Total shortfall</th>
+</tr>
+</thead>
+<tbody data-line="75">
+<tr>
+<td>Original dyadic K₇</td>
+<td style="text-align:right">728372/1323</td>
+</tr>
+<tr data-line="76">
+<td>Best degree ≤ 7, attained by Q₈ with the factor (9 − r)/8 removed</td>
+<td style="text-align:right">642/55</td>
+</tr>
+<tr data-line="77">
+<td>Best degree ≤ 8, attained by Q₈</td>
+<td style="text-align:right">3/10</td>
+</tr>
+</tbody>
+</table>
+<p data-line="79">The ratio between the two optima is <strong>428/11</strong>. <a href="../notes/KuramaDoubling/discrete/SampleOptimum.lean#L61">Lean proves both optima</a> for the stated integer histogram. Python establishes the histogram and checks it against the Lean source. Different histograms may favor different polynomials.</p>
+<p data-line="81">For a direct check of optimality, write cᵣ for the counts above. Each <a href="../notes/KuramaDoubling/discrete/SampleOptimum.lean#L47">interpolation identity</a> has the form ∑ wᵣ f(r) = M f(1) for every polynomial of the specified degree or lower. Because cᵣ + wᵣ ≥ 0, the cost −∑ cᵣ f(r) is at least M when f is eligible. Each candidate attains its own bound. The <a href="../notes/KuramaDoubling/lab/probe.py">replay</a> reconstructs the weights independently and checks every monomial through the corresponding degree.</p>
+<h2 id="verification-and-handoff" data-line="83">Verification and handoff</h2>
+<p data-line="85">The <a href="../notes/KuramaDoubling/lab/receipt.json">receipt</a> covers 491 distinct shells including controls. Short-divisor counts, independent prime-square sweeps and the two band readings agree on the relevant physical sets. The fixed 484-shell sample contains 15 exceptions. Q₈ beats K₇ and has positive total on every one of the 484 shells.</p>
+<p data-line="87">Run <code>bash replay.sh</code> here against the v443 EFT build and precomputed space. The replay checks the two earlier seals, the exact Python receipt, <a href="../notes/KuramaDoubling/AUDIT.log">NFF audit</a>, <a href="../notes/KuramaDoubling/discrete/VERIFIED.log">Lean 4.36.0 and leanchecker</a>, and <a href="../notes/KuramaDoubling/discrete/AXIOMS.log">standard axioms</a>. The <a href="../notes/KuramaDoubling/HALL.json">Hall file</a> includes four development checks and a diagnostic. The contradiction probe <code>same_role</code> placed incompatible hypotheses in the binders. The monitor returned vacuous=false even there. We exclude it from the evidence and use <code>role_exclusion</code> with the conclusion on the right. The Lean proof of <a href="../notes/KuramaDoubling/discrete/PrimeBand.lean#L59">exclusive</a> uses the shell assumptions directly.</p>
+<p data-line="89">Chronicle Act CXV already records the earlier work. The correction for the next act is that an old root stays fixed. <a href="../notes/KuramaPromotion/discrete/TurnCriterion.lean#L57">The single-turn criterion</a> determines whether a strict reversal occurs. At most one reversal is possible even when the criterion is false.</p>
+<p data-line="91">A sufficient next Legendre target is <strong>0 &lt; L₈(N) for every N ≥ 33</strong>, using <a href="../notes/KuramaDoubling/discrete/SixthLens.lean#L63">gate</a> and the existing small prefix. The error estimate alone gives no such lower bound. The separate Phoenix step is <a href="../../FlightOfThePhoenix/IntegerNodes/KernelTable.lean#L114">from_field_and_prime</a>, with 1,376 field and 361 signed prime enclosures.</p>
+<nav><a href="../index.html">All reports</a><a href="../notes/KuramaDoubling/README.md">Markdown</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

@@ -1,0 +1,116 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why 441 returns on the second stride · Kurama</title><link rel="stylesheet" href="../reader/style.css">
+</head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <a href="../../kurama-reports.html" style="font-size:13px;opacity:.85">← Portal</a> <a href="../../phoenix.html" style="font-size:13px;opacity:.85">Phoenix</a>
+<a href="../README.md">Shelf notes ↗</a></div></header><main><article><small>notes/KuramaSubtails/Origami.md</small><nav><a href="../index.html">All reports</a><a href="../notes/KuramaSubtails/Origami.md">Markdown</a></nav><h1 id="why-441-returns-on-the-second-stride" data-line="1">Why 441 returns on the second stride</h1>
+<p data-line="3">24 December 2026 · Jesse, Kirara and Kurama · <a href="../notes/KuramaSubtails/Origami.html">Try the tile fold</a> · <a href="../notes/KuramaSubtails/discrete/OrigamiReturn.lean">22 Lean theorems</a> · <a href="a9b57e3e09cc.html">Sub-tails 9.1–9.7</a></p>
+<p data-line="5"><strong>Take ten 7 × 7 tiles and lift off the top tile.</strong> The remaining rows have lengths 2, 3 and 4. Move the final tile of the longest row up to the shortest. Now all three rows have length 3. The area is exactly 490 − 49 = 21².</p>
+<p data-line="7">There is a second way to see that same square. Start with the 21 × 21 square. Increase the side by 7 twice. The first added strip has area 28² − 21² = 343 = 7³. The second has area <strong>35² − 28² = 441</strong>, exactly the area we started with.</p>
+<h2 id="what-forces-the-two-pictures-to-agree" data-line="9">What forces the two pictures to agree?</h2>
+<p data-line="11">Write H₂(x) = x(x − 1)/2, the <a href="../../ExactFlickerTheorem/Operations/KiraraQuadraticsOrigamiTowerAndSimplicialFoldCore.lean#L140">#174 triangular fold</a>. Let a be a positive integer, b = 2a + 1, and s = H₂(b) = ab. For consecutive base-two offsets, a = 2ᵏ − 1 and b = 2ᵏ⁺¹ − 1.</p>
+<p data-line="13">The <a href="../notes/KuramaSubtails/discrete/OrigamiReturn.lean#L148">three identities in hinge</a> give the exact differences in the two pictures and a third one involving the next pair.</p>
+<table data-line="15">
+<thead>
+<tr>
+<th>Quantity</th>
+<th>Exact difference</th>
+<th>Factorization</th>
+</tr>
+</thead>
+<tbody data-line="17">
+<tr>
+<td>Tiles still needed</td>
+<td>a² − (H₂(a + 2) − 1)</td>
+<td>a(a − 3)/2</td>
+</tr>
+<tr data-line="18">
+<td>Area still needed on stride 2</td>
+<td>s² − ((s + 2b)² − (s + b)²)</td>
+<td>b²(a + 1)(a − 3)</td>
+</tr>
+<tr data-line="19">
+<td>Double fold minus twice the next fold</td>
+<td>H₂(s) − 2H₂(2b + 1)</td>
+<td>b(2a² + 7a + 4)(a − 3)/2</td>
+</tr>
+</tbody>
+</table>
+<p data-line="21"><strong>Each difference vanishes exactly at a = 3.</strong> The first two identities explain why one removed tip and the second stride meet at the same pair. The third gives an extra link between the adjacent pairs (3,7) and (7,15).</p>
+<blockquote data-line="23">
+<p>H₂(7) = 21, and H₂(21) = 2H₂(15) = 2 × 105 = 210 = 2 × 3 × 5 × 7.</p>
+</blockquote>
+<p data-line="25">The <a href="../notes/KuramaSubtails/discrete/OrigamiReturn.lean#L125">primorial readout</a> uses zero-based genPrimorial 3. Also <a href="../notes/KuramaSubtails/discrete/OrigamiReturn.lean#L18">H₂(x) + H₂(x + 1) = x²</a>, so 441 = 210 + 231. At the next pair H₂(105) = 5,460 while 2H₂(31) = 930. Their difference is exactly 4,530.</p>
+<h2 id="what-persists-as-the-offsets-grow" data-line="27">What persists as the offsets grow?</h2>
+<p data-line="29"><strong>The tile construction.</strong> For a ≥ 3, <a href="../notes/KuramaSubtails/discrete/OrigamiReturn.lean#L22">two triangles</a> supply exactly a² tiles after removing one tip from each.</p>
+<blockquote data-line="31">
+<p>(H₂(a + 2) − 1) + (H₂(a − 1) − 1) = a².</p>
+</blockquote>
+<p data-line="33">The first triangle gives rows 2 through a + 1. Pair each row of width w from 2 through a − 2 with a row of width a − w from the second triangle. The remaining three rows have widths a − 1, a and a + 1. One tile move finishes them. At a = 3 the second triangle contributes zero. At a = 7 the two contributions are 35 and 14 tiles. Each tile now has side 15.</p>
+<p data-line="35"><strong>The stride rule.</strong> Count strides from 1. The area added on stride j is</p>
+<blockquote data-line="37">
+<p>Δⱼ = (s + jb)² − (s + (j − 1)b)² = (2a + 2j − 1)b².</p>
+</blockquote>
+<p data-line="39">The <a href="../notes/KuramaSubtails/discrete/OrigamiReturn.lean#L39">first stride</a> always adds b³. Each successive area increases by 2b². Solving Δⱼ = s² gives the <a href="../notes/KuramaSubtails/discrete/OrigamiReturn.lean#L45">unique return</a> at <strong>j = (a − 1)² / 2</strong> for every odd a ≥ 3. The Lean statement uses a zero-based index, so its j + 1 is the stride number here. Equivalently, the two sides at the return are b(a² − 1)/2 and b(a² + 1)/2, a <a href="../notes/KuramaSubtails/discrete/OrigamiReturn.lean#L72">scaled Pythagorean triple</a> with third side ab.</p>
+<table data-line="41">
+<thead>
+<tr>
+<th>a, b</th>
+<th style="text-align:right">Return stride</th>
+<th>Difference at return</th>
+<th style="text-align:right">Pair area</th>
+<th style="text-align:right">Cumulative denominator</th>
+</tr>
+</thead>
+<tbody data-line="43">
+<tr>
+<td>3, 7</td>
+<td style="text-align:right">2</td>
+<td>35² − 28² = 21²</td>
+<td style="text-align:right">441</td>
+<td style="text-align:right">441</td>
+</tr>
+<tr data-line="44">
+<td>7, 15</td>
+<td style="text-align:right">18</td>
+<td>375² − 360² = 105²</td>
+<td style="text-align:right">11,025</td>
+<td style="text-align:right">99,225</td>
+</tr>
+<tr data-line="45">
+<td>15, 31</td>
+<td style="text-align:right">98</td>
+<td>3,503² − 3,472² = 465²</td>
+<td style="text-align:right">216,225</td>
+<td style="text-align:right">95,355,225</td>
+</tr>
+<tr data-line="46">
+<td>31, 63</td>
+<td style="text-align:right">450</td>
+<td>30,303² − 30,240² = 1,953²</td>
+<td style="text-align:right">3,814,209</td>
+<td style="text-align:right">378,464,888,025</td>
+</tr>
+</tbody>
+</table>
+<h2 id="how-the-square-enters-the-polynomial" data-line="48">How the square enters the polynomial</h2>
+<p data-line="50">By <a href="../notes/KuramaSubtails/discrete/OrigamiReturn.lean#L105">pair_origin</a> the pair area equals the product of the two doubled #174 creases. At the first pair this gives (4 − 1)²(8 − 1)². For the <a href="../../ExactFlickerTheorem/Goldbach/Research/LegendreConicPairs/Base2QFactorialSpeciesGeodeTowerBridge.lean#L56">base-two factorial</a> write Q(d) = ∏ (2ʲ − 1) for j = 1,…,d. Taking two adjacent factors together gives the <a href="../notes/KuramaSubtails/discrete/OrigamiReturn.lean#L97">recurrence</a></p>
+<blockquote data-line="52">
+<p>Q(d + 2)² = Q(d)² H₂(2^(d + 2) − 1)².</p>
+</blockquote>
+<p data-line="54">At the first pair Q(1) = 1. At the next pair Q(2) = 3, so the full denominator is 3² × 105² = 315². This agrees with <a href="../../ExactFlickerTheorem/Goldbach/Research/PairedContinuation/OuroborosV409c_KuramaV438PhaseCutSquarePatchAndPowerRootRecurrenceBridge.lean#L458">current_and_next</a>. The same 315² appears in the nominal stage-2 scan. Its outward-rounded endpoint is 99,299.</p>
+<p data-line="56">Two <a href="../notes/KuramaSubtails/discrete/OrigamiReturn.lean#L135">exact cleared formulas</a> use 441. With the production names K₅ = kernelFive and G₃ = speciesGeodeG 3, they read</p>
+<blockquote data-line="58">
+<p>441 K₅(r) = (2 − r)(4 − r)²(8 − r)²</p>
+<p data-line="60">441 G₃(1 + t)² = (1 − t²)²(t − 3)²(t − 7)².</p>
+</blockquote>
+<p data-line="62">The second line retains the extra factor in <a href="../../ExactFlickerTheorem/Goldbach/Research/PairedContinuation/OuroborosV409c_KuramaV438ScaleOrigamiN29AndPairPackingBridge.lean#L45">geode_fold</a>. Set r = 1 + t. The <a href="../notes/KuramaSubtails/discrete/OrigamiReturn.lean#L174">exact link</a> for every rational r is</p>
+<blockquote data-line="64">
+<p><strong>G₃(r)² = r²(2 − r) K₅(r).</strong></p>
+</blockquote>
+<p data-line="66">This uses no division at a root. At r = 1 both scores give 1. At r = 3 the signed score is −25/441 and the square is +225/441. Keep the sign factor when moving between them.</p>
+<p data-line="68">Lean proves the algebraic identities. The <a href="../notes/KuramaSubtails/check_view.cjs">viewer test</a> checks the source and destination tiles, all displayed strides and the three differences for the four listed pairs. The <a href="a9b57e3e09cc.html">9.7 budget</a> still needs a uniform bound.</p>
+<nav><a href="../index.html">All reports</a><a href="../notes/KuramaSubtails/Origami.md">Markdown</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

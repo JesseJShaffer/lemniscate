@@ -1,0 +1,247 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tails 1–8 · Which comparisons survive on the same rows? · Kurama</title><link rel="stylesheet" href="../reader/style.css">
+</head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <a href="../../kurama-reports.html" style="font-size:13px;opacity:.85">← Portal</a> <a href="../../phoenix.html" style="font-size:13px;opacity:.85">Phoenix</a>
+<a href="../README.md">Shelf notes ↗</a></div></header><main><article><small>notes/PhoenixMomentCleanup/Tails.md</small><nav><a href="../index.html">All reports</a><a href="../notes/PhoenixMomentCleanup/Tails.md">Markdown</a></nav><h1 id="tails-18--which-comparisons-survive-on-the-same-rows" data-line="1">Tails 1–8 · Which comparisons survive on the same rows?</h1>
+<p data-line="3">24 December 2026 · Jesse, Kirara and Kurama · <a href="6ed98c7b52e2.html">Factorization</a> · <a href="../notes/PhoenixMomentCleanup/discrete/TailComparison.lean">Eight new discrete theorems</a> · <a href="../notes/PhoenixMomentCleanup/lab/audit.py">EFT replay</a> · <a href="../notes/PhoenixMomentCleanup/lab/receipt.json">Receipt</a></p>
+<p data-line="5">Kirara’s scratch probe gives several reproducible finite comparisons. It works from reconstructed formulas. A version-by-version ablation would also need the two original implementations and matching input definitions. For the next review I recommend Option C, especially the v451 prior-owner term, before combining all eight tails in a new production bridge.</p>
+<h2 id="tails-2-and-8--take-the-better-score-before-adding" data-line="7">Tails 2 and 8 · Take the better score before adding</h2>
+<p data-line="9">On the <a href="../../ExactFlickerTheorem/Goldbach/Research/LegendreHeadCapAndAdaptiveGeode/KuramaV420_AboveVTightSpectrumFLogPLogSandwichAndAnnularGateBridge.lean#L58">fifth screen</a> use the native $r=\text{dHalf}(N,x)=\tau(x)/2$. Write $R_j$ for the number of physical addresses with $r=j$. This counts half the positive divisors on each nonsquare. It differs from conic cell multiplicity. The <a href="../../ExactFlickerTheorem/Goldbach/Research/PairedContinuation/OuroborosV409c_KuramaV438PairTailDivisorPrismAndSixthCubicBridge.lean#L81">promoted prism</a> already reads the prime indicator exactly on this spectrum.</p>
+<p data-line="11">The two proposed lower scores on one row are</p>
+<p data-line="13">$$
+b(r)=\frac{(2-r)(3-r)(4-r)}{6},\qquad
+k(r)=\frac{(2-r)(4-r)^2(8-r)^2}{441}.
+$$</p>
+<p data-line="18">Here $441=(4-1)^2(8-1)^2$ normalizes $k(1)=1$. The denominator belongs to the score independently of the <a href="6ed98c7b52e2.html">Phoenix rounding</a>.</p>
+<table data-line="20">
+<thead>
+<tr>
+<th style="text-align:right">Rank $r$</th>
+<th style="text-align:right">$b(r)$</th>
+<th style="text-align:right">$k(r)$</th>
+<th style="text-align:right">Better score</th>
+</tr>
+</thead>
+<tbody data-line="22">
+<tr>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+</tr>
+<tr data-line="23">
+<td style="text-align:right">2</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr data-line="24">
+<td style="text-align:right">3</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">−25/441</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr data-line="25">
+<td style="text-align:right">4</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr data-line="26">
+<td style="text-align:right">6</td>
+<td style="text-align:right">−4</td>
+<td style="text-align:right">−64/441</td>
+<td style="text-align:right">−64/441</td>
+</tr>
+<tr data-line="27">
+<td style="text-align:right">8</td>
+<td style="text-align:right">−20</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+</tr>
+</tbody>
+</table>
+<p data-line="29">Let $B_3=\sum b(r)$, $K_5=\sum k(r)$ and $J=\sum\max(b(r),k(r))$, each sum over the same screen. The <a href="../notes/PhoenixMomentCleanup/discrete/TailComparison.lean#L28">comparison theorem</a> explains when the quintic wins.</p>
+<p data-line="31">$$
+441(K_5-B_3)=1700R_6+8820R_8-25R_3.
+$$</p>
+<p data-line="35">A shell with just rank 3 among these three classes favors the older cubic. At $N=100$ it scores 23 against $23-50/441$. We can retain both gains by choosing on each address. For $N\ge2$ let $P$ count all primes in $(N^2,N^2+2N]$. Lean proves the <a href="../notes/PhoenixMomentCleanup/discrete/TailComparison.lean#L44">exact deficit</a> using the imported prism equality, and <a href="../notes/PhoenixMomentCleanup/discrete/TailComparison.lean#L52">the physical prime implication</a>.</p>
+<p data-line="37">$$
+\max(B_3,K_5)\le J\le P,\qquad
+441(P-J)=64R_6,\qquad J&gt;0\Longrightarrow\exists p\in (N^2,N^2+2N],\ p\text{ prime}.
+$$</p>
+<p data-line="42">The exact comparison calls no primality test to choose the row. Estimating the sum uniformly is a further task. In particular, a pointwise maximum does not automatically inherit a low-degree moment estimate. The existing exact prism also needs its own estimate. Neither operation supplies a proof of positive prime supply at every shell.</p>
+<table data-line="44">
+<thead>
+<tr>
+<th style="text-align:right">$N$</th>
+<th style="text-align:right">Screen</th>
+<th style="text-align:right">$P$</th>
+<th style="text-align:right">$R_3$</th>
+<th style="text-align:right">$R_6$</th>
+<th style="text-align:right">$R_8$</th>
+<th style="text-align:right">$P-K_5$</th>
+<th style="text-align:right">$P-J$</th>
+</tr>
+</thead>
+<tbody data-line="46">
+<tr>
+<td style="text-align:right">100</td>
+<td style="text-align:right">54</td>
+<td style="text-align:right">23</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">50/441</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr data-line="47">
+<td style="text-align:right">1,395</td>
+<td style="text-align:right">506</td>
+<td style="text-align:right">199</td>
+<td style="text-align:right">7</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">303/441</td>
+<td style="text-align:right">128/441</td>
+</tr>
+<tr data-line="48">
+<td style="text-align:right">1,961</td>
+<td style="text-align:right">673</td>
+<td style="text-align:right">264</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">214/441</td>
+<td style="text-align:right">64/441</td>
+</tr>
+<tr data-line="49">
+<td style="text-align:right">3,000</td>
+<td style="text-align:right">981</td>
+<td style="text-align:right">340</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">189/441</td>
+<td style="text-align:right">64/441</td>
+</tr>
+<tr data-line="50">
+<td style="text-align:right">19,180</td>
+<td style="text-align:right">5,316</td>
+<td style="text-align:right">1,951</td>
+<td style="text-align:right">13</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">26</td>
+<td style="text-align:right">581/441</td>
+<td style="text-align:right">256/441</td>
+</tr>
+</tbody>
+</table>
+<p data-line="52">At 3,000 the rough score of 147 subtracts distinct short prime strikes. The cubic Bonferroni score of 296 uses $r-1$ divisor hits. These are different baselines. All eight replay shells, including 250, 500 and 1,000, give nonpositive joined scores after deleting the primes.</p>
+<p data-line="54">The <a href="../notes/PhoenixMomentCleanup/discrete/TailComparison.lean">discrete module</a> imports the promoted v438 bridge directly. It passed Lean 4.36.0 with warnings as errors, leanchecker, a source scan and <a href="../notes/PhoenixMomentCleanup/discrete/AXIOMS.log">eight standard axiom checks</a>. Run <code>bash discrete/check.sh</code> with the local compiled EFT library. It has no Phoenix dependency.</p>
+<h2 id="tail-4--rebuild-the-two-sets-independently" data-line="56">Tail 4 · Rebuild the two sets independently</h2>
+<p data-line="58">The supplied scratch loop at lines 302–304 increments both counters in the same branch. The new replay forms the above-cube set using LPF and constructs prime faces from the short divisor and quotient tests independently. It checks the <a href="../../ExactFlickerTheorem/Goldbach/Research/PairedContinuation/OuroborosV409d_KuramaV439UpperHalfShrinkingFaceAndCoupledCubeBridge.lean#L385">native row equality</a> before summing. The read test allows at most one short divisor through the cube cut, and forbids its square.</p>
+<table data-line="60">
+<thead>
+<tr>
+<th style="text-align:right">$N$</th>
+<th style="text-align:right">Physical rows</th>
+<th style="text-align:right">read</th>
+<th style="text-align:right">pgFaces</th>
+<th style="text-align:right">thin</th>
+<th style="text-align:right">hot</th>
+<th style="text-align:right">Faces above cube cut</th>
+</tr>
+</thead>
+<tbody data-line="62">
+<tr>
+<td style="text-align:right">1,395</td>
+<td style="text-align:right">506</td>
+<td style="text-align:right">457</td>
+<td style="text-align:right">238</td>
+<td style="text-align:right">437</td>
+<td style="text-align:right">258</td>
+<td style="text-align:right">124</td>
+</tr>
+<tr data-line="63">
+<td style="text-align:right">1,961</td>
+<td style="text-align:right">673</td>
+<td style="text-align:right">604</td>
+<td style="text-align:right">318</td>
+<td style="text-align:right">582</td>
+<td style="text-align:right">340</td>
+<td style="text-align:right">171</td>
+</tr>
+<tr data-line="64">
+<td style="text-align:right">3,000</td>
+<td style="text-align:right">981</td>
+<td style="text-align:right">913</td>
+<td style="text-align:right">531</td>
+<td style="text-align:right">871</td>
+<td style="text-align:right">573</td>
+<td style="text-align:right">270</td>
+</tr>
+<tr data-line="65">
+<td style="text-align:right">Total</td>
+<td style="text-align:right">2,160</td>
+<td style="text-align:right">1,974</td>
+<td style="text-align:right">1,087</td>
+<td style="text-align:right">1,890</td>
+<td style="text-align:right">1,171</td>
+<td style="text-align:right">565</td>
+</tr>
+</tbody>
+</table>
+<p data-line="67">Both sides sum to 3,061. All 565 contacts match the restriction of pgFaces above the cube cut. At $N=1395$, the cut is 124. The face $1{,}946{,}027=659\cdot2953$ is above it. The face $1{,}946{,}039=71\cdot27409$ is below it. Both survive the fifth screen. In each replay shell every early cofactor $u=x/p&lt;p^2$ on a composite with least prime $p$ is prime, since two factors at least $p$ would force $u\ge p^2$.</p>
+<h2 id="tail-5--a-test-with-a-nonzero-input" data-line="69">Tail 5 · A test with a nonzero input</h2>
+<p data-line="71">For ordinary unit counts $n_s$, put $\delta_s=K n_s-\varphi(W)$. A fresh prime $q=mK+1$ coprime to $W$ gives $n'_s=m\varphi(W)$ for every slice by the <a href="../../ExactFlickerTheorem/Goldbach/Research/PairedContinuation/OuroborosV409_MatrixSliceSemigroupAndKlein4AnnihilatorBridge.lean#L659">promotion theorem</a>. Therefore $\delta'=0$. The zero-to-zero control at $11#\to13#$ is consistent with several rules. The promotion $W=30$, $K=3$, $q=7$ distinguishes them.</p>
+<p data-line="73">$$
+(2,4,2)\to(16,16,16),\qquad (-2,4,-2)\to(0,0,0).
+$$</p>
+<p data-line="77">Five promotions from nonzero initial vectors all reset. Separately, the wheel 2310 has 40 units per twelfth with signed $\chi_4$ sums zero. Its 24 slices have 20 each but eight signed sums equal $\pm2$.</p>
+<h2 id="tail-6--price-earlier-owners-on-the-full-window" data-line="79">Tail 6 · Price earlier owners on the full window</h2>
+<p data-line="81">At $N=1395$, fix $h=7,c=124$ and use <a href="cd84bc170b16.html#L28">the v451 definition</a>. The radius is $\lfloor(5N-12)/29\rfloor=240$, giving 481 shells and 26 primes in $(h,c]$. At each prime $q$, $B_{i,q}$ contains all $h$-rough addresses already struck by a smaller prime in that range. Every earlier address contributes the negative unit, including non-hits.</p>
+<p data-line="83">$$
+P_{i,q}=q,#{x\in B_{i,q}:q\mid x}-# B_{i,q},\quad
+\Delta P_q=\sum_i P_{i,q}-481P_{N,q},\quad
+\alpha_q=\frac1q\prod_{q&lt;r\le c,\ r\ \mathrm{prime}}(1-1/r).
+$$</p>
+<p data-line="89">Across 12,506 stages, direct earlier-owner sets agreed with the disjoint LPF quotient rows. For $E_q=\sum_{p\le q}\Delta P_p$ over the promotion list, summation by parts gives $U=\sum_q(\alpha_q-\alpha_{\rm next})E_q$, with terminal next weight zero. The <a href="../notes/PhoenixMomentCleanup/lab/receipt.json">receipt</a> stores exact fractions. The following magnitudes are truncated to six decimals.</p>
+<table data-line="91">
+<thead>
+<tr>
+<th>Test</th>
+<th style="text-align:right">Sum of absolute stage costs</th>
+<th style="text-align:right">Absolute prefix bound</th>
+<th style="text-align:right">Saving</th>
+</tr>
+</thead>
+<tbody data-line="93">
+<tr>
+<td>Scratch proxy, 25 unfiltered shells and $1/q$</td>
+<td style="text-align:right">6.264928</td>
+<td style="text-align:right">0.829763</td>
+<td style="text-align:right">86.75%</td>
+</tr>
+<tr data-line="94">
+<td>Earlier owners, 481 shells and $\alpha_q$</td>
+<td style="text-align:right">10,673.229163</td>
+<td style="text-align:right">1,622.936743</td>
+<td style="text-align:right">84.79%</td>
+</tr>
+</tbody>
+</table>
+<p data-line="96">Taking positive prefixes only gives 1,387.162506, with signed $U=1151.388269\ldots$. The highest prefix is 230,051 at $q=107$. The direct survival count yields $X=-726$, $D(h,1)=-136$ and $\Delta\mathrm{extra}=1601$. Both v451 identities for $U$ agree exactly. This is one finite window. The large-log hypotheses do not hold here.</p>
+<p data-line="98">The separate two-step test has 6,171 contacts for $100\le i&lt;200$. If an odd prime divides both $i^2+j$ and $(i+1)^2+j$, the second difference gives $(i+2)^2+j\equiv2$ modulo that prime. This excludes a third successive strike by the same prime. Distinct primes can still overlap. The graph bound at 385 needs its own proof or replacement.</p>
+<h2 id="tails-1-3-and-7--other-controls" data-line="100">Tails 1, 3 and 7 · Other controls</h2>
+<ul data-line="102">
+<li><strong>Tail 1.</strong> On 49,900 addresses for $N=200$ through 299, the narrow neck has 1,388 composites, the tip 2,184 and their intersection 666. The union has <strong>2,906</strong> addresses. There are 93 high-rough reflected composites. Testing compositeness alone does not evaluate the upper-crossing predicate of the roof theorem.</li>
+<li><strong>Tail 3.</strong> All 93 primes from 5 through 499 give the expected two silent six-unit shells. The fifth screen on $33\le N\le500$ contains 14 pure cubes. An even power is a square and the next square lies outside the shell. A fifth or higher pure power would have a base at or below the excluded fifth root.</li>
+<li><strong>Tail 7.</strong> All 300 primes from 7 through 1,999 satisfy $24p^2\mid p^4-p^2$. The analogous divisibility by $60p^2$ already fails at 7. Squaring units gives ${1}$ modulo 24 and ${1,49}$ modulo 60 and 120. The image fractions among units are $1/8,1/8,1/16$ respectively.</li>
+</ul>
+<p data-line="106"><a href="6ed98c7b52e2.html">Replay instructions</a> · <a href="../notes/PhoenixMomentCleanup/lab/checks.py">Supplementary controls</a> · <a href="../notes/PhoenixMomentCleanup/AUDIT.log">EFT audit</a></p>
+<nav><a href="../index.html">All reports</a><a href="../notes/PhoenixMomentCleanup/Tails.md">Markdown</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

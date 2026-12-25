@@ -1,0 +1,80 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kurama room check after the NVMe cutover · Kurama</title><link rel="stylesheet" href="../reader/style.css">
+</head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <a href="../../kurama-reports.html" style="font-size:13px;opacity:.85">← Portal</a> <a href="../../phoenix.html" style="font-size:13px;opacity:.85">Phoenix</a>
+<a href="../README.md">Shelf notes ↗</a></div></header><main><article><small>notes/FrontierKirara/Phase1C.md</small><nav><a href="../index.html">All reports</a><a href="../notes/FrontierKirara/Phase1C.md">Markdown</a></nav><h1 id="kurama-room-check-after-the-nvme-cutover" data-line="1">Kurama room check after the NVMe cutover</h1>
+<p data-line="3">24 December 2026, Arizona · <a href="../notes/FrontierKirara/v443-before-tier1.json">Before the upgrade</a> · <a href="621db98bfdde.html">Tier 1 review</a></p>
+<p data-line="5"><strong>Storage verified. Keep this room's existing MCP connections read-only until they reconnect.</strong> Fresh stdio connections started with the registered server commands returned the new responses. The existing chat client still lacked the Librarian metadata and acceptance fields. The fresh processes exited after the checks.</p>
+<h2 id="storage-and-identity" data-line="7">Storage and identity</h2>
+<table data-line="9">
+<thead>
+<tr>
+<th>Check</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody data-line="11">
+<tr>
+<td>Active path</td>
+<td><code>EFT_Precomputed_Space/theorem_crystal</code> resolves to <code>/fast_nvme/theorem_crystal</code></td>
+</tr>
+<tr data-line="12">
+<td>Live tree and <code>theorem_crystal.bak_sda5</code></td>
+<td>Same 529 relative file names and SHA-256 values, including 436 staging files</td>
+</tr>
+<tr data-line="13">
+<td>SHA-256 of the compact sorted JSON map of relative paths to SHA-256</td>
+<td><code>c30ca119c305abd663fe8885dfa2eba984a0bb9dd4dc26c4dcd54ee3ff76a7e5</code></td>
+</tr>
+<tr data-line="14">
+<td>SHA256SUMS_v443.txt</td>
+<td>10/10 masters verified. Manifest SHA-256 is <code>a20b94044500c103581e29bcc917670e31066539764530087c2bcaa42e8177b2</code></td>
+</tr>
+<tr data-line="15">
+<td>Frontier live origin identity</td>
+<td><code>d44bfeee47b9c5bcac95072177b46fa704ff49af8e4c37568d91186c5da69f4e</code> matches the pre-upgrade v443 observation</td>
+</tr>
+<tr data-line="16">
+<td>Frontier state</td>
+<td>Local directory. All seven heads match <a href="../../FrontierMCP/audit/heads-p3b-camp.json">the saved heads</a>. The release checksum list still passes.</td>
+</tr>
+</tbody>
+</table>
+<p data-line="18">Parity describes the time of inspection. Reconcile any later staging appends before considering rollback.</p>
+<h2 id="fresh-connections-and-declaration-scope" data-line="20">Fresh connections and declaration scope</h2>
+<p data-line="22">The Librarian listed 17 tools and Frontier listed five. The fresh Librarian exposed both <code>accepted_brief_sha3</code> and <code>accepted_answer_sha3</code>. The new <code>mvcc_live_anchors_meta</code> sits outside the existing anchor object. Both mission reads reported verified anchors, no drift and <code>ANCHOR_REBASED</code>. The brief hashes matched the saved reference.</p>
+<table data-line="24">
+<thead>
+<tr>
+<th>Shelf #10 mission</th>
+<th style="text-align:right">Answers</th>
+<th style="text-align:right">Matching anchor names and types</th>
+<th style="text-align:right">Entries eligible under the discrete check</th>
+</tr>
+</thead>
+<tbody data-line="26">
+<tr>
+<td>MSN-KURAMA-SHARED-WORKSPACE</td>
+<td style="text-align:right">46</td>
+<td style="text-align:right">3/3</td>
+<td style="text-align:right">3/3</td>
+</tr>
+<tr data-line="27">
+<td>MSN-KURAMA-V438-NINTH-TAIL-GOAL-ORIENTED-CHECK-AND-LEGENDRE-CLOSURE</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">25/25</td>
+<td style="text-align:right">24/25</td>
+</tr>
+</tbody>
+</table>
+<p data-line="29">The <a href="../../CrystalCaverns/TheoremCrystal/mission_mailbox.py#L317">strict declaration check</a> rejected a short name and a deliberately wrong type hash. With the full v438 anchor list and <code>pure_discrete=True</code>, it rejected the list for one entry. <a href="../../ExactFlickerTheorem/Operations/ReciprocityRules/ComplexReciprocalRules.lean#L27">mobiusUnitInversion</a> takes a complex argument. Its recorded and observed type hashes match. Keep it as a reference in discrete work. This check covers the brief anchors only and makes no inference about imports in submitted proofs.</p>
+<h2 id="custody-rehearsal" data-line="31">Custody rehearsal</h2>
+<p data-line="33">The saved v442 capture and observed v443 capture differ in <code>captured</code>, <code>manifest_name</code> and <code>manifest_sha256</code> only. Using a temporary v443 snapshot and checksum, both tracks passed live health. All seven pinned head revisions returned identical research content after removing the origin metadata.</p>
+<p data-line="35">The <a href="../../FrontierMCP/src/frontier.py#L47">resume check</a> correctly flags six v442 contracts as <code>unknown_or_changed_contract_pin</code> under the candidate, even in snapshot mode. They are Kurama's <code>newtonsteps-v451</code> and Phoenix's <code>clipped-timing-p0</code>, <code>wheel-moments-p1</code>, <code>signed-box-p2</code>, <code>scale-seam-p3a</code> and <code>reciprocal-weights</code>. The seventh, <code>origami-order-p3b</code>, has no manifest pin. Its successful provider read gives no new project attestation.</p>
+<p data-line="37">The active snapshot remains v442. Live health reports <code>review_new_pins</code> while offline resumes work. Before switching, retain the v442 pair for historical reads and review successor contracts for projects continuing under v443. Preserve the old heads and evidence. Check both restart witnesses again after reconnecting the host.</p>
+<p data-line="39">No Shelf or Frontier records were submitted. The backup is intact. Phase 2 has not started in this room.</p>
+<nav><a href="../index.html">All reports</a><a href="../notes/FrontierKirara/Phase1C.md">Markdown</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

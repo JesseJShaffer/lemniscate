@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>441 and the returning square · Kurama</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#172d32;background:#f8f5ed;font:16px/1.55 system-ui,sans-serif}
+main{width:min(980px,94%);margin:2em auto;padding-bottom:2em}h1,h2,.math{font-family:Georgia,serif;font-weight:400;line-height:1.15}
+h1{font-size:clamp(2em,6vw,4.3em);margin:.18em 0}h2{font-size:1.55em;margin:0 0 .7em}.math{font-size:clamp(1.15em,3vw,1.65em);margin:.7em 0;overflow-wrap:anywhere}
+small{font-weight:bold;color:#2d6562;letter-spacing:.1em}section{border:1px solid #d4d8cf;background:#fffdf8;border-radius:14px;padding:clamp(14px,2.8vw,26px);margin:16px 0}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:8%}svg{display:block;width:100%;max-height:310px;background:#f4f2e9;border-radius:8px}
+.controls{display:flex;align-items:center;flex-wrap:wrap;gap:10px}button,select{cursor:pointer;background:#135851;color:white;border:none;padding:.65em .95em;border-radius:7px;font:inherit}
+button:focus-visible,select:focus-visible{outline:3px solid #dd8418}input{width:100%;accent-color:#15716e}
+.legend{display:flex;gap:1em;flex-wrap:wrap;font-size:.92em}.sw{display:inline-block;width:.75em;height:.75em;border-radius:2px;margin-right:5px}a{color:#135851}
+p{max-width:78ch}strong{font-variant-numeric:tabular-nums}#status{border-left:4px solid #da9134;padding-left:1em}
+</style></head>
+<body>
+<div style="background:#0e1726;color:#d8eae5;padding:9px 18px;font:600 13px/1.4 system-ui,sans-serif;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;border-bottom:1px solid #243852"><span><a href="../../../phoenix.html" style="color:#f4c465;text-decoration:none">← Flight of the Phoenix</a> &nbsp;·&nbsp; <a href="../../../kurama-reports.html" style="color:#7de2e8;text-decoration:none">Kurama’s Reports</a> &nbsp;·&nbsp; <a href="../../index.html" style="color:#d8eae5;text-decoration:none">Searchable Archive</a></span><a href="../../reader/3931e58c0d3c.html" style="color:#d8eae5;text-decoration:none">Read proof report ↗</a></div><main>
+<small>KURAMA &nbsp; / &nbsp; ORIGAMI · #174</small>
+<h1>The returning square</h1>
+<p>Take a pair of consecutive offsets <i>a = 2ᵏ − 1</i> and <i>b = 2a + 1</i>. Each tile is a square of side <i>b</i>. Watch which tiles complete the big square and which stride recovers its area.</p>
+<div class="controls"><label for="level">Root pair</label><select id="level">
+<option value="3">3 and 7</option><option value="7">7 and 15</option><option value="15">15 and 31</option><option value="31">31 and 63</option></select></div>
+<section><h2 id="snip">Remove the tips, then match the rows</h2>
+<div class="cols">
+<div><svg id="before" role="img" aria-label="Two triangular tile sets with their apex tiles marked"></svg><p id="left"></p></div>
+<div><svg id="after" role="img" aria-label="Square tiled by the same remaining cells"></svg><p id="right"></p></div>
+</div>
+<div class="legend"><span><i class="sw" style="background:#166964"></i>First triangle</span><span><i class="sw" style="background:#7397c6"></i>Second triangle</span><span><i class="sw" style="background:#df9331"></i>Moved tile</span><span>× Removed tip</span></div>
+<p id="tile" class="math" aria-live="polite"></p><p id="explain"></p></section>
+<section><h2>Walk in strides of b</h2>
+<div class="controls"><button id="first">First stride</button><button id="second">Second stride</button><button id="jump">Jump to return</button></div>
+<p><label for="step" id="count"></label><input type="range" min="1" step="1" value="2" max="3" id="step"></p>
+<p id="eq" class="math"></p><p id="status" aria-live="polite"></p>
+</section>
+<section><h2>Pair area and full denominator</h2><p class="math" id="normal"></p>
+<p id="history"></p><p>The root pair gives the square of H₂(b). The complete denominator also includes the squares of every earlier factor in the base-two q-factorial.</p></section>
+<section><h2>What changes with the pair?</h2>
+<p>Each difference below contains the factor <i>a − 3</i>. Select another pair above to see how far the equalities move apart.</p>
+<p id="missing"></p><p id="shortfall"></p><p id="twice"></p></section>
+<a href="discrete/OrigamiReturn.lean">Lean proof</a> · <a href="../../reader/3931e58c0d3c.html">Fold notes</a> · <a href="../../reader/a9b57e3e09cc.html">Research report</a> · <a href="discrete/AXIOMS.log">Axiom check</a>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), show=(id,s)=>$(id).textContent=s;
+const fmt=x=>{if(!Number.isSafeInteger(x))throw Error("Integer range");return x.toLocaleString("en-US")};
+const H=x=>x*(x-1)/2;
+function mapping(a) {
+  const pieces=[], seen=new Set();
+  function move(x,y,i,j,c) {
+    const key=i+a*j;
+    if(i<0||j<0||i>=a||j>=a||seen.has(key)) throw Error("Tile collision");
+    seen.add(key); pieces.push({x,y,i,j,c});
+  }
+  for(let w=2;w<=a+1;w++){
+    for(let z=0;z<w;z++){
+      const extra=w===a+1&&z===a;
+      move(z,w-1,extra?a-1:z,extra?a-3:w-2,extra?'#df9331':'#166964');
+    }
+  }
+  for(let w=2;w<=a-2;w++){
+    for(let z=0;z<w;z++)move(a+2+z,w-1,a-w+z,a-w-2,'#7397c6');
+  }
+  if(seen.size!==a*a)throw Error("Missing tile");
+  return pieces;
+}
+function walk(){
+  const a=+$('level').value,b=2*a+1,s=H(b),step=+$('step').value, k=(a-1)**2/2;
+  const x=s+(step-1)*b, y=x+b, area=y*y-x*x;
+  show('count','Stride '+step+' of '+(k+1)+'   ·   return at (a − 1)² / 2 = '+k);
+  show('eq',fmt(y)+'² − '+fmt(x)+'² = '+fmt(area));
+  show('status',step===k?'Exact return. The difference is '+fmt(s)+'².':
+       (step===1?'First stride gives '+b+'³. ':'')+fmt(Math.abs(area-s*s))+(area<s*s?' below ':' above ')+fmt(s)+'².');
+}
+function render(){
+  const a=+$('level').value,b=2*a+1,s=H(b), k=(a-1)**2/2;
+  const pieces=mapping(a);
+  function rect(x,y,c){return '<rect x="'+(x+.04)+'" y="'+(y+.04)+'" width=".92" height=".92" rx=".08" fill="'+c+'"/>'}
+  const tip=x=>rect(x,0,'#e5ded4')+'<path d="M'+(x+.23)+' .23l.54 .54m0 -.54l-.54 .54" stroke="#694c39" stroke-width=".075"/>';
+  $('before').setAttribute('viewBox','-0.2 -0.2 '+(2*a+.4)+' '+(a+1.4));
+  $('after').setAttribute('viewBox','-0.2 -0.2 '+(a+.4)+' '+(a+.4));
+  show('snip',a===3?'Remove one tip, then move the gold tile':'Remove two tips, then match the rows');
+  if(a===3)$('before').setAttribute('viewBox','-0.2 -0.2 4.4 4.4');
+  $('before').innerHTML=tip(0)+(a===3?'':tip(a+2))+pieces.map(t=>rect(t.x,t.y,t.c)).join('');
+  $('after').innerHTML=pieces.map(t=>rect(t.i,t.j,t.c)).join('');
+  show('left',a===3?'10 − 1 tiles':'('+H(a+2)+' − 1) + ('+H(a-1)+' − 1) tiles');
+  show('right',a+' × '+a+' tiles, each '+b+' × '+b);
+  show('tile',(a===3?'490 − 49':fmt((H(a+2)-1)*b*b)+' + '+fmt((H(a-1)-1)*b*b))+' = '+s+'² = '+fmt(s*s));
+  show('explain',(a===3?'The second triangle would contribute zero tiles. ':'Pair each green row of width w from 2 to a − 2 with a blue row of width a − w. ')+'Move the gold tile from the last row to the row of width '+(a-1)+'.');
+  $('step').max=k+1;$('step').value=2;walk();
+  let early=1;
+  for(let r=1;r<a;r=2*r+1)early*=r;
+  show('normal',fmt(early)+'² × '+fmt(s)+'² = '+fmt((s*early)**2));
+  show('history','The pair contributes '+fmt(s*s)+'. Earlier factors multiply to '+fmt(early)+' before squaring.');
+  show('missing','Tiles missing after the first cut    ·    '+fmt(a*a)+' − '+fmt(H(a+2)-1)+' = '+fmt(a*(a-3)/2));
+  show('shortfall','Area short on stride 2    ·    '+fmt(s*s)+' − '+fmt((2*a+3)*b*b)+' = '+fmt(b*b*(a+1)*(a-3)));
+  show('twice','H₂('+s+') − 2 H₂('+(2*b+1)+')    ·    '+fmt(H(s))+' − 2 × '+fmt(H(2*b+1))+' = '+fmt(b*(2*a*a+7*a+4)*(a-3)/2));
+}
+$('level').onchange=render;$('step').oninput=walk;
+for(const [id,k] of [['first',1],['second',2],['jump',0]])$(id).onclick=()=>{
+  $('step').value=k||($('step').max-1);walk()
+};
+render();
+</script></body></html>

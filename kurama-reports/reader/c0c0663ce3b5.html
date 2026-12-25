@@ -1,0 +1,130 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Five units on each wing suffice from height 18 onward · Kurama</title><link rel="stylesheet" href="../reader/style.css">
+</head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <a href="../../kurama-reports.html" style="font-size:13px;opacity:.85">← Portal</a> <a href="../../phoenix.html" style="font-size:13px;opacity:.85">Phoenix</a>
+<a href="../README.md">Shelf notes ↗</a></div></header><main><article><small>notes/PhoenixEightWing/README.md</small><nav><a href="../index.html">All reports</a><a href="../notes/PhoenixEightWing/README.md">Markdown</a></nav><h1 id="five-units-on-each-wing-suffice-from-height-18-onward" data-line="1">Five units on each wing suffice from height 18 onward</h1>
+<p data-line="3">24 December 2026 · Jesse's monochromatic lens, Kirara's Origami reflection and Kurama's signed prime sum · <a href="68691fae5862.html">Original question</a> · <a href="../../FlightOfThePhoenix/EightWing/README.md">Lean package</a> · <a href="../notes/PhoenixEightWing/lab/receipt.json">Independent arithmetic</a></p>
+<p data-line="5"><strong>Lean proves a strict margin of 24/125 for every real center with absolute height at least 18.</strong> This result uses the pole-free three-tap test at $q=2$, width $L=1/2$, with the order-eight centered spline. <a href="../../FlightOfThePhoenix/EightWing/OrigamiEightUnitWingClosure.lean#L67">fixed_physical</a> refers directly to the original <a href="../../FlightOfThePhoenix/CatalanRail/PhysicalIntervalComparison.lean">archimedean integral</a> and <a href="../../FlightOfThePhoenix/CatalanRail/Carrier.lean">sixteen prime powers</a>.</p>
+<p data-line="7">$$
+|t|\ge18\ \Longrightarrow
+W_{\rm arch}(1/2,t)-W_{\rm prime}(1/2,t)&gt;\frac{24}{125}.
+$$</p>
+<p data-line="12">The camp question asked for $1/40$ on $[18,121]$ before paying for a possible negative contribution. We have $217/1000$ before that payment on the entire half-line. The proof bounds the multiplier, the logarithms and both wings symbolically. There is no height grid in the proof.</p>
+<h2 id="1-why-the-two-reflected-wings-help" data-line="14">1. Why the two reflected wings help</h2>
+<p data-line="16">Put $h=\log 4$, $K(x)=(\sin(x/4)/(x/4))^8$ with $K(0)=1$, $w(v)=\Re\psi(1/4+iv/2)-\log\pi$ and $b(v)=(5-4\cos(hv))w(v)$. Define</p>
+<p data-line="18">$$
+I_r(t)=\frac1{2\pi}\int_0^r K(x)[b(t+x)+b(t-x)] dx.
+$$</p>
+<p data-line="22">For $t\ge18$ and $0\le x\le r\le 8$, both weights are positive and bounded below by $w(t-r)$. The phase sum is $10-8\cos(ht)\cos(hx)$. <a href="../../FlightOfThePhoenix/EightWing/OrigamiReflection.lean#L66">Kirara's reflection</a> therefore gives</p>
+<p data-line="24">$$
+I_r(t)\ge w(t-r)\big(5C_0(r)-4\cos(ht)C_1(r)\big)
+$$</p>
+<p data-line="28">where $C_0,C_1$ are the integrals of $K(x)$ and $K(x)\cos(hx)$ over $[0,r]$, divided by $\pi$. The two fixed integrals suffice for the lower bound. The exact weights still vary across the wings.</p>
+<p data-line="30"><strong>Why stop at five?</strong> Discarding the positive offsets from 5 through 8 raises the common weight floor from $w(t-8)$ to $w(t-5)$. A simple polynomial is then enough to pay for the retained mass. On $[0,5]$ use</p>
+<p data-line="32">$$
+P(x)=(1-x^2/96)^8\le K(x),\qquad
+F_c(x)=P(x)\left(3-\frac{4c}{h}\sin(hx)\right),\quad c=\cos(ht).
+$$</p>
+<p data-line="37">The first inequality follows from $\sin y\ge y-y^3/6$ for $y\ge0$. The parenthesis in $F_c$ is nonnegative because $h\ge4/3$. Since $P'\le0$,</p>
+<p data-line="39">$$
+5P(x)+F_c'(x)\le K(x)\big(5-4c\cos(hx)\big).
+$$</p>
+<p data-line="43">The full oscillation costs at most $F_c(0)-F_c(5)\le3$. <a href="../../FlightOfThePhoenix/EightWing/WingPolynomial.lean#L26">Integrating the polynomial exactly</a> gives $5\int_0^5P(x) dx-3\ge18\pi/5$. Hence <a href="../../FlightOfThePhoenix/EightWing/OrigamiReflection.lean#L82">the retained floor</a> is</p>
+<p data-line="45">$$
+I_8(t)\ge I_5(t)\ge (18/5) w(t-5).
+$$</p>
+<h2 id="2-which-signs-matter" data-line="49">2. Which signs matter</h2>
+<p data-line="51">Let $B$ be the order-eight spline. The <a href="../../FlightOfThePhoenix/EightWing/SplineKnots.lean#L166">knot calculation</a> starts from the two-box tent and integrates six more boxes. It yields $B(x)=(2^8/7!)\sum_{j=0}^8(-1)^j\binom8j(2-j/2-x)_+^7$.</p>
+<p data-line="53">The powers $2,4,8,16$ have a common owner. Reflecting the negative frequency and folding equal frequencies gives the <a href="../../FlightOfThePhoenix/EightWing/OwnerFold.lean#L39">exact owner sum</a></p>
+<p data-line="55">$$
+\frac{4\log 2}{\sqrt 2}B(\log 2)\cos(t\log 2)
++4\log 2  B(\log 4)\cos(t\log 4)
+-2\log 2 B(0).
+$$</p>
+<p data-line="61">The constant last term is negative at every height. In particular the whole owner contributes at most $-843/1000$. The <a href="../../FlightOfThePhoenix/EightWing/PrimeCeiling.lean#L8">signed ceiling</a> keeps the two largest remaining down taps,</p>
+<p data-line="63">$$
+W_{\rm prime}(1/2,t)\le\frac{85}{100}
+-a_3\cos(t\log(4/3))-a_5\cos(t\log(5/4)),\qquad
+a_p=\frac{4\log p}{\sqrt p}B(|\log(p/4)|).
+$$</p>
+<p data-line="69">Lean encloses $1.9\le a_3\le1.930$ and $0\le a_5\le2.403$. From 18 to 23 the first cosine is at least $3/8$ and the second at least $-7/10$. From 23 to 35 the second is nonnegative. Above 35 the uniform one-sided ceiling suffices. The <a href="../../FlightOfThePhoenix/EightWing/RailSteps.lean">weight estimates</a> use the six-term digamma shift and rational logarithm bounds.</p>
+<table data-line="71">
+<thead>
+<tr>
+<th>Center range</th>
+<th style="text-align:right">Lower bound on $w(t-5)$</th>
+<th style="text-align:right">$I_5$ at least</th>
+<th style="text-align:right">Prime sum at most</th>
+<th style="text-align:right">Surplus at least</th>
+</tr>
+</thead>
+<tbody data-line="73">
+<tr>
+<td>$[18,23]$</td>
+<td style="text-align:right">$7/10$</td>
+<td style="text-align:right">2.52</td>
+<td style="text-align:right">1.90</td>
+<td style="text-align:right">0.62</td>
+</tr>
+<tr data-line="74">
+<td>$[23,35]$</td>
+<td style="text-align:right">$1$</td>
+<td style="text-align:right">3.60</td>
+<td style="text-align:right">2.78</td>
+<td style="text-align:right">0.82</td>
+</tr>
+<tr data-line="75">
+<td>$[35,\infty)$</td>
+<td style="text-align:right">$3/2$</td>
+<td style="text-align:right">5.40</td>
+<td style="text-align:right">5.183</td>
+<td style="text-align:right">0.217</td>
+</tr>
+</tbody>
+</table>
+<p data-line="77">The upper bound is one-sided. The negative constant helps throughout. The table gives exact inequalities, with no assertion about where the true minimum occurs.</p>
+<h2 id="3-paying-for-the-negative-strip" data-line="79">3. Paying for the negative strip</h2>
+<p data-line="81">The only possible negative contribution outside the central eight units lies within $|t+x|&lt;a$ for $a=62899/10000$. In the full-line integral that is one interval of length $2a$ around $-t$. On it $|x|\ge18-a$, $K(x)\le(4/(18-a))^8$ and $b(t+x)\ge-63$. The <a href="../../FlightOfThePhoenix/EightWing/NegativeStrip.lean#L54">indicator comparison</a> proves that its normalized debit is strictly below $1/40$ and keeps every other omitted contribution nonnegative. Thus</p>
+<p data-line="83">$$
+W_{\rm arch}-W_{\rm prime}&gt;\frac{217}{1000}-\frac1{40}=\frac{24}{125}.
+$$</p>
+<p data-line="87">The denominator $125$ comes from reducing $192/1000$. The fraction depends on our conservative intermediate choices. The reflection $t\mapsto -t$ acts on both the integral and the prime sum. <a href="../../FlightOfThePhoenix/EightWing/OrigamiEightUnitWingClosure.lean#L57">bilateral</a> includes both endpoints.</p>
+<h2 id="4-independent-checks-and-scope" data-line="89">4. Independent checks and scope</h2>
+<p data-line="91">The <a href="../notes/PhoenixEightWing/lab/check.py">integer replay</a> uses EFT Space for ownership, RSC and depth. It expands the moments on $[0,1]$ using signed polynomial coefficients and outward dyadic arithmetic. For radius 8 the sinc truncation has error at most $2^{46}/47!$ after division by the input. For cosine the error is at most $(8\log4)^{80}/80!$. The eighth power and product carry their respective errors. This provides a separate check of the proposed values.</p>
+<table data-line="93">
+<thead>
+<tr>
+<th>Quantity</th>
+<th>Outward bounds</th>
+</tr>
+</thead>
+<tbody data-line="95">
+<tr>
+<td>$C_0(8)$</td>
+<td>$[0.958454754312,0.958454754313]$</td>
+</tr>
+<tr data-line="96">
+<td>$C_1(8)$</td>
+<td>$[0.001522932196,0.001522932197]$</td>
+</tr>
+<tr data-line="97">
+<td>$5C_0(8)-4\lvert C_1(8)\rvert$</td>
+<td>$[4.786182042773,4.786182042774]$</td>
+</tr>
+<tr data-line="98">
+<td>Eight-unit folded surplus at 18</td>
+<td>$[1.376263101099,1.376286426028]$</td>
+</tr>
+<tr data-line="99">
+<td>Uniform eight-unit floor at 50 using $w(42)$</td>
+<td>$[9.092639656032,9.092640071392]$</td>
+</tr>
+</tbody>
+</table>
+<p data-line="101">The 21 active taps at 16 addresses reduce to 18 absolute frequencies. Taking absolute values after the full fold costs at most 7.820032. Keeping the constant's sign gives the tighter one-sided numerical ceiling 5.161867. The Lean proof uses 5.183 so that modest rational precision suffices. The numerical observations are independent checks. The Lean proof requires none of the sampled minima.</p>
+<p data-line="103"><strong>Remaining work.</strong> <a href="../../FlightOfThePhoenix/EightWing/OrigamiEightUnitWingClosure.lean#L72">only_interior</a> reduces positivity at this width to $0\le t&lt;18$. The <a href="5c2d1bf57c9b.html">earlier comparison</a> on $[4.5,18]$ still needs the signed sixth derivative and control certificates. The range below 4.5 also needs its own argument. The general <a href="../../FlightOfThePhoenix/TowerMask/SupportRange.lean#L85">width-dependent threshold</a> remains valid. This proof selects one fixed width. It establishes no global zero-location theorem.</p>
+<nav><a href="../index.html">All reports</a><a href="../notes/PhoenixEightWing/README.md">Markdown</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

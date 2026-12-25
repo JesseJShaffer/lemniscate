@@ -1,0 +1,81 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phoenix · The interior down to zero · Kurama</title><link rel="stylesheet" href="../reader/style.css">
+</head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <a href="../../kurama-reports.html" style="font-size:13px;opacity:.85">← Portal</a> <a href="../../phoenix.html" style="font-size:13px;opacity:.85">Phoenix</a>
+<a href="../README.md">Shelf notes ↗</a></div></header><main><article><small>notes/PhoenixSincBoundary/README.md</small><nav><a href="../index.html">All reports</a><a href="../notes/PhoenixSincBoundary/README.md">Markdown</a></nav><h1 id="phoenix--the-interior-down-to-zero" data-line="1">Phoenix · The interior down to zero</h1>
+<p data-line="3">24 December 2026 · <a href="../../FlightOfThePhoenix/SincBoundary/README.md">Lean package</a> · <a href="../../FlightOfThePhoenix/SincBoundary/SampleTable.lean">Integer table</a> · <a href="../notes/PhoenixSincBoundary/lab/replay_nodes.py">Replay</a> · <a href="../notes/PhoenixSincBoundary/lab/receipt.json">Receipt</a> · <a href="../notes/PhoenixSincBoundary/AUDIT.log">EFT audit</a> · <a href="0c349638f6b2.html">Restart</a></p>
+<p data-line="5"><strong>Goal.</strong> Keep the original $q=2$, $L=1/2$, order-eight operator. <a href="c0c0663ce3b5.html">Kirara’s reflection</a> already gives a strict margin of $24/125$ for every $|t|\ge18$. This calculation treats all of $[0,18]$ at once. It includes the previously separate interval below $9/2$.</p>
+<p data-line="7"><strong>Result.</strong> The derivative bound, interpolation, sign-sensitive integer tests and transfer to the full physical expression have Lean proofs. <a href="../../FlightOfThePhoenix/SincBoundary/CutoffBridge.lean#L103">from_361</a> requires one remaining hypothesis about 361 real values. The Python replay supports that hypothesis. The full positive lower bound remains conditional.</p>
+<h2 id="the-next-goals-in-order" data-line="9">The next goals in order</h2>
+<ol data-line="11">
+<li><strong>Prove the quadrature error.</strong> Bound the difference between the finite radius-25 integral and its midpoint sum at step $1/32$. Target $10^{-10}$ uniformly for $0\le t\le18$. The existing <a href="12e1c1581b89.html">finite rectangle argument</a> and <a href="013b38be3e7c.html">short vertical edges</a> give a stronger estimate on paper. Start here because this is the only approximation involving an integral.</li>
+<li><strong>Certify the two shared tables and signed prime sum.</strong> Give outward rational enclosures of the 800 kernel values, 1,376 shifted field values, and the three taps on each of the 16 addresses. Use opposite offsets before accumulation. Allow $2\cdot10^{-10}$ for the table products, $3\cdot10^{-10}$ for the signed prime side and $4\cdot10^{-10}$ for the final comparison. These are proposed working budgets. Only their sum enters the theorem.</li>
+<li><strong>Supply <a href="../../FlightOfThePhoenix/SincBoundary/CutoffBridge.lean#L74">NodeEnclosures</a>.</strong> Use the signed value at zero as the first end-to-end test. Once the same construction covers every node, apply the existing theorem directly. No additional height grid or lower interval proof is needed.</li>
+<li><strong>Then move the support.</strong> Use <a href="../../FlightOfThePhoenix/TowerMask/WidthTail.lean">signed_step</a> to retain changes to old rows and new prime powers at each width. The <a href="../../FlightOfThePhoenix/TowerMask/SupportRange.lean#L85">height threshold</a> already handles the exterior for widths up to $U$. A proof for the fixed width alone has no implication for uniformity in $L$.</li>
+</ol>
+<h2 id="why-two-radii-help" data-line="16">Why two radii help</h2>
+<p data-line="18">Write $K(x)=\operatorname{sinc}(x/4)^8$, $V(y)=(5-4\cos(y\log4))m_3(y)/(2\pi)$, where $m_3$ is the <a href="../../FlightOfThePhoenix/PronicCauchy/ScaledCircle.lean#L75">twelve-shift model</a>. Let</p>
+<p data-line="20">$$
+A_R(t)=\int_{-R}^{R} K(x)V(t+x),dx,\qquad
+D(t)=A_{8\pi}(t)-\operatorname{primeCost}(t).
+$$</p>
+<p data-line="25">Use the whole signed <a href="../../FlightOfThePhoenix/CatalanRail/Carrier.lean">prime sum</a>. The negative constant from the shifted tap at 4 survives. The earlier two-pool calculation remains available for a different comparison.</p>
+<p data-line="27">At $x=\pm8\pi$ each of eight sinc factors vanishes. After fewer than eight differentiations at least one undifferentiated factor survives in every term. This kills all boundary contributions in <a href="../../FlightOfThePhoenix/SincBoundary/ZeroBoundary.lean#L53">six integrations by parts</a>. For the derivative bound the only input about the shifted field beyond regularity is its size. On $|y|\le44$, $|V(y)|\le12$. The length is at most 52, and $|K^{(6)}|\le12$, so $|A_{8\pi}^{(6)}|\le7488$.</p>
+<p data-line="29">For $25\le|x|\le8\pi$, the sine is within $1/28$ of zero and $|x|/4\ge25/4$. Thus $|K(x)|\le175^{-8}$. <a href="../../FlightOfThePhoenix/SincBoundary/CutoffBridge.lean#L25">fringe_cost</a> gives</p>
+<p data-line="31">$$
+|A_{8\pi}(t)-A_{25}(t)|\le10^{-15}\quad (|t|\le18).
+$$</p>
+<p data-line="35">Both directions matter because the Bernstein formulas use negative coefficients. The final comparison with $A_{128}$ only needs the one-sided inequality $A_{8\pi}\le A_{128}$, proved using the positive outer wings.</p>
+<h2 id="paying-for-motion" data-line="37">Paying for motion</h2>
+<p data-line="39">The centered spline satisfies $B(x)x^6\le1$. <a href="../../FlightOfThePhoenix/SincBoundary/DirectCap.lean">DirectCap</a> uses its values at $0,1,3/2$ and its support at 2. For each prime power the three taps have total absolute multiplier $5+2+2=9$, with $2\log(\operatorname{LPF}(n))/\sqrt n\le4$. Hence the prime contribution to the sixth derivative is at most $16\cdot4\cdot9=576$. Together the two bounds give $|D^{(6)}|\le8064$.</p>
+<p data-line="41">Take the centers $(4+8i)/32$ for $0\le i&lt;72$ and offsets $u/32$ for $u=-4,-3,-1,1,3,4$. Closed cells share endpoints. There are $72\cdot5+1=361$ distinct heights, with no gap at 0, $9/2$ or 18. On these heights the exact outstanding statement is</p>
+<p data-line="43">$$
+\left|10^{12}\big(A_{25}(t_k)-\operatorname{primeCost}(t_k)\big)-s_k\right|\le1000,\qquad
+t_k=\frac{8\lfloor k/5\rfloor+(0,1,3,5,7)_{k\bmod5}}{32}.
+$$</p>
+<p data-line="48">Here $s_k$ is the stored integer. The 19 by 19 layout is for evaluation depth only. <a href="../../FlightOfThePhoenix/SincBoundary/NodeTransfer.lean#L23">tested</a> checks all 432 integer controls by kernel reduction. They each give at least 8,100,000 trillionths on the table. Allowing a perturbation of 2,000 trillionths per node, <a href="../../FlightOfThePhoenix/SincBoundary/NodeTransfer.lean#L52">lift_table</a> retains at least 8,000,000 trillionths in every real control. The <a href="../../FlightOfThePhoenix/TowerMask/MaskRolle.lean">six-node interpolation theorem</a> and <a href="../../FlightOfThePhoenix/PronicCauchy/PronicWindow.lean#L84">physical error at 128</a> yield the conditional ledger</p>
+<p data-line="50">$$
+\frac8{10^6}
+-\frac{8064}{32^6\cdot6!}\frac{4900}{27}
+-\frac{65741}{10^{12}}</p>
+<blockquote data-line="54">
+<p>\frac{6041259}{10^{12}}.
+$$</p>
+</blockquote>
+<h2 id="what-the-replay-checks" data-line="57">What the replay checks</h2>
+<p data-line="59">The native EFT prime bank and cardinal records agree with set subtraction on every prime power through 29. The original signed rows overlap the owner-folded computation at all nodes. Reversing the entire contribution at address 4 makes 334 of the 361 node intervals strictly negative, including the one at zero.</p>
+<table data-line="61">
+<thead>
+<tr>
+<th>Region</th>
+<th style="text-align:right">Smallest stored control in trillionths</th>
+<th style="text-align:right">Smallest outward lower endpoint in the replay</th>
+</tr>
+</thead>
+<tbody data-line="63">
+<tr>
+<td>$[0,9/2]$</td>
+<td style="text-align:right">8,132,923</td>
+<td style="text-align:right">8,132,901</td>
+</tr>
+<tr data-line="64">
+<td>$[9/2,18]$</td>
+<td style="text-align:right">112,661,124</td>
+<td style="text-align:right">112,661,122</td>
+</tr>
+</tbody>
+</table>
+<p data-line="66">The location of the continuous minimum can differ from the location of the smallest control. The widest deviation of the computed intervals from the stored samples rounds up to 4 trillionths, against 1,000 allowed. This uses the paper contour estimate and the rational enclosure algorithms. No zero list or floating-point phases enter the calculation.</p>
+<p data-line="68">The short contour uses $|\operatorname{Re}(t+z)|\le43$ and $|\operatorname{Im}z|\le1/4$, so the earlier estimates remain valid down to $t=0$. Its analytic charge before table rounding is</p>
+<p data-line="70">$$
+22/50^8 + 4\cdot25\cdot88\frac{3^{48}}{8^{48}-3^{48}}.
+$$</p>
+<p data-line="74">For a replay, run the following in this report directory. The script also compares the generated Lean table with the stored source byte for byte.</p>
+<pre data-line="76"><code>python3 -B lab/replay_nodes.py | cmp - lab/receipt.json
+sha256sum -c SHA256SUMS
+</code></pre>
+<nav><a href="../index.html">All reports</a><a href="../notes/PhoenixSincBoundary/README.md">Markdown</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

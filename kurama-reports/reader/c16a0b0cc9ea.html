@@ -1,0 +1,82 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phoenix · The 361 signed checks and 800 kernel entries · Kurama</title><link rel="stylesheet" href="../reader/style.css">
+</head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <a href="../../kurama-reports.html" style="font-size:13px;opacity:.85">← Portal</a> <a href="../../phoenix.html" style="font-size:13px;opacity:.85">Phoenix</a>
+<a href="../README.md">Shelf notes ↗</a></div></header><main><article><small>notes/PhoenixIntegerNodes/README.md</small><nav><a href="../index.html">All reports</a><a href="../notes/PhoenixIntegerNodes/README.md">Markdown</a></nav><h1 id="phoenix--the-361-signed-checks-and-800-kernel-entries" data-line="1">Phoenix · The 361 signed checks and 800 kernel entries</h1>
+<p data-line="3">24 December 2026 · <a href="../../FlightOfThePhoenix/IntegerNodes/README.md">Lean project</a> · <a href="../notes/PhoenixIntegerNodes/lab/receipt.json">Independent replay</a> · <a href="6ed98c7b52e2.html">Sharp moment</a> · <a href="0c349638f6b2.html">Restart</a></p>
+<p data-line="5">The <a href="../../FlightOfThePhoenix/CellQuadrature/SharedNodes.lean#L89">original conditions</a> are now reduced to the two remaining families below. The same integers, scale $U=10^{14}$, sixteen prime powers, shift and interpolation grid are used.</p>
+<table data-line="7">
+<thead>
+<tr>
+<th>Condition</th>
+<th style="text-align:right">Size</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody data-line="9">
+<tr>
+<td>Signed integer comparison</td>
+<td style="text-align:right">361</td>
+<td><a href="../../FlightOfThePhoenix/IntegerNodes/SignedCheck.lean#L40">Proved</a></td>
+</tr>
+<tr data-line="10">
+<td>Real kernel entries</td>
+<td style="text-align:right">800</td>
+<td><a href="../../FlightOfThePhoenix/IntegerNodes/KernelTable.lean#L99">Proved</a></td>
+</tr>
+<tr data-line="11">
+<td>Real field entries</td>
+<td style="text-align:right">1,376</td>
+<td>Python enclosures available, Lean proof pending</td>
+</tr>
+<tr data-line="12">
+<td>Real prime entries</td>
+<td style="text-align:right">361</td>
+<td>Python enclosures available, Lean proof pending</td>
+</tr>
+</tbody>
+</table>
+<h2 id="the-signed-comparison-uses-two-products" data-line="14">The signed comparison uses two products</h2>
+<p data-line="16">Write $s(i)=799-i$ for $i&lt;800$ and $s(i)=i-800$ thereafter. With $B=2^{128}$, form nonnegative integers</p>
+<p data-line="18">$$
+A=\sum_{i=0}^{1599}K_{s(i)} B^{1599-i},\qquad
+C_\pm=\sum_{j=0}^{2175}\max(\pm V_{s(j)},0) B^j.
+$$</p>
+<p data-line="23">For a height shift $b=32t_k$, the equality $1599-i+j=1599+b$ picks out exactly $j=i+b$. Since $0\le b\le576$, the full paired sum fits. All terms of every convolution coefficient together are bounded by $1600\cdot2176\cdot10^{30}&lt;2^{128}$. The <a href="../../FlightOfThePhoenix/IntegerNodes/PackedDigits.lean#L88">carry proof</a> therefore permits reading each coefficient as a digit.</p>
+<p data-line="25">$$
+D_k=\operatorname{digit}<em>{B,1599+b}(AC</em>+)-\operatorname{digit}<em>{B,1599+b}(AC</em>-)
+=\sum_{i=0}^{1599}K_{s(i)}V_{s(i+b)}.
+$$</p>
+<p data-line="30">The digit index is counted from zero at the units position. Subtraction occurs <strong>after</strong> digit extraction. In the fourth word each prime entry has the same bias $10^{15}$, removed before use. <a href="../../FlightOfThePhoenix/IntegerNodes/SignedCheck.lean#L32">SignedCheck</a> restores both signs and checks</p>
+<p data-line="32">$$
+|10^{12}(D_k-32UP_k)-32U^2 a_k|\le10\cdot32U^2
+$$</p>
+<p data-line="36">against the original <a href="../../FlightOfThePhoenix/SincBoundary/SampleTable.lean">361 samples</a>. The proof uses ordinary kernel reduction. A separate Python replay evaluates the direct sum at every node. Its largest deviation is below 1.002 trillionths at node 291, height $465/32$.</p>
+<h2 id="w4-in-one-cosine" data-line="38">W4 in one cosine</h2>
+<p data-line="40">The Tanuki Village <a href="../../TanukiVillage/camps/rh_grh/v452_zero_residue_quadrature/ZeroResidueQuadrature452.lean#L58">W4 identity</a> contains a constant and four cosines. All four terms can be retained symbolically in one fourth power.</p>
+<p data-line="42">$$
+35-56\cos(x/2)+28\cos x-8\cos(3x/2)+\cos(2x)
+=8(1-\cos(x/2))^4.
+$$</p>
+<p data-line="47">The <a href="../../FlightOfThePhoenix/IntegerNodes/KernelClock.lean#L8">Phoenix proof</a> uses $2\sin^2(x/4)=1-\cos(x/2)$ directly. For $x=(2i+1)/64$, set $b=2i+1$ and $y=b/128=x/2$. These arguments are strictly positive, including at the zero <em>height</em> sample.</p>
+<p data-line="49">$$
+K(x)=\left(\frac{2(1-\cos y)}{y^2}\right)^4.
+$$</p>
+<p data-line="53">To preserve the small difference at the first point, put $C=64!,128^{64}$ and compute the following signed integer before dividing.</p>
+<p data-line="55">$$
+S_b=C-\sum_{j=0}^{31}(-1)^j\frac{64!}{(2j)!} b^{2j}128^{64-2j}.
+$$</p>
+<p data-line="59">The <a href="../../FlightOfThePhoenix/IntegerNodes/KernelTable.lean#L43">cleared remainder</a> from FactorialPools gives $|C(1-\cos y)-S_b|\le b^{64}$. The finite check proves $S_b\ge b^{64}$ at every grid point. Thus both bounds can be raised to the fourth power in order. With $d=Cb^2$ the numerators before the fourth power are $2\cdot128^2(S_b\pm b^{64})$. Comparing after multiplication by $d^4$ proves the one-unit error directly, including entries that round to zero.</p>
+<p data-line="61"><a href="../notes/PhoenixIntegerNodes/lab/crosscheck.py">The independent replay</a> evaluates the expanded W4 expression with a separate order-224 cosine enclosure and the factored expression with order 64. The two intervals overlap for all 800 inputs. Each lies within 0.499427639 table units of the stored values, with the largest bound at index 40. Lean proves the required one-unit inequality.</p>
+<h2 id="review-and-next-work" data-line="63">Review and next work</h2>
+<p data-line="65"><a href="../../FlightOfThePhoenix/IntegerNodes/KernelTable.lean#L114">Flight.Clock.from_field_and_prime</a> still requires the <a href="../../FlightOfThePhoenix/SincBoundary/ZeroBoundary.lean#L8">signed field</a> at odd sixty-fourths and the <a href="../../FlightOfThePhoenix/CatalanRail/Carrier.lean#L130">signed prime sum</a> at the 361 heights. Both arrays use the same table unit. Begin with the field at $1/64$ and the signed prime sum at zero. Keep $n=4$ and preserve the upper, middle and lower tap signs. The target remains conditional at fixed width, and the exterior already has its separate unconditional proof.</p>
+<pre><code data-line="67" class="language-bash">sha256sum -c SHA256SUMS
+python3 -B ../../../FlightOfThePhoenix/IntegerNodes/words.py
+python3 -B lab/crosscheck.py | cmp - lab/receipt.json
+python3 -B ../../../ExactFlickerTheorem/Tracking/Build_Audits/audit_nff_research_lab.py --mode eft --check-scale-guards lab
+</code></pre>
+<nav><a href="../index.html">All reports</a><a href="../notes/PhoenixIntegerNodes/README.md">Markdown</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>
