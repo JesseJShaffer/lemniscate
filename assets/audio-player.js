@@ -37,6 +37,13 @@
       subtitle: 'Grid Anthem · 3:00',
       duration: '3:00',
       src: 'assets/audio/digital-dream-grid.mp3'
+    },
+    {
+      id: 'folding-the-dawn',
+      title: 'Folding the Dawn',
+      subtitle: 'Phoenix Anime Theme · 4:10',
+      duration: '4:10',
+      src: 'assets/audio/folding-the-dawn.m4a'
     }
   ];
 
@@ -248,7 +255,7 @@
   const elVol = document.getElementById('eftAudioVol');
   const elList = document.getElementById('eftAudioList');
 
-  // Render static 4-track list
+  // Render soundtrack playlist
   const trackButtons = TRACKS.map((track, idx) => {
     const li = document.createElement('li');
     const btn = document.createElement('button');
@@ -566,6 +573,37 @@
   applyModeClass();
   updateVolumeUI();
   loadCurrentTrack(!isLanding && !state.userPaused);
+
+  window.EFT_AUDIO = {
+    playTrack(trackId) {
+      const idx = TRACKS.findIndex((t) => t.id === trackId);
+      if (idx < 0) return false;
+      const qIdx = state.queue.indexOf(idx);
+      if (qIdx >= 0) {
+        state.pos = qIdx;
+      } else {
+        state.queue = shuffleIndices(TRACKS.length);
+        state.pos = state.queue.indexOf(idx);
+      }
+      pendingSeekTime = 0;
+      state.time = 0;
+      state.userPaused = false;
+      clearGestureUnlock();
+      loadCurrentTrack(true);
+      return true;
+    },
+    pause() {
+      if (!audio.paused) {
+        audio.pause();
+        state.playing = false;
+        state.userPaused = true;
+        state.time = audio.currentTime || 0;
+        clearGestureUnlock();
+        updateTrackUI();
+        saveState();
+      }
+    }
+  };
 
   // Mutual exclusion + viewport-safe alignment for all header dropdown menus (Labs, Vaults, Journal)
   function positionDropdown(detailsEl) {
