@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The circle and the folded ray · Kurama</title>
+<style>
+*{box-sizing:border-box}body{background:#f6f4ed;color:#18313c;font:16px/1.5 system-ui,sans-serif;margin:auto;padding:24px;max-width:1100px}
+a{color:#06675b;font-weight:650}nav,section,.controls,label{display:flex;gap:15px;flex-wrap:wrap;justify-content:space-between}
+h1{font:normal clamp(34px,5vw,55px)/1 Georgia,serif;margin:28px 0 10px}h2{font:normal 24px Georgia,serif;margin:0}
+p{max-width:78ch;margin:10px 0 18px}.controls,article{padding:18px;border:1px solid #d5d4c8;background:#fffefa;border-radius:10px}
+article{flex:1 1 320px;min-width:0}.controls{margin:20px 0;align-items:center}.controls div{display:flex;gap:7px;flex-wrap:wrap}
+label{flex:1 1 220px;gap:6px;align-items:center}input{width:100%;accent-color:#00685d}
+button{background:#18313c;color:white;border:0;font:inherit;padding:8px 12px;border-radius:6px;cursor:pointer}button:hover{background:#086959}
+output,small{font:500 15px/1.5 ui-monospace,monospace}svg{display:block;width:100%;margin:10px auto;font:14px system-ui}
+em{font-weight:bold;font-style:normal;color:#007169}b{color:#ad411e}aside{margin:20px 0 0;border-left:4px solid #c95026;background:#fff4e4;padding:12px 20px}
+aside p{margin:6px 0}@media(max-width:620px){body{padding:12px}article{padding:12px}}
+</style>
+<nav><a href="../../index.html">NewMagik / Kurama</a><a href="../../reader/f808e817876b.html">Read the proof notes ↗</a></nav>
+<h1>The circle and the folded ray</h1>
+<p>Follow two points at the same height. The <em>teal dot</em> starts at ½ + δ + iτ. Its <b>copper ring</b> starts at ½ − δ + iτ. Slide the offset to zero to bring the two together.</p>
+<div class="controls">
+<label>Offset δ <output id="delta"></output><input id="d" type="range" min="0" max="30" value="16"></label>
+<label>Height τ <output id="tau"></output><input id="t" type="range" min="-75" max="75" value="42"></label>
+<div><button id="grid">Grid (2, 1)</button><button id="pair">Test zeros</button><button id="flip">Flip height</button></div>
+</div>
+<section>
+<article><h2>01 &nbsp; Crescent #085</h2><small>w = (1 − s) / s</small>
+<svg viewBox="0 0 400 370" id="w" role="img" aria-label="Reciprocal-conjugate points on either side of the unit circle"></svg>
+<output id="norm"></output>
+<p>The unit circle stays fixed under reciprocal conjugation. The point −1 represents infinity. The view scales to fit both points.</p></article>
+<article><h2>02 &nbsp; The Monge fold</h2><small>R = 4s(1 − s) − 1</small>
+<svg viewBox="0 0 400 370" id="r" role="img" aria-label="Two points reflected across the real axis on a parabola with focus at zero"></svg>
+<output id="focus"></output>
+<p>The dotted line is the directrix. Its distance from the focus is 8δ². At zero offset the parabola becomes the positive ray including its endpoint.</p></article>
+</section>
+<aside aria-live="polite"><h2>Does reflection force a zero onto the circle?</h2>
+<p>Try the symmetric test polynomial f(s) = ((s − ½)² + 3/16)² + 1/16. Its zeros are known exactly. This control uses no zeta data.</p>
+<output id="test"></output></aside>
+<p>At height zero the folded points can coincide away from the seam. Keep the sign of T = 1 − 2s to distinguish them. The drawings use rounded values. The accompanying Lean identities are exact.</p>
+<script>
+const id = n=>document.getElementById(n), teal="#007169", ink="#18313c", red="#b34820", axis="#c5cac8";
+const ln=(x,y,X,Y,c=axis,dash="")=>'<line x1="'+x+'" y1="'+y+'" x2="'+X+'" y2="'+Y+'" stroke="'+c+'" stroke-dasharray="'+dash+'"/>';
+const dot=(x,y,r,c,f="none",sw=2)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" stroke="'+c+'" stroke-width="'+sw+'" fill="'+f+'"/>';
+const txt=(x,y,s)=>'<text x="'+x+'" y="'+y+'" fill="'+ink+'">'+s+'</text>';
+const fix=x=>x.toFixed(4), show=(d,t)=>{id("d").value=d;id("t").value=t;draw()};
+function draw(){
+ const d=+id("d").value/100,t=+id("t").value/100;
+ id("delta").textContent=d.toFixed(2);id("tau").textContent=t.toFixed(2);
+ const point=a=>[a/(a*a+t*t)-1,-t/(a*a+t*t)],p=point(.5+d),m=point(.5-d),h=a=>Math.hypot(...a),k=156/Math.max(1.18,h(m));
+ const xy=a=>[200+k*a[0],185-k*a[1]], [x,y]=xy(p),[u,v]=xy(m);
+ id("w").innerHTML=ln(8,185,392,185)+ln(200,8,200,362)+dot(200,185,k,ink)+ln(200,185,u,v,red,"4 3")+dot(200-k,185,3,ink,ink)+txt(176-k,207,"−1")+dot(u,v,9,red)+dot(x,y,5,teal,teal);
+ id("norm").textContent="|w₊| = "+fix(h(p))+"   |w₋| = "+fix(h(m));
+ const X=4*(t*t-d*d),Y=-8*t*d,D=8*d*d,px=a=>104+95*a,py=a=>185-95*a;
+ let pts=[];for(let j=-75;j<=75;j++){let z=j/100;pts.push(px(4*(z*z-d*d))+","+py(-8*z*d))}
+ id("r").innerHTML=ln(8,185,392,185)+ln(104,8,104,362)+ln(px(-D),8,px(-D),362,red,"4 4")+ln(104,185,px(X),py(Y),teal)+ln(px(-D),py(Y),px(X),py(Y),teal,"3 4")+'<polyline points="'+pts.join(" ")+'" fill="none" stroke="'+ink+'" stroke-width="2"/>'+dot(104,185,3,ink,ink)+txt(88,208,"0")+dot(px(X),py(-Y),9,red)+dot(px(X),py(Y),5,teal,teal);
+ id("focus").textContent="|R| − Re R = "+fix(D)+"   T₊ real part = "+fix(-2*d);
+ let a=d*d-t*t+3/16,b=2*d*t,val=Math.hypot(a*a-b*b+1/16,2*a*b);
+ id("test").textContent="|f(s₊)| = |f(s₋)| = "+fix(val)+" · "+(d===.25&&Math.abs(t)===.5?"Both vanish off the seam.":d===0?"On the seam, both nonzero.":"Off the seam, both nonzero.");
+}
+id("d").oninput=id("t").oninput=draw;id("grid").onclick=()=>show(0,25);id("pair").onclick=()=>show(25,50);id("flip").onclick=()=>show(id("d").value,-id("t").value);draw()
+</script></html>

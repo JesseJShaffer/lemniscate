@@ -1,0 +1,39 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phoenix 9B.6 · Schur check and Hardy phase correction · Kurama</title><link rel="stylesheet" href="../reader/style.css">
+</head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <a href="../../kurama-reports.html" style="font-size:13px;opacity:.85">← Portal</a> <a href="../../phoenix.html" style="font-size:13px;opacity:.85">Phoenix</a>
+<a href="../README.md">Shelf notes ↗</a></div></header><main><article><small>archive/EFT_Step9B6_Schur_Phase/README.md</small><nav><a href="../index.html">All reports</a><a href="../archive/EFT_Step9B6_Schur_Phase/README.md">Markdown</a><a href="../../ExactFlickerTheorem/research/EFT_Step9B6_Schur_Phase/README.md">Original in research</a></nav><h1 id="phoenix-9b6--schur-check-and-hardy-phase-correction" data-line="1">Phoenix 9B.6 · Schur check and Hardy phase correction</h1>
+<h2 id="outcome" data-line="3">Outcome</h2>
+<p data-line="5">On the unchanged Step 9B.5 height grid the new phase correction needs one full collar per height interval (9,533 versus 12,784 previous leaves). There are 8,707 real and 826 divided-imaginary successes. These are branch counts, with real tried first. It replaces all 1,357 remaining split groups. The additional run from 1,001 to 1,331 (the 11³ handoff) uses 1,329 intervals. The union of tested height sets is [14,1331] and [7004,7006], with 0&lt;δ≤1/10 throughout. The gap between these height sets remains open in this experiment. This is finite numerical evidence, with no claim of a new height record or proof of RH.</p>
+<h2 id="what-the-schur-gate-actually-permits" data-line="7">What the Schur gate actually permits</h2>
+<p data-line="9"><a href="https://drive.google.com/file/d/1ozVawZka7iZGjKrdqE3BhX50nK-uKeQ_/view">Kirara's Origami tower</a> supplies twice the zero-anchored crease as the power x^j for j≥2. The <a href="https://drive.google.com/file/d/14J9WO1VPbd_0pQKTRx-rWQQXJ64jdQG0/view">Schur convexity module</a> proves origami_schur_determinant_ineq for pooled crease values, with 3 D2 D4 − 2 D3² ≥ 0. guard.py tests instead the proposed assignment Dj = Re(exp(iθ(14)) ζ^(j)(1/2+14i))/(j! 10^j). Its determinant is strictly negative, about −3.216e−10. Thus the assignment fails even at a single point. The kernel theorem remains intact.</p>
+<p data-line="11">The valid alternative is a new Gram lower bound. Orient a quartic by its sign at 0 and take the lower endpoint of each power coefficient on [0,1]. Write its degree-four Bernstein coefficients as A,B,C,D,E. For X=(1−x)², Y=x(1−x), Z=x² we have XZ=Y². Choose u=j√(AE)/8 with |j|≤7. Set v=min(2B,0), w=min(2D,0), m=6C−2u. Dropping nonnegative cross terms gives the quadratic lower bound with symmetric matrix rows (A,v,u), (v,m,w), (u,w,E). Check A&gt;0, H=AE−u²&gt;0 and mH&gt;Ev²−2uvw+Aw². The Schur complement gives strict positivity, since X and Z cannot both vanish. PhoenixGram.lean records the polynomial identities. In the direct pass two real-component Bernstein tests fell through to Schur. This is not evidence that Schur was necessary after the phase correction.</p>
+<h2 id="main-gain-from-removing-the-linear-phase" data-line="13">Main gain from removing the linear phase</h2>
+<p data-line="15">Let c=1/2+iτ, h=δ+i(t−τ), λ=θ′(τ). For the standard Hardy theta define</p>
+<pre data-line="17"><code>G(h) = exp(iθ(τ)+λh) ζ(c+h)
+r(t) = θ(t) − θ(τ) − λ(t−τ)
+exp(i r(t)) G(h) = exp(λδ) exp(iθ(t)) ζ(c+h).
+</code></pre>
+<p data-line="21">The factor exp(λδ) is positive. Zero locations and component signs are unchanged. Multiplying the Taylor series before interval evaluation keeps correlated linear phase changes together. The correction is a proposed analytic lens. It is independent of the arithmetic scale overlap.</p>
+<p data-line="23">For t and τ above a common positive lower bound T, |θ″|≤1/T²+π/(4T). Indeed θ″ is −1/4 times the imaginary part of the trigamma function at 1/4+it/2. Use the <a href="https://dlmf.nist.gov/5.15.E1">NIST trigamma series, Eq. 5.15.1</a>, bound term zero by 4/T² and the remaining decreasing terms by the integral of 1/(x²+(T/2)²) from 0 to infinity. Therefore |r(t)|≤(1/T²+π/(4T))|t−τ|²/2. The phaseOnly control freezes θ(τ) and bounds the remaining angle symmetrically by |λ||t−τ| plus this quadratic bound. The direct control uses the original theta interval and unmodified ζ jet. Both controls use quartics and the Schur fallback. The direct pass clears 7,952 groups, phaseOnly 6,946, adjusted 9,533. The original Step 9B.5 combined several degrees and retained baseline successes. Its total leaf count is a distinct comparison.</p>
+<h2 id="from-the-corrected-jet-to-a-full-collar" data-line="25">From the corrected jet to a full collar</h2>
+<p data-line="27">The <a href="https://drive.google.com/file/d/1Vx9uqu2Dp3ZmD1Zz3Er0zg4-J-A_Nwyd/view">Crescent #085 ratio</a> gives x=10δ in [0,1]. Write the rotated corrected function as X+iY. The functional equation gives Y(0,t)=0. A fixed-height Taylor expansion of X in x of degree m uses coefficients X^(j)(0,t)/(j!10^j), with the last derivative enclosed throughout the full δ interval. For Y/δ replace X^(j)/j! with Y^(j+1)/(j+1)!. The mixed-direction fallback in the code was never reached on the adjusted run. For either component transform coefficients a_j to Bernstein coefficients b_i=Σ_{j≤i} a_j binom(i,j)/binom(m,j). A common strict sign suffices because the basis is nonnegative and sums to one. The fresh window uses a fifth-order real enclosure and a fourth-order divided imaginary enclosure sharing the fifth derivative. No scalar lower bound for Y/δ is a uniform positive lower bound for |ζ| as δ tends to zero.</p>
+<p data-line="29">For |h|≤R=7/5, the inherited Euler–Maclaurin bound for |ζ| is 20(τ+4)². Specifically, |ζ(s)|≤1/|s−1|+1/2+|s|/12+|s(s+1)|/(12(Re s+1)) there. Multiply by exp(R|λ|) for G. With that majorant M and q=max|h|/R, the degree-32 Cauchy remainder for derivative j divided by j! is bounded by</p>
+<pre data-line="31"><code>M 33^j q^(33−j) / [j! R^j (1−q (34/33)^j)].
+</code></pre>
+<p data-line="33">This follows by summing a geometric majorant starting at 33. The code checks the ratio. Inputs use Arb balls, while CSV margins are rounded display values. The analytic assumptions and software are shared across both precisions.</p>
+<h2 id="replay" data-line="35">Replay</h2>
+<p data-line="37">Use Python 3.12 and python-flint==0.9.0 with assertions enabled. Work inside this directory. hybrid192.csv and hybrid224.csv are the immutable Step 9B.5 inputs. windows.py supplies previous utilities, and is not an additional replay step.</p>
+<pre data-line="39"><code>python guard.py
+python schur.py 192
+python schur.py 224
+python fresh.py 192
+python fresh.py 224
+python audit.py
+</code></pre>
+<p data-line="46">Columns containing a dash mean no selected witness. In the mixed column the dash also means no attempt was needed. The audit checks exact rational joins and agreement in branch selections. PhoenixGram.lean is an uncompiled algebra draft. Lean and Lake were unavailable. No production changes. The next unresolved question is whether quantitative bounds on the corrected coefficients suffice on every successive height tail, including intervals where both leading signs become uncertain.</p>
+<nav><a href="../index.html">All reports</a><a href="../archive/EFT_Step9B6_Schur_Phase/README.md">Markdown</a><a href="../../ExactFlickerTheorem/research/EFT_Step9B6_Schur_Phase/README.md">Original in research</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

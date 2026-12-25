@@ -1,0 +1,85 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Physical address credits in v420 · Kurama</title><link rel="stylesheet" href="../reader/style.css">
+</head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <a href="../../kurama-reports.html" style="font-size:13px;opacity:.85">← Portal</a> <a href="../../phoenix.html" style="font-size:13px;opacity:.85">Phoenix</a>
+<a href="../README.md">Shelf notes ↗</a></div></header><main><article><small>archive/Astra_Kurama9thTail_AboveVPrismCatalanRuyiAndFLogPLogSandwich_v420/WEIGHTS.md</small><nav><a href="../index.html">All reports</a><a href="../archive/Astra_Kurama9thTail_AboveVPrismCatalanRuyiAndFLogPLogSandwich_v420/WEIGHTS.md">Markdown</a><a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_AboveVPrismCatalanRuyiAndFLogPLogSandwich_v420/WEIGHTS.md">Original in research</a></nav><h1 id="physical-address-credits-in-v420" data-line="1">Physical address credits in v420</h1>
+<h2 id="the-two-hands-of-the-bill" data-line="3">The two hands of the bill</h2>
+<p data-line="5">Let S and T be the admissible placements (p,q,y) with pq ≤ N and pq &gt; N.
+Project each set by x = pqy before counting. Write A and B for the two images.
+Charge a site on only one side in full. At a shared site the prefix pays w(x)
+and the tail pays 1−w(x). Then</p>
+<pre data-line="10"><code>prefix + tail = |A ∪ B| = |A| + |B| − |A ∩ B|.
+</code></pre>
+<p data-line="12"><code>Kurama420.shareBill_exact</code> and <code>weightSites_refund</code> hold for arbitrary
+finite placement sets. Coincidences inside either image are removed first.
+The total refund therefore consists of the two internal duplicate counts
+plus |A ∩ B|. Changing the weights cannot change that total.</p>
+<h2 id="which-tie-does-the-catalan-sign-break" data-line="17">Which tie does the Catalan sign break?</h2>
+<p data-line="19">Use the native harmonicQ scalar h = H_N/N for N &gt; 0. For the two complementary
+charges take w(x) = (1 + h χ₄(x)/x²)/2. This is a choice of modulation.
+Both weights are in [0,1]. The address and clock identities are</p>
+<pre data-line="23"><code>χ₄(x) = χ₄(p)χ₄(q)χ₄(y) = (−1)^t χ₄(r) = χ₄(i)
+x = genPrimorial(n)t + r = Dj + i,   4 | D.
+</code></pre>
+<p data-line="26"><code>WeightAddress420</code> and <code>WeightPhase420</code> prove these formulas, including repeated
+keys. On odd shared sites the two sign counters give exactly</p>
+<pre data-line="29"><code>Σ x²(2w(x)−1) = h (#plus − #minus).
+</code></pre>
+<p data-line="31">The counters recover this cleared moment. They do not by themselves recover
+the unscaled reciprocal-square sum. The exact prefix-plus-tail bill can be
+replayed with integer counts even when the individual fractions are very large.</p>
+<p data-line="35">For <strong>equal-sized images</strong>, a distinct mechanism is available. The v404
+paired positive-part credit squared is precisely twice Kirara's quadratic
+crease between the two weighted sums. In the two-turn expansion the signed
+cross term is (r−s)(s−t). A nonzero Catalan sum difference gives at least
+one site in A ∖ B after taking the ceiling. The constant h alone cannot
+distinguish these two images. This is a set-difference certificate. A prime
+conclusion would additionally require B to cover all composites of A.</p>
+<h2 id="rulers-and-correction" data-line="43">Rulers and correction</h2>
+<p data-line="45">For d = pq, positive y and odd x, <code>WeightRuler420</code> proves</p>
+<pre data-line="47"><code>d² |2w(x)−1| = h/y².
+</code></pre>
+<p data-line="49">The #175 reciprocal bounds enclose this between h(1+gLog(fLog y+1))²
+(strict lower side) and h(1+gLog(fLog y))². The existing tight cofactor
+propagation applies to both #175 fLog and pLog via definitional equality.</p>
+<p data-line="53"><code>WeightGeode420</code> relates the two factorial constants on the fifth screen</p>
+<pre data-line="55"><code>[3]!₂ G₃(r) = 3 hostScore(r) + 4·4! [r=4],    [3]!₂ = 21.
+</code></pre>
+<p data-line="57">At r=4 the two right-hand terms are −96 and +96. The displayed Geode
+is ungated. A singleton cube still requires its own debit. A physical
+cover bounds the correction using each site once, without reading C₃.
+No uniform upper bound on the resulting count follows from this identity.</p>
+<h2 id="reproducible-overlap-at-n--2380" data-line="62">Reproducible overlap at N = 2380</h2>
+<p data-line="64">Here v = 22. The row x = 5,669,029 = 37²·41·101 lies between 5,664,400
+and 5,669,160. It is 1 mod 12 and all sources belong to its Gaussian chart.</p>
+<table data-line="67">
+<thead>
+<tr>
+<th>Prefix</th>
+<th>Tail</th>
+</tr>
+</thead>
+<tbody data-line="69">
+<tr>
+<td>(37,37,4141)</td>
+<td>(37,101,1517)</td>
+</tr>
+<tr data-line="70">
+<td>(37,41,3737)</td>
+<td>(41,101,1369)</td>
+</tr>
+</tbody>
+</table>
+<p data-line="72">The quotient 1517 is 19² + 34². The address has wave 26,995 and slot 79
+on W = 210, and wave 47,241 and slot 109 on 5!. The odd wave reverses
+χ₄(79) = −1 and the factorial clock reads χ₄(109) = +1.</p>
+<p data-line="76">Run <code>printf '2380 22 178\n' | .work/prism</code> after compilation.
+The norm pass gives 39 placements, 6 prefix sites, 31 tail sites,
+one positive shared address and no negative shared addresses. Hence
+36 distinct sites, with two within-side refunds and one between sides.
+The strict pass gives 4 + 27 − 1 = 30 distinct sites.</p>
+<nav><a href="../index.html">All reports</a><a href="../archive/Astra_Kurama9thTail_AboveVPrismCatalanRuyiAndFLogPLogSandwich_v420/WEIGHTS.md">Markdown</a><a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_AboveVPrismCatalanRuyiAndFLogPLogSandwich_v420/WEIGHTS.md">Original in research</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

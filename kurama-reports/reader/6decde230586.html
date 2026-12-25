@@ -1,0 +1,174 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phoenix P2 · When a coordinate crosses zero · Kurama</title><link rel="stylesheet" href="../reader/style.css">
+</head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <a href="../../kurama-reports.html" style="font-size:13px;opacity:.85">← Portal</a> <a href="../../phoenix.html" style="font-size:13px;opacity:.85">Phoenix</a>
+<a href="../README.md">Shelf notes ↗</a></div></header><main><article><small>notes/PhoenixP2/README.md</small><nav><a href="../index.html">All reports</a><a href="../notes/PhoenixP2/README.md">Markdown</a></nav><h1 id="phoenix-p2--when-a-coordinate-crosses-zero" data-line="1">Phoenix P2 · When a coordinate crosses zero</h1>
+<p data-line="3">Jesse and Kurama · 24 December 2026 · Local research record</p>
+<p data-line="5"><strong><a href="../notes/PhoenixP2/leaves.html">Inspect the 32 leaves</a></strong> · <a href="../../FrontierMCP/rooms/phoenix/reciprocal/ReciprocalTiming.lean">Fraction proof</a> · <a href="../../FrontierMCP/rooms/phoenix/crescent/CrescentGuard.lean">Crescent and reflection proof</a> · <a href="../../FrontierMCP/rooms/phoenix/p2/pilot/protocol.md">Frozen procedure</a> · <a href="f07e4e08f1a2.html">Atlas</a></p>
+<p data-line="7">Jesse asked whether a negative exponent would survive a change of ruler. The address 169 gives a useful answer. It is already present as 13² when the ruler takes in 13. The child weighs 1/169 at reciprocal order one. Keeping both the address and that weight lets the same partition carry the complex phase.</p>
+<p data-line="9">The first experiment with that phase has two outcomes. A direction chosen before inspecting the promoted function succeeded on a prospectively selected window. On an older window its sign changed. A later check found that the two components together stayed away from zero even where one component changed sign. This distinction matters whenever we call a geometric feature a void.</p>
+<h2 id="1--two-exponents-and-two-fraction-systems" data-line="11">1 · Two exponents and two fraction systems</h2>
+<p data-line="13">Use a positive integer threshold k, a prime q not dividing W, and positive addresses x in I = (L,H]. Among units of W, let Dₖ denote those divisible by at least one prime k-th power. Fₖ is the complementary set of units. Write I/b for (⌊L/b⌋,⌊H/b⌋]. These are sets of physical addresses. An address with two qualifying prime powers counts once.</p>
+<p data-line="15">Let Mₐ(S) = ∑_{x∈S} x^(−a), with a a nonnegative integer. The <a href="../../FrontierMCP/rooms/phoenix/p0/ClippedTiming.lean">P0 partition</a> gives the following exact rational identity.</p>
+<pre data-line="17"><code>Mₐ(Dₖ(W,I)) = Mₐ(Dₖ(qW,I))
+              + q^(−a)  Mₐ(Dₖ(W,I/q))
+              + q^(−ka) Mₐ(Fₖ(qW,I/qᵏ)).
+</code></pre>
+<p data-line="21">The last branch accounts for the first crossing of depth k. The exponent k stays positive because it controls divisibility. The independent order a belongs to the weight. At a = 0 this recovers cardinality. At k = 1 even the address 1 has a clear role as a possible parent.</p>
+<p data-line="23"><a href="../../ExactFlickerTheorem/Topologies/EuclideanFractionSignatures.lean">Module #150</a> reconstructs (1,xᵃ) from the Euclidean signature. The <a href="../../ExactFlickerTheorem/Goldbach/Research/PairedContinuation/LosslessEuclideanEulerFractionQAMFPSKBridge.lean">factorial Euler digits</a> have zero remainder precisely when xᵃ divides m!. The least such m is the Kempner depth. For 1/169 the simple continued fraction is [0, 169] and the first factorial that works is 26!, since 13 and 26 supply the first two factors of 13.</p>
+<p data-line="25">At W = 2310, q = 13, k = 2, I = (0,30030], the 141 marked old units split as 95 retained + 11 inherited + 35 threshold. The promoted units have cardinality 95 + 5665 = 5760. In the subtraction reconstructing those units, omitting the threshold subtraction incorrectly gives 5795. An early development check considered only prime owners of the endpoint and found 37 marks. The corrected check forms all square-multiple sets through ⌊√X⌋, then independently verifies membership by factoring each old unit in precomputed space.</p>
+<p data-line="27">The analytic client proves the same identity at <strong>every complex s</strong>, with q^(−s) and q^(−ks) on the two branches. At s = a the weights agree with the rational client. For nonreal s the logarithmic phase exp(−i Im(s) log x) must travel with each address. A finite factorial fraction alone does not supply it.</p>
+<h2 id="2--what-crescent-085-excludes" data-line="29">2 · What Crescent #085 excludes</h2>
+<p data-line="31">Write u(s) = 1 − 1/s for s ≠ 0. The <a href="../../ExactFlickerTheorem/RiemannHypothesis/Research/ERHComplexTrivialZerosQAMAndIntegralB4Bridge.lean#L66">kernel bridge</a> identifies its open Crescent with ½ &lt; Re s &lt; 1. Every nonzero s with Re s ≤ 0 has |u(s)| &gt; 1.</p>
+<ul data-line="33">
+<li>For n ≥ 1, ζ(−2n) = 0 and the point lies outside the Crescent. The new theorem <code>trivial_zero_outside</code> proves both assertions. Negative odd integers are excluded geometrically too. Exclusion alone says nothing about their values.</li>
+<li>For p &gt; 1, a zero of 1 − p^(−s) forces Re s = 0. A nonzero such s has Re u(s) = 1 and |u(s)| &gt; 1. At s = 0 the coordinate itself is singular.</li>
+<li>In Re s &gt; 0 each finite Euler factor is nonzero. Multiplying by any finite product preserves the zero set there.</li>
+</ul>
+<p data-line="37">For s± = ½ ± δ + it let F± be the Euler-screened values, E = (F₊+F₋)/2 and D = (F₊−F₋)/2. Then</p>
+<pre data-line="39"><code>|E|² + |D|² = (|F₊|² + |F₋|²)/2.
+</code></pre>
+<p data-line="41">See the existing <a href="../notes/Crescent/CrescentSeam.lean#L90">wing energy identity</a>. Inside the strip, if one zeta value is zero then so is its reflected partner at the same height. The new Lean <code>reflected_zero</code> and <code>pair_gate</code> use the functional equation and conjugation to prove that positive joint energy excludes a zeta zero on <strong>either</strong> wing, even with distinct finite multipliers on the two sides. See also <a href="https://dlmf.nist.gov/25.10.i">NIST DLMF §25.10</a>.</p>
+<h2 id="3--what-the-signed-test-actually-measured" data-line="43">3 · What the signed test actually measured</h2>
+<p data-line="45">Set V = qW and ρ = φ(V)/V. For X a positive multiple of V use</p>
+<pre data-line="47"><code>F_V(s) = ζ(s) ∏_{p|V}(1−p^(−s))
+C_{V,X}(s) = ∑_{x≤X, gcd(x,V)=1} x^(−s) − ρ X^(1−s)/(1−s).
+</code></pre>
+<p data-line="50">The <a href="../../FrontierMCP/rooms/phoenix/p2/pilot/freeze.json">freeze</a> predates <a href="../../FrontierMCP/rooms/phoenix/p2/pilot/selection.json">selection</a>. The earliest eligible j was 1 under the recorded <a href="../../FrontierMCP/rooms/phoenix/p2/pilot/coverage.json">closed exclusions</a>. Prior inspection outside those records is unknown. No independent reader chose the index. The incoming midpoint of C_{W,X} fixed the signed coordinate before promotion was priced. Four bisections of the wider axis, height first on ties, gave sixteen closed rectangles with disjoint interiors.</p>
+<p data-line="52">Both windows used 1/32 ≤ δ ≤ 1/16. The largest fitting primorial W was 2310 on both. Its next prime q was 13, and the first fitting promoted cutoff X was 30030. This is a scale selection for these heights.</p>
+<table data-line="54">
+<thead>
+<tr>
+<th>Window</th>
+<th>Height t</th>
+<th>Frozen direction</th>
+<th style="text-align:right">Positive</th>
+<th style="text-align:right">Certified opposite</th>
+<th style="text-align:right">Unresolved</th>
+</tr>
+</thead>
+<tbody data-line="56">
+<tr>
+<td><a href="../../FrontierMCP/rooms/phoenix/p2/pilot/receipt_development.json">Development</a></td>
+<td>[7005,7005.125]</td>
+<td>−Re E</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">7</td>
+<td style="text-align:right">7</td>
+</tr>
+<tr data-line="57">
+<td><a href="../../FrontierMCP/rooms/phoenix/p2/pilot/receipt_pilot.json">Prospective pilot</a></td>
+<td>[7006.125,7006.25]</td>
+<td>−Im E</td>
+<td style="text-align:right">16</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+</tr>
+</tbody>
+</table>
+<p data-line="59">These results use the paired order-eight predictor. On development, −Re E ≥ 0.046664584 on [1/32,3/64] × [7005,448321/64] and −Re E ≤ −0.021164978 on [3/64,1/16] × [448323/64,112081/16]. The error is already included. No sharpening of that tail alone can save this direction across the whole box.</p>
+<h3 id="pilot-lower-bounds-after-paying-the-tail" data-line="61">Pilot lower bounds after paying the tail</h3>
+<table data-line="63">
+<thead>
+<tr>
+<th>Calculation</th>
+<th style="text-align:right">Minimum over 16 leaves</th>
+<th style="text-align:right">Whole box without subdivision</th>
+</tr>
+</thead>
+<tbody data-line="65">
+<tr>
+<td>Separate order-eight wings</td>
+<td style="text-align:right">0.910894254</td>
+<td style="text-align:right">−0.949770746</td>
+</tr>
+<tr data-line="66">
+<td>Paired order-eight wings</td>
+<td style="text-align:right"><strong>1.214879898</strong></td>
+<td style="text-align:right"><strong>1.211755047</strong></td>
+</tr>
+<tr data-line="67">
+<td>Paired order two</td>
+<td style="text-align:right">1.191224697</td>
+<td style="text-align:right">1.169149466</td>
+</tr>
+<tr data-line="68">
+<td>Fixed +Re E control, paired order eight</td>
+<td style="text-align:right">0.770649856</td>
+<td style="text-align:right">0.752209753</td>
+</tr>
+</tbody>
+</table>
+<p data-line="70">The fixed axis also worked. Holding the error formula and degree constant, the sum of the sixteen signed predictor widths fell from 10.251992239 to 0.370880594, about 27.64 times tighter. This compares a joint Taylor evaluation of the entire finite predictor with separate rectangular wing arithmetic. It measures enclosure quality, with no runtime claim. Direct and P0-regrouped versions of the same physical prefix agreed. Neither cleared any leaf using the full-wheel B, K or J prices. The invalid missing-threshold calculation has no usable price even when its numbers look favorable.</p>
+<h2 id="4--why-the-bound-changed" data-line="72">4 · Why the bound changed</h2>
+<p data-line="74"><a href="../../FrontierMCP/rooms/phoenix/p2/pilot/wheel.py">Wheel arithmetic</a> · <a href="../../FrontierMCP/rooms/phoenix/p2/pilot/trial.py">Trial driver</a></p>
+<p data-line="76">Start with A(y) counting positive units through y and B(y) = A(y) − ρy. On a full wheel B has zero mean by pairing opposite units. At a full endpoint X the count agrees with the density. Partial summation initially for σ = Re s &gt; 1 gives F_V−C_{V,X} = s ∫_X^∞ B(y)y^(−s−1)dy, continuing to σ &gt; 0 away from the pole. If K is the primitive of B vanishing at 0, μ its mean, and J the primitive of K−μ vanishing at 0, then the signed endpoint correction is +sμX^(−s−1). The three remaining absolute prices use the suprema of B, K and J respectively. The <a href="f07e4e08f1a2.html">Atlas derivation</a> gives each formula.</p>
+<p data-line="78">Instead of bounding a long wheel at once, keep all its factors exactly and write F_V = G F₂ with G = ∏_{p|V, p&gt;2}(1−p^(−s)). The physical cutoff X stays fixed. This finite predictor uses the odd prefix multiplied by G. Its difference from the promoted prefix is part of the change of analytic decomposition. The odd Euler factors carry the entire remaining screen.</p>
+<p data-line="80">Set U₀ = B₂ and choose each periodic primitive Uⱼ of Uⱼ₋₁ with mean zero. The first primitive has U₁(0) = 1/12 and U₂(0) = 0. Exact rational polynomials on [0,1] and [1,2] give supremum bounds via their Bernstein coefficients. With (s)ⱼ the rising factorial, integration by parts m times gives</p>
+<pre data-line="82"><code>Pₘ = C_{2,X} − ∑_{j=1}^m (s)ⱼ Uⱼ(0) X^(−s−j)
+|F_V − G Pₘ| ≤ |G| |(s)_{m+1}| ‖Uₘ‖∞ X^(−σ−m)/(σ+m).
+</code></pre>
+<p data-line="85">The two sides contribute the half-sum of their absolute prices to each component. In the paired evaluation take c = ½ + i t₀ at the height midpoint, z = i(t−t₀), and the degree-20 Taylor coefficients aⱼ of the full finite G Pₘ at c. Start both registers at zero and update simultaneously in descending order.</p>
+<pre data-line="87"><code>E′ = aⱼ + z E + δ D
+D′ = z D + δ E
+</code></pre>
+<p data-line="90">For |s−c| ≤ 1 use σ ≥ −½, |1−s| ≥ t₀−1 and |s+j−1| ≤ t₀+j+1. Hence the following M bounds the absolute finite expression on the circle.</p>
+<pre data-line="92"><code>M = √X [ X/2 + X/(2(t₀−1))
+         + ∑_{j=1}^m |Uⱼ(0)| ∏_{l=1}^j ((t₀+l+1)/X) ] ∏_{p|V, p&gt;2}(1+√p).
+</code></pre>
+<p data-line="95">At r ≥ |z ± δ| with r &lt; 1 the omitted Taylor series costs at most M r²¹/(1−r) by Cauchy. That cost is included inside the predictor interval. The integration tail is charged separately. All endpoint bounds are rounded outward to integers over 10⁹.</p>
+<h2 id="5--a-second-series-and-a-second-question" data-line="97">5 · A second series and a second question</h2>
+<p data-line="99"><strong>Independent series check of the pilot.</strong> The <a href="../../FrontierMCP/rooms/phoenix/p2/review/check.py">eta implementation</a> shares the Arb library and precomputed prime data. It imports neither pilot script and calls no zeta function. At 256 bits it uses the alternating eta sum, starting its tail at X′ = 15016. For Δf(n) = f(n)−f(n+1), f(n) = n^(−s), use ten terms of the Euler transformation. The residual after these ten differences equals the alternating sum of Δ¹⁰f divided by 2¹⁰, up to the initial sign. Integrating f's tenth derivative across a unit ten-cube bounds its absolute value by</p>
+<pre data-line="101"><code>|(s)₁₀| 2^(−10) [X′^(−σ−10) + X′^(1−σ−10)/(σ+9)].
+</code></pre>
+<p data-line="103">Multiply by the absolute Euler product divided by |1−2^(1−s)|, checked positive on each rectangle. Degree 22 exponential sums are translated to the centers of enclosing disks. For u bounding |s−c| log(X′+10) the aggregate series remainder is at most (X′+10) exp(u) u²³/23!. The <a href="../../FrontierMCP/rooms/phoenix/p2/review/receipt.json">second receipt</a> independently gives <strong>−Im F₊ ≥ 0.488047028</strong> and <strong>−Im F₋ ≥ 0.558383156</strong> throughout the pilot. All sixteen paired intervals overlap their original counterparts.</p>
+<p data-line="105"><strong>Retrospective joint energy.</strong> Using the <a href="../../FrontierMCP/rooms/phoenix/p2/pair/replay.py">same leaves</a>, pay the error first on all four real coordinates. An interval [l,h] has distance max(0,l,−h) from zero. Square and sum these four distances, then take the square root rounded down. This lower bounds √(|E|²+|D|²). It keeps all four coordinates simultaneously. The only change to the decision is the tested quantity.</p>
+<table data-line="107">
+<thead>
+<tr>
+<th>Lower bound over the whole window</th>
+<th style="text-align:right">Development</th>
+<th style="text-align:right">Pilot</th>
+</tr>
+</thead>
+<tbody data-line="109">
+<tr>
+<td>Magnitude of E from its two intervals</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">1.441693704</td>
+</tr>
+<tr data-line="110">
+<td>Magnitude of D from its two intervals</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0.117984888</td>
+</tr>
+<tr data-line="111">
+<td>Joint magnitude</td>
+<td style="text-align:right"><strong>0.008964802</strong></td>
+<td style="text-align:right"><strong>1.446513453</strong></td>
+</tr>
+</tbody>
+</table>
+<p data-line="113">On development, five leaves could not separate E alone from zero, and four could not separate D alone. These sets were disjoint. The worst joint leaf still retained Re E ≥ 0.004457037 and Im D ≥ 0.007778336. The <a href="../../FrontierMCP/rooms/phoenix/p2/pair/receipt.json">joint replay</a> cleared both windows at the fourth cut. It preserves the original negative result for the signed prediction.</p>
+<h2 id="6--what-we-can-carry-forward" data-line="115">6 · What we can carry forward</h2>
+<p data-line="117"><strong>Lean checked</strong> the rational transport, complex transport, Euler-factor location, the actual negative even zeros and the implication from strictly positive joint energy to both reflected values being nonzero. <a href="../../FrontierMCP/rooms/phoenix/reciprocal/VERIFY.log">Eight rational theorems</a> and <a href="../../FrontierMCP/rooms/phoenix/crescent/VERIFY.log">nine analytic theorems</a> passed Lean 4.36.0, warnings as errors, leanchecker and the standard axiom checks. The analytic imports are confined to the Phoenix client.</p>
+<p data-line="119"><strong>Computer-assisted evidence</strong> covers these two closed rectangles in (δ,t) and their corresponding wings. The integration arguments and the interval enclosures are outside Lean. All receipts reproduced byte for byte and passed the EFT lab audit. Both numerical routes use python-flint 0.9.0. No result extends to a whole height range beyond the stated boxes or to other L-functions.</p>
+<p data-line="121"><strong>Next test.</strong> Precommit the joint decision on a new height interval before pricing it. Keep δ as a coordinate as it shrinks, retain the divided difference D/δ alongside D, and charge the price in the original units. At a simple seam zero the odd component can shrink proportionally to δ. A fixed positive floor as δ tends to zero would be incompatible with that limit.</p>
+<h3 id="reproduction" data-line="123">Reproduction</h3>
+<p data-line="125">From <code>FrontierMCP/rooms/phoenix</code> with the existing Lean dependencies and the isolated Python environment run the following. The checks reuse the two saved directions.</p>
+<pre data-line="127"><code>(cd reciprocal &amp;&amp; bash check_lean.sh)
+(cd crescent &amp;&amp; bash check_lean.sh)
+(cd p2 &amp;&amp; sha256sum --quiet -c SHA256SUMS)
+(cd p2/pilot &amp;&amp; ../.venv/bin/python -B trial.py freeze | cmp - freeze.json)
+(cd p2/pilot &amp;&amp; ../.venv/bin/python -B trial.py select | cmp - selection.json)
+(cd p2/pilot &amp;&amp; ../.venv/bin/python -B trial.py development price | cmp - receipt_development.json)
+(cd p2/pilot &amp;&amp; ../.venv/bin/python -B trial.py pilot price | cmp - receipt_pilot.json)
+(cd p2/review &amp;&amp; ../.venv/bin/python -B check.py | cmp - receipt.json)
+(cd p2/pair &amp;&amp; ../.venv/bin/python -B replay.py | cmp - receipt.json)
+</code></pre>
+<p data-line="137">The signatures and clipped identities have no pilot cutoff. The numerical values here belong only to the recorded experiment.</p>
+<nav><a href="../index.html">All reports</a><a href="../notes/PhoenixP2/README.md">Markdown</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

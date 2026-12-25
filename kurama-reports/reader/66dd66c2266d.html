@@ -1,0 +1,65 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kurama v415 · The factorial clock and the long rows · Kurama</title><link rel="stylesheet" href="../reader/style.css">
+</head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <a href="../../kurama-reports.html" style="font-size:13px;opacity:.85">← Portal</a> <a href="../../phoenix.html" style="font-size:13px;opacity:.85">Phoenix</a>
+<a href="../README.md">Shelf notes ↗</a></div></header><main><article><small>archive/Astra_Kurama9thTail_FactorialFLogPowerTowerAndEndpointSwitch_v415/README.md</small><nav><a href="../index.html">All reports</a><a href="../archive/Astra_Kurama9thTail_FactorialFLogPowerTowerAndEndpointSwitch_v415/README.md">Markdown</a><a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_FactorialFLogPowerTowerAndEndpointSwitch_v415/README.md">Original in research</a></nav><h1 id="kurama-v415--the-factorial-clock-and-the-long-rows" data-line="1">Kurama v415 · The factorial clock and the long rows</h1>
+<p data-line="3"><strong>Legendre remains open.</strong> The new factorial clock, radical towers and quotient switch are unconditional. <a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_FactorialFLogPowerTowerAndEndpointSwitch_v415/MasterSwitch415.lean">MasterSwitch415</a> combines them in a conditional single-shell theorem. <a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_FactorialFLogPowerTowerAndEndpointSwitch_v415/SwitchGap415.lean">SwitchGap415</a> bounds the price of approximating the long rows over the entire bank. It removes the explicit divisor-pair and row-count multipliers. The resulting upper bound is still too large to pay for the prescribed shell.</p>
+<p data-line="5"><a href="0757900865a6.html">Comparison tables</a> · <a href="335069d2cb1f.html">Lean signatures</a> · <a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_FactorialFLogPowerTowerAndEndpointSwitch_v415/HANDOFF.log">Handoff checks</a> · <a href="070a057688aa.html">Reproduction</a></p>
+<h2 id="the-ouroboross-factorial-clock" data-line="7">The Ouroboros's factorial clock</h2>
+<p data-line="9">Take the full shell ((L,H]=(N^2,N^2+2N]), with (3\le z\le N), (\lfloor\sqrt N\rfloor\le z), (H&lt;(z+1)^3), and (s=\lfloor\sqrt z\rfloor\ge5). On packets freeze z at the upper endpoint and take the clock at the smallest root. The cube bound constrains the head. The proof uses the square shell throughout.</p>
+<p data-line="11"><a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_FactorialFLogPowerTowerAndEndpointSwitch_v415/FactorialClock415.lean">FactorialClock415</a> uses #175. Set (k=\mathrm{fLog}(\lfloor 2N/z\rfloor)). For (1\le d,e\le D\le s),
+[
+k!,\mathrm{lcm}(d,e)\le k!D^2\le k!z\le2N &lt; (k+1)!z .
+]
+This fits each period in the physical width. A multiplier row at product v has width about (2N/v) and can still be shorter than one period.</p>
+<ul data-line="17">
+<li><a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_FactorialFLogPowerTowerAndEndpointSwitch_v415/FactorialOnset415.lean">FactorialOnset415</a> proves a permanent onset. On the exact single-shell head, for (k!=2a) the rung is available from (N=a^3-a) onward and misses at the preceding positive root when the clock hypotheses hold. The onsets for 4!, 5!, 6! and 7! are 1,716, 215,940, 46,655,640 and 16,003,005,480. Factorials telescope by divisibility. The selected depth can fall, as it does when the head jumps from 142 to 143 at roots 1,709 and 1,710.</li>
+<li><a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_FactorialFLogPowerTowerAndEndpointSwitch_v415/FactorialBank415.lean">FactorialBank415</a>, <a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_FactorialFLogPowerTowerAndEndpointSwitch_v415/FactorialValuation415.lean">FactorialValuation415</a> and <a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_FactorialFLogPowerTowerAndEndpointSwitch_v415/FactorialBins415.lean">FactorialBins415</a> prove equality of the squarefree support with the primorial through k, equality of totient densities, exact #021 prime-power depth in the pair period, and (32,\mathrm{factorialMass}=\varphi(k!),\mathrm{wedgeMass}) on the eligible charts. Each new prime source satisfies (k&lt;p\le D). The 6! clock costs six times as much period as 120 with the same density.</li>
+<li>At 4! the mod-24 arm returns 5 to the small bank. The cyclic-120 arm keeps 5! and clips D to (\min(s,\lfloor\sqrt{2N/120}\rfloor)). At and above 5! both use the master clock. See <a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_FactorialFLogPowerTowerAndEndpointSwitch_v415/FactorialPhase415.lean">FactorialPhase415</a>.</li>
+</ul>
+<h2 id="the-mass-calculation" data-line="21">The mass calculation</h2>
+<p data-line="23">Let (W=k!), (A=\mathrm{primeBank}(W,D)), (w=\mathrm{bankWeight}(W,D)), (b=w(1)) and (T=\mathrm{bankDen}(W,D)). A lower bound (Q) for ((W/\varphi(W))\sum_{d\in A}1/\varphi(d)) gives (\varphi(W) Q G\le W T b^2) for the cleared Gram G.</p>
+<p data-line="25"><a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_FactorialFLogPowerTowerAndEndpointSwitch_v415/PowerSupport415.lean">PowerSupport415</a> and <a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_FactorialFLogPowerTowerAndEndpointSwitch_v415/PowerTowerBank415.lean">PowerTowerBank415</a> map each (m\ge2) through its least prime (p) when (m\le D&lt;pm). All (p^r m), (1\le r\le M), are above D, preserve the radical and have distinct addresses. The least prime identifies the ray and the interval identifies the exponent. The even rays give exactly the requested binary construction.</p>
+<p data-line="27">For (1\le h,\ 2^h\le D), Kirara's two reflected half-intervals pay (2/5+2/7=24/35) after the first octave. <a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_FactorialFLogPowerTowerAndEndpointSwitch_v415/BinaryTail415.lean">BinaryTail415</a> decodes the remainder by the bits of (D-2^h). <a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_FactorialFLogPowerTowerAndEndpointSwitch_v415/BinaryTower415.lean">BinaryTower415</a> proves the combined lower bound
+[
+Q_{h,M}=\frac{24h+11}{35}+\sum_{m=2^h}^{D}\frac1m+
+(1-2^{-M})\sum_{D/2&lt;m\le D,\ 2\mid m}\frac1m.
+]
+<a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_FactorialFLogPowerTowerAndEndpointSwitch_v415/PowerGeometric415.lean">PowerGeometric415</a> keeps the full harmonic sum instead of the first two terms. <a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_FactorialFLogPowerTowerAndEndpointSwitch_v415/PowerLimit415.lean">PowerLimit415</a> removes the residual by integer scaling. <a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_FactorialFLogPowerTowerAndEndpointSwitch_v415/PowerOwner415.lean">PowerOwner415</a> gives the stronger all-ray lower bound
+[
+H_D+\sum_{2\le m\le D&lt; m,\mathrm{LPF}(m)}\frac1{m(\mathrm{LPF}(m)-1)}.
+]
+<a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_FactorialFLogPowerTowerAndEndpointSwitch_v415/PowerBonus415.lean">PowerBonus415</a> also credits unpaired divisors at promotions by 2, 3 and 5. <a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_FactorialFLogPowerTowerAndEndpointSwitch_v415/BinaryFermat415.lean">BinaryFermat415</a> proves (D_{j+1}=D_j^2) at (D_j=2^{2^j}). Only the coarse coefficient (35/(24\cdot2^j)) halves exactly. The sharper expression retains the extra 11, the tail and the tower.</p>
+<h2 id="the-endpoint-switch-and-its-summed-cost" data-line="38">The endpoint switch and its summed cost</h2>
+<p data-line="40">For (s&lt;q_1\le q_2\le z) prime, put (v=q_1q_2). Keep the diagonal. The physical address is (vx). For each common key (\ell=\mathrm{lcm}(d,e)), retain the full factorial rail and (x&gt;z). <a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_FactorialFLogPowerTowerAndEndpointSwitch_v415/HyperbolaEndpointSwitch415.lean">HyperbolaEndpointSwitch415</a> keeps rows through V and transposes the rest exactly to
+[
+x=\ell m,\qquad 1\le m\le B_\ell=\left\lfloor\frac H{\ell(V+1)}\right\rfloor,
+\qquad L/(\ell m)&lt;v\le H/(\ell m).
+]
+Each admissible v determines one ordered wedge row. On the clipped band ([2^j,2^{j+1})) each m costs at most (\lfloor(H-L)/(\ell 2^j)\rfloor+1). With (b(t)=1+\lfloor\log_2 t\rfloor) for positive t and (b(0)=1), <a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_FactorialFLogPowerTowerAndEndpointSwitch_v415/SwitchScale415.lean">SwitchScale415</a> gives
+[
+\ell,\mathrm{longCap}<em>\ell\le b(B</em>\ell)(H-L)+\lfloor H/(V+1)\rfloor .
+]
+<a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_FactorialFLogPowerTowerAndEndpointSwitch_v415/SwitchPrice415.lean">SwitchPrice415</a> groups signed weights at equal lcms. It reads long counts exactly through key J. Above J, positive coefficients pay the cap and negative coefficients use zero as the lower bound for the long part. The short count stays exact in both cases. The positive part is taken after grouping. With J at least D², the anchored version matches v414 grouping for k at least 5.</p>
+<p data-line="51"><strong>Summed bound.</strong> Write E(J) for the cleared switch charge. <a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_FactorialFLogPowerTowerAndEndpointSwitch_v415/LcmOctaves415.lean">LcmOctaves415</a> injects each ordered pair into ((g,d/g,e/g)) with (g=\gcd(d,e)). Their product is the lcm. Three dyadic sums bound (\sum_{d,e\le D}\lfloor U/\mathrm{lcm}(d,e)\rfloor) by (b(D)^3 U). <a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_FactorialFLogPowerTowerAndEndpointSwitch_v415/SwitchTotal415.lean">SwitchTotal415</a> and <a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_FactorialFLogPowerTowerAndEndpointSwitch_v415/SwitchGap415.lean">SwitchGap415</a> then prove for (V=N) and positive scaling
+[
+\frac{E(J)-E(D^2)}{\mathrm{scale},T,w(1)^2}\le b(D)^3\big(2N b(N)+N\big).
+]
+This is an additive cost above the exact grouped charge. The short rows, grouped residual, fixed charges and supply remain in the comparison. At (D\le\sqrt z\le\sqrt N) this extra cost is at most of order (N(1+\log N)^4). That order alone cannot imply positivity.</p>
+<h2 id="exact-remaining-single-shell-condition" data-line="57">Exact remaining single-shell condition</h2>
+<p data-line="59"><a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_FactorialFLogPowerTowerAndEndpointSwitch_v415/SwitchAnchor415.lean">SwitchAnchor415</a>, theorem <code>switch_stopping</code>, takes the following strict inequality verbatim.</p>
+<pre><code data-line="61" class="language-lean">2 * switchBill k R N z V J A w T scale B &lt;
+      (scale:ℤ)*T*(w 1^2*(refinedSupply G N z : ℤ))
+</code></pre>
+<p data-line="66">The two origins are ((\mathrm{scale},B)=(k!,\mathrm{factorialMass})) and ((1,C_1)) with (C_1=\mathrm{factorHits}(1)). The bill retains the #039 two-arm carrier, refined tail, prime-bank count and active cubes. The chart must supply protection, zero-read, periodicity and flip. The short support, positive divisors, positive unit weight, head and clearing hypotheses are explicit in the signature.</p>
+<p data-line="68">For the combined mod-24 theorem <code>master24_stopping</code>, set (k=\mathrm{clockDepth}(N,z)), (1\le h), (2^h\le D\le s), (B\ge0) and (\mathrm{scale}&gt;0). Its sufficient inequality is</p>
+<pre><code data-line="70" class="language-lean">2 * towerBill k accepts24 N z V J D h M scale B &lt;
+      towerScale k D h M * ((scale:ℤ)*bankDen k.factorial D *
+        (bankWeight k.factorial D 1^2*(refinedSupply (fun _ =&gt; True) N z : ℤ)))
+</code></pre>
+<p data-line="76">One needs an admissible strict budget on every prescribed shell beyond an onset and a verified finite base. The next quantitative question is how cheaply the signed long-count discrepancies can be bounded across many keys at once. At 23# with K = 9, mod-24 and D = 606, taking the folded main bound still required 9,905 of 10,636 keys exactly under the increasing-J rule. The benchmark does not establish supply there.</p>
+<nav><a href="../index.html">All reports</a><a href="../archive/Astra_Kurama9thTail_FactorialFLogPowerTowerAndEndpointSwitch_v415/README.md">Markdown</a><a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_FactorialFLogPowerTowerAndEndpointSwitch_v415/README.md">Original in research</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

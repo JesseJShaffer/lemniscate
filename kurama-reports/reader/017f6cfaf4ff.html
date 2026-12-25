@@ -1,0 +1,82 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kurama v420 annular slices · Kurama</title><link rel="stylesheet" href="../reader/style.css">
+</head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <a href="../../kurama-reports.html" style="font-size:13px;opacity:.85">← Portal</a> <a href="../../phoenix.html" style="font-size:13px;opacity:.85">Phoenix</a>
+<a href="../README.md">Shelf notes ↗</a></div></header><main><article><small>archive/Astra_Kurama9thTail_AboveVPrismCatalanRuyiAndFLogPLogSandwich_v420/ANNULUS.md</small><nav><a href="../index.html">All reports</a><a href="../archive/Astra_Kurama9thTail_AboveVPrismCatalanRuyiAndFLogPLogSandwich_v420/ANNULUS.md">Markdown</a><a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_AboveVPrismCatalanRuyiAndFLogPLogSandwich_v420/ANNULUS.md">Original in research</a></nav><h1 id="kurama-v420-annular-slices" data-line="1">Kurama v420 annular slices</h1>
+<p data-line="3">The Ouroboros asked how far the endpoint slices could be extended. Kirara's conic coordinates and the Tanuki Librarian's two-ray observation give an exact counting rule. The verified gain is linear <strong>raw</strong> capacity. The lower bound after screening and coupling still depends on geometric counts.</p>
+<h2 id="capacity-before-the-bank" data-line="5">Capacity before the bank</h2>
+<p data-line="7">For positive coefficient d, fix b from 1 through N. In the wedge a&gt;b the admissible a lie in the integer interval</p>
+<pre data-line="9"><code>(max(b, isqrt(max(0,N²−db²))), isqrt(max(0,N²+2N−db²))].
+</code></pre>
+<p data-line="11">The interval has width zero if reversed. In AnnulusSlice420, ann_mem and ann_clip prove this rule. Set R = isqrt(⌊N²/(d+1)⌋). At every b ≤ R with b positive, the first integer past the inner arc works. Indeed the arc root k = isqrt(N²−db²) satisfies b ≤ k &lt; N, so stepping to k+1 increases the square by at most 2N−1. Theorems ann_capacity_lower and ann_capacity_upper bound the total by R and (d+1)N respectively. For fixed d this is linear.</p>
+<p data-line="13">AnnulusEdge420 proves a sharper endpoint bound in <code>Kurama420.ann_edge</code>. This controls the endpoint. Let extra be the sum of the widths minus one on rows 1 through R. For d in {1,2,3},</p>
+<pre data-line="15"><code>R + extra ≤ annCapacity N d ≤ R + extra + 1.
+</code></pre>
+<p data-line="17">Only b=R+1 can add another cell, and then only a=b+1. Thus one unit of endpoint slack suffices <strong>when the interior floor phases are kept</strong>. The suggested discrepancy against a smooth area approximation would additionally require a bound on extra. This argument does not establish such an estimate.</p>
+<table data-line="19">
+<thead>
+<tr>
+<th style="text-align:right">N</th>
+<th style="text-align:right">d</th>
+<th style="text-align:right">R</th>
+<th style="text-align:right">extra</th>
+<th style="text-align:right">last row</th>
+<th style="text-align:right">raw cells</th>
+</tr>
+</thead>
+<tbody data-line="21">
+<tr>
+<td style="text-align:right">2,310</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1,633</td>
+<td style="text-align:right">188</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">1,821</td>
+</tr>
+<tr data-line="22">
+<td style="text-align:right">3,271</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">2,312</td>
+<td style="text-align:right">252</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">2,565</td>
+</tr>
+<tr data-line="23">
+<td style="text-align:right">30,030</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">17,337</td>
+<td style="text-align:right">2,911</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">20,249</td>
+</tr>
+<tr data-line="24">
+<td style="text-align:right">510,510</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">360,985</td>
+<td style="text-align:right">40,007</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">400,992</td>
+</tr>
+<tr data-line="25">
+<td style="text-align:right">510,510</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">255,255</td>
+<td style="text-align:right">53,439</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">308,694</td>
+</tr>
+</tbody>
+</table>
+<p data-line="27">These integer spot checks use the displayed interval on every row. At 29# = 6,469,693,230, the Gaussian lower bound alone is 4,574,763,955 by direct integer square root. The raw cell count includes repeated addresses and nonprimitive cells. No comparison of this value with a post-screen budget certifies a prime.</p>
+<h2 id="screening-orientation-and-coupling" data-line="29">Screening, orientation and coupling</h2>
+<p data-line="31">AnnulusBank420 uses the signed convention a²−D b². Given t² ≡ D modulo p, ann_two_rays identifies exactly the union of a ≡ ±tb. A repeated ray costs once. When p is inert and b is a unit, ann_inert proves there is no hit. The row count ann_crop_count uses the v419 signed joint-period read on two endpoints with the lower endpoint clipped at the upper one. This is an identity, with no efficiency claim for explicitly expanding the power set.</p>
+<p data-line="33">AnnulusPatch420 extends the row cuts to both signs of a²−D b² on every v407 chart. A negative norm reverses the inequalities and needs a subtraction of one at both squared bounds. ann_patch_exact restores the prescribed cone, primitivity and projective orientations on the pulse carrier.</p>
+<p data-line="35">AnnulusJoint420 counts level j in {1,2} at x only when <strong>every</strong> prescribed chart at x certifies j different directions up to conjugation. ann_joint_lower accepts any subpatch. ann_joint_exact recovers the full refined supply with a common site predicate, including cycleRead. This avoids the independent loss envelope in v419. ann_joint_gate still needs bankPass and the head and width hypotheses. This is a conditional stopping rule.</p>
+<h2 id="direct-fifth-root-connection" data-line="37">Direct fifth-root connection</h2>
+<p data-line="39">AnnulusHost420 uses the v418 parent chart at each physical x with the original Gaussian orientation a&lt;b. The 7 rail takes a²+3b² and the 11 rail takes 3b²−a². It applies the fifth-root bank and retains the full primitive condition. ann_parent_exact proves equality with fullCells on fifthScreen.</p>
+<p data-line="41">For any geometric subpatch T, ann_host_floor bounds h₁ below by the number of addresses with one retained cell minus the number among these addresses with at least one omitted cell. Charging a site once protects against false singletons. ann_host_complete gives equality and zero omissions on the full parent. A uniform lower bound for this screened, coupled count remains open.</p>
+<nav><a href="../index.html">All reports</a><a href="../archive/Astra_Kurama9thTail_AboveVPrismCatalanRuyiAndFLogPLogSandwich_v420/ANNULUS.md">Markdown</a><a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_AboveVPrismCatalanRuyiAndFLogPLogSandwich_v420/ANNULUS.md">Original in research</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

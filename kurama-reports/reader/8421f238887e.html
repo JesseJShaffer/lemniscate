@@ -1,0 +1,501 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kurama v421 declarations · Kurama</title><link rel="stylesheet" href="../reader/style.css">
+</head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <a href="../../kurama-reports.html" style="font-size:13px;opacity:.85">← Portal</a> <a href="../../phoenix.html" style="font-size:13px;opacity:.85">Phoenix</a>
+<a href="../README.md">Shelf notes ↗</a></div></header><main><article><small>archive/Astra_Kurama9thTail_Base2PowerTowerTelescopingAndEighthRootCubicClock_v421/SIGNATURES.md</small><nav><a href="../index.html">All reports</a><a href="../archive/Astra_Kurama9thTail_Base2PowerTowerTelescopingAndEighthRootCubicClock_v421/SIGNATURES.md">Markdown</a><a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_Base2PowerTowerTelescopingAndEighthRootCubicClock_v421/SIGNATURES.md">Original in research</a></nav><h1 id="kurama-v421-declarations" data-line="1">Kurama v421 declarations</h1>
+<p data-line="3">Lean 4.36.0-rc1 signatures in source order within each module.</p>
+<pre><code data-line="5" class="language-lean">Kurama421.cubicCredit : ℕ → ℤ
+Kurama421.cubic_credit_exact : ∀ (t : ℕ), Kurama421.cubicCredit t = (if t = 0 then 1 else 0) - ↑((t - 1).choose 3)
+Kurama421.cubic_polynomial : ∀ (t : ℕ), 6 * Kurama421.cubicCredit t = -(↑t - 1) * (↑t - 2) * (↑t - 3)
+@Kurama421.cubic_leak : ∀ {t : ℕ}, 4 ≤ t → Kurama421.cubicCredit t &lt; 0
+Kurama421.cubicHits : Finset ℕ → (ℕ → Finset ℕ) → ℕ → Finset ℕ
+Kurama421.cubicQuiet : Finset ℕ → Finset ℕ → (ℕ → Finset ℕ) → Finset ℕ
+Kurama421.cubicLoss : Finset ℕ → Finset ℕ → (ℕ → Finset ℕ) → ℕ
+Kurama421.cubicRead : Finset ℕ → Finset ℕ → (ℕ → Finset ℕ) → ℤ
+Kurama421.cubic_read_exact : ∀ (S I : Finset ℕ) (A : ℕ → Finset ℕ),
+  Kurama421.cubicRead S I A = ↑(Kurama421.cubicQuiet S I A).card - ↑(Kurama421.cubicLoss S I A)
+Kurama421.cubic_transpose : ∀ (S I : Finset ℕ) (A : ℕ → Finset ℕ) (j : ℕ),
+  ExactFlickerTheorem.Operations.OMC.OMCPairwiseOperations.familyIntersectionMoment S I A j =
+    ∑ D ∈ Finset.powersetCard j I, {x ∈ S | D ⊆ Kurama421.cubicHits I A x}.card
+Kurama421.eighthHead : ℕ → ℕ
+Kurama421.cubicDepth : ℕ → ℕ
+Kurama421.cubicAnchor : ℕ → ℕ
+Kurama421.cubicPeriod : ℕ → Finset ℕ → ℕ
+Kurama421.eighth_bracket : ∀ (N : ℕ),
+  Kurama421.eighthHead N ^ 8 ≤ N ^ 2 + 2 * N ∧ N ^ 2 + 2 * N &lt; (Kurama421.eighthHead N + 1) ^ 8
+Kurama421.eighth_quartic : ∀ (N : ℕ), Kurama421.eighthHead N ^ 4 ≤ N
+@Kurama421.eighth_width : ∀ {N : ℕ}, 1 ≤ N → 0 &lt; Kurama421.eighthHead N ∧ Kurama421.eighthHead N ^ 3 ≤ 2 * N
+@Kurama421.cubic_depth_iff : ∀ {N k : ℕ},
+  1 ≤ N → (k ≤ Kurama421.cubicDepth N ↔ k.factorial * Kurama421.eighthHead N ^ 3 ≤ 2 * N)
+@Kurama421.cubic_anchor_fit : ∀ {N : ℕ},
+  1 ≤ N →
+    Kurama421.cubicAnchor N * Kurama421.eighthHead N ^ 3 ≤ 2 * N ∧
+      2 * N &lt; (Kurama421.cubicDepth N + 1).factorial * Kurama421.eighthHead N ^ 3
+@Kurama421.cubic_onset : ∀ {N k : ℕ},
+  1 ≤ N → k.factorial ^ 4 ≤ 16 * N → k ≤ Kurama421.cubicDepth N ∧ k.factorial ∣ Kurama421.cubicAnchor N
+Kurama421.cubic_unbounded : ∀ (k : ℕ), ∃ M, ∀ N ≥ M, k ≤ Kurama421.cubicDepth N
+@Kurama421.cubic_three_fit : ∀ {N : ℕ},
+  1 ≤ N →
+    ∀ {p q r : ℕ},
+      p ≤ Kurama421.eighthHead N →
+        q ≤ Kurama421.eighthHead N → r ≤ Kurama421.eighthHead N → Kurama421.cubicAnchor N * (p * q * r) ≤ 2 * N
+@Kurama421.cubic_period_fit : ∀ {N : ℕ},
+  1 ≤ N →
+    ∀ {S : Finset ℕ},
+      S ⊆ Finset.Icc 1 (Kurama421.eighthHead N) →
+        S.card ≤ 3 → 0 &lt; Kurama421.cubicPeriod N S ∧ Kurama421.cubicPeriod N S ≤ 2 * N
+Kurama421.cubicWindow : ℕ → Finset ℕ → Finset ℕ
+Kurama421.cubicClipCap : ℕ → Finset ℕ → ℕ
+Kurama421.cubicMoment : ℕ → ℕ → ℕ
+Kurama421.cubicScore : ℕ → ℤ
+@Kurama421.cubic_clip_card : ∀ {N : ℕ} {D : Finset ℕ},
+  D ⊆ Kurama421.cubicKeys N →
+    Kurama421.cubicClip N D =
+      {x ∈ Kurama421.cubicWindow N D | x % Kurama421.cubicPeriod N D ∈ Kurama421.cubicBins N D}.card
+@Kurama421.cubic_clip_cap : ∀ {N : ℕ} {D : Finset ℕ},
+  D ⊆ Kurama421.cubicKeys N → Kurama421.cubicClip N D ≤ Kurama421.cubicClipCap N D
+Kurama421.cubic_zero_moment : ∀ (N : ℕ), Kurama421.cubicMoment N 0 = (Kurama421.cubicSites N).card
+Kurama421.cubic_union_exact : ∀ (N : ℕ),
+  Kurama421.cubicQuiet (Kurama421.cubicSites N) (Kurama421.cubicKeys N) (Kurama421.cubicFamily N) =
+    Finset.filter
+      (ExactFlickerTheorem.Research.CubicRSCTrapezoidGrammar.isZRough
+        (max (Kurama421.cubicDepth N) (Kurama421.eighthHead N)))
+      (Finset.Ioc (N * N) (N * N + 2 * N))
+Kurama421.cubic_shell_all : ∀ (N : ℕ),
+  Kurama421.cubicScore N +
+      ↑(Kurama421.cubicLoss (Kurama421.cubicSites N) (Kurama421.cubicKeys N) (Kurama421.cubicFamily N)) =
+    ↑(Finset.filter
+          (ExactFlickerTheorem.Research.CubicRSCTrapezoidGrammar.isZRough
+            (max (Kurama421.cubicDepth N) (Kurama421.eighthHead N)))
+          (Finset.Ioc (N * N) (N * N + 2 * N))).card
+@Kurama421.cubic_shell_exact : ∀ {N : ℕ},
+  81 ≤ N →
+    Kurama421.cubicScore N +
+        ↑(Kurama421.cubicLoss (Kurama421.cubicSites N) (Kurama421.cubicKeys N) (Kurama421.cubicFamily N)) =
+      ↑(Finset.filter (ExactFlickerTheorem.Research.CubicRSCTrapezoidGrammar.isZRough (Kurama421.eighthHead N))
+            (Finset.Ioc (N * N) (N * N + 2 * N))).card
+@Kurama421.cubic_shell_floor : ∀ {N : ℕ},
+  81 ≤ N →
+    Kurama421.cubicScore N ≤
+      ↑(Finset.filter (ExactFlickerTheorem.Research.CubicRSCTrapezoidGrammar.isZRough (Kurama421.eighthHead N))
+            (Finset.Ioc (N * N) (N * N + 2 * N))).card
+Kurama421.cubicSites : ℕ → Finset ℕ
+Kurama421.cubicKeys : ℕ → Finset ℕ
+Kurama421.cubicFamily : ℕ → ℕ → Finset ℕ
+Kurama421.cubicBins : ℕ → Finset ℕ → Finset ℕ
+Kurama421.cubicClip : ℕ → Finset ℕ → ℕ
+Kurama421.cubicBill : ℕ → Finset ℕ → ℕ
+@Kurama421.cubic_key_pos : ∀ {N : ℕ} {D : Finset ℕ}, D ⊆ Kurama421.cubicKeys N → 0 &lt; ∏ p ∈ D, p
+@Kurama421.cubic_key_fit : ∀ {N : ℕ} {D : Finset ℕ},
+  1 ≤ N → D ⊆ Kurama421.cubicKeys N → D.card ≤ 3 → 1 ≤ 2 * N / Kurama421.cubicPeriod N D
+@Kurama421.cubic_dvd_iff : ∀ {N x : ℕ} {D : Finset ℕ}, D ⊆ Kurama421.cubicKeys N → (∏ p ∈ D, p ∣ x ↔ ∀ p ∈ D, p ∣ x)
+@Kurama421.cubic_bins_card : ∀ {N : ℕ} {D : Finset ℕ},
+  D ⊆ Kurama421.cubicKeys N → (Kurama421.cubicBins N D).card = (Kurama421.cubicAnchor N).totient
+@Kurama421.cubic_bins_iff : ∀ {N x : ℕ} {D : Finset ℕ},
+  D ⊆ Kurama421.cubicKeys N →
+    (x % Kurama421.cubicPeriod N D ∈ Kurama421.cubicBins N D ↔ x.Coprime (Kurama421.cubicAnchor N) ∧ ∀ p ∈ D, p ∣ x)
+@Kurama421.cubic_sites_iff : ∀ {N : ℕ} {D : Finset ℕ},
+  D ⊆ Kurama421.cubicKeys N →
+    {x ∈ Kurama421.cubicSites N | D ⊆ Kurama421.cubicHits (Kurama421.cubicKeys N) (Kurama421.cubicFamily N) x} =
+      {x ∈ Finset.Ioc (N * N) (N * N + 2 * N) | x % Kurama421.cubicPeriod N D ∈ Kurama421.cubicBins N D}
+@Kurama421.cubic_bill_exact : ∀ {N : ℕ} {D : Finset ℕ},
+  D ⊆ Kurama421.cubicKeys N →
+    {x ∈ Kurama421.cubicSites N | D ⊆ Kurama421.cubicHits (Kurama421.cubicKeys N) (Kurama421.cubicFamily N) x}.card =
+      Kurama421.cubicBill N D
+Kurama421.cubic_moment_exact : ∀ (N j : ℕ),
+  ExactFlickerTheorem.Operations.OMC.OMCPairwiseOperations.familyIntersectionMoment (Kurama421.cubicSites N)
+      (Kurama421.cubicKeys N) (Kurama421.cubicFamily N) j =
+    ∑ D ∈ Finset.powersetCard j (Kurama421.cubicKeys N), Kurama421.cubicBill N D
+Kurama421.cubicCount : ℕ → ℕ → ℕ
+Kurama421.eighth_exact : ∀ (N : ℕ), Kurama421.eighthHead N ^ 4 ≤ N ∧ N &lt; (Kurama421.eighthHead N + 1) ^ 4
+@Kurama421.cubic_depth_le : ∀ {N : ℕ}, 81 ≤ N → Kurama421.cubicDepth N ≤ Kurama421.eighthHead N
+@Kurama421.cubic_count_eq : ∀ {N x : ℕ},
+  x ∈ Kurama421.cubicSites N → Kurama421.cubicCount N x = {p ∈ Kurama421.cubicKeys N | p ∣ x}.card
+@Kurama421.cubic_count_zero : ∀ {N x : ℕ},
+  x ∈ Kurama421.cubicSites N →
+    (Kurama421.cubicCount N x = 0 ↔
+      ExactFlickerTheorem.Research.CubicRSCTrapezoidGrammar.isZRough (Kurama421.eighthHead N) x)
+@Kurama421.cubic_sites_of_clear : ∀ {N x : ℕ},
+  Kurama421.cubicDepth N ≤ Kurama421.eighthHead N →
+    x ∈ Finset.Ioc (N * N) (N * N + 2 * N) →
+      ExactFlickerTheorem.Research.CubicRSCTrapezoidGrammar.isZRough (Kurama421.eighthHead N) x →
+        x ∈ Kurama421.cubicSites N
+@Kurama421.cubic_quiet_exact : ∀ {N : ℕ},
+  Kurama421.cubicDepth N ≤ Kurama421.eighthHead N →
+    Kurama421.cubicQuiet (Kurama421.cubicSites N) (Kurama421.cubicKeys N) (Kurama421.cubicFamily N) =
+      Finset.filter (ExactFlickerTheorem.Research.CubicRSCTrapezoidGrammar.isZRough (Kurama421.eighthHead N))
+        (Finset.Ioc (N * N) (N * N + 2 * N))
+@Kurama421.singleton_iff : ∀ {N : ℕ},
+  2 ≤ N → (Kurama417.fifthCubes N &lt; Kurama418.hostCount N 1 ↔ ExactFlickerTheorem.Research.FirstWave.ShellPrime N)
+@Kurama421.crop_direct : ∀ {N : ℕ},
+  2 ≤ N →
+    ∀ (T : ℕ → Finset (ℕ × ℕ)),
+      (∀ x ∈ Kurama417.fifthScreen N, T x ⊆ Kurama420.annParent N x) →
+        Kurama417.fifthCubes N &lt; Kurama420.cropSupply N T → ExactFlickerTheorem.Research.FirstWave.ShellPrime N
+@Kurama421.crop_one : ∀ {N : ℕ},
+  2 ≤ N →
+    ∀ (T : ℕ → Finset (ℕ × ℕ)),
+      (∀ x ∈ Kurama417.fifthScreen N, T x ⊆ Kurama420.annParent N x) →
+        1 &lt; Kurama420.cropSupply N T → ExactFlickerTheorem.Research.FirstWave.ShellPrime N
+@Kurama421.crop_complete : ∀ {N : ℕ},
+  2 ≤ N →
+    (Kurama417.fifthCubes N &lt; Kurama420.cropSupply N (Kurama420.annParent N) ↔
+      ExactFlickerTheorem.Research.FirstWave.ShellPrime N)
+@Kurama421.tower_rounds : ∀ {D H P : ℕ},
+  2 ≤ D → 10 * H &lt; 2 ^ (D - 1) → (0 &lt; Kurama421.skipPoly D 2 1 * ↑P + Kurama421.skipPoly D 2 4 * ↑H ↔ 3 * H &lt; P)
+Kurama421.fourthSites : ℕ → Finset ℕ
+@Kurama421.finite_limit_test : ∀ {N D : ℕ},
+  81 ≤ N →
+    6 ≤ D →
+      10 * (Kurama421.fourthSites N).card &lt; 2 ^ (D - 1) →
+        (Kurama421.signalMoment N D 1 + Kurama421.signalMoment N D 3 &lt;
+            Kurama421.signalMoment N D 0 + Kurama421.signalMoment N D 2 ↔
+          3 * (Kurama421.fourthSites N).card &lt;
+            (Finset.filter Nat.Prime
+                (ExactFlickerTheorem.Research.LegendreAllNWaveExpirationAssault.conicScreen N
+                  (Kurama421.eighthHead N))).card)
+Kurama421.stoppingDepth : ℕ → ℕ
+Kurama421.stopping_fit : ∀ (N : ℕ),
+  6 ≤ Kurama421.stoppingDepth N ∧ 10 * (Kurama421.fourthSites N).card &lt; 2 ^ (Kurama421.stoppingDepth N - 1)
+@Kurama421.stopped_iff : ∀ {N : ℕ},
+  81 ≤ N →
+    (Kurama421.signalMoment N (Kurama421.stoppingDepth N) 1 + Kurama421.signalMoment N (Kurama421.stoppingDepth N) 3 &lt;
+        Kurama421.signalMoment N (Kurama421.stoppingDepth N) 0 +
+          Kurama421.signalMoment N (Kurama421.stoppingDepth N) 2 ↔
+      3 * (Kurama421.fourthSites N).card &lt;
+        (Finset.filter Nat.Prime
+            (ExactFlickerTheorem.Research.LegendreAllNWaveExpirationAssault.conicScreen N
+              (Kurama421.eighthHead N))).card)
+@Kurama421.no_later_gain : ∀ {N D : ℕ},
+  81 ≤ N →
+    Kurama421.stoppingDepth N ≤ D →
+      (0 &lt; Kurama421.signalRead N D ↔ 0 &lt; Kurama421.signalRead N (Kurama421.stoppingDepth N))
+Kurama421.pairCharge : ℕ → ℤ
+@Kurama421.layer_local : ∀ {N x : ℕ},
+  x ∈ ExactFlickerTheorem.Research.LegendreAllNWaveExpirationAssault.railRows N →
+    (if (ExactFlickerTheorem.Research.LegendreAllNWaveExpirationAssault.fullCells N x).card = 4 then
+        Kurama418.pairWeight (Kurama418.hitDepth N x)
+      else 0) =
+      (if ExactFlickerTheorem.Research.CubicRSCTrapezoidGrammar.isZRough (Kurama417.fifthHead N) x then
+          if (ExactFlickerTheorem.Research.LegendreAllNWaveExpirationAssault.fullCells N x).card = 4 then 2 else 0
+        else 0) +
+        if
+            (ExactFlickerTheorem.Research.LegendreAllNWaveExpirationAssault.fullCells N x).card = 4 ∧
+              Kurama418.hitDepth N x = 3 then
+          2
+        else 0
+Kurama421.layer_balance : ∀ (N : ℕ),
+  Kurama421.pairCharge N = 2 * ↑(Kurama418.hostCount N 4) + 2 * ↑(Kurama418.tripleDebt N).card
+Kurama421.pairLift : ℕ → ℕ → ℤ
+@Kurama421.pair_exact : ∀ {N D : ℕ},
+  2 ≤ N →
+    3 ≤ D →
+      Kurama421.pairLift N D = 14 * (Kurama421.skipSum N D + Kurama421.skipPoly D 2 4 * ↑(Kurama418.tripleDebt N).card)
+@Kurama421.pair_gate : ∀ {N D : ℕ},
+  2 ≤ N →
+    3 ≤ D →
+      14 * Kurama421.skipPoly D 2 1 * ↑(Kurama417.fifthCubes N) &lt; Kurama421.pairLift N D →
+        ExactFlickerTheorem.Research.FirstWave.ShellPrime N
+@Kurama421.prism_slack : ∀ {N D : ℕ},
+  2 ≤ N →
+    3 ≤ D →
+      Kurama421.skipSum N D + Kurama421.skipPoly D 2 4 * ↑(Kurama418.hostCount N 8) =
+        Kurama421.skipPoly D 2 1 * ↑(Kurama418.hostCount N 1) + Kurama421.skipPoly D 2 4 * ↑(Kurama420.physicalCharge N)
+Kurama421.pair_four : ∀ (N : ℕ), Kurama421.pairLift N 4 = 105 * Kurama418.shellLower N + 672 * Kurama421.pairCharge N
+Kurama421.pair_six : ∀ (N : ℕ),
+  Kurama421.pairLift N 6 = 205065 * Kurama418.shellLower N + 2046240 * Kurama421.pairCharge N
+Kurama421.rawClock : ℕ → ℤ
+@Kurama421.raw_cap : ∀ {N x : ℕ},
+  81 ≤ N →
+    x ∈ Kurama421.clockGrid N →
+      (ExactFlickerTheorem.Research.LegendreAllNWaveExpirationAssault.fullCells N x).card ≤
+        2 ^ Kurama421.stoppingDepth N
+@Kurama421.raw_local : ∀ {N x : ℕ},
+  81 ≤ N →
+    x ∈ Kurama421.clockGrid N →
+      have r := (ExactFlickerTheorem.Research.LegendreAllNWaveExpirationAssault.fullCells N x).card;
+      have v := Kurama421.skipPoly (Kurama421.stoppingDepth N) 2 ↑r;
+      Kurama421.cubicCredit (Kurama421.cubicCount N x) * v =
+        if ExactFlickerTheorem.Research.CubicRSCTrapezoidGrammar.isZRough (Kurama421.eighthHead N) x then v else 0
+@Kurama421.raw_clock_exact : ∀ {N : ℕ},
+  81 ≤ N →
+    Kurama421.rawClock N =
+      ∑ x ∈ ExactFlickerTheorem.Research.LegendreAllNWaveExpirationAssault.conicScreen N (Kurama421.eighthHead N),
+        Kurama421.skipPoly (Kurama421.stoppingDepth N) 2
+          ↑(ExactFlickerTheorem.Research.LegendreAllNWaveExpirationAssault.fullCells N x).card
+@Kurama421.raw_clock_gate : ∀ {N : ℕ},
+  81 ≤ N →
+    3 * Kurama421.skipPoly (Kurama421.stoppingDepth N) 2 1 &lt; Kurama421.rawClock N →
+      ExactFlickerTheorem.Research.FirstWave.ShellPrime N
+Kurama421.tunedWord : ℕ → ℕ → ℕ → ℤ
+@Kurama421.rotor_decode : ∀ {N x D : ℕ},
+  2 ≤ N →
+    3 ≤ D →
+      x ∈ Kurama417.fifthScreen N →
+        Kurama421.tunedWord N D x =
+          672 *
+            Kurama421.skipPoly D 2 ↑(ExactFlickerTheorem.Research.LegendreAllNWaveExpirationAssault.fullCells N x).card
+@Kurama421.tuned_read : ∀ {N D : ℕ},
+  2 ≤ N → 3 ≤ D → ∑ x ∈ Kurama417.fifthScreen N, Kurama421.tunedWord N D x = 672 * Kurama421.skipSum N D
+@Kurama421.rotor_four : ∀ {N : ℕ},
+  2 ≤ N →
+    ∑ x ∈ Kurama417.fifthScreen N, Kurama421.tunedWord N 4 x =
+      2016 * (35 * ↑(Kurama418.hostCount N 1) - 128 * ↑(Kurama418.hostCount N 4))
+@Kurama421.rotor_six : ∀ {N : ℕ},
+  2 ≤ N →
+    ∑ x ∈ Kurama417.fifthScreen N, Kurama421.tunedWord N 6 x =
+      211680 * (651 * ↑(Kurama418.hostCount N 1) - 2048 * ↑(Kurama418.hostCount N 4))
+@Kurama421.screen_full_cap : ∀ {D N w x : ℕ},
+  N ^ 2 + 2 * N &lt; (w + 1) ^ (D + 2) →
+    x ∈ ExactFlickerTheorem.Research.LegendreAllNWaveExpirationAssault.conicScreen N w →
+      (ExactFlickerTheorem.Research.LegendreAllNWaveExpirationAssault.fullCells N x).card ≤ 2 ^ D
+@Kurama421.gated_window : ∀ {D N w : ℕ} {S : Finset ℕ},
+  2 ≤ N →
+    2 ≤ D →
+      N ^ 2 + 2 * N &lt; (w + 1) ^ (D + 2) →
+        S ⊆ ExactFlickerTheorem.Research.LegendreAllNWaveExpirationAssault.conicScreen N w →
+          ∑ x ∈ S, Kurama421.gatedSkip N D x =
+            Kurama421.skipPoly D 2 1 * ↑(Finset.filter Nat.Prime S).card +
+              Kurama421.skipPoly D 2 4 *
+                ↑{x ∈ S | (ExactFlickerTheorem.Research.LegendreAllNWaveExpirationAssault.fullCells N x).card = 4}.card
+@Kurama421.gated_eighth : ∀ {D N w : ℕ} {S : Finset ℕ},
+  2 ≤ N →
+    6 ≤ D →
+      Kurama421.eighthHead N ≤ w →
+        S ⊆ ExactFlickerTheorem.Research.LegendreAllNWaveExpirationAssault.conicScreen N w →
+          ∑ x ∈ S, Kurama421.gatedSkip N D x =
+            Kurama421.skipPoly D 2 1 * ↑(Finset.filter Nat.Prime S).card +
+              Kurama421.skipPoly D 2 4 *
+                ↑{x ∈ S | (ExactFlickerTheorem.Research.LegendreAllNWaveExpirationAssault.fullCells N x).card = 4}.card
+@Kurama421.gated_eight_beats_six : ∀ {N w : ℕ} {S : Finset ℕ},
+  2 ≤ N →
+    Kurama421.eighthHead N ≤ w →
+      S ⊆ ExactFlickerTheorem.Research.LegendreAllNWaveExpirationAssault.conicScreen N w →
+        (Kurama421.skipPoly 8 2 1 * ∑ x ∈ S, Kurama421.gatedSkip N 6 x &lt;
+            Kurama421.skipPoly 6 2 1 * ∑ x ∈ S, Kurama421.gatedSkip N 8 x ↔
+          0 &lt; {x ∈ S | (ExactFlickerTheorem.Research.LegendreAllNWaveExpirationAssault.fullCells N x).card = 4}.card)
+Kurama421.gatedSkip : ℕ → ℕ → ℕ → ℤ
+Kurama421.tailDebit : ℕ → ℕ → ℤ
+@Kurama421.tail_nonneg : ∀ {m : ℕ}, 1 ≤ m → ∀ (r : ℕ), 0 ≤ Kurama421.tailDebit (2 * m) r
+@Kurama421.full_exponent : ∀ {N x : ℕ},
+  x ∈ ExactFlickerTheorem.Research.LegendreAllNWaveExpirationAssault.railRows N →
+    0 &lt; (ExactFlickerTheorem.Research.LegendreAllNWaveExpirationAssault.fullCells N x).card →
+      ∃ k,
+        x.primeFactors.card = k + 1 ∧
+          (ExactFlickerTheorem.Research.LegendreAllNWaveExpirationAssault.fullCells N x).card = 2 ^ k
+@Kurama421.single_exact : ∀ {N x : ℕ},
+  2 ≤ N →
+    x ∈ ExactFlickerTheorem.Research.LegendreAllNWaveExpirationAssault.railRows N →
+      (Nat.Prime x ↔
+        (ExactFlickerTheorem.Research.LegendreAllNWaveExpirationAssault.fullCells N x).card = 1 ∧
+          ¬ExactFlickerTheorem.Goldbach.Research.LegendreConicPairs.Base2QFactorialSpeciesGeodeTowerBridge.isRepOddPrimePower
+              N x)
+@Kurama421.skip_debit : ∀ {N D x : ℕ},
+  2 ≤ D →
+    x ∈ ExactFlickerTheorem.Research.LegendreAllNWaveExpirationAssault.railRows N →
+      have r := (ExactFlickerTheorem.Research.LegendreAllNWaveExpirationAssault.fullCells N x).card;
+      Kurama421.skipPoly D 2 ↑r + Kurama421.tailDebit D r =
+        (if r = 1 then Kurama421.skipPoly D 2 1 else 0) + if r = 4 then Kurama421.skipPoly D 2 4 else 0
+@Kurama421.gated_single : ∀ {N D x : ℕ},
+  2 ≤ N →
+    2 ≤ D →
+      x ∈ ExactFlickerTheorem.Research.LegendreAllNWaveExpirationAssault.railRows N →
+        have r := (ExactFlickerTheorem.Research.LegendreAllNWaveExpirationAssault.fullCells N x).card;
+        Kurama421.gatedSkip N D x + Kurama421.tailDebit D r =
+          (if Nat.Prime x then Kurama421.skipPoly D 2 1 else 0) + if r = 4 then Kurama421.skipPoly D 2 4 else 0
+@Kurama421.gated_balance : ∀ {N D : ℕ} {S : Finset ℕ},
+  2 ≤ N →
+    2 ≤ D →
+      S ⊆ ExactFlickerTheorem.Research.LegendreAllNWaveExpirationAssault.railRows N →
+        ∑ x ∈ S, Kurama421.gatedSkip N D x +
+            ∑ x ∈ S,
+              Kurama421.tailDebit D
+                (ExactFlickerTheorem.Research.LegendreAllNWaveExpirationAssault.fullCells N x).card =
+          Kurama421.skipPoly D 2 1 * ↑(Finset.filter Nat.Prime S).card +
+            Kurama421.skipPoly D 2 4 *
+              ↑{x ∈ S | (ExactFlickerTheorem.Research.LegendreAllNWaveExpirationAssault.fullCells N x).card = 4}.card
+@Kurama421.gated_minorant : ∀ {N m : ℕ} {S : Finset ℕ},
+  2 ≤ N →
+    1 ≤ m →
+      S ⊆ ExactFlickerTheorem.Research.LegendreAllNWaveExpirationAssault.railRows N →
+        ∑ x ∈ S, Kurama421.gatedSkip N (2 * m) x ≤
+          Kurama421.skipPoly (2 * m) 2 1 * ↑(Finset.filter Nat.Prime S).card +
+            Kurama421.skipPoly (2 * m) 2 4 *
+              ↑{x ∈ S | (ExactFlickerTheorem.Research.LegendreAllNWaveExpirationAssault.fullCells N x).card = 4}.card
+@Kurama421.gated_positive : ∀ {N m : ℕ} {S : Finset ℕ},
+  2 ≤ N →
+    1 ≤ m →
+      S ⊆ ExactFlickerTheorem.Research.LegendreAllNWaveExpirationAssault.railRows N →
+        0 &lt; ∑ x ∈ S, Kurama421.gatedSkip N (2 * m) x → ExactFlickerTheorem.Research.FirstWave.ShellPrime N
+Kurama421.skip_three_eq : ∀ (r : ℕ), Kurama421.skipPoly 3 2 ↑r = Kurama418.hostScore r
+Kurama421.skip_four_values : Kurama421.skipPoly 4 2 1 = 3 * 35 ∧ Kurama421.skipPoly 4 2 4 = -(3 * 128)
+Kurama421.skip_six_values : Kurama421.skipPoly 6 2 1 = 315 * 651 ∧ Kurama421.skipPoly 6 2 4 = -(315 * 2048)
+Kurama421.skip_eight_values : Kurama421.skipPoly 8 2 1 = 615195 * 10795 ∧ Kurama421.skipPoly 8 2 4 = -(615195 * 32768)
+@Kurama421.skip_fifth_single : ∀ {D N x : ℕ},
+  2 ≤ N →
+    3 ≤ D →
+      x ∈ Kurama417.fifthScreen N →
+        have r := (ExactFlickerTheorem.Research.LegendreAllNWaveExpirationAssault.fullCells N x).card;
+        Kurama421.skipPoly D 2 ↑r =
+          (Kurama421.skipPoly D 2 1 * if r = 1 then 1 else 0) + Kurama421.skipPoly D 2 4 * if r = 4 then 1 else 0
+Kurama421.skipSum : ℕ → ℕ → ℤ
+@Kurama421.skip_fifth : ∀ {D N : ℕ},
+  2 ≤ N →
+    3 ≤ D →
+      Kurama421.skipSum N D =
+        Kurama421.skipPoly D 2 1 * ↑(Kurama418.hostCount N 1) + Kurama421.skipPoly D 2 4 * ↑(Kurama418.hostCount N 4)
+@Kurama421.skip4_fifth : ∀ {N : ℕ},
+  2 ≤ N → Kurama421.skipSum N 4 = 3 * (35 * ↑(Kurama418.hostCount N 1) - 128 * ↑(Kurama418.hostCount N 4))
+@Kurama421.skip6_fifth : ∀ {N : ℕ},
+  2 ≤ N → Kurama421.skipSum N 6 = 315 * (651 * ↑(Kurama418.hostCount N 1) - 2048 * ↑(Kurama418.hostCount N 4))
+@Kurama421.skip8_fifth : ∀ {N : ℕ},
+  2 ≤ N → Kurama421.skipSum N 8 = 615195 * (10795 * ↑(Kurama418.hostCount N 1) - 32768 * ↑(Kurama418.hostCount N 4))
+@Kurama421.shell_root_unique : ∀ {N p e : ℕ},
+  1 ≤ p →
+    2 ≤ e →
+      p ^ e ∈ ExactFlickerTheorem.Research.CubicRSCTrapezoidGrammar.shellSet N →
+        ExactFlickerTheorem.LimitsAndBounds.GPFownershipRules.irootExec (N ^ 2 + 2 * N) e = p
+@Kurama421.odd_power_cap : ∀ {D N w : ℕ} {S : Finset ℕ},
+  2 ≤ N →
+    N ^ 2 + 2 * N &lt; (w + 1) ^ (D + 2) →
+      S ⊆ ExactFlickerTheorem.Research.LegendreAllNWaveExpirationAssault.conicScreen N w →
+        (Finset.filter
+              (ExactFlickerTheorem.Goldbach.Research.LegendreConicPairs.Base2QFactorialSpeciesGeodeTowerBridge.isRepOddPrimePower
+                N)
+              S).card ≤
+          D / 2
+Kurama421.raw_to_gated : ∀ (S : Finset ℕ) (N D : ℕ),
+  ∑ x ∈ S, Kurama421.skipPoly D 2 ↑(ExactFlickerTheorem.Research.LegendreAllNWaveExpirationAssault.fullCells N x).card =
+    ∑ x ∈ S, Kurama421.gatedSkip N D x +
+      Kurama421.skipPoly D 2 1 *
+        ↑(Finset.filter
+              (ExactFlickerTheorem.Goldbach.Research.LegendreConicPairs.Base2QFactorialSpeciesGeodeTowerBridge.isRepOddPrimePower
+                N)
+              S).card
+@Kurama421.eighth_power_cap : ∀ {N w : ℕ} {S : Finset ℕ},
+  2 ≤ N →
+    Kurama421.eighthHead N ≤ w →
+      S ⊆ ExactFlickerTheorem.Research.LegendreAllNWaveExpirationAssault.conicScreen N w →
+        (Finset.filter
+              (ExactFlickerTheorem.Goldbach.Research.LegendreConicPairs.Base2QFactorialSpeciesGeodeTowerBridge.isRepOddPrimePower
+                N)
+              S).card ≤
+          3
+@Kurama421.raw_eighth_positive : ∀ {N w m : ℕ} {S : Finset ℕ},
+  2 ≤ N →
+    1 ≤ m →
+      Kurama421.eighthHead N ≤ w →
+        S ⊆ ExactFlickerTheorem.Research.LegendreAllNWaveExpirationAssault.conicScreen N w →
+          3 * Kurama421.skipPoly (2 * m) 2 1 &lt;
+              ∑ x ∈ S,
+                Kurama421.skipPoly (2 * m) 2
+                  ↑(ExactFlickerTheorem.Research.LegendreAllNWaveExpirationAssault.fullCells N x).card →
+            ExactFlickerTheorem.Research.FirstWave.ShellPrime N
+@Kurama421.skip_dyadic_zero : ∀ {D k : ℕ}, 1 ≤ k → k ≤ D → k ≠ 2 → Kurama421.skipPoly D 2 (2 ^ k) = 0
+@Kurama421.even_skip_tail : ∀ {m : ℕ}, 1 ≤ m → ∀ {r : ℤ}, 2 ^ (2 * m) &lt; r → Kurama421.skipPoly (2 * m) 2 r &lt; 0
+@Kurama421.odd_skip_tail : ∀ {m : ℕ}, 1 ≤ m → ∀ {r : ℤ}, 2 ^ (2 * m + 1) &lt; r → 0 &lt; Kurama421.skipPoly (2 * m + 1) 2 r
+Kurama421.skip_three_at_sixteen : Kurama421.skipPoly 3 2 16 = 1792
+@Kurama421.even_skip_sign : ∀ {m k : ℕ},
+  1 ≤ m →
+    1 ≤ k → Kurama421.skipPoly (2 * m) 2 (2 ^ k) ≤ 0 ∧ (Kurama421.skipPoly (2 * m) 2 (2 ^ k) &lt; 0 ↔ k = 2 ∨ 2 * m &lt; k)
+Kurama421.clockGrid : ℕ → Finset ℕ
+Kurama421.clockSignal : ℕ → ℕ → ℕ → ℤ
+Kurama421.signalRead : ℕ → ℕ → ℤ
+@Kurama421.contact_depth : ∀ {N x : ℕ}, x ∈ Kurama421.clockGrid N → Kurama421.cubicCount N x ≤ x.primeFactors.card
+@Kurama421.silent_above_three : ∀ {N x D : ℕ},
+  2 ≤ N → 2 ≤ D → x ∈ Kurama421.clockGrid N → 4 ≤ Kurama421.cubicCount N x → Kurama421.clockSignal N D x = 0
+@Kurama421.zero_clock_loss : ∀ {N x D : ℕ},
+  2 ≤ N →
+    2 ≤ D →
+      x ∈ Kurama421.clockGrid N →
+        Kurama421.cubicCredit (Kurama421.cubicCount N x) * Kurama421.clockSignal N D x =
+          if ExactFlickerTheorem.Research.CubicRSCTrapezoidGrammar.isZRough (Kurama421.eighthHead N) x then
+            Kurama421.clockSignal N D x
+          else 0
+@Kurama421.signal_exact : ∀ {N D : ℕ},
+  81 ≤ N →
+    6 ≤ D →
+      Kurama421.signalRead N D =
+        ∑ x ∈ ExactFlickerTheorem.Research.LegendreAllNWaveExpirationAssault.conicScreen N (Kurama421.eighthHead N),
+          Kurama421.gatedSkip N D x
+@Kurama421.signal_gate : ∀ {N D : ℕ},
+  81 ≤ N → 6 ≤ D → 0 &lt; Kurama421.signalRead N D → ExactFlickerTheorem.Research.FirstWave.ShellPrime N
+Kurama421.clippedSignal : ℕ → ℕ → Finset ℕ → ℤ
+Kurama421.signalMoment : ℕ → ℕ → ℕ → ℤ
+Kurama421.signal_moment : ∀ (N D j : ℕ),
+  Kurama421.signalMoment N D j =
+    ∑ x ∈ Kurama421.clockGrid N, ↑((Kurama421.cubicCount N x).choose j) * Kurama421.clockSignal N D x
+Kurama421.signal_cubic : ∀ (N D : ℕ),
+  Kurama421.signalRead N D =
+    Kurama421.signalMoment N D 0 - Kurama421.signalMoment N D 1 + Kurama421.signalMoment N D 2 -
+      Kurama421.signalMoment N D 3
+@Kurama421.four_clips_gate : ∀ {N D : ℕ},
+  81 ≤ N →
+    6 ≤ D →
+      Kurama421.signalMoment N D 1 + Kurama421.signalMoment N D 3 &lt;
+          Kurama421.signalMoment N D 0 + Kurama421.signalMoment N D 2 →
+        ExactFlickerTheorem.Research.FirstWave.ShellPrime N
+Kurama421.tower_tri : ∀ (D : ℕ), ∑ j ∈ Finset.Icc 1 D, j = D * (D + 1) / 2
+@Kurama421.tower_reverse : ∀ {D j : ℕ}, j ∈ (Finset.Icc 1 D).erase D → D - j ∈ (Finset.Icc 1 D).erase D
+Kurama421.tower_mirror : ∀ (D : ℕ), ∏ j ∈ (Finset.Icc 1 D).erase D, (2 ^ (D - j) - 1) = Kurama421.skipPoly D D 1
+@Kurama421.tower_element : ∀ {D j : ℕ}, j ∈ (Finset.Icc 1 D).erase D → |2 ^ j - 2 ^ D| = 2 ^ j * (2 ^ (D - j) - 1)
+@Kurama421.tower_top : ∀ {D : ℕ},
+  1 ≤ D → |Kurama421.skipPoly D D (2 ^ D)| = 2 ^ (D * (D + 1) / 2) * Kurama421.skipPoly D D 1
+@Kurama421.tower_top_ratio : ∀ {D : ℕ},
+  1 ≤ D → ↑|Kurama421.skipPoly D D (2 ^ D)| / ↑(Kurama421.skipPoly D D 1) = 2 ^ (D * (D + 1) / 2)
+Kurama421.skipPoly : ℕ → ℕ → ℤ → ℤ
+Kurama421.skip_one_pos : ∀ (D h : ℕ), 0 &lt; Kurama421.skipPoly D h 1
+Kurama421.tower_last : ∀ (D : ℕ), Finset.Icc 1 (D + 1) = insert (D + 1) (Finset.Icc 1 D)
+@Kurama421.skip_succ : ∀ {D h : ℕ},
+  h ≤ D → ∀ (r : ℤ), Kurama421.skipPoly (D + 1) h r = Kurama421.skipPoly D h r * (2 ^ (D + 1) - r)
+Kurama421.skip_two : ∀ (r : ℤ), Kurama421.skipPoly 2 2 r = r * (2 - r)
+@Kurama421.skip_four_neg : ∀ {D : ℕ}, 2 ≤ D → Kurama421.skipPoly D 2 4 &lt; 0
+Kurama421.towerAt : ℚ → ℚ
+@Kurama421.tower_pos_den : ∀ {x : ℚ}, 2 ≤ x → 0 &lt; (x - 1) * (2 * x - 1)
+@Kurama421.tower_decrease : ∀ {x : ℚ}, 2 ≤ x → Kurama421.towerAt (2 * x) &lt; Kurama421.towerAt x
+@Kurama421.tower_gap : ∀ {x : ℚ}, 2 ≤ x → Kurama421.towerAt x - 3 = (9 * x - 3) / ((x - 1) * (2 * x - 1))
+@Kurama421.tower_gap_bounds : ∀ {x : ℚ}, 2 ≤ x → 0 &lt; Kurama421.towerAt x - 3 ∧ Kurama421.towerAt x - 3 ≤ 10 / x
+@Kurama421.tower_repr : ∀ {D : ℕ}, 2 ≤ D → Kurama421.skipRatio D = Kurama421.towerAt (2 ^ (D - 1))
+@Kurama421.tower_at_least_two : ∀ {D : ℕ}, 2 ≤ D → 2 ≤ 2 ^ (D - 1)
+@Kurama421.skip_ratio_decrease : ∀ {D : ℕ}, 2 ≤ D → Kurama421.skipRatio (D + 1) &lt; Kurama421.skipRatio D
+@Kurama421.skip_ratio_gap : ∀ {D : ℕ},
+  2 ≤ D → 0 &lt; Kurama421.skipRatio D - 3 ∧ Kurama421.skipRatio D - 3 ≤ 10 / 2 ^ (D - 1)
+@Kurama421.skip_ratio_convergence : ∀ {D k : ℕ},
+  0 &lt; k → 2 ≤ D → 10 * k &lt; 2 ^ (D - 1) → 0 &lt; Kurama421.skipRatio D - 3 ∧ Kurama421.skipRatio D - 3 &lt; 1 / ↑k
+Kurama421.skip_ratio_strict : StrictAntiOn Kurama421.skipRatio (Set.Ici 2)
+@Kurama421.skip_ratio_limit : ∀ {D : ℕ} {ε : ℚ},
+  0 &lt; ε → Nat.log 2 (10 * ε.den) + 2 ≤ D → |Kurama421.skipRatio D - 3| &lt; ε
+Kurama421.skip_ratio_samples : Kurama421.skipRatio 2 = 8 ∧
+  Kurama421.skipRatio 3 = 32 / 7 ∧
+    Kurama421.skipRatio 4 = 128 / 35 ∧
+      Kurama421.skipRatio 5 = 512 / 155 ∧
+        Kurama421.skipRatio 6 = 2048 / 651 ∧ Kurama421.skipRatio 7 = 8192 / 2667 ∧ Kurama421.skipRatio 8 = 32768 / 10795
+Kurama421.tower_fact : ∀ (n : ℕ),
+  ↑(ExactFlickerTheorem.Goldbach.Research.LegendreConicPairs.Base2QFactorialSpeciesGeodeTowerBridge.qFact2 n) =
+    ∏ j ∈ Finset.Icc 1 n, (2 ^ j - 1)
+Kurama421.tower_rise : ∀ (n : ℕ),
+  ↑(ExactFlickerTheorem.Goldbach.Research.LegendreConicPairs.Base2QFactorialSpeciesGeodeTowerBridge.qFact2 (n + 1)) =
+    ↑(ExactFlickerTheorem.Goldbach.Research.LegendreConicPairs.Base2QFactorialSpeciesGeodeTowerBridge.qFact2 n) *
+      (2 ^ (n + 1) - 1)
+@Kurama421.skip_one : ∀ {D : ℕ},
+  2 ≤ D →
+    3 * Kurama421.skipPoly D 2 1 =
+      ↑(ExactFlickerTheorem.Goldbach.Research.LegendreConicPairs.Base2QFactorialSpeciesGeodeTowerBridge.qFact2 D)
+@Kurama421.skip_four : ∀ {D : ℕ},
+  2 ≤ D →
+    -Kurama421.skipPoly D 2 4 =
+      2 ^ (2 * D - 1) *
+        ↑(ExactFlickerTheorem.Goldbach.Research.LegendreConicPairs.Base2QFactorialSpeciesGeodeTowerBridge.qFact2
+            (D - 2))
+@Kurama421.skip_telescope : ∀ {D : ℕ},
+  2 ≤ D → -Kurama421.skipPoly D 2 4 * ((2 ^ (D - 1) - 1) * (2 ^ D - 1)) = 3 * 2 ^ (2 * D - 1) * Kurama421.skipPoly D 2 1
+Kurama421.skipRatio : ℕ → ℚ
+@Kurama421.skip_den_pos : ∀ {D : ℕ}, 2 ≤ D → 0 &lt; (2 ^ (D - 1) - 1) * (2 ^ D - 1)
+@Kurama421.skip_ratio : ∀ {D : ℕ},
+  2 ≤ D → Kurama421.skipRatio D = 3 * 2 ^ (2 * D - 1) / ((2 ^ (D - 1) - 1) * (2 ^ D - 1))
+</code></pre>
+<nav><a href="../index.html">All reports</a><a href="../archive/Astra_Kurama9thTail_Base2PowerTowerTelescopingAndEighthRootCubicClock_v421/SIGNATURES.md">Markdown</a><a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_Base2PowerTowerTelescopingAndEighthRootCubicClock_v421/SIGNATURES.md">Original in research</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

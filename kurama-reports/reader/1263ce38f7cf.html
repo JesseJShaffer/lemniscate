@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phoenix 9B.7 · Higher phases and the squared Crescent coordinate · Kurama</title><link rel="stylesheet" href="../reader/style.css">
+</head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <a href="../../kurama-reports.html" style="font-size:13px;opacity:.85">← Portal</a> <a href="../../phoenix.html" style="font-size:13px;opacity:.85">Phoenix</a>
+<a href="../README.md">Shelf notes ↗</a></div></header><main><article><small>archive/EFT_Step9B7_Hardy_Parity/README.md</small><nav><a href="../index.html">All reports</a><a href="../archive/EFT_Step9B7_Hardy_Parity/README.md">Markdown</a><a href="../../ExactFlickerTheorem/research/EFT_Step9B7_Hardy_Parity/README.md">Original in research</a></nav><h1 id="phoenix-9b7--higher-phases-and-the-squared-crescent-coordinate" data-line="1">Phoenix 9B.7 · Higher phases and the squared Crescent coordinate</h1>
+<h2 id="results" data-line="3">Results</h2>
+<p data-line="5">All runs concern s=1/2+δ+it, 0&lt;δ≤1/10. Two precision runs use the same FLINT implementation. These are numerical enclosures, not a formal Lean proof. No kernel edits.</p>
+<ul data-line="7">
+<li>The previous 9B.6 grid had 9,464 boxes below 1,001 and 69 on [7004,7006]. The previous summary was off by one in both rows. Its total was right. The previous fresh run contributed 1,329 more on [1001,1331].</li>
+<li>The new band [1331,2197] runs from 11³ to 13³. It is the next tail after the overlapping bands [11²,11³] and [13²,13³]. The identity mapping from arithmetic scale to height remains a scheduling choice. Of 2,092 height intervals, 1,178 cleared with the real channel tried first, and 914 with the divided imaginary. No subdivision of δ was required.</li>
+<li>The combined ledger gives 12,885 boxes over [14,2197] plus 69 over [7004,7006]. No claim is made for the intervening open gap. Prior rows were imported and audited for tiling and branch consistency. They were not all recomputed in this experiment.</li>
+<li>At 131 centers (15 through 2196 in increments of 17, plus 7005 and 7005.081), four radii from 1/32 to 1/4 give 524 comparison windows, some overlapping. All five methods passed the same 504. The 20 shared misses passed after height subdivision and recentering with the exact phase, 59 leaves total. The comparison trials are separate from the combined ledger. Higher-degree drift estimates shrink but produced no extra passes here.</li>
+</ul>
+<h2 id="what-the-correction-preserves" data-line="12">What the correction preserves</h2>
+<p data-line="14">Write c=1/2+iτ, h=δ+i(t−τ), θ the standard Hardy theta and P_m the degree m Taylor polynomial of θ(τ+y) in y at zero. Form</p>
+<pre data-line="16"><code>F_m(h) = exp(i P_m(−ih)) ζ(c+h)
+G_m = exp(i(θ(t)−P_m(t−τ))) F_m(h).
+</code></pre>
+<p data-line="19">All multipliers are nonzero. On the line G_m is real. Off the line the ratio to the ordinary Hardy rotation is exp(i(P_m(y−iδ)−P_m(y))). For m=1 this is positive real. For m=2 it contains the additional phase −θ″(τ)δ²/2. At higher orders the off-axis component signs likewise require rechecking. No sign is copied from the unmodified rotation. For each finite m the residual angle is held fixed during horizontal differentiation at fixed t.</p>
+<p data-line="21">Let β(T)=1/T²+π/(4T). For j≥2 and real u≥T&gt;0,
+|θ^(j)(u)|/j! ≤ β(T)/(j T^(j−2)).
+Use the log-gamma polygamma series with argument 1/4+iu/2. Its sum of absolute inverse powers of order j is bounded by (2/T)^(j−2) times the order-two sum, itself at most 4/T²+π/T by integral comparison. The prefactor is 1/(j 2^j). See <a href="https://dlmf.nist.gov/5.15">NIST polygamma formulas</a>. Thus the residual angle is bounded by β(T)|y|^(m+1)/((m+1)T^(m−1)) with T≤min(t,τ).</p>
+<h2 id="exact-phase-and-the-two-lenses" data-line="25">Exact phase and the two lenses</h2>
+<p data-line="27">Continue θ holomorphically around τ using the Taylor germ, equivalently the local log-gamma difference divided by 2i minus the linear log-π term. No gamma poles lie within distance 7/5 at these centers. Put Z(w)=exp(iθ(w))ζ(1/2+iw). Since Z is real on the real axis, Re Z(t−iδ) and −Im Z(t−iδ)/δ are even functions of δ. Use x=(10δ)² in [0,1]. This is the square of Step 9B.5's normalized Crescent coordinate. The tests enclose</p>
+<pre data-line="29"><code>X = Z(t)  − Z''(t)x/200   + Re Z^(4)(t−iξ) x²/240000
+Y = Z'(t) − Z'''(t)x/600 + Re Z^(5)(t−iη) x²/1200000
+</code></pre>
+<p data-line="32">for intermediate 0≤ξ,η≤δ by real Taylor applied separately to each component. This reduces both polynomial tests to degree two. For a+b x+c x² check that the three intervals a, a+b/2, a+b+c have a common strict sign. A success in either channel suffices. The analytic phase is exact as a definition. Its numerical evaluation uses finite, rigorously padded Taylor series. The comparison at every center also checks agreement of all 33 Hardy coefficients between two formulas in the same library.</p>
+<h2 id="error-bounds" data-line="34">Error bounds</h2>
+<p data-line="36">On |h|≤R=7/5 the inherited Euler–Maclaurin estimate is |ζ|≤20(τ+4)². Indeed on Re s&gt;−1 use 1/|s−1|+1/2+|s|/12+|s(s+1)|/(12(Re s+1)). For all tested m and the full Hardy phase, multiply by</p>
+<pre data-line="38"><code>exp(R |θ′(τ)| + β(τ) R² / (2(1−R/τ))).
+</code></pre>
+<p data-line="40">This follows by summing the coefficient bounds and removing the real constant of the phase before taking moduli. With resulting majorant M, q=max|h|/R, the error for the jth derivative divided by j! after degree 32 is at most</p>
+<pre data-line="42"><code>M 33^j q^(33−j) / (j! R^j (1−q (34/33)^j)).
+</code></pre>
+<p data-line="44">This is the geometric majorant of the Cauchy tail. A failed interval test is inconclusive. The implementation uses balls for decisions and exports display floats for margins.</p>
+<h2 id="replay" data-line="46">Replay</h2>
+<p data-line="48">Use Python 3.12 and python-flint==0.9.0 with assertions enabled. The trial and fresh inputs were copied from the verified Step 9B.6 archive. Keep them in the working directory.</p>
+<pre data-line="50"><code>for bits in 192 224
+do
+  python phase.py &quot;$bits&quot;
+  python compare.py &quot;$bits&quot;
+  python audit.py &quot;$bits&quot;
+done
+python crosscheck.py
+</code></pre>
+<p data-line="58">PhoenixParity.lean contains uncompiled algebraic lemmas. Lean and Lake were unavailable. Analytic continuation, interval machinery and inductions are not formalized here.</p>
+<h2 id="outstanding-question" data-line="60">Outstanding question</h2>
+<p data-line="62">Can the kernel give a scale-dependent lower bound or separation certificate for at least one of the two Bernstein triples on each fresh tail, with an explicit fallback for a multiple line zero? At Z(t)=Z′(t)=0 both triples have zero first control. Strict signs on the closed normalized interval then fail even if all nearby off-axis points are nonzero. A rigorous local multiplicity factorization or a separate disk count would handle that case. The successful height subdivisions do not prove universal termination.</p>
+<nav><a href="../index.html">All reports</a><a href="../archive/EFT_Step9B7_Hardy_Parity/README.md">Markdown</a><a href="../../ExactFlickerTheorem/research/EFT_Step9B7_Hardy_Parity/README.md">Original in research</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

@@ -1,0 +1,788 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kurama v414 declarations · Kurama</title><link rel="stylesheet" href="../reader/style.css">
+</head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <a href="../../kurama-reports.html" style="font-size:13px;opacity:.85">← Portal</a> <a href="../../phoenix.html" style="font-size:13px;opacity:.85">Phoenix</a>
+<a href="../README.md">Shelf notes ↗</a></div></header><main><article><small>archive/Astra_Kurama9thTail_SymbolicPrimorialHybridSquaredClock_v414/SIGNATURES.md</small><nav><a href="../index.html">All reports</a><a href="../archive/Astra_Kurama9thTail_SymbolicPrimorialHybridSquaredClock_v414/SIGNATURES.md">Markdown</a><a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_SymbolicPrimorialHybridSquaredClock_v414/SIGNATURES.md">Original in research</a></nav><h1 id="kurama-v414-declarations" data-line="1">Kurama v414 declarations</h1>
+<p data-line="3">Lean 4.36.0-rc1 signatures in source order within each module.</p>
+<pre><code data-line="5" class="language-lean">Kurama414.factorRows : Finset ℕ → ℕ → Finset ℕ
+Kurama414.factorMass : Finset ℕ → ℕ → ℕ → ℕ
+@Kurama414.factor_dvd : ∀ {p D : ℕ} {S : Finset ℕ} {n : ℕ}, n ∈ Kurama414.factorRows (insert p S) D → p ∣ n
+@Kurama414.factor_image : ∀ {p D : ℕ} {S : Finset ℕ},
+  Nat.Prime p →
+    p ∉ S →
+      Finset.image (fun n =&gt; n / p) (Kurama414.factorRows (insert p S) D) ⊆
+        Kurama414.factorRows (insert p S) D ∪ Kurama414.factorRows S D
+@Kurama414.factor_step : ∀ {p D R : ℕ} {S : Finset ℕ},
+  Nat.Prime p → p ∉ S → (p - 1) * Kurama414.factorMass (insert p S) D R ≤ Kurama414.factorMass S D R
+@Kurama414.factor_bound : ∀ {D R : ℕ} {S : Finset ℕ},
+  (∀ p ∈ S, Nat.Prime p) → (∏ p ∈ S, (p - 1)) * Kurama414.factorMass S D R ≤ R
+@Kurama414.factor_cap : ∀ {D R a : ℕ},
+  a ∈ Kurama414.primeBank 1 D → Kurama414.factorMass a.primeFactors D R ≤ R / a.totient
+@Kurama414.harmonic_bank : ∀ {D R : ℕ}, ∑ n ∈ Finset.Icc 1 D, R / n ≤ Kurama413.bankMass (Kurama414.primeBank 1 D) R
+@Kurama414.harmonic_dyadic : ∀ {D R h : ℕ},
+  2 ^ h ≤ D → (∀ n ∈ Finset.Icc 1 D, n ∣ R) → h * R ≤ 2 * Kurama413.bankMass (Kurama414.primeBank 1 D) R
+@Kurama414.mirror_price : ∀ {a b t S : ℕ},
+  0 &lt; a → 0 &lt; b → a ∣ S → b ∣ S → a + b ≤ 3 * t → 4 * S ≤ 3 * t * (S / a + S / b)
+@Kurama414.mirror_rung : ∀ {t S D : ℕ},
+  0 &lt; t → 2 * t ≤ D → (∀ n ∈ Finset.Icc 1 D, n ∣ S) → 2 * S ≤ 3 * ∑ i ∈ Finset.Ico t (2 * t), S / i
+@Kurama414.mirror_ladder : ∀ {S D h : ℕ},
+  2 ^ (h + 1) ≤ D → (∀ n ∈ Finset.Icc 1 D, n ∣ S) → (2 * (h + 1) + 1) * S ≤ 3 * ∑ i ∈ Finset.Ico 1 (2 ^ (h + 1)), S / i
+@Kurama414.mirror_harmonic : ∀ {S D h : ℕ},
+  2 ^ h ≤ D → (∀ n ∈ Finset.Icc 1 D, n ∣ S) → (2 * h + 1) * S ≤ 3 * Kurama413.bankMass (Kurama414.primeBank 1 D) S
+@Kurama414.bank_weight_mirror : ∀ {D W h : ℕ},
+  0 &lt; W →
+    2 ^ h ≤ D →
+      ↑W.totient * (2 * ↑h + 1) *
+          Kurama413.weightGram (Kurama414.primeBank W D) (Kurama414.bankDen W D) (Kurama414.bankWeight W D)
+            (Kurama414.bankWeight W D) ≤
+        3 * ↑W * ↑(Kurama414.bankDen W D) * Kurama414.bankWeight W D 1 ^ 2
+@Kurama414.bank_mass_comparison : ∀ {B : ℕ} (W D : ℕ),
+  0 &lt; B →
+    ↑B.totient * ↑(Kurama414.bankMassDen (W * B) D) * Kurama414.bankWeight W D 1 ≤
+      ↑B * ↑(Kurama414.bankMassDen W D) * Kurama414.bankWeight (W * B) D 1
+Kurama414.bankGram : ℕ → ℕ → ℤ
+@Kurama414.bank_gram_factor : ∀ {D : ℕ} (W : ℕ),
+  1 ≤ D → Kurama414.bankGram W D = Kurama414.bankWeight W D 1 * ↑(Kurama414.bankMassDen W D) * ↑(Kurama414.bankDen W D)
+@Kurama414.bank_main_monotone : ∀ {D B : ℕ} (W : ℕ),
+  0 &lt; B →
+    1 ≤ D →
+      ↑B.totient * Kurama414.bankGram (W * B) D * ↑(Kurama414.bankDen W D) * Kurama414.bankWeight W D 1 ^ 2 ≤
+        ↑B * Kurama414.bankGram W D * ↑(Kurama414.bankDen (W * B) D) * Kurama414.bankWeight (W * B) D 1 ^ 2
+@Kurama414.bank_main_extra : ∀ {D u : ℕ},
+  5 ≤ u →
+    1 ≤ D →
+      ↑(Kurama414.extraBase u).totient *
+              Kurama414.bankGram
+                (ExactFlickerTheorem.PrimePulseGenerator.FactorialPrimorialGeneratorSource.primorialUpTo u) D *
+            ↑(Kurama414.bankDen 30 D) *
+          Kurama414.bankWeight 30 D 1 ^ 2 ≤
+        ↑(Kurama414.extraBase u) * Kurama414.bankGram 30 D *
+            ↑(Kurama414.bankDen
+                (ExactFlickerTheorem.PrimePulseGenerator.FactorialPrimorialGeneratorSource.primorialUpTo u) D) *
+          Kurama414.bankWeight
+              (ExactFlickerTheorem.PrimePulseGenerator.FactorialPrimorialGeneratorSource.primorialUpTo u) D 1 ^
+            2
+@Kurama414.bank_prime_product : ∀ {W D R : ℕ} (S : Finset ℕ),
+  (∀ p ∈ S, Nat.Prime p) →
+    (∏ p ∈ S, (p - 1)) * Kurama413.bankMass (Kurama414.primeBank W D) R ≤
+      (∏ p ∈ S, p) * Kurama413.bankMass (Kurama414.primeBank (W * ∏ p ∈ S, p) D) R
+@Kurama414.bank_radical : ∀ {W B D : ℕ},
+  0 &lt; B → Kurama414.primeBank (W * ∏ p ∈ B.primeFactors, p) D = Kurama414.primeBank (W * B) D
+@Kurama414.bank_promotion : ∀ {W B D R : ℕ},
+  0 &lt; B →
+    B.totient * Kurama413.bankMass (Kurama414.primeBank W D) R ≤
+      B * Kurama413.bankMass (Kurama414.primeBank (W * B) D) R
+@Kurama414.bank_extra : ∀ {D R u : ℕ},
+  5 ≤ u →
+    (Kurama414.extraBase u).totient * Kurama413.bankMass (Kurama414.primeBank 30 D) R ≤
+      Kurama414.extraBase u *
+        Kurama413.bankMass
+          (Kurama414.primeBank
+            (ExactFlickerTheorem.PrimePulseGenerator.FactorialPrimorialGeneratorSource.primorialUpTo u) D)
+          R
+@Kurama414.bank_transfer : ∀ {W D R h c : ℕ},
+  0 &lt; W →
+    (∀ (S : ℕ), (∀ n ∈ Finset.Icc 1 D, n ∣ S) → h * S ≤ c * Kurama413.bankMass (Kurama414.primeBank 1 D) S) →
+      (∀ d ∈ Kurama414.primeBank W D, d.totient ∣ R) →
+        h * R * W.totient ≤ c * W * Kurama413.bankMass (Kurama414.primeBank W D) R
+@Kurama414.bank_gram_transfer : ∀ {W D R T h c : ℕ} {w : ℕ → ℤ},
+  h * R * W.totient ≤ c * W * Kurama413.bankMass (Kurama414.primeBank W D) R →
+    1 ≤ D →
+      Kurama413.normalClock (Kurama414.primeBank W D) R w →
+        (∀ d ∈ Kurama414.primeBank W D, d.totient ∣ R) →
+          (∀ d ∈ Kurama414.primeBank W D, ∀ e ∈ Kurama414.primeBank W D, d.lcm e ∣ T) →
+            ↑W.totient * ↑h * Kurama413.weightGram (Kurama414.primeBank W D) T w w ≤ ↑c * ↑W * ↑T * w 1 ^ 2
+@Kurama414.bank_weight_sharp : ∀ {W D h : ℕ},
+  0 &lt; W →
+    2 ^ h ≤ D →
+      ↑W.totient * ↑h *
+          Kurama413.weightGram (Kurama414.primeBank W D) (Kurama414.bankDen W D) (Kurama414.bankWeight W D)
+            (Kurama414.bankWeight W D) ≤
+        2 * ↑W * ↑(Kurama414.bankDen W D) * Kurama414.bankWeight W D 1 ^ 2
+@Kurama414.bank_removed : ∀ {W D R p : ℕ},
+  Nat.Prime p →
+    (p - 1) * Kurama413.bankMass ({n ∈ Kurama414.primeBank W D | p ∣ n}) R ≤
+      Kurama413.bankMass (Kurama414.primeBank (W * p) D) R
+@Kurama414.bank_step : ∀ {W D R p : ℕ},
+  Nat.Prime p →
+    (p - 1) * Kurama413.bankMass (Kurama414.primeBank W D) R ≤ p * Kurama413.bankMass (Kurama414.primeBank (W * p) D) R
+@Kurama414.bank_rescale : ∀ {W D R : ℕ} (F : ℕ),
+  (∀ d ∈ Kurama414.primeBank W D, d.totient ∣ R) →
+    Kurama413.bankMass (Kurama414.primeBank W D) (F * R) = F * Kurama413.bankMass (Kurama414.primeBank W D) R
+@Kurama414.bank_unshifted_mass : ∀ {W D R h : ℕ},
+  0 &lt; W →
+    2 ^ h ≤ D →
+      (∀ d ∈ Kurama414.primeBank W D, d.totient ∣ R) →
+        h * R * W.totient ≤ 4 * W * Kurama413.bankMass (Kurama414.primeBank W D) R
+@Kurama414.bank_free_decay : ∀ {W D R T h : ℕ} {w : ℕ → ℤ},
+  0 &lt; W →
+    2 ^ h ≤ D →
+      Kurama413.normalClock (Kurama414.primeBank W D) R w →
+        (∀ d ∈ Kurama414.primeBank W D, d.totient ∣ R) →
+          (∀ d ∈ Kurama414.primeBank W D, ∀ e ∈ Kurama414.primeBank W D, d.lcm e ∣ T) →
+            ↑W.totient * ↑h * Kurama413.weightGram (Kurama414.primeBank W D) T w w ≤ 4 * ↑W * ↑T * w 1 ^ 2
+@Kurama414.bank_weight_free : ∀ {W D h : ℕ},
+  0 &lt; W →
+    2 ^ h ≤ D →
+      ↑W.totient * ↑h *
+          Kurama413.weightGram (Kurama414.primeBank W D) (Kurama414.bankDen W D) (Kurama414.bankWeight W D)
+            (Kurama414.bankWeight W D) ≤
+        4 * ↑W * ↑(Kurama414.bankDen W D) * Kurama414.bankWeight W D 1 ^ 2
+@Kurama414.bank_unshifted_decay : ∀ {D h : ℕ} (u : ℕ),
+  2 ^ h ≤ D →
+    have W := ExactFlickerTheorem.PrimePulseGenerator.FactorialPrimorialGeneratorSource.primorialUpTo u;
+    ↑W.totient * ↑h *
+        Kurama413.weightGram (Kurama414.primeBank W D) (Kurama414.bankDen W D) (Kurama414.bankWeight W D)
+          (Kurama414.bankWeight W D) ≤
+      4 * ↑W * ↑(Kurama414.bankDen W D) * Kurama414.bankWeight W D 1 ^ 2
+@Kurama414.bank_uniform_decay : ∀ {D h u : ℕ},
+  5 ≤ u →
+    30 * 2 ^ h ≤ D →
+      have W := ExactFlickerTheorem.PrimePulseGenerator.FactorialPrimorialGeneratorSource.primorialUpTo u;
+      ↑W.totient * ↑h *
+          Kurama413.weightGram (Kurama414.primeBank W D) (Kurama414.bankDen W D) (Kurama414.bankWeight W D)
+            (Kurama414.bankWeight W D) ≤
+        4 * ↑W * ↑(Kurama414.bankDen W D) * Kurama414.bankWeight W D 1 ^ 2
+Kurama414.bankDen : ℕ → ℕ → ℕ
+Kurama414.bankMassDen : ℕ → ℕ → ℕ
+Kurama414.bankWeight : ℕ → ℕ → ℕ → ℤ
+Kurama414.bankDen_pos : ∀ (W D : ℕ), 0 &lt; Kurama414.bankDen W D
+Kurama414.bankDen_lcm : ∀ (W D d : ℕ),
+  d ∈ Kurama414.primeBank W D → ∀ e ∈ Kurama414.primeBank W D, d.lcm e ∣ Kurama414.bankDen W D
+Kurama414.bankMassDen_dvd : ∀ (W D d : ℕ), d ∈ Kurama414.primeBank W D → d.totient ∣ Kurama414.bankMassDen W D
+Kurama414.bank_normal : ∀ (W D : ℕ),
+  Kurama413.normalClock (Kurama414.primeBank W D) (Kurama414.bankMassDen W D) (Kurama414.bankWeight W D)
+@Kurama414.bank_unit_pos : ∀ {D : ℕ} (W : ℕ), 1 ≤ D → 0 &lt; Kurama414.bankWeight W D 1
+@Kurama414.bank_abs : ∀ {D d : ℕ} (W : ℕ),
+  1 ≤ D → d ∈ Kurama414.primeBank W D → |Kurama414.bankWeight W D d| ≤ Kurama414.bankWeight W D 1
+Kurama414.bank_optimal : ∀ (W D : ℕ) (u : ℕ → ℤ),
+  u 1 ^ 2 *
+      Kurama413.weightGram (Kurama414.primeBank W D) (Kurama414.bankDen W D) (Kurama414.bankWeight W D)
+        (Kurama414.bankWeight W D) ≤
+    Kurama414.bankWeight W D 1 ^ 2 * Kurama413.weightGram (Kurama414.primeBank W D) (Kurama414.bankDen W D) u u
+@Kurama414.bank_weight_decay : ∀ {W D h : ℕ},
+  0 &lt; W →
+    W * 2 ^ h ≤ D →
+      ↑W.totient * ↑h *
+          Kurama413.weightGram (Kurama414.primeBank W D) (Kurama414.bankDen W D) (Kurama414.bankWeight W D)
+            (Kurama414.bankWeight W D) ≤
+        4 * ↑W * ↑(Kurama414.bankDen W D) * Kurama414.bankWeight W D 1 ^ 2
+@Kurama414.bank_five_recovery : ∀ {D h : ℕ},
+  30 * 2 ^ h ≤ D →
+    ↑h *
+        Kurama413.weightGram (Kurama413.shortBank D) (Kurama413.clockDen D) (Kurama413.clockWeight D)
+          (Kurama413.clockWeight D) ≤
+      15 * ↑(Kurama413.clockDen D) * Kurama413.clockWeight D 1 ^ 2
+@Kurama414.support_sub : ∀ {W D : ℕ}, 30 ∣ W → Kurama414.primeBank W D ⊆ Kurama413.shortBank D
+@Kurama414.support_strict : ∀ {W D p : ℕ},
+  30 ∣ W → Nat.Prime p → 5 &lt; p → p ≤ D → p ∣ W → Kurama414.primeBank W D ⊂ Kurama413.shortBank D
+@Kurama414.support_pair_drop : ∀ {D u : ℕ},
+  7 ≤ u →
+    7 ≤ D →
+      (Kurama414.primeBank (ExactFlickerTheorem.PrimePulseGenerator.FactorialPrimorialGeneratorSource.primorialUpTo u)
+              D).card ^
+          2 &lt;
+        (Kurama413.shortBank D).card ^ 2
+Kurama414.no_step_six : ExactFlickerTheorem.PrimePulseGenerator.FactorialPrimorialGeneratorSource.primorialUpTo 6 =
+  ExactFlickerTheorem.PrimePulseGenerator.FactorialPrimorialGeneratorSource.primorialUpTo 5
+@Kurama414.factor_band : ∀ {D d u : ℕ},
+  d ∈
+      Kurama414.primeBank (ExactFlickerTheorem.PrimePulseGenerator.FactorialPrimorialGeneratorSource.primorialUpTo u)
+        D →
+    ∀ {p : ℕ}, Nat.Prime p → p ∣ d → u &lt; p ∧ p ≤ D
+@Kurama414.support_valid : ∀ {D u s : ℕ},
+  5 ≤ u →
+    u ≤ D →
+      D ≤ s →
+        Kurama413.shortSupport
+          (Kurama414.primeBank
+            (ExactFlickerTheorem.PrimePulseGenerator.FactorialPrimorialGeneratorSource.primorialUpTo u) D)
+          s
+@Kurama414.support_coprime : ∀ {W D d : ℕ}, 30 ∣ W → d ∈ Kurama414.primeBank W D → d.Coprime (4 * W)
+@Kurama414.period_bound : ∀ {W D d e : ℕ},
+  d ∈ Kurama414.primeBank W D → e ∈ Kurama414.primeBank W D → 4 * W * d.lcm e ≤ 4 * W * D ^ 2
+Kurama414.cappedBank : ℕ → ℕ → ℕ → Finset ℕ
+Kurama414.capped_sub : ∀ (W D s : ℕ), Kurama414.cappedBank W D s ⊆ Kurama414.primeBank W D
+@Kurama414.capped_pos : ∀ {W D s d : ℕ}, d ∈ Kurama414.cappedBank W D s → 0 &lt; d
+@Kurama414.capped_one : ∀ {D : ℕ} (W s : ℕ), 1 ≤ D → 1 ∈ Kurama414.cappedBank W D s
+Kurama414.capped_closed : ∀ (W D s : ℕ), Kurama413.closedBank (Kurama414.cappedBank W D s)
+Kurama414.capped_min : ∀ (W D s : ℕ), Kurama414.primeBank W (min D s) ⊆ Kurama414.cappedBank W D s
+@Kurama414.capped_eq : ∀ {D s : ℕ} (W : ℕ), D ≤ s → Kurama414.cappedBank W D s = Kurama414.primeBank W D
+@Kurama414.capped_factors : ∀ {D s d u : ℕ},
+  d ∈
+      Kurama414.cappedBank (ExactFlickerTheorem.PrimePulseGenerator.FactorialPrimorialGeneratorSource.primorialUpTo u) D
+        s →
+    ∀ {p : ℕ}, Nat.Prime p → p ∣ d → u &lt; p ∧ p ≤ s
+@Kurama414.capped_support : ∀ {D u : ℕ},
+  5 ≤ u →
+    u ≤ D →
+      ∀ (s : ℕ),
+        Kurama413.shortSupport
+          (Kurama414.cappedBank
+            (ExactFlickerTheorem.PrimePulseGenerator.FactorialPrimorialGeneratorSource.primorialUpTo u) D s)
+          s
+@Kurama414.capped_mass_mirror : ∀ {W D s h R : ℕ},
+  0 &lt; W →
+    2 ^ h ≤ min D s →
+      (∀ d ∈ Kurama414.cappedBank W D s, d.totient ∣ R) →
+        (2 * h + 1) * R * W.totient ≤ 3 * W * Kurama413.bankMass (Kurama414.cappedBank W D s) R
+@Kurama414.capped_weight_mirror : ∀ {W D s h R T : ℕ} {w : ℕ → ℤ},
+  0 &lt; W →
+    2 ^ h ≤ min D s →
+      Kurama413.normalClock (Kurama414.cappedBank W D s) R w →
+        (∀ d ∈ Kurama414.cappedBank W D s, d.totient ∣ R) →
+          (∀ d ∈ Kurama414.cappedBank W D s, ∀ e ∈ Kurama414.cappedBank W D s, d.lcm e ∣ T) →
+            ↑W.totient * (2 * ↑h + 1) * Kurama413.weightGram (Kurama414.cappedBank W D s) T w w ≤ 3 * ↑W * ↑T * w 1 ^ 2
+@Kurama414.capped_unit_pos : ∀ {W D s R : ℕ} {w : ℕ → ℤ},
+  1 ≤ D → 0 &lt; R → Kurama413.normalClock (Kurama414.cappedBank W D s) R w → 0 &lt; w 1
+@Kurama414.capped_optimal : ∀ {W D s R T : ℕ} {w : ℕ → ℤ},
+  Kurama413.normalClock (Kurama414.cappedBank W D s) R w →
+    (∀ d ∈ Kurama414.cappedBank W D s, d.totient ∣ R) →
+      (∀ d ∈ Kurama414.cappedBank W D s, ∀ e ∈ Kurama414.cappedBank W D s, d.lcm e ∣ T) →
+        ∀ (v : ℕ → ℤ),
+          v 1 ^ 2 * Kurama413.weightGram (Kurama414.cappedBank W D s) T w w ≤
+            w 1 ^ 2 * Kurama413.weightGram (Kurama414.cappedBank W D s) T v v
+@Kurama414.capped_pooled_bound : ∀ {z u D B T h L H : ℕ} {w : ℕ → ℤ} (R : Kurama407.pairRead) [inst : DecidableRel R],
+  5 ≤ u →
+    2 ^ h ≤ min D z.sqrt →
+      Kurama413.normalClock
+          (Kurama414.cappedBank
+            (ExactFlickerTheorem.PrimePulseGenerator.FactorialPrimorialGeneratorSource.primorialUpTo u) D z.sqrt)
+          B w →
+        (∀
+            d ∈
+              Kurama414.cappedBank
+                (ExactFlickerTheorem.PrimePulseGenerator.FactorialPrimorialGeneratorSource.primorialUpTo u) D z.sqrt,
+            d.totient ∣ B) →
+          (∀
+              d ∈
+                Kurama414.cappedBank
+                  (ExactFlickerTheorem.PrimePulseGenerator.FactorialPrimorialGeneratorSource.primorialUpTo u) D z.sqrt,
+              ∀
+                e ∈
+                  Kurama414.cappedBank
+                    (ExactFlickerTheorem.PrimePulseGenerator.FactorialPrimorialGeneratorSource.primorialUpTo u) D
+                    z.sqrt,
+                d.lcm e ∣ T) →
+            have W := ExactFlickerTheorem.PrimePulseGenerator.FactorialPrimorialGeneratorSource.primorialUpTo u;
+            have A := Kurama414.cappedBank W D z.sqrt;
+            8 * (2 * ↑h + 1) * (↑(4 * W) * ↑T * Kurama414.hybridWedge W A w R z L H) ≤
+              3 * ↑W * ↑T * w 1 ^ 2 * Kurama413.wedgeMass R z L H +
+                8 * (2 * ↑h + 1) * Kurama414.positivePool R W A w z L H T
+@Kurama414.capped_anchored_stopping : ∀ {R : Kurama407.pairRead} [inst : DecidableRel R] {G : ℕ → Prop}
+  [inst_1 : DecidablePred G] {arm : ℕ → Prop} {c N z u D B T : ℕ} {w : ℕ → ℤ},
+  Kurama407.protects G R →
+    Kurama411.zeroRead R arm c →
+      Kurama412.armPeriodic R →
+        (∀ (d v : ℕ), Kurama412.keep0 R z d v → Kurama412.keep0 R z v d) →
+          5 ≤ u →
+            u ≤ D →
+              u ≤ z.sqrt →
+                N.sqrt ≤ z →
+                  z ≤ N →
+                    Kurama407.headValid N z →
+                      Kurama413.normalClock
+                          (Kurama414.cappedBank
+                            (ExactFlickerTheorem.PrimePulseGenerator.FactorialPrimorialGeneratorSource.primorialUpTo u)
+                            D z.sqrt)
+                          B w →
+                        0 &lt; B →
+                          0 &lt; T →
+                            2 *
+                                  Kurama414.base_anchorBill
+                                    (ExactFlickerTheorem.PrimePulseGenerator.FactorialPrimorialGeneratorSource.primorialUpTo
+                                      u)
+                                    R
+                                    (Kurama414.cappedBank
+                                      (ExactFlickerTheorem.PrimePulseGenerator.FactorialPrimorialGeneratorSource.primorialUpTo
+                                        u)
+                                      D z.sqrt)
+                                    w N z T &lt;
+                                ↑T * (w 1 ^ 2 * ↑(Kurama407.refinedSupply G N z)) →
+                              ExactFlickerTheorem.Research.FirstWave.ShellPrime N
+Kurama414.promoted_hits : ∀ (W : ℕ) (R : Kurama407.pairRead) [inst : DecidableRel R] {p k z L H : ℕ},
+  Nat.Prime p →
+    k.Coprime p →
+      Kurama414.base_pooledHits (W * p) R z L H k + Kurama414.base_pooledHits W R z L H (k * p) =
+        Kurama414.base_pooledHits W R z L H k
+Kurama414.promoted_anchor : ∀ (W : ℕ) (R : Kurama407.pairRead) [inst : DecidableRel R] {p k z L H T : ℕ},
+  Nat.Prime p →
+    k.Coprime p →
+      k * p ∣ T →
+        ↑k * Kurama414.base_anchoredDelta (W * p) R z L H T k =
+          ↑k * (Kurama414.base_anchoredDelta W R z L H T k - Kurama414.base_anchoredDelta W R z L H T (k * p)) +
+            Kurama414.base_anchoredDelta W R z L H T p
+Kurama414.extraPrimes : ℕ → Finset ℕ
+@Kurama414.extra_mem : ∀ {w p : ℕ}, p ∈ Kurama414.extraPrimes w ↔ 5 &lt; p ∧ p ≤ w ∧ Nat.Prime p
+Kurama414.extraBase : ℕ → ℕ
+Kurama414.extra_pos : ∀ (w : ℕ), 0 &lt; Kurama414.extraBase w
+Kurama414.extra_coprime : ∀ (w : ℕ), Nat.Coprime 120 (Kurama414.extraBase w)
+Kurama414.base_five : ExactFlickerTheorem.PrimePulseGenerator.FactorialPrimorialGeneratorSource.primorialUpTo 5 = 30
+@Kurama414.prime_decomp : ∀ {w : ℕ},
+  5 ≤ w →
+    ExactFlickerTheorem.PrimePulseGenerator.FactorialPrimorialGeneratorSource.primorialUpTo w =
+      30 * Kurama414.extraBase w
+@Kurama414.base_dvd : ∀ {w : ℕ},
+  5 ≤ w → 30 ∣ ExactFlickerTheorem.PrimePulseGenerator.FactorialPrimorialGeneratorSource.primorialUpTo w
+@Kurama414.prime_lcm : ∀ {w : ℕ},
+  5 ≤ w →
+    Nat.lcm 120 (ExactFlickerTheorem.PrimePulseGenerator.FactorialPrimorialGeneratorSource.primorialUpTo w) =
+      4 * ExactFlickerTheorem.PrimePulseGenerator.FactorialPrimorialGeneratorSource.primorialUpTo w
+@Kurama414.base_totient : ∀ {w : ℕ},
+  5 ≤ w →
+    (ExactFlickerTheorem.PrimePulseGenerator.FactorialPrimorialGeneratorSource.primorialUpTo w).totient =
+      8 * (Kurama414.extraBase w).totient
+Kurama414.extra_totient : ∀ (w : ℕ), (Kurama414.extraBase w).totient = ∏ q ∈ Kurama414.extraPrimes w, (q - 1)
+@Kurama414.base_euler : ∀ {w : ℕ},
+  5 ≤ w →
+    30 * (ExactFlickerTheorem.PrimePulseGenerator.FactorialPrimorialGeneratorSource.primorialUpTo w).totient *
+        ∏ q ∈ Kurama414.extraPrimes w, q =
+      8 * ExactFlickerTheorem.PrimePulseGenerator.FactorialPrimorialGeneratorSource.primorialUpTo w *
+        ∏ q ∈ Kurama414.extraPrimes w, (q - 1)
+Kurama414.groupedAbs : (R : Kurama407.pairRead) → [DecidableRel R] → ℕ → Finset ℕ → (ℕ → ℤ) → ℕ → ℕ → ℕ → ℕ → ℤ
+Kurama414.common_error : ∀ (R : Kurama407.pairRead) [inst : DecidableRel R] (W : ℕ) (A : Finset ℕ) (w : ℕ → ℤ)
+  {z L H T : ℕ},
+  |↑(4 * W) * ↑T * Kurama414.hybridWedge W A w R z L H - Kurama414.railMass W R z L H * Kurama413.weightGram A T w w| ≤
+      Kurama414.groupedAbs R W A w z L H T ∧
+    Kurama414.groupedAbs R W A w z L H T ≤ Kurama414.pooledAbs R W A w z L H T
+Kurama414.groupedAnchor : (R : Kurama407.pairRead) → [DecidableRel R] → ℕ → Finset ℕ → (ℕ → ℤ) → ℕ → ℕ → ℕ → ℕ → ℤ
+Kurama414.common_anchor : ∀ (R : Kurama407.pairRead) [inst : DecidableRel R] (W : ℕ) (A : Finset ℕ) (w : ℕ → ℤ)
+  {z L H T : ℕ},
+  ↑T * Kurama414.hybridWedge W A w R z L H ≤
+      Kurama414.base_anchorHits W R z L H * Kurama413.weightGram A T w w + Kurama414.groupedAnchor R W A w z L H T ∧
+    Kurama414.groupedAnchor R W A w z L H T ≤ Kurama414.base_anchorError W R A w z L H T
+Kurama414.groupedBill : (R : Kurama407.pairRead) → [DecidableRel R] → ℕ → Finset ℕ → (ℕ → ℤ) → ℕ → ℕ → ℕ → ℤ
+@Kurama414.grouped_stopping : ∀ {R : Kurama407.pairRead} [inst : DecidableRel R] {W : ℕ} {A : Finset ℕ} {w : ℕ → ℤ}
+  {z T : ℕ} {G : ℕ → Prop} [inst_1 : DecidablePred G] {arm : ℕ → Prop} {c N : ℕ},
+  Kurama414.coversHead W z.sqrt →
+    Kurama407.protects G R →
+      Kurama411.zeroRead R arm c →
+        Kurama412.armPeriodic R →
+          Kurama413.shortSupport A z.sqrt →
+            0 &lt; w 1 →
+              (∀ (d u : ℕ), Kurama412.keep0 R z d u → Kurama412.keep0 R z u d) →
+                5 ≤ z.sqrt →
+                  N.sqrt ≤ z →
+                    z ≤ N →
+                      Kurama407.headValid N z →
+                        0 &lt; T →
+                          2 * Kurama414.groupedBill R W A w N z T &lt; ↑T * (w 1 ^ 2 * ↑(Kurama407.refinedSupply G N z)) →
+                            ExactFlickerTheorem.Research.FirstWave.ShellPrime N
+@Kurama414.bin_error : ∀ {m k l h T : ℕ} {A : ℕ → Prop} [inst : DecidablePred A],
+  0 &lt; m →
+    Kurama414.fixedRailAt m A →
+      0 &lt; k →
+        k.Coprime m →
+          k ∣ T →
+            |↑m * ↑T * ↑{x ∈ Kurama413.goodWindow l h A | k ∣ x}.card -
+                  ↑(Kurama414.railBinsAt m A) * ↑(h - l) * ↑(T / k)| ≤
+              ↑m * ↑T * if l &lt; h then ↑(Kurama414.railBinsAt m A) else 0
+@Kurama414.hybrid_delta_bound : ∀ {k W z L H T : ℕ} (R : Kurama407.pairRead) [inst : DecidableRel R],
+  0 &lt; W →
+    30 ∣ W →
+      0 &lt; k →
+        k.Coprime (4 * W) →
+          k ∣ T → |Kurama414.base_pooledDelta W R z L H T k| ≤ ↑(4 * W) * ↑T * Kurama414.occupiedBins W R z L H
+Kurama414.pooledAbs : (R : Kurama407.pairRead) → [DecidableRel R] → ℕ → Finset ℕ → (ℕ → ℤ) → ℕ → ℕ → ℕ → ℕ → ℤ
+@Kurama414.hybrid_pair_error : ∀ {W D z L H : ℕ} (R : Kurama407.pairRead) [inst : DecidableRel R],
+  0 &lt; W →
+    30 ∣ W →
+      1 ≤ D →
+        Kurama414.pooledAbs R W (Kurama414.primeBank W D) (Kurama414.bankWeight W D) z L H (Kurama414.bankDen W D) ≤
+          ↑(Kurama414.primeBank W D).card ^ 2 * Kurama414.bankWeight W D 1 ^ 2 *
+            (↑(4 * W) * ↑(Kurama414.bankDen W D) * Kurama414.occupiedBins W R z L H)
+Kurama414.mass_lift : ∀ (R : Kurama407.pairRead) [inst : DecidableRel R] {u z L H : ℕ},
+  5 ≤ u →
+    8 *
+        Kurama414.railMass (ExactFlickerTheorem.PrimePulseGenerator.FactorialPrimorialGeneratorSource.primorialUpTo u) R
+          z L H =
+      ↑(ExactFlickerTheorem.PrimePulseGenerator.FactorialPrimorialGeneratorSource.primorialUpTo u).totient *
+        Kurama413.wedgeMass R z L H
+Kurama414.mass_cancellation : ∀ (R : Kurama407.pairRead) [inst : DecidableRel R] {u z L H T : ℕ} {a b g c : ℤ},
+  5 ≤ u →
+    ↑(ExactFlickerTheorem.PrimePulseGenerator.FactorialPrimorialGeneratorSource.primorialUpTo u).totient * a * g ≤
+        c * ↑(ExactFlickerTheorem.PrimePulseGenerator.FactorialPrimorialGeneratorSource.primorialUpTo u) * ↑T * b ^ 2 →
+      8 * a *
+            Kurama414.railMass
+              (ExactFlickerTheorem.PrimePulseGenerator.FactorialPrimorialGeneratorSource.primorialUpTo u) R z L H *
+          g ≤
+        c * ↑(ExactFlickerTheorem.PrimePulseGenerator.FactorialPrimorialGeneratorSource.primorialUpTo u) * ↑T * b ^ 2 *
+          Kurama413.wedgeMass R z L H
+Kurama414.positivePool : (R : Kurama407.pairRead) → [DecidableRel R] → ℕ → Finset ℕ → (ℕ → ℤ) → ℕ → ℕ → ℕ → ℕ → ℤ
+Kurama414.hybrid_pool_bound : ∀ (R : Kurama407.pairRead) [inst : DecidableRel R] {u z L H T : ℕ} {a c : ℤ}
+  {A : Finset ℕ} {w : ℕ → ℤ},
+  5 ≤ u →
+    0 ≤ a →
+      ↑(ExactFlickerTheorem.PrimePulseGenerator.FactorialPrimorialGeneratorSource.primorialUpTo u).totient * a *
+            Kurama413.weightGram A T w w ≤
+          c * ↑(ExactFlickerTheorem.PrimePulseGenerator.FactorialPrimorialGeneratorSource.primorialUpTo u) * ↑T *
+            w 1 ^ 2 →
+        have W := ExactFlickerTheorem.PrimePulseGenerator.FactorialPrimorialGeneratorSource.primorialUpTo u;
+        8 * a * (↑(4 * W) * ↑T * Kurama414.hybridWedge W A w R z L H) ≤
+          c * ↑W * ↑T * w 1 ^ 2 * Kurama413.wedgeMass R z L H + 8 * a * Kurama414.positivePool R W A w z L H T
+Kurama414.base_anchorHits : ℕ → (R : Kurama407.pairRead) → [DecidableRel R] → ℕ → ℕ → ℕ → ℤ
+Kurama414.base_anchoredDelta : ℕ → (R : Kurama407.pairRead) → [DecidableRel R] → ℕ → ℕ → ℕ → ℕ → ℕ → ℤ
+Kurama414.base_anchor_unit : ∀ (W : ℕ) (R : Kurama407.pairRead) [inst : DecidableRel R] {z L H T : ℕ},
+  Kurama414.base_anchoredDelta W R z L H T 1 = 0
+Kurama414.base_anchorError : ℕ → (R : Kurama407.pairRead) → [DecidableRel R] → Finset ℕ → (ℕ → ℤ) → ℕ → ℕ → ℕ → ℕ → ℤ
+Kurama414.base_anchored_transpose : ∀ (W : ℕ) (R : Kurama407.pairRead) [inst : DecidableRel R] {D : Finset ℕ}
+  {w : ℕ → ℤ} {z L H T : ℕ},
+  ↑T * Kurama414.hybridWedge W D w R z L H - Kurama414.base_anchorHits W R z L H * Kurama413.weightGram D T w w =
+    ∑ d ∈ D, ∑ e ∈ D, w d * w e * Kurama414.base_anchoredDelta W R z L H T (d.lcm e)
+Kurama414.base_anchored_upper : ∀ (W : ℕ) (R : Kurama407.pairRead) [inst : DecidableRel R] {D : Finset ℕ} {w : ℕ → ℤ}
+  {z L H T : ℕ},
+  ↑T * Kurama414.hybridWedge W D w R z L H ≤
+    Kurama414.base_anchorHits W R z L H * Kurama413.weightGram D T w w + Kurama414.base_anchorError W R D w z L H T
+Kurama414.base_anchorBill : ℕ → (R : Kurama407.pairRead) → [DecidableRel R] → Finset ℕ → (ℕ → ℤ) → ℕ → ℕ → ℕ → ℤ
+Kurama414.base_anchor_majorizes : ∀ (W : ℕ) (R : Kurama407.pairRead) [inst : DecidableRel R] {D : Finset ℕ} {w : ℕ → ℤ}
+  {z N T : ℕ}, ↑T * Kurama414.hybridBill W D w R N z ≤ Kurama414.base_anchorBill W R D w N z T
+@Kurama414.base_anchored_stopping : ∀ {W : ℕ} {R : Kurama407.pairRead} [inst : DecidableRel R] {D : Finset ℕ}
+  {w : ℕ → ℤ} {z N T : ℕ} {G : ℕ → Prop} [inst_1 : DecidablePred G] {arm : ℕ → Prop} {c : ℕ},
+  Kurama414.coversHead W z.sqrt →
+    Kurama407.protects G R →
+      Kurama411.zeroRead R arm c →
+        Kurama412.armPeriodic R →
+          Kurama413.shortSupport D z.sqrt →
+            0 &lt; w 1 →
+              (∀ (d u : ℕ), Kurama412.keep0 R z d u → Kurama412.keep0 R z u d) →
+                5 ≤ z.sqrt →
+                  N.sqrt ≤ z →
+                    z ≤ N →
+                      Kurama407.headValid N z →
+                        0 &lt; T →
+                          2 * Kurama414.base_anchorBill W R D w N z T &lt;
+                              ↑T * (w 1 ^ 2 * ↑(Kurama407.refinedSupply G N z)) →
+                            ExactFlickerTheorem.Research.FirstWave.ShellPrime N
+@Kurama414.mirror_cancellation : ∀ {z u D L H h : ℕ} (R : Kurama407.pairRead) [inst : DecidableRel R],
+  5 ≤ u →
+    2 ^ h ≤ D →
+      have W := ExactFlickerTheorem.PrimePulseGenerator.FactorialPrimorialGeneratorSource.primorialUpTo u;
+      have A := Kurama414.primeBank W D;
+      have w := Kurama414.bankWeight W D;
+      have T := Kurama414.bankDen W D;
+      8 * (2 * ↑h + 1) * Kurama414.railMass W R z L H * Kurama413.weightGram A T w w ≤
+        3 * ↑W * ↑T * w 1 ^ 2 * Kurama413.wedgeMass R z L H
+@Kurama414.hybrid_growth_stopping : ∀ {R : Kurama407.pairRead} [inst : DecidableRel R] {G : ℕ → Prop}
+  [inst_1 : DecidablePred G] {arm : ℕ → Prop} {c N z u D h : ℕ},
+  Kurama407.protects G R →
+    Kurama411.zeroRead R arm c →
+      Kurama412.armPeriodic R →
+        (∀ (d v : ℕ), Kurama412.keep0 R z d v → Kurama412.keep0 R z v d) →
+          5 ≤ u →
+            u ≤ D →
+              D ≤ z.sqrt →
+                2 ^ h ≤ D →
+                  N.sqrt ≤ z →
+                    z ≤ N →
+                      Kurama407.headValid N z →
+                        2 *
+                              Kurama414.depthBill R
+                                (ExactFlickerTheorem.PrimePulseGenerator.FactorialPrimorialGeneratorSource.primorialUpTo
+                                  u)
+                                D N z (2 * ↑h + 1) 3 &lt;
+                            ↑(ExactFlickerTheorem.PrimePulseGenerator.FactorialPrimorialGeneratorSource.primorialUpTo
+                                      u).totient *
+                                (2 * ↑h + 1) *
+                              Kurama414.normalizedSupply G
+                                (ExactFlickerTheorem.PrimePulseGenerator.FactorialPrimorialGeneratorSource.primorialUpTo
+                                  u)
+                                D N z →
+                          ExactFlickerTheorem.Research.FirstWave.ShellPrime N
+Kurama414.poolPrice : (R : Kurama407.pairRead) → [DecidableRel R] → ℕ → ℕ → ℕ → ℕ → ℕ → ℤ
+Kurama414.poolScale : ℕ → ℕ → ℕ → ℤ
+@Kurama414.pool_majorizes : ∀ {R : Kurama407.pairRead} [inst : DecidableRel R] {N z u D h : ℕ},
+  5 ≤ u →
+    2 ^ h ≤ D →
+      have W := ExactFlickerTheorem.PrimePulseGenerator.FactorialPrimorialGeneratorSource.primorialUpTo u;
+      Kurama414.poolScale W D h * Kurama414.hybridBill W (Kurama414.primeBank W D) (Kurama414.bankWeight W D) R N z ≤
+        Kurama414.poolPrice R W D N z h
+@Kurama414.pool_stopping : ∀ {R : Kurama407.pairRead} [inst : DecidableRel R] {G : ℕ → Prop} [inst_1 : DecidablePred G]
+  {arm : ℕ → Prop} {c N z u D h : ℕ},
+  Kurama407.protects G R →
+    Kurama411.zeroRead R arm c →
+      Kurama412.armPeriodic R →
+        (∀ (d v : ℕ), Kurama412.keep0 R z d v → Kurama412.keep0 R z v d) →
+          5 ≤ u →
+            u ≤ D →
+              D ≤ z.sqrt →
+                2 ^ h ≤ D →
+                  N.sqrt ≤ z →
+                    z ≤ N →
+                      Kurama407.headValid N z →
+                        2 *
+                              Kurama414.poolPrice R
+                                (ExactFlickerTheorem.PrimePulseGenerator.FactorialPrimorialGeneratorSource.primorialUpTo
+                                  u)
+                                D N z h &lt;
+                            Kurama414.poolScale
+                                (ExactFlickerTheorem.PrimePulseGenerator.FactorialPrimorialGeneratorSource.primorialUpTo
+                                  u)
+                                D h *
+                              (Kurama414.bankWeight
+                                    (ExactFlickerTheorem.PrimePulseGenerator.FactorialPrimorialGeneratorSource.primorialUpTo
+                                      u)
+                                    D 1 ^
+                                  2 *
+                                ↑(Kurama407.refinedSupply G N z)) →
+                          ExactFlickerTheorem.Research.FirstWave.ShellPrime N
+Kurama414.hybrid_period : ∀ (R : Kurama407.pairRead) {W : ℕ},
+  30 ∣ W → ∀ (v : ℕ), Kurama414.fixedRailAt (4 * W) (Kurama414.hybridRail W R v)
+Kurama414.hybridPhase : (R : Kurama407.pairRead) → [DecidableRel R] → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ
+Kurama414.phase_pair_sum : ∀ (R : Kurama407.pairRead) [inst : DecidableRel R] {W z L H D : ℕ},
+  0 &lt; W →
+    30 ∣ W →
+      ∀ (w : ℕ → ℤ),
+        Kurama414.hybridWedge W (Kurama414.primeBank W D) w R z L H =
+          ∑ q ∈ Kurama411.wedgePairs z,
+            ∑ d ∈ Kurama414.primeBank W D,
+              ∑ e ∈ Kurama414.primeBank W D, w d * w e * ↑(Kurama414.hybridPhase R W (q.1 * q.2) (d.lcm e) z L H)
+Kurama414.railMass : ℕ → (R : Kurama407.pairRead) → [DecidableRel R] → ℕ → ℕ → ℕ → ℤ
+Kurama414.occupiedBins : ℕ → (R : Kurama407.pairRead) → [DecidableRel R] → ℕ → ℕ → ℕ → ℤ
+Kurama414.base_pooledHits : ℕ → (R : Kurama407.pairRead) → [DecidableRel R] → ℕ → ℕ → ℕ → ℕ → ℤ
+Kurama414.base_pooledDelta : ℕ → (R : Kurama407.pairRead) → [DecidableRel R] → ℕ → ℕ → ℕ → ℕ → ℕ → ℤ
+@Kurama414.base_squared_pooled : ∀ {D : Finset ℕ} {z L H : ℕ} {w : ℕ → ℤ} (W : ℕ) (R : Kurama407.pairRead)
+  [inst : DecidableRel R],
+  Kurama414.hybridWedge W D w R z L H = ∑ d ∈ D, ∑ e ∈ D, w d * w e * Kurama414.base_pooledHits W R z L H (d.lcm e)
+@Kurama414.base_signed_transpose : ∀ {D : Finset ℕ} {T z L H : ℕ} {w : ℕ → ℤ} (W : ℕ) (R : Kurama407.pairRead)
+  [inst : DecidableRel R],
+  ↑(4 * W) * ↑T * Kurama414.hybridWedge W D w R z L H - Kurama414.railMass W R z L H * Kurama413.weightGram D T w w =
+    ∑ d ∈ D, ∑ e ∈ D, w d * w e * Kurama414.base_pooledDelta W R z L H T (d.lcm e)
+@Kurama414.base_pooled_error : ∀ {D : Finset ℕ} {T z L H : ℕ} {w : ℕ → ℤ} (W : ℕ) (R : Kurama407.pairRead)
+  [inst : DecidableRel R],
+  |↑(4 * W) * ↑T * Kurama414.hybridWedge W D w R z L H - Kurama414.railMass W R z L H * Kurama413.weightGram D T w w| ≤
+    ∑ d ∈ D, ∑ e ∈ D, |w d * w e| * |Kurama414.base_pooledDelta W R z L H T (d.lcm e)|
+@Kurama414.base_pooled_upper : ∀ {D : Finset ℕ} {T z L H : ℕ} {w : ℕ → ℤ} (W : ℕ) (R : Kurama407.pairRead)
+  [inst : DecidableRel R],
+  ↑(4 * W) * ↑T * Kurama414.hybridWedge W D w R z L H ≤
+    Kurama414.railMass W R z L H * Kurama413.weightGram D T w w +
+      ∑ d ∈ D, ∑ e ∈ D, max 0 (w d * w e * Kurama414.base_pooledDelta W R z L H T (d.lcm e))
+@Kurama414.base_pooled_positive_le_abs : ∀ {D : Finset ℕ} {T z L H : ℕ} {w : ℕ → ℤ} (W : ℕ) (R : Kurama407.pairRead)
+  [inst : DecidableRel R],
+  ∑ d ∈ D, ∑ e ∈ D, max 0 (w d * w e * Kurama414.base_pooledDelta W R z L H T (d.lcm e)) ≤
+    ∑ d ∈ D, ∑ e ∈ D, |w d * w e| * |Kurama414.base_pooledDelta W R z L H T (d.lcm e)|
+Kurama414.primorialBill : (R : Kurama407.pairRead) → [DecidableRel R] → ℕ → ℕ → ℕ → ℕ → ℤ
+Kurama414.normalizedSupply : (G : ℕ → Prop) → [DecidablePred G] → ℕ → ℕ → ℕ → ℕ → ℤ
+@Kurama414.hybrid_anchored_stopping : ∀ {R : Kurama407.pairRead} [inst : DecidableRel R] {G : ℕ → Prop}
+  [inst_1 : DecidablePred G] {arm : ℕ → Prop} {c N z u D : ℕ},
+  Kurama407.protects G R →
+    Kurama411.zeroRead R arm c →
+      Kurama412.armPeriodic R →
+        (∀ (d v : ℕ), Kurama412.keep0 R z d v → Kurama412.keep0 R z v d) →
+          5 ≤ u →
+            u ≤ D →
+              D ≤ z.sqrt →
+                N.sqrt ≤ z →
+                  z ≤ N →
+                    Kurama407.headValid N z →
+                      2 *
+                            Kurama414.primorialBill R
+                              (ExactFlickerTheorem.PrimePulseGenerator.FactorialPrimorialGeneratorSource.primorialUpTo
+                                u)
+                              D N z &lt;
+                          Kurama414.normalizedSupply G
+                            (ExactFlickerTheorem.PrimePulseGenerator.FactorialPrimorialGeneratorSource.primorialUpTo u)
+                            D N z →
+                        ExactFlickerTheorem.Research.FirstWave.ShellPrime N
+Kurama414.depthBill : (R : Kurama407.pairRead) → [DecidableRel R] → ℕ → ℕ → ℕ → ℕ → ℤ → ℤ → ℤ
+@Kurama414.depth_majorizes : ∀ {R : Kurama407.pairRead} [inst : DecidableRel R] {N z D : ℕ} {a b : ℤ} {W : ℕ},
+  ↑W.totient * a *
+        Kurama413.weightGram (Kurama414.primeBank W D) (Kurama414.bankDen W D) (Kurama414.bankWeight W D)
+          (Kurama414.bankWeight W D) ≤
+      b * ↑W * ↑(Kurama414.bankDen W D) * Kurama414.bankWeight W D 1 ^ 2 →
+    ↑W.totient * a * Kurama414.primorialBill R W D N z ≤ Kurama414.depthBill R W D N z a b
+Kurama414.hybridBill : ℕ → Finset ℕ → (ℕ → ℤ) → (R : Kurama407.pairRead) → [DecidableRel R] → ℕ → ℕ → ℤ
+@Kurama414.hybrid_budget : ∀ {R : Kurama407.pairRead} [inst : DecidableRel R] {W N z : ℕ} {D : Finset ℕ} {wt : ℕ → ℤ},
+  Kurama414.coversHead W z.sqrt →
+    Kurama412.armPeriodic R →
+      5 ≤ z.sqrt →
+        (∀ (d u : ℕ), Kurama412.keep0 R z d u → Kurama412.keep0 R z u d) →
+          Kurama413.shortSupport D z.sqrt →
+            N * N + 2 * N &lt; (z + 1) ^ 3 →
+              wt 1 ^ 2 * ↑(Kurama411.shadowPairs R N z).card ≤ Kurama414.hybridBill W D wt R N z
+@Kurama414.hybrid_stopping : ∀ {R : Kurama407.pairRead} [inst : DecidableRel R] {G : ℕ → Prop}
+  [inst_1 : DecidablePred G] {arm : ℕ → Prop} {W c N z : ℕ} {D : Finset ℕ} {wt : ℕ → ℤ},
+  Kurama414.coversHead W z.sqrt →
+    Kurama407.protects G R →
+      Kurama411.zeroRead R arm c →
+        Kurama412.armPeriodic R →
+          Kurama413.shortSupport D z.sqrt →
+            0 &lt; wt 1 →
+              (∀ (d u : ℕ), Kurama412.keep0 R z d u → Kurama412.keep0 R z u d) →
+                5 ≤ z.sqrt →
+                  N.sqrt ≤ z →
+                    z ≤ N →
+                      Kurama407.headValid N z →
+                        2 * Kurama414.hybridBill W D wt R N z &lt; wt 1 ^ 2 * ↑(Kurama407.refinedSupply G N z) →
+                          ExactFlickerTheorem.Research.FirstWave.ShellPrime N
+Kurama414.hybridRail : ℕ → Kurama407.pairRead → ℕ → ℕ → Prop
+@Kurama414.prefix_clear : ∀ {u s x : ℕ},
+  u ≤ s →
+    ExactFlickerTheorem.Research.CubicRSCTrapezoidGrammar.isZRough s x →
+      x.Coprime (ExactFlickerTheorem.PrimePulseGenerator.FactorialPrimorialGeneratorSource.primorialUpTo u)
+Kurama414.coversHead : ℕ → ℕ → Prop
+Kurama414.hybridWedge : ℕ → Finset ℕ → (ℕ → ℤ) → (R : Kurama407.pairRead) → [DecidableRel R] → ℕ → ℕ → ℕ → ℤ
+@Kurama414.hybrid_screen : ∀ {R : Kurama407.pairRead} [inst : DecidableRel R] {z L H v W : ℕ} {D : Finset ℕ}
+  {wt : ℕ → ℤ} {b : ℤ},
+  Kurama414.coversHead W z.sqrt →
+    Kurama412.armPeriodic R →
+      5 ≤ z.sqrt →
+        Kurama413.shortSupport D z.sqrt →
+          wt 1 = b →
+            b ^ 2 * ↑(Kurama413.wedgeScreen R z L H v).card ≤
+              Kurama413.pairClock D wt (max z (L / v)) (H / v) (Kurama414.hybridRail W R v)
+@Kurama414.hybrid_block : ∀ {R : Kurama407.pairRead} [inst : DecidableRel R] {z n k W : ℕ} {D : Finset ℕ} {wt : ℕ → ℤ}
+  {b : ℤ},
+  Kurama414.coversHead W z.sqrt →
+    Kurama412.armPeriodic R →
+      5 ≤ z.sqrt →
+        (∀ (d u : ℕ), Kurama412.keep0 R z d u → Kurama412.keep0 R z u d) →
+          Kurama413.shortSupport D z.sqrt →
+            wt 1 = b →
+              b ^ 2 *
+                  ↑(∑ i ∈ Finset.Ico n (n + k + 1),
+                      ((Kurama411.lowerWedgeMask i z (Kurama412.keep0 R z)).card +
+                        Kurama411.upperWedgeBill i z (Kurama412.keep0 R z))) ≤
+                Kurama414.hybridWedge W D wt R z (n * n) (Kurama412.shellTop (n + k))
+@Kurama414.hybrid_shell : ∀ {R : Kurama407.pairRead} [inst : DecidableRel R] {z n W : ℕ} {D : Finset ℕ} {wt : ℕ → ℤ}
+  {b : ℤ},
+  Kurama414.coversHead W z.sqrt →
+    Kurama412.armPeriodic R →
+      5 ≤ z.sqrt →
+        (∀ (d u : ℕ), Kurama412.keep0 R z d u → Kurama412.keep0 R z u d) →
+          Kurama413.shortSupport D z.sqrt →
+            wt 1 = b →
+              b ^ 2 *
+                  ↑((Kurama411.lowerWedgeMask n z (Kurama412.keep0 R z)).card +
+                      Kurama411.upperWedgeBill n z (Kurama412.keep0 R z)) ≤
+                Kurama414.hybridWedge W D wt R z (n * n) (Kurama412.shellTop n)
+Kurama414.primeBank : ℕ → ℕ → Finset ℕ
+Kurama414.bank_closed : ∀ (W D : ℕ), Kurama413.closedBank (Kurama414.primeBank W D)
+@Kurama414.bank_one : ∀ {D : ℕ} (W : ℕ), 1 ≤ D → 1 ∈ Kurama414.primeBank W D
+@Kurama414.bank_pos : ∀ {W D d : ℕ}, d ∈ Kurama414.primeBank W D → 0 &lt; d
+@Kurama414.bank_mass : ∀ {W R D h : ℕ},
+  0 &lt; W →
+    W * 2 ^ h ≤ D →
+      (∀ d ∈ Kurama414.primeBank W D, d.totient ∣ R) →
+        h * R * W.totient ≤ 4 * W * Kurama413.bankMass (Kurama414.primeBank W D) R
+@Kurama414.bank_decay : ∀ {W R T D h : ℕ} {w : ℕ → ℤ},
+  0 &lt; W →
+    W * 2 ^ h ≤ D →
+      Kurama413.normalClock (Kurama414.primeBank W D) R w →
+        (∀ d ∈ Kurama414.primeBank W D, d.totient ∣ R) →
+          (∀ d ∈ Kurama414.primeBank W D, ∀ e ∈ Kurama414.primeBank W D, d.lcm e ∣ T) →
+            ↑W.totient * ↑h * Kurama413.weightGram (Kurama414.primeBank W D) T w w ≤ 4 * ↑W * ↑T * w 1 ^ 2
+Kurama414.fixedRailAt : ℕ → (ℕ → Prop) → Prop
+Kurama414.railBinsAt : ℕ → (A : ℕ → Prop) → [DecidablePred A] → ℕ
+Kurama414.shortListAt : ℕ → (A : ℕ → Prop) → [DecidablePred A] → ℕ → List ℕ
+@Kurama414.short_memAt : ∀ {A : ℕ → Prop} [inst : DecidablePred A] {m k x : ℕ},
+  x ∈ Kurama414.shortListAt m A k ↔ x &lt; m * k ∧ A x ∧ k ∣ x
+@Kurama414.short_endpointAt : ∀ {A : ℕ → Prop} [inst : DecidablePred A] {m k l h : ℕ},
+  0 &lt; m →
+    Kurama414.fixedRailAt m A →
+      0 &lt; k →
+        Kurama412.phaseBill l h (m * k) (Kurama414.shortListAt m A k) = {x ∈ Kurama413.goodWindow l h A | k ∣ x}.card
+@Kurama414.rail_permAt : ∀ {m k : ℕ},
+  0 &lt; m → k.Coprime m → Finset.image (fun i =&gt; i * k % m) (Finset.range m) = Finset.range m
+@Kurama414.short_sizeAt : ∀ {A : ℕ → Prop} [inst : DecidablePred A] {m k : ℕ},
+  0 &lt; m →
+    Kurama414.fixedRailAt m A → 0 &lt; k → k.Coprime m → (Kurama414.shortListAt m A k).length = Kurama414.railBinsAt m A
+@Kurama414.short_errorAt : ∀ {A : ℕ → Prop} [inst : DecidablePred A] {m k l h : ℕ},
+  0 &lt; m →
+    Kurama414.fixedRailAt m A →
+      0 &lt; k →
+        k.Coprime m →
+          |↑m * ↑k * ↑{x ∈ Kurama413.goodWindow l h A | k ∣ x}.card - ↑(Kurama414.railBinsAt m A) * ↑(h - l)| ≤
+            ↑m * ↑k * ↑(Kurama414.railBinsAt m A)
+Kurama414.pairIndex : ℕ × ℕ → ℕ
+Kurama414.periodKeys : Finset ℕ → Finset ℕ
+Kurama414.commonWeight : Finset ℕ → (ℕ → ℤ) → ℕ → ℤ
+Kurama414.count_periods : ∀ (A : Finset ℕ), (Kurama414.periodKeys A).card ≤ A.card ^ 2
+Kurama414.period_fiber : ∀ (A : Finset ℕ) (w f : ℕ → ℤ) (k : ℕ),
+  Kurama414.commonWeight A w k * f k =
+    ∑ q ∈ A ×ˢ A with Kurama414.pairIndex q = k, w q.1 * w q.2 * f (Kurama414.pairIndex q)
+Kurama414.common_regroup : ∀ (A : Finset ℕ) (w f : ℕ → ℤ),
+  ∑ k ∈ Kurama414.periodKeys A, Kurama414.commonWeight A w k * f k = ∑ d ∈ A, ∑ e ∈ A, w d * w e * f (d.lcm e)
+Kurama414.regroup_abs : ∀ (A : Finset ℕ) (w f : ℕ → ℤ),
+  ∑ k ∈ Kurama414.periodKeys A, |Kurama414.commonWeight A w k * f k| ≤ ∑ d ∈ A, ∑ e ∈ A, |w d * w e| * |f (d.lcm e)|
+Kurama414.regroup_positive : ∀ (A : Finset ℕ) (w f : ℕ → ℤ),
+  ∑ k ∈ Kurama414.periodKeys A, max 0 (Kurama414.commonWeight A w k * f k) ≤
+    ∑ d ∈ A, ∑ e ∈ A, max 0 (w d * w e * f (d.lcm e))
+@Kurama414.rail_cancellation : ∀ {w h T : ℕ} {G b : ℤ} {A : ℕ → Prop} [inst : DecidablePred A],
+  5 ≤ w →
+    Kurama413.fixedRail A →
+      (∀ (x : ℕ), A x → x.Coprime 30) →
+        ↑(ExactFlickerTheorem.PrimePulseGenerator.FactorialPrimorialGeneratorSource.primorialUpTo w).totient * ↑h * G ≤
+            4 * ↑(ExactFlickerTheorem.PrimePulseGenerator.FactorialPrimorialGeneratorSource.primorialUpTo w) * ↑T *
+              b ^ 2 →
+          8 * ↑h *
+                ↑(Kurama414.railBinsAt
+                    (4 * ExactFlickerTheorem.PrimePulseGenerator.FactorialPrimorialGeneratorSource.primorialUpTo w)
+                    fun x =&gt;
+                    A x ∧
+                      x.Coprime
+                        (ExactFlickerTheorem.PrimePulseGenerator.FactorialPrimorialGeneratorSource.primorialUpTo w)) *
+              G ≤
+            4 * ↑(ExactFlickerTheorem.PrimePulseGenerator.FactorialPrimorialGeneratorSource.primorialUpTo w) * ↑T *
+                b ^ 2 *
+              ↑(Kurama413.railBins A)
+@Kurama414.branch_bins : ∀ {m b : ℕ} {A : ℕ → Prop} [inst : DecidablePred A],
+  0 &lt; m →
+    0 &lt; b →
+      m.Coprime b →
+        Kurama414.fixedRailAt m A →
+          (Kurama414.railBinsAt (m * b) fun x =&gt; A x ∧ x.Coprime b) = Kurama414.railBinsAt m A * b.totient
+@Kurama414.rail_extra : ∀ {w : ℕ} {A : ℕ → Prop} [inst : DecidablePred A],
+  5 ≤ w →
+    Kurama413.fixedRail A →
+      (∀ (x : ℕ), A x → x.Coprime 30) →
+        (Kurama414.railBinsAt
+            (4 * ExactFlickerTheorem.PrimePulseGenerator.FactorialPrimorialGeneratorSource.primorialUpTo w) fun x =&gt;
+            A x ∧
+              x.Coprime (ExactFlickerTheorem.PrimePulseGenerator.FactorialPrimorialGeneratorSource.primorialUpTo w)) =
+          Kurama413.railBins A * (Kurama414.extraBase w).totient
+@Kurama414.rail_lift : ∀ {w : ℕ} {A : ℕ → Prop} [inst : DecidablePred A],
+  5 ≤ w →
+    Kurama413.fixedRail A →
+      (∀ (x : ℕ), A x → x.Coprime 30) →
+        (8 *
+            Kurama414.railBinsAt
+              (4 * ExactFlickerTheorem.PrimePulseGenerator.FactorialPrimorialGeneratorSource.primorialUpTo w) fun x =&gt;
+              A x ∧
+                x.Coprime (ExactFlickerTheorem.PrimePulseGenerator.FactorialPrimorialGeneratorSource.primorialUpTo w)) =
+          (ExactFlickerTheorem.PrimePulseGenerator.FactorialPrimorialGeneratorSource.primorialUpTo w).totient *
+            Kurama413.railBins A
+@Kurama414.square_cover : ∀ {W S D : ℕ} {A : Finset ℕ},
+  (∀ n ∈ Finset.Icc 1 D, n.Coprime W → Squarefree n → n ∈ A) →
+    ∑ n ∈ Finset.Icc 1 D with n.Coprime W, S / n ≤ ∑ a ∈ A, ∑ b ∈ Finset.Icc 1 D, S / (a * b ^ 2)
+@Kurama414.bank_dyadic : ∀ {A : Finset ℕ} {W R h D : ℕ},
+  0 &lt; W →
+    W * 2 ^ h ≤ D →
+      (∀ n ∈ Finset.Icc 1 D, n.Coprime W → Squarefree n → n ∈ A) →
+        (∀ n ∈ A, 0 &lt; n) →
+          (∀ d ∈ A, d.totient ∣ R) →
+            ∀ {C : Finset ℕ},
+              C ⊆ Finset.range W → (∀ a ∈ C, a.Coprime W) → h * R * C.card ≤ 4 * W * Kurama413.bankMass A R
+@Kurama414.bank_totient : ∀ {A : Finset ℕ} {W R h D : ℕ},
+  0 &lt; W →
+    W * 2 ^ h ≤ D →
+      (∀ n ∈ Finset.Icc 1 D, n.Coprime W → Squarefree n → n ∈ A) →
+        (∀ n ∈ A, 0 &lt; n) → (∀ d ∈ A, d.totient ∣ R) → h * R * W.totient ≤ 4 * W * Kurama413.bankMass A R
+@Kurama414.rail_edge : ∀ {W a i k : ℕ}, a &lt; W → i &lt; k → W * i + a ≤ W * k
+@Kurama414.unit_rung : ∀ {W S D t a : ℕ},
+  a &lt; W →
+    (∀ n ∈ Finset.Icc 1 D, n ∣ S) → 0 &lt; t → W * (2 * t) ≤ D → S ≤ W * 2 * ∑ i ∈ Finset.Ico t (2 * t), S / (W * i + a)
+@Kurama414.unit_ladder : ∀ {W S D h a : ℕ},
+  a &lt; W → (∀ n ∈ Finset.Icc 1 D, n ∣ S) → W * 2 ^ h ≤ D → h * S ≤ W * 2 * ∑ i ∈ Finset.Ico 1 (2 ^ h), S / (W * i + a)
+@Kurama414.unit_rungs : ∀ {W S D h : ℕ},
+  0 &lt; W →
+    (∀ n ∈ Finset.Icc 1 D, n ∣ S) →
+      W * 2 ^ h ≤ D →
+        ∀ {C : Finset ℕ},
+          C ⊆ Finset.range W →
+            (∀ a ∈ C, a.Coprime W) → h * S * C.card ≤ W * 2 * ∑ n ∈ Finset.Icc 1 D with n.Coprime W, S / n
+</code></pre>
+<nav><a href="../index.html">All reports</a><a href="../archive/Astra_Kurama9thTail_SymbolicPrimorialHybridSquaredClock_v414/SIGNATURES.md">Markdown</a><a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_SymbolicPrimorialHybridSquaredClock_v414/SIGNATURES.md">Original in research</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

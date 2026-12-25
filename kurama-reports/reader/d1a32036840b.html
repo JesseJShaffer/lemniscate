@@ -1,0 +1,531 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kurama v424 declarations · Kurama</title><link rel="stylesheet" href="../reader/style.css">
+</head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <a href="../../kurama-reports.html" style="font-size:13px;opacity:.85">← Portal</a> <a href="../../phoenix.html" style="font-size:13px;opacity:.85">Phoenix</a>
+<a href="../README.md">Shelf notes ↗</a></div></header><main><article><small>archive/Astra_Kurama9thTail_DyadicHenselRowSplitRail11AndMultiLanternCover_v424/SIGNATURES.md</small><nav><a href="../index.html">All reports</a><a href="../archive/Astra_Kurama9thTail_DyadicHenselRowSplitRail11AndMultiLanternCover_v424/SIGNATURES.md">Markdown</a><a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_DyadicHenselRowSplitRail11AndMultiLanternCover_v424/SIGNATURES.md">Original in research</a></nav><h1 id="kurama-v424-declarations" data-line="1">Kurama v424 declarations</h1>
+<p data-line="3">Lean 4.36.0 signatures in source order within each module.</p>
+<pre><code data-line="5" class="language-lean">@Kurama424.split_cancel : ∀ {L : Finset ℕ} {a b : ℕ},
+  Kurama424.splitDigit L a → Kurama424.splitDigit L (a * b) → Kurama424.splitDigit L b
+@Kurama424.bounded_digits : ∀ {L : Finset ℕ} {u R : ℕ},
+  Kurama424.splitDigit L u →
+    u.sqrt ≤ R →
+      ((∀ p ∈ u.primeFactors, p ≤ R → Kurama424.splitDigit L p) ↔ ∀ p ∈ u.primeFactors, Kurama424.splitDigit L p)
+Kurama424.ownerCap : ℕ → ℕ → ℕ
+@Kurama424.pair_cap : ∀ {L : Finset ℕ} {N h : ℕ} {c : ℕ × ℕ},
+  c ∈ Kurama424.restrictedPairs L N h → 1 &lt; c.2 ∧ c.2.sqrt ≤ Kurama424.ownerCap N h
+Kurama424.digitPairs : Finset ℕ → ℕ → ℕ → Finset (ℕ × ℕ)
+@Kurama424.mem_digit_pairs : ∀ {L : Finset ℕ} {N h : ℕ} {c : ℕ × ℕ},
+  c ∈ Kurama424.digitPairs L N h ↔
+    c ∈ Kurama424.restrictedPairs L N h ∧ ∀ p ∈ c.2.primeFactors, Kurama424.splitDigit L p
+@Kurama424.conic_digit_subset : ∀ {L : Finset ℕ} {N h : ℕ},
+  Kurama423.threeL ⊆ L → L ⊆ Kurama423.fourL → Kurama424.conicPairs L N h ⊆ Kurama424.digitPairs L N h
+Kurama424.splitDigit : Finset ℕ → ℕ → Prop
+Kurama424.splitDigitDec : (L : Finset ℕ) → (p : ℕ) → Decidable (Kurama424.splitDigit L p)
+@Kurama424.digit_large : ∀ {p : ℕ}, Nat.Prime p → p % 24 = 1 → 24 ≤ p
+@Kurama424.digit_unit : ∀ {L : Finset ℕ} {x d : ℕ},
+  1 &lt; x → (∀ p ∈ x.primeFactors, Kurama424.splitDigit L p) → 0 &lt; d → d &lt; 24 → x.Coprime d
+@Kurama424.cover_chart : ∀ {L : Finset ℕ} {k : ℕ}, L ⊆ Kurama423.fourL → k ∈ L → k ∈ {1, 2, 3, 7}
+@Kurama424.active_divisor : ∀ {L : Finset ℕ} {x d : ℕ},
+  L ⊆ Kurama423.fourL → Kurama423.active L x → 1 &lt; d → d ∣ x → Kurama423.active L d
+Kurama424.norm_square_eight : ∀ (a : ℕ), a ^ 2 % 8 = 0 ∨ a ^ 2 % 8 = 1 ∨ a ^ 2 % 8 = 4
+@Kurama424.norm_mod24 : ∀ {L : Finset ℕ} {x : ℕ}, Kurama423.threeL ⊆ L → Kurama423.active L x → x % 24 = 1
+@Kurama424.active_digits : ∀ {L : Finset ℕ} {x : ℕ},
+  Kurama423.threeL ⊆ L → L ⊆ Kurama423.fourL → Kurama423.active L x → ∀ p ∈ x.primeFactors, Kurama424.splitDigit L p
+@Kurama424.active_iff_slopes : ∀ {L : Finset ℕ} {x : ℕ},
+  Kurama423.threeL ⊆ L →
+    L ⊆ Kurama423.fourL →
+      1 &lt; x → (Kurama423.active L x ↔ ∀ p ∈ x.primeFactors, Kurama424.splitDigit L p ∧ ∀ k ∈ L, ∃ t, ↑p ∣ t ^ 2 + ↑k)
+@Kurama424.primitive_cofactor_iff : ∀ {L : Finset ℕ} {x : ℕ},
+  Kurama423.threeL ⊆ L →
+    L ⊆ Kurama423.fourL →
+      1 &lt; x →
+        ((∀ k ∈ L, (Kurama423.normCells k x).Nonempty) ↔
+          ∀ p ∈ x.primeFactors, Kurama424.splitDigit L p ∧ ∀ k ∈ L, ∃ t, ↑p ∣ t ^ 2 + ↑k)
+Kurama424.ownerSites : Finset ℕ → ℕ → ℕ → Finset ℕ
+Kurama424.owner_image : ∀ (L : Finset ℕ) (N h : ℕ),
+  Kurama424.ownerSites L N h = Finset.image (fun a =&gt; a.1 * a.2) (Kurama424.conicPairs L N h)
+@Kurama424.split_cover : ∀ {N h : ℕ} {L A : Finset ℕ},
+  Kurama423.threeL ⊆ L →
+    L ⊆ Kurama423.fourL → A ⊆ Kurama424.coverSupply L N h → {x ∈ A | ¬Nat.Prime x} ⊆ Kurama424.ownerSites L N h
+@Kurama424.split_cover_floor : ∀ {N h : ℕ} {L A : Finset ℕ},
+  Kurama423.threeL ⊆ L →
+    L ⊆ Kurama423.fourL →
+      A ⊆ Kurama424.coverSupply L N h → A.card ≤ (Finset.filter Nat.Prime A).card + (Kurama424.ownerSites L N h).card
+Kurama424.split_cover_cost : ∀ (L : Finset ℕ) (N h : ℕ),
+  (Kurama424.ownerSites L N h).card ≤ (Kurama424.conicPairs L N h).card ∧
+    (Kurama424.conicPairs L N h).card ≤ (Kurama424.restrictedPairs L N h).card
+@Kurama424.pooled_floor : ∀ {N h reserve : ℕ} {L A : Finset ℕ},
+  Kurama423.threeL ⊆ L →
+    L ⊆ Kurama423.fourL →
+      (A \ Kurama424.coverSupply L N h).card ≤ reserve →
+        A.card ≤
+          (Finset.filter Nat.Prime (ExactFlickerTheorem.Research.CubicRSCTrapezoidGrammar.shellSet N)).card +
+              (Kurama424.ownerSites L N h).card +
+            reserve
+@Kurama424.pooled_gate : ∀ {N h reserve : ℕ} {L A : Finset ℕ},
+  Kurama423.threeL ⊆ L →
+    L ⊆ Kurama423.fourL →
+      (A \ Kurama424.coverSupply L N h).card ≤ reserve →
+        (Kurama424.ownerSites L N h).card + reserve &lt; A.card → ExactFlickerTheorem.Research.FirstWave.ShellPrime N
+@Kurama424.conic_gate : ∀ {N h reserve : ℕ} {L A : Finset ℕ},
+  Kurama423.threeL ⊆ L →
+    L ⊆ Kurama423.fourL →
+      (A \ Kurama424.coverSupply L N h).card ≤ reserve →
+        (Kurama424.conicPairs L N h).card + reserve &lt; A.card → ExactFlickerTheorem.Research.FirstWave.ShellPrime N
+@Kurama424.restricted_gate : ∀ {N h reserve : ℕ} {L A : Finset ℕ},
+  Kurama423.threeL ⊆ L →
+    L ⊆ Kurama423.fourL →
+      (A \ Kurama424.coverSupply L N h).card ≤ reserve →
+        (Kurama424.restrictedPairs L N h).card + reserve &lt; A.card → ExactFlickerTheorem.Research.FirstWave.ShellPrime N
+@Kurama424.zero_reserve_cover : ∀ {N h : ℕ} {L : Finset ℕ},
+  Kurama423.threeL ⊆ L →
+    L ⊆ Kurama423.fourL →
+      (Kurama424.conicPairs L N h).card &lt; (Kurama424.coverSupply L N h).card →
+        ExactFlickerTheorem.Research.FirstWave.ShellPrime N
+@Kurama424.digit_address_iff : ∀ {L : Finset ℕ} {N h : ℕ} {c : ℕ × ℕ},
+  c ∈ Kurama424.restrictedPairs L N h →
+    (c ∈ Kurama424.digitPairs L N h ↔
+      ∀ p ∈ (c.1 * c.2).primeFactors, p ≤ Kurama424.ownerCap N h → Kurama424.splitDigit L p)
+@Kurama424.digit_image_bound : ∀ {L : Finset ℕ} {N h : ℕ},
+  Kurama423.threeL ⊆ L →
+    L ⊆ Kurama423.fourL →
+      (Kurama424.ownerSites L N h).card ≤ (Finset.image (fun a =&gt; a.1 * a.2) (Kurama424.digitPairs L N h)).card ∧
+        (Finset.image (fun a =&gt; a.1 * a.2) (Kurama424.digitPairs L N h)).card ≤ (Kurama424.digitPairs L N h).card ∧
+          (Kurama424.digitPairs L N h).card ≤ (Kurama424.restrictedPairs L N h).card
+@Kurama424.digit_image_gate : ∀ {L A : Finset ℕ} {N h reserve : ℕ},
+  Kurama423.threeL ⊆ L →
+    L ⊆ Kurama423.fourL →
+      (A \ Kurama424.coverSupply L N h).card ≤ reserve →
+        (Finset.image (fun a =&gt; a.1 * a.2) (Kurama424.digitPairs L N h)).card + reserve &lt; A.card →
+          ExactFlickerTheorem.Research.FirstWave.ShellPrime N
+@Kurama424.digit_gate : ∀ {L A : Finset ℕ} {N h reserve : ℕ},
+  Kurama423.threeL ⊆ L →
+    L ⊆ Kurama423.fourL →
+      (A \ Kurama424.coverSupply L N h).card ≤ reserve →
+        (Kurama424.digitPairs L N h).card + reserve &lt; A.card → ExactFlickerTheorem.Research.FirstWave.ShellPrime N
+Kurama424.coverSupply : Finset ℕ → ℕ → ℕ → Finset ℕ
+Kurama424.restrictedPairs : Finset ℕ → ℕ → ℕ → Finset (ℕ × ℕ)
+Kurama424.conicPairs : Finset ℕ → ℕ → ℕ → Finset (ℕ × ℕ)
+Kurama424.conic_pair_subset : ∀ (L : Finset ℕ) (N h : ℕ), Kurama424.conicPairs L N h ⊆ Kurama424.restrictedPairs L N h
+@Kurama424.split_quotient : ∀ {L : Finset ℕ} {x : ℕ},
+  Kurama423.threeL ⊆ L → L ⊆ Kurama423.fourL → Kurama423.active L x → Kurama424.splitDigit L x
+@Kurama424.quotient_small : ∀ {L : Finset ℕ} {u : ℕ},
+  Kurama423.threeL ⊆ L → L ⊆ Kurama423.fourL → Kurama423.active L u → u.Coprime (5 * 7 * 11 * 13)
+Kurama424.splitOwner : ℕ → ℕ × ℕ
+Kurama424.split_owner_site : ∀ (x : ℕ), (Kurama424.splitOwner x).1 * (Kurama424.splitOwner x).2 = x
+@Kurama424.split_owner_mem : ∀ {L : Finset ℕ} {N h x : ℕ},
+  Kurama423.threeL ⊆ L →
+    L ⊆ Kurama423.fourL →
+      x ∈ Kurama424.coverSupply L N h → ¬Nat.Prime x → Kurama424.splitOwner x ∈ Kurama424.conicPairs L N h
+@Kurama424.digit_reciprocity : ∀ {p q : ℕ} [inst : Fact (Nat.Prime p)] [inst_1 : Fact (Nat.Prime q)],
+  p % 24 = 1 → q ≠ 2 → q &lt; 24 → legendreSym p ↑q = legendreSym q ↑(p % q)
+@Kurama424.split_symbol : ∀ {L : Finset ℕ} {p k : ℕ} [inst : Fact (Nat.Prime p)],
+  L ⊆ Kurama423.fourL → Kurama424.splitDigit L p → k ∈ L → legendreSym p (-↑k) = 1
+@Kurama424.digit_slope : ∀ {L : Finset ℕ} {p k : ℕ},
+  L ⊆ Kurama423.fourL → Nat.Prime p → Kurama424.splitDigit L p → k ∈ L → ∃ t, ↑p ∣ t ^ 2 + ↑k
+@Kurama424.active_iff_digits : ∀ {L : Finset ℕ} {x : ℕ},
+  Kurama423.threeL ⊆ L →
+    L ⊆ Kurama423.fourL → 1 &lt; x → (Kurama423.active L x ↔ ∀ p ∈ x.primeFactors, Kurama424.splitDigit L p)
+@Kurama424.conic_digit_eq : ∀ {L : Finset ℕ} {N h : ℕ},
+  Kurama423.threeL ⊆ L → L ⊆ Kurama423.fourL → Kurama424.conicPairs L N h = Kurama424.digitPairs L N h
+Kurama424.dyad : ℕ → ℕ
+Kurama424.dyad_pos : ∀ (m : ℕ), 0 &lt; Kurama424.dyad m
+Kurama424.dyad_next : ∀ (m : ℕ), Kurama424.dyad (m + 1) = 2 * Kurama424.dyad m
+Kurama424.dyad_eight : ∀ (m : ℕ), 8 ∣ Kurama424.dyad m
+Kurama424.dyad_twelve : ∀ (m : ℕ), 12 ∣ Kurama424.dyad m
+Kurama424.dyad_coprime : ∀ (x m : ℕ), x.Coprime (Kurama424.dyad m) ↔ x.Coprime 6
+Kurama424.dyad_factorial : ∀ (m : ℕ), Kurama424.dyad m ∣ (2 * m + 6).factorial
+Kurama424.dyad_period : ∀ (m u t : ℕ), (u + t * Kurama424.dyad m) ^ 2 ≡ u ^ 2 [MOD Kurama424.dyad (m + 1)]
+Kurama424.dyad_half : ∀ (m u : ℕ),
+  (u + Kurama424.dyad m / 2) ^ 2 ≡ u ^ 2 + u * Kurama424.dyad m [MOD Kurama424.dyad (m + 1)]
+@Kurama424.two_siblings : ∀ {S : Finset ℕ} {f : ℕ → ℕ} {W i : ℕ},
+  0 &lt; W →
+    i &lt; W →
+      Kurama423.oddChildren S f W (2 * W) i =
+        Kurama423.residueBit S f (2 * W) i + Kurama423.residueBit S f (2 * W) (i + W)
+@Kurama424.two_odd_iff : ∀ {S : Finset ℕ} {f : ℕ → ℕ} {W i : ℕ},
+  0 &lt; W →
+    i &lt; W →
+      (2 ≤ Kurama423.oddChildren S f W (2 * W) i ↔
+        Kurama423.residueBit S f W i = 0 ∧ Kurama423.residueBit S f (2 * W) i = 1)
+@Kurama424.gain_count : ∀ {S : Finset ℕ} {f : ℕ → ℕ} {W : ℕ},
+  0 &lt; W →
+    Kurama423.bitMass S f W +
+        2 * {i ∈ Finset.range W | Kurama423.residueBit S f W i = 0 ∧ Kurama423.residueBit S f (2 * W) i = 1}.card =
+      Kurama423.bitMass S f (2 * W)
+Kurama424.dyad_gain : ∀ (N m : ℕ),
+  Kurama423.zResidueFold N (Kurama424.dyad m) +
+      2 *
+        {i ∈ Finset.range (Kurama424.dyad m) |
+            Kurama423.residueBit (ExactFlickerTheorem.Research.LegendreAllNWaveExpirationAssault.railRows N)
+                  (Kurama423.zCell N) (Kurama424.dyad m) i =
+                0 ∧
+              Kurama423.residueBit (ExactFlickerTheorem.Research.LegendreAllNWaveExpirationAssault.railRows N)
+                  (Kurama423.zCell N) (Kurama424.dyad (m + 1)) i =
+                1}.card =
+    Kurama423.zResidueFold N (Kurama424.dyad (m + 1))
+Kurama424.dyad_embedding : ∀ (N m : ℕ),
+  Kurama423.zResidueFold N (Kurama424.dyad m) ≤ Kurama423.zResidueFold N (2 * m + 6).factorial
+@Kurama424.dyad_unit : ∀ {N x : ℕ} (m : ℕ),
+  x ∈ ExactFlickerTheorem.Research.LegendreAllNWaveExpirationAssault.railRows N → x.Coprime (Kurama424.dyad m)
+Kurama424.dyad_scales : ∀ (N m : ℕ), Kurama423.mobScales N (Kurama424.dyad m) = Kurama423.mobScales N 24
+@Kurama424.dyad_mass : ∀ {N : ℕ},
+  2 ≤ N → ∀ (m : ℕ), Kurama424.allRowMass N (Kurama424.dyad m) = Kurama423.zResidueFold N (Kurama424.dyad m)
+@Kurama424.endpoints_gain : ∀ {N : ℕ},
+  2 ≤ N →
+    ∀ (m : ℕ),
+      Kurama424.allRowMass N (Kurama424.dyad m) &lt; Kurama424.allRowMass N (Kurama424.dyad (m + 1)) ↔
+        ∃ i ∈ Finset.range (Kurama424.dyad m),
+          Kurama423.residueBit (ExactFlickerTheorem.Research.LegendreAllNWaveExpirationAssault.railRows N)
+                (Kurama423.zCell N) (Kurama424.dyad m) i =
+              0 ∧
+            Kurama423.residueBit (ExactFlickerTheorem.Research.LegendreAllNWaveExpirationAssault.railRows N)
+                (Kurama423.zCell N) (Kurama424.dyad (m + 1)) i =
+              1
+@Kurama424.dyad_gate : ∀ {N : ℕ},
+  2 ≤ N → ∀ (m : ℕ), 0 &lt; Kurama424.allRowMass N (Kurama424.dyad m) → ExactFlickerTheorem.Research.FirstWave.ShellPrime N
+@Kurama424.endpoint_embedding : ∀ {N : ℕ},
+  2 ≤ N →
+    ∀ (m : ℕ),
+      2 * m + 6 ≤ N ^ 2 → Kurama424.allRowMass N (Kurama424.dyad m) ≤ Kurama424.allRowMass N (2 * m + 6).factorial
+@Kurama424.doubled_square : ∀ {W : ℕ}, 2 ∣ W → ∀ (u t : ℕ), (u + t * W) ^ 2 ≡ u ^ 2 [MOD 2 * W]
+@Kurama424.half_square : ∀ {W : ℕ}, 8 ∣ W → ∀ (u : ℕ), (u + W / 2) ^ 2 ≡ u ^ 2 + u * W [MOD 2 * W]
+@Kurama424.half_row : ∀ {W : ℕ},
+  8 ∣ W →
+    ∀ (d k v u : ℕ), d ^ 2 * ((u + W / 2) ^ 2 + k * v ^ 2) ≡ d ^ 2 * (u ^ 2 + k * v ^ 2) + d ^ 2 * u * W [MOD 2 * W]
+@Kurama424.even_twin : ∀ {W u : ℕ},
+  8 ∣ W → Even u → ∀ (d k v : ℕ), d ^ 2 * ((u + W / 2) ^ 2 + k * v ^ 2) ≡ d ^ 2 * (u ^ 2 + k * v ^ 2) [MOD 2 * W]
+@Kurama424.odd_twin : ∀ {W u d : ℕ},
+  8 ∣ W →
+    Odd d → Odd u → ∀ (k v : ℕ), d ^ 2 * ((u + W / 2) ^ 2 + k * v ^ 2) ≡ d ^ 2 * (u ^ 2 + k * v ^ 2) + W [MOD 2 * W]
+@Kurama424.child_choice : ∀ {W r x : ℕ}, 0 &lt; W → r &lt; W → (x % W = r ↔ x % (2 * W) = r ∨ x % (2 * W) = r + W)
+@Kurama424.opposite_child : ∀ {W r x y : ℕ},
+  0 &lt; W →
+    r &lt; W →
+      x % W = r → y ≡ x + W [MOD 2 * W] → x % (2 * W) = r ∧ y % (2 * W) = r + W ∨ x % (2 * W) = r + W ∧ y % (2 * W) = r
+Kurama424.startBit : Finset ℕ → ℕ → ℕ
+Kurama424.start_bit : ∀ (P : Finset ℕ) (u : ℕ), Kurama424.startBit P u = 1 ↔ u ∈ P
+Kurama424.twinEntry : ℕ → ℕ → ℕ → Finset ℕ → Finset ℕ → ℕ
+Kurama424.twinTotal : ℕ → ℕ → Finset ℕ → Finset ℕ → ℕ
+@Kurama424.twin_entry : ∀ {v j t : ℕ} {A B P : Finset ℕ},
+  A ⊆ P →
+    Disjoint A B →
+      (j ∈ P → t ∈ P → Kurama424.twinChoice v j t A B) →
+        Kurama424.twinEntry v j t P A % 2 = ((if j ∈ A then 1 else 0) + if t ∈ A then 1 else 0) % 2
+@Kurama424.twin_total : ∀ {W v : ℕ} {A B P : Finset ℕ},
+  2 ∣ W →
+    P ⊆ Finset.range W →
+      A ⊆ P →
+        Disjoint A B →
+          (∀ j ∈ P, j + W / 2 ∈ P → Kurama424.twinChoice v j (j + W / 2) A B) →
+            Kurama424.twinTotal W v P A % 2 = A.card % 2
+@Kurama424.twin_force : ∀ {W v : ℕ} {A B P : Finset ℕ},
+  2 ∣ W →
+    P ⊆ Finset.range W →
+      P = A ∪ B →
+        Disjoint A B →
+          (∀ j ∈ P, j + W / 2 ∈ P → Kurama424.twinChoice v j (j + W / 2) A B) →
+            P.card % 2 = 0 → (A.card % 2 + B.card % 2 = 2 ↔ Kurama424.twinTotal W v P A % 2 = 1)
+@Kurama424.positive_force : ∀ {W N d k v r : ℕ},
+  0 &lt; W →
+    8 ∣ W →
+      r &lt; W →
+        Odd r →
+          Odd k →
+            (Kurama423.rowOddStarts N W r d k v).card % 2 = 0 →
+              ((Kurama423.rowOddStarts N (2 * W) r d k v).card % 2 +
+                    (Kurama423.rowOddStarts N (2 * W) (r + W) d k v).card % 2 =
+                  2 ↔
+                Kurama424.twinTotal W v (Kurama423.rowOddStarts N W r d k v) (Kurama424.shortRow N W r d k v) % 2 = 1)
+@Kurama424.reflected_force : ∀ {W N d v r : ℕ},
+  0 &lt; W →
+    8 ∣ W →
+      r &lt; W →
+        Odd r →
+          0 &lt; v →
+            (Kurama424.pellOddStarts N W r d v).card % 2 = 0 →
+              ((Kurama424.pellOddStarts N (2 * W) r d v).card % 2 +
+                    (Kurama424.pellOddStarts N (2 * W) (r + W) d v).card % 2 =
+                  2 ↔
+                Kurama424.twinTotal W v (Kurama424.pellOddStarts N W r d v) (Kurama424.shortPell N W r d v) % 2 = 1)
+Kurama424.shortPell : ℕ → ℕ → ℕ → ℕ → ℕ → Finset ℕ
+@Kurama424.short_pell_partition : ∀ {W r : ℕ},
+  0 &lt; W →
+    r &lt; W →
+      ∀ (N d v : ℕ),
+        Kurama424.pellOddStarts N W r d v = Kurama424.shortPell N W r d v ∪ Kurama424.shortPell N W (r + W) d v ∧
+          Disjoint (Kurama424.shortPell N W r d v) (Kurama424.shortPell N W (r + W) d v)
+@Kurama424.reflected_rebase : ∀ {W u v t : ℕ},
+  t ^ 2 ≡ u ^ 2 [MOD W] → t &lt; v → u &lt; v → ∀ (d : ℕ), Kurama424.pellValue d v t ≡ Kurama424.pellValue d v u [MOD W]
+@Kurama424.short_pell_lift : ∀ {W v : ℕ},
+  0 &lt; W →
+    2 ∣ W →
+      0 &lt; v →
+        ∀ (N s d : ℕ), (Kurama424.shortPell N W s d v).card % 2 = (Kurama424.pellOddStarts N (2 * W) s d v).card % 2
+@Kurama424.pell_even_twin : ∀ {W u v : ℕ},
+  8 ∣ W →
+    Even u → u + W / 2 &lt; v → ∀ (d : ℕ), Kurama424.pellValue d v (u + W / 2) ≡ Kurama424.pellValue d v u [MOD 2 * W]
+@Kurama424.pell_odd_twin : ∀ {W u d v : ℕ},
+  8 ∣ W →
+    Odd u → Odd d → u + W / 2 &lt; v → Kurama424.pellValue d v (u + W / 2) ≡ Kurama424.pellValue d v u + W [MOD 2 * W]
+@Kurama424.short_rebase : ∀ {W L : ℕ}, 2 ∣ W → ∀ {u : ℕ}, L ≤ u → (L + (u - L) % W) ^ 2 ≡ u ^ 2 [MOD 2 * W]
+@Kurama424.long_rebase : ∀ {L : ℕ} (W : ℕ) {u : ℕ}, L ≤ u → (L + (u - L) % (2 * W)) ^ 2 ≡ u ^ 2 [MOD 2 * W]
+Kurama424.shortRow : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → Finset ℕ
+@Kurama424.short_partition : ∀ {W r : ℕ},
+  0 &lt; W →
+    r &lt; W →
+      ∀ (N d k v : ℕ),
+        Kurama423.rowOddStarts N W r d k v = Kurama424.shortRow N W r d k v ∪ Kurama424.shortRow N W (r + W) d k v ∧
+          Disjoint (Kurama424.shortRow N W r d k v) (Kurama424.shortRow N W (r + W) d k v)
+@Kurama424.short_lift : ∀ {W : ℕ},
+  0 &lt; W →
+    2 ∣ W →
+      ∀ (N s d k v : ℕ), (Kurama424.shortRow N W s d k v).card % 2 = (Kurama423.rowOddStarts N (2 * W) s d k v).card % 2
+@Kurama424.short_parity : ∀ {N W r d k v : ℕ},
+  0 &lt; W →
+    r &lt; W →
+      2 ∣ W →
+        (Kurama423.rowOddStarts N W r d k v).card % 2 = 0 →
+          ((Kurama423.rowOddStarts N (2 * W) r d k v).card % 2 = 1 ↔
+            (Kurama423.rowOddStarts N (2 * W) (r + W) d k v).card % 2 = 1)
+@Kurama424.short_gain : ∀ {N W r d k v : ℕ},
+  0 &lt; W →
+    r &lt; W →
+      2 ∣ W →
+        (Kurama423.rowOddStarts N W r d k v).card % 2 = 0 →
+          ((Kurama423.rowOddStarts N (2 * W) r d k v).card % 2 +
+                (Kurama423.rowOddStarts N (2 * W) (r + W) d k v).card % 2 =
+              2 ↔
+            (Kurama424.shortRow N W r d k v).card % 2 = 1)
+Kurama424.same_vertical_pair : 2315 ^ 2 &lt; 4 ^ 2 + 3 * 1337 ^ 2 ∧
+  32 ^ 2 + 3 * 1337 ^ 2 ≤ 2315 ^ 2 + 2 * 2315 ∧
+    (4 ^ 2 + 3 * 1337 ^ 2) % 96 = 67 ∧
+      (28 ^ 2 + 3 * 1337 ^ 2) % 96 = 67 ∧
+        (8 ^ 2 + 3 * 1337 ^ 2) % 96 = 19 ∧
+          (32 ^ 2 + 3 * 1337 ^ 2) % 96 = 19 ∧
+            67 % 48 = 19 ∧
+              Kurama423.rowEnd 48 4 33 ∧
+                Kurama423.rowEnd 48 8 33 ∧ Kurama423.rowEnd 48 28 33 ∧ Kurama423.rowEnd 48 32 33
+Kurama424.sampled : ℕ → ℕ → ℕ → ℕ → ℕ → (ℕ → ℕ) → Finset ℕ
+@Kurama424.sample_exact : ∀ {W L H : ℕ} {f : ℕ → ℕ},
+  0 &lt; W →
+    ∀ {M : ℕ},
+      (∀ u ∈ Finset.Icc L H, f (L + (u - L) % W) % M = f u % M) →
+        ∀ (s : ℕ), {u ∈ Finset.Icc L H | f u % M = s}.card % 2 = (Kurama424.sampled W M s L H f).card % 2
+@Kurama424.sample_lift : ∀ {W L H : ℕ} {f : ℕ → ℕ},
+  0 &lt; W →
+    (∀ u ∈ Finset.Icc L H, f (L + (u - L) % W) % (2 * W) = f u % (2 * W)) →
+      (∀ u ∈ Finset.Icc L H, f (L + (u - L) % (2 * W)) % (2 * W) = f u % (2 * W)) →
+        ∀ (s : ℕ), (Kurama424.sampled W (2 * W) s L H f).card % 2 = (Kurama424.sampled (2 * W) (2 * W) s L H f).card % 2
+@Kurama424.sample_partition : ∀ {W r : ℕ},
+  0 &lt; W →
+    r &lt; W →
+      ∀ (L H : ℕ) (f : ℕ → ℕ),
+        Kurama424.sampled W W r L H f =
+            Kurama424.sampled W (2 * W) r L H f ∪ Kurama424.sampled W (2 * W) (r + W) L H f ∧
+          Disjoint (Kurama424.sampled W (2 * W) r L H f) (Kurama424.sampled W (2 * W) (r + W) L H f)
+@Kurama424.sample_parity : ∀ {W r : ℕ},
+  0 &lt; W →
+    r &lt; W →
+      ∀ (L H : ℕ) (f : ℕ → ℕ),
+        (Kurama424.sampled W W r L H f).card % 2 = 0 →
+          ((Kurama424.sampled W (2 * W) r L H f).card % 2 = 1 ↔
+            (Kurama424.sampled W (2 * W) (r + W) L H f).card % 2 = 1)
+Kurama424.twinChoice : ℕ → ℕ → ℕ → Finset ℕ → Finset ℕ → Prop
+@Kurama424.twin_sample : ∀ {W v r j L H : ℕ} {f : ℕ → ℕ},
+  0 &lt; W →
+    r &lt; W →
+      j ∈ Kurama424.sampled W W r L H f →
+        j + W / 2 ∈ Kurama424.sampled W W r L H f →
+          (Even v → f (L + j + W / 2) ≡ f (L + j) + W [MOD 2 * W]) →
+            (Odd v → f (L + j + W / 2) ≡ f (L + j) [MOD 2 * W]) →
+              Kurama424.twinChoice v j (j + W / 2) (Kurama424.sampled W (2 * W) r L H f)
+                (Kurama424.sampled W (2 * W) (r + W) L H f)
+@Kurama424.odd_address : ∀ {W d r x : ℕ}, 8 ∣ W → Odd r → d ^ 2 * x % W = r → Odd d ∧ Odd x
+@Kurama424.positive_twins : ∀ {W N d k v r j : ℕ},
+  0 &lt; W →
+    8 ∣ W →
+      r &lt; W →
+        Odd r →
+          Odd k →
+            j ∈ Kurama423.rowOddStarts N W r d k v →
+              j + W / 2 ∈ Kurama423.rowOddStarts N W r d k v →
+                Kurama424.twinChoice v j (j + W / 2) (Kurama424.shortRow N W r d k v)
+                  (Kurama424.shortRow N W (r + W) d k v)
+@Kurama424.reflected_twins : ∀ {W N d v r j : ℕ},
+  0 &lt; W →
+    8 ∣ W →
+      r &lt; W →
+        Odd r →
+          0 &lt; v →
+            j ∈ Kurama424.pellOddStarts N W r d v →
+              j + W / 2 ∈ Kurama424.pellOddStarts N W r d v →
+                Kurama424.twinChoice v j (j + W / 2) (Kurama424.shortPell N W r d v)
+                  (Kurama424.shortPell N W (r + W) d v)
+Kurama424.pellBound : ℕ → ℕ → ℕ → ℕ
+Kurama424.pellLo : ℕ → ℕ → ℕ → ℕ
+Kurama424.pellHi : ℕ → ℕ → ℕ → ℕ
+@Kurama424.pell_bound : ∀ {u d : ℕ},
+  0 &lt; d → 0 &lt; u → ∀ (T v : ℕ), u ≤ Kurama424.pellBound T d v ↔ T &lt; Kurama424.pellValue d v u
+@Kurama424.pell_ends : ∀ {v d : ℕ},
+  0 &lt; d →
+    0 &lt; v →
+      ∀ (N u : ℕ),
+        u ∈ Finset.Icc (Kurama424.pellLo N d v) (Kurama424.pellHi N d v) ↔
+          u ∈ Finset.Icc 1 N ∧ u &lt; v ∧ Kurama424.pellValue d v u ∈ Finset.Ioc (N ^ 2) (N ^ 2 + 2 * N)
+@Kurama424.pell_congr : ∀ {u v W t : ℕ},
+  u &lt; v → t &lt; v → t ≡ u [MOD W] → ∀ (d : ℕ), Kurama424.pellValue d v t ≡ Kurama424.pellValue d v u [MOD W]
+Kurama424.pellStarts : ℕ → ℕ → ℕ → ℕ → ℕ → Finset ℕ
+Kurama424.pellMass : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ
+@Kurama424.pell_count : ∀ {v d W : ℕ},
+  0 &lt; W →
+    0 &lt; d →
+      0 &lt; v →
+        ∀ (N r : ℕ),
+          {u ∈ Finset.Icc 1 N | u &lt; v ∧ Kurama424.pellValue d v u ∈ Kurama423.rowBucket N W r}.card =
+            Kurama424.pellMass N W r d v
+Kurama424.pellOddStarts : ℕ → ℕ → ℕ → ℕ → ℕ → Finset ℕ
+@Kurama424.pell_endpoint : ∀ {W : ℕ},
+  0 &lt; W → ∀ (N r d v : ℕ), Kurama424.pellMass N W r d v % 2 = (Kurama424.pellOddStarts N W r d v).card % 2
+Kurama424.pellPrimeBit : ℕ → ℕ → ℕ → ℕ
+@Kurama424.pell_toggle : ∀ {W r : ℕ},
+  0 &lt; W →
+    12 ∣ W →
+      r % 12 = 11 →
+        r.Coprime W → ∀ (N : ℕ), Kurama424.pellPrimeBit N W r = Kurama423.rootFold N (Kurama423.rowBucket N W r)
+Kurama424.allRowBit : ℕ → ℕ → ℕ → ℕ
+@Kurama424.row_cases : ∀ {r : ℕ},
+  r % 12 ∈ ExactFlickerTheorem.Topologies.PrimeModularSignatures.mod12UnitRailsFinset →
+    Kurama423.rowRail r ∨ r % 12 = 11
+@Kurama424.all_row_support : ∀ {N W r : ℕ},
+  12 ∣ W →
+    r % 12 ∈ ExactFlickerTheorem.Topologies.PrimeModularSignatures.mod12UnitRailsFinset →
+      Kurama423.rowBucket N W r ⊆ ExactFlickerTheorem.Research.LegendreAllNWaveExpirationAssault.railRows N
+@Kurama424.all_row_toggle : ∀ {W r : ℕ},
+  0 &lt; W →
+    12 ∣ W →
+      r % 12 ∈ ExactFlickerTheorem.Topologies.PrimeModularSignatures.mod12UnitRailsFinset →
+        r.Coprime W → ∀ (N : ℕ), Kurama424.allRowBit N W r = Kurama423.rootFold N (Kurama423.rowBucket N W r)
+@Kurama424.all_row_exact : ∀ {N W r : ℕ},
+  2 ≤ N →
+    0 &lt; W →
+      12 ∣ W →
+        r % 12 ∈ ExactFlickerTheorem.Topologies.PrimeModularSignatures.mod12UnitRailsFinset →
+          r.Coprime W → Kurama424.allRowBit N W r = (Finset.filter Nat.Prime (Kurama423.rowBucket N W r)).card % 2
+@Kurama424.all_row_gate : ∀ {N W r : ℕ},
+  2 ≤ N →
+    0 &lt; W →
+      12 ∣ W →
+        r % 12 ∈ ExactFlickerTheorem.Topologies.PrimeModularSignatures.mod12UnitRailsFinset →
+          r.Coprime W → 0 &lt; Kurama424.allRowBit N W r → ExactFlickerTheorem.Research.FirstWave.ShellPrime N
+Kurama424.allRowMass : ℕ → ℕ → ℕ
+@Kurama424.all_row_mass : ∀ {N W : ℕ},
+  2 ≤ N →
+    0 &lt; W →
+      12 ∣ W →
+        (∀ x ∈ ExactFlickerTheorem.Research.LegendreAllNWaveExpirationAssault.railRows N, x.Coprime W) →
+          Kurama424.allRowMass N W = Kurama423.zResidueFold N W
+@Kurama424.pell_rail : ∀ {N W r : ℕ},
+  12 ∣ W →
+    r % 12 = 11 → Kurama423.rowBucket N W r ⊆ ExactFlickerTheorem.Research.LegendreAllNWaveExpirationAssault.railRows N
+Kurama424.pellEnds : ℕ → ℕ → ℕ → ℕ
+@Kurama424.pell_fold : ∀ {W r : ℕ} (N : ℕ),
+  0 &lt; W →
+    12 ∣ W →
+      r % 12 = 11 →
+        r.Coprime W →
+          (∑ x ∈ Kurama423.rowBucket N W r,
+                (ExactFlickerTheorem.Research.LegendreAllNWaveExpirationAssault.fullCells N x).card) %
+              2 =
+            Kurama424.pellEnds N W r % 2
+Kurama424.pellPoint : ℕ → ℕ → ℕ → ℕ → ℕ
+@Kurama424.pell_point : ∀ {d : ℕ},
+  0 &lt; d →
+    ∀ (N x v : ℕ), {u ∈ Finset.Icc 1 N | u &lt; v ∧ Kurama424.pellValue d v u ∈ {x}}.card = Kurama424.pellPoint N x d v
+Kurama424.pellPointTotal : ℕ → ℕ → ℕ → ℕ
+@Kurama424.pell_point_parity : ∀ {N W r x : ℕ},
+  12 ∣ W →
+    r % 12 = 11 →
+      r.Coprime W →
+        x ∈ Kurama423.rowBucket N W r →
+          (ExactFlickerTheorem.Research.LegendreAllNWaveExpirationAssault.fullCells N x).card % 2 =
+            Kurama424.pellPointTotal N W x % 2
+@Kurama424.all_row_prime_mass : ∀ {N W : ℕ},
+  2 ≤ N →
+    0 &lt; W →
+      12 ∣ W →
+        (∀ x ∈ ExactFlickerTheorem.Research.LegendreAllNWaveExpirationAssault.railRows N, Nat.Prime x → x.Coprime W) →
+          Kurama424.allRowMass N W = Kurama423.zResidueFold N W
+@Kurama424.all_row_factorial : ∀ {N k : ℕ},
+  2 ≤ N → 4 ≤ k → k ≤ N ^ 2 → Kurama424.allRowMass N k.factorial = Kurama423.zResidueFold N k.factorial
+Kurama424.pellTurn : ℕ → ℕ → ℕ × ℕ
+Kurama424.turnedCell : ℕ → ℕ → ℕ → Prop
+Kurama424.turn_scale : ∀ (a b d : ℕ),
+  Kurama424.pellTurn (d * a) (d * b) = (d * (Kurama424.pellTurn a b).1, d * (Kurama424.pellTurn a b).2)
+@Kurama424.turn_twice : ∀ {a b : ℕ},
+  2 * a &lt; 3 * b → Kurama424.pellTurn (Kurama424.pellTurn a b).1 (Kurama424.pellTurn a b).2 = (a, b)
+@Kurama424.turn_equation : ∀ {x a b : ℕ},
+  2 * a &lt; 3 * b → a ^ 2 + x = 3 * b ^ 2 → (Kurama424.pellTurn a b).1 ^ 2 + x = 3 * (Kurama424.pellTurn a b).2 ^ 2
+@Kurama424.turn_to_outer : ∀ {x a b : ℕ},
+  ExactFlickerTheorem.Research.LegendreAllNWaveExpirationAssault.inertCell x a b →
+    Kurama424.turnedCell x (Kurama424.pellTurn a b).1 (Kurama424.pellTurn a b).2
+@Kurama424.turn_to_inner : ∀ {x a b : ℕ},
+  Kurama424.turnedCell x a b →
+    ExactFlickerTheorem.Research.LegendreAllNWaveExpirationAssault.inertCell x (Kurama424.pellTurn a b).1
+      (Kurama424.pellTurn a b).2
+@Kurama424.turn_height : ∀ {x a b N : ℕ},
+  ExactFlickerTheorem.Research.LegendreAllNWaveExpirationAssault.inertCell x a b →
+    b ≤ N → (Kurama424.pellTurn a b).2 &lt; 2 * N
+Kurama424.pellPairs : ℕ → ℕ → ℕ → Finset (ℕ × ℕ)
+@Kurama424.pell_equiv : ∀ {N x d : ℕ},
+  x % 12 = 11 →
+    x ∈ ExactFlickerTheorem.Research.LegendreAllNWaveExpirationAssault.railRows N →
+      0 &lt; d → (Kurama423.mobSlice N x d).card = (Kurama424.pellPairs N d x).card
+Kurama424.pell_rows : ∀ (B : Finset ℕ) (N d : ℕ),
+  ∑ x ∈ B, (Kurama424.pellPairs N d x).card =
+    ∑ v ∈ Finset.Icc 1 N, {u ∈ Finset.Icc 1 N | u &lt; v ∧ Kurama424.pellValue d v u ∈ B}.card
+@Kurama424.pell_mobius_rows : ∀ {N W : ℕ} {B : Finset ℕ},
+  B ⊆ ExactFlickerTheorem.Research.LegendreAllNWaveExpirationAssault.railRows N →
+    (∀ x ∈ B, x.Coprime W) →
+      (∀ x ∈ B, x % 12 = 11) →
+        (∑ x ∈ B, (ExactFlickerTheorem.Research.LegendreAllNWaveExpirationAssault.fullCells N x).card) % 2 =
+          (∑ d ∈ Kurama423.mobScales N W,
+              ∑ v ∈ Finset.Icc 1 N, {u ∈ Finset.Icc 1 N | u &lt; v ∧ Kurama424.pellValue d v u ∈ B}.card) %
+            2
+@Kurama424.pell_cell : ∀ {x u v d : ℕ},
+  0 &lt; d →
+    0 &lt; u →
+      u &lt; v →
+        (ExactFlickerTheorem.Research.LegendreAllNWaveExpirationAssault.inertCell x (d * u) (d * v) ↔
+          Kurama424.pellValue d v u = x)
+@Kurama424.pell_scale : ∀ {N W x a b d : ℕ},
+  x.Coprime W →
+    x ≤ N ^ 2 + 2 * N →
+      ExactFlickerTheorem.Research.LegendreAllNWaveExpirationAssault.inertCell x a b →
+        d ∣ a.gcd b → Squarefree d → d ∈ Kurama423.mobScales N W
+@Kurama424.pell_weights : ∀ {N W x a b : ℕ},
+  x ∈ ExactFlickerTheorem.Research.LegendreAllNWaveExpirationAssault.railRows N →
+    x.Coprime W →
+      x % 12 = 11 →
+        ExactFlickerTheorem.Research.LegendreAllNWaveExpirationAssault.railCell x a b →
+          (∑ d ∈ Kurama423.mobScales N W, if d ∣ a.gcd b then 1 else 0) % 2 = if x.Coprime (2 * a * b) then 1 else 0
+@Kurama424.pell_parity : ∀ {N W x : ℕ},
+  x ∈ ExactFlickerTheorem.Research.LegendreAllNWaveExpirationAssault.railRows N →
+    x.Coprime W →
+      x % 12 = 11 →
+        (ExactFlickerTheorem.Research.LegendreAllNWaveExpirationAssault.fullCells N x).card % 2 =
+          (∑ d ∈ Kurama423.mobScales N W, (Kurama423.mobSlice N x d).card) % 2
+Kurama424.pellValue : ℕ → ℕ → ℕ → ℕ
+@Kurama424.wedge_scale : ∀ {d u v : ℕ}, 0 &lt; d → (d * v &lt; d * u ∧ d * u &lt; 2 * (d * v) ↔ v &lt; u ∧ u &lt; 2 * v)
+@Kurama424.inert_scale : ∀ {d u v : ℕ}, 0 &lt; d → (0 &lt; d * u ∧ d * u &lt; d * v ↔ 0 &lt; u ∧ u &lt; v)
+Kurama424.clipped_wedge_miss : 13 ^ 2 &lt; 191 ∧
+  191 ≤ 13 ^ 2 + 2 * 13 ∧
+    191 % 12 = 11 ∧
+      ExactFlickerTheorem.Research.LegendreAllNWaveExpirationAssault.railCell 191 1 8 ∧
+        Nat.Coprime 191 (2 * 1 * 8) ∧ ¬∃ a, ∃ b ≤ 13 + 1, b &lt; a ∧ a &lt; 2 * b ∧ a ^ 2 + 191 = 3 * b ^ 2
+</code></pre>
+<nav><a href="../index.html">All reports</a><a href="../archive/Astra_Kurama9thTail_DyadicHenselRowSplitRail11AndMultiLanternCover_v424/SIGNATURES.md">Markdown</a><a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_DyadicHenselRowSplitRail11AndMultiLanternCover_v424/SIGNATURES.md">Original in research</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

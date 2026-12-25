@@ -1,0 +1,471 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wave within wave v407 declarations · Kurama</title><link rel="stylesheet" href="../reader/style.css">
+</head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <a href="../../kurama-reports.html" style="font-size:13px;opacity:.85">← Portal</a> <a href="../../phoenix.html" style="font-size:13px;opacity:.85">Phoenix</a>
+<a href="../README.md">Shelf notes ↗</a></div></header><main><article><small>archive/Astra_Kurama9thTail_WaveWithinWave_v407/SIGNATURES.md</small><nav><a href="../index.html">All reports</a><a href="../archive/Astra_Kurama9thTail_WaveWithinWave_v407/SIGNATURES.md">Markdown</a><a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_WaveWithinWave_v407/SIGNATURES.md">Original in research</a></nav><h1 id="wave-within-wave-v407-declarations" data-line="1">Wave within wave v407 declarations</h1>
+<p data-line="3">Lean 4.36.0-rc1 signatures in source order within each module.</p>
+<pre><code data-line="5" class="language-lean">Kurama407.coneInside : ℤ → ℕ → ℕ → Prop
+Kurama407.coneInsideDec : (D : ℤ) → (a b : ℕ) → Decidable (Kurama407.coneInside D a b)
+Kurama407.coneCells : ℤ → ℕ → Finset (ℕ × ℕ)
+Kurama407.coneApart : ℕ → ℕ × ℕ → ℕ × ℕ → Prop
+Kurama407.coneApartDec : (x : ℕ) → (a b : ℕ × ℕ) → Decidable (Kurama407.coneApart x a b)
+Kurama407.coneCredit : ℤ → ℕ → ℕ
+Kurama407.cone_le_two : ∀ (D : ℤ) (x : ℕ), Kurama407.coneCredit D x ≤ 2
+@Kurama407.cone_norm : ∀ {D : ℤ} {x : ℕ} {z : ℕ × ℕ},
+  z ∈ Kurama407.coneCells D x → x.Coprime z.2 ∧ ↑x ∣ ↑z.1 ^ 2 + -D * ↑z.2 ^ 2
+@Kurama407.cone_prime : ∀ {D : ℤ} {x : ℕ}, Nat.Prime x → Kurama407.coneCredit D x ≤ 1
+@Kurama407.cone_slope : ∀ {D : ℤ} {x p : ℕ},
+  0 &lt; Kurama407.coneCredit D x → p ∣ x → ExactFlickerTheorem.Research.LegendreAllNWaveExpirationAssault.slopeHit (-D) p
+Kurama407.cone_chart_upper : Kurama407.ChartUpper Kurama407.coneCredit
+@Kurama407.cone_receiver : ∀ {I : Finset ℕ} {z : ℕ → ℕ} {W : ℕ},
+  0 &lt; W →
+    (∀ N ∈ I, Kurama407.headValid N (z N)) →
+      (∀ r &lt; W, Kurama407.shellGate Kurama407.coneCredit z (Kurama407.continuanceFiber I W r)) →
+        ∀ N ∈ I, ExactFlickerTheorem.Research.FirstWave.ShellPrime N
+@Kurama407.promoted_cones : ∀ {q W z : ℕ},
+  0 &lt; W →
+    3 ≤ z →
+      z ≤ q * W * (q * W) →
+        (q * W + 5 * (q * W) / 12) ^ 2 ≤ (z + 1) ^ 3 →
+          (∀ r &lt; W,
+              Kurama407.shellGate Kurama407.coneCredit (fun x =&gt; z)
+                (Kurama407.continuanceFiber (Kurama404.stageBand (q * W)) W r)) →
+            ∀ N ∈ Kurama404.stageBand (q * W), ExactFlickerTheorem.Research.FirstWave.ShellPrime N
+@Kurama407.chart_radicands : ∀ {r : ℕ} {D : ℤ},
+  D ∈ Kurama407.charts24 r → D = -1 ∨ D = -3 ∨ D = -2 ∨ D = 2 ∨ D = 3 ∨ D = 6
+@Kurama407.slope_symbol : ∀ {p : ℕ} {D : ℤ},
+  ExactFlickerTheorem.Research.LegendreAllNWaveExpirationAssault.slopeHit (-D) p → 0 ≤ jacobiSym D p
+@Kurama407.chart_symbol_reduce : ∀ {p x : ℕ} {D : ℤ},
+  Odd p → D ∈ Kurama407.charts24 x → jacobiSym D p = jacobiSym D (p % 24 % (4 * D.natAbs))
+@Kurama407.chart_three_value : ∀ {r : ℕ}, Odd r → jacobiSym 3 r = (-1) ^ (r / 2) * jacobiSym (↑r % 3) 3
+@Kurama407.slope_positive24 : ∀ {p x : ℕ} {D : ℤ},
+  Nat.Prime p →
+    3 &lt; p →
+      D ∈ Kurama407.charts24 (x % 24) →
+        ExactFlickerTheorem.Research.LegendreAllNWaveExpirationAssault.slopeHit (-D) p → p % 24 ∈ Kurama407.positive24 D
+Kurama407.net : (ℕ → ℕ) → (ℕ → ℕ) → ℕ → ℕ
+Kurama407.truncate_tilt : ∀ (a b c : ℕ),
+  max (c - 2 * a) (c - 2 * b) - min (c - 2 * a) (c - 2 * b) ≤ 2 * (max a b - min a b)
+Kurama407.clipped_inversion : ∀ (I : Finset ℕ) (f y : ℕ → ℕ),
+  Kurama407.deficit I f (Kurama407.net f y) ≤ 4 * Kurama407.deficit I f y
+Kurama407.fiberGate : Finset ℕ → (ℕ → ℕ) → (ℕ → ℕ) → Prop
+@Kurama407.fiber_lit : ∀ {I : Finset ℕ} {f y : ℕ → ℕ},
+  Kurama407.fiberGate I f y → ∀ {i : ℕ}, i ∈ I → 0 &lt; Kurama407.net f y i
+@Kurama407.gate_of_floor : ∀ {I : Finset ℕ} {f y : ℕ → ℕ} {m S : ℕ},
+  (∀ i ∈ I, m ≤ f i) →
+    S ≤ ∑ i ∈ I, Kurama407.net f y i →
+      I.card * (4 * Kurama407.deficit I f y) &lt; m ^ 2 * S ^ 2 → Kurama407.fiberGate I f y
+Kurama407.dotOn : Finset ℕ → (ℕ → ℕ) → (ℕ → ℕ) → ℕ
+Kurama407.deficit : Finset ℕ → (ℕ → ℕ) → (ℕ → ℕ) → ℕ
+Kurama407.dot_cs : ∀ (I : Finset ℕ) (f g : ℕ → ℕ),
+  Kurama407.dotOn I f g ^ 2 ≤ Kurama407.dotOn I f f * Kurama407.dotOn I g g
+Kurama407.deficit_read : ∀ (I : Finset ℕ) (f g : ℕ → ℕ),
+  Kurama407.deficit I f g + Kurama407.dotOn I f g ^ 2 = Kurama407.dotOn I f f * Kurama407.dotOn I g g
+Kurama407.deficit_pairs : ∀ (I : Finset ℕ) (f g : ℕ → ℕ),
+  2 * Kurama407.deficit I f g = ∑ i ∈ I, ∑ j ∈ I, (max (f i * g j) (f j * g i) - min (f i * g j) (f j * g i)) ^ 2
+@Kurama407.debit_inversion : ∀ {I : Finset ℕ} {F P Y : ℕ → ℕ},
+  (∀ i ∈ I, F i = P i + 2 * Y i) → Kurama407.deficit I F P = 4 * Kurama407.deficit I F Y
+@Kurama407.dark_cost : ∀ {I : Finset ℕ} {P : ℕ → ℕ} {z : ℕ},
+  z ∈ I → P z = 0 → ∀ (F : ℕ → ℕ), F z ^ 2 * Kurama407.dotOn I P P ≤ Kurama407.deficit I F P
+@Kurama407.lit_of_debit : ∀ {I : Finset ℕ} {F P Y : ℕ → ℕ} {z : ℕ},
+  (∀ i ∈ I, F i = P i + 2 * Y i) → z ∈ I → 4 * Kurama407.deficit I F Y &lt; F z ^ 2 * Kurama407.dotOn I P P → 0 &lt; P z
+Kurama407.signedSize : Finset ℕ → (ℕ → ℕ) → (ℕ → ℕ) → ℕ
+Kurama407.signedSize_read : ∀ (I : Finset ℕ) (f y : ℕ → ℕ),
+  Kurama407.signedSize I f y + 4 * Kurama407.dotOn I f y = Kurama407.dotOn I f f + 4 * Kurama407.dotOn I y y
+Kurama407.signed_balance : ∀ (I : Finset ℕ) (f y : ℕ → ℕ),
+  2 * Kurama407.dotOn I f y ≤ Kurama407.dotOn I f f →
+    Kurama407.dotOn I f f * Kurama407.signedSize I f y =
+      (Kurama407.dotOn I f f - 2 * Kurama407.dotOn I f y) ^ 2 + 4 * Kurama407.deficit I f y
+@Kurama407.signed_dark : ∀ {I : Finset ℕ} {f y : ℕ → ℕ} {i : ℕ},
+  i ∈ I →
+    2 * Kurama407.dotOn I f y ≤ Kurama407.dotOn I f f →
+      f i ≤ 2 * y i → f i ^ 2 * Kurama407.signedSize I f y ≤ 4 * Kurama407.deficit I f y
+@Kurama407.gate_of_moments : ∀ {I : Finset ℕ} {f y : ℕ → ℕ} {m : ℕ},
+  (∀ i ∈ I, m ≤ f i) →
+    2 * Kurama407.dotOn I f y &lt; Kurama407.dotOn I f f →
+      4 * Kurama407.deficit I f y &lt; m ^ 2 * Kurama407.signedSize I f y → Kurama407.fiberGate I f y
+Kurama407.continuanceFiber : Finset ℕ → ℕ → ℕ → Finset ℕ
+@Kurama407.square_phase : ∀ {I : Finset ℕ} {N W r : ℕ}, N ∈ Kurama407.continuanceFiber I W r → N * N % W = r * r % W
+Kurama407.short_fiber : ∀ (q W r : ℕ),
+  0 &lt; W → (Kurama407.continuanceFiber (Kurama404.stageBand (q * W)) W r).card ≤ (5 * q + 11) / 12
+Kurama407.headValid : ℕ → ℕ → Prop
+@Kurama407.freeze_upper : ∀ {T z N : ℕ},
+  3 ≤ z → z ≤ T * T → (T + 5 * T / 12) ^ 2 ≤ (z + 1) ^ 3 → N ∈ Kurama404.stageBand T → Kurama407.headValid N z
+Kurama407.shellGate : (ℤ → ℕ → ℕ) → (ℕ → ℕ) → Finset ℕ → Prop
+@Kurama407.fiber_receiver : ∀ {f : ℤ → ℕ → ℕ} {z : ℕ → ℕ} {I : Finset ℕ} {N : ℕ},
+  Kurama407.ChartUpper f →
+    Kurama407.headValid N (z N) →
+      Kurama407.shellGate f z I → N ∈ I → ExactFlickerTheorem.Research.FirstWave.ShellPrime N
+@Kurama407.fifth_return : ∀ {p : ℕ}, Nat.Prime p → ∀ (x : ℤ) (k : ℕ), x ^ (k * (p - 1) + 1) ≡ x [ZMOD ↑p]
+@Kurama407.fifth_inverse : ∀ {p : ℕ}, Nat.Prime p → 5 &lt; p → p % 5 ≠ 1 → ∃ k m, 5 * m = k * (p - 1) + 1
+@Kurama407.fifth_turn : ∀ {p : ℕ} {t w : ℤ},
+  Nat.Prime p → 5 &lt; p → ¬↑p ∣ w → ↑p ∣ 5 * t ^ 4 + 10 * w ^ 2 * t ^ 2 + w ^ 4 → p % 5 = 1
+@Kurama407.fiveven_outside : ∀ {a : ℕ}, a % 24 = 1 → a % 120 ≠ 1 → a % 120 ≠ 49 → a % 5 = 0 ∨ a % 5 = 2 ∨ a % 5 = 3
+@Kurama407.q120_exception : ∀ {d u : ℕ},
+  Kurama407.accepts24 d u → d * u % 24 = 1 → (d * u) ^ 2 % 120 = 49 → Kurama407.q120 d u
+@Kurama407.cyclic120_49 : ∀ {d u : ℕ},
+  (d * u).Coprime 30 → d * u % 120 = 49 → Kurama407.q120 d u → Kurama407.cyclic120 d u
+Kurama407.q120 : ℕ → ℕ → Prop
+Kurama407.cyclic120 : ℕ → ℕ → Prop
+@Kurama407.q120_to_accepts24 : ∀ {d u : ℕ}, Kurama407.q120 d u → Kurama407.accepts24 d u
+@Kurama407.fiveven_swap : ∀ {d u e : ℕ},
+  d.Coprime 120 → e ^ 2 ≡ 1 [MOD 120] → (d ≡ d * u * e [MOD 120] ↔ u ≡ e [MOD 120])
+@Kurama407.cyclic120_iff : ∀ {d u : ℕ},
+  (d * u).Coprime 30 →
+    (Kurama407.cyclic120 d u ↔ d % 120 = 1 ∨ u % 120 = 1 ∨ (d * u) ^ 2 % 120 = 49 ∧ Kurama407.q120 d u)
+@Kurama407.cyclic120_to_q120 : ∀ {d u : ℕ}, (d * u).Coprime 30 → Kurama407.cyclic120 d u → Kurama407.q120 d u
+Kurama407.twist24 : ℤ → Prop
+@Kurama407.twist_symbol : ∀ {D : ℤ} {p : ℕ}, Nat.Prime p → 5 &lt; p → p % 24 = 1 → Kurama407.twist24 D → jacobiSym D p = 1
+@Kurama407.twist_square : ∀ {D : ℤ} {p : ℕ},
+  Nat.Prime p → 5 &lt; p → p % 24 = 1 → Kurama407.twist24 D → ∃ w, ¬↑p ∣ w ∧ ↑p ∣ w ^ 2 - D
+@Kurama407.quadratic_five : ∀ {D : ℤ} {p : ℕ},
+  Nat.Prime p →
+    5 &lt; p →
+      p % 24 = 1 →
+        Kurama407.twist24 D →
+          ExactFlickerTheorem.Research.LegendreAllNWaveExpirationAssault.slopeHit (-(5 * D)) p → p % 5 = 1 ∨ p % 5 = 4
+Kurama407.litTail : ℕ → ℕ → Finset (ℕ × ℕ)
+Kurama407.shellLights : ℕ → ℕ
+Kurama407.chartMinimum : (ℤ → ℕ → ℕ) → ℕ → ℕ
+Kurama407.supply24 : (ℤ → ℕ → ℕ) → ℕ → ℕ → ℕ
+Kurama407.ChartUpper : (ℤ → ℕ → ℕ) → Prop
+@Kurama407.minimum_le : ∀ {f : ℤ → ℕ → ℕ} {x : ℕ} {D : ℤ},
+  D ∈ Kurama407.charts24 (x % 24) → Kurama407.chartMinimum f x ≤ f D x
+@Kurama407.tail_compatible : ∀ {N z : ℕ} {f : ℤ → ℕ → ℕ},
+  Kurama407.ChartUpper f →
+    3 ≤ z →
+      N * N + 2 * N &lt; (z + 1) ^ 3 →
+        ∀ {b : ℕ × ℕ},
+          b ∈ ExactFlickerTheorem.Research.CubicRSCTrapezoidGrammar.zRoughTrapezoids 6 N z →
+            0 &lt; Kurama407.chartMinimum f (ExactFlickerTheorem.Research.CubicRSCTrapezoidGrammar.area N b) →
+              b ∈ Kurama407.litTail N z
+@Kurama407.lantern_upper : ∀ {N z : ℕ} {f : ℤ → ℕ → ℕ},
+  Kurama407.ChartUpper f →
+    3 ≤ z →
+      z ≤ N * N →
+        N * N + 2 * N &lt; (z + 1) ^ 3 →
+          Kurama407.supply24 f N z ≤ Kurama407.shellLights N + 2 * (Kurama407.litTail N z).card
+@Kurama407.lantern_credit_le : ∀ {N z : ℕ} {f : ℤ → ℕ → ℕ},
+  Kurama407.ChartUpper f →
+    3 ≤ z →
+      z ≤ N * N →
+        N * N + 2 * N &lt; (z + 1) ^ 3 →
+          Kurama407.supply24 f N z - 2 * (Kurama407.litTail N z).card ≤ Kurama407.shellLights N
+Kurama407.accepts24 : ℕ → ℕ → Prop
+Kurama407.test24 : (d u : ℕ) → Decidable (Kurama407.accepts24 d u)
+@Kurama407.accepts24_old : ∀ {d u : ℕ},
+  Kurama407.accepts24 d u →
+    ExactFlickerTheorem.Goldbach.Research.LegendreHeadCapAndAdaptiveGeode.DragonStaffTwoLanternRingLedgerAndFloorBridge.accepts
+      d u
+Kurama407.charts24 : ℕ → Finset ℤ
+Kurama407.positive24 : ℤ → Finset ℕ
+Kurama407.chart_nonempty : ∀ (r : ℕ), (Kurama407.charts24 r).Nonempty
+@Kurama407.eight_rails : ∀ {x : ℕ},
+  x.Coprime 6 →
+    x % 24 = 1 ∨ x % 24 = 5 ∨ x % 24 = 7 ∨ x % 24 = 11 ∨ x % 24 = 13 ∨ x % 24 = 17 ∨ x % 24 = 19 ∨ x % 24 = 23
+@Kurama407.charts_intersection : ∀ {x : ℕ},
+  x.Coprime 6 → ∀ (a : ℕ), (∀ D ∈ Kurama407.charts24 (x % 24), a ∈ Kurama407.positive24 D) ↔ a = 1 ∨ a = x % 24
+@Kurama407.chart_filter_iff : ∀ {d u : ℕ},
+  (d * u).Coprime 6 →
+    ((∀ D ∈ Kurama407.charts24 (d * u % 24), d % 24 ∈ Kurama407.positive24 D ∧ u % 24 ∈ Kurama407.positive24 D) ↔
+      Kurama407.accepts24 d u)
+@Kurama407.scale_window : ∀ {T k : ℕ},
+  5 ≤ k → 0 &lt; T → k = Nat.log 2 T / 5 → 32 * k * (4 ^ k) ^ 2 ≤ 5 * T ∧ T ≤ 4 ^ (3 * k)
+@Kurama407.scaled_joint_clip : ∀ {n N : ℕ},
+  8 ≤ n →
+    N ∈
+        Kurama404.stageBand
+          (ExactFlickerTheorem.PrimePulseGenerator.RecursivePrimeWaveBankPromotion.genPrimorial (n + 1)) →
+      have T := ExactFlickerTheorem.PrimePulseGenerator.RecursivePrimeWaveBankPromotion.genPrimorial (n + 1);
+      have k := Nat.log 2 T / 5;
+      k * Kurama404.jointCredit n N &lt; 3 * T
+@Kurama407.scaled_edge_supply : ∀ {T k E S W : ℕ},
+  5 ≤ k →
+    408 ≤ T →
+      4 * k * (4 ^ k) ^ 2 ≤ T →
+        2 * T ^ 2 ≤ 3 * (4 * (3 * k) + 1) * (E + T + 2) →
+          576 * E ≤ 576 * S + 85 * (T * W) → T * W &lt; 64 * S → T ^ 2 &lt; 192 * k * S
+@Kurama407.scaled_joint_supply : ∀ {n : ℕ},
+  8 ≤ n →
+    have T := ExactFlickerTheorem.PrimePulseGenerator.RecursivePrimeWaveBankPromotion.genPrimorial (n + 1);
+    have k := Nat.log 2 T / 5;
+    T ^ 2 &lt; 192 * k * ∑ i ∈ Kurama404.stageBand T, Kurama404.jointCredit n i
+@Kurama407.scaled_strong_count : ∀ {n : ℕ},
+  8 ≤ n →
+    7 *
+        (Kurama404.stageBand
+            (ExactFlickerTheorem.PrimePulseGenerator.RecursivePrimeWaveBankPromotion.genPrimorial (n + 1))).card &lt;
+      2880 * (Kurama404.strongShells n).card
+@Kurama407.endpoint_parity : ∀ {W : ℕ}, W % 4 = 2 → ∀ (h : ℕ), (h + 2) ^ 2 * W % 4 = 2 * (h % 2)
+@Kurama407.scale_band_endpoint : ∀ {W : ℕ},
+  6 ≤ W →
+    W % 4 = 2 →
+      ∀ (h : ℕ),
+        4 *
+                ExactFlickerTheorem.Goldbach.Research.LegendreHeadCapAndAdaptiveGeode.RunBandsDangerWindowRetentionAndRecordTransferBridge.bandEnd
+                  W h +
+              4 * (h + 2) +
+            2 * (h % 2) =
+          (h + 2) ^ 2 * W + 4
+@Kurama407.odd_lift_mod : ∀ {W q : ℕ}, W % 4 = 2 → q % 2 = 1 → q * W % 4 = 2
+@Kurama407.scale_lift_exact : ∀ {W q : ℕ},
+  6 ≤ W →
+    W % 4 = 2 →
+      q % 2 = 1 →
+        ∀ (h : ℕ),
+          q *
+              ExactFlickerTheorem.Goldbach.Research.LegendreHeadCapAndAdaptiveGeode.RunBandsDangerWindowRetentionAndRecordTransferBridge.bandEnd
+                (q * W) h =
+            ExactFlickerTheorem.Goldbach.Research.LegendreHeadCapAndAdaptiveGeode.RunBandsDangerWindowRetentionAndRecordTransferBridge.bandEnd
+                W (q * h + 2 * (q - 1)) +
+              if h % 2 = 1 then (q - 1) / 2 else q - 1
+@Kurama407.scale_old_band_protects : ∀ {W q h : ℕ},
+  6 ≤ W →
+    W % 4 = 2 →
+      q % 2 = 1 →
+        0 &lt; h →
+          (ExactFlickerTheorem.Goldbach.Research.LegendreHeadCapAndAdaptiveGeode.RunBandsDangerWindowRetentionAndRecordTransferBridge.bandEnd
+                  W (q * h + 2 * (q - 1)) +
+                if h % 2 = 1 then (q - 1) / 2 else q - 1) &lt;
+              ExactFlickerTheorem.Research.FirstWave.JhSq W (q * h) →
+            0 &lt;
+              ExactFlickerTheorem.Goldbach.Research.LegendreHeadCapAndAdaptiveGeode.RunBandsDangerWindowRetentionAndRecordTransferBridge.bandSlack
+                (q * W) h
+@Kurama407.scale_promoted_stage : ∀ {n d : ℕ},
+  2 ≤ d →
+    1 ≤ n →
+      (∀ (h : ℕ),
+          d ≤ h + 1 →
+            h + 1 &lt; d * ExactFlickerTheorem.PrimePulseGenerator.RecursivePrimeWaveBankPromotion.genPrimeAt (n + 1 + 1) →
+              have q := ExactFlickerTheorem.PrimePulseGenerator.RecursivePrimeWaveBankPromotion.genPrimeAt (n + 1);
+              (ExactFlickerTheorem.Goldbach.Research.LegendreHeadCapAndAdaptiveGeode.RunBandsDangerWindowRetentionAndRecordTransferBridge.bandEnd
+                    (ExactFlickerTheorem.PrimePulseGenerator.RecursivePrimeWaveBankPromotion.genPrimorial n)
+                    (q * h + 2 * (q - 1)) +
+                  if h % 2 = 1 then (q - 1) / 2 else q - 1) &lt;
+                ExactFlickerTheorem.Research.FirstWave.JhSq
+                  (ExactFlickerTheorem.PrimePulseGenerator.RecursivePrimeWaveBankPromotion.genPrimorial n) (q * h)) →
+        ExactFlickerTheorem.Research.FirstWave.StagePass d (n + 1)
+Kurama407.pairRead : Type
+Kurama407.refinedTail : (R : Kurama407.pairRead) → [DecidableRel R] → ℕ → ℕ → Finset (ℕ × ℕ)
+Kurama407.refinedSupply : (G : ℕ → Prop) → [DecidablePred G] → ℕ → ℕ → ℕ
+Kurama407.protects : (ℕ → Prop) → Kurama407.pairRead → Prop
+@Kurama407.refined_credit_le : ∀ {N z : ℕ} {G : ℕ → Prop} [inst : DecidablePred G] {R : Kurama407.pairRead}
+  [inst_1 : DecidableRel R],
+  Kurama407.protects G R →
+    5 ≤ z →
+      z ≤ N * N →
+        N * N + 2 * N &lt; (z + 1) ^ 3 →
+          Kurama407.refinedSupply G N z - 2 * (Kurama407.refinedTail R N z).card ≤ Kurama407.shellLights N
+Kurama407.refinedGate : (G : ℕ → Prop) →
+  [DecidablePred G] → (R : Kurama407.pairRead) → [DecidableRel R] → (ℕ → ℕ) → Finset ℕ → Prop
+@Kurama407.refined_receiver : ∀ {G : ℕ → Prop} [inst : DecidablePred G] {R : Kurama407.pairRead}
+  [inst_1 : DecidableRel R] {I : Finset ℕ} {z : ℕ → ℕ},
+  Kurama407.protects G R →
+    (∀ N ∈ I, 5 ≤ z N ∧ Kurama407.headValid N (z N)) →
+      Kurama407.refinedGate G R z I → ∀ N ∈ I, ExactFlickerTheorem.Research.FirstWave.ShellPrime N
+Kurama407.q120Dec : DecidableRel Kurama407.q120
+Kurama407.cyclic120Dec : DecidableRel Kurama407.cyclic120
+@Kurama407.fiveven_receiver : ∀ {I : Finset ℕ} {z : ℕ → ℕ} {W : ℕ},
+  0 &lt; W →
+    (∀ N ∈ I, 5 ≤ z N ∧ Kurama407.headValid N (z N)) →
+      (∀ r &lt; W,
+          Kurama407.refinedGate Kurama407.cycleRead Kurama407.cyclic120 z (Kurama407.continuanceFiber I W r) ∨
+            Kurama407.refinedGate Kurama407.quadRead Kurama407.q120 z (Kurama407.continuanceFiber I W r) ∨
+              Kurama407.shellGate Kurama407.coneCredit z (Kurama407.continuanceFiber I W r)) →
+        ∀ N ∈ I, ExactFlickerTheorem.Research.FirstWave.ShellPrime N
+Kurama407.twists : Finset ℤ
+Kurama407.fivePoly : ℤ → ℤ → ℤ
+Kurama407.rootOn : (ℤ → ℤ → ℤ) → ℕ → Prop
+Kurama407.rootDec : (f : ℤ → ℤ → ℤ) → (x : ℕ) → Decidable (Kurama407.rootOn f x)
+Kurama407.quadRead : ℕ → Prop
+Kurama407.cycleRead : ℕ → Prop
+Kurama407.quadDec : (x : ℕ) → Decidable (Kurama407.quadRead x)
+Kurama407.cycleDec : (x : ℕ) → Decidable (Kurama407.cycleRead x)
+@Kurama407.twist_mem : ∀ {D : ℤ}, D ∈ Kurama407.twists → Kurama407.twist24 D
+@Kurama407.quad_rail : ∀ {x p : ℕ},
+  Nat.Prime p → 5 &lt; p → p ∣ x → p % 24 = 1 → Kurama407.rootOn (fun D t =&gt; t ^ 2 - 5 * D) x → p % 120 = 1 ∨ p % 120 = 49
+@Kurama407.cycle_rail : ∀ {x p : ℕ},
+  Nat.Prime p → 5 &lt; p → p ∣ x → p % 24 = 1 → Kurama407.rootOn Kurama407.fivePoly x → p % 120 = 1
+@Kurama407.q120_transfer : ∀ {d u : ℕ},
+  Nat.Prime d → Nat.Prime u → 5 &lt; d → 5 &lt; u → Kurama407.accepts24 d u → Kurama407.quadRead (d * u) → Kurama407.q120 d u
+@Kurama407.prime_over_five : ∀ {p : ℕ}, Nat.Prime p → 5 &lt; p → p.Coprime 30
+@Kurama407.cycle_transfer : ∀ {d u : ℕ},
+  Nat.Prime d →
+    Nat.Prime u → 5 &lt; d → 5 &lt; u → Kurama407.accepts24 d u → Kurama407.cycleRead (d * u) → Kurama407.cyclic120 d u
+Kurama407.earlierOwner : ℕ → ℕ → ℕ → ℕ → Prop
+@Kurama407.earlier_unique : ∀ {B x p u : ℕ}, Kurama407.earlierOwner B x p u → x.minFac = p
+@Kurama407.forecast_iff : ∀ {B x n : ℕ},
+  2 ≤ B →
+    B ≤ x →
+      x &lt; ExactFlickerTheorem.PrimePulseGenerator.RecursivePrimeWaveBankPromotion.genPrimeAt (n + 1) * B →
+        x.Coprime (ExactFlickerTheorem.PrimePulseGenerator.RecursivePrimeWaveBankPromotion.genPrimorial n) →
+          (¬Nat.Prime x ↔ ∃ p u, Kurama407.earlierOwner B x p u)
+Kurama407.waveFront : ℕ → ℕ → ℕ → Finset ℕ
+@Kurama407.waveFront_sandwich : ∀ {W n j : ℕ},
+  ExactFlickerTheorem.PrimePulseGenerator.RecursivePrimeWaveBankPromotion.genPrimeAt n &lt; j * W →
+    Kurama407.waveFront n W j ⊆ Finset.filter Nat.Prime (ExactFlickerTheorem.Research.FirstWave.spanW W j 1) ∧
+      Finset.filter Nat.Prime (ExactFlickerTheorem.Research.FirstWave.spanW W j 1) ⊆
+        {x ∈ ExactFlickerTheorem.Research.FirstWave.spanW W j 1 |
+          x.Coprime (ExactFlickerTheorem.PrimePulseGenerator.RecursivePrimeWaveBankPromotion.genPrimorial n)}
+@Kurama407.waveMass_sandwich : ∀ {W M n j : ℕ},
+  2 ≤ W →
+    0 &lt; M →
+      M * W = ExactFlickerTheorem.PrimePulseGenerator.RecursivePrimeWaveBankPromotion.genPrimorial n →
+        ExactFlickerTheorem.PrimePulseGenerator.RecursivePrimeWaveBankPromotion.genPrimeAt n &lt; j * W →
+          (Kurama407.waveFront n W j).card ≤
+              (Finset.filter Nat.Prime (ExactFlickerTheorem.Research.FirstWave.spanW W j 1)).card ∧
+            (Finset.filter Nat.Prime (ExactFlickerTheorem.Research.FirstWave.spanW W j 1)).card ≤
+                Kurama407.waveMass (M * W) M j ∧
+              ((j + 1) * W ≤
+                  ExactFlickerTheorem.PrimePulseGenerator.RecursivePrimeWaveBankPromotion.genPrimeAt (n + 1) ^ 2 →
+                (Finset.filter Nat.Prime (ExactFlickerTheorem.Research.FirstWave.spanW W j 1)).card =
+                  Kurama407.waveMass (M * W) M j)
+Kurama407.waveMass_fold : ∀ (W j h : ℕ),
+  (Finset.filter Nat.Prime (ExactFlickerTheorem.Research.FirstWave.spanW W j h)).card =
+    ∑ i ∈ Finset.range h, (Finset.filter Nat.Prime (ExactFlickerTheorem.Research.FirstWave.spanW W (j + i) 1)).card
+@Kurama407.waveMass_blocked : ∀ {W M n j : ℕ},
+  2 ≤ W →
+    0 &lt; M →
+      M * W = ExactFlickerTheorem.PrimePulseGenerator.RecursivePrimeWaveBankPromotion.genPrimorial n →
+        ExactFlickerTheorem.PrimePulseGenerator.RecursivePrimeWaveBankPromotion.genPrimeAt n &lt; j * W →
+          ∀ {h : ℕ},
+            (j + h) * W ≤
+                ExactFlickerTheorem.PrimePulseGenerator.RecursivePrimeWaveBankPromotion.genPrimeAt (n + 1) ^ 2 →
+              (ExactFlickerTheorem.Research.FirstWave.Blocked W j h ↔
+                ∑ i ∈ Finset.range h, Kurama407.waveMass (M * W) M (j + i) = 0)
+Kurama407.waveStrip : ℕ → ℕ → ℕ → Finset ℕ
+Kurama407.waveMass : ℕ → ℕ → ℕ → ℕ
+@Kurama407.waveStrip_split : ∀ {x y : ℕ} (B : ℕ),
+  x ≤ y →
+    ExactFlickerTheorem.FlickerWaveform.FactorialPrimorial_Anchor_Lighthouse.coprimePrefixCount B x +
+        (Kurama407.waveStrip B x y).card =
+      ExactFlickerTheorem.FlickerWaveform.FactorialPrimorial_Anchor_Lighthouse.coprimePrefixCount B y
+Kurama407.waveStrip_mass : ∀ (B D j : ℕ),
+  Kurama407.waveMass B D j = (Kurama407.waveStrip B (j * B / D) ((j + 1) * B / D)).card
+@Kurama407.wavePrefix_promote : ∀ {B p : ℕ},
+  Nat.Prime p →
+    p.Coprime B →
+      ∀ (x : ℕ),
+        ExactFlickerTheorem.FlickerWaveform.FactorialPrimorial_Anchor_Lighthouse.coprimePrefixCount (p * B) x +
+            ExactFlickerTheorem.FlickerWaveform.FactorialPrimorial_Anchor_Lighthouse.coprimePrefixCount B (x / p) =
+          ExactFlickerTheorem.FlickerWaveform.FactorialPrimorial_Anchor_Lighthouse.coprimePrefixCount B x
+Kurama407.waveMass_packet : ∀ (B D j k : ℕ),
+  ExactFlickerTheorem.FlickerWaveform.FactorialPrimorial_Anchor_Lighthouse.coprimePrefixCount B (j * B / D) +
+      ∑ r ∈ Finset.range k, Kurama407.waveMass B D (j + r) =
+    ExactFlickerTheorem.FlickerWaveform.FactorialPrimorial_Anchor_Lighthouse.coprimePrefixCount B ((j + k) * B / D)
+@Kurama407.waveMass_promote : ∀ {B p : ℕ},
+  Nat.Prime p →
+    p.Coprime B →
+      ∀ (D j : ℕ),
+        Kurama407.waveMass (p * B) D j + Kurama407.waveMass B D j =
+          ∑ r ∈ Finset.range p, Kurama407.waveMass B D (j * p + r)
+@Kurama407.waveGenerated_clear : ∀ {x : ℕ} (n : ℕ),
+  2 ≤ x →
+    (x.Coprime (ExactFlickerTheorem.PrimePulseGenerator.RecursivePrimeWaveBankPromotion.genPrimorial n) ↔
+      ExactFlickerTheorem.PrimePulseGenerator.RecursivePrimeWaveBankPromotion.genPrimeAt (n + 1) ≤ x.minFac)
+Kurama407.waveGenerated_next : ∀ (n : ℕ),
+  (ExactFlickerTheorem.PrimePulseGenerator.RecursivePrimeWaveBankPromotion.genPrimeAt (n + 1)).Coprime
+    (ExactFlickerTheorem.PrimePulseGenerator.RecursivePrimeWaveBankPromotion.genPrimorial n)
+@Kurama407.waveOwner_onset : ∀ {u : ℕ} (n : ℕ),
+  2 ≤ u →
+    u.Coprime (ExactFlickerTheorem.PrimePulseGenerator.RecursivePrimeWaveBankPromotion.genPrimorial n) →
+      have p := ExactFlickerTheorem.PrimePulseGenerator.RecursivePrimeWaveBankPromotion.genPrimeAt (n + 1);
+      p ≤ u ∧ p ^ 2 ≤ p * u ∧ (p * u).minFac = p ∧ ¬Nat.Prime (p * u)
+@Kurama407.waveStrip_physical : ∀ {W B : ℕ},
+  2 ≤ W →
+    W ∣ B →
+      ∀ (j : ℕ), Kurama407.waveStrip B (j * W) ((j + 1) * W) = {a ∈ Finset.Ico (j * W) ((j + 1) * W) | a.Coprime B}
+@Kurama407.waveMass_external : ∀ {W M p : ℕ},
+  2 ≤ W →
+    0 &lt; M →
+      Nat.Prime p →
+        p.Coprime (M * W) →
+          ∀ (j : ℕ),
+            Kurama407.waveMass (M * W) (p * M) j =
+              ExactFlickerTheorem.FlickerWaveform.FactorialPrimorial_Anchor_Lighthouse.waveExternalStrikeCount W (M * W)
+                p j
+@Kurama407.waveMass_owner : ∀ {n W M j : ℕ},
+  2 ≤ W →
+    0 &lt; M →
+      M * W = ExactFlickerTheorem.PrimePulseGenerator.RecursivePrimeWaveBankPromotion.genPrimorial n →
+        ExactFlickerTheorem.PrimePulseGenerator.RecursivePrimeWaveBankPromotion.genPrimeAt (n + 1) &lt; j * W →
+          have p := ExactFlickerTheorem.PrimePulseGenerator.RecursivePrimeWaveBankPromotion.genPrimeAt (n + 1);
+          Kurama407.waveMass (M * W) (p * M) j =
+            ExactFlickerTheorem.FlickerWaveform.FactorialPrimorial_Anchor_Lighthouse.firstOwnerWaveCount W W p j
+@Kurama407.waveMass_seed : ∀ {D j : ℕ}, j &lt; D → Kurama407.waveMass 1 D j = if j + 1 = D then 1 else 0
+@Kurama407.waveMass_period : ∀ {D : ℕ} (B : ℕ),
+  0 &lt; D → ∀ (j : ℕ), Kurama407.waveMass B D (j + D) = Kurama407.waveMass B D j
+@Kurama407.waveMass_mod : ∀ {D : ℕ} (B : ℕ),
+  0 &lt; D → ∀ (j : ℕ), Kurama407.waveMass B D (j % D) = Kurama407.waveMass B D j
+@Kurama407.waveMass_cycle : ∀ {B D p : ℕ},
+  Nat.Prime p →
+    p.Coprime B →
+      0 &lt; D →
+        ∀ (j : ℕ),
+          Kurama407.waveMass (p * B) D j =
+            ∑ r ∈ Finset.range p, Kurama407.waveMass B D ((j * p + r) % D) - Kurama407.waveMass B D (j % D)
+@Kurama407.waveMass_physical : ∀ {M : ℕ} (W j : ℕ),
+  0 &lt; M → Kurama407.waveMass (M * W) M j = (Kurama407.waveStrip (M * W) (j * W) ((j + 1) * W)).card
+@Kurama407.waveMass_forecast : ∀ {p M W : ℕ},
+  Nat.Prime p →
+    p.Coprime (M * W) →
+      0 &lt; M →
+        ∀ (j : ℕ),
+          Kurama407.waveMass (p * M * W) (p * M) j + Kurama407.waveMass (M * W) (p * M) j =
+            Kurama407.waveMass (M * W) M j
+Kurama407.waveCycle : ℕ → (ℕ → ℕ) → ℕ → ℕ
+@Kurama407.waveCycle_read : ∀ {D : ℕ}, 0 &lt; D → ∀ (f : ℕ → ℕ) (j : ℕ), Kurama407.waveCycle D f j = f (j % D)
+Kurama407.waveAdvance : ℕ → ℕ → (ℕ → ℕ) → ℕ → ℕ
+@Kurama407.waveAdvance_exact : ∀ {D p B : ℕ},
+  Nat.Prime p →
+    p.Coprime B →
+      0 &lt; D →
+        ∀ {f : ℕ → ℕ},
+          (∀ (j : ℕ), f j = Kurama407.waveMass B D j) →
+            ∀ (j : ℕ), Kurama407.waveAdvance D p f j = Kurama407.waveMass (p * B) D j
+Kurama407.waveScalar : ℕ → ℕ → ℕ → ℕ
+@Kurama407.waveScalar_exact : ∀ {D : ℕ},
+  0 &lt; D →
+    ∀ (n j : ℕ),
+      Kurama407.waveScalar D n j =
+        Kurama407.waveMass (ExactFlickerTheorem.PrimePulseGenerator.RecursivePrimeWaveBankPromotion.genPrimorial n) D j
+@Kurama407.waveScalar_superwave : ∀ {n W M j : ℕ},
+  2 ≤ W →
+    0 &lt; M →
+      M * W = ExactFlickerTheorem.PrimePulseGenerator.RecursivePrimeWaveBankPromotion.genPrimorial n →
+        ∀ {q : ℕ},
+          ExactFlickerTheorem.PrimePulseGenerator.RecursivePrimeWaveBankPromotion.genPrimeAt n &lt; j * (q * W) →
+            (j + 1) * (q * W) ≤
+                ExactFlickerTheorem.PrimePulseGenerator.RecursivePrimeWaveBankPromotion.genPrimeAt (n + 1) ^ 2 →
+              (Finset.filter Nat.Prime (ExactFlickerTheorem.Research.FirstWave.spanW (q * W) j 1)).card =
+                ∑ i ∈ Finset.range q, Kurama407.waveScalar M n (j * q + i)
+Kurama407.waveScalar_strike : ∀ (n j : ℕ),
+  have W := ExactFlickerTheorem.PrimePulseGenerator.RecursivePrimeWaveBankPromotion.genPrimorial n;
+  have q := ExactFlickerTheorem.PrimePulseGenerator.RecursivePrimeWaveBankPromotion.genPrimeAt (n + 1);
+  Kurama407.waveScalar q n j =
+    ExactFlickerTheorem.FlickerWaveform.FactorialPrimorial_Anchor_Lighthouse.waveExternalStrikeCount W W q j
+@Kurama407.waveScalar_blocked : ∀ {n W M j : ℕ},
+  2 ≤ W →
+    0 &lt; M →
+      M * W = ExactFlickerTheorem.PrimePulseGenerator.RecursivePrimeWaveBankPromotion.genPrimorial n →
+        ExactFlickerTheorem.PrimePulseGenerator.RecursivePrimeWaveBankPromotion.genPrimeAt n &lt; j * W →
+          ∀ {h : ℕ},
+            (j + h) * W ≤
+                ExactFlickerTheorem.PrimePulseGenerator.RecursivePrimeWaveBankPromotion.genPrimeAt (n + 1) ^ 2 →
+              (ExactFlickerTheorem.Research.FirstWave.Blocked W j h ↔
+                ∑ i ∈ Finset.range h, Kurama407.waveScalar M n (j + i) = 0)
+Kurama407.waveTableStep : ℕ → ℕ → (ℕ → ℕ) → Array ℕ
+Kurama407.waveTable : ℕ → ℕ → Array ℕ
+Kurama407.waveTable_size : ∀ (D n : ℕ), (Kurama407.waveTable D n).size = D
+Kurama407.waveTable_lookup : ∀ (D n j : ℕ), (Kurama407.waveTable D n)[j % D]?.getD 0 = Kurama407.waveScalar D n j
+@Kurama407.waveTable_exact : ∀ {D : ℕ},
+  0 &lt; D →
+    ∀ (n j : ℕ),
+      (Kurama407.waveTable D n)[j % D]?.getD 0 =
+        Kurama407.waveMass (ExactFlickerTheorem.PrimePulseGenerator.RecursivePrimeWaveBankPromotion.genPrimorial n) D j
+</code></pre>
+<nav><a href="../index.html">All reports</a><a href="../archive/Astra_Kurama9thTail_WaveWithinWave_v407/SIGNATURES.md">Markdown</a><a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_WaveWithinWave_v407/SIGNATURES.md">Original in research</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

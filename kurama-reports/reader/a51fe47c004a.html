@@ -1,0 +1,73 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Repeated powers in the coupled frame · Kurama</title><link rel="stylesheet" href="../reader/style.css">
+</head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <a href="../../kurama-reports.html" style="font-size:13px;opacity:.85">← Portal</a> <a href="../../phoenix.html" style="font-size:13px;opacity:.85">Phoenix</a>
+<a href="../README.md">Shelf notes ↗</a></div></header><main><article><small>archive/Astra_Kurama9thTail_CoupledFTDMFPSKQAMConicAndEndpointTower_v419/POWER.md</small><nav><a href="../index.html">All reports</a><a href="../archive/Astra_Kurama9thTail_CoupledFTDMFPSKQAMConicAndEndpointTower_v419/POWER.md">Markdown</a><a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_CoupledFTDMFPSKQAMConicAndEndpointTower_v419/POWER.md">Original in research</a></nav><h1 id="repeated-powers-in-the-coupled-frame" data-line="1">Repeated powers in the coupled frame</h1>
+<p data-line="3"><strong>The eight v418 witnesses are outside the fifth screen.</strong> All eight have four primitive cells and three distinct hits in the bank through v. They contribute to the unsigned count of triple corrections before screening. None contributes to screened h₄. For example, at N = 2329 and v = 22, the address 5,428,865 = 5·13·17⁴ has exponent sum six. All three bases are already in the bank. Its conic read is −32, and its weight (3−1)(3−2) makes the unscreened contribution −64.</p>
+<p data-line="5">The eight exponent multisets, ordered by increasing shell index, are 4+1+1, 3+2+1, 3+2+2, 4+2+1, 3+3+1, 5+2+1, 3+2+1 and 4+3+2. The full physical cells and source blocks are in <a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_CoupledFTDMFPSKQAMConicAndEndpointTower_v419/powers.json">powers.json</a>.</p>
+<h2 id="a-separate-exhaustive-211-check-on-the-archive" data-line="7">A separate, exhaustive 2+1+1 check on the archive</h2>
+<p data-line="9">For each N from 2310 through 3271, construct every p²qr in the open shell with three distinct primes above its fifth head and q&lt;r. Let v₀ be the smallest head on the archive and U the final shell top. Each prime used in a fixture is at most ⌊U/(v₀+1)³⌋ since the other three factors each exceed v₀. The larger generated bank is confined to fixture construction. The receiver reads N, x, v only. It counts actual primitive coordinates and tests bank hits only up to v. The forward construction supplies independent labels for checking the results.</p>
+<table data-line="11">
+<thead>
+<tr>
+<th style="text-align:right">x mod 12</th>
+<th style="text-align:right">Constructed</th>
+<th style="text-align:right">Four cells</th>
+<th>Example with four cells</th>
+<th style="text-align:right">N</th>
+</tr>
+</thead>
+<tbody data-line="13">
+<tr>
+<td style="text-align:right">1</td>
+<td style="text-align:right">351</td>
+<td style="text-align:right">78</td>
+<td>29²·37·181</td>
+<td style="text-align:right">2373</td>
+</tr>
+<tr data-line="14">
+<td style="text-align:right">5</td>
+<td style="text-align:right">389</td>
+<td style="text-align:right">82</td>
+<td>29²·37·173</td>
+<td style="text-align:right">2320</td>
+</tr>
+<tr data-line="15">
+<td style="text-align:right">7</td>
+<td style="text-align:right">384</td>
+<td style="text-align:right">71</td>
+<td>31²·37·151</td>
+<td style="text-align:right">2317</td>
+</tr>
+<tr data-line="16">
+<td style="text-align:right">11</td>
+<td style="text-align:right">384</td>
+<td style="text-align:right">46</td>
+<td>23²·37·311</td>
+<td style="text-align:right">2467</td>
+</tr>
+<tr data-line="17">
+<td style="text-align:right">Total</td>
+<td style="text-align:right">1508</td>
+<td style="text-align:right">277</td>
+<td></td>
+<td style="text-align:right"></td>
+</tr>
+</tbody>
+</table>
+<p data-line="19">All 1,508 have zero bank hits. On 241 distinct shells, 277 represented hosts have four cells and contribute −8,864 to quadrature in total. The other 1,231 have no primitive cells and contribute zero. Charging every constructed host 32 debit units gives an upper bound of 48,256 units. The physical chart check reduces that to 8,864. An exponent sum of four alone would fail to distinguish the two populations.</p>
+<p data-line="21">For each represented host, the receiver validates four physical clocks and twelve ordered chord symbols. Each base cell sees exactly the three lower splits min(d,x/d) from the three distinct prime-power blocks d. The six unordered collisions give key 7 and the amplitude is 32. The five-stream Walsh transform and inverse recover the bins on the physical mod-24 lane. The eight prescreen witnesses use this same read as a diagnostic only. No prime-survival assertion follows from the power test.</p>
+<h2 id="reproduction" data-line="23">Reproduction</h2>
+<p data-line="25">From the v419 room, use the standalone environment and keep assertions enabled.</p>
+<pre><code data-line="27" class="language-bash">source env.sh
+for j in 1 2 3; do
+  python3 -B power419.py &gt; &quot;.work/power-$j&quot;
+  cmp powers.json &quot;.work/power-$j&quot;
+done
+</code></pre>
+<p data-line="35">All three outputs match SHA256 <code>2c528b5423e6e8c7e509c23b8b69c7503b550e08eee5a6c6901966965bb69475</code>.</p>
+<nav><a href="../index.html">All reports</a><a href="../archive/Astra_Kurama9thTail_CoupledFTDMFPSKQAMConicAndEndpointTower_v419/POWER.md">Markdown</a><a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_CoupledFTDMFPSKQAMConicAndEndpointTower_v419/POWER.md">Original in research</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

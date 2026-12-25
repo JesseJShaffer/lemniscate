@@ -1,0 +1,59 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Ouroboros dyadic split on Kirara&#x27;s conics · Kurama</title><link rel="stylesheet" href="../reader/style.css">
+</head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <a href="../../kurama-reports.html" style="font-size:13px;opacity:.85">← Portal</a> <a href="../../phoenix.html" style="font-size:13px;opacity:.85">Phoenix</a>
+<a href="../README.md">Shelf notes ↗</a></div></header><main><article><small>archive/Astra_Kurama9thTail_DyadicHenselRowSplitRail11AndMultiLanternCover_v424/HENSEL.md</small><nav><a href="../index.html">All reports</a><a href="../archive/Astra_Kurama9thTail_DyadicHenselRowSplitRail11AndMultiLanternCover_v424/HENSEL.md">Markdown</a><a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_DyadicHenselRowSplitRail11AndMultiLanternCover_v424/HENSEL.md">Original in research</a></nav><h1 id="the-ouroboros-dyadic-split-on-kiraras-conics" data-line="1">The Ouroboros dyadic split on Kirara's conics</h1>
+<p data-line="3">Take a clipped row <code>L ≤ u ≤ H</code>, a width <code>W &gt; 0</code> divisible by 8, and an odd residue <code>r &lt; W</code>. Use <code>f(u) = d²(u² + kv²)</code> with odd <code>k</code>, or <code>f(u) = d²(3v² − u²)</code> on the reflected sector <code>0 &lt; u &lt; v</code>. Every site over <code>r</code> has odd <code>d</code> and opposite horizontal and vertical parity.</p>
+<h2 id="reuse-the-parent-endpoints" data-line="5">Reuse the parent endpoints</h2>
+<p data-line="7">For each <code>j &lt; W</code>, set <code>u = L + j</code>. Keep the start exactly when <code>f(u) % W = r</code> and <code>rowEnd W u H</code> holds. Route it left if <code>f(u) % (2W) = r</code>, right if that remainder is <code>r + W</code>. These two sets partition the kept starts.</p>
+<p data-line="9">The proof uses
+[
+(u+tW)^2\equiv u^2\pmod{2W},\qquad
+(u+W/2)^2\equiv u^2+uW\pmod{2W}.
+]
+The first congruence needs only even width. For the second, put <code>W = 8m</code>, so <code>(W/2)² = m · (2W)</code>. The reflected proof uses the square congruence only within the valid clip, where natural subtraction is exact.</p>
+<p data-line="16">Reusing the old endpoints gives the <strong>parity</strong> of each freshly computed child list. The lists themselves can differ. For example, at width 24 the progression starting at 1 in the clip [1,25] has even count. At width 48 the two starts 1 and 25 each have odd count, yet both squares have the same residue modulo 48. Their combined parity is zero.</p>
+<h2 id="exactly-when-an-even-row-gains-two-odd-children" data-line="18">Exactly when an even row gains two odd children</h2>
+<p data-line="20">For each <code>0 ≤ j &lt; W/2</code> consider the two parent offsets <code>j</code> and <code>j + W/2</code> once. Sum one bit per pair by this table.</p>
+<table data-line="22">
+<thead>
+<tr>
+<th>Kept offsets</th>
+<th>Contribution to the left-child parity</th>
+</tr>
+</thead>
+<tbody data-line="24">
+<tr>
+<td>Neither</td>
+<td>0</td>
+</tr>
+<tr data-line="25">
+<td>Both, <code>v</code> even</td>
+<td>1, since the two addresses enter opposite children</td>
+</tr>
+<tr data-line="26">
+<td>Both, <code>v</code> odd</td>
+<td>0, since the two enter the same child</td>
+</tr>
+<tr data-line="27">
+<td>Exactly one</td>
+<td>1 if that start goes left, 0 otherwise</td>
+</tr>
+</tbody>
+</table>
+<p data-line="29">If the parent has even count, <strong>both children are odd iff this sum is odd</strong>. This is <code>positive_force</code> and <code>reflected_force</code>. The formula requires a residual child test only on unpaired offsets. It handles empty clips as well. Across the shell, sum row bits and include the odd-power correction on the correct child before testing parity. A gain on an isolated row can cancel against another row.</p>
+<h2 id="vertical-parity-controls-pairing-only" data-line="31">Vertical parity controls pairing only</h2>
+<p data-line="33">At <code>N = 2315, d = 1, k = 3, v = 1337</code>, the clip is [1,33]. With <code>W = 48</code>, the even horizontal twins 4 and 28 both lift from 19 to 67 modulo 96. The even twins 8 and 32 both stay on 19. All four meet the endpoint condition. Thus a fixed <code>v²</code> permits <strong>both</strong> destinations within one parent. See <code>same_vertical_pair</code>.</p>
+<h2 id="lean-map" data-line="35">Lean map</h2>
+<ul data-line="37">
+<li><code>Hensel424</code> proves the square congruences and their effect on child residues.</li>
+<li><code>HenselSample424</code> proves the general short-period sum and disjoint partition.</li>
+<li><code>HenselRow424</code> and <code>HenselPell424</code> connect these sets to the full-width positive and reflected endpoint lists.</li>
+<li><code>HenselTwins424</code> proves both paired-start rules on the clipped sets.</li>
+<li><code>HenselPair424</code> proves the tally and the exact gain criterion.</li>
+</ul>
+<nav><a href="../index.html">All reports</a><a href="../archive/Astra_Kurama9thTail_DyadicHenselRowSplitRail11AndMultiLanternCover_v424/HENSEL.md">Markdown</a><a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_DyadicHenselRowSplitRail11AndMultiLanternCover_v424/HENSEL.md">Original in research</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

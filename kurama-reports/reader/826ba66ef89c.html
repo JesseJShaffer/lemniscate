@@ -1,0 +1,48 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phoenix 9B.13 — Interlocking square and cube cutoffs and the reflected fold · Kurama</title><link rel="stylesheet" href="../reader/style.css">
+</head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <a href="../../kurama-reports.html" style="font-size:13px;opacity:.85">← Portal</a> <a href="../../phoenix.html" style="font-size:13px;opacity:.85">Phoenix</a>
+<a href="../README.md">Shelf notes ↗</a></div></header><main><article><small>archive/EFT_Step9B17_Visible_Schur/interlock-notes.md</small><nav><a href="../index.html">All reports</a><a href="../archive/EFT_Step9B17_Visible_Schur/interlock-notes.md">Markdown</a><a href="../../ExactFlickerTheorem/research/EFT_Step9B17_Visible_Schur/interlock-notes.md">Original in research</a></nav><h1 id="phoenix-9b13--interlocking-square-and-cube-cutoffs-and-the-reflected-fold" data-line="1">Phoenix 9B.13 — Interlocking square and cube cutoffs and the reflected fold</h1>
+<h2 id="scope-and-inputs" data-line="3">Scope and inputs</h2>
+<p data-line="4">Step 9B.12's analytic formula covers all odd integers. Extra wheel screens or a fixed Fine-14 mask require a new transfer identity. Volume 2 Act LXXXVII and v435 W2 supply the scale inequality. The v438 rational phase guard at line 1103 forbids treating the switch as an additive character. We use it only as a rotation. Kirara #174 supplies H(x)=(x²−x)/2. The paired polynomial evaluation, minimum bounds and interval implementation here are new applications. No kernel changes. No claims of an all-height result or new record height.</p>
+<h2 id="1-what-can-introduce-a-zero" data-line="6">1. What can introduce a zero?</h2>
+<p data-line="7">Let χ be χ₄ or its square (odd principal character). Put s=σ+it, 1/2&lt;σ≤0.6, z=ks, a=Re z, k=2 or 3. B is odd. Write
+T(B)=sum over odd b≥B of χ(b)^k b^(-z),
+F(B)=Lχ(s) T(B)/L_{χ^k}(z).
+This follows for σ&gt;1 from the unique maximal k-power base. Use its continuation here, where a&gt;1. The denominator has an absolutely converging nonzero Euler product. The odd principal numerator is (1−2^(-s))ζ(s) and the other numerator is β(s). The first multiplier cannot vanish at σ&gt;0.</p>
+<p data-line="12">Let ΔT(B)=T(B)−T(B+4), f(x)=x^(-z), and d(x)=f(x)−2f(x+4)+f(x+8). Then Δ³T=d(B)+d(B+2) for positive base signs. For the signed cubic it is χ₄(B)[d(B)−d(B+2)]. This uses the sign change over two and preservation over four.</p>
+<p data-line="14">By two integrations d(x)=(z)_2 times the integral of (x+u+v)^(-z-2) over [0,4]², with rising factorial (z)_j. The signed cubic difference introduces a third integral over [0,2] and replaces the integrand by (z)_3 (B+u+v+w)^(-z-3). Both integration masses equal 32, counting both squares in the plus case. With j=2 in the plus case, j=3 in the minus case and θ=|kt| log(1+10/B), project onto the midpoint phase after removing the prefactor. If θ&lt;π then
+|Δ³T| ≥ 32 |(z)_j| (B+10)^(-a-j) cos(θ/2) &gt; 0.
+The signed cubic is therefore covered too. No assumption on ζ enters this local estimate.</p>
+<h2 id="2-interlocking-schedule-and-inversion" data-line="18">2. Interlocking schedule and inversion</h2>
+<p data-line="19">Choose consecutive primorials R,S with S²&lt;R³. Take B₃=R+1 and B₂=S+1 to start on the odd grid. Require (S+1)²&lt;(R+1)³ as well. This puts the square onset below the cube onset. For |t|≤7006, 17# and 19# give B₃=510511, B₂=9699691 and θ&lt;1 in both channels. The scale inequality alone gives no phase bound. For a larger height T choose R+1&gt;30T with the same interlocks. The corresponding third differences are nonzero exactly when their respective numerators are nonzero.</p>
+<p data-line="21">For recovery one cannot assume a sum of nonzero differences is nonzero. The inverse uses weights binom(j+2,2) on Δ³T(B+4j), the halfsum H(j+2). Three telescopings give the formula because T=O(B^(1-a)), ΔT=O(B^-a), Δ²T=O(B^(-a-1)) at fixed s. We bound the recovered T directly.</p>
+<p data-line="23">Positive signs: compare each left rectangle of width 2 with the integral of f. This gives |T−B^(1−z)/(2(z−1))| ≤ integral_B^∞ |f'| = |z|B^(-a)/a. The relative error is ≤2|z(z−1)|/(a B).
+Signed cube: divide T by χ₄(B) to get alternating A. Then 2A−f(B) is the alternating sum of first differences at spacing 2. Pair adjacent terms to obtain second differences starting at B+4j. Their triangular integration kernels have height ≤2 and disjoint interiors. Thus |2A−f(B)| ≤ 2 integral_B^∞ |f''| = 2|z(z+1)|B^(-a-1)/(a+1).
+For R=29#, S=31#, B₃=6469693231, B₂=200560490131. Both relative errors are &lt;1/2 since |z|, |z±1|&lt;21022 and 4·21022²&lt;B₃. These larger cutoffs work for both raw and differenced tails. The schedule can keep growing with height. It cannot remove a common L-function zero.</p>
+<h2 id="3-independent-finite-test-for-the-principal-channel" data-line="27">3. Independent finite test for the principal channel</h2>
+<p data-line="28">For s±=1/2±δ+it, a zero on one side forces a zero on the other by conjugation and the zeta functional equation (gamma factors are regular and nonzero here). Form
+E=(ζ(s+)+ζ(s−))/2, O=(ζ(s+)−ζ(s−))/(2δ).
+O has a derivative limit. A reflected pair with δ&gt;0 requires E=O=0. At δ=0 a simple zero can have O≠0. The test never excludes zeros on the line itself. The #085 normalized defect is 2δ on the right.</p>
+<p data-line="32">For a Taylor polynomial in y±δ, y=i(t−t₀), evaluate the two components simultaneously. Starting at zero and reading descending coefficients c, update
+(E,O) ← (c+yE+δ²O, E+yO).
+This is multiplication modulo X²=δ², with the even crease H(y+δ)+H(y−δ)−2H(y)=δ². It avoids dividing interval errors by δ. Project either component Z by Re(hZ) where h=(a−ib)/(a+ib) has real part (a²−b²)/(a²+b²) and imaginary part −2ab/(a²+b²). Small integer pairs are fixed independently of ζ. The signed projection is checked on the whole box. No division by a possibly zero analytic value occurs.</p>
+<h2 id="4-interval-evidence-and-analytic-truncation" data-line="36">4. Interval evidence and analytic truncation</h2>
+<p data-line="37">boxes.py uses mpmath.iv interval arithmetic. The enclosure conclusions depend on correct outward rounding by that library. The two precisions share an implementation. This is computational evidence with explicit analytic errors, not a Lean or independently certified Arb verification.</p>
+<p data-line="39">At c=1/2+it₀ expand the Euler–Maclaurin expression
+P(s)=sum_{1≤n&lt;N} n^(-s)+N^(-s)[N/(s−1)+1/2+sum_{r=1..m} B_{2r}(s)<em>{2r−1}/((2r)! N^(2r−1))].
+Here B</em>{2r} are Bernoulli numbers. On |s−c|≤1, Re s≥−1/2 and each rising factor has modulus ≤H=floor(t₀)+2m+4. The periodic Bernoulli bound sup |B_{2m}({x})|/(2m)! ≤4/6^(2m) follows from its Fourier series. The integrated Euler–Maclaurin remainder is at most
+ε=4(H/(6N))^(2m) N²/(2m−2) &lt; 10^(-12).
+Both disks avoid the pole. Cauchy bounds each coefficient error through degree 24 by ε. On the unit circle |ζ|&lt;10^7: the sum and integral terms each cost at most N^(3/2), the half endpoint ≤sqrt(N), and the corrections together cost at most 4 sqrt(N) sum_{r≥1}(H/(6N))^(2r)/H using H/(6N)&lt;1/2. Add ε.</p>
+<p data-line="45">All horizontal segments used have |s−c|≤ρ=1/8. The omitted true Taylor tail for O is bounded via the derivative along that segment by 10^7 ρ^24 (25−24ρ)/(1−ρ)² &lt;10^(-12). The value tail for E is smaller. Coefficient errors add at most ε/(1−ρ)² for either. Combined error &lt;3·10^(-12), below the interval projection acceptance threshold 10^(-8). Consequently the selected component on every accepted box has magnitude &gt;9·10^(-9), subject to interval arithmetic correctness. The maximum of the two reflected ζ magnitudes is at least 9·10^(-9) δ. This last bound is for the maximum, not for either chosen side.</p>
+<h2 id="5-replay-and-remaining-work" data-line="47">5. Replay and remaining work</h2>
+<p data-line="48">Python 3 with mpmath 1.3.0, assertions enabled. Run in the extracted directory:
+python3 boxes.py 35
+python3 boxes.py 55
+python3 audit.py
+The CSV uses exact rational offsets from t₀. The two covered closed t ranges are [14.0625,14.1875] and [7005,7005.125], for 0&lt;δ≤0.1. Conjugation gives negative heights too. Four boxes use O, three use E. The audit checks disjoint interiors, total areas, equality of the two runs and exact scale inequalities. Its complex sample comparisons are diagnostics only. PhoenixInterlock.lean is an uncompiled algebra draft. The proof obligations for extension are coverage at all remaining heights, control of any simultaneous failure of the E/O test and separate L-function functional equations. No β nonvanishing test was run. A common zero of the principal numerator survives every scale and every linear fold of its multiples.</p>
+<nav><a href="../index.html">All reports</a><a href="../archive/EFT_Step9B17_Visible_Schur/interlock-notes.md">Markdown</a><a href="../../ExactFlickerTheorem/research/EFT_Step9B17_Visible_Schur/interlock-notes.md">Original in research</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

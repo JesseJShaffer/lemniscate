@@ -1,0 +1,52 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phoenix 9B.14 • Coset continuation at the three rulers · Kurama</title><link rel="stylesheet" href="../reader/style.css">
+</head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <a href="../../kurama-reports.html" style="font-size:13px;opacity:.85">← Portal</a> <a href="../../phoenix.html" style="font-size:13px;opacity:.85">Phoenix</a>
+<a href="../README.md">Shelf notes ↗</a></div></header><main><article><small>archive/EFT_Step9B14_Coset_Rulers/README.md</small><nav><a href="../index.html">All reports</a><a href="../archive/EFT_Step9B14_Coset_Rulers/README.md">Markdown</a><a href="../../ExactFlickerTheorem/research/EFT_Step9B14_Coset_Rulers/README.md">Original in research</a></nav><h1 id="phoenix-9b14--coset-continuation-at-the-three-rulers" data-line="1">Phoenix 9B.14 • Coset continuation at the three rulers</h1>
+<h2 id="result" data-line="3">Result</h2>
+<p data-line="4">For a fixed complex s with 0 &lt; σ = Re s &lt; 1 the normalized finite coset statistic J_m below converges to 1 at a zero of ζ and escapes to infinity in modulus everywhere else. The approximation error can be bounded across an entire factorial height block. The dichotomy alone does not select the divergence branch. It applies on the critical line too.</p>
+<h2 id="native-inputs-and-grid" data-line="6">Native inputs and grid</h2>
+<p data-line="7">Volume 2 of the Adventure Log, Acts LXVII, LXXV (v428 M1, #175) and the v424 Trifecta entry, plus Step 9B.2's clipped wave deletion are the source conventions. The public grid at https://lemniscate.shaffer.one/pven-gven-grid has N=15..439, U=N²+2N and marks N, N/2, floor(U^(1/3)), floor(U^(1/5)). Those are distinct from the ruler readings. grid.csv evaluates the latter at both N and U. The shell is an arithmetic illustration, with no presumption that its root is an ordinate.</p>
+<p data-line="9">Write P_j for the product of the first j primes, P_0=1. For T≥1 set f=fLog T and l=pLog T, the last indices with f!≤T and P_l≤T. Thus l≤f. At integer m≥2 let W=product_{p≤m}p=P_{π(m)}, X=m!, Γ=X/W, φ=φ(W), ρ=φ/W and ε=(-1)^π(m). Keep l and π(m) distinct. The reciprocal ruler is 1+gLogQ(m)=1/m!, hence Γ(1+gLogQ(m))=1/W.
+(1+gLogQ(f+1))² &lt; T^(-2) ≤ (1+gLogQ(f))²,
+1/P_(l+1) &lt; 1/T ≤ 1/P_l.
+The first upper bound contracts by 1/(f+1)² on advancing the lower rung. At 7005 the brackets are [5040,40320) and [2310,30030). A height is measured by the rulers, while m is a freely chosen summation depth.</p>
+<h2 id="exact-continuations" data-line="14">Exact continuations</h2>
+<p data-line="15">For any X divisible by W define
+C(W,X;s)=sum_{n≤X,(n,W)=1} n^(-s) − ρ X^(1−s)/(1−s),
+E(W;s)=product_{p|W}(1−p^(-s)).
+This is the principal channel after undoing the Catalan character on odd integers. The original β channel requires its own argument. The subtraction centers the physical unit sum against its density, not its signed Catalan value.</p>
+<p data-line="20">Take an integer q≥2. Let A=C(W,qX;s)−C(W,X;s), the sum of fresh tiles minus their density integral. At a new prime q, n=q r is removed exactly for (r,W)=1 and r≤X. The new density is ρ(1−1/q), so
+C(qW,qX;s)=(1−q^(-s)) C(W,X;s)+A.
+This gives the pure primorial step with X=W=P_j, q=p_(j+1), and also the prime step q=m+1 for X=m!. At a composite factorial step q=m+1 the wheel stays W and the new C is C+A. Thus in both cases
+C_new/E_new = C_old/E_old + A/E_new.
+The explicit expression retains the phase n^(-it). The geometric grid alone cannot replace that phase.</p>
+<h2 id="error-proof" data-line="26">Error proof</h2>
+<p data-line="27">For M integral write the Euler–Maclaurin expansion of the inclusive partial sum
+sum_{n≤M} n^(-s) = ζ(s)+M^(1−s)/(1−s)+M^(-s)/2 − s M^(-s−1)/12 + r.
+Including the third derivative endpoint and bounding the periodic fourth Bernoulli polynomial by 1/30 gives
+|r| ≤ K(s) M^(−σ−3),    K(s)=|s(s+1)(s+2)|(1+|s+3|/(σ+3))/720.
+Indeed the last integral is bounded by |(s)<em>4|/720 times the integral of x^(−σ−4) from M to infinity. The formula extends from σ&gt;1 by the convergent remainder. Insert M=X/d with coefficient μ(d)d^(-s) for d|W. The half-endpoint cancels since sum μ(d)=0. The next sum is product(1−p)=εφ. Consequently
+C = E ζ(s) − ε s φ X^(−s−1)/12 + R,
+|R| ≤ K(s) X^(−σ−3) product</em>{p|W}(1+p³) =: L.
+Everything on the left of the finite exclusion test |C+ε s φ X^(−s−1)/12|&gt;L uses finite sums. This is a sufficient condition. An inconclusive test never identifies a zero.</p>
+<p data-line="36">For the pure primorial sequence X=W=P_j, product(1+p³)≤2 W³ by comparison with sum n^(-3). Also |E|≥(1−2^(−σ))^j and P_j≥(j+1)!. Hence |C/E−ζ| ≤ (|s|/12+2K) P_j^(−σ)/(1−2^(−σ))^j. This bound is summable over j for fixed s, uniformly on compact subsets of the strip. By the difference identity, the series of normalized centered fresh tiles converges absolutely. This applies to grouped tiles, not to absolute values of the original Dirichlet series terms.</p>
+<h2 id="factorial-resolution-and-divergence-test" data-line="38">Factorial resolution and divergence test</h2>
+<p data-line="39">Set J_m=−12 ε X^(s+1) C/(s φ). Then
+|J_m−1 + 12 ε X^(s+1) E ζ(s)/(s φ)| ≤ 24 m K(s)/(|s| Γ²) =: b_m.
+Indeed product(1+p³)/φ ≤ 2m W² using product(1−1/p)^(-1)≤product_{r=2..m} r/(r−1)=m. Γ includes every even factor from 4 to m, so Γ≥2^(floor(m/2)−1) floor(m/2)!. Thus b_m→0. At a zero J_m→1. At a nonzero point the magnitude of the ζ term is at least
+12 |ζ(s)| X^σ Γ (1−2^(−σ))^m / |s|,
+which diverges. This proves the stated dichotomy. Equivalently the centered unscaled ratio |C_(m+1)/C_m| tends to 0 at a zero and to 1 elsewhere. At a zero the leading ratio is (m+1)^(−σ−1) times either m or 1. At a nonzero point the Euler ratio is either 1−(m+1)^(-s) or 1. Both eventually have a nonzero denominator.</p>
+<h2 id="uniform-height-error-and-exact-missing-condition" data-line="45">Uniform height error and exact missing condition</h2>
+<p data-line="46">For k=fLog T, H=(k+1)!, choose m=4(k+1). Across |t|≤H and 1/2≤σ≤0.6,
+K(s)/|s| ≤ (H+5)^3/360,   Γ≥2^(2k+1) H².
+The latter uses (2k+2)!≥((k+1)!)². Hence b_m≤m(H+5)^3/(15·2^(4k+2) H⁴), summable over k. This controls the radius of the permitted disk about 1 if s is a zero. It says nothing about the actual distance to its center. To exclude zeros, prove |J_m−1|&gt;b_m at some depth for each point. The displayed depth is a sufficient error schedule, not a necessary depth or a guaranteed separation schedule.</p>
+<p data-line="50">A compact exhaustion avoids requesting a positive margin arbitrarily close to an actual on-line zero. For integers j≥11 use 1/2+1/j≤σ≤0.6 and |t|≤j. Absence of zeros on that rectangle implies a positive minimum by compactness and therefore a common successful m by the bounds above. Conversely any such successful m excludes all zeros there. Covering that collar alone still leaves 0.6&lt;σ&lt;1. To test the full right half use upper endpoint 1−1/j and the same compactness argument. A multiple critical-line zero also prevents a generic assertion of a positive reflected difference margin at δ=0.</p>
+<h2 id="reproduction-and-limits" data-line="52">Reproduction and limits</h2>
+<p data-line="53">Run python3 audit.py, python3 probe.py 32 and python3 probe.py 48 with mpmath 1.3.0 and assertions enabled. The audit checks ruler arithmetic, divisor moments, coset sets and pole-density transport. The probe directly enumerates units at 7!, 8!, 9! on W=210, without a ζ call. The input t=14.1347251417346938 is a decimal approximation. The probe at δ=0 is inconclusive at all three depths. δ=10^(-6) clears the finite test at 8! and 9!. Two runs share the same interval implementation and depend on its outward rounding. The CSV gives interval endpoints. No neighborhood follows from a point check. The Lean file is an uncompiled algebra draft, not an analytic formalization. No production edits.</p>
+<p data-line="55">Open rulers.html locally for the two grid readings. The JavaScript values were compared with all 850 CSV readings in Node. No external resources are required.</p>
+<nav><a href="../index.html">All reports</a><a href="../archive/EFT_Step9B14_Coset_Rulers/README.md">Markdown</a><a href="../../ExactFlickerTheorem/research/EFT_Step9B14_Coset_Rulers/README.md">Original in research</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

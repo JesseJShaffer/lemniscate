@@ -1,0 +1,175 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phoenix · When the cube comes back to the prime · Kurama</title><link rel="stylesheet" href="../reader/style.css">
+</head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <a href="../../kurama-reports.html" style="font-size:13px;opacity:.85">← Portal</a> <a href="../../phoenix.html" style="font-size:13px;opacity:.85">Phoenix</a>
+<a href="../README.md">Shelf notes ↗</a></div></header><main><article><small>notes/PhoenixCube/README.md</small><nav><a href="../index.html">All reports</a><a href="../notes/PhoenixCube/README.md">Markdown</a></nav><h1 id="phoenix--when-the-cube-comes-back-to-the-prime" data-line="1">Phoenix · When the cube comes back to the prime</h1>
+<p data-line="3">24 December 2026 · <a href="12e1c1581b89.html">Signed comparison derivation</a> · <a href="../notes/PhoenixCube/lab/replay.py">Integer replay</a> · <a href="../notes/PhoenixCube/lab/receipt.json">54 cells and 271 nodal enclosures</a> · <a href="455b117fe971.html">Previous camp</a> · <a href="0c349638f6b2.html">Restart</a></p>
+<p data-line="5"><strong>Jesse's question was whether the cube is offset, and whether every higher power is a square or a square plus a cube.</strong> The answer depends on which coordinate we read. Exponents add, physical addresses multiply, and the logarithmic shift depends on the owner. The cube is the first overlap between a single copy of a prime and its own square.</p>
+<h2 id="1-the-power-scale" data-line="7">1. The power scale</h2>
+<p data-line="9">Use $r\ge 0$. Every positive power of a prime belongs to exactly one of the three rows.</p>
+<table data-line="11">
+<thead>
+<tr>
+<th>Exponent</th>
+<th>Address</th>
+<th>First terms at p = 2</th>
+</tr>
+</thead>
+<tbody data-line="13">
+<tr>
+<td>1</td>
+<td>$p$</td>
+<td>2</td>
+</tr>
+<tr data-line="14">
+<td>$2+2r$</td>
+<td>$(p^{r+1})^2$</td>
+<td>4, 16, 64, 256</td>
+</tr>
+<tr data-line="15">
+<td>$3+2r$</td>
+<td>$p^3(p^r)^2$</td>
+<td>8, 32, 128, 512</td>
+</tr>
+</tbody>
+</table>
+<p data-line="17">For example $2^5=2^3\cdot 2^2=32$. The plus in “square + cube” belongs to $5=2+3$. This describes odd <strong>exponents</strong>, including powers of 2. For $p^6$ the canonical rule selects $(p^3)^2$ once, even though $(p^2)^3$ gives the same value. In a formal depth variable $z$ the disjoint sum is</p>
+<p data-line="19">$$
+z+\frac{z^2}{1-z^2}+\frac{z^3}{1-z^2}=\frac{z}{1-z}.
+$$</p>
+<p data-line="23">The <a href="../../ExactFlickerTheorem/ExactSpecies/PrimeEX/ExSquareExCubeAbsorbers.lean#L122">PrimeEX local identities</a> give the cleared geometric rules. The <a href="../../ExactFlickerTheorem/ExactSpecies/PrimeEX/PrimeExDefinitions.lean#L15">local exponents</a> give $c_e=\min(e\bmod2,\lfloor e/2\rfloor)$, $r_e=e\bmod2-c_e$, $s_e=\lfloor e/2\rfloor-c_e$. Thus $e=r_e+2s_e+3c_e$.</p>
+<p data-line="25">In Newton coordinates write $n=DT^2$ with $D$ squarefree. The <a href="../../FlightOfThePhoenix/Scales/NewtonScale.lean#L35">recovery theorem</a> gives</p>
+<p data-line="27">$$
+C=\gcd(D,T),\quad R=D/C,\quad S=T/C,\qquad n=R S^2 C^3.
+$$</p>
+<p data-line="31">The pair $(D,T)$ already carries the cube. Keeping only $D$ would identify 2, 8 and 32. In <a href="../../FlightOfThePhoenix/Scales/NewtonScale.lean#L74">scale_roles</a>, entry of a square $m^2$ moves $a=\gcd(m,R)$ into the cube factor. From $n=p$, multiplying by $p^2$ produces $(R,S,C)=(1,1,p)$. Another step gives $(1,p,p)$. A different prime's square leaves the original prime in $R$.</p>
+<h2 id="2-the-offset-depends-on-the-shift" data-line="33">2. The offset depends on the shift</h2>
+<p data-line="35">Fix $q=2$, $h=\ln4$, order eight, box width $1/2$, and let $B$ denote the centered spline. The <a href="../../FlightOfThePhoenix/CatalanRail/Carrier.lean#L90">physical rows</a> have weight $w_{p^e}=2\ln(p)/\sqrt{p^e}$. Each step of two exponents multiplies the address by $p^2$, divides this weight by $p$ and advances the unshifted phase by $2t\ln p$. The spline is evaluated again at the new argument.</p>
+<p data-line="37">The down tap at a cube reads</p>
+<p data-line="39">$$
+\ln(p^3/q^2)=\ln p+2\ln(p/q).
+$$</p>
+<table data-line="43">
+<thead>
+<tr>
+<th>Address</th>
+<th>Down tap</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody data-line="45">
+<tr>
+<td>$4=2^2$</td>
+<td>$\ln(4/4)$</td>
+<td>Zero frequency, a signed constant</td>
+</tr>
+<tr data-line="46">
+<td>$8=2^3$</td>
+<td>$\ln(8/4)=\ln 2$</td>
+<td>Returns exactly to the prime</td>
+</tr>
+<tr data-line="47">
+<td>$16=2^4$</td>
+<td>$\ln(16/4)=\ln 4$</td>
+<td>Returns exactly to the square</td>
+</tr>
+<tr data-line="48">
+<td>$27=3^3$</td>
+<td>$\ln(27/4)$</td>
+<td>Keeps a distinct frequency</td>
+</tr>
+</tbody>
+</table>
+<p data-line="50">For $q=p^a$ the down tap subtracts $2a$ from the depth, so the first return from above the anchor to depth 1 is $2a+1$. The reflected depth $2a-1$ has the negative frequency and the same cosine. The square shift $q^2$ explains why the upper return is a cube when $a=1$.</p>
+<p data-line="52">There is also a near match across owners. Since $27+1=4\cdot 7$, the offset of the 27 down tap from the 7 center tap is $\ln(27/28)$. Its signed Crescent coordinate is $-1/55$, and $18\ln(28/27)&lt;2/3$. The two terms can share a Taylor anchor with an explicit remainder. Their addresses and weights must remain separate.</p>
+<h2 id="3-which-mask-preserves-the-signed-cost" data-line="54">3. Which mask preserves the signed cost?</h2>
+<p data-line="56">There are ten first powers, three squares, two cubes and one fourth power. The replay checks all sixteen $D,T,R,S,C$ tuples against EFT Space #1. The residue gates have sizes $(0,4,2,3,2,5)$ in order from 0 to 5.</p>
+<table data-line="58">
+<thead>
+<tr>
+<th>Six-ruler group</th>
+<th>Addresses</th>
+</tr>
+</thead>
+<tbody data-line="60">
+<tr>
+<td>Powers of 2 or 3</td>
+<td>2, 4, 8, 16, 3, 9, 27</td>
+</tr>
+<tr data-line="61">
+<td>Gate 1</td>
+<td>7, 13, 19, 25</td>
+</tr>
+<tr data-line="62">
+<td>Gate 5</td>
+<td><strong>5</strong>, 11, 17, 23, 29</td>
+</tr>
+</tbody>
+</table>
+<p data-line="64">The proposed second block of four plus four leaves <strong>5</strong> for the first block. It needs a distinct tag there since its owner exceeds 3. Either layout can store the addresses. An octonion associator ratio by itself gives no inequality on their signed sum. Likewise the Taylor orders 0 through 5 and the six residues are separate indices. At an arithmetic midpoint $b$, the two offsets add to $\ln(1-1/b^2)$, so mirror signs alone do not cancel the odd moments. A geometric midpoint gives opposite offsets, and unequal amplitudes still leave a signed difference.</p>
+<p data-line="66">For an exact polynomial mask, index each tap by $(n,d)$ where $d\in{-1,0,1}$, $r=n4^d$ and $\rho=\max(r,1/r)$. Keep the provenance list and sum the signed coefficients at each $\rho$ before bounding. This uses evenness of the cosine and the spline. The 16 physical rows have 21 active taps and 18 distinct absolute frequencies including the constant. Only two classes collide.</p>
+<table data-line="68">
+<thead>
+<tr>
+<th>Ratio</th>
+<th>Signed sources in units of $w_\rho B(\ln\rho)$</th>
+<th style="text-align:right">Sum of magnitudes</th>
+<th style="text-align:right">Magnitude after summing</th>
+</tr>
+</thead>
+<tbody data-line="70">
+<tr>
+<td>2</td>
+<td>+5 center of 2, −2 down from 2, −1 down from 8</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">2</td>
+</tr>
+<tr data-line="71">
+<td>4</td>
+<td>+5 center of 4, −1 down from 16</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">4</td>
+</tr>
+</tbody>
+</table>
+<p data-line="73">This is the retained-owner <a href="../../FlightOfThePhoenix/AnchorSquare/ThreeLanternOrigamiDragonStaffOctQBridge.lean#L169">absorber</a> in physical coordinates. For a derivative of order $j\ge 1$, the exact reduction in the triangle bound is</p>
+<p data-line="75">$$
+6w_2 B(\ln2)(\ln2)^j+2w_4 B(\ln4)(\ln4)^j.
+$$</p>
+<table data-line="79">
+<thead>
+<tr>
+<th>Sixth derivative majorant</th>
+<th style="text-align:right">Before grouping</th>
+<th style="text-align:right">After grouping</th>
+</tr>
+</thead>
+<tbody data-line="81">
+<tr>
+<td>All 16 prime powers</td>
+<td style="text-align:right">0.889390810220</td>
+<td style="text-align:right">0.716078228824</td>
+</tr>
+<tr data-line="82">
+<td>Ten retained terms in checkAt</td>
+<td style="text-align:right">0.629067241690</td>
+<td style="text-align:right">0.455754660295</td>
+</tr>
+</tbody>
+</table>
+<p data-line="84">The old two-pool program already groups owner 2. Credit this saving once. For all sixteen terms the eighth-order majorant rises to 0.815140157562. The cell price still falls because of the radius power and factorial.</p>
+<h2 id="4-what-happened-on-the-actual-comparison" data-line="86">4. What happened on the actual comparison?</h2>
+<p data-line="88">The new <a href="12e1c1581b89.html">calculation</a> keeps the ten retained terms and both original packets with their sixth-moment penalty. It bounds the signed difference against the very same 75 polynomial coefficients. The 54 closed cells covering $[9/2,18]$ all pass the $10^{-5}$ allowance on paper with outward integer arithmetic. The worst lower enclosure is $-11056871/10^{15}$. Deleting 5 at center 5 drops that comparison below $-1.0559$. Deleting 8 at center 10 drops it below $-0.1879$. Both controls deliberately change the carrier while holding the polynomial fixed.</p>
+<p data-line="90">The <a href="../../FlightOfThePhoenix/PronicCells/PronicPhysicalIntervalClosure.lean#L54">Lean implication</a> still takes the comparison as input. The new contour estimate, derivative transfer, interpolation proof and interval tables have <strong>not</strong> been checked by Lean. The calculation fixes $q=2$, the width and the center interval. It makes no assertion for growing support or all heights.</p>
+<h2 id="reproduce" data-line="92">Reproduce</h2>
+<p data-line="94">Run here with the NewMagik precomputed space mounted.</p>
+<pre data-line="96"><code>python3 -B lab/replay.py | cmp - lab/receipt.json
+python3 -B ../../../ExactFlickerTheorem/Tracking/Build_Audits/audit_nff_research_lab.py --mode eft --check-scale-guards lab
+sha256sum -c SHA256SUMS
+</code></pre>
+<p data-line="100">The <a href="../notes/PhoenixCube/lab/receipt.json">receipt</a> records the tap classes, signed enclosures, control cases and input hashes. Two runs agreed byte for byte. The <a href="../notes/PhoenixCube/AUDIT.log">EFT coding audit</a> checks implementation rules. Mathematical status is recorded separately above.</p>
+<nav><a href="../index.html">All reports</a><a href="../notes/PhoenixCube/README.md">Markdown</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

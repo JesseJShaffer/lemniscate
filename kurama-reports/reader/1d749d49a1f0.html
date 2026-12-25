@@ -1,0 +1,278 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comparing the three-lantern angular losses · Kurama</title><link rel="stylesheet" href="../reader/style.css">
+</head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <a href="../../kurama-reports.html" style="font-size:13px;opacity:.85">← Portal</a> <a href="../../phoenix.html" style="font-size:13px;opacity:.85">Phoenix</a>
+<a href="../README.md">Shelf notes ↗</a></div></header><main><article><small>notes/PhoenixAngular/README.md</small><nav><a href="../index.html">All reports</a><a href="../notes/PhoenixAngular/README.md">Markdown</a></nav><h1 id="comparing-the-three-lantern-angular-losses" data-line="1">Comparing the three-lantern angular losses</h1>
+<p data-line="3"><a href="f8821413ae58.html">Scaling derivation</a> · <a href="../notes/PhoenixAngular/lab/angles.py">208-bit interval replay</a> · <a href="../notes/PhoenixAngular/lab/receipt.json">Full amplitudes and receipts</a> · <a href="../../FlightOfThePhoenix/CompactLantern/SharpTurn.lean">Lean angular algebra</a> · <a href="../../FlightOfThePhoenix/CompactLantern/HEIGHT.md">Earlier continuous certificate</a></p>
+<p data-line="5"><strong>The supplied four aggregate ratios reproduce.</strong> The bare symbol (5-4\cos\theta=9-4u), (u=1+\cos\theta), has slope 4 and relative slope (4/9). A single row has a varying carrier angle. Its sharp linear loss bounds the magnitude after maximizing over that angle.</p>
+<p data-line="7">The sealed <a href="../../FlightOfThePhoenix/CompactLantern/README.md">packet</a> uses (q=2,\ Q=q^2,\ h=\log Q,\ x=\log n,\ w_n=2\Lambda(n)/\sqrt n). The order-eight spline (W) is the convolution of eight unit-area boxes of width (L). Let (A=5W(x), B=2W(x+h), C=2W(x-h), S=A+B+C). The sharp numerator is (K=(A(B+C)+4BC)/S) on the supported rows. For (L=1/2), (B=0) everywhere, (K=AC/S), and (K/S\le1/4) by ((A-C)^2\ge0).</p>
+<h2 id="sixteen-physical-rows-at-l12" data-line="9">Sixteen physical rows at (L=1/2)</h2>
+<table data-line="11">
+<thead>
+<tr>
+<th style="text-align:right">n</th>
+<th style="text-align:right">w</th>
+<th style="text-align:right">A</th>
+<th style="text-align:right">C</th>
+<th style="text-align:right">K</th>
+<th style="text-align:right">K/S</th>
+<th style="text-align:right">wK</th>
+</tr>
+</thead>
+<tbody data-line="13">
+<tr>
+<td style="text-align:right">2</td>
+<td style="text-align:right">0.980258</td>
+<td style="text-align:right">1.202874</td>
+<td style="text-align:right">0.481149</td>
+<td style="text-align:right">0.3436781875</td>
+<td style="text-align:right">0.204081633</td>
+<td style="text-align:right">0.3368933420</td>
+</tr>
+<tr data-line="14">
+<td style="text-align:right">3</td>
+<td style="text-align:right">1.268568</td>
+<td style="text-align:right">0.119379</td>
+<td style="text-align:right">1.521324</td>
+<td style="text-align:right">0.1106927900</td>
+<td style="text-align:right">0.067466689</td>
+<td style="text-align:right">0.1404213535</td>
+</tr>
+<tr data-line="15">
+<td style="text-align:right">4</td>
+<td style="text-align:right">0.693147</td>
+<td style="text-align:right">0.008327</td>
+<td style="text-align:right">1.917460</td>
+<td style="text-align:right">0.0082907213</td>
+<td style="text-align:right">0.004305108</td>
+<td style="text-align:right">0.0057466901</td>
+</tr>
+<tr data-line="16">
+<td style="text-align:right">5</td>
+<td style="text-align:right">1.439525</td>
+<td style="text-align:right">0.000352</td>
+<td style="text-align:right">1.668748</td>
+<td style="text-align:right">0.0003519803</td>
+<td style="text-align:right">0.000210880</td>
+<td style="text-align:right">0.0005066845</td>
+</tr>
+<tr data-line="17">
+<td style="text-align:right">7</td>
+<td style="text-align:right">1.470970</td>
+<td style="text-align:right">3.44025e−10</td>
+<td style="text-align:right">0.787347</td>
+<td style="text-align:right">3.44025e−10</td>
+<td style="text-align:right">4.36942e−10</td>
+<td style="text-align:right">5.06050e−10</td>
+</tr>
+<tr data-line="18">
+<td style="text-align:right">8, 9, 11, 13, 16, 17, 19, 23, 25, 27, 29</td>
+<td style="text-align:right">varies</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">positive</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+</tr>
+</tbody>
+</table>
+<p data-line="20">The final eleven rows contribute (0.609441498140) to (\sum wS). Their individual cosine terms still retain their sign. The single-tap magnitude bound discards it. At (n=2), evenness gives (A:C=5:2) exactly, recovering (K/S=10/49).</p>
+<table data-line="22">
+<thead>
+<tr>
+<th>Window</th>
+<th style="text-align:right">(\sum wS)</th>
+<th style="text-align:right">(\sum wK)</th>
+<th style="text-align:right">Ratio</th>
+<th style="text-align:right">Ratio divided by (4/9)</th>
+</tr>
+</thead>
+<tbody data-line="24">
+<tr>
+<td>Spline 1/2</td>
+<td style="text-align:right">9.237291733</td>
+<td style="text-align:right">0.483568071</td>
+<td style="text-align:right">0.052349551</td>
+<td style="text-align:right">0.117786489</td>
+</tr>
+<tr data-line="25">
+<td>Spline 4/5</td>
+<td style="text-align:right">11.054345688</td>
+<td style="text-align:right">1.494175743</td>
+<td style="text-align:right">0.135166367</td>
+<td style="text-align:right">0.304124325</td>
+</tr>
+<tr data-line="26">
+<td>Gaussian 0.35</td>
+<td style="text-align:right">9.882498147</td>
+<td style="text-align:right">0.856277559</td>
+<td style="text-align:right">0.086645861</td>
+<td style="text-align:right">0.194953187</td>
+</tr>
+<tr data-line="27">
+<td>Gaussian 0.50</td>
+<td style="text-align:right">11.410675454</td>
+<td style="text-align:right">1.717868619</td>
+<td style="text-align:right">0.150549249</td>
+<td style="text-align:right">0.338735810</td>
+</tr>
+</tbody>
+</table>
+<p data-line="29">The Gaussian sums include outward error for the omitted positive tails. The cutoff is doubled until the <a href="../../FlightOfThePhoenix/CrescentPair/lab/audit.py">earlier tail majorant</a> is below (10^{-26}) for the S sum, which also covers K. The support of each compact case is checked independently with EFT cardinal records. Widening the window gives (4/9) for each fixed row, but the aggregate weights change. <a href="f8821413ae58.html">The factorial derivation</a> gives the Gaussian aggregate limit (0.41) and the spline weighted-width limit (0.3979686782).</p>
+<h2 id="restoring-the-integral" data-line="31">Restoring the integral</h2>
+<p data-line="33">For fixed center (\tau), write (\theta=h\tau), (\Phi(s)=\operatorname{sinc}(Ls/2)^8), and (a(t)=\Re\psi(1/4+it/2)-\log\pi). Define
+[
+(M,D,E)(\tau)=\int_{\mathbb R}a(\tau+s)\Phi(s)(1,\cos(hs),\sin(hs)),\frac{ds}{2\pi}.
+]
+The correct signed combination is
+[
+W_{\rm arch}=5M-4D\cos\theta+4E\sin\theta .
+]
+The coefficient of (-u) with (M,D,E) held fixed is (4D). The (4E\sin\theta) term preserves the orientation. Neither is a derivative with respect to the moving center, since all three integrals depend on it.</p>
+<p data-line="43">The code evaluates the three transforms by applying the <a href="../../FlightOfThePhoenix/CompactLantern/README.md">physical digamma integral</a> to (W(x)\cos(\tau x)), ((W(x+h)+W(x-h))\cos(\tau x)/2), and ((W(x+h)-W(x-h))\sin(\tau x)/2). It checks the result against direct integration of the packet.</p>
+<table data-line="45">
+<thead>
+<tr>
+<th style="text-align:right">(\tau)</th>
+<th style="text-align:right">(5M)</th>
+<th style="text-align:right">(4D)</th>
+<th style="text-align:right">(4E)</th>
+<th style="text-align:right">(W_{\rm arch})</th>
+</tr>
+</thead>
+<tbody data-line="47">
+<tr>
+<td style="text-align:right">0</td>
+<td style="text-align:right">−8.873556</td>
+<td style="text-align:right">−2.309964</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">−6.563592</td>
+</tr>
+<tr data-line="48">
+<td style="text-align:right">10</td>
+<td style="text-align:right">2.078753</td>
+<td style="text-align:right">0.005895</td>
+<td style="text-align:right">0.005955</td>
+<td style="text-align:right">2.082888</td>
+</tr>
+<tr data-line="49">
+<td style="text-align:right">(\gamma_1)</td>
+<td style="text-align:right">3.815763</td>
+<td style="text-align:right">0.007027</td>
+<td style="text-align:right">0.004723</td>
+<td style="text-align:right">3.813802</td>
+</tr>
+<tr data-line="50">
+<td style="text-align:right">17.5</td>
+<td style="text-align:right">4.864804</td>
+<td style="text-align:right">0.007926</td>
+<td style="text-align:right">0.003979</td>
+<td style="text-align:right">4.856661</td>
+</tr>
+<tr data-line="51">
+<td style="text-align:right">(\gamma_2)</td>
+<td style="text-align:right">5.758050</td>
+<td style="text-align:right">0.008836</td>
+<td style="text-align:right">0.003407</td>
+<td style="text-align:right">5.761158</td>
+</tr>
+<tr data-line="52">
+<td style="text-align:right">100</td>
+<td style="text-align:right">13.264082</td>
+<td style="text-align:right">0.018471</td>
+<td style="text-align:right">0.000758</td>
+<td style="text-align:right">13.247360</td>
+</tr>
+<tr data-line="53">
+<td style="text-align:right">500</td>
+<td style="text-align:right">20.980466</td>
+<td style="text-align:right">0.029157</td>
+<td style="text-align:right">0.000152</td>
+<td style="text-align:right">20.992653</td>
+</tr>
+</tbody>
+</table>
+<p data-line="55">At high center for fixed (L), ((M,D,E)=a(\tau)(W(0),W(h),0)+O(1)). Indeed the digamma series bounds the derivative in magnitude by (\tfrac12\sum_{j\ge0}(j+1/4)^{-2}), and (\int |s|\Phi(s),ds) is finite. The same series gives (a(\tau)\to\infty) by retaining any fixed initial harmonic segment. The relative cosine coefficient (4D/(5M+4D)) therefore tends to (4W(h)/(5W(0)+4W(h))=0.0013876971454) for (L=1/2). This is a high-center statement at fixed width, separate from the growing-width calculation.</p>
+<h2 id="signed-owner-test" data-line="57">Signed owner test</h2>
+<p data-line="59">Put (\ell=\log 2). The source owner contributes exactly
+[
+P_2=2\ell[-W(0)+\sqrt2,W(\ell)\cos(\ell\tau)+2W(h)\cos\theta].
+]
+The fixed anchor in the gap is (+1.3290822128832). The other owners give ((S_f,K_f)=(6.01468083033,0.140928038511)), with (99.64%) of (K_f) coming from (n=3). The first lower bound is (W_{\rm arch}-P_2-S_f+K_fu). In that expression the algebraic coefficient of (u) is (K_f-4D-4\ell W(h)) after expanding (\cos\theta=u-1). The sine and half-angle remain. At (\tau=10) this coefficient is (+0.1304156612).</p>
+<p data-line="65">For the second bound take the owners of every center-active address. This automatically selects ({2,3,5,7}) and keeps all ten of their powers in the support. Let (P_{\rm kept}) be their signed sum. The six remaining addresses are (11,13,17,19,23,29).</p>
+<p data-line="67">For any down-only residual row the contribution to the gap is (+w_n C_n\cos(\tau(x_n-h))). Set (R_j=\sum_{\rm residual} w_n C_n(x_n-h)^j). Use
+[
+W_{\rm arch}-P_{\rm kept}+\max\left{-R_0,<br />
+R_0-\frac{\tau^2R_2}{2},<br />
+R_0-\frac{\tau^2R_2}{2}+\frac{\tau^4R_4}{24}-\frac{\tau^6R_6}{720}\right}.
+]
+Each entry of the maximum is a lower bound for every real center. Starting with (\cos y\le1), two integrations using (\cos''=-\cos) give successive alternating bounds, valid for both signs by evenness. The sixth-degree entry loses at most (\tau^8 R_8/8!).</p>
+<table data-line="75">
+<thead>
+<tr>
+<th style="text-align:right">Center</th>
+<th style="text-align:right">Source exact, other rows bounded individually</th>
+<th style="text-align:right">Kept towers, residual bounded by (-R_0)</th>
+<th style="text-align:right">Best of the three residual bounds</th>
+<th style="text-align:right">Direct gap</th>
+</tr>
+</thead>
+<tbody data-line="77">
+<tr>
+<td style="text-align:right">0</td>
+<td style="text-align:right">−11.443603</td>
+<td style="text-align:right">−0.332571</td>
+<td style="text-align:right">8.80521e−6</td>
+<td style="text-align:right">8.80521e−6</td>
+</tr>
+<tr data-line="78">
+<td style="text-align:right">1/4</td>
+<td style="text-align:right">−11.427644</td>
+<td style="text-align:right">−0.326781</td>
+<td style="text-align:right">9.26795e−6</td>
+<td style="text-align:right">9.26808e−6</td>
+</tr>
+<tr data-line="79">
+<td style="text-align:right">10</td>
+<td style="text-align:right">−2.800831</td>
+<td style="text-align:right">0.377021</td>
+<td style="text-align:right">0.377021</td>
+<td style="text-align:right">0.469470</td>
+</tr>
+<tr data-line="80">
+<td style="text-align:right">(\gamma_1)</td>
+<td style="text-align:right">−0.191422</td>
+<td style="text-align:right">2.025819</td>
+<td style="text-align:right">2.025819</td>
+<td style="text-align:right">2.150173</td>
+</tr>
+<tr data-line="81">
+<td style="text-align:right">17.5</td>
+<td style="text-align:right">−0.027851</td>
+<td style="text-align:right">3.232399</td>
+<td style="text-align:right">3.232399</td>
+<td style="text-align:right">3.445768</td>
+</tr>
+<tr data-line="82">
+<td style="text-align:right">(\gamma_2)</td>
+<td style="text-align:right">1.326841</td>
+<td style="text-align:right">9.776853</td>
+<td style="text-align:right">9.776853</td>
+<td style="text-align:right">9.882763</td>
+</tr>
+</tbody>
+</table>
+<p data-line="84">At (1/4) the quadratic alone gives (-2.57321\cdot10^{-5}). The sixth-degree improvement is material. The new replay tests ten centers. As a separate consequence of the prior <a href="../../FlightOfThePhoenix/CompactLantern/HEIGHT.md">continuous certificate</a>, on the full interval (|\tau|\le1) the sixth-degree floor is at least (8.805206\cdot10^{-6}-0.333012/40320&gt;5.45\cdot10^{-7}). This last argument uses the earlier bound and is not independent evidence of its validity.</p>
+<h2 id="reproduction" data-line="86">Reproduction</h2>
+<p data-line="88">Run from this directory with the pinned P2 environment. The code reads precomputed EFT owners, uses Arb, and prints JSON with enclosure strings. The two positive zero ordinates are center choices only. All arithmetic balances are computed without a zero sum. The supplied reports and production kernel are unchanged. No new Lean result is claimed.</p>
+<pre><code data-line="90" class="language-bash">set -eo pipefail
+P=../../../FrontierMCP/rooms/phoenix/p2/.venv/bin/python3
+&quot;$P&quot; -B lab/angles.py | cmp - lab/receipt.json
+python3 -B ../../../ExactFlickerTheorem/Tracking/Build_Audits/audit_nff_research_lab.py --mode eft --check-scale-guards lab
+sha256sum -c SHA256SUMS
+</code></pre>
+<nav><a href="../index.html">All reports</a><a href="../notes/PhoenixAngular/README.md">Markdown</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

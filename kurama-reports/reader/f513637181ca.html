@@ -1,0 +1,40 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phoenix · Step 9A · Catalan weighting and nested waves · Kurama</title><link rel="stylesheet" href="../reader/style.css">
+</head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <a href="../../kurama-reports.html" style="font-size:13px;opacity:.85">← Portal</a> <a href="../../phoenix.html" style="font-size:13px;opacity:.85">Phoenix</a>
+<a href="../README.md">Shelf notes ↗</a></div></header><main><article><small>archive/EFT_Step9A_Catalan_Flicker/README.md</small><nav><a href="../index.html">All reports</a><a href="../archive/EFT_Step9A_Catalan_Flicker/README.md">Markdown</a><a href="../../ExactFlickerTheorem/research/EFT_Step9A_Catalan_Flicker/README.md">Original in research</a></nav><h1 id="phoenix--step-9a--catalan-weighting-and-nested-waves" data-line="1">Phoenix · Step 9A · Catalan weighting and nested waves</h1>
+<p data-line="3">Arithmetic adapter for the Step 8 split. No kernel edits. The Lean file is an uncompiled algebra draft. Python mirrors the definitions in the sources below. Run python check.py with mpmath installed, then compare results.txt. The CSV has one row per nonempty source/target cell per adjacent wave pair. Source and target masses are exact fractions. Blank cells have zero count and mass.</p>
+<h2 id="kernel-correspondence" data-line="5">Kernel correspondence</h2>
+<p data-line="7">Tracking S1.13 records Pven (least prime factor) and Gven (greatest prime factor). The test uses the threshold version. Write n=g p where g contains all prime powers with base ≤ z and p all remaining powers. Their supports are disjoint. The unit has empty support. This differs from choosing just one least-factor owner. Every n has a unique split and w(n)=w(g)w(p). Preserve the entire exponent data for species classification. The local six markers aggregate into separate global Fine-14 classes. E6 and Oriel remain separate.</p>
+<p data-line="9">CatalanWeightingFunctions.catalanWeightQ gives w(n)=χ₄(n)/n². For W=2 mod 4, adjacent placements n=tW+r have χ₄(n)=(-1)^t χ₄(r). For 4 dividing W there is no sign flip. With A=W, form the ExactFlicker.waveSpeciesTurnoverEntry matrix over gcd(r,W)=1. Retain each cell's count and both masses Σw(n), Σw(n+W). Row sums give current populations and masses, column sums give next populations and masses. Sign transport alone misses denominator drift. For instance 9 and 49 are both SQ_A with positive sign, yet contribute 1/81 and 1/2401. For the actual pole kernels keep placements or sufficiently many moments as well.</p>
+<p data-line="11">The nested test implements primorial_catalan_weighted_pnPlusOne_recurrence at X=1. For U(W) the positive reduced residues below W and q the next prime, tile q copies, then remove q U(W). The signed child sum is</p>
+<pre data-line="13"><code>Σ_{r in U(W)} χ₄(r) Σ_{j=0}^{q−1} (−1)^j/(r+jW)^2 − w(q) Σ_{r in U(W)} w(r).
+</code></pre>
+<p data-line="15">The exact count is (q−1)|U(W)|. The CSV includes the transition from the last tiled wave to the next wave beyond the tile. That next wave is excluded from the child count. This is a reconstruction of the nested operation from the recurrence and turnover sources. I did not identify a single declaration named waves within waves.</p>
+<h2 id="transfer-to-the-horizontal-derivative-tests" data-line="17">Transfer to the horizontal derivative tests</h2>
+<p data-line="19">For any finite kernel K write n=2^a r with r odd. The exact identity is</p>
+<pre data-line="21"><code>Σ_{n≤N} K(n) = Σ_{a,r odd part; 2^a r≤N} w(r) χ₄(r) r² K(2^a r).
+</code></pre>
+<p data-line="23">Here a ranges over all nonnegative integers. Use all odd r, including the struck layers from each refinement exactly once. Classify 2^a r, not just r. A survivor-only wheel or applying w directly to n loses terms. This is an exact change of coordinates. In particular the inverse multiplier erases the apparent n^-2 decay and the χ₄ cancellation for ordinary zeta. For the χ₄-twisted series the extra sign is absent and only a=0 is needed. Neither identity licenses continued use of a divergent infinite sum in the collar.</p>
+<p data-line="25">The tests evaluate both finite Riemann–Siegel sums and their first two horizontal derivatives before applying χ(s) to the dual. The derivative multipliers are (−log n)^j and (+log n)^j. Apply the ordinary product rule for χ(s) and retain Step 8's remainder. These 54 comparisons test reindexing only. They do not recompute a clearance interval.</p>
+<h2 id="what-would-give-an-actual-gain" data-line="27">What would give an actual gain</h2>
+<p data-line="29">On an ordered cell with weights w_i and transported kernels H_i set M_j=Σ_{i≤j}w_i. The exact Abel expression is M_last H_last + Σ_{j&lt;last} M_j (H_j−H_{j+1}). Evaluate the complex sum before taking absolute values. For zeta, separate the two χ₄ lanes or keep their signed differences explicitly. Compare interval widths against direct evaluation on identical boxes. A gain needs a smaller enclosure after untwisting, including the changing phase and denominator. No improved B or D is asserted. The Pven dipole engine uses n times a masked character, a different moment from the Catalan mass. Its bounds need a separate transport argument.</p>
+<h2 id="source-files-in-the-supplied-drive" data-line="31">Source files in the supplied Drive</h2>
+<ul data-line="33">
+<li><a href="https://drive.google.com/file/d/1EvyhXaUurc7VhKbhRD8hW4GI96ghz7e8/view?usp=drivesdk">CatalanWeightingFunctions.lean</a></li>
+<li><a href="https://drive.google.com/file/d/1G_NxNvhItgS3aZIz-T_YhIDnf3f5J5nd/view?usp=drivesdk">AdditionalCatalan.lean</a></li>
+<li><a href="https://drive.google.com/file/d/1INkugl091St8_7P-pFclXiU4syqFG_I4/view?usp=drivesdk">ExactSpecies_canonicalDefinitions.lean</a></li>
+<li><a href="https://drive.google.com/file/d/1dNSWLgclRwuSdTcq91xby_qE07xf-tvw/view?usp=drivesdk">RSC_canonicalDefinitions.lean</a></li>
+<li><a href="https://drive.google.com/file/d/1PvA8CYY0RkuNKH-dWpj7SZZL4fGjC7Dn/view?usp=drivesdk">PrimeExDefinitions.lean</a></li>
+<li><a href="https://drive.google.com/file/d/1SFfrWQ9mpiheNyU8Gs_GllP4j5tBz5x2/view?usp=drivesdk">ExactFlicker.lean</a></li>
+<li><a href="https://drive.google.com/file/d/1TK6EwwfA0js1rcdz1Ol6Xfxai1LPVVU1/view?usp=drivesdk">ExactSpeciesBridge.lean</a></li>
+<li><a href="https://drive.google.com/file/d/1SNl3RT6tyQ8j7XGUoTUsBB8IyrvbWnpM/view?usp=drivesdk">WaveSegmentDefinition.lean</a></li>
+<li><a href="https://drive.google.com/file/d/1R8dUktLKYrMhvq5y_RY7EaoTINOkWgB9/view?usp=drivesdk">PvenFlickerFTDMBridge.lean</a></li>
+<li><a href="https://drive.google.com/file/d/1p793O575mw74SSyPUZWCVa04QBEEQU7l/view?usp=drivesdk">PvenDipoleAbelGainAndHybridCollarEngine.lean</a></li>
+<li><a href="https://docs.google.com/document/d/1vnX7JpW21obXtjjhTkpK0-3KDix1_wY1/edit?usp=drivesdk&amp;ouid=117156588016014647230&amp;rtpof=true&amp;sd=true">EFT_SetTheoretic_Logical_Map.md</a></li>
+</ul>
+<nav><a href="../index.html">All reports</a><a href="../archive/EFT_Step9A_Catalan_Flicker/README.md">Markdown</a><a href="../../ExactFlickerTheorem/research/EFT_Step9A_Catalan_Flicker/README.md">Original in research</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

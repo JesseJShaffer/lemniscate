@@ -1,0 +1,44 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EFT Step 7 | Simultaneous Ω/ω lenses, Crescent #085 and AllK · Kurama</title><link rel="stylesheet" href="../reader/style.css">
+</head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <a href="../../kurama-reports.html" style="font-size:13px;opacity:.85">← Portal</a> <a href="../../phoenix.html" style="font-size:13px;opacity:.85">Phoenix</a>
+<a href="../README.md">Shelf notes ↗</a></div></header><main><article><small>archive/EFT_Step7_Omega_Crescent/README.md</small><nav><a href="../index.html">All reports</a><a href="../archive/EFT_Step7_Omega_Crescent/README.md">Markdown</a><a href="../../ExactFlickerTheorem/research/EFT_Step7_Omega_Crescent/README.md">Original in research</a></nav><h1 id="eft-step-7--simultaneous-ωω-lenses-crescent-085-and-allk" data-line="1">EFT Step 7 | Simultaneous Ω/ω lenses, Crescent #085 and AllK</h1>
+<p data-line="2">Staged against the supplied v4.09.1-slim snapshot. No kernel edits. No all-height proof. The Lean file is a draft pending host elaboration. The Python checks are independent of Lean.</p>
+<h2 id="joint-arithmetic-on-positive-integers" data-line="4">Joint arithmetic on positive integers</h2>
+<p data-line="5">Use the native support cardinality w=ω and total exponent W=Ω. Their difference is repeatIndexDelta. The existing theorem repeatIndexDelta_eq_zero_iff_all_exp_one identifies W=w exactly with all occupied exponents equal to one. Guard n&gt;=1 explicitly. UNIT has w=W=0. Let Q(n)=[W=w], M(n)=(-1)^w Q(n), and P(n)=[w=1] log(n)/W (zero elsewhere). In Python the nonzero log is stored as the integer base p. Define D(n)=(-1)^(W+1) P(n). Thus every even prime-power depth flips sign. All logarithms in these analytic coefficients are natural.</p>
+<p data-line="7">Write * for Dirichlet convolution, 1 for the constant sequence, and e for the unit at n=1. The three observations interact exactly:</p>
+<ul data-line="8">
+<li>M<em>1=e and P</em>1=log.</li>
+<li>Q*M is supported on squares a² with value M(a). Locally (1+x)(1-x)=1-x².</li>
+<li>Q*D = Q(n)log(n) pointwise on the right. On p^j with j≥2 the two neighboring signs cancel. For squarefree n the surviving log terms sum to log(n). The unit contributes zero. Equivalently the signed prime-power series is -S'/S where S is the squarefree series. This is a meromorphic identity, not pointwise division at zeros.</li>
+<li>Q_k * [perfect kth powers]=1 by unique exponent division. Twisting by a completely multiplicative character gives χ on the right and χ(b)^k at b^k. The Python tests implement this separately for k=2,3,4,5. For k&gt;2 keep exponent depth. 24=2³·3 and 36=2²·3² have identical (ω,Ω)=(2,4) but opposite cube-free status.</li>
+</ul>
+<p data-line="13">All series identities start at Re(s)&gt;1. If F=L(s,χ), G=L(2s,χ²), then S=F/G, the M series is 1/F and S times that series is 1/G. The D series is -F'/F + 2 L'(2s,χ²)/G. Replace L by zeta for trivial modulus. At an F-zero in the right strip S vanishes, M continues to a pole, and D has residue minus the multiplicity. This is one zero condition viewed three ways. Never substitute a field's totalized inverse at a zero as a pole certificate.</p>
+<h2 id="lean-adapter" data-line="15">Lean adapter</h2>
+<p data-line="16">Run from the built EFT checkout with lake env lean /absolute/path/OmegaCrescent.lean. Check every printed axiom list and imports. The file targets the native selector, both LSeries identities for k=2, the geometry, the two AllK zero equivalences and the capstone iff statements. invCoeff and ppCoeff are definitions only. The joint convolution identities, interval estimates and analytic continuation of the auxiliary lenses are not formalized here.</p>
+<p data-line="18">For s≠0 let w=(1-s)/s and u=-w. The exact right crescent is |u|²&lt;1 and |w+1/2|²&gt;1/4. Both are essential. For example s=2 passes the first alone. At Re(s)=1/2 the first inequality is equality. The k-root identity is |w-(k-1)|²-k²=(1-2k Re(s))/|s|². Hence every point in the right crescent satisfies the AllK strict interior condition for k≥2. Its denominator is nonzero there. The actual AllK LSeries clause requires Re(s)&gt;1; the continued ratio is used inside the strip. This is Dirichlet GRH coverage only.</p>
+<h2 id="an-independent-falsifiable-local-condition" data-line="20">An independent, falsifiable local condition</h2>
+<p data-line="21">To avoid assuming that the reciprocal series converges in the crescent, choose a finite B_N=sum_{n≤N} M(n)χ(n)n^(-s) with raw weights or taper 1-log(n)/log(N). If |1-F B_N|&lt;1 then F≠0. Use an independent approximation A to F with error E. It suffices to prove |1-A B_N|+E|B_N|&lt;1. A failed bound means undecided. The log taper and cutoffs are experimental. No unknown E6, Oriel support or cancellation assumption enters. In particular, no choice of B can pass at a genuine zero.</p>
+<p data-line="23">lenses.py checks the coefficients through 100000, 824 rational points and ordinary plus χ4 series at 5+2i against absolute integral tails. It also probes 12 centers per family at three cutoffs. The ratio multiplication probe in the strip is a numerical consistency check only. boxes.py uses a different evaluation directly from Euler–Maclaurin, without calling a zeta or L oracle. Centers have real parts .501, .60, .85 and heights 0, 6.0209489046976, 14.1347251417347, 20. Each closed rectangle has coordinate half-width 10^(-7). The output has 72 rows for 12 geometric boxes × 2 functions × 3 cutoffs. Do not infer continuous coverage between boxes.</p>
+<p data-line="25">For a=1,1/4,3/4, use 64 Hurwitz terms and six Bernoulli corrections at X=64+a. On these boxes |s|&lt;21, |s+j|&lt;34 for j=0..11, Re(s)&gt;0. The periodic Bernoulli bound 4/6^12 times (34)^12 times the integral from 64 to infinity of x^(-12) gives E=4·64/11 (34/384)^12. χ4 uses 4^(-s)(ζ(s,1/4)-ζ(s,3/4)), conservatively allowing 2E. The output cost columns are upper endpoints rounded upward to 9 decimals, with a strict check. The two precisions agree. This relies on mpmath interval implementations and explicit tail reasoning. Independently recheck in a rigorous ball backend or Lean before promotion. The best of the two estimates is under 1 on each tested row, with worst upper bound 0.996281781. Neither raw nor tapered dominates.</p>
+<h2 id="reproduction" data-line="27">Reproduction</h2>
+<p data-line="28">Use Python 3 with mpmath 1.3.0, assertions enabled. In an extracted copy run:
+sha256sum -c SHA256SUMS
+python3 lenses.py
+python3 boxes.py 30
+python3 boxes.py 45
+diff boxes30.csv boxes45.csv
+Remaining global obligation: construct a certified covering of every right-crescent point for each target family, with finite witnesses and strict residual bounds, or a separate proof of nonvanishing. The examples do not supply it.</p>
+<h2 id="source-map" data-line="36">Source map</h2>
+<ul data-line="37">
+<li><a href="https://drive.google.com/file/d/1frxLewwfME8KmKU0qdjNOShPYYueUNkq/view?usp=drivesdk">Native exponent support</a></li>
+<li><a href="https://drive.google.com/file/d/1aSWU9u-EhrVYqmQ6eSGR9j7hvHgR78JD/view?usp=drivesdk">Crescent</a></li>
+<li><a href="https://drive.google.com/file/d/1P1A7QKxrxNdtEq0UoRFu40Nk6H7KGifC/view?usp=drivesdk">AllK definition</a></li>
+<li><a href="https://drive.google.com/file/d/1HaMbmcw5W39S_Gc5bg-ABNAIsGCW9JpZ/view?usp=drivesdk">AllK continuation</a></li>
+<li><a href="https://dlmf.nist.gov/27.4">Euler products</a>, <a href="https://dlmf.nist.gov/25.11">Hurwitz expansions</a>, <a href="https://dlmf.nist.gov/24.8">Bernoulli Fourier bounds</a>.</li>
+</ul>
+<nav><a href="../index.html">All reports</a><a href="../archive/EFT_Step7_Omega_Crescent/README.md">Markdown</a><a href="../../ExactFlickerTheorem/research/EFT_Step7_Omega_Crescent/README.md">Original in research</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

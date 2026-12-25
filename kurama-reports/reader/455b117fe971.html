@@ -1,0 +1,161 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phoenix camp · Where 102,673,936 comes from · Kurama</title><link rel="stylesheet" href="../reader/style.css">
+</head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <a href="../../kurama-reports.html" style="font-size:13px;opacity:.85">← Portal</a> <a href="../../phoenix.html" style="font-size:13px;opacity:.85">Phoenix</a>
+<a href="../README.md">Shelf notes ↗</a></div></header><main><article><small>notes/PhoenixCamp/README.md</small><nav><a href="../index.html">All reports</a><a href="../notes/PhoenixCamp/README.md">Markdown</a></nav><h1 id="phoenix-camp--where-102673936-comes-from" data-line="1">Phoenix camp · Where 102,673,936 comes from</h1>
+<p data-line="3">24 December 2026 · <a href="../notes/PhoenixCamp/trace.txt">All 16 rows</a> · <a href="../notes/PhoenixCamp/receipt.json">Arithmetic receipt</a> · <a href="../notes/PhoenixCells/explorer.html">Moving interval explorer</a> · <a href="../../FlightOfThePhoenix/PronicCells/PronicPhysicalIntervalClosure.lean#L54">Lean statement</a> · <a href="0c349638f6b2.html">Restart</a></p>
+<p data-line="5"><strong>What we have proved is an implication.</strong> Pick any center t₀ between 4½ and 18, endpoints included. If the signed comparison called <code>checkAt</code> holds there, then the continuous contribution exceeds the prime-power contribution by more than <strong>0.000102673936</strong> there. To claim that margin throughout the interval, we need the comparison throughout the interval.</p>
+<h2 id="1-start-with-the-subtraction-at-one-center" data-line="7">1. Start with the subtraction at one center</h2>
+<p data-line="9">At t₀ = 5 both contributions are negative. The prime-power sum is slightly more negative. Subtracting it brings us just above zero.</p>
+<table data-line="11">
+<thead>
+<tr>
+<th>Quantity</th>
+<th style="text-align:right">Value at 5, rounded</th>
+</tr>
+</thead>
+<tbody data-line="13">
+<tr>
+<td>Continuous contribution W_arch</td>
+<td style="text-align:right">−1.837589770912</td>
+</tr>
+<tr data-line="14">
+<td>Ten retained terms in W_prime</td>
+<td style="text-align:right">−1.760066113722</td>
+</tr>
+<tr data-line="15">
+<td>Six pooled terms in W_prime</td>
+<td style="text-align:right">−0.077859650060</td>
+</tr>
+<tr data-line="16">
+<td>All sixteen terms in W_prime</td>
+<td style="text-align:right">−1.837925763782</td>
+</tr>
+<tr data-line="17">
+<td>W_arch − W_prime</td>
+<td style="text-align:right"><strong>+0.000335992870</strong></td>
+</tr>
+</tbody>
+</table>
+<p data-line="19">Pause after the first ten terms. The difference is <strong>−0.077523657190</strong>. Subtracting the last six adds <strong>0.077859650060</strong>. This is why we keep their signs. In this example the last six change the answer from negative to positive.</p>
+<p data-line="21">These values illustrate one center. The <a href="../notes/PhoenixCamp/trace.py">replay</a> recomputes every prime-power term and uses the existing <a href="../notes/PhoenixRational/lab/receipt.json">archimedean enclosure</a>. It checks the difference against the <a href="../notes/PhoenixBands/lab/receipt.json#L653">earlier direct calculation</a>.</p>
+<h2 id="2-what-the-two-w-terms-measure" data-line="23">2. What the two W terms measure</h2>
+<p data-line="25">The experiment fixes q = 2 and takes eight unit-area boxes, each of width ½, convolved together. Call the resulting centered spline B. Its support runs from −2 to 2. Sliding the center t₀ changes the phases while retaining these same sixteen addresses.</p>
+<p data-line="27"><strong>W_arch is the continuous side.</strong> For each offset x set y = t₀ + x. Integrate the signed weight from the gamma factor using the spline's transform and the three-lantern multiplier. The exact <a href="../../FlightOfThePhoenix/CatalanRail/PhysicalIntervalComparison.lean#L10">integral</a> includes the normalization 1/(2π).</p>
+<pre data-line="29"><code>w(y) = Re ψ(¼ + iy/2) − ln π
+K(x) = sinc(x/4)⁸
+W_arch(t₀) = ∫ over all x of K(x) · [5 − 4 cos(y ln 4)] · w(y) dx / (2π)
+</code></pre>
+<p data-line="33">Here ψ is the logarithmic derivative of the gamma function and sinc(u) = sin(u)/u with value 1 at zero. The multiplier lies between 1 and 9. The weight w can change sign. The <a href="../../FlightOfThePhoenix/PronicCauchy/ScaledCircle.lean#L74">pronic approximation</a> uses 3 × 4 = 12 terms from the 4k + 1 rail. The next rail value is 49 = 7². This 7 is separate from the spline width.</p>
+<p data-line="35"><strong>W_prime is the discrete side.</strong> For each n = pᵏ use the owning prime p in the logarithm. The <a href="../../FlightOfThePhoenix/CatalanRail/Carrier.lean#L91">three taps</a> have weights 5, −2 and −2 because q² + 1 = 5 and q = 2.</p>
+<pre data-line="37"><code>G(u) = B(u) cos(t₀u)
+F(u) = 5G(u) − 2G(u + ln 4) − 2G(u − ln 4)
+W_prime(t₀) = sum of (2 ln p / √n) F(ln n) over n = pᵏ, k ≥ 1
+</code></pre>
+<p data-line="41">At n = 4 = 2² the owner is 2 and the last tap reads G(0). Its cosine is always 1. That tap contributes −2 ln(2) B(0) to W_prime and therefore <strong>+2 ln(2) B(0)</strong> to the difference. The full row also includes the center tap.</p>
+<p data-line="43">The last possible address satisfies n &lt; 4e², and 29 &lt; 4e² &lt; 30. <a href="../../FlightOfThePhoenix/CatalanRail/Carrier.lean#L78">The carrier proof</a> gives all sixteen prime powers. There are ten distinct primes.</p>
+<table data-line="45">
+<thead>
+<tr>
+<th>Treatment</th>
+<th>Addresses</th>
+</tr>
+</thead>
+<tbody data-line="47">
+<tr>
+<td>Keep the powers of 2</td>
+<td>2, 4, 8, 16</td>
+</tr>
+<tr data-line="48">
+<td>Keep the powers of 3, 5 and 7</td>
+<td>3, 5, 7, 9, 25, 27</td>
+</tr>
+<tr data-line="49">
+<td>Expand around 12</td>
+<td>11, 13</td>
+</tr>
+<tr data-line="50">
+<td>Expand around 18</td>
+<td>17, 19, 23, 29</td>
+</tr>
+</tbody>
+</table>
+<p data-line="52">The anchors 12 and 18 are reference positions. They add no prime-power terms. For each of the last six terms only the down-shifted tap survives. Their contribution to the difference has a plus sign in front of a cosine, which itself can be negative. The <a href="../../FlightOfThePhoenix/FactorialPools/PoolTaylor.lean#L186">two-pool Taylor bound</a> keeps degrees 0 through 5 and charges a sixth-order remainder. Multiplying through by 6! = 720 clears the factorial denominators.</p>
+<h2 id="3-reconstruct-the-right-side-on-paper" data-line="54">3. Reconstruct the right side on paper</h2>
+<p data-line="56">One unit here means one trillionth. The denominator 10¹² lets us do the subtraction with whole numbers. It has no role in choosing the number of terms or the number of primes.</p>
+<table data-line="58">
+<thead>
+<tr>
+<th>Step</th>
+<th style="text-align:right">Change in trillionths</th>
+<th style="text-align:right">Balance</th>
+</tr>
+</thead>
+<tbody data-line="60">
+<tr>
+<td>Start with the proved lower bound for the two-pool polynomial</td>
+<td style="text-align:right">+112,718,947</td>
+<td style="text-align:right">112,718,947</td>
+</tr>
+<tr data-line="61">
+<td>Allow the signed comparison to fall short by 1/100,000</td>
+<td style="text-align:right">−10,000,000</td>
+<td style="text-align:right">102,718,947</td>
+</tr>
+<tr data-line="62">
+<td>Allow for the integral approximation and both tails</td>
+<td style="text-align:right">−45,011</td>
+<td style="text-align:right"><strong>102,673,936</strong></td>
+</tr>
+</tbody>
+</table>
+<p data-line="64"><strong>112,718,947</strong> comes from <a href="../../FlightOfThePhoenix/RationalCover/IntervalFloor.lean#L646">one particular polynomial</a>. Write v = (t₀/18)². Then 1/16 ≤ v ≤ 1. Lean proves the polynomial clears the stated floor on that whole interval. At v = 1/16 its value in trillionths is approximately 112,718,947.303402170. Raising the integer floor by one would fail right there. The polynomial floor alone gives no minimum for the physical difference.</p>
+<p data-line="66"><strong>10,000,000</strong> is a chosen tolerance. It says how far the signed approximation is allowed to lie below the polynomial. The proof still needs to establish that it stays within this allowance.</p>
+<p data-line="68"><strong>45,011</strong> is a proved error ceiling. The <a href="../../FlightOfThePhoenix/PronicCells/PronicPhysicalIntervalClosure.lean#L12">two-sided bound</a> uses the closest possible height of t₀ + x. For negative offsets the height may reach zero. For positive offsets it is at least 4½. Using π &gt; 3.1415 gives these amounts in trillionths, rounded for display.</p>
+<table data-line="70">
+<thead>
+<tr>
+<th>Source</th>
+<th style="text-align:right">Upper allowance</th>
+</tr>
+</thead>
+<tbody data-line="72">
+<tr>
+<td>Negative offsets, −128 to 0</td>
+<td style="text-align:right">18,961.068579</td>
+</tr>
+<tr data-line="73">
+<td>Positive offsets, 0 to 128</td>
+<td style="text-align:right">17,743.675025</td>
+</tr>
+<tr data-line="74">
+<td>Both tails outside that interval</td>
+<td style="text-align:right">8,306.115820</td>
+</tr>
+<tr data-line="75">
+<td>Total before rounding up</td>
+<td style="text-align:right"><strong>45,010.859424</strong></td>
+</tr>
+</tbody>
+</table>
+<p data-line="77">The strict <strong>&gt;</strong> in the final claim comes from the strict integral error bound below 45,011 trillionths. The Taylor penalty is inside the signed comparison. The midpoint error, if we use quadrature, must fit inside the comparison allowance. Charging either again would count it twice.</p>
+<h2 id="4-what-remains-to-prove" data-line="79">4. What remains to prove</h2>
+<p data-line="81">Use A for the corrected twelve-term integral truncated to offsets [−128,128], C for the signed ten retained terms, and P for the polynomial at (t₀/18)². Let R be the contribution of the last six addresses to the difference. Let L be its Taylor lower bound, including the remainder.</p>
+<pre data-line="83"><code>R ≥ L = (packets − penalty) / 720                         proved
+P ≥ 112,718,947 / 10¹²                                  proved
+W_arch &gt; A − 45,011 / 10¹²                              proved
+A − C + L ≥ P − 10,000,000 / 10¹²                       required
+</code></pre>
+<p data-line="88">The last line is <a href="../../FlightOfThePhoenix/PronicCauchy/PronicWindow.lean#L92">checkAt</a>. Substituting it into W_arch − C + R gives the claimed strict lower bound. The <a href="../../FlightOfThePhoenix/PronicCells/PronicPhysicalIntervalClosure.lean#L54">transfer theorem</a> takes that line as a hypothesis.</p>
+<p data-line="90"><strong>The question to take back to the team</strong> is whether the combined signed expression A − C + L can ever fall more than 0.00001 below P as we slide the center from 4½ to 18. Track the terms at the same center. The separate worst cases may occur at different centers.</p>
+<p data-line="92">The <a href="b9860f7a0dd3.html#4-the-remaining-signed-comparison">midpoint route</a> breaks this into a curvature proof and a finite cover of the center interval with signed bounds. The 69,632 quadrature cells partition the offset x. They do not cover the moving centers t₀. This camp ends at that distinction. A proof here would settle this fixed test and interval only.</p>
+<h2 id="replay" data-line="94">Replay</h2>
+<p data-line="96">From this directory in the original NewMagik workspace, run the two checks below. They use the earlier exact coefficient list, the EFT address set, and integer intervals for the sixteen terms. The illustrated analytic value at 5 comes from the prior calculation. The replay does not call Lean or change the research packages.</p>
+<pre data-line="98"><code>python3 -B trace.py | cmp - trace.txt
+python3 -B trace.py --json | cmp - receipt.json
+</code></pre>
+<nav><a href="../index.html">All reports</a><a href="../notes/PhoenixCamp/README.md">Markdown</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

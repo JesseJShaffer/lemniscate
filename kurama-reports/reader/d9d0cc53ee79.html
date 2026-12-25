@@ -1,0 +1,138 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kurama v435 · Every positive shift, every occupied rail · Kurama</title><link rel="stylesheet" href="../reader/style.css">
+</head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <a href="../../kurama-reports.html" style="font-size:13px;opacity:.85">← Portal</a> <a href="../../phoenix.html" style="font-size:13px;opacity:.85">Phoenix</a>
+<a href="../README.md">Shelf notes ↗</a></div></header><main><article><small>archive/Sol_Kurama_LegendreAllShiftCatalanAndLobeNegBandCap_v435/README.md</small><nav><a href="../index.html">All reports</a><a href="../archive/Sol_Kurama_LegendreAllShiftCatalanAndLobeNegBandCap_v435/README.md">Markdown</a><a href="../../ExactFlickerTheorem/research/Sol_Kurama_LegendreAllShiftCatalanAndLobeNegBandCap_v435/README.md">Original in research</a></nav><h1 id="kurama-v435--every-positive-shift-every-occupied-rail" data-line="1">Kurama v435 · Every positive shift, every occupied rail</h1>
+<p data-line="3">Shelf #10 · MSN-KURAMA-V435-LEGENDRE-ALLSHIFT-CATALAN-AND-LOBENEG-DISCREPANCY · revision 1 · 23 December 2026</p>
+<p data-line="5">The Ouroboros, Kirara, Kurama and the Tanuki Librarian. The Phase-0 <a href="ecc5da1a5287.html">contract</a> fixes the carrier and the sign table. <a href="../../ExactFlickerTheorem/research/Sol_Kurama_LegendreAllShiftCatalanAndLobeNegBandCap_v435/VERIFY.log">Verification</a> and the <a href="../../ExactFlickerTheorem/research/Sol_Kurama_LegendreAllShiftCatalanAndLobeNegBandCap_v435/AXIOMS.log">dependency audit</a> cover both new modules.</p>
+<h2 id="what-is-now-proved" data-line="7">What is now proved</h2>
+<p data-line="9"><a href="../../ExactFlickerTheorem/research/Sol_Kurama_LegendreAllShiftCatalanAndLobeNegBandCap_v435/AllShiftComplementaryDivisorCatalan435.lean">AllShiftComplementaryDivisorCatalan435.lean</a> proves the strict comparison with the weight of one prime on <strong>every complete unit wave</strong> for squarefree W = 2V with 5 ∣ V and every integer shift t ≥ 1. This includes every generated primorial from 5# onward. The mass is the signed sum over all unit slots x = tW + r. Neither clipping a wave nor selecting only primes preserves the argument automatically.</p>
+<p data-line="11">Let c(m) = μ(m)χ₄(m). In the notation of the contract, <code>complementary</code> gives</p>
+<pre data-line="13"><code>((t+1) W)² S_all(W,t) = (−1)^t c(V) ∑_{m∣V} c(m) E(m,t).
+</code></pre>
+<p data-line="15">The complement d = V/m has c(d) = c(V)c(m). The common sign therefore includes μ(V), already −1 at V = 5. The Euler factor at 5 annihilates the shared endpoint. For odd m the midpoint error satisfies</p>
+<pre data-line="17"><code>0 ≤ −E(m,t) ≤ 3(t+1)² / (4m²t⁴).
+</code></pre>
+<table data-line="19">
+<thead>
+<tr>
+<th>Shift</th>
+<th>Bound for the absolute normalized sum</th>
+<th>How it is obtained</th>
+</tr>
+</thead>
+<tbody data-line="21">
+<tr>
+<td>t = 1</td>
+<td>7807/8000</td>
+<td>Opposing populations through m = 31 cost at most 929/1000 and 84/1000. Take the larger and add the odd tail 3/64.</td>
+</tr>
+<tr data-line="22">
+<td>t ≥ 2</td>
+<td>81/128</td>
+<td>The shift coefficient is at most 27/64 and the reciprocal-square sum is at most 3/2.</td>
+</tr>
+</tbody>
+</table>
+<p data-line="24">Both bounds are strictly below 1. The public results are <code>all_shift</code>, <code>universal_clearance</code> and <code>primorial_clearance</code>. They bound a signed signal. Existence of a prime still requires a comparison on the physical hosts.</p>
+<p data-line="26">For every positive rational a, <code>third_square</code> gives the Ouroboros factorization</p>
+<pre data-line="28"><code>−Δ³(1/a²) = 12(2a+3)(a(a+3)+1) / (a(a+1)(a+2)(a+3))².
+</code></pre>
+<p data-line="30"><code>inverse_power_pos</code> proves strict positivity for every integer p ≥ 2 by induction on the second and third differences. For the cleared numerator Pₚ, reflection sends Pₚ(−3−a) to −(−1)ᵖPₚ(a). A polynomial factor 2a+3 works for every even p. At p = 3 the numerator evaluates to 135/16 at −3/2, ruling out that polynomial factor. This tests the polynomial identity outside the positivity domain. <code>positive_midpoint_factor</code> keeps a positive rational quotient for all p on a &gt; 0.</p>
+<h2 id="the-four-bands-and-the-extra-square-budget" data-line="32">The four bands and the extra square budget</h2>
+<p data-line="34"><a href="../../ExactFlickerTheorem/research/Sol_Kurama_LegendreAllShiftCatalanAndLobeNegBandCap_v435/LobeNegBandSplitAndOrielDiscrepancy435.lean">LobeNegBandSplitAndOrielDiscrepancy435.lean</a> imports Sol v434 and Tanuki v434 W1 and W5. Each address x belongs to the original fifth-screen conic carrier. A four-cell host has three distinct sources. On <code>boundedFour N</code>, its greatest source g satisfies g ≤ N and x = gu. The W5 reverse matching makes u &gt; N and determines g uniquely. Each address is charged on x mod 12.</p>
+<table data-line="36">
+<thead>
+<tr>
+<th>Band</th>
+<th>Disjoint condition</th>
+<th>Consequence</th>
+</tr>
+</thead>
+<tbody data-line="38">
+<tr>
+<td>−C</td>
+<td>g³ ≤ N²</td>
+<td>A repeated source is compulsory.</td>
+</tr>
+<tr data-line="39">
+<td>A</td>
+<td>g³ &gt; N² and N &lt; 2g</td>
+<td>At most one u ≡ 1 mod 4 per g. At most one address per g on a fixed rail.</td>
+</tr>
+<tr data-line="40">
+<td>B</td>
+<td>g³ &gt; N² and 2g ≤ N &lt; 12g</td>
+<td>At most six u ≡ 1 mod 4 per g. At most <strong>two</strong> addresses per g on a fixed rail.</td>
+</tr>
+<tr data-line="41">
+<td>C</td>
+<td>g³ &gt; N² and 12g ≤ N</td>
+<td>The lower part of the neck can include repeated factors.</td>
+</tr>
+</tbody>
+</table>
+<p data-line="43">On a single rail the address difference is divisible by 12 and by g. Coprimality gives a stride of 12g. Thus <code>rail_slots</code> proves the count is at most k whenever N ≤ 6gk. The four bands partition the bounded four-cell carrier both globally and on each rail. Eight-cell hosts enter separately with coefficient six in units of eight.</p>
+<p data-line="45">Two carrier-verified Lean witnesses matter.</p>
+<ul data-line="47">
+<li>At N = 110 the address 12103 = 7²·13·19 meets the numerical B strip as well as −C. The cube cut takes priority. <code>literal_cut</code> proves that the overlap disappears for N ≥ 1728.</li>
+<li>At N = 19180 the address 367907303 = 59·71²·1237 lies on rail 11 and in C. The conic cell (3302,11237) verifies 3·11237² − 3302² = x with the required coprimality. Here u = 297419. <code>repeated_host_in_C</code> proves both membership and failure of squarefreeness.</li>
+</ul>
+<p data-line="50">There is a way to use a squarefree argument despite the second witness. With v = fifthHead N and U = N² + 2N, <code>repeat_source</code> finds a repeated prime p with v &lt; p ≤ N/(v+1). For N ≥ 33 the new bound covers <strong>all repeated bounded four-cell hosts in A, B, C and −C together</strong>.</p>
+<pre data-line="52"><code>#repeats ≤ ∑_{v &lt; p ≤ N/(v+1), p prime} (⌊U/p²⌋ − ⌊N²/p²⌋)
+         ≤ ⌊2N/v⌋ + ⌊N/(v+1)⌋.
+</code></pre>
+<p data-line="55"><code>squarefree_split</code> separates actual triples from repetitions. <code>squarefree_gate</code> uses this global prime-square bill once above an arbitrary transition K, with the exact selected-rail inequality below K. This alternative can overcharge small shells. The exact route retains every repeated address in its original band.</p>
+<h2 id="what-the-simplex-comparison-requires" data-line="57">What the simplex comparison requires</h2>
+<p data-line="59">For a chosen set of rails T, let S be its singleton supply, C its count of A+B+C hosts plus six times the eight-cell count, and R its actual −C count. Write Q = 2U₃ + 6U₄ for W1's 60-cell rational upper sum. Then <code>discrepancy</code> is 8C − QS. W1 bounds Q ≤ 37411/50000 &lt; 3/4. It gives a coefficient, with the remaining variation of the shell measured separately.</p>
+<p data-line="61"><code>floor_iff</code> proves the final target below is equivalent to OrielRailFloor. <code>cap_gate</code> gives a sufficient form with any upper bound b ≥ R and the smaller right side (12589/50000)S. <code>band_gate</code> uses the minimum of the global repeated cap and R, which equals R by <code>repeat_cap</code>. This minimum retains the exact tally and supplies no further saving by itself.</p>
+<h2 id="finite-replay" data-line="63">Finite replay</h2>
+<p data-line="65">The <a href="../../ExactFlickerTheorem/research/Sol_Kurama_LegendreAllShiftCatalanAndLobeNegBandCap_v435/probe_allshift_catalan_and_lobeneg_435.py">probe</a> and <a href="../../ExactFlickerTheorem/research/Sol_Kurama_LegendreAllShiftCatalanAndLobeNegBandCap_v435/receipt_435.json">receipt</a> cover 250 complete waves and 1,973 physical shells. The inverse powers 2, 3 and 4 were checked at 2,250 inputs counting the power. The integer scale 2¹¹² supplies directed bounds for wave sums. The slot coefficients were independently compared with the direct coprime χ₄ filter before weighting. The 11# first shift has a normalized termwise absolute sum strictly above 959 and at most 960. Its signed absolute upper bound rounds upward to 852351412/10⁹.</p>
+<table data-line="67">
+<thead>
+<tr>
+<th>Test</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody data-line="69">
+<tr>
+<td>N = 33 through 2000 and 2310, 5000, 19180, 30030, 100003</td>
+<td>1,973 selected-rail clearances, including the sufficient W1 comparison</td>
+</tr>
+<tr data-line="70">
+<td>Every rail summed without selection</td>
+<td>1,966 clearances. Misses at 49, 122, 368, 393, 486, 512 and 579</td>
+</tr>
+<tr data-line="71">
+<td>Deleted primes, raw w⁺ and normalized w⁺</td>
+<td>0 clearances each, with 176,230 live ghost rows</td>
+</tr>
+<tr data-line="72">
+<td>Owner and rail groups</td>
+<td>14,530 checked. Five B groups attain the two-address ceiling</td>
+</tr>
+<tr data-line="73">
+<td>Repeated hosts</td>
+<td>46 in B, 2 in C and 185 in −C. The literal strip tests would duplicate 41 addresses</td>
+</tr>
+<tr data-line="74">
+<td>All-rail cost at N = 100003</td>
+<td>3284/4339 before the late-owner refund and 2636/4339 after it</td>
+</tr>
+<tr data-line="75">
+<td>All-rail cost above 7271/10000 and above 37411/50000</td>
+<td>42 and 35 sampled shells respectively</td>
+</tr>
+</tbody>
+</table>
+<p data-line="77">The smallest observed selected-rail margin divided by selected supply was 3/19 at N = 579. The 60-cell calculation in Python agrees exactly with Lean's rational numerator and denominator. The finite results supply no uniform bound for the discrepancy.</p>
+<p data-line="79">The receipt stores each root in <code>unit8.by_root</code>. Its five weighted numerators use one common S. For a numerator x the ratio is x/S, its share of the reference is 10000x/(7271S), and its difference from the ceiling is (50000x−37411S)/(50000S). Compare the total to the ceiling once. The individual comparisons do not add. <code>unit8.per_rail_by_root</code> stores four groups in rail order 1, 5, 7, 11 with unweighted fields S, A, B, C, −C, H8. Supply vanishes at (41,11) and (42,5). The count comparison remains defined there.</p>
+<h2 id="exact-next-symbolic-lean-obligation" data-line="81">Exact next symbolic Lean obligation</h2>
+<pre data-line="83"><code>∀ N : ℕ, 33 ≤ N → ∃ T ⊆ mod12UnitRailsFinset, discrepancy N T + 8 * repeatCount N T + fifthCubes N &lt; (1 - certifiedSimplexCeiling) * supply N T
+</code></pre>
+<nav><a href="../index.html">All reports</a><a href="../archive/Sol_Kurama_LegendreAllShiftCatalanAndLobeNegBandCap_v435/README.md">Markdown</a><a href="../../ExactFlickerTheorem/research/Sol_Kurama_LegendreAllShiftCatalanAndLobeNegBandCap_v435/README.md">Original in research</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

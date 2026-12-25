@@ -1,0 +1,64 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two-thirds conic replay · Kurama</title><link rel="stylesheet" href="../reader/style.css">
+</head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <a href="../../kurama-reports.html" style="font-size:13px;opacity:.85">← Portal</a> <a href="../../phoenix.html" style="font-size:13px;opacity:.85">Phoenix</a>
+<a href="../README.md">Shelf notes ↗</a></div></header><main><article><small>archive/Astra_Kurama9thTail_TwoThirdsConicCollision_v399/CONIC.md</small><nav><a href="../index.html">All reports</a><a href="../archive/Astra_Kurama9thTail_TwoThirdsConicCollision_v399/CONIC.md">Markdown</a><a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_TwoThirdsConicCollision_v399/CONIC.md">Original in research</a></nav><h1 id="two-thirds-conic-replay" data-line="1">Two-thirds conic replay</h1>
+<p data-line="3">Run <code>python3 -B conic_probe.py</code> in this room. It uses the production <code>#016</code> pulse and <code>#171</code> bank promotion in <code>Python/eft_kernel_lib/ref/wave_bank_ref.py</code>. It rewrites only <code>conic.json</code>. The finite tests are separate from Lean.</p>
+<h2 id="inputs-and-independence" data-line="5">Inputs and independence</h2>
+<ul data-line="7">
+<li><code>seats</code> lifts each modulus through the wave coordinates using <code>#163 lifted_remainder_eq</code>. It obtains both masks from the generated bank through the lower-square head <code>h = floor(cbrt(N²))</code>. The lower mask uses <code>max(3, floor(sqrt N))</code>, imposing the unit rails also for N=6..8.</li>
+<li><code>lattice</code> visits the exact integer radius interval for each positive b. It follows <code>RailCells.railCell</code>, taking just one parent for each address. The primitive flag reads the reduced denominator of <code>2ab/x</code> from <code>GammaAddress.gamma_entry_full</code>. Across the shell, <code>EFT_ON</code> and <code>low_mixed</code> (EFT-OFF) use the same mixed score at the high and low masks. This ablation isolates the head change.</li>
+<li>On a primitive collision, <code>collision</code> checks the difference-of-squares equality at the parent coefficient and recovers both factors from the denominators of <code>(bc ± ad)/x</code> via <code>PairDenominator.conic_opposite</code>. This takes place <strong>after</strong> counting the cells. No prime in the corner interval is queried to compute the score.</li>
+<li>A separate square-cutoff pass then produces the true depth on every integer in the shell. Each prime power through the upper address contributes one unit, with a final unit for a remaining factor above N. This checks all labels, including every omitted prime, the two recovered factors, their split characters, the deleted-prime weight and the true parity weight <code>1 + (−1)^Ω</code>. Every high score is zero in both controls. The low score can be negative after deletion. It never becomes positive and is zero against the parity weight.</li>
+<li>A block is <code>[tW,(t+2)W)</code>, strictly between the two squares. The generated stage 3 ruler gives W=210. Apply the promoted <code>inheritedEnd</code> and <code>scanEnd</code> from <code>JhM6Frontier.freshGaps</code>, hence <code>641 ≤ t ≤ 57,173</code>, then demand <code>SquareGap</code>. All screen survivors here are already in the unit lanes. Blocks overlap and their totals count appearances. The distinct address summaries use the full shells only.</li>
+</ul>
+<h2 id="finite-results" data-line="13">Finite results</h2>
+<table data-line="15">
+<thead>
+<tr>
+<th>Domain</th>
+<th style="text-align:right">Cases</th>
+<th style="text-align:right">EFT-OFF positive</th>
+<th style="text-align:right">EFT-ON positive</th>
+<th style="text-align:right">Strict gains</th>
+<th style="text-align:right">Safe <code>2C+1 &lt; M₁</code></th>
+</tr>
+</thead>
+<tbody data-line="17">
+<tr>
+<td>Full shells 16..3,465</td>
+<td style="text-align:right">3,450</td>
+<td style="text-align:right">3,450</td>
+<td style="text-align:right">3,450</td>
+<td style="text-align:right">3,269</td>
+<td style="text-align:right">3,450</td>
+</tr>
+<tr data-line="18">
+<td>Fresh W=210 dual</td>
+<td style="text-align:right">50,336</td>
+<td style="text-align:right">49,733</td>
+<td style="text-align:right">50,336</td>
+<td style="text-align:right">29,278</td>
+<td style="text-align:right">50,336</td>
+</tr>
+</tbody>
+</table>
+<p data-line="20">At N=16..599 there are 50,244 distinct screened addresses and 49,164 primitive cells. The charge is twice 9,222 unordered pairs plus 17 cubes, leaving 30,703 primes. The five supplied spot ratios are exact. Other single shells include N=100,000 with charge 5,956 on 14,624 cells. The ratio is evaluated only for positive supply.</p>
+<p data-line="22">At t=26,351 the old mixed score −21 becomes 27. The minimum high score is 12 at t=54,666 (N=3,388), where the conservative margin is 11. The highest price fraction is 38/53 at t=48,749 (N=3,199), a different board. At N=11 the row 125 has one primitive and one contracted cell, while 143 has primitive cells (2,7) and (7,8). Thus the upper bound on the smaller prime is inclusive, since 143 = 11·13.</p>
+<h2 id="why-two-apparent-collision-ratios-arise" data-line="24">Why two apparent collision ratios arise</h2>
+<p data-line="26">The fixed R1 parent is Gaussian. Across N=16..3,465, R1 contains 131,394 screened semiprimes, comprising 63,996 split pairs and 67,398 inert pairs. The fixed-parent inert share here is 67,398/131,394. Across all four rails it is 270,064/526,251.</p>
+<p data-line="28">For a separate R1 diagnostic, let G count primitive cells of x = a² + b², 0 &lt; a &lt; b, and E count primitive cells of x = c² + 3d², c,d positive. Use the very same x. The auxiliary E cells never enter the ordinary four-rail sum.</p>
+<p data-line="30">The replay checks the R1 table pointwise. The possible (G,E) observed are (1,1) for primes or a prime cube, and (0,0), (2,0), (0,2), (2,2) for semiprimes. A surviving semiprime splits in both charts exactly when its two factors are 1 modulo 12. The corresponding finite check, with U the same represented cube exception, is</p>
+<pre data-line="32"><code>2 min(G,E) − GE − U = min(G,E) − 2 binom(min(G,E),2) − U.
+</code></pre>
+<p data-line="34">Both sides recover the prime indicator in the table. The auxiliary calculation is a Python diagnostic only. Among the same 131,394 R1 pairs, only 30,288 split in both charts, rejecting 101,106/131,394. This suggests one possible source of the roughly 77% figure. The cost falls by 67,416 and so does supply, from 325,081 to 257,665. The recovered prime count is unchanged at 197,079. At N=100,000 alone, the R1 charge/supply changes from 1,492/3,670 to 748/2,926.</p>
+<p data-line="36">R1 alone misses one full shell and seven fresh boards. In the N=22 shell its only screened addresses are 493 = 17·29 and 517 = 11·47. Keeping all rails matters.</p>
+<p data-line="38">The normalization can be checked algebraically, independently of a distribution conjecture. Suppose the semiprime-to-prime ratio is λ, a fraction s of semiprimes splits, and the cube count divided by the prime count is u. When the prime count is positive, the charged fraction is exactly</p>
+<pre data-line="40"><code>(2sλ + u) / (1 + 2sλ + u).
+</code></pre>
+<p data-line="42">Under the proposed model λ ≈ log 2 with negligible u and equal mod-12 unit classes, a single parent takes s ≈ 1/2 and gives log 2 / (1 + log 2). The R1 double condition takes s ≈ 1/4 and gives log 2 / (2 + log 2). These are illustrative substitutions. Neither is a uniform bound on individual shells or fresh blocks.</p>
+<nav><a href="../index.html">All reports</a><a href="../archive/Astra_Kurama9thTail_TwoThirdsConicCollision_v399/CONIC.md">Markdown</a><a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_TwoThirdsConicCollision_v399/CONIC.md">Original in research</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

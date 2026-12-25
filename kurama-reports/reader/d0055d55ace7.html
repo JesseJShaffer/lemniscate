@@ -1,0 +1,236 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two counting frames on one physical address · Kurama</title><link rel="stylesheet" href="../reader/style.css">
+</head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <a href="../../kurama-reports.html" style="font-size:13px;opacity:.85">← Portal</a> <a href="../../phoenix.html" style="font-size:13px;opacity:.85">Phoenix</a>
+<a href="../README.md">Shelf notes ↗</a></div></header><main><article><small>archive/KuramaSection9LanternsHandoff_v398/KURAMA.md</small><nav><a href="../index.html">All reports</a><a href="../archive/KuramaSection9LanternsHandoff_v398/KURAMA.md">Markdown</a><a href="../../ExactFlickerTheorem/research/KuramaSection9LanternsHandoff_v398/KURAMA.md">Original in research</a></nav><h1 id="two-counting-frames-on-one-physical-address" data-line="1">Two counting frames on one physical address</h1>
+<p data-line="3"><strong>Jesse · Section 9 · Astra | 20 December 2026 | Mathematical handoff</strong></p>
+<p data-line="5">These are deductions from the hypotheses of the cited EFT results and independent finite replays. The new deductions have not been checked in Lean. The uniform Legendre inequality remains open.</p>
+<h2 id="1-the-quadratic-and-a-cubic-repair" data-line="7">1. The quadratic and a cubic repair</h2>
+<p data-line="9">Take any subset of the integer shell N² &lt; x &lt; (N+1)² with N ≥ 16. Work on the unit rails mod 12 and retain addresses clearing primes through v = ⌊√N⌋. For the Gaussian version retain just rails 1 and 5. All primes in the intended shell or clipped subset on those rails survive this head.</p>
+<p data-line="11">Use exactly one parent chart per address. For 1,5 take x = a² + b² with 0 &lt; a &lt; b. For 7 take x = a² + 3b² with a,b positive. For 11 take x = 3b² − a² with 0 &lt; a &lt; b. Let m count all cells and let r count cells with gcd(x,2ab) = 1. This is the production convention in railCells and fullCells. It prevents counting one address through multiple charts. On the Gaussian chart the latter condition is just primitivity since x is odd.</p>
+<p data-line="13">The head gives Ω(x) ≤ 3 because (v+1)⁴ ≥ (N+1)². A square never lies in this interval. If r &gt; 0, full_inventory gives 2r = 2^ω(x) and rail_total_divisors gives 2m = τ(x). The prime direction follows from crossover_exact. Thus the following table is exhaustive for r &gt; 0. Primes denoted by different letters are distinct.</p>
+<table data-line="15">
+<thead>
+<tr>
+<th>Species</th>
+<th style="text-align:right">r</th>
+<th style="text-align:right">m</th>
+<th style="text-align:right">r(2−r)</th>
+<th style="text-align:right">r(2−m)</th>
+<th style="text-align:right">Added to r(2−m)</th>
+</tr>
+</thead>
+<tbody data-line="17">
+<tr>
+<td>p</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr data-line="18">
+<td>pq</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr data-line="19">
+<td>p³</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr data-line="20">
+<td>p²q</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">−2</td>
+<td style="text-align:right">2</td>
+</tr>
+<tr data-line="21">
+<td>pqs</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">−8</td>
+<td style="text-align:right">−8</td>
+<td style="text-align:right">8</td>
+</tr>
+</tbody>
+</table>
+<p data-line="23">Rows with r = 0 contribute zero throughout. In particular an inert square times a split prime can have m = 1 with r = 0.</p>
+<p data-line="25">Let C = Σ binom(r,2), T = Σ binom(r,3), M₁ = Σ r, M₂ = Σ r², Q = 2M₁ − M₂ = M₁ − 2C. Here T counts unordered triples <strong>of representations of the same x</strong>. Let U count represented prime cubes (r,m) = (1,2). By card_primeCubes_in_shell_le_one, 0 ≤ U ≤ 1.</p>
+<p data-line="27"><strong>Exact first identity</strong></p>
+<pre data-line="29"><code>P + U = Q + 2T = Σ r(r−2)(r−4)/3.
+</code></pre>
+<p data-line="31">If r = 4 there are six unordered pairs and four unordered triples. The four triples restore the eight units that the pair price overcharges. A cube with r = 1 mimics a prime. Keep U, bound it by one, or compute the mixed cubic below. These are integer counts on clipped sets, so the inequality for a safe quadratic-only certificate is Q &gt; 1 when U is unknown.</p>
+<p data-line="33"><strong>Exact second identity without an exceptional set</strong></p>
+<pre data-line="35"><code>P = Σ [r(2−m) + 2 binom(r,2)(m−r) + 2 binom(r,3)]
+  = Σ r(2−r)(4+2r−3m)/3.
+</code></pre>
+<p data-line="38">The first term is the existing conicFirst − conicBill. The second term counts two primitive cells and one additional nonprimitive cell, with weight two. The third term uses the same T as above. The two additions are nonnegative and count different types of triples. No primality query above v is involved in the score. All claims apply after clipping to any physical subinterval and after restricting to any of the selected rails.</p>
+<p data-line="40"><strong>Why a cubic?</strong> On the diagonal r=m, a polynomial in these counts must vanish at 0,2,4 and equal 1 at 1. This rules out any exact polynomial of total degree at most two on the full table. The mixed cubic attains degree three. The diagonal rows occur in actual shells, for example x = 287, 259, 6409 and 257 respectively. This degree statement concerns this choice of variables.</p>
+<p data-line="42">Do not carry the cubic unchanged below its rank horizon. At x = 5·13·17·29 = 32,045, N = 179, the Gaussian primitive count is 8. Dropping the head admits this row, where the cubic r(r−2)(r−4)/3 reads +64. At the intended head it is excluded. A safe extension to unscreened unit rails is r(2−m)(r−2)(r−4)/3 ≤ [prime]. It is exact on the table. For r ≥ 4 the sign follows from m ≥ r. For r = 1 use crossover_exact, and r = 2 is automatic. Values of r are zero or powers of two. The cost at higher ranks may be large.</p>
+<h2 id="2-what-097-can-receive" data-line="44">2. What #097 can receive</h2>
+<p data-line="46">On this carrier the exact conservation needed by ParityBypassCertificate is</p>
+<pre data-line="48"><code>N_winners + O_actual = A_supply + C_credit
+P         + (2C + U) = M₁       + 2T.
+</code></pre>
+<p data-line="51">Use disjoint natural tags for primitive cells, ordered unequal pairs, and cube exceptions. Embed winning prime addresses as their unique primitive cell. Use a separate tag for charges. This supplies the Finset cardinalities for the grounded record. Alternatively keep zero credit and use as obstruction the set of actual primitive cells on composite addresses, size 2C + U − 2T. The raw 2C + 1 is an upper bound, not the exact obstruction.</p>
+<p data-line="53">One rigorous <strong>sufficient</strong> route is any independently bounded subcollection T₀ of the triples, with</p>
+<pre data-line="55"><code>2C + 1 &lt; M₁ + 2T₀,   0 ≤ T₀ ≤ T.
+</code></pre>
+<p data-line="57">Indeed O_actual ≤ 2C + 1 &lt; M₁ + 2T₀ ≤ M₁ + 2T. The relaxed strict inequality suffices to call osp06_winners_pos_of_parity_bypass. The four-rail full shell proves the desired shell implication directly if supplied for every N with the finite base covered. The fresh-board version can feed the same blockPure as AstralMoon.generated_surplus. The two routes have different quantifiers. The Gaussian-only version asks for a prime on a subset of the rails.</p>
+<p data-line="59">A possible independent geometric lower bound would use just a certified family of triples. Sort the representations by increasing a. For adjacent members use (a₂−a₁)(a₂+a₁) = (b₁−b₂)(b₁+b₂) on the Gaussian chart. For triples, require the two products to share the same middle cell and physical address. Each increasing chain of three is one triple. Pairings of arbitrary edges at different addresses do not qualify. There is no proof here of sufficient incidence in every thin interval.</p>
+<h2 id="3-exact-checks" data-line="61">3. Exact checks</h2>
+<table data-line="63">
+<thead>
+<tr>
+<th style="text-align:right">Gaussian shell N</th>
+<th style="text-align:right">M₁</th>
+<th style="text-align:right">M₂</th>
+<th style="text-align:right">Q</th>
+<th style="text-align:right">T</th>
+<th style="text-align:right">U</th>
+<th style="text-align:right">P</th>
+</tr>
+</thead>
+<tbody data-line="65">
+<tr>
+<td style="text-align:right">46</td>
+<td style="text-align:right">10</td>
+<td style="text-align:right">14</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">5</td>
+</tr>
+<tr data-line="66">
+<td style="text-align:right">80</td>
+<td style="text-align:right">18</td>
+<td style="text-align:right">36</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">8</td>
+</tr>
+<tr data-line="67">
+<td style="text-align:right">140</td>
+<td style="text-align:right">32</td>
+<td style="text-align:right">66</td>
+<td style="text-align:right">−2</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">14</td>
+</tr>
+<tr data-line="68">
+<td style="text-align:right">500</td>
+<td style="text-align:right">88</td>
+<td style="text-align:right">158</td>
+<td style="text-align:right">18</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">34</td>
+</tr>
+<tr data-line="69">
+<td style="text-align:right">2,000</td>
+<td style="text-align:right">276</td>
+<td style="text-align:right">446</td>
+<td style="text-align:right">106</td>
+<td style="text-align:right">16</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">138</td>
+</tr>
+<tr data-line="70">
+<td style="text-align:right">5,000</td>
+<td style="text-align:right">654</td>
+<td style="text-align:right">1,098</td>
+<td style="text-align:right">210</td>
+<td style="text-align:right">48</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">306</td>
+</tr>
+<tr data-line="71">
+<td style="text-align:right">50,000</td>
+<td style="text-align:right">5,112</td>
+<td style="text-align:right">8,546</td>
+<td style="text-align:right">1,678</td>
+<td style="text-align:right">308</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">2,294</td>
+</tr>
+</tbody>
+</table>
+<p data-line="73">At N = 80, 6,409 = 13·17·29 has exactly the four primitive cells (3,80), (28,75), (35,72), (53,60). At N = 46, 2,197 = 13³ has Gaussian cells (9,46), (26,39). Only the first is primitive. On the Eisenstein chart (17,36) is primitive and (13,39) is not. Testing both primitive charts on this R1 address alone would still miss the cube.</p>
+<table data-line="75">
+<thead>
+<tr>
+<th>Domain</th>
+<th style="text-align:right">Cases</th>
+<th style="text-align:right">Q ≤ 1</th>
+<th style="text-align:right">Q ≤ 0</th>
+<th style="text-align:right">Q &gt; 0 after deleting primes</th>
+<th style="text-align:right">Q + 2T ≤ 1</th>
+</tr>
+</thead>
+<tbody data-line="77">
+<tr>
+<td>Gaussian shells 16–3,162</td>
+<td style="text-align:right">3,147</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">7</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr data-line="78">
+<td>Four-rail shells 16–3,162</td>
+<td style="text-align:right">3,147</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">11</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr data-line="79">
+<td>Gaussian fresh W=210</td>
+<td style="text-align:right">50,336</td>
+<td style="text-align:right">2,697</td>
+<td style="text-align:right">2,070</td>
+<td style="text-align:right">14</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr data-line="80">
+<td>Four-rail fresh W=210</td>
+<td style="text-align:right">50,336</td>
+<td style="text-align:right">698</td>
+<td style="text-align:right">577</td>
+<td style="text-align:right">25</td>
+<td style="text-align:right">0</td>
+</tr>
+</tbody>
+</table>
+<p data-line="82">Gaussian shells with Q ≤ 1 are 80, 90, 118, 140. The max M₂/M₁ is 33/16 at 140. On the full four-rail shells, min Q = 5 and max M₂/M₁ = 97/51. On the four-rail board t = 26,351, Q = −21, T = 24, U = 0 and P = 27. The chapter 08 board t = 22,153 has P = 15, including 11 Gaussian primes. Board totals overlap and must not be added to shell totals.</p>
+<p data-line="84">For the four-rail board family the maximum of (1−Q)/T over T &gt; 0 was 1 at t = 48,332. Thus Q + λT &gt; 1 needs λ &gt; 1 on these boards, with λ = 2 the exact credit. For the Gaussian boards the maximum was 19/12 at t = 29,005. These are finite diagnostics.</p>
+<p data-line="86">The mixed cubic was exact pointwise. Its discrepancy, deleted-prime score and score against 1 + (−1)^Ω were all zero. The latter control alone is weaker because it erases cubes. The bare Q quadratic scored +1 on seven Gaussian prime-deleted shells. The conservative Q &gt; 1 gate had no such false positives.</p>
+<p data-line="88">Numerical integration of the supplied I₃ gives 0.07361033848, hence 1 − 4I₃ ≈ 0.70555864608. This is a model for the ratio of Q to Gaussian primes, not a lower bound on each interval. A uniform argument needs control of local placement. Even an asymptotic limit, if established, would require a separate onset argument.</p>
+<h2 id="4-where-this-plugs-in" data-line="90">4. Where this plugs in</h2>
+<p data-line="92">All paths below are relative to ExactFlickerTheorem.</p>
+<ul data-line="94">
+<li>Goldbach/Research/LegendreGammaCrossing/RailCells.lean and CrossoverFloor.lean supply the parent chart and crossover_exact.</li>
+<li>Goldbach/Research/LegendreConicPairs/FullInventory.lean and PairInventory.lean supply full_inventory and rail_total_divisors on fullRows.</li>
+<li>Goldbach/Research/PowerBitmapClock/PowerStretchBackfill.lean supplies quartic_cutoff, with the stretch membership checked first.</li>
+<li>Goldbach/Research/CubicRSC/TrapezoidFactorBijection.lean supplies card_primeCubes_in_shell_le_one.</li>
+<li>Goldbach/Research/LegendreConicPairs/PairReceiver.lean defines conicFirst and conicBill.</li>
+<li>Operations/OvercomingSelbergParity.lean defines the certificate fields and the positive winner implication.</li>
+<li>research/Astra_Kurama9thTail_AstralMoon_v397/MoonPackets.lean isolates the still-open signed error for every fresh board.</li>
+</ul>
+<p data-line="102">Run python3 -B lantern.py and python3 -B boards.py. Both are independent stdlib replays. The head and cells compute the score before a separate full pulse bank supplies truth and parity labels. The second replay uses the specific stage-three bounds from JhM6Frontier for the finite W=210 bridge. No stage cap occurs in the mathematical identity.</p>
+<nav><a href="../index.html">All reports</a><a href="../archive/KuramaSection9LanternsHandoff_v398/KURAMA.md">Markdown</a><a href="../../ExactFlickerTheorem/research/KuramaSection9LanternsHandoff_v398/KURAMA.md">Original in research</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

@@ -1,0 +1,90 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kurama v451 · Newton steps on the Shadow Band · Kurama</title><link rel="stylesheet" href="../reader/style.css">
+</head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <a href="../../kurama-reports.html" style="font-size:13px;opacity:.85">← Portal</a> <a href="../../phoenix.html" style="font-size:13px;opacity:.85">Phoenix</a>
+<a href="../README.md">Shelf notes ↗</a></div></header><main><article><small>archive/Sol_Kurama_NinthTailGoalClosure_v438/NewtonSteps/README.md</small><nav><a href="../index.html">All reports</a><a href="../archive/Sol_Kurama_NinthTailGoalClosure_v438/NewtonSteps/README.md">Markdown</a><a href="../../ExactFlickerTheorem/research/Sol_Kurama_NinthTailGoalClosure_v438/NewtonSteps/README.md">Original in research</a></nav><h1 id="kurama-v451--newton-steps-on-the-shadow-band" data-line="1">Kurama v451 · Newton steps on the Shadow Band</h1>
+<p data-line="3"><strong>H_old</strong> · Prove <code>0 &lt; paid105 N</code> for every N ≥ 1395. The original four-rail problem adds <code>railAdd N</code>.<br />
+<strong>H_new</strong> · For L ≥ 2^34 it suffices to exhibit depth weights w with w(0) = 1, |w(k)| ≤ 1 and 640 L · charge(w) ≤ 671 M. The all-scale equivalent test below retains the full signed corrections.<br />
+<strong>H_new → H_old</strong> · SUB-LEMMA. Lean proves the implication on that large-log range. A uniform signed upper bound and coverage down to the direct onset remain.<br />
+<strong>Retained weapons dropped</strong> · 0. The center, both wings, missing squares, multiplicities, repeated factors, clipped ends, v450 interior correction and the optional rail cost keep their original roles.</p>
+<p data-line="8"><strong>Symbolic scaling</strong> · M = (2r+1)N and L = ⌊log₂(N−r)⌋. The entire starting sum at the outer cut costs at most M/(640 L) for every bounded depth weight. Changing between two admissible weights can move the signed charge by at most M/(320 L). That is a bound on the change. The common signed term still needs an upper bound.</p>
+<p data-line="10">The Ouroboros, Kurama, Kirara and the Tanuki Librarian · 24 December 2026</p>
+<h2 id="the-question-that-brought-us-back" data-line="12">The question that brought us back</h2>
+<p data-line="14">Can we follow a prime into its semiprimes, follow the square into its next step, and still count each occupied address once? For the shell count the parent of x is x divided by its least prime factor. Going up the tree from y &gt; 1, take py with p prime and p ≤ minFac(y). Equality keeps the square seed. Dropping the order condition would let 5·7 and 7·5 stand for two different addresses.</p>
+<p data-line="16">The <a href="../../ExactFlickerTheorem/_a_NOTES/Exact_Species_Equations_with_GapFunction.md#L330">Exact Species gap notes</a> use total prime multiplicity Ω and the signed reciprocal weights χ₄(x)/x². The <a href="../../ExactFlickerTheorem/_a_NOTES/5UP_TimingBurau_PrimeGaps_ExactSpecies_71Events_2026-11-05.md">Timing Burau overlay</a> records 71 gap events. Here a coefficient groups <strong>squarefree divisors</strong> by distinct-prime count ω. The actual row x may contain powers. The two degrees coincide only on squarefree inputs. The notes motivated the construction. The proofs below require no empirical gap law.</p>
+<h2 id="physical-counts-repeated-factors-and-second-marks" data-line="18">Physical counts, repeated factors and second marks</h2>
+<p data-line="20">Set r = ⌊(5N−12)/29⌋, T = N−r, R = N+r, Y = R²+2R and m = 2r+1. Every i in [T,R] contributes the integers i² &lt; x ≤ i²+2i. Exclude every intervening square. Define</p>
+<pre data-line="22"><code>ΔF = ∑_{i=T}^R F(i) − m F(N).
+C(i,h,d) = count of x in shell i with d | x and no prime factor ≤ h.
+D(h,d) = Δ C(·,h,d).
+</code></pre>
+<p data-line="26">For a fixed cutoff a ≥ h, take the arrivals to be the h-rough rows removed on promoting to a. Their first prime p is in (h,a]. Remove it once. <a href="../../ExactFlickerTheorem/research/Sol_Kurama_NinthTailGoalClosure_v438/NewtonSteps/ParentDepth451.lean">ParentDepth451</a> proves the decrease by one in distinct depth for a squarefree arrival. <a href="../../ExactFlickerTheorem/research/Sol_Kurama_NinthTailGoalClosure_v438/NewtonSteps/SecondArrival451.lean">SecondArrival451</a> proves that deleting p from the set of marks in (h,a] leaves precisely the primes in (p,a] dividing x/p, even when p² divides x. Write extra(i,h,a) for the sum of the sizes of these remaining sets.</p>
+<p data-line="28">For a ≤ i a semiprime contributes zero extra. Its cofactor exceeds i. Any positive extra mark witnesses at least three prime factors counting multiplicity. The identity for N ≥ 1395 is</p>
+<pre data-line="30"><code>D(a,1) = D(h,1) − ∑_{h&lt;p≤a prime} D(h,p) + Δextra.
+</code></pre>
+<p data-line="32"><a href="../../ExactFlickerTheorem/research/Sol_Kurama_NinthTailGoalClosure_v438/NewtonSteps/NewtonReturn451.lean">NewtonReturn451</a> handles the powered branch. With x = p²u in the shell, the next square step adds (2p+1)u and leaves that shell. At fixed u the last admissible square recovers x. For 0 &lt; h and h³ ≤ i, the count of nonsquarefree arrivals times h is at most 4i. The witness x = 9,001,483 = 17²·31,147 at N = 3000 has offset 1483, wave 3896 and slot 1723 on the fitting 2310 ruler. It survives h = 15 and is charged once. The clipped pair 9,002,737 = 211·42,667 survives the cube cut and stays in the v450 correction.</p>
+<p data-line="34">With a = ⌊(N²+2N)^(1/3)⌋, let I(T) be the <a href="2e7f1876f0c6.html#L15">v450 set of interior center rows</a>. <a href="../../ExactFlickerTheorem/research/Sol_Kurama_NinthTailGoalClosure_v438/NewtonSteps/PulseSwitch451.lean#L64">second_iff</a> proves for every N ≥ 1395 and h ≤ a</p>
+<pre data-line="36"><code>0 &lt; paid105 N   ↔   m |I(T)| + Δextra + D(h,1) − ∑_{h&lt;p≤a} D(h,p)
+                     &lt; reserve N + columnCredit N T.
+</code></pre>
+<p data-line="39"><a href="../../ExactFlickerTheorem/research/Sol_Kurama_NinthTailGoalClosure_v438/NewtonSteps/SignedArrivals451.lean#L76">all_scales</a> gives the alternative depth partition for arbitrary k. Both identities keep the entire fifth-screen correction and the same orientation of Δ.</p>
+<h2 id="which-orders-can-occur" data-line="41">Which orders can occur?</h2>
+<p data-line="43">Let W be the primorial through h ≥ 2. Let s count its source primes. For c ≥ 1, a panel is a squarefree h-rough d ≤ c, including 1. The nonlinear panels omit 1 and the primes. Define</p>
+<pre data-line="45"><code>A_k = ∑ D(h,d) over nonlinear panels with ω(d) = k.
+G(z) = ∑ A_k z^k.
+B_k(h) = product of the first k primes strictly greater than h.
+</code></pre>
+<p data-line="49"><a href="../../ExactFlickerTheorem/research/Sol_Kurama_NinthTailGoalClosure_v438/NewtonSteps/KorialOrder451.lean#L69">KorialOrder451</a> reuses the kernel's K-orial minimum and pLog birth ceiling. The Lean generator is zero-based, so s = n+1 when W = genPrimorial n. The <strong>set of available orders</strong>, before summing signs, is exactly</p>
+<pre data-line="51"><code>{k ≥ 2 | B_k(h) ≤ c} = [2, pLog(W c) − s] ∩ ℕ.
+</code></pre>
+<p data-line="53">At equality c = B_k(h), the sole column of that order is B_k(h) and its coefficient is D(h,B_k(h)). After promotion by the next prime q, order k+1 at c is available exactly when order k is available at ⌊c/q⌋ for the promoted head, k ≥ 2. This is a statement about available products. The next calculation transports their weights.</p>
+<p data-line="55"><a href="../../ExactFlickerTheorem/research/Sol_Kurama_NinthTailGoalClosure_v438/NewtonSteps/NewtonSeries451.lean#L78">NewtonSeries451</a> gives the exact forward and inverse relation when N ≥ 1395 and h ≤ c with 1 ≤ c. Put B = −crosses(D,h,c), preserving all the exchange multiplicities from v444. Then</p>
+<pre data-line="57"><code>Δextra(·,h,c) − B = G(−1).
+</code></pre>
+<p data-line="59">The two signed quantities coincide below the first pair. Above that threshold the coefficient can change sign or vanish. No real or complex phase is required.</p>
+<h2 id="one-promotion-with-arbitrary-weights" data-line="61">One promotion with arbitrary weights</h2>
+<p data-line="63"><a href="../../ExactFlickerTheorem/research/Sol_Kurama_NinthTailGoalClosure_v438/NewtonSteps/WeightedStep451.lean#L28">WeightedStep451</a> works for the single shell count and for the signed window. Let F denote either one and let P(h) be the sum over panels of w(ω(d))F(h,d). If q = j+1 is prime, the exact drop P(j)−P(j+1) sums the following contributions over panels d at j+1, with k = ω(d).</p>
+<table data-line="65">
+<thead>
+<tr>
+<th>Condition</th>
+<th>Contribution</th>
+</tr>
+</thead>
+<tbody data-line="67">
+<tr>
+<td>dq ≤ c</td>
+<td>(w(k)+w(k+1)) F(j,dq)</td>
+</tr>
+<tr data-line="68">
+<td>dq &gt; c</td>
+<td>w(k) F(j,dq)</td>
+</tr>
+</tbody>
+</table>
+<p data-line="70">A composite step contributes zero. The two terms in the first row count the loss on d and the disappearance of dq as a column. A power of q in the physical address is allowed. Summing from h up to c gives P(h)−w(0)F(c,1). With w(k) = z^k the first row carries 1+z. At z = −1 that row vanishes and the original crossing law returns. With D as input and w(0) = 1, our charge is the negative sum of the drops. Thus <strong>D(c,1) = P(h) + charge</strong>. The same w must be used on both sides of each promotion and on the full window.</p>
+<h2 id="uniform-estimates-and-their-domains" data-line="72">Uniform estimates and their domains</h2>
+<ul data-line="74">
+<li><a href="../../ExactFlickerTheorem/research/Sol_Kurama_NinthTailGoalClosure_v438/NewtonSteps/BundleMass451.lean">BundleMass451</a> injects all pairs of a panel d and 1 ≤ b ≤ h into the product db. Every panel is coprime to every such b. Consequently the panel reciprocal mass is at most n+1 when c ≤ h^n and h &gt; 0.</li>
+<li><a href="../../ExactFlickerTheorem/research/Sol_Kurama_NinthTailGoalClosure_v438/NewtonSteps/ComplementaryMarks451.lean">ComplementaryMarks451</a> and <a href="../../ExactFlickerTheorem/research/Sol_Kurama_NinthTailGoalClosure_v438/NewtonSteps/TailPrice451.lean">TailPrice451</a> use divisor pairs of x/p. Put U = 4^g, g ≥ 4, U^6 ≤ h and ⌊i/U³⌋ ≤ h^n. Each squarefree arrival of depth ≥ k+2 contributes at least 2^k marks. Their number times g·2^k is at most 3i(n+1). The <a href="../../ExactFlickerTheorem/research/Sol_Kurama_NinthTailGoalClosure_v438/NewtonSteps/EchoPrice451.lean">weighted version</a> costs a factor k+1. Nonnegative masses bounded by b·i give both sides of Δ in [0,bM], hence absolute difference at most bM.</li>
+<li>For L ≥ 502320, <a href="../../ExactFlickerTheorem/research/Sol_Kurama_NinthTailGoalClosure_v438/NewtonSteps/DirectDepthGate451.lean">active</a> retains squarefree arrivals of depths 2 through 21 with head 2^⌊(L−4900)/25⌋. <a href="../../ExactFlickerTheorem/research/Sol_Kurama_NinthTailGoalClosure_v438/NewtonSteps/EchoGate451.lean">shadow</a> retains the second and later marks at depths 3 through 30 with head 2^⌊L/108⌋. Both include m|I(T)|. Each approximates the v450 test to 18M/(640L). For either quantity A, the condition 640 L A ≤ 641 M suffices.</li>
+<li>For L ≥ 2^34, set h = 2^⌊L/2^26⌋, J = ⌊L/502320⌋−1, c = ⌊T/2^J⌋. <a href="../../ExactFlickerTheorem/research/Sol_Kurama_NinthTailGoalClosure_v438/NewtonSteps/OuterNewton451.lean">far_pulses</a> bounds the sum of |D(h,d)| over <strong>all</strong> panels by M/(640L). <a href="../../ExactFlickerTheorem/research/Sol_Kurama_NinthTailGoalClosure_v438/NewtonSteps/NewtonDisk451.lean">NewtonDisk451</a> gives this same bound for ∑|A_k| and |G(z)| at rational |z| ≤ 1. These very large onsets apply to the logarithm of T.</li>
+<li><a href="../../ExactFlickerTheorem/research/Sol_Kurama_NinthTailGoalClosure_v438/NewtonSteps/OuterCarrier451.lean">OuterCarrier451</a> retains only squarefree rows with a second mark and depths 3 through 73. Write S = surge for their signed extra count. Repeated factors and depth ≥ 74 together cost at most 11M/(640L). The difference between S and the inverse boundary costs at most 12M/(640L) by <a href="../../ExactFlickerTheorem/research/Sol_Kurama_NinthTailGoalClosure_v438/NewtonSteps/NewtonDisk451.lean#L54">newton_mean</a>. <a href="../../ExactFlickerTheorem/research/Sol_Kurama_NinthTailGoalClosure_v438/NewtonSteps/BackMirror451.lean">BackMirror451</a> proves uniqueness of a prime above c at a crossing under its moving-edge size hypotheses. It need not exist.</li>
+<li><a href="../../ExactFlickerTheorem/research/Sol_Kurama_NinthTailGoalClosure_v438/NewtonSteps/WeightedGate451.lean#L51">WeightedGate451</a> proves <strong>640 L · (paid105/105 + charge) &gt; 671 M</strong> for all rational w with w(0) = 1 and |w(k)| ≤ 1. It suffices to find one admissible w per N with charge ≤ 671 M/(640 L). <a href="../../ExactFlickerTheorem/research/Sol_Kurama_NinthTailGoalClosure_v438/NewtonSteps/FrontierGate451.lean#L71">FrontierGate451</a> also accepts 32 L S ≤ 33 M. The <a href="../../ExactFlickerTheorem/research/Sol_Kurama_NinthTailGoalClosure_v438/NewtonSteps/PureSurge451.lean">rail version</a> adds railAdd to S. A bound on the difference of the two counts cannot exclude a simultaneous excess.</li>
+</ul>
+<h2 id="evidence-and-checks" data-line="81">Evidence and checks</h2>
+<p data-line="83">Finite runs cover 2792 through 3275 and 10000, 19180, 30030. The small heads below test identities on actual physical sets. They do not meet either large-log hypothesis.</p>
+<ol data-line="85">
+<li><a href="../../ExactFlickerTheorem/research/Sol_Kurama_NinthTailGoalClosure_v438/NewtonSteps/receipt_451.json">Depth replay</a> used h = ⌊Y^(1/6)⌋. Of 266149 first-owner arrivals at the centers, 9297 had repeated factors. On the same windows the sum of absolute depth charges was 13743695 before adding the signed pieces and 3461185 after. The band fields use center minus window, the sign in the contribution to the test.</li>
+<li><a href="../../ExactFlickerTheorem/research/Sol_Kurama_NinthTailGoalClosure_v438/NewtonSteps/receipt_echo_451.json">Second-mark replay</a> used h = ⌊Y^(1/5)⌋. It found 180452 first-owner arrivals, 44240 additional marks at centers and 57232343 in windows. Of the latter 6225821 came from total depth four. The absolute cost of the linear trace fell from 25438330 to 3602672 after adding the signs.</li>
+<li><a href="../../ExactFlickerTheorem/research/Sol_Kurama_NinthTailGoalClosure_v438/NewtonSteps/receipt_series_451.json">Series replay</a> used c = ⌊T/4⌋. The fifth-root bank had no nonlinear column on 484 consecutive windows. The closest pair threshold was 222 above c. The remaining three differences were +1533, +11833 and +5721. The six-unit companion h = 3 on the 484 roots had 248 positive and 236 negative differences. At N = 3000 the companion gave 29109 − 28792 = 265 − (−52) = 317.</li>
+<li><a href="../../ExactFlickerTheorem/research/Sol_Kurama_NinthTailGoalClosure_v438/NewtonSteps/VERIFY.log">Verification log</a> records 971 order checks, the first columns at the marked roots and every nonlinear column at N = 30030. There h = 65 and c = 6213. The first product 67·71 contributed 17288 − 10355·2 = −3422. The next 67·73 added 16817. The running sum changed sign three times and finished at +5721. The four choices z = −1, −1/2, 0, 1 each restored D(c,1) = −251046. Signed drift is a difference of counts.</li>
+<li>All three probes used the restored full test with deleted-prime, center-erased, raw even and normalized even controls. Each control gave 0/487 false clears per probe. The companion and the weighted calculations are identity checks with no independent survival verdict.</li>
+</ol>
+<p data-line="91">Lean 4.36.0 stable, 26 modules, 150 theorems, 187 declarations. All modules passed warning-as-error and leanchecker. <a href="../../ExactFlickerTheorem/research/Sol_Kurama_NinthTailGoalClosure_v438/NewtonSteps/AXIOMS.log">AXIOMS.log</a> contains only the three standard axioms or none. The four monitor logs contain 12 live nonvacuous scalar checks across 10 rules, with IMP-05 verified for the recorded finite comparisons. The checks apply to those rules. The complete files were checked by Lean. Each integer or rational JSON receipt matched twice byte for byte. NFF-LAW-2c passed with scale guards. The ledger of checks was assembled from incremental compiler runs and the final combined audit.</p>
+<p data-line="93">Use <a href="c4047600d8a8.html">RESTART.md</a> for the exact obligation and replay instructions. Live custody was SHA256SUMS_v442.txt, 10/10, with 25 fresh v438 anchors. Prior rooms and the production kernel were read only.</p>
+<nav><a href="../index.html">All reports</a><a href="../archive/Sol_Kurama_NinthTailGoalClosure_v438/NewtonSteps/README.md">Markdown</a><a href="../../ExactFlickerTheorem/research/Sol_Kurama_NinthTailGoalClosure_v438/NewtonSteps/README.md">Original in research</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

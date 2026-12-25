@@ -1,0 +1,159 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Target 4 · A uniform second moment for the joint credit · Kurama</title><link rel="stylesheet" href="../reader/style.css">
+</head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <a href="../../kurama-reports.html" style="font-size:13px;opacity:.85">← Portal</a> <a href="../../phoenix.html" style="font-size:13px;opacity:.85">Phoenix</a>
+<a href="../README.md">Shelf notes ↗</a></div></header><main><article><small>archive/Astra_Kurama9thTail_ReflectorLoomChildPlacement_v406/MOMENT.md</small><nav><a href="../index.html">All reports</a><a href="../archive/Astra_Kurama9thTail_ReflectorLoomChildPlacement_v406/MOMENT.md">Markdown</a><a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_ReflectorLoomChildPlacement_v406/MOMENT.md">Original in research</a></nav><h1 id="target-4--a-uniform-second-moment-for-the-joint-credit" data-line="1">Target 4 · A uniform second moment for the joint credit</h1>
+<p data-line="3">Write $W=\mathrm{genPrimorial}(n)$, $q=\mathrm{genPrimeAt}(n+1)$,
+$T=qW$, $I=[T,T+\lfloor5T/12\rfloor)$, $K=|I|$.
+The proof uses the sealed <code>Kurama404.jointCredit n N</code>, the smaller of the
+two return credits on the same physical packet. The threshold set is the
+existing <code>strongShells n</code> with strict inequality $64J_N&gt;W$.</p>
+<h2 id="uniform-result" data-line="9">Uniform result</h2>
+<p data-line="11">For every generated stage $n\ge8$, the following all hold.</p>
+<table data-line="13">
+<thead>
+<tr>
+<th>File</th>
+<th>Declaration in <code>Kurama406</code></th>
+<th>Bound</th>
+</tr>
+</thead>
+<tbody data-line="15">
+<tr>
+<td>MomentScale</td>
+<td><code>moment_promoted_scale</code></td>
+<td>$q\le16(\lfloor\log_2 T\rfloor+1)$, even before stage 8</td>
+</tr>
+<tr data-line="16">
+<td>MomentClip</td>
+<td><code>moment_packet_clip</code></td>
+<td>Entire packet size at most $296W$ throughout the band</td>
+</tr>
+<tr data-line="17">
+<td>MomentClip</td>
+<td><code>moment_child_upper</code></td>
+<td>$\sum_{N\in X}J_N^2\le87616\lvert X\rvert W^2$ for <strong>every</strong> subset $X\subseteq I$</td>
+</tr>
+<tr data-line="18">
+<td>MomentBand</td>
+<td><code>moment_band_total</code></td>
+<td>$\sum_I J_N\le83KW$</td>
+</tr>
+<tr data-line="19">
+<td>MomentBand</td>
+<td><code>moment_band_upper</code></td>
+<td>$\sum_I J_N^2\le24568KW^2$</td>
+</tr>
+<tr data-line="20">
+<td>MomentBand</td>
+<td><code>moment_centered_pz</code></td>
+<td>$49K&lt;(102400\cdot24568-95)\lvert\mathrm{strongShells}(n)\rvert$</td>
+</tr>
+<tr data-line="21">
+<td>MomentOwners</td>
+<td><code>moment_strong_direct</code></td>
+<td><strong>$7K&lt;94715\lvert\mathrm{strongShells}(n)\rvert$</strong></td>
+</tr>
+</tbody>
+</table>
+<p data-line="23">Pairing opposite digits from 2 through $i+1$ gives
+$(2i)^i\le((i+1)!)^2$. The production factorial sandwich and binary
+prime-index upper bound with $i=n+2$ yield the first line. Taking
+$k=\lfloor\lfloor\log_2T\rfloor/5\rfloor$ and $R=4^k$ gives
+$q\le96k$, $4kR^2\le T$. Every retained packet address, including
+each middle-owner composite, clears the entire support through $R\le\mathrm{head}(N)$. On these addresses the promoted DragonStaff quadratic
+arm is one. Elsewhere it is nonnegative. Its harmonic mass is at least
+$k$ by <code>axis_harmonic</code> and <code>wave_four_harmonic</code>. The exact Flicker
+window estimate <code>arm_clip</code> gives $k|A_N|\le2N+kR^2$.
+Multiplying by 12 and using $12N&lt;17T$ leaves $12k|A_N|\le37T$.</p>
+<p data-line="34">This is a local upper bound with its own arithmetic saving. The bare
+$3q\varphi(W)$ cap lacks that saving. The promoted arm uses the
+production squarefree quadratic majorant and signed endpoint telescope.
+The proof does not lower-bound survivors by subtracting raw strike counts.</p>
+<p data-line="39">The physical packet prime sets are disjoint by <code>packet_root</code>. Apply
+<code>prime_above_cap</code> once on $(T^2,(T+K)^2]$, then use
+$\lfloor\log_2T\rfloor\ge29$ and $413T\le1000K$. This gives
+the $83KW$ aggregate bound. Multiplication by the local cap yields
+the second moment. The production centered receiver fires with that
+constant. The stronger direct count follows by charging each weak shell
+at most $W/64$, each strong shell at most $296W$, against
+$64\sum_I J_N&gt;TW$. No empirical constants enter these proofs.</p>
+<h2 id="which-owner-correlations-are-controlled" data-line="48">Which owner correlations are controlled</h2>
+<p data-line="50">For each physical composite in the packet put one ticket in its least-prime
+column. Let $c_{Np}$ count these tickets, $m_N$ count their distinct
+centers and $D_N$ be the dial stride. The common bank $H$ consists of
+primes $p\le T$ satisfying $p^2&gt;T$. <code>packet_heads</code> proves membership.
+<code>dial_center_inj</code>, via <code>dial_order</code>, proves center uniqueness within each
+shell. <code>dial_dual</code> gives $c_{Np}\le D_N$. The ESR5-style triple minimum
+in <code>moment_owner_pair</code> then bounds
+$$
+\sum_{p\in H} c_{Np} c_{Mp}
+\le \min(m_ND_M,D_Nm_M,|H|D_ND_M).
+$$
+For any subset of $s$ shells, let $A$ sum this common-owner product over
+ordered distinct shell pairs and $B=\sum_p(\sum_N c_{Np})^2$.
+<code>moment_owner_covariance</code> proves $sA+B\le sB$ and the summed triple
+minimum. The first inequality is finite-population centering. It gives
+no local sign for a prescribed pair. <code>moment_all_pairs</code> separately
+bounds $(J_N+m_N)(J_M+m_M)\le87616W^2$. The uniform second moment
+uses the whole-packet upper bound, independently of the covariance sign.</p>
+<h2 id="replay" data-line="69">Replay</h2>
+<p data-line="71">Source <code>env.sh</code> in this room, then run <code>python3 -B moment.py</code>.
+The script constructs packet cells and source prices before reading
+independent labels. Both dial choices equal 720 on this finite panel.</p>
+<table data-line="75">
+<thead>
+<tr>
+<th style="text-align:right">W</th>
+<th style="text-align:right">K</th>
+<th style="text-align:right">Current-prefix sum of squares</th>
+<th style="text-align:right">Promoted sum of squares</th>
+<th style="text-align:right">Actual packet-prime sum of squares</th>
+<th style="text-align:right">$KW^2$</th>
+</tr>
+</thead>
+<tbody data-line="77">
+<tr>
+<td style="text-align:right">6</td>
+<td style="text-align:right">12</td>
+<td style="text-align:right">1,015</td>
+<td style="text-align:right">1,015</td>
+<td style="text-align:right">1,015</td>
+<td style="text-align:right">432</td>
+</tr>
+<tr data-line="78">
+<td style="text-align:right">30</td>
+<td style="text-align:right">87</td>
+<td style="text-align:right">163,659</td>
+<td style="text-align:right">163,659</td>
+<td style="text-align:right">163,659</td>
+<td style="text-align:right">78,300</td>
+</tr>
+<tr data-line="79">
+<td style="text-align:right">210</td>
+<td style="text-align:right">962</td>
+<td style="text-align:right">104,947,920</td>
+<td style="text-align:right">110,420,260</td>
+<td style="text-align:right">111,141,276</td>
+<td style="text-align:right">42,424,200</td>
+</tr>
+</tbody>
+</table>
+<p data-line="81">The quoted high ratio uses <strong>promoted</strong> credit. These sample stages are
+below 8, where prefix equality has no general guarantee. All 1,061 shells
+had zero false positives for prime deletion, normalized even-depth mass
+and raw doubled mass with matching doubled prices on both prefix clocks.</p>
+<p data-line="86">A direct cross-shell use of <code>dial_order</code> fails. At $N=2330$,
+$5428931=1093\cdot4967$ gives center plus owner 4123. At $N=2331$,
+$5437829=1097\cdot4957$ gives 4124. Both the owner and the sum increase.
+The shell tag must stay in the projection. At $W=210$ there were
+50,373,700 equal-owner pairs among 4,790,072,924 ordered composite pairs
+on distinct shells.</p>
+<p data-line="93">The density conclusion concerns a positive fraction of shells in each
+stage band. A prescribed child or singleton still needs a lower bound
+on its own credit. The second-moment upper bound permits a dark leaf.</p>
+<nav><a href="../index.html">All reports</a><a href="../archive/Astra_Kurama9thTail_ReflectorLoomChildPlacement_v406/MOMENT.md">Markdown</a><a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_ReflectorLoomChildPlacement_v406/MOMENT.md">Original in research</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

@@ -1,0 +1,75 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which slope survives widening? · Kurama</title><link rel="stylesheet" href="../reader/style.css">
+</head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <a href="../../kurama-reports.html" style="font-size:13px;opacity:.85">← Portal</a> <a href="../../phoenix.html" style="font-size:13px;opacity:.85">Phoenix</a>
+<a href="../README.md">Shelf notes ↗</a></div></header><main><article><small>notes/PhoenixAngular/SCALING.md</small><nav><a href="../index.html">All reports</a><a href="../notes/PhoenixAngular/SCALING.md">Markdown</a></nav><h1 id="which-slope-survives-widening" data-line="1">Which slope survives widening?</h1>
+<p data-line="3">This paper calculation compares the <strong>weighted unsigned prime envelope</strong> with the bare three-tap multiplier. It concerns growth of the width at fixed (q=2). It does not imply a sign for the explicit formula. <a href="1d749d49a1f0.html">Finite audit</a> · <a href="../notes/PhoenixAngular/lab/angles.py">Edge integral</a></p>
+<p data-line="5">Set (Q=q^2,\ h=\log Q,\ x=\log n). For an even envelope (W), use the triple
+[
+V(x)=((Q+1)W(x),qW(x+h),qW(x-h)).
+]
+For a nonnegative triple put (S=A+B+C), (K=(A(B+C)+4BC)/S) with value zero for the zero triple. The relevant boxes and Gaussians have (A^2\ge4BC). Both functions are continuous, homogeneous of degree one and (0\le K\le S). For any fixed (n) both families approach the same normalized shape ((Q+1,q,q)) as the width increases. This gives (K/S\to2q/(q+1)^2), or (4/9) at two.</p>
+<p data-line="11">The row weights are (w_n=2\Lambda(n)/\sqrt n). We need the ratio of two sums (\mathcal K=\sum_n w_n K(V(x))), (\mathcal S=\sum_n w_n S(V(x))), where all prime powers are retained. The contributing addresses move.</p>
+<h2 id="an-elementary-factorial-estimate" data-line="13">An elementary factorial estimate</h2>
+<p data-line="15">Use the measure (\mu=\sum_{n\ge2}(\Lambda(n)/n)\delta_{\log n}). At an integer (X),
+[
+\log(X!)=\sum_{n\le X}\Lambda(n)\lfloor X/n\rfloor.
+]
+Indeed each prime power counts one layer of its prime in the factorial. Integrating (\log x) gives (\mu([0,\log X])\ge \log X-1). For an upper bound apply the same identity at (Y=\lceil X\log X\rceil), (X\ge3). For (n\le X) use (\lfloor Y/n\rfloor\ge (1-X/Y)Y/n) and (\log(Y!)\le Y\log Y). This gives
+[
+\mu([0,t])=t+O(\log(2+t)).
+]
+Taking (X=\lfloor e^t\rfloor) handles real endpoints. No local distribution hypothesis on primes is needed.</p>
+<h2 id="gaussian-actual-aggregate-limit" data-line="25">Gaussian, actual aggregate limit</h2>
+<p data-line="27">Take (W(x)=e^{-x^2/(4\sigma^2)}/(2\sqrt\pi,\sigma)). Completing the square in each weighted tap gives
+[
+e^{x/2}W(x+a)=
+\frac{e^{\sigma^2/4}}{2\sqrt\pi,\sigma}
+e^{-a/2}g(x+a),\qquad
+g(y)=\exp(-(y-\sigma^2)^2/(4\sigma^2)).
+]
+By homogeneity the common prefactor and 2 cancel. Both sums integrate their respective functions of
+[
+((Q+1)g(x),g(x+h),Q,g(x-h))
+]
+against (\mu).</p>
+<p data-line="40">On (|x-\sigma^2|\le\sigma^{3/2}), (g(x\pm h)/g(x)=1+O_q(\sigma^{-1/2})) uniformly. The denominator has mass at least a constant times (\sigma) from the smaller interval ([\sigma^2-\sigma,\sigma^2+\sigma]), by the factorial estimate. Outside the first interval and below (2\sigma^2), all three factors are at most (e^{-\sigma/16}) for sufficiently large (\sigma), against (O(\sigma^2)) mass. For (j\ge2) the interval ([j\sigma^2,(j+1)\sigma^2]) contributes at most (O_q((j+1)\sigma^2 e^{-(j-1)^2\sigma^2/16})), summable with negligible total. Thus continuity gives
+[
+\boxed{\lim_{\sigma\to\infty}\frac{\mathcal K}{\mathcal S}
+=\frac{K(Q+1,1,Q)}{S(Q+1,1,Q)}
+=\frac14+\frac{Q}{(Q+1)^2}=\frac{41}{100}\quad(q=2).}
+]
+The factor (e^{x/2}) from the physical prime weights changes the two limiting wings from (2,2) to (1,4).</p>
+<h2 id="spline-obstruction-to-the-proposed-limit" data-line="48">Spline, obstruction to the proposed limit</h2>
+<p data-line="50">Keep (m=4) fixed and write (R=mL,\ d=2m-1). Denote the original sums by (\mathcal K(R),\mathcal S(R)). Introduce an auxiliary ratio of weighted integrals
+[
+\mathcal R_T =
+\frac{\int_0^T e^{-R/2}(R/m)^{2m}\mathcal K(R),dR}
+{\int_0^T e^{-R/2}(R/m)^{2m}\mathcal S(R),dR}.
+]
+If the original ratio has a limit, this average must have the same limit once the denominator is shown to diverge. The chosen weighting cancels the common spline normalization and growth. It is an analysis device only.</p>
+<p data-line="58">Put (s=R-x). With (V_R) the original spline triple, for each fixed (s) the scaled triple (d! (R/m)^{2m}V_R(x)) becomes exactly
+[
+v(s)=((Q+1)s_+^d,\ q(s-h)<em>+^d,\ q(s+h)</em>+^d)
+]
+for all sufficiently large (x), since each surviving tap lies in the last polynomial piece of the spline. For every (x), each scaled component is bounded by the corresponding component of (v(s)). This follows by dropping the upper bounds on the translated box coordinates in the volume of a slice of the box product. Equivalently, the unrestricted nonnegative slice at depth (R-(x+a)) has density ((R-(x+a))_+^d/d!).</p>
+<p data-line="64">For (J=K,S), interchange the nonnegative sum and (R) integral and divide by (T). Up to the common factor (2/d!) the expression is
+[
+\int_{-h}^\infty e^{-s/2}
+\frac1T\int_{\max(0,-s)\le x\le T-s}
+J\big(d!((x+s)/m)^{2m}V_{x+s}(x)\big),d\mu(x),ds .
+]
+At fixed (s), the inner average tends to (J(v(s))) by the factorial estimate. For (T\ge1), it is bounded by a fixed multiple of (S(v(s))), since the total available mass is at most (\mu([0,T+h])). The exponential times this polynomial majorant is integrable. Thus the denominator grows linearly with (T) and
+[
+\lim_{T\to\infty}\mathcal R_T
+=\frac{\int_{-h}^\infty e^{-s/2}K(v(s)),ds}
+{2(Q+1),2^{d+1}d!}
+\approx 0.39796867821302210937.
+]
+The denominator follows by translating each of the three monomials. The numerator is zero for (-h\le s\le0). The interval code integrates on ([0,h]) and ([h,256]). Beyond 256 use (K\le S\le(q+1)^2 2^d s^d) and integrate the polynomial times (e^{-s/2}) by parts. The tail after division is below (3.51\cdot10^{-43}).</p>
+<p data-line="79">Even without numerical integration, (K=B+C-(B-C)^2/S) and Cauchy–Schwarz bound the ratio by (K(Q+1,1,Q)/S(Q+1,1,Q)=0.41). The inequality is strict because ((B-C)/S) varies on the edge. This excludes (4/9) as the aggregate spline limit. The averaged argument alone does not establish pointwise convergence in (L).</p>
+<nav><a href="../index.html">All reports</a><a href="../notes/PhoenixAngular/SCALING.md">Markdown</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

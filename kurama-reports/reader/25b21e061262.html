@@ -1,0 +1,80 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kurama v438 · Moving bands and the center shell · Kurama</title><link rel="stylesheet" href="../reader/style.css">
+</head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <a href="../../kurama-reports.html" style="font-size:13px;opacity:.85">← Portal</a> <a href="../../phoenix.html" style="font-size:13px;opacity:.85">Phoenix</a>
+<a href="../README.md">Shelf notes ↗</a></div></header><main><article><small>archive/Sol_Kurama_NinthTailGoalClosure_v438/PairTail/MovingBand/README.md</small><nav><a href="../index.html">All reports</a><a href="../archive/Sol_Kurama_NinthTailGoalClosure_v438/PairTail/MovingBand/README.md">Markdown</a><a href="../../ExactFlickerTheorem/research/Sol_Kurama_NinthTailGoalClosure_v438/PairTail/MovingBand/README.md">Original in research</a></nav><h1 id="kurama-v438--moving-bands-and-the-center-shell" data-line="1">Kurama v438 · Moving bands and the center shell</h1>
+<p data-line="3">The Ouroboros, Kirara, Kurama and the Tanuki Librarian · 23 December 2026</p>
+<h2 id="uniform-result" data-line="5">Uniform result</h2>
+<p data-line="7">For <strong>every integer</strong> T ≥ 2³⁰, put k = floor(log₂(T)/5), I = [T,T + floor(5T/12)) and S(i) = k · upperLens(i). The direct quintic uses the fifth screen at i, with one contribution per physical address. MovingBandQuintic438 proves</p>
+<pre data-line="9"><code>18000 ∑_{i∈I} S(i) &gt; 931 T²
+|I| &lt; 25 |{i ∈ I : 250 S(i) &gt; T}|.
+</code></pre>
+<p data-line="12">Each selected shell contains a prime by strong_prime. This applies between primorials as well as on them. The strong set here is defined by its quintic score. The older strongShells used a different packet threshold, so the percentages cannot be used as a direct improvement ratio.</p>
+<p data-line="14">MovingBandSupply438 uses the production dyadic_power and band_prime_supply inequalities for the total prime count P(i). It gives 2000 k ∑ P(i) &gt; 109 T². The production moment_arm with wave length 6·4^k and the 5 tooth bounds the interior of each shell. wave_edges permits two extra width-W intervals, and band_clip gives k P(i) &lt; 3T after paying for them. The reciprocal square estimate at L = 128k is valid since L³ ≤ T. It gives 150 (k P(i) − S(i)) ≤ T. Subtracting the summed losses yields the displayed aggregate. An upper bound on S(i), including on the high-scoring subset, then gives the density. This reasoning uses an aggregate theorem on primes and never assumes individual prime survival.</p>
+<h2 id="frozen-centered-window" data-line="16">Frozen centered window</h2>
+<p data-line="18">For N ≥ 2³¹ use r = floor((5N−12)/29), T = N−r and Z = fifthHead(T + floor(5T/12)). The band I contains the symmetric interval [N−r,N+r] and at most two extra roots. The clipped ends cost less than 6T together. Freezing Z across the symmetric window removes only composites with nonpositive quintic scores. For the fixed-address weight</p>
+<pre data-line="20"><code>F(i) = k ∑_{x ∈ conicScreen(i,Z)} K₅(τ(x)/2)
+</code></pre>
+<p data-line="22">the theorem center_floor proves 20 ∑ F(i) &gt; T² on the symmetric interval. The polynomial argument τ(x)/2 is exactly 1 + trapezoid_hitCount 6 i x. No conic payment enters this expression.</p>
+<p data-line="24">CenteredQuinticTransport438 pairs the two differences of F at equal distances. The first term of curvature is the central second difference, subsequent terms are sums of reflected second differences. Accumulation gives</p>
+<pre data-line="26"><code>variation(N) = ∑_{j=1}^r (F(N+j)+F(N−j)−2F(N))
+             = ∑_{i=N−r}^{N+r} F(i) − (2r+1) F(N).
+</code></pre>
+<p data-line="29">The theorem affine_cancel proves invariance under addition of any rational affine function of the root. A dark center forces 20 variation(N) &gt; T². Its converse as a sufficient test is transport. An effective upper bound still requires information about the center. In particular, rewriting the right side as the sum minus the central term does not control it.</p>
+<h2 id="remaining-proof-obligation" data-line="31">Remaining proof obligation</h2>
+<p data-line="33">The exact sufficient input to target_of_transport is</p>
+<pre><code data-line="35" class="language-lean">∀ N : ℕ, 33 ≤ N → Kurama438.PairTail.MovingBand.SmallOrTransport N
+</code></pre>
+<p data-line="39">For N ≥ 2³¹ this asks for 20 variation(N) ≤ (start N)². Below that onset it asks for positive upperLens. The universal tail is the priority. No finite-prefix capper was run. The original direct sufficient condition in ../README.md is still valid independently.</p>
+<h2 id="stress-check" data-line="41">Stress check</h2>
+<p data-line="43">This is a small-scale diagnostic, below the asymptotic theorem's onset. The 484 centers 2792 through 3275 use 1528 distinct shells, roots 2312 through 3839. The set construction verifies 1545599 screened addresses against proper-divisor rectangles and reuses each shell across windows. Each step compares the signed triple sum to the direct paired differences. The extra affine function cancels exactly. Every genuine test passed both inequalities. The largest observed 20 variation/T² was 5606180/24295383 at N = 3000, T = 2484 and Z = 26. Taking absolute values of the individual curvature terms before summing failed all 484 times.</p>
+<table data-line="45">
+<thead>
+<tr>
+<th>Input</th>
+<th style="text-align:right">Mass passes</th>
+<th style="text-align:right">Signed ceiling passes</th>
+<th style="text-align:right">Both pass</th>
+</tr>
+</thead>
+<tbody data-line="47">
+<tr>
+<td>Physical</td>
+<td style="text-align:right">484</td>
+<td style="text-align:right">484</td>
+<td style="text-align:right">484</td>
+</tr>
+<tr data-line="48">
+<td>Primes deleted throughout</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">484</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr data-line="49">
+<td>Raw even-depth ghost</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">484</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr data-line="50">
+<td>Half even-depth ghost</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">484</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr data-line="51">
+<td>Primes deleted only at center</td>
+<td style="text-align:right">484</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+</tr>
+</tbody>
+</table>
+<p data-line="53">The two tests have different jobs. In synthetic inputs, applying transport alone without the supply hypothesis would accept every fully deleted window. The paired_test theorem retains both hypotheses. Zero false positives in the controls do not prove the uniform signed ceiling.</p>
+<h2 id="verification" data-line="55">Verification</h2>
+<p data-line="57">From this directory, use bash .work/recheck.sh, python3 -B probe_moving_band_438.py for the paired replay and bash .work/audit.sh. The live Hall Monitor checked two arithmetic statements. Its IMP-05 comparison concerns the local price 64/441 versus one unit per marked repeated row. This is separate from the density proof. The first diagnostic omitted the native operator receipt field. It was added before the two final replays and both scale audits. See VERIFY.log and SHA256SUMS.</p>
+<nav><a href="../index.html">All reports</a><a href="../archive/Sol_Kurama_NinthTailGoalClosure_v438/PairTail/MovingBand/README.md">Markdown</a><a href="../../ExactFlickerTheorem/research/Sol_Kurama_NinthTailGoalClosure_v438/PairTail/MovingBand/README.md">Original in research</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

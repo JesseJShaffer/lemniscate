@@ -1,0 +1,136 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phoenix · A six-node comparison on 54 closed cells · Kurama</title><link rel="stylesheet" href="../reader/style.css">
+</head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <a href="../../kurama-reports.html" style="font-size:13px;opacity:.85">← Portal</a> <a href="../../phoenix.html" style="font-size:13px;opacity:.85">Phoenix</a>
+<a href="../README.md">Shelf notes ↗</a></div></header><main><article><small>notes/PhoenixCube/Comparison.md</small><nav><a href="../index.html">All reports</a><a href="../notes/PhoenixCube/Comparison.md">Markdown</a></nav><h1 id="phoenix--a-six-node-comparison-on-54-closed-cells" data-line="1">Phoenix · A six-node comparison on 54 closed cells</h1>
+<p data-line="3">24 December 2026 · <a href="be86534996ed.html">Cube and square routing</a> · <a href="../notes/PhoenixCube/lab/replay.py">Constants</a> · <a href="../notes/PhoenixCube/lab/window.py">Window calculation</a> · <a href="../notes/PhoenixCube/lab/receipt.json">Receipt</a></p>
+<p data-line="5"><strong>Status.</strong> This is a paper proof with a finite outward-arithmetic calculation. The new steps have no Lean proof yet. The starting point is <a href="../../FlightOfThePhoenix/PronicCauchy/PronicWindow.lean#L92">checkAt</a>. The operator, polynomial, two pools and moving penalty are unchanged. This route prices the integral at interpolation nodes directly. It bypasses the older curvature-box route.</p>
+<h2 id="1-the-single-signed-function" data-line="7">1. The single signed function</h2>
+<p data-line="9">Write $t$ for the center, $x$ for the offset and $y=t+x$. Use the <a href="../../FlightOfThePhoenix/PronicCauchy/ScaledCircle.lean#L74">twelve-term model</a> $m(y)$ and <a href="../../FlightOfThePhoenix/PronicCauchy/PronicWindow.lean#L12">finite integral</a> with shift index 3 and cutoff 128. Set</p>
+<p data-line="11">$$
+K(x)=\operatorname{sinc}(x/4)^8,\qquad V(y)=\frac{5-4\cos(y\ln4)}{2\pi}m(y),
+\qquad A(t)=\int_{-128}^{128} K(x)V(t+x),dx .
+$$</p>
+<p data-line="16">Here $\operatorname{sinc}(u)=\sin(u)/u$ with value 1 at zero. Let $C$ be the sum of the <a href="../../FlightOfThePhoenix/CatalanRail/Carrier.lean#L10">ten retained rows</a>, $L=(\mathrm{packets}-\mathrm{penalty})/720$ from the <a href="../../FlightOfThePhoenix/CatalanRail/PhysicalIntervalComparison.lean#L40">two residual pools</a>, and $P$ the <a href="../../FlightOfThePhoenix/RationalCover/IntervalFloor.lean#L646">dual polynomial</a>. The test is</p>
+<p data-line="18">$$
+D(t)=A(t)-C(t)+L(t)-P((t/18)^2)\ge -\varepsilon,\qquad 9/2\le t\le18.
+$$</p>
+<p data-line="22">The original allowance is $\varepsilon=10^{-5}$. The stencil below prices the whole signed $D$. Absolute values enter only the error terms. Our receipt gives the enclosure</p>
+<p data-line="24">$$
+-11{,}056{,}871/10^{15}\le D(t)\le11{,}020{,}452/10^{15}.
+$$</p>
+<h2 id="2-why-six-values-on-a-cell-suffice" data-line="28">2. Why six values on a cell suffice</h2>
+<p data-line="30">We use the following upper bounds on sixth derivatives on the full center interval. The right column rounds up.</p>
+<table data-line="32">
+<thead>
+<tr>
+<th>Term</th>
+<th style="text-align:right">Bound</th>
+</tr>
+</thead>
+<tbody data-line="34">
+<tr>
+<td>$A$</td>
+<td style="text-align:right">28.852</td>
+</tr>
+<tr data-line="35">
+<td>$C$</td>
+<td style="text-align:right">0.456</td>
+</tr>
+<tr data-line="36">
+<td>$L$</td>
+<td style="text-align:right">1.772</td>
+</tr>
+<tr data-line="37">
+<td>$t\mapsto P((t/18)^2)$</td>
+<td style="text-align:right">0.348</td>
+</tr>
+<tr data-line="38">
+<td>Sum</td>
+<td style="text-align:right"><strong>31.428 &lt; 32</strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="the-moving-integral" data-line="40">The moving integral</h3>
+<p data-line="42">The dependence of $m(t+x)$ on $t$ matters. We avoid assuming that the cosine in $V$ controls the whole frequency range. All derivatives exist on the compact rectangle. Differentiate six times, then integrate by parts in $x$ six times.</p>
+<p data-line="44">$$
+A^{(6)}(t)=\int_{-128}^{128}K^{(6)}(x)V(t+x),dx+
+\sum_{j=0}^5 (-1)^j [K^{(j)}(x)V^{(5-j)}(t+x)]_{-128}^{128}.
+$$</p>
+<p data-line="49">For $|y|\le146$, write $z=(49+2iy)/4$. Then $12&lt;|z|&lt;75$, $0&lt;\ln(|z|/\pi)&lt;4$. The inverse corrections of degrees 1, 2, 4, 6 together have absolute sum at most $\sum_{(j,b)}1/(b,12^j)&lt;1/20$ with $(j,b)=(1,2),(2,12),(4,120),(6,252)$. The twelve rail terms are bounded by $\sum_{k=0}^{11}4/(4k+1)&lt;7$. Thus $|m|&lt;12$, $|V|&lt;18$.</p>
+<p data-line="51">For $1\le l\le5$, each rail $4\operatorname{Re}(a+2iy)^{-1}$ has derivative bounded by $(4/a)l!2^l$. For $z^{-j}$, differentiating $l$ times costs at most $l!\binom{j+l-1}{l}/(2|z|)^l$ times $|z|^{-j}$. The binomial is at most $j^l$ by counting multisets versus ordered lists. The log costs at most $(l-1)!/(2|z|)^l$. Hence $|m^{(l)}|\le12,l!2^l$ also holds at positive orders. The angular factor before division by $2\pi$ costs at most $9\cdot2^l$. Leibniz and $\sum 1/j!&lt;3$ give $|V^{(l)}|\le54,l!2^l$.</p>
+<p data-line="53">For the inner integral, let $X$ be the sum of eight independent uniform coordinates in $[-1/4,1/4]$. Integrating the exponential on each box gives $K(x)=\mathbb E e^{ixX}$. The even moment of a single coordinate at order $2j$ is $1/(4^{2j}(2j+1))$. Only the partitions $6$, $4+2$ and $2+2+2$ survive.</p>
+<p data-line="55">$$
+|K^{(6)}(x)|\le \mathbb E X^6
+=\frac1{4^6}\left(\frac87+\frac{15\cdot8\cdot7}{5\cdot3}+
+\frac{90\binom83}{3^3}\right)=\frac5{84}.
+$$</p>
+<p data-line="61">This is a literal cube contribution to the sixth moment, from three second moments. It has a different origin from the prime-power addresses 8 and 27.</p>
+<p data-line="63">For $x\ne0$, use $4^8 x^{-8}\sin^8(x/4)$. The eight sine factors cost at most $2^k$ for $k$ total derivatives by multinomial expansion. Define $(8)_j=8\cdots(7+j)$ with $(8)_0=1$, and</p>
+<p data-line="65">$$
+b_{k,j}=4^8\binom{k}{j}2^{k-j}(8)<em>j,\qquad
+U_k(a)=\sum</em>{j=0}^k b_{k,j}a^{-8-j}.
+$$</p>
+<p data-line="70">Then $|K^{(k)}(x)|\le U_k(|x|)$. Split at 12, extend the outer upper bound to infinity, and retain the two finite boundary evaluations separately.</p>
+<p data-line="72">$$
+\int_{-128}^{128}|K^{(6)}|\le24\cdot\frac5{84}
++2\sum_{j=0}^6\frac{b_{6,j}}{(7+j)12^{7+j}}
+=\frac{5300173}{3306744}.
+$$</p>
+<p data-line="78">Multiplying by 18 and adding $2\sum_{j=0}^5 U_j(128)\cdot54(5-j)!2^{5-j}$ gives the bound $28.851074$ rounded up. The endpoint term is less than $4.9\cdot10^{-7}$.</p>
+<h3 id="the-retained-primes-packets-and-polynomial" data-line="80">The retained primes, packets and polynomial</h3>
+<p data-line="82">For $C$ use the <a href="be86534996ed.html">equal-frequency mask</a> on the original retained ten. Sum magnitudes of the grouped coefficients times the sixth frequency power. As a check, the replay compares the same bound with the archived owner-2 elimination.</p>
+<p data-line="84">For a pool with anchor $b$, let $\omega=\ln(b/4)$ and $R_j=\sum_{n\in J_b}\alpha_n\ln^j(n/b)$. The contribution to $L$ is $\sum_{j=0}^5 R_j t^j\cos^{(j)}(t\omega)/j! - R_6 t^6/6!$. Thus a bound for its sixth derivative is</p>
+<p data-line="86">$$
+R_6+\sum_{j=0}^{5}|R_j|\sum_{l=0}^j
+\binom6l |\omega|^{6-l}\frac{18^{j-l}}{(j-l)!}.
+$$</p>
+<p data-line="91">Add the costs for anchors 12 and 18. The penalty contributes exactly $R_6$ to this bound. Its value already enters $D$ with the negative sign.</p>
+<p data-line="93">For $P(v)=10^{-32}\sum a_jv^j$ the code parses the 75 coefficients from the three Lean lists in evaluation order, restores the subtracted floor and checks equality to the saved integers. Six derivatives in $t$ leave the polynomial in $v=(t/18)^2$ with coefficients $a_j(2j)!/((2j-6)!18^6,10^{32})$ on $v^{j-3}$ for $j\ge3$. The Bernstein controls on $[1/16,1]$ are obtained by substituting $v=(1+16z)/(16+16z)$ and using the coefficients after multiplication by $(16+16z)^{71}$. Divide control $j$ by $16^{71}\binom{71}j$. All normalized controls have absolute value below 0.348. The basis weights are nonnegative and sum to one, including the limiting endpoint.</p>
+<h2 id="3-the-finite-integral-at-each-node" data-line="95">3. The finite integral at each node</h2>
+<p data-line="97">A finite rectangle gives an error bound for the midpoint rule without estimating the second derivative in thousands of boxes. The computation is real dyadic arithmetic. The following justification uses complex analysis.</p>
+<p data-line="99">Extend $m(y)$ to $|\operatorname{Im}y|\le1/4$ using $z_\pm=(49\pm2iy)/4$ and</p>
+<p data-line="101">$$
+g(z)=\log(z/\pi)-\frac1{2z}-\frac1{12z^2}+\frac1{120z^4}-\frac1{252z^6}.
+$$</p>
+<p data-line="105">Use $(g(z_+)+g(z_-))/2$ and subtract $\sum_{a=1,5,\ldots,45}2[(a+2iy)^{-1}+(a-2iy)^{-1}]$. This agrees with the real model on the axis. The two shifts stay in the right half-plane and all denominators stay nonzero. For $|\operatorname{Re} y|\le146$, both $|z_\pm|$ lie between 12 and 75, so each complex log has magnitude below $4+\pi/2&lt;6$. The inverse corrections cost less than $1/20$ and the rail sum at most $\sum 8/a$. These give $|m|&lt;20$. Since $|\cos(y\ln4)|\le e^{(\ln4)/4}&lt;2$, we have $|V|&lt;44$.</p>
+<p data-line="107">Fix real $t$ in the center interval and put $f(z)=K(z)V(t+z)$. On the rectangle $|\operatorname{Re}z|\le128$, $|\operatorname{Im}z|\le1/4$, the eight boxes give $|K|\le e^{1/2}&lt;2$ since $|X|\le2$. On the two vertical edges the direct sine formula gives $|K|\le 2/32^8$. Thus $|f|$ is at most 88 on the horizontal edges and $88/32^8$ on the vertical ones.</p>
+<p data-line="109">Take step $h=1/32$. The 8,192 midpoint nodes are $(j+1/2)h$, $-4096\le j&lt;4096$. For the positively oriented rectangle the residue of $\tan(\pi z/h)$ at each midpoint is $-h/\pi$. The midpoint sum times $h$ equals</p>
+<p data-line="111">$$
+-\frac1{2i}\oint f(z)\tan(\pi z/h),dz.
+$$</p>
+<p data-line="115">By Cauchy's theorem on the upper and lower half-rectangles the exact integral has the same expression with $i,\mathrm{sgn}(\operatorname{Im}z)$ in place of the tangent. On horizontal edges the difference of the multipliers is bounded by $2/(e^{16\pi}-1)$ using the exponential formula for tangent. On vertical edges $128/h$ is integral, giving $i\tanh(\pi\operatorname{Im}z/h)$ and difference at most 1. Including the half factor and edge lengths, the integration error is at most</p>
+<p data-line="117">$$
+\frac{44}{32^8}+\frac{2\cdot256\cdot88}{e^{16\pi}-1}
+\le\frac{44}{32^8}+\frac{45056\cdot3^{48}}{8^{48}-3^{48}}
+&lt;4.01\cdot10^{-11}.
+$$</p>
+<p data-line="123">Here $\pi&gt;3$ and $e&gt;8/3$ suffice. This prices the finite integral itself. The separate physical tail in the prior transfer is charged once.</p>
+<h3 id="reusing-the-same-set-of-offsets" data-line="125">Reusing the same set of offsets</h3>
+<p data-line="127">Write $t=b/32$. Positive offsets are odd sixty-fourths. The translated arguments $t\pm x$ remain odd sixty-fourths. Since $K$ and $V$ are even, all 271 integrals use one table of 4,096 values of $K$ and one of 4,672 values of $V$. The dot product pairs opposite offsets.</p>
+<p data-line="129"><a href="../notes/PhoenixCube/lab/window.py">window.py</a> uses <a href="../notes/PhoenixCells/lab/curvature.py">the archived scalar enclosures</a> and <a href="../notes/PhoenixRational/lab/rational.py">dyadic primitives</a>. The log uses the odd reciprocal series with geometric tail after binary reduction. The trigonometric enclosure uses a rational π bracket, reduction by half-turn quadrants, a degree-17 Taylor polynomial with error bounded by $1/18!$ on argument magnitude at most one, and a radius pad. On $|x|\le4$ the sinc series through degree 18 has error less than $2/21!$ before taking the eighth power. The existing code allows $760/21!$ there to cover derivative use as well.</p>
+<p data-line="131">For speed each table entry uses the lower dyadic endpoint rounded down to 96 fractional bits, with deviations $e_K,e_V$ measured against the original outward intervals. The additional cost is at most $256(44e_K+2e_V)$ by a two-term product difference. The joint node quadrature cost is below $10^{-10}$. Each retained sum is recomputed from the ten original rows, and its interval must overlap the signed folded result. At $t=5$ all sixteen raw contributions also overlap the earlier <a href="../notes/PhoenixCamp/receipt.json">camp receipt</a>.</p>
+<h2 id="4-continuous-comparison-from-271-signed-values" data-line="133">4. Continuous comparison from 271 signed values</h2>
+<p data-line="135">Take 54 cells of width $1/4$ with centers $c_i=(148+8i)/32$ for $0\le i&lt;54$. Put $u=32(t-c_i)\in[-4,4]$. Use the six nodes $v\in{-4,-3,-1,1,3,4}$. Adjacent cells share a single endpoint so $54\cdot5+1=271$ values suffice. Interpolate the entire signed function at once. Its degree-five interpolant is</p>
+<p data-line="137">$$
+J(u)=\sum_v D(c_i+v/32)\prod_{w\ne v}\frac{u-w}{v-w}.
+$$</p>
+<p data-line="141">To see the remainder, at any other evaluation point subtract a multiple of the nodal product from the interpolation error to create a seventh zero. Apply Rolle's theorem six times and solve for that multiple. At a node the interpolation error vanishes. Thus</p>
+<p data-line="143">$$
+|D(c_i+u/32)-J(u)|\le
+\frac{32}{6!,32^6}|(u^2-1)(u^2-9)(u^2-16)|
+\le\frac{32\cdot240}{6!,32^6}&lt;9.935\cdot10^{-9}.
+$$</p>
+<p data-line="149">The bound 240 comes from bounding each of the three linear factors on each unit segment of $u^2\in[0,16]$. This is the square-coordinate cubic mask. For the sign of the interpolant itself, substitute $u=(-4+4z)/(1+z)$, multiply by $(1+z)^5$ and divide coefficient $k$ by $\binom5k$. The result is a Bernstein control vector. The replay checks each cardinal basis at all six nodes and verifies constant reproduction. It bounds $J$ by the smallest and largest outward controls and adds the interpolation error on each side.</p>
+<p data-line="151">The <a href="../notes/PhoenixCube/lab/receipt.json">receipt</a> records the node and cell enclosures as integer pairs with denominator $10^{15}$. With all 54 cells included, round the adverse endpoint up in magnitude to 11,057 trillionths. Repeating the <a href="../../FlightOfThePhoenix/PronicCells/PronicPhysicalIntervalClosure.lean#L54">signed transfer</a> with this smaller allowance yields the paper bound</p>
+<p data-line="153">$$
+W_{\rm arch}-W_{\rm prime}&gt;
+\frac{112718947-11057-45011}{10^{12}}
+=\frac{112662879}{10^{12}}.
+$$</p>
+<p data-line="159">The original theorem fixes $\varepsilon=1/100000$. Its literal conclusion remains $102673936/10^{12}$ under its hypothesis. A Lean proof of the stronger bound needs the same transfer with variable allowance, plus the derivative, quadrature, evaluation and interpolation arguments above. No zero data enter the proof. Wider spline supports and other heights require their own estimates.</p>
+<nav><a href="../index.html">All reports</a><a href="../notes/PhoenixCube/Comparison.md">Markdown</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

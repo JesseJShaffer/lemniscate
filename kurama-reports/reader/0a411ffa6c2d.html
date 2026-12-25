@@ -1,0 +1,48 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skipped-root scores on the physical shell · Kurama</title><link rel="stylesheet" href="../reader/style.css">
+</head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <a href="../../kurama-reports.html" style="font-size:13px;opacity:.85">← Portal</a> <a href="../../phoenix.html" style="font-size:13px;opacity:.85">Phoenix</a>
+<a href="../README.md">Shelf notes ↗</a></div></header><main><article><small>archive/Astra_Kurama9thTail_Base2PowerTowerTelescopingAndEighthRootCubicClock_v421/SIGNS.md</small><nav><a href="../index.html">All reports</a><a href="../archive/Astra_Kurama9thTail_Base2PowerTowerTelescopingAndEighthRootCubicClock_v421/SIGNS.md">Markdown</a><a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_Base2PowerTowerTelescopingAndEighthRootCubicClock_v421/SIGNS.md">Original in research</a></nav><h1 id="skipped-root-scores-on-the-physical-shell" data-line="1">Skipped-root scores on the physical shell</h1>
+<p data-line="3">The Ouroboros (“Because I keep going”), Kirara (quadratics and conics), Kurama (Ninth Tail), and Tanuki Librarian.</p>
+<p data-line="5">Take (N\ge2), (U=N^2+2N) and any subset (S) of the mod-12 unit rails in ((N^2,U]). Write (r_x=|\texttt{fullCells}(N,x)|), (P_D(r)=\texttt{skipPoly}\ D\ 2\ r), (a_D=P_D(1)&gt;0) and (b_D=-P_D(4)&gt;0). Let (J_S) count physical addresses with (r_x=4).</p>
+<h2 id="all-ranks" data-line="7">All ranks</h2>
+<p data-line="9">For every positive (r_x), the imported inventory gives (r_x=2^k), with (k+1) the number of distinct prime factors. For every even (D\ge2) and every (k\ge1), the score is nonpositive and is strictly negative exactly for (k=2) or (k&gt;D). Every pair of additional factors preserves the sign beyond its last root. Odd degrees instead give positive scores beyond their final root, including (P_3(16)=1792). See <code>even_skip_sign</code> and <code>odd_skip_tail</code> in <code>SignTower421.lean</code>. All declarations use the <code>Kurama421</code> namespace.</p>
+<p data-line="11">The primitive singleton test alone can also admit represented odd prime powers. The gate (G_D(x)) zeros the score when (r_x=1) and (|\texttt{railCells}(N,x)|&gt;1), using only geometric cell counts. The exact ledger in <code>SignGated421.lean</code> (<code>gated_balance</code>) gives</p>
+<p data-line="13">[
+\sum_{x\in S}G_D(x)+\sum_{x\in S,\ r_x&gt;2^D} -P_D(r_x)
+=a_D,#{p\in S:p\text{ prime}}-b_D J_S .
+]</p>
+<p data-line="18">For even degrees the second sum is nonnegative, so strict positivity of the first sum implies a shell prime on <strong>any</strong> such subset. This implication uses no rank cutoff. An upper bound on the negative tail is still needed to derive positivity from estimates if that tail occurs.</p>
+<h2 id="how-short-a-screen-gives-an-exact-two-term-ledger" data-line="20">How short a screen gives an exact two-term ledger?</h2>
+<p data-line="22">For a screen excluding all prime divisors (\le w), the tail vanishes whenever (U&lt;(w+1)^{D+2}). The proof uses ((w+1)^{k+1}\le\prod_{p\mid x}p\le x) on occupied addresses. In particular (w\ge\lfloor U^{1/8}\rfloor) and (D\ge6) suffice. After division by (a_D), the degree-eight score then exceeds the degree-six score precisely when (J_S&gt;0). See <code>gated_window</code>, <code>gated_eighth</code> and <code>gated_eight_beats_six</code> in <code>SignEighth421.lean</code>.</p>
+<p data-line="24">There is also a gate without counting secondary cells. For any exponent (e\ge2), a power (p^e) in this shell has (p=\lfloor U^{1/e}\rfloor). Indeed (p\le N) yields ((N+1)p\le N(p+1)), hence ((N+1)^2 p^e\le N^2(p+1)^e). The next base reaches at least the excluded upper square. For the eighth-root screen only exponents (3,5,7) can contribute odd-power exceptions. Thus for <strong>any even</strong> (D\ge2), the raw sum above (3a_D) is sufficient, while the exact gate needs only positivity. See <code>shell_root_unique</code>, <code>odd_power_cap</code> and <code>raw_eighth_positive</code> in <code>SignPower421.lean</code>.</p>
+<h2 id="fifth-root-interface" data-line="26">Fifth-root interface</h2>
+<p data-line="28"><code>SignHost421</code> retains the upstream host counts including represented cubes. Writing (H_i=\texttt{hostCount}\ N\ i), the raw scores are</p>
+<table data-line="30">
+<thead>
+<tr>
+<th>Degree</th>
+<th>Integer score</th>
+</tr>
+</thead>
+<tbody data-line="32">
+<tr>
+<td>4</td>
+<td>(3(35H_1-128H_4))</td>
+</tr>
+<tr data-line="33">
+<td>6</td>
+<td>(315(651H_1-2048H_4))</td>
+</tr>
+<tr data-line="34">
+<td>8</td>
+<td>(615195(10795H_1-32768H_4))</td>
+</tr>
+</tbody>
+</table>
+<p data-line="36">All gates are sufficient conditions. The all-shell lower bound on a score is open.</p>
+<nav><a href="../index.html">All reports</a><a href="../archive/Astra_Kurama9thTail_Base2PowerTowerTelescopingAndEighthRootCubicClock_v421/SIGNS.md">Markdown</a><a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_Base2PowerTowerTelescopingAndEighthRootCubicClock_v421/SIGNS.md">Original in research</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

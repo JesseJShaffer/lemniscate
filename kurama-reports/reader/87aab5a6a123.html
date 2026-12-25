@@ -1,0 +1,134 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kurama v445 · Counting physical addresses in the signed mean · Kurama</title><link rel="stylesheet" href="../reader/style.css">
+</head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <a href="../../kurama-reports.html" style="font-size:13px;opacity:.85">← Portal</a> <a href="../../phoenix.html" style="font-size:13px;opacity:.85">Phoenix</a>
+<a href="../README.md">Shelf notes ↗</a></div></header><main><article><small>archive/Sol_Kurama_NinthTailGoalClosure_v438/AddressMean/README.md</small><nav><a href="../index.html">All reports</a><a href="../archive/Sol_Kurama_NinthTailGoalClosure_v438/AddressMean/README.md">Markdown</a><a href="../../ExactFlickerTheorem/research/Sol_Kurama_NinthTailGoalClosure_v438/AddressMean/README.md">Original in research</a></nav><h1 id="kurama-v445--counting-physical-addresses-in-the-signed-mean" data-line="1">Kurama v445 · Counting physical addresses in the signed mean</h1>
+<p data-line="3"><strong>H_old</strong> · Prove <code>0 &lt; paid105 N</code> for every N ≥ 1395 on the direct Legendre route.<br />
+<strong>H_new</strong> · For one h ≤ fourth N, show <code>bill N h &lt; reserve N</code>. At the large-scale cut it suffices to bound the distinct upper triples jointly with the lower drift.<br />
+<strong>H_new → H_old</strong> · YES by <code>direct_price</code> for the full bill. SUB-LEMMA by <code>distinct_gate</code> for the large-scale sufficient condition. The uniform signed estimate remains to be proved.<br />
+<strong>Retained weapons dropped</strong> · 0. The exact comparison preserves the owner, both marks, repeated factors, signed lower band, moving endpoints, collar and one square patch. The four-rail branch stays separate.</p>
+<p data-line="8"><strong>Symbolic scaling</strong> · In units of mN/L the repeated upper rows cost at most 1/(64L) for L ≥ 128. This tends to zero as N grows. The same sufficient threshold mN/L now applies to the distinct upper rows minus the entire lower drift under the hypotheses below.</p>
+<p data-line="10">Jesse (the Ouroboros), Kirara, the Tanuki Librarian and Kurama · 23 December 2026</p>
+<h2 id="what-changes-in-the-proof" data-line="12">What changes in the proof</h2>
+<p data-line="14">Let r = ⌊(5N−12)/29⌋, T = N−r, R = N+r, m = 2r+1, H = ⌊(R²+2R)^(1/4)⌋. Use Iᵢ = (i²,i²+2i] for T ≤ i ≤ R and the Lean convention Δf = ∑ᵢ f(i) − m f(N). A positive value means the window has more mass than m copies of the center.</p>
+<p data-line="16">For x in Iᵢ with least prime p &gt; H, keep a mark for each <strong>distinct</strong> prime d with p &lt; d ≤ c dividing x. Here H ≤ c ≤ T. A mark recovers the actual residual u = x/(pd), a prime ≥ p. The <a href="77ac7cc4204b.html">contract</a> and sample were shared before the proof batch. At N = 3000 the address 9005537 = 67 · 257 · 523 contributes twice at c = 621.</p>
+<p data-line="18"><a href="../../ExactFlickerTheorem/research/Sol_Kurama_NinthTailGoalClosure_v438/AddressMean/AddressFiber445.lean">AddressFiber445</a> restores u on the first-owner row and equates each occupied column to a physical count. <a href="../../ExactFlickerTheorem/research/Sol_Kurama_NinthTailGoalClosure_v438/AddressMean/SignedAddress445.lean">SignedAddress445</a> sums over owners and both sides of the full moving comparison. <a href="../../ExactFlickerTheorem/research/Sol_Kurama_NinthTailGoalClosure_v438/AddressMean/SquareMean445.lean">SquareMean445</a> splits <strong>addresses</strong> into three disjoint sets.</p>
+<table data-line="20">
+<thead>
+<tr>
+<th>Set</th>
+<th>Residual on a marked row</th>
+<th style="text-align:right">Divisor count</th>
+<th style="text-align:right">Weight</th>
+</tr>
+</thead>
+<tbody data-line="22">
+<tr>
+<td>E, repeated</td>
+<td>u = p or u = d</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">1</td>
+</tr>
+<tr data-line="23">
+<td>O, outside</td>
+<td>u &gt; c</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">1</td>
+</tr>
+<tr data-line="24">
+<td>D, double</td>
+<td>p &lt; u ≤ c and u ≠ d</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">2</td>
+</tr>
+</tbody>
+</table>
+<p data-line="26">The two readings of D have the same sign. Write E, O and D also for their counts. With <code>lowerDrift N h H c</code> abbreviated X, the proved equalities are</p>
+<pre data-line="28"><code>bitDrift = Δ(E + O + 2D)
+price    = bitDrift − X = fresh + ΔE
+fresh    = Δ(O + 2D) − X.
+</code></pre>
+<p data-line="32">At c = edge N 2 = ⌊T/4⌋, <code>bill = covered + price − Δcollar = Kurama444.demand N 2 h</code>. For every N ≥ 1395 and h ≤ H, <code>direct_price</code> proves that bill &lt; reserve is equivalent to paid105 positivity. The original square patch occurs once in reserve. This identity gives no sign by itself.</p>
+<h3 id="uniform-bound-on-repeated-upper-rows" data-line="34">Uniform bound on repeated upper rows</h3>
+<p data-line="36">The repeated singles lie in the existing fifth-screen leak set by <code>fourth_screen</code>. Take any positive integer B with B³ ≤ T. The promoted pointwise bound gives B E(i) ≤ 4i. Since ∑ᵢ i = mN, both B∑ᵢ E(i) and Bm E(N) lie in [0,4mN]. Their difference therefore costs the cap once.</p>
+<pre data-line="38"><code>B |ΔE| ≤ 4mN.
+</code></pre>
+<p data-line="40">For L = ⌊log₂ T⌋ ≥ 128, <code>Kurama442.log_room</code> permits B = 256L². <a href="../../ExactFlickerTheorem/research/Sol_Kurama_NinthTailGoalClosure_v438/AddressMean/DistinctGate445.lean">DistinctGate445</a> proves</p>
+<pre data-line="42"><code>64 L² |price − fresh| ≤ mN.
+</code></pre>
+<p data-line="44">For N ≥ 1395, k ≥ 20, L ≥ 91·276k, 8 ≤ fingers L k, h ≤ min(H, highHead L k), and c = edge N (reach L k), the theorem <code>distinct_gate</code> gives</p>
+<pre data-line="46"><code>L · fresh N h c ≤ mN  →  0 &lt; paid105 N.
+</code></pre>
+<p data-line="48">The more permissive <code>slack_gate</code> allows L · fresh/(mN) ≤ 11/10 − (m−1)/(km) − 65/(64L). The lower band includes all of its repeats. This is a conditional reduction outside the scale of the replay. The direct comparison still covers the full range.</p>
+<h2 id="the-neck-and-the-pronic-tip" data-line="50">The neck and the pronic tip</h2>
+<p data-line="52"><a href="../../ExactFlickerTheorem/research/Sol_Kurama_NinthTailGoalClosure_v438/AddressMean/RoofExclusion445.lean">RoofExclusion445</a> proves R &lt; p², so every divisor a of a marked address with 1 &lt; a ≤ R is prime. Its complementary factor exceeds R. <a href="../../ExactFlickerTheorem/research/Sol_Kurama_NinthTailGoalClosure_v438/AddressMean/NeckLimit445.lean">NeckLimit445</a> applies the result to singles and doubles for every i in the window. The exclusion needs no lower bound c &lt; a. The earlier <a href="../../ExactFlickerTheorem/research/Sol_Kurama_NinthTailGoalClosure_v438/PronicTip/PronicTip444.lean">square tip</a> remains useful when the larger tip factor exceeds R.</p>
+<p data-line="54">The Librarian's 41-center check used N = 2980 through 3020, c &lt; a ≤ N, x = ab in I_N, b ≤ R. We found 39,040 pairs giving 32,999 distinct addresses out of 246,000, versus 3,157 at the original tip. All 1,706 distinct marked upper centers avoided this set. Of the 82,000 six-unit addresses, 4,269 were excluded. The raw 13.41% share does not measure a saving in the signed comparison.</p>
+<ul data-line="56">
+<li>For a given factorization, b ≤ R is equivalent to a ≥ ⌈x/R⌉. Replacing x by the shell top gives only a sufficient condition and misses 83 distinct addresses. At N = 3000, 2561 · 3515 = 9001915 is one.</li>
+<li>Exactly 17,747 addresses had a qualifying pair of equal parity. If a+b = 2(N+k), then (R−a)(R−b) ≥ 0 gives <strong>2kR ≤ r²+2N</strong> by <code>shift_bound</code>. The integer shifts ran through 38 on all 41 centers, reached 39 on some, and ended at 38 for N = 3000. A shift of 69 is impossible under these factor bounds.</li>
+<li>Reflection about N(N+1) sends (N+1)²−s² to N²+s²−1. There were 102 marked addresses reflecting into the wider exclusion in these 41 shells. Reflection does not preserve exclusion.</li>
+</ul>
+<h2 id="finite-cross-check" data-line="60">Finite cross-check</h2>
+<p data-line="62"><a href="../../ExactFlickerTheorem/research/Sol_Kurama_NinthTailGoalClosure_v438/AddressMean/ProbeAddress445.py">ProbeAddress445.py</a> uses the precomputed prime space and the fitting primorial prefix from v444. Physical center sets retain the owner, wave, slot, mod-12 rail, divisor and residual. Independent sorted triples and prime ranks count the window. The earlier clipped columns check the total and the sign. The roots were 2792 through 3275 plus 10000, 19180 and 30030. The cut was c = ⌊T/4⌋ and the head was the fifth root rounded down at the inherited stop S = T+⌊5T/12⌋, using S(S+2).</p>
+<p data-line="64">The <a href="../../ExactFlickerTheorem/research/Sol_Kurama_NinthTailGoalClosure_v438/AddressMean/receipt_445.json">receipt</a> covers 21,614 center addresses and 33,535 marks. There were 308 owner squares, 223 other squares, 9,162 outside singles and 11,921 double addresses. The 27,750,670 window incidences count overlapping windows separately. In 284 of 487 windows the drifts of singles and doubles had opposite signs.</p>
+<table data-line="66">
+<thead>
+<tr>
+<th style="text-align:right">N</th>
+<th style="text-align:right">ΔE</th>
+<th style="text-align:right">ΔO</th>
+<th style="text-align:right">2ΔD</th>
+<th style="text-align:right">X</th>
+<th style="text-align:right">price</th>
+<th style="text-align:right">fresh</th>
+</tr>
+</thead>
+<tbody data-line="68">
+<tr>
+<td style="text-align:right">3000</td>
+<td style="text-align:right">−958</td>
+<td style="text-align:right">3850</td>
+<td style="text-align:right">8308</td>
+<td style="text-align:right">−8044</td>
+<td style="text-align:right">19244</td>
+<td style="text-align:right">20202</td>
+</tr>
+<tr data-line="69">
+<td style="text-align:right">10000</td>
+<td style="text-align:right">−1015</td>
+<td style="text-align:right">6092</td>
+<td style="text-align:right">−64968</td>
+<td style="text-align:right">−31790</td>
+<td style="text-align:right">−40285</td>
+<td style="text-align:right">−39270</td>
+</tr>
+<tr data-line="70">
+<td style="text-align:right">19180</td>
+<td style="text-align:right">14481</td>
+<td style="text-align:right">−27151</td>
+<td style="text-align:right">43988</td>
+<td style="text-align:right">62198</td>
+<td style="text-align:right">−30880</td>
+<td style="text-align:right">−45361</td>
+</tr>
+<tr data-line="71">
+<td style="text-align:right">30030</td>
+<td style="text-align:right">6117</td>
+<td style="text-align:right">−40095</td>
+<td style="text-align:right">301116</td>
+<td style="text-align:right">−309706</td>
+<td style="text-align:right">576844</td>
+<td style="text-align:right">570727</td>
+</tr>
+</tbody>
+</table>
+<p data-line="73">Across these roots ∑(|Δ(E+O)| + 2|ΔD| + |X|) = 8,285,220 and ∑|price| = 4,327,940, matching the earlier coupled comparison. ∑|fresh| = 4,357,484 was slightly larger. Separating repeats simplifies the proof without guaranteeing a smaller finite price. The maximum full direct load was 81888885/850615661 at N = 3000. The four accounting controls (deleted, center erased, raw even and normalized even) gave 0 false positives in 1,948 cases. They check bookkeeping with the reconstructed donor. They cannot certify the missing uniform inequality.</p>
+<h2 id="verification-and-reuse" data-line="75">Verification and reuse</h2>
+<p data-line="77"><a href="../../ExactFlickerTheorem/research/Sol_Kurama_NinthTailGoalClosure_v438/AddressMean/AUDIT.log">Audit</a> · <a href="../../ExactFlickerTheorem/research/Sol_Kurama_NinthTailGoalClosure_v438/AddressMean/AXIOMS.log">Axioms</a> · <a href="../../ExactFlickerTheorem/research/Sol_Kurama_NinthTailGoalClosure_v438/AddressMean/HallMonitor.log">Hall Monitor</a> · <a href="28572514f7c2.html">Restart</a></p>
+<p data-line="79">Stable Lean 4.36.0, warnings as errors and leanchecker passed for six files, 32 theorems and 43 audited declarations. Only standard axioms occurred. Live HM-GRIND-02 and IMP-05 spot checks covered <code>roof_lt</code> and <code>priced_rule</code>. The NFF audit with scale guards passed. Two independent runs produced the same bytes. All ten v442 Crystal hashes and the five previous room seals matched. The first import is the promoted v444 UpperWindow bridge. No earlier local Lean objects are needed.</p>
+<p data-line="81">Run <code>sha256sum -c SHA256SUMS</code> first. For an independent replay, use <code>bash check.sh</code> with the v442 books and the same precomputed space. The script rebuilds local Lean objects, checks the saved Hall Monitor records and writes its two replay copies in .work. Use <code>bash check.sh --use-finished-replays</code> to compare existing copies without computing them again.</p>
+<nav><a href="../index.html">All reports</a><a href="../archive/Sol_Kurama_NinthTailGoalClosure_v438/AddressMean/README.md">Markdown</a><a href="../../ExactFlickerTheorem/research/Sol_Kurama_NinthTailGoalClosure_v438/AddressMean/README.md">Original in research</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

@@ -1,0 +1,161 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The all-depth Geode and simultaneous removal of top intersection moments · Kurama</title><link rel="stylesheet" href="../reader/style.css">
+</head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <a href="../../kurama-reports.html" style="font-size:13px;opacity:.85">← Portal</a> <a href="../../phoenix.html" style="font-size:13px;opacity:.85">Phoenix</a>
+<a href="../README.md">Shelf notes ↗</a></div></header><main><article><small>archive/Saito_v9_Hardened_Kurama_Geode_Research/geode/GEODE.md</small><nav><a href="../index.html">All reports</a><a href="../archive/Saito_v9_Hardened_Kurama_Geode_Research/geode/GEODE.md">Markdown</a><a href="../../ExactFlickerTheorem/research/Saito_v9_Hardened_Kurama_Geode_Research/geode/GEODE.md">Original in research</a></nav><h1 id="the-all-depth-geode-and-simultaneous-removal-of-top-intersection-moments" data-line="1">The all-depth Geode and simultaneous removal of top intersection moments</h1>
+<p data-line="3">Let (\mathcal C) be a finite head-clear window with integers (x\ge2). Let (r(x)) be the number of distinct prime <strong>proper sources</strong> (p\mid x,\ p^2\le x). Let (Q_j=#{x:r(x)=j}), (K=Q_0), and (M_k=\sum_x\binom{r(x)}k). Then (K) counts primes: a composite has an LPF at most its square root, and a prime has no proper source. If all factors have size at least (u) and (x\le B&lt;u^{d+1}), then (r(x)\le\Omega(x)\le d). This identifies the physical meaning of the rank bound. Below the cubic horizon two distinct factors (a&lt;b) of a rough semiprime satisfy (b^2&gt;ab); its rank is only one. A square also has just one source. Thus at that horizon (K=M_0-M_1). An arbitrary abstract system of rank at most two would still require (+M_2).</p>
+<h2 id="single-face" data-line="5">Single face</h2>
+<p data-line="7">For (1\le m&lt;d) the proposed identity is exact. On a single rank (r),
+[
+\sum_{k=0}^r(-1)^k\binom{r}{k}=[r=0],\qquad
+\sum_{k=0}^r(-1)^k\binom{r}{k}\binom{k}{m}=(-1)^m[r=m].
+]
+For the second identity choose the (m) marked sources first and expand ((1-1)^{r-m}); when (r&lt;m) the sum is zero. Subtract the identities with the first multiplied by (\binom dm). The (k=d) coefficient is zero. Summing over the physical window gives
+[
+\binom dm K=\sum_{k=0}^{d-1}(-1)^k\left(\binom dm-\binom km\right)M_k+(-1)^m Q_m .
+]
+An even face always has coefficient (+1). A strict gain from that term requires a nonempty rank-(m) face. The (d=3,4,5;\ m=2) coefficient rows in the dispatch follow directly.</p>
+<h2 id="several-positive-faces-can-remove-several-top-moments-at-once" data-line="18">Several positive faces can remove several top moments at once</h2>
+<p data-line="20">For any (1\le h&lt;d), set
+[
+P_{d,h}(k)=\binom{d-k}{h+1}+k\binom{d-k}{h}.
+]
+With out-of-range binomial coefficients zero, the simultaneous identity is
+[
+\boxed{\binom d{h+1}K=
+\sum_{k=0}^{d-h}(-1)^kP_{d,h}(k)M_k+
+\sum_{r=2}^{h+1}(r-1)\binom{d-r}{h+1-r}Q_r.}
+]
+This eliminates (M_{d-h+1},\ldots,M_d) identically. Every residual physical face displayed has a positive integer coefficient, including odd-indexed ranks when they occur together with the others.</p>
+<p data-line="32">For a single rank (r), the binomial transform of the first summand of (P(k)) is (\binom{d-r}{h+1-r}). To see this take ([z^{h+1}]) in ((1+z)^d(1-(1+z)^{-1})^r). For the second summand use (k\binom rk=r\binom{r-1}{k-1}); its transform is (-r\binom{d-r}{h+1-r}). The combined rank contribution is ((1-r)\binom{d-r}{h+1-r}). It is (\binom d{h+1}) at a prime, zero at rank one, and the negative of the displayed compensating face at ranks (2,\ldots,h+1). At (k&gt;d-h) both coefficients in (P(k)) vanish. Summation proves the formula.</p>
+<p data-line="34">For (h=1) this recovers the single rank-two formula at every (d\ge3). For (h=2,d=4) it simplifies to
+[
+2K=2M_0-2M_1+M_2+Q_2+Q_3.
+]
+At (d=5,h=2) one obtains (10K=10M_0-10M_1+7M_2-3M_3+3Q_2+2Q_3). At the proposed deep wheel (d=9,h=3), the formula uses moments only through (M_6); the exact compensation is (21Q_2+12Q_3+3Q_4), and the coefficient of (K) is 126. Choosing more faces transfers work to sharply located exact-rank sets. A rank count alone does not supply its placement against a signed phase. A nonnegative weight can be attached row by row; for a signed weight, apply positive-face lower bounds separately on positive and negative carriers, bounding the latter in the opposite direction.</p>
+<h2 id="physical-anchor-and-independent-checks" data-line="40">Physical anchor and independent checks</h2>
+<p data-line="42">At (N=10^6,\ U=N^2+2N), the last installed primes at the fourth, fifth, sixth and tenth roots are 997, 251, 97, 13. The first retained primes are 1009, 257, 101, 17 respectively. At depth nine, (17^{10}&gt;U) and the head is indeed (13#=30{,}030). The shell width accommodates 66 arbitrary consecutive periods if their origin is movable. At the original grid origin it contains <strong>65 fully aligned half-open tiles</strong>, with 21,019 integer positions in the left sliver and 27,031 in the right; (65(30{,}030)+21{,}019+27{,}031=2{,}000{,}000). Retaining both slivers preserves the FTDM address.</p>
+<p data-line="44">The executable checks 11,408 single-face rank rows and 11,408 multiple-face rank rows across (2\le d\le32), and reconstructs the rank histogram and pronic/chiral cells on three actual windows. The proof above covers every depth. These are paper identities and replayed integers. No Phase 4 Lean work was performed in this mission.</p>
+<h2 id="two-complete-million-scale-shells" data-line="46">Two complete million-scale shells</h2>
+<p data-line="48">A separate C++ pass visits all (2N) integers of each original shell. Each prime (p\le N) strikes from the first multiple strictly above (N^2), subject to its proper onset (p^2). It adds one distinct-source label per hit, records the least owner, and retains repeated factors in a separate multiplicity count. The runtime verifies the ordinary and peeled #013 addresses at every stroke. For each root depth separately, remove any integer whose first owner lies below its retained prime (u). Every shell prime is retained. (Q_0=K) counts the full shell primes; (M_0) is the remaining head-clear population. The even pronic seam (N(N+1)) is removed by the head at 2. Lower/upper physical halves and both odd chiralities have their own histograms, moments, positive face compensation, and first-owner ledger. A proper incidence with owner (p) and a composite cofactor remains assigned to (p) whenever no smaller prime divides the address.</p>
+<table data-line="50">
+<thead>
+<tr>
+<th style="text-align:right">(N)</th>
+<th style="text-align:right">Depth</th>
+<th style="text-align:right">(u)</th>
+<th style="text-align:right">(M_0)</th>
+<th style="text-align:right">(M_1)</th>
+<th style="text-align:right">(M_2)</th>
+<th style="text-align:right">(M_3)</th>
+<th style="text-align:right">(K)</th>
+</tr>
+</thead>
+<tbody data-line="52">
+<tr>
+<td style="text-align:right">1,000,000</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">1,009</td>
+<td style="text-align:right">162,006</td>
+<td style="text-align:right">110,369</td>
+<td style="text-align:right">31,155</td>
+<td style="text-align:right">10,379</td>
+<td style="text-align:right">72,413</td>
+</tr>
+<tr data-line="53">
+<td style="text-align:right"></td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">257</td>
+<td style="text-align:right">200,703</td>
+<td style="text-align:right">181,608</td>
+<td style="text-align:right">78,487</td>
+<td style="text-align:right">26,129</td>
+<td style="text-align:right">72,413</td>
+</tr>
+<tr data-line="54">
+<td style="text-align:right"></td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">101</td>
+<td style="text-align:right">240,636</td>
+<td style="text-align:right">260,769</td>
+<td style="text-align:right">137,426</td>
+<td style="text-align:right">50,101</td>
+<td style="text-align:right">72,413</td>
+</tr>
+<tr data-line="55">
+<td style="text-align:right"></td>
+<td style="text-align:right">9</td>
+<td style="text-align:right">17</td>
+<td style="text-align:right">383,617</td>
+<td style="text-align:right">592,276</td>
+<td style="text-align:right">452,007</td>
+<td style="text-align:right">223,223</td>
+<td style="text-align:right">72,413</td>
+</tr>
+<tr data-line="56">
+<td style="text-align:right">1,000,001</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">1,009</td>
+<td style="text-align:right">161,764</td>
+<td style="text-align:right">110,514</td>
+<td style="text-align:right">31,290</td>
+<td style="text-align:right">10,424</td>
+<td style="text-align:right">72,116</td>
+</tr>
+<tr data-line="57">
+<td style="text-align:right"></td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">257</td>
+<td style="text-align:right">200,704</td>
+<td style="text-align:right">181,859</td>
+<td style="text-align:right">78,420</td>
+<td style="text-align:right">26,105</td>
+<td style="text-align:right">72,116</td>
+</tr>
+<tr data-line="58">
+<td style="text-align:right"></td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">101</td>
+<td style="text-align:right">240,625</td>
+<td style="text-align:right">261,226</td>
+<td style="text-align:right">137,619</td>
+<td style="text-align:right">50,014</td>
+<td style="text-align:right">72,116</td>
+</tr>
+<tr data-line="59">
+<td style="text-align:right"></td>
+<td style="text-align:right">9</td>
+<td style="text-align:right">17</td>
+<td style="text-align:right">383,617</td>
+<td style="text-align:right">591,932</td>
+<td style="text-align:right">451,091</td>
+<td style="text-align:right">222,833</td>
+<td style="text-align:right">72,116</td>
+</tr>
+</tbody>
+</table>
+<p data-line="61">At the (13#) head the product of the nine smallest allowable distinct source primes is
+(17\cdot19\cdot23\cdot29\cdot31\cdot37\cdot41\cdot43\cdot47=20{,}475{,}850{,}236{,}047&gt;U)
+on both shells. Nine distinct source labels cannot all divide a single retained integer. Thus the same head gives a proved degree cap of eight even without changing the rough factor multiplicity bound. The observed maximum proper-source ranks are six and seven on these particular shells. Applying the simultaneous identity at (d=8,h=3) gives the physical identity
+[
+70K=70(M_0-M_1)+55M_2-35M_3+17M_4-5M_5+15Q_2+10Q_3+3Q_4.
+]
+The values of the ordinary terms and the three compensators are respectively
+(3{,}404{,}121+1{,}084{,}965+490{,}310+89{,}514=5{,}068{,}910)
+and
+(3{,}389{,}730+1{,}077{,}075+492{,}530+88{,}785=5{,}048{,}120).
+All higher moments and every individual residual in each pronic/chiral cell appear in the receipt.</p>
+<h3 id="the-minimum-moment-degree-that-forces-positive-k-on-these-carriers" data-line="73">The minimum moment degree that forces positive (K) on these carriers</h3>
+<p data-line="75">The quadratic no-face lower numerator (8(M_0-M_1)+2M_2) is −765,258 and −764,338. The two half-shell splits give −383,126 / −382,132 and −380,758 / −383,580. There is an exact obstruction to <em>every</em> attempted positive lower bound based only on (M_0,M_1,M_2) and the cap (r\le8). On the first shell, set the alternative histogram at ranks (1,2,3,5) to (296632,46427,0,40558), with every other count (including (Q_0)) zero. On the second use (296692,46459,4,40462). Both reproduce their physical (M_0,M_1,M_2) exactly with integer populations. The argument concerns the information in the three moments; the alternate histograms are not asserted to be physical factorizations.</p>
+<p data-line="77">Adding (M_3) changes the conclusion. The ordinary lower Bonferroni polynomial (M_0-M_1+M_2-M_3) gives 20,125 and 19,943. A sharper minorant follows from the integer separation of the neighboring ranks 3 and 4:
+[
+-\frac{(r-1)(r-3)(r-4)}{12}\ \le\ {\bf1}_{r=0}
+\quad\Longrightarrow\quad
+6K\ge6(M_0-M_1)+5M_2-3M_3 .
+]
+Equality holds at (r=0,1,3,4); at every other integer (r\ge0) the left polynomial is negative. Its binomial-basis coefficients are (1,-1,5/6,-1/2). Taking the ceiling on (K) gives <strong>56,402 and 56,178</strong>. These are optimal among <em>all</em> integer histograms with the supplied four whole-shell moments and rank cap: the alternative counts (Q_0,\ldots,Q_4=(56402,212823,0,78115,36277)) and ((56178,213309,2,77893,36235)) achieve them. The same polynomial evaluated on the four physical pronic halves gives 28,249 / 28,154 and 28,220 / 27,958. The whole-shell lower bounds use just the aggregate input; the split may additionally improve rounding. This establishes a precise cubic-moment receiver without asserting that a uniform producer for those moments has been proved.</p>
+<nav><a href="../index.html">All reports</a><a href="../archive/Saito_v9_Hardened_Kurama_Geode_Research/geode/GEODE.md">Markdown</a><a href="../../ExactFlickerTheorem/research/Saito_v9_Hardened_Kurama_Geode_Research/geode/GEODE.md">Original in research</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

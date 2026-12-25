@@ -1,0 +1,39 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phoenix 9B.4 · Ouroboros scales and analytic handoffs · Kurama</title><link rel="stylesheet" href="../reader/style.css">
+</head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <a href="../../kurama-reports.html" style="font-size:13px;opacity:.85">← Portal</a> <a href="../../phoenix.html" style="font-size:13px;opacity:.85">Phoenix</a>
+<a href="../README.md">Shelf notes ↗</a></div></header><main><article><small>archive/EFT_Step9B4_Ouroboros_Scales/README.md</small><nav><a href="../index.html">All reports</a><a href="../archive/EFT_Step9B4_Ouroboros_Scales/README.md">Markdown</a><a href="../../ExactFlickerTheorem/research/EFT_Step9B4_Ouroboros_Scales/README.md">Original in research</a></nav><h1 id="phoenix-9b4--ouroboros-scales-and-analytic-handoffs" data-line="1">Phoenix 9B.4 · Ouroboros scales and analytic handoffs</h1>
+<h2 id="sources-and-scope" data-line="3">Sources and scope</h2>
+<p data-line="5">Adventure Chronicle Vol. 2 Acts LXXXVII, LXXXIX and XC give the three scales, the fourth-power correction and the reported promotion of OuroborosV409_InterlockingPowerLadderAndLayer2CapBridge.lean. I could not locate that specific promoted source in the shared tree. The kernel files inspected directly were <a href="https://drive.google.com/file/d/1MAHeDSqExJyZ0LMZB4uKCrmu2UVESZH6/view">PrimorialProgressionPnPlusOneRules</a>, <a href="https://drive.google.com/file/d/1-1HvfcusYuoc2RQ_fFRWt4uH7as8sfbv/view">PnPlusOneFlickerEvolution</a>, <a href="https://drive.google.com/file/d/1xom894TNULbdi2iia-qIXH82kXhtzPJg/view">scale rulers</a> and <a href="https://drive.google.com/file/d/1PCy90UY4Xgcr-L5xiGSvD8l7rgFijCxF/view">prime progression</a>. The square propagation theorem uses the next-prime bound q&lt;2p and 5≤p. Its p_curr parameter is unused. The evolution theorem multiplies survivor counts by p−1. The fLog/pLog sandwich selects anchor indices. None of those three statements supplies a lower bound on ζ.</p>
+<h2 id="arithmetic" data-line="7">Arithmetic</h2>
+<p data-line="9">Take a fixed exponent k and consecutive bases R,S. Define bands [R^k,R^(k+1)] and [S^k,S^(k+1)]. Their strict overlap is equivalent to S^k&lt;R^(k+1) for 1&lt;R&lt;S. For S=pR this reduces to p^k&lt;R. If the next multiplier q≤2p and 2^k≤p, then q^k≤2^k p^k≤p p^k&lt;pR. This works for primorial and factorial multipliers. For primes alone, Bertrand gives S&lt;2R and hence S^k&lt;R^(k+1) for R≥2^k. Thus for each fixed k=1..5 only a finite initial calculation up to 2^k is needed. scales.py checks beyond this threshold, using exact integer comparisons. The base thresholds in locks.csv are first permanent locks, not first isolated successes. For primorials the first_label field is the largest prime in the product. Evolution clocks separately check all reduced residues and strike phases up to 510510.</p>
+<h2 id="analytic-test" data-line="11">Analytic test</h2>
+<p data-line="13">I chose the identity height coordinate t for comparing bands. That choice is a scheduling convention, not a theorem connecting integer addresses and zeta heights. The height intervals were subdivided independently of the clocks. handoffs.csv overlays the k=2 prime and k=1 factorial/primorial handoffs on the continuous low run, clipping the right end to 1001. The larger k arithmetic overlaps are not claimed as analytic coverage.</p>
+<p data-line="15">For each height take X+iY=exp(iθ(t))ζ(1/2+δ+it), using the standard Hardy phase. Y(0,t)=0 by the functional equation. All derivatives below are horizontal, with the phase held fixed. On each closed leaf the test is one of</p>
+<ul data-line="17">
+<li>slope: the interval for Y' excludes zero from 0 through the local cap. Integration excludes Y=0 at δ&gt;0.</li>
+<li>fallback: choose ε to make εX(0) positive, bound it below by L and verify L−cap sup|X'|&gt;0.</li>
+<li>curve: with εX(0)≥L, εX'(0)≥a and εX''≥c&gt;0, test L−a²/(2c)&gt;0 by completing the square.</li>
+<li>real or imag: directly exclude zero in the corresponding component on the leaf.</li>
+</ul>
+<p data-line="22">The working domain excludes δ=0. Only the proof paths using integration from the line require a leaf starting at zero. This run uses ζ jets directly. It carries forward the Step 9B.3 curvature test and does not attribute the improvement to Abel weights. Decimal margins have different meanings for different branches. Recompute them with windows.py for enclosure checks.</p>
+<p data-line="24">At c=1/2+iτ, use the degree-32 zeta Taylor polynomial with radius R=7/5. On that disk Re s≥−0.9. Euler–Maclaurin from 1 with the periodic second Bernoulli polynomial bounded by 1/6 gives
+|ζ(s)|≤1/|s−1|+1/2+|s|/12+|s(s+1)|/(12(Re s+1))≤20(τ+4)²=M for τ≥14.
+For derivative j=0,1,2 put q=max|s−c|/R on the box. Cauchy's coefficient bound and the geometric majorant of the tails beginning at degree 33 give error
+M 33^j q^(33−j) / (R^j (1−q (34/33)^j)).
+The implementation uses interval Horner evaluation, then phase rotation, then adds that error to both components. It recomputes center jets every half height unit below 1001 and every 1/32 unit at 7004–7006. A preliminary half-unit center grid exhausted subdivision depth near the Lehmer pair. The tighter center spacing removed this numerical obstruction.</p>
+<h2 id="replay" data-line="30">Replay</h2>
+<p data-line="32">Use Python 3.12 and python-flint==0.9.0, with assertions enabled.</p>
+<pre data-line="34"><code>python scales.py
+python windows.py 192
+python windows.py 224
+python audit.py
+</code></pre>
+<p data-line="39">audit.py checks exact rational endpoints, full horizontal and vertical coverage, branch selections, and the sign changes in [49,125]. The two precisions use one library. This is finite numerical evidence. PhoenixInterlock.lean is an uncompiled Lean draft. No Lean/Lake was available. No kernel changes.</p>
+<h2 id="remaining-proof" data-line="41">Remaining proof</h2>
+<p data-line="43">At t=49 and 50 the Hardy values have opposite sign. At 51 and 52 the Hardy derivatives have opposite sign. Thus no single strict Hardy sign or derivative sign can persist across even the [49,125] arithmetic overlap. This does not imply an off-line zero. For every successive band, a sufficient induction hypothesis is a verified local test on its fresh tail (R^(k+1), S^(k+1)] in addition to the established prefix. The draft isolates this obligation explicitly. Arithmetic alone has not discharged it. The run covers [14,1001] and [7004,7006] only, at 0&lt;δ≤1/10.</p>
+<nav><a href="../index.html">All reports</a><a href="../archive/EFT_Step9B4_Ouroboros_Scales/README.md">Markdown</a><a href="../../ExactFlickerTheorem/research/EFT_Step9B4_Ouroboros_Scales/README.md">Original in research</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

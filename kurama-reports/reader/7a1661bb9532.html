@@ -1,0 +1,145 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Target C · What can a vertical crest resolve? · Kurama</title><link rel="stylesheet" href="../reader/style.css">
+</head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <a href="../../kurama-reports.html" style="font-size:13px;opacity:.85">← Portal</a> <a href="../../phoenix.html" style="font-size:13px;opacity:.85">Phoenix</a>
+<a href="../README.md">Shelf notes ↗</a></div></header><main><article><small>archive/Astra_Kurama9thTail_PostV396/Crest.md</small><nav><a href="../index.html">All reports</a><a href="../archive/Astra_Kurama9thTail_PostV396/Crest.md">Markdown</a><a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_PostV396/Crest.md">Original in research</a></nav><h1 id="target-c--what-can-a-vertical-crest-resolve" data-line="1">Target C · What can a vertical crest resolve?</h1>
+<p data-line="3">This is a discrete derivation and falsification receipt. No new Lean theorem is claimed here.</p>
+<h2 id="fixed-relative-windows" data-line="5">Fixed relative windows</h2>
+<p data-line="7">For every stage n ≥ 3, W = genPrimorial n, and positive t,h, the physical block is
+(L,U] with L = tW−1 and U = (t+h)W−1. Both W multiples at its edges are composite.
+The compiled seven-turn argument uses the prime interval (7Y/8,Y], with Y=(t+h)W.
+Fitting that whole interval into the block up to composite endpoints needs t ≤ 7h
+up to integer rounding. Scaling W cancels on both sides.</p>
+<p data-line="13">More generally, fix finitely many positive rational scales r and form any label
+from the list of floors ⌊rY/m⌋. Every floor is constant for
+ρY &lt; m ≤ Y, where ρ = max_r r/(⌊r⌋+1) &lt; 1. Nested integer divisions and
+fixed-period tables applied to those floors preserve this fact. A certificate
+with a positive top label cannot distinguish labels anywhere in that cell.
+For pointwise containment of all integer labels one needs ρY ≥ tW−1, hence
+(1−ρ)t ≤ ρh + 1/W. For a finite portfolio take its largest ρ.
+This proves an O(h) ceiling on this containment argument. It does not bound
+actual Jh or exclude moving scales, certificates with a different positive
+support, or arithmetic compensation for out-of-block labels.</p>
+<p data-line="24">For #172, wave_to_wave_handoff_legendre with δ=0 and next ruler B=qW
+requires W(Limit−1) ≥ (qW−1)²+1. The dual route instead has the exact
+JhM6Frontier.scanEnd n 2 = ⌈9q²W/4⌉. Both grow beyond any fixed slope at fixed h.</p>
+<h2 id="a-moving-construction-and-its-exact-cost" data-line="28">A moving construction and its exact cost</h2>
+<p data-line="30">Write c = crest30, V = crestValue, λ = riseRate. The production basis is
+LegendreWaveSurvival/{VerticalCrest,CrestRungs,LiveSevenFactorialCrestAndBootstrapBridge}
+and LegendreContactSweep/ReciprocalAxisDivisorSavingAndSevenTurnCrestBridge.
+For each integer j≥1 set</p>
+<pre data-line="35"><code>b(j) = c(j)−c(j−1) = 1−[2|j]−[3|j]−[5|j]+[30|j]
+a(1) = 1
+a(j) = −∑_{d|j, d&lt;j} a(d)b(j/d)     for j&gt;1.
+</code></pre>
+<p data-line="39">For every D≥1 and k≤D, ∑_{d≤D} a(d)c(⌊k/d⌋) = [k≥1].
+Indeed its first difference at k&gt;0 is the divisor sum (a*b)(k) = [k=1].
+Thus the difference of the U and L readings at any source m &gt; U/(D+1)
+is <strong>exactly</strong> [L&lt;m≤U]. For D=U it works at every m≥1. This is a
+stage-dependent resolution mechanism with no fixed slope.</p>
+<p data-line="45">At shorter D the exact omitted coefficient at m is</p>
+<pre data-line="47"><code>∑_{D&lt;d≤U/m} a(d)(c(⌊U/(dm)⌋)−c(⌊L/(dm)⌋)).
+</code></pre>
+<p data-line="49">Its absolute value is at most ∑_{D&lt;d≤U/m}|a(d)|. No small-source
+cancellation follows from this bound alone. In particular, a label m=p^e
+with e≥2 is a prime power. Even full resolution still needs the correction
+∏_{L&lt;p^e≤U, e≥2} p. For a block strictly inside a square shell only odd e≥3
+can occur. This correction is unchanged when deleting prime labels.</p>
+<p data-line="55">For D=U, let R = ∏_{d≤U}(V(⌊U/d⌋)/V(⌊L/d⌋))^a(d). By crest_height and
+the inversion, R = ∏_{L&lt;p^e≤U} p. To prove survival one would need R strictly
+larger than the correction. The following shows why substituting independent
+endpoint growth bounds fails.</p>
+<pre data-line="60"><code>S = ∑_{d≤U} a(d)/d
+T = ∑_{d≤U} |a(d)|
+B_d = (⌊U/d⌋+30)(⌊L/d⌋+30)
+E = λ^(30T) ∏_{d≤U} B_d^(1800|a(d)|)
+λ^((U−L)S)/E ≤ R^30 ≤ λ^((U−L)S) E.
+</code></pre>
+<p data-line="66">These are rational power comparisons cleared by a common denominator.
+The two compiled crestValue_{lower,upper}_riseRate bounds give the polynomial
+factors. Rounding each endpoint to a multiple of 30 contributes less than
+30 in the exponent of each signed difference.</p>
+<p data-line="71">For every integer D≥1,</p>
+<pre data-line="73"><code>∑_{d≤D}|a(d)| ≥ D/10 − 8
+∑_{d≤D}|a(d)|/d ≤ (1+⌊log₂ D⌋)².
+</code></pre>
+<p data-line="76">To see this, uniquely split d=sr where s only uses 2,3,5 and r is coprime
+to 30. Since b(sr)=b(s), convolution factors on the two coordinates. On r
+the inverse of the constant one has magnitude 1 precisely on squarefree r
+by the alternating subset identity. At least 8⌊D/30⌋ numbers are units and
+at most D∑_{j≥7}1/j² ≤ D/6 have a square divisor among those units.
+On s, b is 1 at 1, zero on single-prime powers and −1 on mixed products.
+Hence a(s) counts ordered words of mixed products with product s, including
+the empty word. The sum of reciprocals of all mixed letters equals
+(2·3/2·5/4)−(1+1+1/2+1/4)=1 by geometric sums. At each word length the
+truncated reciprocal mass is at most 1, and lengths are ≤⌊log₂ D⌋.
+The r-coordinate costs at most another 1+⌊log₂ D⌋ by dyadic grouping.</p>
+<p data-line="88">Even the smooth part alone contributes absolute mass ≥(D/20)^(2/3).
+Stop words in letters 6,10,12,15,18,20 on first exceeding D/20.
+Every terminal product is ≤D for D≥1. Assign branch weights 1/k for
+k=4,5,6,7,7,8 respectively. Their sum is 863/840&gt;1 and k³≥letter².
+Total terminal weight is ≥1, each terminal weight ≤(20/D)^(2/3).</p>
+<p data-line="94">Already E ≥ 2^(30·120T), whereas λ^((U−L)S) ≤
+2^(40(U−L)(1+⌊log₂U⌋)²). At t=4W+1, h=2 the latter exponent grows
+as W times a squared bit length and the former lower bound grows at least
+quadratically in W. The displayed independent lower bound becomes &lt;1.
+This obstruction applies to the stated error estimate. Coupled endpoint errors,
+partial inversion with signed small-source payments, or another kernel remain open.</p>
+<h2 id="reproduction" data-line="101">Reproduction</h2>
+<p data-line="103">Run <code>PYTHONDONTWRITEBYTECODE=1 python3 -B crest_test.py</code> from this folder.
+For every tested stage use t=4W+1, N=2W, h=2. This satisfies the strict
+square gap and exceeds the inherited endpoint after promotion, including
+the special 4483 prefix for n=3. It lies below scanEnd n 2.
+OFF deliberately applies the fixed seven-turn top cell at U past its domain.
+ON uses moving endpoint labels with D=W. The table records integer leakage
+and one <strong>prime</strong> witness outside the desired block surviving deletion of
+all target primes. It measures separation, not a prime supply lower bound.</p>
+<table data-line="112">
+<thead>
+<tr>
+<th style="text-align:right">W</th>
+<th style="text-align:right">OFF leaked top labels</th>
+<th style="text-align:right">OFF surviving prime</th>
+<th style="text-align:right">ON leaked labels above cutoff</th>
+<th style="text-align:right">∑ abs(a) through W</th>
+</tr>
+</thead>
+<tbody data-line="114">
+<tr>
+<td style="text-align:right">210</td>
+<td style="text-align:right">21709</td>
+<td style="text-align:right">176609</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">136</td>
+</tr>
+<tr data-line="115">
+<td style="text-align:right">2310</td>
+<td style="text-align:right">2664297</td>
+<td style="text-align:right">21346681</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">1917</td>
+</tr>
+<tr data-line="116">
+<td style="text-align:right">30030</td>
+<td style="text-align:right">450851652</td>
+<td style="text-align:right">3607233629</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">30603</td>
+</tr>
+<tr data-line="117">
+<td style="text-align:right">510510</td>
+<td style="text-align:right">130309400472</td>
+<td style="text-align:right">1042482350909</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">623164</td>
+</tr>
+</tbody>
+</table>
+<p data-line="119">The independent first-difference replay checks all 543060 positive quotient
+indices across the four stages. At every stage the complete independent
+error charge already dominates by the sufficient integer test in crest.json.</p>
+<nav><a href="../index.html">All reports</a><a href="../archive/Astra_Kurama9thTail_PostV396/Crest.md">Markdown</a><a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_PostV396/Crest.md">Original in research</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

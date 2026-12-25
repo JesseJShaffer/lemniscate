@@ -1,0 +1,134 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phoenix · Factorial weights for Crescent pools · Kurama</title><link rel="stylesheet" href="../reader/style.css">
+</head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <a href="../../kurama-reports.html" style="font-size:13px;opacity:.85">← Portal</a> <a href="../../phoenix.html" style="font-size:13px;opacity:.85">Phoenix</a>
+<a href="../README.md">Shelf notes ↗</a></div></header><main><article><small>notes/PhoenixFactorial/README.md</small><nav><a href="../index.html">All reports</a><a href="../notes/PhoenixFactorial/README.md">Markdown</a></nav><h1 id="phoenix--factorial-weights-for-crescent-pools" data-line="1">Phoenix · Factorial weights for Crescent pools</h1>
+<p data-line="3"><a href="../../FlightOfThePhoenix/FactorialPools/README.md">Lean project</a> · <a href="../notes/PhoenixFactorial/lab/factorial.py">Program</a> · <a href="../notes/PhoenixFactorial/lab/receipt.json">Integer receipt</a> · <a href="../notes/PhoenixFactorial/lab/review.py">Independent check</a> · <a href="601b44cd87ba.html">Earlier physical derivation</a></p>
+<p data-line="5">Jesse recognized the factorial pattern. Kirara proposed clearing all Taylor denominators together and estimating each pool by its radius. The clearing works for every positive order. On the original two pools we can also reuse the fourth moment already present in the cosine polynomial. This retains a positive floor even when the radius alone loses it.</p>
+<h2 id="exact-symbolic-ruler" data-line="7">Exact symbolic ruler</h2>
+<p data-line="9">Use (P_s#) for the first (s) primes with (P_0#=1). Set (W(k)=\prod_{p\le k}p=P_{\pi(k)}#) and (\Gamma_k=k!/W(k)). Here (\pi(k)) counts primes. In this notation the gamorial multiplies all composite integers through (k). With (0\le j\le D) the clearing coefficient is the #173 K-orial</p>
+<p data-line="11">[
+C_{D,j}=K(j+1,D-j)=\prod_{j&lt;i\le D}i
+=\frac{D!}{j!}=\frac{W(D)}{W(j)}\frac{\Gamma_D}{\Gamma_j}.
+]</p>
+<p data-line="16">Both ratios on the right are integers. Each step introduces the integer (D+1) in exactly one of the two products. Raising the order by two multiplies every old coefficient by ((D+1)(D+2)). At order six the weights for (j=0,\ldots,6) are (720,720,360,120,30,6,1). The final 1 belongs to the error bound. In particular (6!=P_3#,\Gamma_6=30\cdot24). Clearing the factorials keeps the analytic moments, frequencies and amplitudes at their actual values.</p>
+<p data-line="18">For nonnegative masses (a_i), real frequencies (f_i), a disjoint finite family of pools (J), and centers (c_J), set (u_i=f_i-c_J) on each pool. The signed and absolute moments are
+[
+R_{J,j}=\sum_{i\in J}a_i u_i^j,\qquad
+A_{J,j}=\sum_{i\in J}a_i |u_i|^j.
+]
+Let (P_J(t)=\sum_{j&lt;D}C_{D,j}\cos^{(j)}(tc_J)t^jR_{J,j}) where the superscript denotes differentiation. Then
+[
+\left|D!\sum_{i\in\bigcup J}a_i\cos(tf_i)-\sum_J P_J(t)\right|
+\le |t|^D\sum_J A_{J,D}.
+]
+The even and odd terms of (P_J) are precisely Kirara's alternating cosine and negative sine rows when (D=2N). The proof uses the single Taylor remainder for cosine at the shifted angle. It permits zero offsets, signed heights, empty pools and any finite number of disjoint pools. It needs no braid faithfulness assumption.</p>
+<h2 id="the-fourth-moment-already-pays-almost-the-whole-bill" data-line="30">The fourth moment already pays almost the whole bill</h2>
+<p data-line="32">Write (d_J=\max_{i\in J}|u_i|) on occupied pools. The pointwise inequality (|u_i|^{j+k}\le d_J^k |u_i|^j) gives
+[
+A_{J,6}\le d_J^2R_{J,4}\le d_J^6R_{J,0}.
+]
+This uses the existing fourth moment and costs one multiplication by a squared radius. Keep the factor (t^6) in the polynomial. Replacing it with the global height (18^6) makes the cost large even near the left endpoint.</p>
+<p data-line="38">The comparison holds the spline fixed at (q=2,m=4,L=1/2). The retained powers of owners 2, 3, 5 and 7 are ({2,4,8,16}\sqcup{3,5,7,9,25,27}). For the six remaining addresses use (f_n=\log(n/4)), (c_J=\log(b_J/4)), (a_n=4(\log n) B(f_n)/\sqrt n) as in the earlier calculation.</p>
+<table data-line="40">
+<thead>
+<tr>
+<th>Rows</th>
+<th style="text-align:right">Anchor (b_J)</th>
+<th style="text-align:right">Radius</th>
+<th style="text-align:right">Mass</th>
+<th style="text-align:right">Sixth absolute moment</th>
+<th style="text-align:right">Radius to sixth × mass</th>
+</tr>
+</thead>
+<tbody data-line="42">
+<tr>
+<td>11, 13</td>
+<td style="text-align:right">12</td>
+<td style="text-align:right">0.0870114</td>
+<td style="text-align:right">0.163620</td>
+<td style="text-align:right">6.48439e−8</td>
+<td style="text-align:right">7.10056e−8</td>
+</tr>
+<tr data-line="43">
+<td>17, 19, 23, 29</td>
+<td style="text-align:right">18</td>
+<td style="text-align:right">0.4769241</td>
+<td style="text-align:right">0.002670</td>
+<td style="text-align:right">1.88683e−9</td>
+<td style="text-align:right">3.14183e−5</td>
+</tr>
+</tbody>
+</table>
+<p data-line="45">Address 29 sets the outer radius. Charging every member as if it had that offset raises the combined moment estimate by a factor of about 471.89. This reverses which pool appears most expensive. In the exact moment, the inner pair dominates.</p>
+<table data-line="47">
+<thead>
+<tr>
+<th>Sixth-order cost before division by (6!)</th>
+<th style="text-align:right">Lower estimate at (t=5)</th>
+<th style="text-align:right">Whole-interval polynomial floor verified in Lean</th>
+</tr>
+</thead>
+<tbody data-line="49">
+<tr>
+<td>(t^6\sum A_{J,6})</td>
+<td style="text-align:right">+0.000335494007</td>
+<td style="text-align:right">+0.000112718947</td>
+</tr>
+<tr data-line="50">
+<td>(t^6\sum d_J^2 R_{J,4})</td>
+<td style="text-align:right">+0.000335214344</td>
+<td style="text-align:right">+0.000112570323 with the added charge below</td>
+</tr>
+<tr data-line="51">
+<td>(t^6\sum d_J^6 R_{J,0})</td>
+<td style="text-align:right">−0.000346419227</td>
+<td style="text-align:right">Already negative at 5</td>
+</tr>
+<tr data-line="52">
+<td>(18^6\sum A_{J,6})</td>
+<td style="text-align:right">−0.002815362390</td>
+<td style="text-align:right">Already negative at 5</td>
+</tr>
+<tr data-line="53">
+<td>(18^6\sum d_J^6 R_{J,0})</td>
+<td style="text-align:right">−1.487192043903</td>
+<td style="text-align:right">Already negative at 5</td>
+</tr>
+</tbody>
+</table>
+<p data-line="55">Estimates in the middle column are rounded down. A negative result measures the loss in a sufficient bound. The physical sum is unchanged. The table uses the common archimedean and owner enclosures from the earlier calculation.</p>
+<p data-line="57">Let (v=(t/18)^2) and (P(v)) be the previously exported two-pool lower polynomial. The upward-rounded extra cost satisfies
+[
+\frac{18^6}{720}\sum_J(d_J^2R_{J,4}-A_{J,6})
+&lt;\frac{608764710}{10^{12}}.
+]
+The independent check uses the printed rational endpoints and verifies this inequality by cross multiplication. <a href="../../FlightOfThePhoenix/FactorialPools/FourthReserve.lean#L124">FourthReserve</a> proves over any ordered field that
+[
+P(v)-\frac{608764710}{10^{12}}v^3\ge\frac{112570323}{10^{12}}
+\quad (9/2\le t\le18).
+]
+It reuses the first two checkpoints of the sealed polynomial and changes only the constant threshold and the cubic charge in the final checkpoint. The signed lanes remain separate. The independent Python check expands the homogeneous polynomial directly and checks all 75 coefficients.</p>
+<h2 id="when-to-promote-and-when-to-split" data-line="69">When to promote and when to split</h2>
+<p data-line="71">Let (E_D(J,T)=|T|^D A_{J,D}/D!) denote the error allowance. The all-order result in <a href="../../FlightOfThePhoenix/FactorialPools/PoolTaylor.lean#L204">order_gain</a> is
+[
+(D+1)(D+2)E_{D+2}(J,T)\le (|T|d_J)^2 E_D(J,T).
+]
+A strictly smaller multiplier guarantees a reduction when (E_D&gt;0). The test is sufficient and remains meaningful with empty pools. At (T=18) the sixth-to-eighth multipliers are bounded above by 0.043804 and 1.315999 for the two pools. Only the first has guaranteed contraction by this radius test. New signed terms must also be evaluated when changing the order.</p>
+<p data-line="77">For a split, take (f_i\in[c-d,c+d]), assign (f_i\le c) to the left, and use anchors (c-d/2,c+d/2). The child radii are at most (d/2), so the two child moment charges together cost at most (2^{-D}) times the parent <strong>radius bound</strong>. This need not improve the actual parent moment by that factor. For example, a single mass exactly at (c) had zero parent moment. A split at equal Crescent slots need not halve log width. On slot interval ([1/4,1/2]) the width in (\log(1+1/s)) is (\log(5/3)). Its left half has width (\log(15/11)), which exceeds half the original because (15^2\cdot3&gt;5\cdot11^2). If the anchors must stay on the six-ruler, check each achieved log radius after rounding.</p>
+<p data-line="79">Across the tested even orders 2 through 16, six was the first to give a positive single Bernstein minimum using exact moments or the preceding even moment. The pointwise radius method first passed at eight. Freezing the exact moment cost at height 18 first passed at ten. The frozen radius method gave no positive minimum in the tested range. These comparisons use the integer program. Only the two displayed sixth-order polynomial floors have Lean certificates here.</p>
+<h2 id="scope-and-replay" data-line="81">Scope and replay</h2>
+<p data-line="83">Lean now proves the shifted Taylor inequality, disjoint sum, order and split laws, and the polynomial reserve. <a href="../../FlightOfThePhoenix/FactorialPools/PoolTaylor.lean#L186">dual_from_packets</a> isolates the remaining comparison between the polynomial and the archimedean term minus the retained owners plus the signed packets after charging their moments. Its hypothesis still requires a formal derivation from the physical integral, spline, signed owner coefficients and rational enclosures. No uniform claim over other spline widths or arbitrary heights follows from this fixed test.</p>
+<p data-line="85">Run from this directory with the previous report and local EFT space present.</p>
+<pre data-line="87"><code>set -eo pipefail
+python3 -B lab/factorial.py | cmp - lab/receipt.json
+python3 -B lab/review.py
+python3 -B ../../../ExactFlickerTheorem/Tracking/Build_Audits/audit_nff_research_lab.py --mode eft --check-scale-guards lab
+sha256sum -c SHA256SUMS
+</code></pre>
+<p data-line="93"><a href="../notes/PhoenixFactorial/REPLAY.log">Replay</a> · <a href="../notes/PhoenixFactorial/CROSSCHECK.log">Checks</a> · <a href="../notes/PhoenixFactorial/AUDIT.log">Audit</a>. The receipt uses integers over (10^{18}) for the displayed endpoint pairs and (10^{32}) for Bernstein minima. Every arithmetic comparison in the generation uses the original 512-bit dyadic intervals. All 75 coefficients of the earlier dual polynomial match.</p>
+<nav><a href="../index.html">All reports</a><a href="../notes/PhoenixFactorial/README.md">Markdown</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kurama’s Reports · Searchable Research Shelf, Frontier Atlas &amp; 8 Live Explorers | Exact Flicker Theorem</title>
+<meta name="description" content="Kurama’s Reports — Offline-searchable research shelf of 333 sanitized documents across 79 archive folders and 27 note camps, 8 standalone interactive mathematical explorers, the printable Frontier Atlas PDF, Four Ways In reading trails (Handoff451, KernelReview451, Phoenix 9B.21–9B.22, FAPA, Spine &amp; Crescent), and FrontierMCP v0.2.0 dual-track quarantine (discrete_0rc vs. analytic_rc).">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/ninth-tail.css">
+<style>
+#story {
+  --ink: #eef4fc;
+  --muted: #9eb3cc;
+  --sea: #38e8ff;
+  --fire: #f5b942;
+  --mint: #34d399;
+  --violet: #a78bfa;
+  --crimson: #fb7185;
+  --rule: #233759;
+}
+#story .mast { gap: 14px; }
+#story .leaf {
+  background: linear-gradient(180deg, #0b1628 0%, #091222 100%);
+  border: 1px solid var(--rule);
+  box-shadow: 0 18px 46px rgba(0, 0, 0, .42);
+}
+#story .running { border-bottom-color: var(--rule); color: var(--muted); }
+#story .cover { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #07101f; }
+#story .cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+#story .cover::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(96deg, rgba(6, 13, 25, .95) 0%, rgba(6, 13, 25, .76) 42%, rgba(6, 13, 25, .16) 70%, rgba(6, 13, 25, .04) 100%);
+}
+#story .cover-inner {
+  position: relative; z-index: 1; height: 100%; display: flex; flex-direction: column;
+  justify-content: flex-end; max-width: 58%; padding: clamp(18px, 3vw, 38px);
+}
+#story .cover .label {
+  color: var(--fire); font: 600 11.5px var(--mono); letter-spacing: .12em;
+  text-transform: uppercase; margin: 0 0 .55em;
+}
+#story .cover h1 {
+  margin: 0 0 .28em; font: 400 clamp(25px, 3.3vw, 44px)/1.06 var(--serif);
+  color: #fff; text-shadow: 0 4px 26px rgba(0, 0, 0, .65);
+}
+#story .cover em { color: #67e8f9; font-style: italic; }
+#story .subtitle { color: #c8daf2; font: italic clamp(14px, 1.55vw, 17px)/1.45 var(--serif); margin-bottom: 1.15em; }
+#story .cover-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+#story .tier-strip { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 18px; }
+#story .tier-pill {
+  display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px;
+  border-radius: 999px; font: 700 11px var(--mono); letter-spacing: .05em; text-transform: uppercase;
+  border: 1px solid var(--rule);
+}
+#story .tier-pill.tier-a { background: rgba(52, 211, 153, .13); border-color: rgba(52, 211, 153, .55); color: #a7f3d0; }
+#story .tier-pill.tier-b { background: rgba(245, 185, 66, .13); border-color: rgba(245, 185, 66, .55); color: #fde68a; }
+#story .tier-pill.tier-c { background: rgba(56, 232, 255, .13); border-color: rgba(56, 232, 255, .55); color: #cffafe; }
+#story .tier-pill.tier-d { background: rgba(167, 139, 250, .15); border-color: rgba(167, 139, 250, .55); color: #ddd6fe; }
+#story .prose { font: clamp(17.5px, 1.85vw, 20.5px)/1.65 var(--serif); }
+#story .kpi-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 22px 0; }
+#story .kpi-card {
+  background: #0c192c; border: 1px solid var(--rule); border-radius: 11px;
+  padding: 14px 12px; text-align: center;
+}
+#story .kpi-card b { display: block; font: 700 clamp(16px, 1.9vw, 21px) var(--mono); color: var(--sea); line-height: 1.2; }
+#story .kpi-card.gold b { color: var(--fire); }
+#story .kpi-card.mint b { color: var(--mint); }
+#story .kpi-card.violet b { color: #c4b5fd; }
+#story .kpi-card small { display: block; margin-top: 5px; font: 12px/1.35 var(--font-sans); color: var(--muted); }
+#story .card-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin: 18px 0; }
+#story .card-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 13px; margin: 18px 0; }
+#story .pillar-card {
+  background: #0c192c; border: 1px solid var(--rule); border-radius: 12px; padding: 16px;
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+#story .pillar-card .btag {
+  display: inline-block; font: 600 11px var(--mono); letter-spacing: .07em;
+  text-transform: uppercase; color: var(--sea); margin-bottom: 6px;
+}
+#story .pillar-card.b-gold { border-color: rgba(245, 185, 66, .42); }
+#story .pillar-card.b-gold .btag { color: var(--fire); }
+#story .pillar-card.b-mint { border-color: rgba(52, 211, 153, .42); }
+#story .pillar-card.b-mint .btag { color: var(--mint); }
+#story .pillar-card.b-violet { border-color: rgba(167, 139, 250, .42); }
+#story .pillar-card.b-violet .btag { color: #c4b5fd; }
+#story .pillar-card.b-crimson { border-color: rgba(253, 164, 175, .42); }
+#story .pillar-card.b-crimson .btag { color: #fda4af; }
+#story .pillar-card.b-teal { border-color: rgba(103, 232, 249, .42); }
+#story .pillar-card.b-teal .btag { color: #67e8f9; }
+#story .pillar-card h3 { margin: 0 0 8px; font: 600 17.5px/1.25 var(--serif); color: #fff; }
+#story .pillar-card p { font-size: 14.5px; line-height: 1.55; margin: 0 0 10px; color: #d6e4f7; }
+#story .pillar-card .card-links {
+  display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; padding-top: 10px;
+  border-top: 1px solid var(--rule); font: 600 12px var(--mono);
+}
+#story .pillar-card .card-links a {
+  color: #67e8f9; text-decoration: none; padding: 4px 9px; border-radius: 6px;
+  background: rgba(56, 232, 255, .10); border: 1px solid rgba(56, 232, 255, .32);
+}
+#story .pillar-card .card-links a:hover { background: rgba(56, 232, 255, .22); color: #fff; }
+#story .pillar-card .card-links a.gold-link {
+  color: #fde68a; background: rgba(245, 185, 66, .12); border-color: rgba(245, 185, 66, .36);
+}
+#story .pillar-card .card-links a.gold-link:hover { background: rgba(245, 185, 66, .24); color: #fff; }
+#story .tanuki-lore {
+  background: linear-gradient(125deg, #101f36, #0a1628);
+  border: 1px solid #35587a; border-left: 4px solid #67e8f9;
+  border-radius: 12px; padding: 18px 20px; margin: 22px 0;
+}
+#story .tanuki-lore.camp-warm {
+  background: linear-gradient(125deg, #1b1829, #0c172a);
+  border-color: #6b5436; border-left-color: var(--fire);
+}
+#story .tanuki-lore.honest-gate {
+  background: linear-gradient(125deg, #211324, #0c1628);
+  border-color: rgba(253, 164, 175, .42); border-left-color: #fb7185;
+}
+#story .tanuki-lore h3 { margin: 0 0 8px; color: #cffafe; font: 600 18.5px var(--serif); }
+#story .tanuki-lore.camp-warm h3 { color: #fde68a; }
+#story .tanuki-lore.honest-gate h3 { color: #fecdd3; }
+#story .tanuki-lore p { margin: 0 0 10px; font-size: 15.5px; line-height: 1.6; }
+#story .tanuki-lore p:last-child { margin-bottom: 0; }
+#story .filter-bar {
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;
+  background: #081322; border: 1px solid #2b486b; border-radius: 10px; padding: 11px 14px; margin: 14px 0 18px;
+}
+#story .filter-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+#story .filter-pills button {
+  font: 600 12px var(--mono); border: 1px solid #3c5c84; background: #102037; color: var(--ink);
+  padding: 6px 10px; border-radius: 8px; cursor: pointer;
+}
+#story .filter-pills button[aria-pressed="true"] {
+  border-color: #67e8f9; background: #152b4b; color: #ecfeff; box-shadow: inset 0 -2px #67e8f9;
+}
+#story .filter-status { font: 600 12px var(--mono); color: var(--muted); }
+#story .q-table-wrap { overflow-x: auto; margin: 18px 0; border: 1px solid var(--rule); border-radius: 11px; background: #0c192c; }
+#story .q-table { width: 100%; border-collapse: collapse; font: 13.5px/1.48 var(--font-sans); }
+#story .q-table th, #story .q-table td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--rule); vertical-align: top; }
+#story .q-table th { background: #10203a; font: 600 11.5px var(--mono); text-transform: uppercase; letter-spacing: .04em; color: #dbeafe; }
+#story .q-table td a { color: #67e8f9; text-decoration: none; font-weight: 600; }
+#story .q-table td a:hover { text-decoration: underline; color: #fff; }
+@media (max-width: 900px) {
+  #story .card-grid-3 { grid-template-columns: repeat(2, 1fr); }
+  #story .kpi-strip { grid-template-columns: repeat(2, 1fr); }
+  #story .card-grid-2 { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  #story .card-grid-3, #story .kpi-strip { grid-template-columns: 1fr; }
+  #story .cover { display: flex; flex-direction: column; aspect-ratio: auto; }
+  #story .cover img { position: static; height: auto; }
+  #story .cover::after { display: none; }
+  #story .cover-inner { padding: 16px; max-width: 100%; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#story">Skip to Kurama’s Reports</a>
+<header class="site-nav"><a class="site-brand" href="index.html"><img class="site-brand-icon" src="favicon.svg" alt=""><span>lemniscate.shaffer.one</span><span class="site-brand-sub">EFT v4.09.5 · CC v2.8</span></a><nav class="site-nav-links" aria-label="Primary"><a class="site-nav-link" href="index.html">Home</a><a class="site-nav-link" href="discoveries.html">Discoveries</a><a class="site-nav-link" href="pegboard.html">Peg Board</a><details class="site-nav-menu site-nav-group-menu"><summary aria-label="Interactive Labs menu">Labs <span class="caret" aria-hidden="true">▾</span></summary><div class="site-nav-dropdown" role="menu"><div class="site-nav-drop-head">Interactive Instruments</div><a class="site-nav-drop-item" href="lemniscate-spine.html" role="menuitem"><strong>Lemniscate Spine</strong><small>Projective xy = N loop &amp; 3D explorer</small></a><a class="site-nav-drop-item" href="grid-explorer.html" role="menuitem"><strong>Modular Grid Explorer</strong><small>Lighthouses, prime shears &amp; LPF Pvens</small></a><a class="site-nav-drop-item" href="coordinate-grid.html" role="menuitem"><strong>Signed Q/r Grid</strong><small>Wave-borrow negation &amp; !0 reflection</small></a><a class="site-nav-drop-item" href="omc-grid-explorer.html" role="menuitem"><strong>OMC Signature Lab</strong><small>Bilateral mirrors &amp; primorial matrices</small></a><a class="site-nav-drop-item" href="omc.html" role="menuitem"><strong>OMC &amp; 5iBER</strong><small>6-cardinality conservation &amp; reconciliation</small></a><a class="site-nav-drop-item" href="overview.html" role="menuitem"><strong>Technical Observatory</strong><small>Complete proof-status &amp; ledger dashboard</small></a></div></details><details class="site-nav-menu site-nav-group-menu is-active"><summary aria-label="Kurama Ninth Tail and Reports menu">Kurama <span class="caret" aria-hidden="true">▾</span></summary><div class="site-nav-dropdown" role="menu"><div class="site-nav-drop-head">Kurama · Ninth Tail &amp; Research Shelf</div><a class="site-nav-drop-item" href="kurama.html" role="menuitem"><strong>Kurama · Nine Tails</strong><small>Legendre square-shell tracker &amp; Tail 1–9 status</small></a><a class="site-nav-drop-item is-current" href="kurama-reports.html" aria-current="page" role="menuitem"><strong>Kurama’s Reports Portal</strong><small>333 searchable docs · 8 live explorers · FrontierMCP</small></a><a class="site-nav-drop-item" href="kurama-reports/notes/Frontier/atlas.html" role="menuitem"><strong>Frontier Atlas &amp; Maps</strong><small>Interactive dual-track maps &amp; printable PDF</small></a><a class="site-nav-drop-item" href="ninth-tail-13.html" role="menuitem"><strong>Ninth Tail · Ep. 13</strong><small>The weight of a lantern (Astra · Unit-8 ledger)</small></a></div></details><a class="site-nav-link" href="phoenix.html">Phoenix</a><details class="site-nav-menu site-nav-group-menu"><summary aria-label="Crystal Vaults and Documentation menu">Vaults <span class="caret" aria-hidden="true">▾</span></summary><div class="site-nav-dropdown" role="menu"><div class="site-nav-drop-head">Crystal Caverns v2.8 &amp; Custody</div><a class="site-nav-drop-item" href="crystal-explorer.html" role="menuitem"><strong>Crystal Caverns Explorer</strong><small>10 Crystals · 17 MCP · SHA256SUMS_v443</small></a><a class="site-nav-drop-item" href="drift-and-crystals.html" role="menuitem"><strong>AI Drift &amp; Custody</strong><small>0xFF Wall, 143/143 CAS &amp; clean-room audits</small></a><a class="site-nav-drop-item" href="bridge-cards.html" role="menuitem"><strong>Tanuki Bridge Cards</strong><small>ELF pin, 9 Bias Lenses &amp; Imp03ReturnGate</small></a><a class="site-nav-drop-item" href="bibliography.html" role="menuitem"><strong>Research Bibliography</strong><small>Annotated external papers &amp; formal libraries</small></a></div></details><a class="site-nav-link" href="https://github.com/JesseJShaffer/ExactFlickerTheorem" target="_blank" rel="noopener">GitHub ↗</a></nav><div class="site-nav-right"><details class="site-nav-menu site-nav-journal-menu"><summary aria-label="Discovery Blog and Adventure Logs menu">Journal <span class="caret" aria-hidden="true">▾</span></summary><div class="site-nav-dropdown" role="menu"><div class="site-nav-drop-head">Latest Chronicles · Dec 2026</div><a class="site-nav-drop-item" href="kirara-43.html" role="menuitem"><strong><span class="site-nav-drop-tag">KIRARA 43 · EFT V4.09.5 · SHA V443</span>Flight of the Phoenix, The Ninth Tail Surge &amp; The 8,957-Axiom Kernel</strong><small>Prod v4.09.5-slim (1,979 files · 69+1 promoted bridges · 8,957 axioms / 16 shards) + Flight of the Phoenix + Kurama’s Reports</small></a><a class="site-nav-drop-item" href="phoenix.html" role="menuitem"><strong><span class="site-nav-drop-tag">WING · ANALYTIC_RC · 17 CAMPS</span>Flight of the Phoenix Expedition</strong><small>105 Lean files (962 thms) · Two-Trapezoid Cut · TowerMask 102 thms (above_roof) · Crystal #1 PhoenixRH_v439</small></a><a class="site-nav-drop-item is-current" href="kurama-reports.html" aria-current="page" role="menuitem"><strong><span class="site-nav-drop-tag">ARCHIVE · 333 DOCS · 8 EXPLORERS</span>Kurama’s Reports Research Shelf</strong><small>Full offline-searchable reader, Frontier Atlas PDF, Handoff451, KernelReview451 &amp; FrontierMCP v0.2.0</small></a><a class="site-nav-drop-item" href="kirara-42.html" role="menuitem"><strong><span class="site-nav-drop-tag">KIRARA 42 · EFT V4.08.0</span>The Lantern Race, The Striped Wyrm &amp; The Nested #085 Crescent</strong><small>Twin 100/100 · &lt; 3/4 Oriel simplex · Odd D=3 @ 10¹² · Striped Wyrm &amp; Smooth Ψ₀ 19.06M×</small></a><a class="site-nav-drop-item" href="ninth-tail-13.html" role="menuitem"><strong><span class="site-nav-drop-tag">KURAMA 13 · ASTRA · DEC 23</span>The weight of a lantern</strong><small>Unit-8 four-rail ledger at 393, repeated Zone −C 12,103 = 7²·13·19, shifted Catalan tail &amp; inert square 361 = 19²</small></a><a class="site-nav-drop-item" href="kirara-41.html" role="menuitem"><strong><span class="site-nav-drop-tag">KIRARA 41 · CC V2.8 (10 CRYSTALS)</span>The Ten-Crystal Mailbox, The Fifth-Root Clocks &amp; The Return of FTDM×FPSK×QAM</strong><small>CC v2.8 Shelf #10 Mailbox (17 MCP) + Kurama v416–v419 (29# cleared) + 18/18 READY_3OF3</small></a><details class="site-nav-group"><summary>Kirara’s Watch Archive (Ch. 40 → 02 · 40)</summary><div class="site-nav-group-body"><a class="site-nav-drop-item" href="kirara-40.html" role="menuitem"><strong><span class="site-nav-drop-tag">CH 40 · V4.07</span>Master Factorial Clock &amp; Saddle Mirror</strong><small>360³ mirror · ζ(2) tower · 48/48 to T=250k</small></a><a class="site-nav-drop-item" href="kirara-39.html" role="menuitem"><strong><span class="site-nav-drop-tag">CH 39 · V4.07</span>Sixth-Root Screen &amp; Helium Covenant</strong><small>Sixth-Root 19# (2.62e-6) · 45-node 0-Gap DAG</small></a><a class="site-nav-drop-item" href="kirara-38.html" role="menuitem"><strong><span class="site-nav-drop-tag">CH 38 · V4.06</span>The Second Shadow, Centered Gram Floor &amp; i⁵ = i</strong><small>Second-Shadow (−77.64%) · GramFloor · Twin 71#</small></a><a class="site-nav-drop-item" href="kirara-37.html" role="menuitem"><strong><span class="site-nav-drop-tag">CH 37 · NEON 35</span>Waves Within Waves &amp; Ouroboros Determinant</strong><small>7K &lt; 2,880 |Strong| · B_coh = 0.7495 &lt; 1</small></a><a class="site-nav-drop-item" href="kirara-36.html" role="menuitem"><strong><span class="site-nav-drop-tag">CH 36 · V4.05</span>Three Mirrors, Ethereal Step &amp; Quarantine Fortress</strong><small>Core #183–#187 · 61 cross-repo edges</small></a><a class="site-nav-drop-item" href="kirara-35.html" role="menuitem"><strong><span class="site-nav-drop-tag">CH 35 · V4.04</span>When the Ground Shook Beneath the Skybridge</strong><small>Core #173–#182 · Origami Sign-Flip · CC v2.7 ELF</small></a><a class="site-nav-drop-item" href="kirara-34.html" role="menuitem"><strong><span class="site-nav-drop-tag">CH 34 · V4.01</span>Two Brass Tokens &amp; Golden-Ratio Box</strong><small>223M Pronic · Top-1 GRH · z ↦ I*z FTC</small></a><a class="site-nav-drop-item" href="kirara-33.html" role="menuitem"><strong><span class="site-nav-drop-tag">CH 33 · V4.00</span>Seven-Tier Skybridge &amp; Six-Clock of 720</strong><small>Half-Light C_inv &lt; 1/2 · Twin 90/90</small></a><a class="site-nav-drop-item" href="kirara-32.html" role="menuitem"><strong><span class="site-nav-drop-tag">CH 32 · V3.98</span>Woven Net &amp; Nine-Crystal Shelf</strong><small>Twin 88/88 · AstralMoon &amp; ℚ(ζ₁₂)</small></a><a class="site-nav-drop-item" href="kirara-31.html" role="menuitem"><strong><span class="site-nav-drop-tag">CH 31 · V3.97</span>Optimal Contact Price &amp; Rectangular Contour</strong><small>Padé [2/2] sealed · Kurama396</small></a><a class="site-nav-drop-item" href="council-of-four-lanterns.html" role="menuitem"><strong><span class="site-nav-drop-tag">INTERLUDE</span>The Council of the Four Lanterns</strong><small>Kirara’s Quadratics · Wantzel 1843 · Synergy &gt; Competition</small></a><a class="site-nav-drop-item" href="kirara-30.html" role="menuitem"><strong><span class="site-nav-drop-tag">CH 30 · V3.96</span>Seven-Turn Crest &amp; Threadless Seam</strong><small>UNCONDITIONAL LiveSeven 7h+1 · Discrete V₄</small></a><a class="site-nav-drop-item" href="kirara-29.html" role="menuitem"><strong><span class="site-nav-drop-tag">CH 29 · V3.95</span>Quad-Square Lantern &amp; 400th Seal</strong><small>ShafferAlgebraCore · QuadSq · Twin 86/86</small></a><a class="site-nav-drop-item" href="kirara-24.html" role="menuitem"><strong><span class="site-nav-drop-tag">CH 24 · Q-2b</span>Thirty-Six Officers &amp; Fourteen Stones</strong><small>UNCONDITIONAL ExistsAME 4 6 · CC-Q#11..14</small></a><a class="site-nav-drop-item" href="discoveries.html" role="menuitem"><strong>All Earlier Chapters (Ch. 28 → 02)</strong><small>Browse complete archive in Discoveries →</small></a></div></details><details class="site-nav-group"><summary>The Ninth Tail · Kurama Log (Ep. 13 → 01)</summary><div class="site-nav-group-body"><a class="site-nav-drop-item" href="ninth-tail-13.html" role="menuitem"><strong><span class="site-nav-drop-tag">EP 13</span>The weight of a lantern</strong><small>Unit-8 four-rail ledger at 393 &amp; shifted Catalan tail</small></a><a class="site-nav-drop-item" href="ninth-tail-12.html" role="menuitem"><strong><span class="site-nav-drop-tag">EP 12</span>One dark lantern</strong><small>11/800 stage surge &amp; sharp_obstruction</small></a><a class="site-nav-drop-item" href="ninth-tail-11.html" role="menuitem"><strong><span class="site-nav-drop-tag">EP 11</span>The two ends of the staff</strong><small>Two brass tokens at 74,803</small></a><a class="site-nav-drop-item" href="ninth-tail-10.html" role="menuitem"><strong><span class="site-nav-drop-tag">EP 10</span>Three bells, one step</strong><small>Divisors of 65,453 = 29×37×61</small></a><a class="site-nav-drop-item" href="ninth-tail-09.html" role="menuitem"><strong><span class="site-nav-drop-tag">EP 09</span>The rings on the dragon’s staff</strong><small>Nine gold rings between 71² and 72²</small></a><a class="site-nav-drop-item" href="ninth-tail-08.html" role="menuitem"><strong><span class="site-nav-drop-tag">EP 08</span>The seventh bead</strong><small>Kurama396 &amp; Astral Moon frames</small></a><a class="site-nav-drop-item" href="ninth-tail-07.html" role="menuitem"><strong><span class="site-nav-drop-tag">EP 07</span>Two knocks at 299</strong><small>Ride the square scale · 5-page PDF</small></a><a class="site-nav-drop-item" href="ninth-tail-06.html" role="menuitem"><strong><span class="site-nav-drop-tag">EP 06</span>The Lemniscate Ouroboros</strong><small>Try the serpent’s compass · 5-page PDF</small></a><a class="site-nav-drop-item" href="ninth-tail-05.html" role="menuitem"><strong><span class="site-nav-drop-tag">EP 05</span>Five fours and a fox</strong><small>Move the factors at 44,173 · 5-page PDF</small></a><a class="site-nav-drop-item" href="ninth-tail-04.html" role="menuitem"><strong><span class="site-nav-drop-tag">EP 04</span>Nine to spare</strong><small>Replay the crossing from −4 to +9</small></a><a class="site-nav-drop-item" href="ninth-tail.html" role="menuitem"><strong><span class="site-nav-drop-tag">EP 03</span>Three ways to reach 44,149</strong><small>112 interactive places &amp; 5-page PDF</small></a></div></details><div class="site-nav-drop-sep"></div><div class="site-nav-drop-head">Vaults, Peg Board &amp; Field Notes</div><a class="site-nav-drop-item" href="discoveries.html" role="menuitem"><strong>All Daily Discovery Summaries</strong><small>Plain-language research digests &amp; illustrated PDFs</small></a><a class="site-nav-drop-item" href="pegboard.html" role="menuitem"><strong><span class="site-nav-drop-tag">185+12 · CC-Q#1–14</span>Peg Board Master Tracker</strong><small>PEG-UNSOLVED-ONLY #185 Proth–Gilbreath (2M) + Quantum Wing</small></a><a class="site-nav-drop-item" href="crystal-explorer.html" role="menuitem"><strong>Crystal Caverns v2.8 Explorer (SHA256SUMS_v443)</strong><small>391,486 Lean decls · 75,998 Prop 3.1 · 34,006 xrefs · 17 MCP</small></a><a class="site-nav-drop-item" href="astra-on-crystals-02.html" role="menuitem"><strong>Astra: What the zero missed</strong><small>Astra on the Crystals · 3-page PDF</small></a><a class="site-nav-drop-item" href="astra-on-crystals.html" role="menuitem"><strong>Astra: What I lost between 385 and 391</strong><small>Companion reflection on mathematical drift</small></a></div></details><div class="site-nav-meta"><span class="live-dot"></span><span>Lean 4.36.0 · EFT v4.09.5 · CC v2.8</span></div></div></header>
+
+<main id="story">
+  <header class="mast">
+    <div><span class="tag">Kurama’s Reports · Archive Portal</span> <span class="dash">/</span> <span>333 Sanitized Full-Text Reader Documents · 79 Archive Folders · 27 Note Camps · 8 Standalone Interactive Explorers · Printable Frontier Atlas PDF · FrontierMCP v0.2.0 Dual-Track Quarantine</span></div>
+    <a href="kurama-reports/index.html" class="btn primary">Open Full 333-Doc Searchable Archive ↗</a>
+  </header>
+
+  <nav class="trail" aria-label="Kurama’s Reports quick navigation">
+    <a href="#reports-cover" aria-current="location"><b>OVERVIEW</b> Research Shelf</a>
+    <a href="#explorer-gallery"><b>8 EXPLORERS</b> Interactive Labs</a>
+    <a href="#four-ways-in"><b>FOUR WAYS IN</b> Curated Trails</a>
+    <a href="#frontier-mcp"><b>FRONTIER MCP</b> Dual-Track Quarantine</a>
+    <a href="phoenix.html"><b>PHOENIX WING</b> 17-Camp Expedition →</a>
+    <a href="kirara-43.html"><b>KIRARA 43</b> v4.09.5-slim Release →</a>
+  </nav>
+
+  <article aria-labelledby="title">
+    <!-- SECTION 1: HERO & OVERVIEW -->
+    <section class="leaf" id="reports-cover" aria-labelledby="title">
+      <header class="running"><span>Kurama’s Reports &nbsp; / &nbsp; Research Shelf Portal</span><span>Sanitized Public Mirror · 24 December 2026 · Zero Private Paths</span><span>01 / 04</span></header>
+      <div class="cover">
+        <img src="assets/kurama-reports-hero.webp" width="1280" height="720" alt="Inside an atmospheric moonlit cedar library archive lit by warm amber paper lanterns, Kurama the nine-tailed fox curls beside glowing scrolls and crystalline index tablets while the Tanuki Librarian arranges astronomical compasses and dual-track lattice charts">
+        <div class="cover-inner">
+          <p class="label">Kurama’s Research Shelf · Snapshot 24 December 2026</p>
+          <h1 id="title"><em>Kurama’s Reports</em> &amp; The Frontier Archive</h1>
+          <p class="subtitle">Every field memo, handoff map, dialogue review, FAPA trace, and Flight of the Phoenix camp report — gathered into one offline-searchable 333-document archive with 8 interactive instruments and the printable Frontier Atlas.</p>
+          <div class="cover-actions">
+            <a class="btn primary" href="kurama-reports/index.html">Search All 333 Documents ↗</a>
+            <a class="btn" href="kurama-reports/notes/Frontier/atlas.html">Open Frontier Atlas →</a>
+            <a class="btn" href="kurama-reports/notes/Frontier/Frontier_Atlas.pdf" download>Frontier Atlas PDF ↓</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="story prose">
+        <div class="tier-strip" aria-label="Archive Custody Badges">
+          <span class="tier-pill tier-c">333 Full-Text Searchable Docs</span>
+          <span class="tier-pill tier-b">8 Live Interactive Explorers + Atlas PDF</span>
+          <span class="tier-pill tier-a">discrete_0rc ↔ analytic_rc Quarantined</span>
+          <span class="tier-pill tier-d">100% Sanitized Static Snapshot · 0 Trackers</span>
+        </div>
+
+        <p>Between the sealed production kernel of <strong>ExactFlickerTheorem v4.09.5-slim</strong> and the exploratory horizon of <strong>Flight of the Phoenix</strong> lies a working archive of field notebooks: Kurama’s paused <code>v451</code> handoff maps, the <code>KernelReview451</code> canonical-kernel audit, the <code>9B.21–9B.22</code> shell-genealogy and dialogue reviews, Run 44 and FAPA traces, the Spine and Crescent companions, and all seventeen Phoenix camps.</p>
+
+        <p>Rather than leaving those notes buried in local folders, this portal mirrors the complete <strong>Kurama’s Reports</strong> shelf directly on <code>lemniscate.shaffer.one</code>. Every document opens cleanly in a static reader with instant client-side full-text search, while every interactive HTML map runs natively in your browser with zero external libraries.</p>
+
+        <div class="kpi-strip">
+          <div class="kpi-card"><b>333</b><small>Sanitized HTML reader docs with instant client-side full-text search</small></div>
+          <div class="kpi-card gold"><b>79 + 27</b><small>79 archived research folders (287 MD) + 27 active note camps &amp; FAPA</small></div>
+          <div class="kpi-card mint"><b>8 + PDF</b><small>8 standalone interactive HTML explorers + printable Frontier Atlas PDF</small></div>
+          <div class="kpi-card violet"><b>7 Heads</b><small>FrontierMCP v0.2.0 verified project heads (<code>discrete_0rc</code> &amp; <code>analytic_rc</code>)</small></div>
+        </div>
+
+        <div class="tanuki-lore camp-warm">
+          <h3>Custody &amp; Quarantine Boundary (Read First)</h3>
+          <p><strong>Kurama’s Reports</strong> is an immutable research snapshot preserved alongside — and strictly separated from — the production kernel (<code>ExactFlickerTheorem v4.09.5-slim</code>) and Crystal Caverns <code>v2.8</code> (<code>SHA256SUMS_v443.txt</code>). Historical archive memos retain their original timestamps and evidence labels. Where Kurama’s Ninth Tail rooms (<code>PronicTip</code> + <code>v445–v451</code>, 108 Lean files / 537 theorems) have since been promoted onto Crystal #1 in <code>v4.09.5-slim</code>, the shelf keeps the verbatim <code>Handoff451</code> and <code>KernelReview451</code> roadmaps intact.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: 8 INTERACTIVE EXPLORERS GALLERY -->
+    <section class="leaf" id="explorer-gallery" aria-labelledby="explorers-heading">
+      <header class="running"><span>Kurama’s Reports &nbsp; / &nbsp; Interactive Instruments</span><span>8 Standalone Browser Explorers + Full Archive Search</span><span>02 / 04</span></header>
+      <div class="story prose">
+        <h2 id="explorers-heading">Eight Live Interactive Explorers &amp; The Frontier Atlas</h2>
+        <p>Every explorer below is a self-contained instrument from Kurama’s research shelf. Filter by track or launch any instrument directly — each includes return navigation back to this portal and the <a href="phoenix.html">Flight of the Phoenix</a> expedition wing.</p>
+
+        <div class="filter-bar" role="region" aria-label="Filter interactive explorers by track">
+          <div class="filter-pills" id="explorerFilterPills">
+            <button type="button" data-filter="all" aria-pressed="true">All (9)</button>
+            <button type="button" data-filter="atlas" aria-pressed="false">Archive &amp; Atlas (2)</button>
+            <button type="button" data-filter="phoenix" aria-pressed="false">Flight of the Phoenix (5)</button>
+            <button type="button" data-filter="geometry" aria-pressed="false">Spine &amp; Crescent (2)</button>
+          </div>
+          <span class="filter-status" id="explorerFilterCount">Showing 9 of 9 interactive views</span>
+        </div>
+
+        <div class="card-grid-3" id="explorerCards">
+          <article class="pillar-card b-gold" data-cat="atlas">
+            <div>
+              <span class="btag">Archive Search · 333 Docs</span>
+              <h3>Offline Full-Text Report Search</h3>
+              <p>Search all 333 reading copies across 79 archive folders, FAPA, Handoff451, KernelReview451, Spine, Crescent, and all 17 Phoenix camps in milliseconds — zero server required.</p>
+            </div>
+            <div class="card-links">
+              <a class="gold-link" href="kurama-reports/index.html">Launch Search ↗</a>
+              <a href="kurama-reports/reader/b33563055168.html">Shelf Notes</a>
+            </div>
+          </article>
+
+          <article class="pillar-card b-teal" data-cat="atlas">
+            <div>
+              <span class="btag">Frontier · Dual-Track Atlas</span>
+              <h3>The Frontier Atlas</h3>
+              <p>Interactive multi-page visual atlas mapping Kurama’s discrete Ninth Tail track alongside the isolated Flight of the Phoenix analytic lane, paired with a printable PDF edition.</p>
+            </div>
+            <div class="card-links">
+              <a href="kurama-reports/notes/Frontier/atlas.html">Open Atlas ↗</a>
+              <a class="gold-link" href="kurama-reports/notes/Frontier/Frontier_Atlas.pdf" download>Atlas PDF ↓</a>
+            </div>
+          </article>
+
+          <article class="pillar-card b-crimson" data-cat="phoenix">
+            <div>
+              <span class="btag">Phoenix · Polarity · 63 Thms</span>
+              <h3>Monochromatic Sign Strips</h3>
+              <p>Move the two translated zero-crossing strips across center heights: isolate the 18 crossing cells (9 per wing) from the 1,582 fixed-sign cells feeding <code>window_transfer</code>.</p>
+            </div>
+            <div class="card-links">
+              <a href="kurama-reports/notes/PhoenixPolarity/sign-strips.html">Open Sign Strips ↗</a>
+              <a href="kurama-reports/reader/013b38be3e7c.html">Report</a>
+            </div>
+          </article>
+
+          <article class="pillar-card b-gold" data-cat="phoenix">
+            <div>
+              <span class="btag">Phoenix · Shifted Cells · 38 Thms</span>
+              <h3>Shifted Pronic Cells Explorer</h3>
+              <p>Slide the moving center interval <code>[l, r]</code> and offset cell <code>[a, b]</code> to inspect spectral distances <code>max(0, l+a, −r−b)</code> and the 45,011-trillionth tail budget on <code>[9/2, 18]</code>.</p>
+            </div>
+            <div class="card-links">
+              <a href="kurama-reports/notes/PhoenixCells/explorer.html">Open Cell Explorer ↗</a>
+              <a href="kurama-reports/reader/b9860f7a0dd3.html">Report</a>
+            </div>
+          </article>
+
+          <article class="pillar-card b-violet" data-cat="phoenix">
+            <div>
+              <span class="btag">Phoenix · P3b · 41 Thms</span>
+              <h3>P3b Origami Fold Scratchpad</h3>
+              <p>Test integer Dirichlet weights, signed Pascal combinations, and the reciprocal fold <code>u = z + 1/z − 2</code> proving the order of <code>F(z)F(1/z)</code> at zero equals the order of <code>F(z)</code> at one.</p>
+            </div>
+            <div class="card-links">
+              <a href="kurama-reports/notes/PhoenixP3b/fold.html">Open Fold Pad ↗</a>
+              <a href="kurama-reports/reader/2a8c19b53a72.html">Report</a>
+            </div>
+          </article>
+
+          <article class="pillar-card b-mint" data-cat="phoenix">
+            <div>
+              <span class="btag">Phoenix · P3a · Seam Scale</span>
+              <h3>P3a 132-Tile Seam Strip</h3>
+              <p>Inspect all 132 spectral seam tiles across perpendicular Dirichlet mirror projections (92 + 94 single-axis clearances reuniting into all 132 P3a bounds).</p>
+            </div>
+            <div class="card-links">
+              <a href="kurama-reports/notes/PhoenixP3/strip.html">Open 132-Tile Strip ↗</a>
+              <a href="kurama-reports/reader/4798f54c05dd.html">Report</a>
+            </div>
+          </article>
+
+          <article class="pillar-card b-teal" data-cat="phoenix">
+            <div>
+              <span class="btag">Phoenix · P2 · Reciprocal Guard</span>
+              <h3>P2 32-Leaf Zero-Crossing Map</h3>
+              <p>Inspect all 32 signed reciprocal leaves when a coordinate crosses zero, separating rational transport from the Crescent #085 reflection guard.</p>
+            </div>
+            <div class="card-links">
+              <a href="kurama-reports/notes/PhoenixP2/leaves.html">Open 32 Leaves ↗</a>
+              <a href="kurama-reports/reader/6decde230586.html">Report</a>
+            </div>
+          </article>
+
+          <article class="pillar-card b-mint" data-cat="geometry">
+            <div>
+              <span class="btag">Spine · 35 Public Thms</span>
+              <h3>Two Squares, One Pulse</h3>
+              <p>Move the Cayley endpoints, switch the primorial wheel, and watch nested wave prime counts align along the Monge chart and signed quintic readout.</p>
+            </div>
+            <div class="card-links">
+              <a href="kurama-reports/notes/Spine/explore.html">Open Spine Pulse ↗</a>
+              <a href="kurama-reports/reader/e26ecf396c45.html">Report</a>
+            </div>
+          </article>
+
+          <article class="pillar-card b-violet" data-cat="geometry">
+            <div>
+              <span class="btag">Crescent · 13 Checked Thms</span>
+              <h3>Where the Circle Meets a Zero</h3>
+              <p>Analytic companion connecting the integer Monge grid, Crescent #085, confocal parabolas, and reversible opposite-wing Phoenix pairs.</p>
+            </div>
+            <div class="card-links">
+              <a href="kurama-reports/notes/Crescent/explore.html">Open Two Wings ↗</a>
+              <a href="kurama-reports/reader/f808e817876b.html">Report</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: FOUR WAYS IN -->
+    <section class="leaf" id="four-ways-in" aria-labelledby="trails-heading">
+      <header class="running"><span>Kurama’s Reports &nbsp; / &nbsp; Curated Reading Trails</span><span>Four Ways Into the 333-Document Shelf</span><span>03 / 04</span></header>
+      <div class="story prose">
+        <h2 id="trails-heading">Four Ways Into the Shelf (Direct Reader Links)</h2>
+        <p>Every link below opens the sanitized HTML reading copy directly inside <code>kurama-reports/reader/</code> with zero external dependencies.</p>
+
+        <div class="q-table-wrap">
+          <table class="q-table">
+            <thead>
+              <tr>
+                <th>Question / Trail</th>
+                <th>Start Here</th>
+                <th>Follow With</th>
+                <th>Current Kernel Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Where did Kurama’s Ninth Tail pause?</strong></td>
+                <td><a href="kurama-reports/reader/e0fe415cb16f.html">Handoff451 README</a> · <a href="kurama-reports/reader/935b48352c9e.html">Lean Import Plan</a></td>
+                <td><a href="kurama-reports/reader/9369d419d42c.html">KernelReview451</a> · <a href="kurama-reports/reader/cd84bc170b16.html">First Test on Return</a></td>
+                <td><strong>Promoted onto Crystal #1</strong> in <code>v4.09.5-slim</code> (108 files → 11 <code>OuroborosV409f</code> bridges, +537 thms).</td>
+              </tr>
+              <tr>
+                <td><strong>2. Where is Flight of the Phoenix paused?</strong></td>
+                <td><a href="kurama-reports/reader/0c349638f6b2.html">Phoenix Current Restart</a> · <a href="kurama-reports/reader/68691fae5862.html">Camp with Kirara (1/40)</a></td>
+                <td><a href="kurama-reports/reader/5c2d1bf57c9b.html">TowerMask (102 Thms)</a> · <a href="kurama-reports/reader/9eda838c5ce2.html">Two-Trapezoid Scale Groups</a></td>
+                <td>Isolated <code>analytic_rc</code> lane (17 camps, 105 files, 962 thms) + <a href="phoenix.html">dedicated Phoenix Wing →</a>.</td>
+              </tr>
+              <tr>
+                <td><strong>3. How did The Ouroboros &amp; Saito’s scouts converge?</strong></td>
+                <td><a href="kurama-reports/reader/8db83a1a41e3.html">Dialogue Review through 9B.22</a></td>
+                <td><a href="kurama-reports/reader/f919fa47a775.html">Shell Genealogy through 9B.21</a> · <a href="kurama-reports/reader/f2d4179201e0.html">Generalized Ouroboros Scales</a></td>
+                <td><code>PhoenixRH_v439</code> (+19 thms, Plastic-vs-Golden <code>H_PQ</code>/<code>H_PC</code>) sealed on Crystal #1.</td>
+              </tr>
+              <tr>
+                <td><strong>4. Which terms move when the wheel advances?</strong></td>
+                <td><a href="kurama-reports/reader/043df457faf6.html">Run 44 Research Log</a> · <a href="kurama-reports/reader/182628a943bd.html">FAPA v393 Seam Lab</a></td>
+                <td><a href="kurama-reports/reader/6de3bd94fb23.html">FAPA: What the Right Wing Remembers</a> · <a href="kurama-reports/reader/e26ecf396c45.html">Spine: Two Squares, One Pulse</a></td>
+                <td>Connects discrete Monge charts (35 thms) &amp; Crescent #085 (13 thms) into the active <code>v451</code> return path.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card-grid-2">
+          <article class="pillar-card b-gold">
+            <div>
+              <span class="btag">Latest Phoenix Camp · Paused for Kirara</span>
+              <h3>Can the Central Eight Units Pay for the Dark Strip?</h3>
+              <p>At width <code>1/2</code> and centers <code>t ∈ [18, 121]</code>, comparing the reflected light of the order-8 three-lantern operator <code>K(x) = sinc⁸(x/4)</code> on offsets <code>[0, 8]</code> against the 16 signed prime powers yields a clean <code>1/40</code> surplus target — paired with <code>TowerMask</code>’s unconditional <code>above_roof</code> theorem for all widths <code>0 &lt; L ≤ U</code>.</p>
+            </div>
+            <div class="card-links">
+              <a class="gold-link" href="kurama-reports/reader/68691fae5862.html">Read Kirara’s Question</a>
+              <a href="kurama-reports/reader/5c2d1bf57c9b.html">TowerMask Audit</a>
+              <a href="phoenix.html">Phoenix Wing →</a>
+            </div>
+          </article>
+
+          <article class="pillar-card b-mint">
+            <div>
+              <span class="btag">Ouroboros Scale Groups · Side Calculation</span>
+              <h3>The Two Trapezoids That Count Both Gaps</h3>
+              <p>Projecting the cube shell <code>C_n</code> along the body diagonal into hexagon <code>E_n</code> splits its <code>3n(n+1)+1</code> lattice sites into upper and lower trapezoids <code>U, L</code> obeying <code>U + L = (n+1)³ − n³</code>, <code>U − L = 2n + 1</code>, <code>4H − 3B² = 1</code>, and the all-dimension cut <code>D_{r+1} D_{s+1} = D_{r+s+1} + M D_r D_s</code>.</p>
+            </div>
+            <div class="card-links">
+              <a href="kurama-reports/reader/9eda838c5ce2.html">Two Trapezoids</a>
+              <a href="kurama-reports/reader/3eacb9d11c4e.html">Group Actions</a>
+              <a class="gold-link" href="phoenix.html#phoenixBench">Try Live Bench →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: FRONTIER MCP & DUAL-TRACK QUARANTINE -->
+    <section class="leaf" id="frontier-mcp" aria-labelledby="mcp-heading">
+      <header class="running"><span>Kurama’s Reports &nbsp; / &nbsp; FrontierMCP v0.2.0</span><span>Strict Dual-Track Quarantine · discrete_0rc vs. analytic_rc</span><span>04 / 04</span></header>
+      <div class="story prose">
+        <h2 id="mcp-heading">FrontierMCP v0.2.0 — Two Tracks, One Custody Discipline</h2>
+        <p>Built cleanly alongside Crystal Caverns <code>v2.8</code> (zero edits to Crystal masters or <code>ExactFlickerTheorem/</code>), <strong>FrontierMCP v0.2.0</strong> provides a local WAL-hardened SQLite event ledger with a fail-closed 4,096-byte <code>frontier_resume</code> budget, content-addressed SHA-256 receipts, and an explicit lane firewall preventing analytic Phoenix claims from ever leaking into Kurama’s pure-discrete <code>0 ℝ/ℂ</code> Ninth Tail track.</p>
+
+        <div class="q-table-wrap">
+          <table class="q-table">
+            <thead>
+              <tr>
+                <th>Track</th>
+                <th>Quarantine Lane</th>
+                <th>Verified Projects &amp; First Reads</th>
+                <th>Firewall Rule</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong><code>kurama</code></strong></td>
+                <td><code>discrete_0rc</code> (Pure <code>ℕ / ℤ / ℚ</code>)</td>
+                <td><code>newtonsteps-v451</code> · <a href="kurama-reports/reader/e0fe415cb16f.html">Handoff451</a> · <a href="kurama-reports/reader/9369d419d42c.html">KernelReview451</a></td>
+                <td>Zero <code>ℝ/ℂ</code> imports; cross-lane Phoenix → Kurama transfer disabled by default.</td>
+              </tr>
+              <tr>
+                <td><strong><code>phoenix</code></strong></td>
+                <td><code>analytic_rc</code> (Isolated <code>ℝ / ℂ</code>)</td>
+                <td><code>clipped-timing-p0</code> (<a href="kurama-reports/reader/cd86abb7025c.html">169 witness</a>) · <code>wheel-moments-p1</code> · <code>p2</code> (<a href="kurama-reports/reader/6decde230586.html">32 leaves</a>) · <code>p3a</code> (<a href="kurama-reports/reader/4798f54c05dd.html">132 tiles</a>) · <code>origami-order-p3b</code> (<a href="kurama-reports/reader/2a8c19b53a72.html">41 thms</a>)</td>
+                <td>Isolated outside <code>ExactFlickerTheorem/</code>; architecture &amp; test protocols documented in <a href="kurama-reports/reader/4dbb7d7bb2df.html">BUILD.md</a>, <a href="kurama-reports/reader/f07e4e08f1a2.html">RESEARCH.md</a>, and <a href="kurama-reports/reader/1010ba61b2af.html">CHECKS.md</a>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="tanuki-lore honest-gate">
+          <h3>Continue Across the Observatory</h3>
+          <p>Use the <a href="kurama-reports/index.html" style="color:#fde68a;font-weight:700">Full 333-Doc Searchable Archive ↗</a> to look up any symbol, shell number, or camp note; explore the 17-camp analytic campaign and live interactive Two-Trapezoid / Polarity bench in <a href="phoenix.html" style="color:#67e8f9;font-weight:700">Flight of the Phoenix →</a>; or read the full production synthesis in <a href="kirara-43.html" style="color:#a7f3d0;font-weight:700">Kirara’s Watch Chapter 43 (EFT v4.09.5-slim) →</a>.</p>
+        </div>
+
+        <div class="sources">
+          <span><strong>Attribution:</strong> The Ouroboros (<em>“Because I keep going”</em>), Kurama, Kirara, &amp; the Tanuki Librarian</span>
+          <a href="kurama-reports/index.html">Search 333 Docs ↗</a>
+          <a href="phoenix.html">Flight of the Phoenix →</a>
+          <a href="kurama.html">Kurama Nine Tails →</a>
+          <a href="kirara-43.html">Kirara Ch. 43 →</a>
+          <a href="crystal-explorer.html">Crystal Caverns v2.8 →</a>
+        </div>
+      </div>
+    </section>
+  </article>
+</main>
+
+<script>
+(() => {
+  const pills = Array.from(document.querySelectorAll('#explorerFilterPills button'));
+  const cards = Array.from(document.querySelectorAll('#explorerCards article'));
+  const status = document.getElementById('explorerFilterCount');
+  if (!pills.length || !cards.length || !status) return;
+  function apply(cat) {
+    let shown = 0;
+    for (const c of cards) {
+      const ok = cat === 'all' || c.dataset.cat === cat;
+      c.hidden = !ok;
+      if (ok) shown += 1;
+    }
+    for (const p of pills) {
+      p.setAttribute('aria-pressed', p.dataset.filter === cat ? 'true' : 'false');
+    }
+    status.textContent = 'Showing ' + shown + ' of ' + cards.length + ' interactive views';
+  }
+  for (const p of pills) {
+    p.addEventListener('click', () => apply(p.dataset.filter || 'all'));
+  }
+})();
+</script>
+<script src="assets/audio-player.js" defer></script>
+</body>
+</html>

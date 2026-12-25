@@ -1,0 +1,48 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EFT Step 5 | Signed recursive folds and a local two-zero test · Kurama</title><link rel="stylesheet" href="../reader/style.css">
+</head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <a href="../../kurama-reports.html" style="font-size:13px;opacity:.85">← Portal</a> <a href="../../phoenix.html" style="font-size:13px;opacity:.85">Phoenix</a>
+<a href="../README.md">Shelf notes ↗</a></div></header><main><article><small>archive/EFT_Step5_Signed_Folds/README.md</small><nav><a href="../index.html">All reports</a><a href="../archive/EFT_Step5_Signed_Folds/README.md">Markdown</a><a href="../../ExactFlickerTheorem/research/EFT_Step5_Signed_Folds/README.md">Original in research</a></nav><h1 id="eft-step-5--signed-recursive-folds-and-a-local-two-zero-test" data-line="1">EFT Step 5 | Signed recursive folds and a local two-zero test</h1>
+<p data-line="3"><strong>Decision.</strong> Use the original anchor as the source of both scale indices. Keep the exact signed residual through every fold. For counting possible off-line zeros, use nested disks with certified boundary inequalities as the target. The current evidence is a numerical interval calculation with explicit analytic bounds, subject to software correctness. It is neither a Lean certificate nor an all-height claim.</p>
+<h2 id="reproduce" data-line="5">Reproduce</h2>
+<p data-line="6">Python 3, mpmath 1.3.0. Run without -O. No network or project writes required.</p>
+<pre data-line="8"><code>python3 lens.py
+python3 disks.py 30
+python3 disks.py 40 signed
+lake env lean /path/to/SignedFold.lean
+</code></pre>
+<p data-line="13">Only the Python commands were run. Logs are included. The Lean file is an isolated rational algebra draft. The original project remains unchanged. A second interval backend and verified transcendental enclosures are recommended before formal acceptance.</p>
+<h2 id="kernel-correspondence-and-choices" data-line="15">Kernel correspondence and choices</h2>
+<p data-line="16">The #175 integer marks give fLog(A)=max{k:k!&lt;=A} and pLog(A)=max{k:P_k&lt;=A} where P_k multiplies the first k primes. For A=5040=7!, the marks are 7 and 5. P_5=2310, q=11 and A=2*2310+420. The implementation checked all A from 2 to 10000. It uses the integer directly. A rounded log alone does not recover the location inside a rung. When converting log coordinates compare against logged marks with endpoint certificates. A shift to the local primorial keeps the quotient and remainder. No divisibility between 2310 and 5040 is assumed.</p>
+<p data-line="18">For each odd prime power n=p^e in 1..5039, use B=chi4(p)/(p-chi4(p)), r=1. For d=5,3,2 use x=(q^d-n)/(q^d+n), H=(x^d-x)/2, w=B(2H+x), emit r<em>w, replace r by r-r</em>w. Pass all other n through the residual arm. The three signed emissions plus the last residual total one termwise. The script checks (H+x)^2-H^2=x^(d+1) and reciprocal inversion at nonzero x, and retains the sign of B. This schedule, trial support and weight are proposed here, not the missing v424 E6 convention. q^5, q^3, q^2 are ordinary powers. No identification with every iterated tower is intended. The script checks 705 active rows and retains 1074 negative contributions. The four arms multiply the complex coefficients before recombination. No triangle bound is applied to the arms.</p>
+<p data-line="20">The analytic degree tests below refer to Taylor truncation degrees. They are independent of the fold exponents and make no claim to solve a general quintic. The project yTrim lag/cofactor budget needs an explicit map to the analytic rows. No such pruning was assumed. A future safe trim must charge omitted terms by a proved upper bound in the cost below, retaining any signed cancellations relied upon.</p>
+<h2 id="continuous-set-test" data-line="22">Continuous set test</h2>
+<p data-line="23">Let c=1/2+7005.081855i. The outer disk has center c, radius .04. Inner disks have centers 1/2+7005.062866i and 1/2+7005.100565i, both radii .002. They are disjoint and strictly inside the outer disk. Test the boundary of each disk against its dominant monomial in local coordinates. The target counts with multiplicity are 2,1,1. The set outside the two inner disks but inside the outer disk then contains no zeros. Reflection s -&gt; 1-conj(s) fixes each disk and preserves the zeta zero set here. A lone zero counted with multiplicity must be simple and fixed by this reflection. Thus the test, if validated, rules out off-line zeros throughout the outer disk, including |Re(s)-1/2|&lt;=.03 and |Im(s)-7005.081855|&lt;=.025, since .03^2+.025^2&lt;.04^2. No assumption about simplicity or precomputed root locations enters the count.</p>
+<h2 id="error-derivation" data-line="25">Error derivation</h2>
+<p data-line="26">On |w|&lt;=1/2 put s=c+w. Then Re(s)&gt;=0, |s-1|&gt;7000 and |s+j|&lt;7040 for j=0..31. With N=5040 take the Euler–Maclaurin approximation
+F(s)=sum_{n&lt;N} n^(-s) + N^(-s)[N/(s-1)+1/2+sum_{k=1..16} B_{2k}(s)_{2k-1}/((2k)! N^(2k-1))],
+where the sum starts at n=1 and the parentheses denote a rising factorial. The periodic Bernoulli Fourier bound sup |B_32({x})|/32! &lt;= 4/6^32 and integration of x^(-32) yield
+E=4N/31*(7040/(6N))^32 &lt; 10^(-16).
+The analogous even Bernoulli bounds in the finite corrections give |zeta(s)|&lt;6000 as checked by M in disks.py. There is no pole on this disk.</p>
+<p data-line="32">Compute the coefficients of F(c+w) by interval power series. For a subdisk offset h and radius r put u=2(|h|+r)&lt;1. Cauchy bounds give coefficient errors &lt;= E<em>2^j and omitted zeta coefficients &lt;= 6000</em>2^j. For truncation D the total error is at most (E+6000*u^(D+1))/(1-u). Translate the degree-D polynomial using the binomial theorem to coefficients b_j about c+h. With m=2 outside or 1 inside, test
+|b_m|r^m &gt; sum_{j!=m} |b_j|r^j + error.
+Complex moduli use both real and imaginary components. Squaring both nonnegative sides is equivalent. Strict positivity lets Rouche's theorem count the zeros. Increasing D changes only the bound and polynomial. An inconclusive bound never eliminates a point.</p>
+<h2 id="observed-margins-signed-run-rounded" data-line="36">Observed margins, signed run (rounded)</h2>
+<p data-line="37">Disk       degree 2    degree 3    degree 5       degree 12
+Outer       -3.326      -0.2563     +0.00887926    +0.0105882
+Lower       -0.4627     -0.01867    +0.00075147    +0.00078573
+Upper       -0.4443     -0.01762    +0.00077505    +0.00080666</p>
+<p data-line="42">The direct run agrees at the precision shown. The improvement comes from tightening the Taylor tail. Exact recombination alone cannot change the function. The disk argument avoids assuming a nonzero first derivative at every height. This experiment uses Euler–Maclaurin, separate from the Step 4 two-sided approximation. No estimate for its corrected remainder or global family coverage follows.</p>
+<h2 id="sources" data-line="44">Sources</h2>
+<ul data-line="45">
+<li>#174 https://drive.google.com/file/d/1qEKFwgmP0x4jYKMdaEUQHkARqPuloDr5/view?usp=drivesdk</li>
+<li>#175 https://drive.google.com/file/d/1GUgodIJnvXx24j1YeQnl5R4SLhXUa2ho/view?usp=drivesdk</li>
+<li>Oriel https://drive.google.com/file/d/1-5o7bkFdjxSZ77FKrqVHYjJpNoUNnx2S/view?usp=drivesdk</li>
+<li>https://dlmf.nist.gov/25.2#E9 and https://dlmf.nist.gov/24.8</li>
+<li>https://dlmf.nist.gov/25.4 and https://mathworld.wolfram.com/RouchesTheorem.html</li>
+</ul>
+<nav><a href="../index.html">All reports</a><a href="../archive/EFT_Step5_Signed_Folds/README.md">Markdown</a><a href="../../ExactFlickerTheorem/research/EFT_Step5_Signed_Folds/README.md">Original in research</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

@@ -1,0 +1,75 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Astral Moon · isolated verification · Kurama</title><link rel="stylesheet" href="../reader/style.css">
+</head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <a href="../../kurama-reports.html" style="font-size:13px;opacity:.85">← Portal</a> <a href="../../phoenix.html" style="font-size:13px;opacity:.85">Phoenix</a>
+<a href="../README.md">Shelf notes ↗</a></div></header><main><article><small>archive/Astra_Kurama9thTail_AstralMoon_v397/VERIFICATION.md</small><nav><a href="../index.html">All reports</a><a href="../archive/Astra_Kurama9thTail_AstralMoon_v397/VERIFICATION.md">Markdown</a><a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_AstralMoon_v397/VERIFICATION.md">Original in research</a></nav><h1 id="astral-moon--isolated-verification" data-line="1">Astral Moon · isolated verification</h1>
+<p data-line="3">Verified 20 December 2026 in <code>research/Astra_Kurama9thTail_AstralMoon_v397/</code>. The implementation uses the promoted Kurama contact moments and axis first row, with the existing quotient lift. All outputs are local. No Lake builds, production edits, master refreshes or Git actions were used.</p>
+<h2 id="reproduce" data-line="5">Reproduce</h2>
+<p data-line="7">From this directory on the pinned workstation, with the promoted module cache already available, run</p>
+<pre><code data-line="9" class="language-bash">sha256sum --check SHA256SUMS
+bash replay.sh
+bash verify.sh
+sha256sum --check SHA256SUMS
+</code></pre>
+<p data-line="16"><code>env.sh</code> pins Lean 4.36.0-rc1 (commit <code>c9afcddf514a6772bd4d649f7cfc04eff0b9f15e</code>), two Lean threads and <code>PYTHONDONTWRITEBYTECODE=1</code>. The import path begins with local <code>.work/</code>, then the existing read-only virtual cache. All Python runs use <code>python3 -B</code> with assertions enabled. The manifest covers source, documentation, scripts and exact receipts. Transient objects and tool output under <code>.work/</code> are reproducible and excluded.</p>
+<h2 id="execution-record" data-line="18">Execution record</h2>
+<table data-line="20">
+<thead>
+<tr>
+<th>Check</th>
+<th>Observed result</th>
+</tr>
+</thead>
+<tbody data-line="22">
+<tr>
+<td>Lean with <code>-DwarningAsError=true -DautoImplicit=false</code></td>
+<td>15/15 modules compiled, 1,410 total lines, maximum 141</td>
+</tr>
+<tr data-line="23">
+<td><code>leanchecker --verbose</code></td>
+<td>15/15 named module replays</td>
+</tr>
+<tr data-line="24">
+<td><code>#print axioms</code></td>
+<td>154/154 declarations, including 105 theorems and 49 definitions, within <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code></td>
+</tr>
+<tr data-line="25">
+<td>Local source scan</td>
+<td>No forbidden proof tokens, option overrides, real or complex declarations</td>
+</tr>
+<tr data-line="26">
+<td><code>audit_nff_research_lab.py --mode eft --require-receipt</code></td>
+<td>PASS, 3 Python files, 3 receipts, 0 CSV files, 0 violations</td>
+</tr>
+<tr data-line="27">
+<td>JSON decoding with floating literals and nonfinite constants rejected</td>
+<td>PASS for all three receipts</td>
+</tr>
+<tr data-line="28">
+<td>Byte replay against saved hashes</td>
+<td>3/3 identical</td>
+</tr>
+<tr data-line="29">
+<td><code>SHA256SUMS_v401.txt</code></td>
+<td>All seven SQLite masters matched before and after</td>
+</tr>
+</tbody>
+</table>
+<p data-line="31">Full local logs are in <code>.work/compile.log</code>, <code>.work/replay.log</code>, <code>.work/axioms.log</code>, <code>.work/json_replay.log</code>, <code>.work/nff.log</code> and <code>.work/shelf.log</code>. The audit file is generated from the declarations in the local source set, including the two tagged root theorems. The axioms check recognizes only the three standard Lean axioms listed above. These checks cover the stated results and conditional receiver. They cannot supply a proof of its open premise.</p>
+<h2 id="replay-inventory" data-line="33">Replay inventory</h2>
+<ul data-line="35">
+<li><a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_AstralMoon_v397/moon_probe.py">moon_probe.py</a> → <a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_AstralMoon_v397/moon.json">moon.json</a>. The generated lower and upper bounds use <code>inheritedEnd</code> and <code>scanEnd</code> with the production 4483 dual anchor at the 30-ruler. The script scans every fresh start on the 210-ruler, then first, (4W+1), and last at each of the next three rulers. It checks 118,366 minimizing interpolation certificates including ties. The two synthetic histograms are algebraic sharpness tests, separate from the physical data.</li>
+<li><a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_AstralMoon_v397/split_probe.py">split_probe.py</a> → <a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_AstralMoon_v397/split.json">split.json</a>. The reverse cofactor enumeration reproduces all integer contact counts before screening. It checks the fixed polynomial with and without the extra cofactor screen on the same 50,345 clips. Contact counts change from 942,497 to 882,683. Both prices equal the late count of 272,459 appearances on these clips. The single rank-seven address at stage eight is an additional local test. It has wave 621281366, slot 83032643, inside the two-wave start 621281365. The endpoint gaps are 116869661 and 181534266. Its factor list was also independently checked by successive exact division.</li>
+<li><a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_AstralMoon_v397/joint_probe.py">joint_probe.py</a> → <a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_AstralMoon_v397/joint.json">joint.json</a>. The shared 16 starts yield 41 partitions, comparing separated to joint clipping at each of three prices. Each comparison improved strictly and both passed throughout. There were 0 false positives in 246 deletion tests. A small direct enumeration checks the generating recurrences over 257,250 residues at (N=16). See <a href="73aa0038468f.html">Joint.md</a> for the exact error interval and the unscreened axis guard.</li>
+</ul>
+<p data-line="39">The deletion signal is an independent transpose over every integer divisor from 2 through (N). It never selects a price or a center. On the full 50,345-clip set the quartic, optimized sextic and fixed-price controls returned zero false positives. Overlapping blocks are observations of clips, so their reported totals count appearances. The later three stages are sampled. An exact pulse read can encode a primality decision implicitly. In particular, head clearance through (v) characterizes primes among late integers (d\le N). No late prime table or primality oracle enters the prices.</p>
+<h2 id="receipt-sha-256" data-line="41">Receipt SHA-256</h2>
+<pre><code data-line="43" class="language-text">af7e28a72a720e6ea8ec232469fe49e5f495cc6490dc1115ed57fe0369150751  joint.json
+211d9d161edba99d84fec98051700fcfc686514556f64d2073de79edbe51a186  moon.json
+6af7363e8d6cf77fdd95fec9b463a8a67062670858267a17a55ecede4f49ed1d  split.json
+</code></pre>
+<nav><a href="../index.html">All reports</a><a href="../archive/Astra_Kurama9thTail_AstralMoon_v397/VERIFICATION.md">Markdown</a><a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_AstralMoon_v397/VERIFICATION.md">Original in research</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

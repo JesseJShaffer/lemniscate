@@ -1,0 +1,34 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phoenix Step 9B.1 · Exact Species by LPF and GPF · Kurama</title><link rel="stylesheet" href="../reader/style.css">
+</head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <a href="../../kurama-reports.html" style="font-size:13px;opacity:.85">← Portal</a> <a href="../../phoenix.html" style="font-size:13px;opacity:.85">Phoenix</a>
+<a href="../README.md">Shelf notes ↗</a></div></header><main><article><small>archive/EFT_Step9B1_Exact_Populations/README.md</small><nav><a href="../index.html">All reports</a><a href="../archive/EFT_Step9B1_Exact_Populations/README.md">Markdown</a><a href="../../ExactFlickerTheorem/research/EFT_Step9B1_Exact_Populations/README.md">Original in research</a></nav><h1 id="phoenix-step-9b1--exact-species-by-lpf-and-gpf" data-line="1">Phoenix Step 9B.1 · Exact Species by LPF and GPF</h1>
+<p data-line="3">This is a new executable reconstruction from ExactExtract(8).md (canonical source ordering and normalization) and IdeasConvoContinued.pdf pp. 1–18. The attachment ended on p. 15. Pages 16–18 were checked in <a href="https://drive.google.com/file/d/15fSMVpO4uCZqvfeHeVLTUM5ZlctK-pQX/view">the 53-page Drive copy</a>. The example implementation continues beyond p. 18. This package implements the population task only.</p>
+<h2 id="replay" data-line="5">Replay</h2>
+<p data-line="7">Use Python 3.12 without optimization. Run in a fresh directory as these commands replace generated CSVs.</p>
+<pre data-line="9"><code>python resolve.py &gt; tests.txt
+mkdir -p alternate
+(cd alternate &amp;&amp; python ../resolve.py --A 210 &gt; tests.txt)
+cmp populations.csv alternate/populations.csv
+cmp owners.csv alternate/owners.csv
+cmp P3.csv alternate/P3.csv
+</code></pre>
+<p data-line="16">The supplied runs agree byte for byte in those three files. For other windows use --U, --A, --W and --z. The program stores the whole finite prefix, so large U increases memory and exact rational output. No external dependencies or production changes. This is Python evidence, not a Lean build.</p>
+<h2 id="outputs" data-line="18">Outputs</h2>
+<ul data-line="20">
+<li>positions.csv carries every n from 1 through U=30030 once, including even rows of weight zero. The main wave uses A=120 and the alternate A=210. Both use W=30. The admitted flag means gcd(n,W)=1. This equals gcd(r,W)=1 when W divides A. For arbitrary anchors the integer test remains authoritative. The two examples respectively preserve and alternate χ₄ across adjacent waves.</li>
+<li>owners.csv groups full rows by LPF, GPF and global species. Sum down either owner coordinate to get its marginal. Zero in the owner table denotes the empty support of UNIT. No owner is assigned to 1 in positions.csv. Cells absent from the file have zero count and mass.</li>
+<li>populations.csv gives each Fine-14 count, sign counts and exact rational Catalan mass in three overlapping domains. Never sum across domains. The full and odd masses agree because all even weights vanish. The filtered domain uses W=30, distinct from the special page 15 test. Read mass columns as text or Python fractions to preserve large numerators and denominators.</li>
+<li>P3.csv gives the independent page 15 check. The P-3 population is a subset of P_B.</li>
+<li>tests.txt gives counts in the row order of populations.csv plus the placement and complement checks.</li>
+</ul>
+<h2 id="why-the-count-is-exact" data-line="26">Why the count is exact</h2>
+<p data-line="28">For n&gt;1 combine all exponents on each actual prime first. Each e=1 supplies P, positive even e supplies Q, and odd e≥3 supplies C with shared square depth (e−3)/2. Thus j0 counts even sources and j=j0+s includes shared sources. For example 7⁵ is SQ_A_C_A, whereas 7²·11³ is SQ_C. The ledger checks R S² C³=n, ω=k+j0+ell and Ω=k+2B+3ell. It retains LPF for placement and strips the full GPF power n=m p^e for unique birth, with m=1 or GPF(m)&lt;p. The separate threshold split G_le_z × P_gt_z uses z=7 and preserves every power.</p>
+<p data-line="30">For each species and pair of owners, sum (1, χ₄(n)/n²) over its rows. These pairs add componentwise. The grid computes every valuation by prime-power pulses. A second traversal generates n from smaller cofactors in ascending GPF order. Source maps and classifications must match pointwise, a stronger check than matching population totals. The GPF pass reuses the prime list. Exact masses also agree with the product of individual prime-power weights. The WaveSet coordinates retain each coefficient of the positional polynomial q^t x^r. No phase cancellation estimate or universal RH statement follows here.</p>
+<h2 id="regression-findings" data-line="32">Regression findings</h2>
+<p data-line="34">The nine p. 2 non-squarefree placements in [120,840) with filter 30 agree. Page 15 uses 3 ≤ n ≤ 15014, gcd(n,30030)=1 and prime complement 30030−n for the aligned subset. The pure P-3 total is 11, exceeding the printed cap of 9. For ordered primes a&lt;b&lt;c the smallest possible a,b are 17,19, so c≤46. Trial division and exhaustive triples give 6 with a,b=17,19, 3 with 17,23 and 2 with 19,23. Five have prime complements. The P/SQ and C-A eligible/aligned counts agree at 17/9 and 3/2. No new restriction was introduced to force agreement.</p>
+<nav><a href="../index.html">All reports</a><a href="../archive/EFT_Step9B1_Exact_Populations/README.md">Markdown</a><a href="../../ExactFlickerTheorem/research/EFT_Step9B1_Exact_Populations/README.md">Original in research</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

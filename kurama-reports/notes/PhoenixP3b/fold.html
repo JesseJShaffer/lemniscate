@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Phoenix · Read the first surviving row</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf8f2;color:#163549;font:16px/1.54 system-ui,sans-serif}main{width:min(1020px,92%);margin:2rem auto}header,.inputs,.facts{display:flex;gap:1em;justify-content:space-between;align-items:baseline;flex-wrap:wrap}header,small{letter-spacing:.06em;font-size:.77rem;text-transform:uppercase}a{color:#005853}h1{font:normal clamp(2.25rem,5vw,3.75rem)/1.08 Georgia,serif;margin:.58em 0 .28em}p{max-width:76ch}label{font-weight:600;font-size:.92rem;flex:auto}.editor{flex-grow:4}input,select{margin:.35rem 0;width:100%;display:block;padding:.65rem;background:white;border:1px solid #82a09e;border-radius:6px;font:16px system-ui;color:inherit}input:focus,select:focus{outline:3px solid #cb6733}section{margin:1.35rem 0;padding:1.2rem;background:#fff;border:1px solid #dbd8cd;border-radius:9px}.math{font:1.34rem Georgia,serif;overflow-wrap:anywhere;margin:.6em 0}.window{overflow-x:auto}table{border-collapse:collapse;text-align:right;width:100%;font-variant-numeric:tabular-nums}td,th{padding:.64em .88em;white-space:nowrap}th:first-child{text-align:left}tbody tr{border-top:1px solid #e6e0d6}td.zero{color:#757e81}td.lead{color:#fff;background:#02635b;font-weight:700}tr:last-child td.lead{background:#9f4415}.facts{background:#123648;color:white;padding:1.1em;border-radius:7px}.facts div{flex:1;min-width:115px}.facts b{display:block;font-size:1.65rem;word-break:break-all}#message{color:#873807;font-weight:600}h2{font:1.54rem Georgia,serif}footer{font-size:.9rem;margin-bottom:4em}
+</style>
+<main>
+<header><a href="../../index.html">Kurama’s research shelf</a><span>Flight of the Phoenix · P3b</span></header>
+<h1>Read the first surviving row</h1>
+<p>Keep the missing slots in the quintic and change its two inner weights from 5 to 4. Watch the order drop. Then try Kirara’s two seventh-degree folds.</p>
+<div class="inputs">
+<label>Starting polynomial<select id="preset">
+<option>Quintic · 5</option><option>Same slots · 4</option><option>Seventh · order five</option><option>Seventh · order three</option><option>Even sixth</option><option>Mixed quartic</option><option>Paired roots at ½ and 2</option><option>Custom</option>
+</select></label>
+<label class="editor">Integer coefficients from constant upward<input id="coeff" autocomplete="off" spellcheck="false" value="-1 0 5 -5 0 1"></label>
+</div>
+<div role="status" id="message"></div>
+<div id="view">
+<section>
+<small>Original polynomial</small><div class="math" id="shape"></div>
+<div class="facts" aria-live="polite"><div><small>Seam order k</small><b id="order"></b></div><div><small>First coefficient</small><b id="lead"></b></div><div><small>Doubling limit</small><b id="growth"></b></div></div>
+<h2>Two mirrors, one product</h2>
+<div class="math">u = z + 1/z − 2</div>
+<div class="window"><table id="rows"></table></div>
+<p>Green marks each mirror’s first surviving power of u. An even column r has order 2r. An odd column r has order 2r + 1 because its mirror carries z − 1/z. The smaller order is the orange column of the product.</p>
+<div class="math" id="answer"></div>
+</section>
+<p id="detail"></p>
+</div>
+<footer>All arithmetic here uses exact integers. The coefficient of the product at u<sup>k</sup> is (−1)<sup>k</sup> times the square of the original leading coefficient at z = 1. A positive order describes the seam only. Additional roots can occur away from it. <a href="../../reader/2a8c19b53a72.html">Read the proof notes</a> · <a href="../PhoenixP3/strip.html">Previous map</a></footer>
+</main>
+<script>
+'use strict';
+const examples=['-1 0 5 -5 0 1','-1 0 4 -4 0 1','-1 0 14 -35 35 -14 0 1','-1 0 0 7 -7 0 0 1','1 0 -9 16 -9 0 1','-2 5 -3 -1 1','2 -5 2'];
+const el=id=>document.getElementById(id);
+function choose(n,k){
+ if(k<0||k>n)return 0n;
+ let b=1n;for(let i=1;i<=k;i++) b=b*BigInt(n+1-i)/BigInt(i);return b;
+}
+function pretty(row,x){
+ let s='';
+ row.forEach((a,i)=>{
+  if(!a)return;
+  let n=a<0n?-a:a;
+  s+=(a<0n?' − ':s?' + ':'')+((i&&n===1n)?'':n.toString())+(i?x:'')+(i>1?'<sup>'+i+'</sup>':'');
+ });return s||'0';
+}
+function calculate(f){
+ const m=Math.floor(f.length/2);
+ let D=Array(m+1).fill(0n),B=Array(m+1).fill(0n);
+ D[0]=2n*f[m];
+ for(let j=1;j<=m;j++){
+  let p=f[m+j]||0n,q=f[m-j];
+  for(let r=0;r<=j;r++){
+   D[r]+=(p+q)*(choose(j+r,2*r)+choose(j+r-1,2*r));
+   B[r]+=(p-q)*choose(j+r,2*r+1);
+  }
+ }
+ let P=Array(2*m+1).fill(0n);
+ for(let i=0;i<=m;i++)for(let j=0;j<=m;j++){
+  P[i+j]+=D[i]*D[j];
+  if(i<m&&j<m){P[i+j+1]-=4n*B[i]*B[j];P[i+j+2]-=B[i]*B[j];}
+ }
+ P=P.map(a=>{if(a%4n)throw Error('Nonintegral product');return a/4n});
+ const k=P.findIndex(a=>a!==0n);
+ const c=k<0?null:k%2?B[(k-1)/2]:D[k/2]/2n;
+ if(k>=0&&P[k]!==(-1n)**BigInt(k)*c*c)throw Error('Order check failed');
+ return {m,D,B,P,k,c};
+}
+function refresh(){
+ let data=el('coeff').value.trim().split(/[\s,]+/);
+ el('view').hidden=true;el('message').textContent='';
+ if(data.length>65||data.some(x=>!/^[-+]?\d{1,32}$/.test(x))){
+  el('message').textContent='Enter up to 65 integers, each with at most 32 digits. These limits apply to this display only.';return;
+ }
+ let f=data.map(x=>BigInt(x)),{m,D,B,P,k,c}=calculate(f);
+ el('shape').innerHTML='F(z) = '+pretty(f,'z');
+ el('order').textContent=k<0?'∞':String(k);
+ el('lead').textContent=k<0?'None':String(c);
+ el('growth').textContent=k<0?'—':String(2n**BigInt(k))+'×';
+ let cols=P.length;
+ let html='<thead><tr><th>Power of u</th>'+P.map((_,r)=>'<th>'+r+'</th>').join('')+'</tr></thead><tbody>';
+ for(const [label,row] of [['Even D',D],['Odd B',B],['Product',P]]){
+  let first=row.findIndex(a=>a!==0n);
+  html+='<tr><th>'+label+'</th>'+Array.from({length:cols},(_,i)=>{
+   let v=row[i]||0n;
+   return '<td class="'+(i===first?'lead':v?'':'zero')+'">'+v+'</td>';
+  }).join('')+'</tr>';
+ }
+ el('rows').innerHTML=html+'</tbody>';
+ el('answer').innerHTML='F(z) F(1/z) = '+pretty(P,'u');
+ el('detail').textContent='For this choice of midpoint m = '+m+', the reconstruction is 2 z⁻ᵐ F(z) = D(u) + (z − 1/z) B(u). '+(k<0?'The zero polynomial has no first surviving row.':'The doubling limit uses z = bˣ with b > 1, as x tends to zero.');
+ el('view').hidden=false;
+}
+el('preset').onchange=()=>{let x=examples[el('preset').selectedIndex];if(x!==undefined)el('coeff').value=x;refresh()};
+el('coeff').oninput=()=>{el('preset').selectedIndex=examples.length;refresh()};
+refresh();
+</script></html>

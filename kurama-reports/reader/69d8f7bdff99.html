@@ -1,0 +1,121 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kurama v408 · Mirrors on the Dragon’s Staff · Kurama</title><link rel="stylesheet" href="../reader/style.css">
+</head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <a href="../../kurama-reports.html" style="font-size:13px;opacity:.85">← Portal</a> <a href="../../phoenix.html" style="font-size:13px;opacity:.85">Phoenix</a>
+<a href="../README.md">Shelf notes ↗</a></div></header><main><article><small>archive/Astra_Kurama9thTail_BilateralMirrorMoments_v408/README.md</small><nav><a href="../index.html">All reports</a><a href="../archive/Astra_Kurama9thTail_BilateralMirrorMoments_v408/README.md">Markdown</a><a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_BilateralMirrorMoments_v408/README.md">Original in research</a></nav><h1 id="kurama-v408--mirrors-on-the-dragons-staff" data-line="1">Kurama v408 · Mirrors on the Dragon’s Staff</h1>
+<p data-line="3"><strong>Legendre remains open.</strong> Both mirrors can count the same physical pair correctly, even inside a clipped wave. A new Lean theorem shows why a fixed early bank charging every eligible pair must eventually overcharge. The promising next test is the growing bank with endpoint cutoff $b=\lfloor\sqrt z\rfloor$. The upper shell head is $z=\lfloor\sqrt[3]{N^2+2N}\rfloor$.</p>
+<p data-line="5">See the <a href="0c4a065e6f2b.html">Skybridge log</a>, <a href="b2796bc7f558.html">mirror tests</a>, <a href="73ddd361b8a6.html">clock check</a>, <a href="ec688baef783.html">signatures</a>, <a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_BilateralMirrorMoments_v408/AXIOMS.log">axiom audit</a> and <a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_BilateralMirrorMoments_v408/receipt.json">exact receipt</a>. All references to v407 use its <a href="8c31062420b3.html">sealed source</a>.</p>
+<h2 id="one-clean-sufficient-inequality" data-line="7">One clean sufficient inequality</h2>
+<p data-line="9">Write $U=N^2+2N$. Let $F$ be v407’s geometric cyclic FiveVen supply, using its six charts and the quadratic and quartic tests. Let $Y$ be its yTrim debit. For $5\le b\le z$ keep the <strong>pairs</strong></p>
+<p data-line="11">$$
+T_b(N)={(d,u):z&lt;d\le N&lt;u,\ N^2&lt;du\le U,\ d,u\text{ both clear through }b,<br />
+d\bmod120\in{1,x,x^2,x^3}\bmod120,\ x=du}.
+$$</p>
+<p data-line="16">Neither endpoint needs a prime test here. The upper coordinate is clipped at $\lfloor U/(z+1)\rfloor$. Each exact yTrim pair belongs to this larger set. At $b=z$ both endpoints must be prime since three factors would cost at least $(z+1)^3$. Below that head, distinct pairs can share an address. Preserve this multiplicity for the upper bound.</p>
+<p data-line="18"><a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_BilateralMirrorMoments_v408/OwnerEnvelope.lean">OwnerEnvelope</a> proves containment, monotonicity and terminal equality, with an optional prime restriction on the lower endpoint. For the released version choose <code>primeOnly := False</code>, <code>G := cycleRead</code>, <code>R := cyclic120</code> and v407’s <code>cycle_transfer</code>. Under its head conditions,</p>
+<p data-line="20">$$2|T_b(N)| &lt; F(N)\quad\Longrightarrow\quad \mathrm{ShellPrime}(N).$$</p>
+<p data-line="22">This removes the need to know actual LPF or GPF labels in the debit. It does require a genuine lower bound on the geometric supply. <a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_BilateralMirrorMoments_v408/NormRaster.lean">NormRaster</a> supplies sufficient witnesses for that side.</p>
+<h3 id="what-the-band-says" data-line="24">What the band says</h3>
+<p data-line="26">On $N=2310,\ldots,3271$ the cyclic witnessed floor is <strong>306</strong> at $N=2456$. These extrema were taken independently, so each gap here is a valid lower bound on the sampled minimum. The local minimum uses both counts at the same root.</p>
+<table data-line="28">
+<thead>
+<tr>
+<th>Bank cutoff</th>
+<th style="text-align:right">Largest pair bill</th>
+<th style="text-align:right">Root</th>
+<th style="text-align:right">$306-2\max # T_b$</th>
+<th style="text-align:right">Minimum local gap</th>
+</tr>
+</thead>
+<tbody data-line="30">
+<tr>
+<td>5</td>
+<td style="text-align:right">133</td>
+<td style="text-align:right">3147</td>
+<td style="text-align:right">40</td>
+<td style="text-align:right">138</td>
+</tr>
+<tr data-line="31">
+<td>$\lfloor\sqrt z\rfloor$</td>
+<td style="text-align:right">76</td>
+<td style="text-align:right">3222</td>
+<td style="text-align:right">154</td>
+<td style="text-align:right">213</td>
+</tr>
+<tr data-line="32">
+<td>$\lfloor\sqrt N\rfloor$</td>
+<td style="text-align:right">39</td>
+<td style="text-align:right">3080</td>
+<td style="text-align:right">228</td>
+<td style="text-align:right">262</td>
+</tr>
+<tr data-line="33">
+<td>$z$</td>
+<td style="text-align:right">31</td>
+<td style="text-align:right">3248</td>
+<td style="text-align:right">244</td>
+<td style="text-align:right">268</td>
+</tr>
+</tbody>
+</table>
+<p data-line="35">The fixed-bank count included <strong>3,737</strong> extra pair occurrences at repeated addresses. The same 962 roots pass under every listed choice. The extra eleven roots $5000,\ldots,5010$ have floor 613 and maximum bills 197, 98, 45 and 35, respectively.</p>
+<p data-line="37">An independent check at later promoted roots uses only an <strong>upper</strong> bound on $F$, from $F\le P+2Y$. These rows can disprove a proposed certificate. A passing comparison with an upper bound cannot prove survival.</p>
+<table data-line="39">
+<thead>
+<tr>
+<th>Root</th>
+<th style="text-align:right">Supply ceiling</th>
+<th style="text-align:right">$# T_5$</th>
+<th style="text-align:right">$# T_{\lfloor\sqrt z\rfloor}$</th>
+<th style="text-align:right">$# T_{\lfloor\sqrt N\rfloor}$</th>
+<th style="text-align:right">$Y$</th>
+</tr>
+</thead>
+<tbody data-line="41">
+<tr>
+<td>30,030</td>
+<td style="text-align:right">3,253</td>
+<td style="text-align:right">1,335</td>
+<td style="text-align:right">423</td>
+<td style="text-align:right">214</td>
+<td style="text-align:right">168</td>
+</tr>
+<tr data-line="42">
+<td>510,510</td>
+<td style="text-align:right">43,967</td>
+<td style="text-align:right">29,456</td>
+<td style="text-align:right">6,469</td>
+<td style="text-align:right">3,183</td>
+<td style="text-align:right">2,498</td>
+</tr>
+</tbody>
+</table>
+<p data-line="44">At 510,510 the fixed-bank test necessarily fails by at least 14,945. This is an obstruction to that estimate only.</p>
+<h2 id="why-every-fixed-version-of-this-pair-cover-expires" data-line="46">Why every fixed version of this pair cover expires</h2>
+<p data-line="48">Let $B&gt;1$ be any multiple of 120 containing every bank prime through $b$. Both coordinates congruent to 1 modulo $B$ always pass. Choose integers $a&gt;0$ and $k\ge0$ with $z\le aB$ and $2^k aB^2\le N$. On the first interval $(aB,2aB]$, choose the $a$ values $d=(a+i)B+1$ for $0\le i&lt;a$. For each $d$ take the first $\lfloor N/(aB^2)\rfloor$ values $u\equiv1\pmod B$ strictly above $N^2/d$. Even at the largest $d$ these fit within the shell. Repeat on $k$ disjoint dyadic intervals. <a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_BilateralMirrorMoments_v408/FixedBankWall.lean">FixedBankWall</a> proves the injection and the bound</p>
+<p data-line="50">$$ kN\le2B^2|T_b(N)|.$$</p>
+<p data-line="52"><a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_BilateralMirrorMoments_v408/BankResidence.lean">BankResidence</a> gives $F\le4N$ from at most two credits per physical address. Consequently a passing test requires $k&lt;4B^2$. <a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_BilateralMirrorMoments_v408/BankExpiry.lean">BankExpiry</a> proves the explicit obstruction</p>
+<p data-line="54">$$
+1\le z,\quad z^3\le U,\quad N\ge 3(2^{4B^2}B^2)^3
+\quad\Longrightarrow\quad F(N)\le2|T_b(N)|.
+$$</p>
+<p data-line="59">This very loose onset uses $a=z$ and $k=4B^2$. It holds for any fixed covered bank, including $b=5,B=120$. It does <strong>not</strong> apply to a prime-only lower endpoint, deduplicated addresses or an arbitrarily growing bank. It says nothing about a first dark wave or a first failure at any of the sampled roots.</p>
+<h2 id="ownership-through-promotion" data-line="61">Ownership through promotion</h2>
+<p data-line="63"><a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_BilateralMirrorMoments_v408/EnvelopeWaves.lean">EnvelopeWaves</a> takes an arbitrary physical clip. When $q$ is the next prime after cutoff $b$, remove exactly the pairs where $q\mid du$, counting a simultaneous hit once. Independently, the $j$th physical $qW$-wave is the disjoint union of the $W$-waves indexed $jq$ through $(j+1)q-1$. Thus <code>clip_drop</code> changes a bank at fixed width and <code>clip_promote</code> changes width at fixed bank. These are distinct operations. This also preserves the old v407 scalar mesh $L(pB,D;j)$ for unit counts. A primorial quotient indexes a set of child waves. It need not be a prime owner of any address.</p>
+<p data-line="65"><a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_BilateralMirrorMoments_v408/clipcheck.py">clipcheck.py</a> recomputes each $u$ interval by residue counts. A lower coordinate on residue 1 allows all 32 unit residues. Residue 49 allows 17. The 16 order-four residues allow 1 and 49. Each of the remaining 14 residues allows only 1. The $210\to2310$ check agrees on all roots. The pair totals at $5,\lfloor\sqrt z\rfloor,z$ were <strong>93,692 → 49,696 → 17,651</strong>. There were 3,255 simultaneous first hits on both coordinates, charged once each.</p>
+<h2 id="what-remains-to-prove" data-line="67">What remains to prove</h2>
+<p data-line="69">For the new route, prove $2|T_{\lfloor\sqrt z\rfloor}(N)|&lt;F(N)$ uniformly, or establish a different sufficient inequality such as the signed budget in <a href="b2796bc7f558.html">MIRRORS.md</a>. Both can fail even when a shell contains a prime. A next test should bound both sides on the <strong>same</strong> intervals as the bank grows. Keep the four possible cofactor-residue counts separate and retain the shared first strike. No finite band floor has been substituted for a theorem on later stages.</p>
+<h2 id="reproduction" data-line="71">Reproduction</h2>
+<p data-line="73">Run from this clean room. The v407, v406 and v404 research inputs and the recorded local kernel caches must be available. The archive excludes caches and the Crystal masters. The scripts write locally and never invoke Lake.</p>
+<pre><code data-line="75" class="language-bash">bash inputs.sh
+bash verify.sh
+bash imports.sh
+bash replay.sh
+bash check.sh
+</code></pre>
+<p data-line="83">The <a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_BilateralMirrorMoments_v408/receipt.json">receipt</a> contains exact fractions and floor parts per million. Rows in <a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_BilateralMirrorMoments_v408/band.json">band.json</a>, <a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_BilateralMirrorMoments_v408/band-common.json">band-common.json</a> and <a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_BilateralMirrorMoments_v408/extra.json">extra.json</a> use the order $N,F_{24},Y_{24},F_{q120},Y_{q120},F_{cyc120},Y_{cyc120}$. The common head 220 is applied to both rasters. The first two tables use the same physical shells.</p>
+<nav><a href="../index.html">All reports</a><a href="../archive/Astra_Kurama9thTail_BilateralMirrorMoments_v408/README.md">Markdown</a><a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_BilateralMirrorMoments_v408/README.md">Original in research</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

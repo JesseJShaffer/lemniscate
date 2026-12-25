@@ -1,0 +1,544 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reflector Loom v406 declarations · Kurama</title><link rel="stylesheet" href="../reader/style.css">
+</head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <a href="../../kurama-reports.html" style="font-size:13px;opacity:.85">← Portal</a> <a href="../../phoenix.html" style="font-size:13px;opacity:.85">Phoenix</a>
+<a href="../README.md">Shelf notes ↗</a></div></header><main><article><small>archive/Astra_Kurama9thTail_ReflectorLoomChildPlacement_v406/SIGNATURES.md</small><nav><a href="../index.html">All reports</a><a href="../archive/Astra_Kurama9thTail_ReflectorLoomChildPlacement_v406/SIGNATURES.md">Markdown</a><a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_ReflectorLoomChildPlacement_v406/SIGNATURES.md">Original in research</a></nav><h1 id="reflector-loom-v406-declarations" data-line="1">Reflector Loom v406 declarations</h1>
+<p data-line="3">Lean 4.36.0-rc1 signatures in source order within each module.</p>
+<pre><code data-line="5" class="language-lean">Kurama406.lockBit : ℕ → ℕ → ℕ → ℕ → ℕ → Bool
+Kurama406.eraseBit : ℕ → ℕ → ℕ → List ℕ → ℕ → Bool
+Kurama406.eraseBank : ℕ → ℕ → ℕ → List ℕ → List ℕ → List ℕ
+Kurama406.railBits : ℕ → ℕ → ℕ → List ℕ → Bool × Bool
+Kurama406.taggedCofactors : ℕ → ℕ → List ℕ → List ℕ → Bool → List ℕ
+Kurama406.lockBit_read : ∀ (a b δ x p : ℕ), Kurama406.lockBit a b δ x p = true ↔ Kurama406.lucasLock a b δ x p
+Kurama406.eraseBank_read : ∀ (a b δ p : ℕ) (C Q : List ℕ),
+  p ∈ Kurama406.eraseBank a b δ C Q ↔ p ∈ Kurama406.deleted a b δ C.toFinset Q.toFinset
+Kurama406.railBits_read : ∀ (N p u : ℕ) (L : List ℕ) (t : Bool) (U : List ℕ),
+  u ∈ Kurama406.taggedCofactors N p L U t ↔
+    u ∈ U ∧ Kurama406.clearRail L.toFinset u ∧ (Kurama406.railTag N L.toFinset (p * u) ↔ t = true)
+Kurama406.hitRows : ℕ → ℕ → ℕ → Finset ℕ
+@Kurama406.hit_balance : ∀ {N W q : ℕ},
+  30 ≤ N →
+    (Finset.filter Nat.Prime (Kurama404.packetRows N W q)).card + (Kurama406.hitRows N W q).card =
+      (Kurama404.packetRows N W q).card
+@Kurama406.two_contact_veto : ∀ {W q i j : ℕ},
+  30 ≤ i →
+    30 ≤ j →
+      i ≠ j →
+        (Kurama406.hitRows i W q).Nonempty →
+          (Kurama406.hitRows j W q).Nonempty →
+            ∀ (k z : ℕ),
+              ¬∀ t ∈ {i, j},
+                  (Kurama404.packetRows t W q).card = Kurama404.obstructionHost k t ∧
+                    (Finset.filter Nat.Prime (Kurama404.packetRows t W q)).card = Kurama404.obstructionYield k z t
+Kurama406.touch : ℕ → ℕ → ℕ
+@Kurama406.touch_sum : ∀ {A : Finset ℕ},
+  (∀ i ∈ A, 30 ≤ i) →
+    ∀ (n : ℕ), ∑ i ∈ A, Kurama404.packetCount n i + ∑ i ∈ A, Kurama406.touch n i = ∑ i ∈ A, Kurama404.packetHosts n i
+@Kurama406.signed_child_bound : ∀ {x y a b u v : ℚ},
+  0 &lt; x →
+    0 ≤ y → x ≤ a + u → b + v ≤ y → Kurama404.clearedLoss ((a + b) / (x + y)) (a / x) ≤ (y * u - x * v) / (x * (x + y))
+@Kurama406.touch_cut : ∀ {X Y : Finset ℕ},
+  Disjoint X Y →
+    ∀ (n : ℕ),
+      (∀ i ∈ X, 30 ≤ i) →
+        (∀ i ∈ Y, 30 ≤ i) →
+          0 &lt; ∑ i ∈ X, Kurama404.packetHosts n i →
+            have H := Kurama404.packetHosts n;
+            have P := Kurama404.packetCount n;
+            have x := ↑(∑ i ∈ X, H i);
+            have y := ↑(∑ i ∈ Y, H i);
+            Kurama404.clearedLoss (Kurama404.creditRate P H (X ∪ Y)) (Kurama404.creditRate P H X) ≤
+              (y * ↑(∑ i ∈ X, Kurama406.touch n i) - x * ↑(∑ i ∈ Y, Kurama406.touch n i)) / (x * (x + y))
+Kurama406.loomCredit : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → Finset ℕ → Finset ℕ → Finset ℕ → ℕ
+@Kurama406.loom_credit_bound : ∀ {A B C L : Finset ℕ} {N D a b : ℕ},
+  30 ≤ N →
+    a.Coprime b →
+      L ⊆ Finset.Icc 2 N →
+        A ⊆ Kurama403.midRows N B →
+          A ⊆ C →
+            D = Kurama403.dialStride N ∨ D = (Kurama403.dialRung N).factorial →
+              ∀ (V δ : ℕ), Kurama406.loomCredit N D V a b δ L C A ≤ (Finset.filter Nat.Prime A).card
+@Kurama406.debit_sandwich : ∀ {L : Finset ℕ} {N V a b : ℕ},
+  30 ≤ N →
+    2 * N &lt; 3 * V →
+      a.Coprime b →
+        L ⊆ Finset.Icc 2 N →
+          ∀ (δ W q : ℕ),
+            have A := Kurama404.packetRows N W q;
+            have B := Kurama404.packetFrame N W q;
+            have G := Kurama406.loomCredit N (Kurama403.dialStride N) V a b δ L B A;
+            (Kurama406.hitRows N W q).card ≤ A.card - max G (Kurama404.frameRadial N W q V)
+Kurama406.crease_pair : ∀ (d u : ℕ),
+  2 * ExactFlickerTheorem.Operations.KiraraQuadraticsOrigamiTowerAndSimplicialFoldCore.origamiCrease 2 ↑d ↑u =
+    (↑u - ↑d) ^ 2
+@Kurama406.crease_large_iff : ∀ {d u : ℕ},
+  1 &lt; d →
+    d ≤ u →
+      ((↑d ^ 2 - ↑d) ^ 2 ≤
+          2 * ExactFlickerTheorem.Operations.KiraraQuadraticsOrigamiTowerAndSimplicialFoldCore.origamiCrease 2 ↑d ↑u ↔
+        d ^ 3 ≤ d * u)
+@Kurama406.crease_odd_lpf : ∀ {x : ℕ},
+  2 ≤ x →
+    ¬Nat.Prime x →
+      Odd (ExactFlickerTheorem.ExactSpecies.NativeOmegaV4_QuarterTurnRotor.bigOmega5UP x) →
+        x.minFac ^ 3 ≤ x ∧
+          (↑x.minFac ^ 2 - ↑x.minFac) ^ 2 ≤
+            2 *
+              ExactFlickerTheorem.Operations.KiraraQuadraticsOrigamiTowerAndSimplicialFoldCore.origamiCrease 2 ↑x.minFac
+                ↑(x / x.minFac)
+@Kurama406.crease_prime_on_triple : ∀ {p a b c : ℕ},
+  Nat.Prime p → Nat.Prime a → Nat.Prime b → Nat.Prime c → p ∣ a * b * c → p = a ∨ p = b ∨ p = c
+@Kurama406.crease_screened_triple : ∀ {N a b c : ℕ},
+  Nat.Prime a →
+    Nat.Prime b →
+      Nat.Prime c →
+        a ≤ b →
+          b ≤ c →
+            N &lt; a ^ 2 →
+              a * b * c &lt; (N + 1) ^ 2 →
+                ExactFlickerTheorem.Goldbach.Research.PairedContinuation.CurvedOwnerCreditAndPincerArchiveImport.IsPoSMax
+                    (a * b * c) c ∧
+                  ExactFlickerTheorem.ExactSpecies.NativeOmegaV4_QuarterTurnRotor.bigOmega5UP (a * b * c) = 3 ∧
+                    a * b * c ≤ c ^ 3 ∧
+                      (a &lt; c →
+                        2 *
+                            ExactFlickerTheorem.Operations.KiraraQuadraticsOrigamiTowerAndSimplicialFoldCore.origamiCrease
+                              2 ↑c ↑(a * b) &lt;
+                          (↑c ^ 2 - ↑c) ^ 2)
+Kurama406.crease_counterexample : ExactFlickerTheorem.Goldbach.Research.PairedContinuation.CurvedOwnerCreditAndPincerArchiveImport.IsPoSMax
+    1001 13 ∧
+  ExactFlickerTheorem.ExactSpecies.NativeOmegaV4_QuarterTurnRotor.bigOmega5UP 1001 = 3 ∧
+    1001 &lt; 13 ^ 3 ∧ 7 ^ 3 &lt; 1001 ∧ 31 ^ 2 &lt; 1001 ∧ 1001 &lt; 32 ^ 2
+@Kurama406.crease_no_early : ∀ {a b c : ℕ},
+  0 &lt; a → a ≤ b → b ≤ c → a * b * c ≤ a ^ 3 → a = b ∧ b = c ∧ a * b * c = a ^ 3
+@Kurama406.crease_waist : ∀ {d u : ℕ},
+  d ≤ u →
+    (4 * ExactFlickerTheorem.Operations.KiraraQuadraticsOrigamiTowerAndSimplicialFoldCore.origamiCrease 2 ↑d ↑u ≤
+        ↑d * ↑u ↔
+      u ≤ 2 * d)
+@Kurama406.crease_tooth : ∀ {N : ℕ} {B : Finset ℕ} {t : ℕ × ℕ},
+  t ∈ Kurama404.topTeeth N B →
+    have i := (ExactFlickerTheorem.Research.CubicRSCTrapezoidGrammar.sides N t).1;
+    have j := (ExactFlickerTheorem.Research.CubicRSCTrapezoidGrammar.sides N t).2;
+    ExactFlickerTheorem.Goldbach.Research.PairedContinuation.CurvedOwnerCreditAndPincerArchiveImport.IsPoSMax
+        (ExactFlickerTheorem.Research.CubicRSCTrapezoidGrammar.area N t) i ∧
+      2 * ExactFlickerTheorem.Operations.KiraraQuadraticsOrigamiTowerAndSimplicialFoldCore.origamiCrease 2 ↑i ↑j &lt;
+        (↑i ^ 2 - ↑i) ^ 2
+@Kurama406.crease_refund : ∀ {N d u p a b : ℕ},
+  30 ≤ N →
+    p ∈ Kurama403.midBank N →
+      a * b ∈ Kurama404.cofactorWindow N p →
+        (∀ i ∈ Finset.Icc 2 N.sqrt, ¬i ∣ a * b) →
+          1 &lt; a →
+            1 &lt; b →
+              d = p ∨ d = a ∨ d = b →
+                d * u = p * (a * b) →
+                  9 * d &lt; 4 * u ∧
+                    25 * (↑d * ↑u) &lt;
+                      72 *
+                        ExactFlickerTheorem.Operations.KiraraQuadraticsOrigamiTowerAndSimplicialFoldCore.origamiCrease 2
+                          ↑d ↑u
+Kurama406.creaseNear : ℕ → ℕ × ℕ → Prop
+Kurama406.creaseNearDec : (N : ℕ) → (t : ℕ × ℕ) → Decidable (Kurama406.creaseNear N t)
+@Kurama406.crease_child : ∀ {N : ℕ} {B : Finset ℕ},
+  16 ≤ N →
+    B ⊆ ExactFlickerTheorem.Research.CubicRSCTrapezoidGrammar.shellSet N →
+      have T := Kurama404.topTeeth N B;
+      (Finset.filter Nat.Prime B).card + 2 * (Finset.filter (Kurama406.creaseNear N) T).card +
+          2 * {t ∈ T | ¬Kurama406.creaseNear N t}.card =
+        ExactFlickerTheorem.Goldbach.Research.LegendreHeadCapAndAdaptiveGeode.TwoThirdsConicHorizonFactorWidthAndTwinPivotBridge.firstMoment
+          N (Kurama404.topFrame N B)
+Kurama406.crease_first_moment : ∀ (P Y : Finset ℕ),
+  Disjoint P Y →
+    ∀ (m : ℕ → ℚ),
+      (∀ x ∈ P, m x = 1) →
+        (∀ x ∈ Y, m x = 2) →
+          ∀ (T : Finset (ℕ × ℕ)),
+            Finset.image (fun t =&gt; t.1 * t.2) T = Y →
+              Set.InjOn (fun t =&gt; t.1 * t.2) ↑T →
+                ∑ x ∈ P ∪ Y, m x * ↑x - ∑ t ∈ T, (↑t.1 ^ 2 + ↑t.2 ^ 2) +
+                    ∑ t ∈ T,
+                      2 *
+                        ExactFlickerTheorem.Operations.KiraraQuadraticsOrigamiTowerAndSimplicialFoldCore.origamiCrease 2
+                          ↑t.1 ↑t.2 =
+                  ∑ x ∈ P, ↑x
+@Kurama406.crease_deficit : ∀ {N : ℕ} {P : Finset ℕ},
+  P ⊆ ExactFlickerTheorem.Research.CubicRSCTrapezoidGrammar.shellSet N →
+    (∀ x ∈ P, Odd x) → ∑ x ∈ P, (N * N + 2 * N - x) ≤ N ^ 2
+@Kurama406.crease_count : ∀ {N : ℕ} {P : Finset ℕ},
+  0 &lt; N →
+    P ⊆ ExactFlickerTheorem.Research.CubicRSCTrapezoidGrammar.shellSet N →
+      (∀ x ∈ P, Odd x) →
+        have U := N * N + 2 * N;
+        ∑ x ∈ P, x ≤ P.card * U ∧ P.card * U &lt; ∑ x ∈ P, x + U
+Kurama406.dangerHosts : ℕ → ℕ → ℕ → Finset ℕ
+@Kurama406.danger_phase_bound : ∀ {N W h t b : ℕ},
+  30 ≤ N →
+    b ≤ N →
+      Kurama404.phaseCredit N (Kurama403.dialStride N) b
+          (Kurama403.midRows N (ExactFlickerTheorem.Research.FirstWave.spanW W t h)) ≤
+        (Finset.filter Nat.Prime (ExactFlickerTheorem.Research.FirstWave.spanW W t h)).card
+@Kurama406.danger_positive : ∀ {W h : ℕ},
+  2 ≤ W →
+    2 ∣ W →
+      0 &lt; h →
+        60 ≤ h * W →
+          (∀ (t : ℕ),
+              1 ≤ t →
+                t ≤ Kurama404.bandEnd W h →
+                  ExactFlickerTheorem.Research.FirstWave.SquareGap W t h →
+                    have N := (t * W).sqrt;
+                    h * W ≤ 2 * N →
+                      2 * N &lt; (h + 2) * W →
+                        0 &lt; Kurama404.phaseCredit N (Kurama403.dialStride N) N.sqrt (Kurama406.dangerHosts W h t)) →
+            0 &lt; Kurama404.bandSlack W h
+@Kurama406.wide_danger : ∀ {N W h t b : ℕ} {A : Finset ℕ},
+  30 ≤ N →
+    b ≤ N →
+      2 * N ≤ Kurama403.dialStride N →
+        A ⊆ Kurama403.midRows N (ExactFlickerTheorem.Research.FirstWave.spanW W t h) →
+          Kurama404.phaseCredit N (Kurama403.dialStride N) b A = (Finset.filter Nat.Prime A).card
+Kurama406.smoothWeight : ℕ → ℚ
+@Kurama406.smooth_pos : ∀ {N : ℕ}, 0 &lt; N → 0 &lt; Kurama406.smoothWeight N
+Kurama406.smoothMean : (ℕ → ℕ) → Finset ℕ → ℚ
+@Kurama406.cut_cleared : ∀ {X Y : Finset ℕ},
+  X.Nonempty →
+    Y.Nonempty →
+      ∀ (f : ℕ → ℕ) (g : ℚ),
+        g * Kurama406.smoothMean f X ≤ Kurama406.smoothMean f Y ↔
+          (g * ∑ i ∈ X, Kurama406.smoothWeight i * ↑(f i)) * ↑Y.card ≤
+            (∑ i ∈ Y, Kurama406.smoothWeight i * ↑(f i)) * ↑X.card
+@Kurama406.smooth_retain : ∀ {N d : ℕ} (f : ℕ → ℕ) (I : ℕ → Finset ℕ) (ε : ℕ → ℚ),
+  I d = {N} →
+    0 &lt; Kurama406.smoothMean f (I 0) →
+      (∀ i &lt; d, ε i &lt; 1) →
+        (∀ i &lt; d, (1 - ε i) * Kurama406.smoothMean f (I i) ≤ Kurama406.smoothMean f (I (i + 1))) →
+          0 &lt; ∏ i ∈ Finset.range d, (1 - ε i) ∧
+            (∏ i ∈ Finset.range d, (1 - ε i)) * Kurama406.smoothMean f (I 0) ≤ Kurama406.smoothWeight N * ↑(f N) ∧
+              0 &lt; f N
+@Kurama406.smooth_raster : ∀ {N d : ℕ},
+  30 ≤ N →
+    ∀ (I : ℕ → Finset ℕ) (ε : ℕ → ℚ),
+      I d = {N} →
+        ∀ (W q : ℕ) (F : ℕ → ℕ),
+          F N =
+              ExactFlickerTheorem.Goldbach.Research.LegendreHeadCapAndAdaptiveGeode.TwoThirdsConicHorizonFactorWidthAndTwinPivotBridge.firstMoment
+                N
+                (Kurama404.topFrame N
+                  (Kurama404.packetFrame N W q ∩ ExactFlickerTheorem.Research.CubicRSCTrapezoidGrammar.shellSet N)) →
+            0 &lt; Kurama406.smoothMean F (I 0) →
+              (∀ i &lt; d, ε i &lt; 1) →
+                (∀ i &lt; d, (1 - ε i) * Kurama406.smoothMean F (I i) ≤ Kurama406.smoothMean F (I (i + 1))) →
+                  Kurama406.smoothWeight N *
+                        ↑(2 *
+                            (Kurama404.topTeeth N
+                                (Kurama404.packetFrame N W q ∩
+                                  ExactFlickerTheorem.Research.CubicRSCTrapezoidGrammar.shellSet N)).card) &lt;
+                      (∏ i ∈ Finset.range d, (1 - ε i)) * Kurama406.smoothMean F (I 0) →
+                    have A := Kurama404.packetRows N W q;
+                    Kurama404.crossEnergy N A &lt; (2 * ↑N + 1) ^ 2 - Kurama404.localEnergy N A
+@Kurama406.slot_one_immunity : ∀ {t W r : ℕ}, 2 ≤ r → r ≤ (t * W + 1).minFac → (t * W + 1).gcd (t * W + r) = 1
+@Kurama406.middle_reset : ∀ {N W q p : ℕ},
+  2 * N &lt; 3 * (q * W) → p ∈ Kurama403.midBank N → 0 ≤ p / W ∧ 4 * (p / W) &lt; 3 * q
+@Kurama406.active_reset : ∀ {n N p : ℕ},
+  N ∈ Kurama404.activeRoots n →
+    p ∈ Kurama403.midBank N →
+      4 * (p / ExactFlickerTheorem.PrimePulseGenerator.RecursivePrimeWaveBankPromotion.genPrimorial n) &lt;
+        3 * ExactFlickerTheorem.PrimePulseGenerator.RecursivePrimeWaveBankPromotion.genPrimeAt (n + 1)
+@Kurama406.diagonal_read : ∀ {m : ℕ} (hm : 1 ≤ m) (c : ℕ),
+  have z := ExactFlickerTheorem.Topologies.CoordinateGridTopology.toGridCoord m hm (m + c);
+  (z.t_wave, z.r_slot) = (1 + c / m, c % m) ∧ (z.r_slot = 0 ↔ m ∣ c)
+@Kurama406.factorial_reverse : ∀ {n t p m : ℕ} (hp : 2 ≤ p) (hl : p &lt; m),
+  m ≤ n →
+    0 &lt; t →
+      have A := t * n.factorial;
+      have hm := ⋯;
+      m - (ExactFlickerTheorem.Topologies.CoordinateGridTopology.toGridCoord m hm (m + (A - p))).r_slot = p ∧
+        m - (ExactFlickerTheorem.Topologies.CoordinateGridTopology.toGridCoord m hm (m + (A + p))).r_slot = m - p
+Kurama406.lucasLock : ℕ → ℕ → ℕ → ℕ → ℕ → Prop
+Kurama406.lucasLockDec : (a b δ x p : ℕ) → Decidable (Kurama406.lucasLock a b δ x p)
+@Kurama406.lucas_exclude : ∀ {a b p δ x : ℕ}, a.Coprime b → Nat.Prime p → 2 &lt; p → Kurama406.lucasLock a b δ x p → ¬p ∣ x
+@Kurama406.lucas_step : ∀ {a b : ℕ}, a.Coprime b → b.Coprime (a + b)
+@Kurama406.untranslated_miss : ∀ {a b δ x u N : ℕ},
+  2 ≤ N → a ≤ b → N * (N + 1) = 2 * a + 3 * b + δ → x ≤ N * N + 2 * N → x + u = 2 * (N * (N + 1)) → 2 * a &lt; u
+Kurama406.deleted : ℕ → ℕ → ℕ → Finset ℕ → Finset ℕ → Finset ℕ
+@Kurama406.deleted_sound : ∀ {a b p δ x : ℕ} {C Q : Finset ℕ},
+  a.Coprime b → Nat.Prime p → x ∈ C → p ∈ Kurama406.deleted a b δ C Q → ¬p ∣ x
+Kurama406.mirrorMarked : ℕ → ℕ → ℕ → Finset ℕ → Finset ℕ
+@Kurama406.mirror_mark_price : ∀ {N D b : ℕ} {A : Finset ℕ},
+  30 ≤ N →
+    A ⊆ ExactFlickerTheorem.Research.CubicRSCTrapezoidGrammar.shellSet N →
+      0 &lt; D →
+        (Finset.filter Nat.Prime A).card ≤
+          Kurama404.phaseCredit N D b A + Kurama406.mirrorRead N (Kurama406.mirrorMarked N D b A)
+@Kurama406.mirror_wide_zero : ∀ {N D b : ℕ} {A : Finset ℕ},
+  30 ≤ N →
+    A ⊆ ExactFlickerTheorem.Research.CubicRSCTrapezoidGrammar.shellSet N →
+      2 * N ≤ D → Kurama406.mirrorRead N (Kurama406.mirrorMarked N D b A) = 0
+Kurama406.mirrorHosts : ℕ → ℕ → Finset ℕ
+Kurama406.mirrorPhase : ℕ → ℕ → ℕ
+Kurama406.mirrorAlias : ℕ → ℕ → ℕ
+Kurama406.mirror_hosts : ∀ (n N : ℕ),
+  Kurama406.mirrorHosts n N ⊆ ExactFlickerTheorem.Research.CubicRSCTrapezoidGrammar.shellSet N
+@Kurama406.mirror_wide_phase : ∀ {n N : ℕ},
+  30 ≤ N → 2 * N ≤ Kurama403.dialStride N → Kurama406.mirrorPhase n N = Kurama404.packetCount n N
+@Kurama406.mirror_phase_supply : ∀ {L j : ℕ} (n : ℕ),
+  30 ≤ L →
+    2 * L ^ 2 ≤ 2 ^ j →
+      2 * L ^ 2 ≤
+        3 * j *
+          (∑ N ∈ Kurama404.stageBand L, Kurama406.mirrorPhase n N +
+                  ∑ N ∈ Kurama404.stageBand L, (Kurama404.edgeReturn n N + Kurama406.mirrorAlias n N) +
+                Kurama406.mirrorDebit L +
+              Kurama406.mirrorRadius L +
+            2)
+@Kurama406.mirror_priced_supply : ∀ {n L j : ℕ},
+  8 ≤ n →
+    L ∈ Kurama404.activeRoots n →
+      Kurama404.stageBand L ⊆ Kurama404.activeRoots n →
+        2 * L ^ 2 ≤ 2 ^ j →
+          2 * L ^ 2 ≤
+            3 * j *
+              (∑ i ∈ Kurama404.stageBand L, Kurama404.jointCredit n i + Kurama404.edgePrice n L +
+                  Kurama406.mirrorRadius L +
+                2)
+@Kurama406.mirror_phase_positive : ∀ {n L j : ℕ},
+  30 ≤ L →
+    2 * L ^ 2 ≤ 2 ^ j →
+      3 * j *
+            (∑ N ∈ Kurama404.stageBand L, (Kurama404.edgeReturn n N + Kurama406.mirrorAlias n N) +
+                  Kurama406.mirrorDebit L +
+                Kurama406.mirrorRadius L +
+              2) &lt;
+          2 * L ^ 2 →
+        ∃ N ∈ Kurama404.stageBand L, 0 &lt; Kurama406.mirrorPhase n N
+Kurama406.mirrorRadius : ℕ → ℕ
+@Kurama406.mirror_dyadic : ∀ {L j : ℕ},
+  30 ≤ L →
+    2 * L ^ 2 ≤ 2 ^ j →
+      2 * L ^ 2 ≤
+        3 * j * ((Finset.filter Nat.Prime (Finset.Ioo (L ^ 2) (2 * L ^ 2))).card + Kurama406.mirrorRadius L + 2)
+Kurama406.mirrorEnd : ℕ → ℕ
+Kurama406.mirrorTail : ℕ → Finset ℕ
+Kurama406.mirrorRead : ℕ → Finset ℕ → ℕ
+Kurama406.mirrorDebit : ℕ → ℕ
+@Kurama406.mirror_read : ∀ {N : ℕ} {B : Finset ℕ},
+  16 ≤ N →
+    B ⊆ ExactFlickerTheorem.Research.CubicRSCTrapezoidGrammar.shellSet N →
+      Kurama406.mirrorRead N B = (Finset.filter Nat.Prime B).card
+@Kurama406.mirror_partition : ∀ {N : ℕ} {B C : Finset ℕ},
+  16 ≤ N →
+    B ⊆ ExactFlickerTheorem.Research.CubicRSCTrapezoidGrammar.shellSet N →
+      C ⊆ B → Kurama406.mirrorRead N C + Kurama406.mirrorRead N (B \ C) = Kurama406.mirrorRead N B
+@Kurama406.mirror_debit_zero : ∀ {L : ℕ}, 408 ≤ L → Kurama406.mirrorDebit L = 0
+@Kurama406.mirror_supply : ∀ {L j : ℕ},
+  30 ≤ L →
+    2 * L ^ 2 ≤ 2 ^ j →
+      2 * L ^ 2 ≤
+        3 * j *
+          (∑ N ∈ Kurama404.stageBand L,
+                  (Finset.filter Nat.Prime (ExactFlickerTheorem.Research.CubicRSCTrapezoidGrammar.shellSet N)).card +
+                Kurama406.mirrorDebit L +
+              Kurama406.mirrorRadius L +
+            2)
+@Kurama406.moment_band_total : ∀ {n : ℕ},
+  8 ≤ n →
+    have T := ExactFlickerTheorem.PrimePulseGenerator.RecursivePrimeWaveBankPromotion.genPrimorial (n + 1);
+    ∑ N ∈ Kurama404.stageBand T, Kurama404.jointCredit n N ≤
+      83 * (Kurama404.stageBand T).card *
+        ExactFlickerTheorem.PrimePulseGenerator.RecursivePrimeWaveBankPromotion.genPrimorial n
+@Kurama406.moment_band_upper : ∀ {n : ℕ},
+  8 ≤ n →
+    have I :=
+      Kurama404.stageBand
+        (ExactFlickerTheorem.PrimePulseGenerator.RecursivePrimeWaveBankPromotion.genPrimorial (n + 1));
+    ∑ N ∈ I, Kurama404.jointCredit n N ^ 2 ≤
+      24568 * I.card * ExactFlickerTheorem.PrimePulseGenerator.RecursivePrimeWaveBankPromotion.genPrimorial n ^ 2
+@Kurama406.moment_centered_pz : ∀ {n : ℕ},
+  8 ≤ n →
+    have I :=
+      Kurama404.stageBand
+        (ExactFlickerTheorem.PrimePulseGenerator.RecursivePrimeWaveBankPromotion.genPrimorial (n + 1));
+    49 * I.card &lt; (102400 * 24568 - 95) * (Kurama404.strongShells n).card
+@Kurama406.moment_arm : ∀ {N k : ℕ},
+  0 &lt; k → (4 ^ k) ^ 2 ≤ N → ∀ {W q : ℕ}, 30 ≤ N → k * (Kurama404.packetRows N W q).card ≤ 2 * N + k * (4 ^ k) ^ 2
+@Kurama406.moment_packet_clip : ∀ {n N : ℕ},
+  8 ≤ n →
+    N ∈
+        Kurama404.stageBand
+          (ExactFlickerTheorem.PrimePulseGenerator.RecursivePrimeWaveBankPromotion.genPrimorial (n + 1)) →
+      ∀ (W q : ℕ),
+        (Kurama404.packetRows N W q).card ≤
+          296 * ExactFlickerTheorem.PrimePulseGenerator.RecursivePrimeWaveBankPromotion.genPrimorial n
+@Kurama406.moment_joint_clip : ∀ {n N : ℕ},
+  8 ≤ n →
+    N ∈
+        Kurama404.stageBand
+          (ExactFlickerTheorem.PrimePulseGenerator.RecursivePrimeWaveBankPromotion.genPrimorial (n + 1)) →
+      Kurama404.jointCredit n N ≤
+        296 * ExactFlickerTheorem.PrimePulseGenerator.RecursivePrimeWaveBankPromotion.genPrimorial n
+@Kurama406.moment_child_upper : ∀ {n : ℕ},
+  8 ≤ n →
+    ∀ {I : Finset ℕ},
+      I ⊆
+          Kurama404.stageBand
+            (ExactFlickerTheorem.PrimePulseGenerator.RecursivePrimeWaveBankPromotion.genPrimorial (n + 1)) →
+        ∑ i ∈ I, Kurama404.jointCredit n i ^ 2 ≤
+          87616 * I.card * ExactFlickerTheorem.PrimePulseGenerator.RecursivePrimeWaveBankPromotion.genPrimorial n ^ 2
+@Kurama406.moment_strong_direct : ∀ {n : ℕ},
+  8 ≤ n →
+    7 *
+        (Kurama404.stageBand
+            (ExactFlickerTheorem.PrimePulseGenerator.RecursivePrimeWaveBankPromotion.genPrimorial (n + 1))).card &lt;
+      94715 * (Kurama404.strongShells n).card
+Kurama406.momentOwners : ℕ → ℕ → Finset ℕ
+Kurama406.momentHits : ℕ → ℕ → ℕ → ℕ
+Kurama406.momentCenters : ℕ → ℕ → Finset ℕ
+@Kurama406.moment_shadow : ∀ {n N x : ℕ},
+  x ∈ Kurama406.momentOwners n N →
+    x ∈ Kurama403.midShadow N (ExactFlickerTheorem.Research.CubicRSCTrapezoidGrammar.shellSet N)
+@Kurama406.moment_hits_clip : ∀ {N : ℕ}, 30 ≤ N → ∀ (n p : ℕ), Kurama406.momentHits n N p ≤ Kurama403.dialStride N
+@Kurama406.moment_hits_all : ∀ {n N : ℕ},
+  8 ≤ n →
+    N ∈
+        Kurama404.stageBand
+          (ExactFlickerTheorem.PrimePulseGenerator.RecursivePrimeWaveBankPromotion.genPrimorial (n + 1)) →
+      ∑
+          p ∈
+            Kurama404.eligibleHeads
+              (ExactFlickerTheorem.PrimePulseGenerator.RecursivePrimeWaveBankPromotion.genPrimorial (n + 1)),
+          Kurama406.momentHits n N p =
+        (Kurama406.momentCenters n N).card
+@Kurama406.moment_owner_pair : ∀ {n N M : ℕ},
+  8 ≤ n →
+    N ∈
+        Kurama404.stageBand
+          (ExactFlickerTheorem.PrimePulseGenerator.RecursivePrimeWaveBankPromotion.genPrimorial (n + 1)) →
+      M ∈
+          Kurama404.stageBand
+            (ExactFlickerTheorem.PrimePulseGenerator.RecursivePrimeWaveBankPromotion.genPrimorial (n + 1)) →
+        have H :=
+          Kurama404.eligibleHeads
+            (ExactFlickerTheorem.PrimePulseGenerator.RecursivePrimeWaveBankPromotion.genPrimorial (n + 1));
+        ∑ p ∈ H, Kurama406.momentHits n N p * Kurama406.momentHits n M p ≤
+          min ((Kurama406.momentCenters n N).card * Kurama403.dialStride M)
+            (min (Kurama403.dialStride N * (Kurama406.momentCenters n M).card)
+              (H.card * (Kurama403.dialStride N * Kurama403.dialStride M)))
+Kurama406.moment_cross_centered : ∀ (I : Finset ℕ) (f : ℕ → ℕ),
+  I.card * ∑ i ∈ I, ∑ j ∈ I.erase i, f i * f j + (∑ i ∈ I, f i) ^ 2 ≤ I.card * (∑ i ∈ I, f i) ^ 2
+@Kurama406.moment_owner_covariance : ∀ {n : ℕ},
+  8 ≤ n →
+    ∀ {I : Finset ℕ},
+      I ⊆
+          Kurama404.stageBand
+            (ExactFlickerTheorem.PrimePulseGenerator.RecursivePrimeWaveBankPromotion.genPrimorial (n + 1)) →
+        have H :=
+          Kurama404.eligibleHeads
+            (ExactFlickerTheorem.PrimePulseGenerator.RecursivePrimeWaveBankPromotion.genPrimorial (n + 1));
+        have A := ∑ i ∈ I, ∑ j ∈ I.erase i, ∑ p ∈ H, Kurama406.momentHits n i p * Kurama406.momentHits n j p;
+        have B := ∑ p ∈ H, (∑ i ∈ I, Kurama406.momentHits n i p) ^ 2;
+        I.card * A + B ≤ I.card * B ∧
+          A ≤
+            ∑ i ∈ I,
+              ∑ j ∈ I.erase i,
+                min ((Kurama406.momentCenters n i).card * Kurama403.dialStride j)
+                  (min (Kurama403.dialStride i * (Kurama406.momentCenters n j).card)
+                    (H.card * (Kurama403.dialStride i * Kurama403.dialStride j)))
+@Kurama406.moment_joint_owner_cap : ∀ {n N : ℕ},
+  8 ≤ n →
+    N ∈
+        Kurama404.stageBand
+          (ExactFlickerTheorem.PrimePulseGenerator.RecursivePrimeWaveBankPromotion.genPrimorial (n + 1)) →
+      Kurama404.jointCredit n N + (Kurama406.momentOwners n N).card ≤
+        296 * ExactFlickerTheorem.PrimePulseGenerator.RecursivePrimeWaveBankPromotion.genPrimorial n
+@Kurama406.moment_all_pairs : ∀ {n N M : ℕ},
+  8 ≤ n →
+    N ∈
+        Kurama404.stageBand
+          (ExactFlickerTheorem.PrimePulseGenerator.RecursivePrimeWaveBankPromotion.genPrimorial (n + 1)) →
+      M ∈
+          Kurama404.stageBand
+            (ExactFlickerTheorem.PrimePulseGenerator.RecursivePrimeWaveBankPromotion.genPrimorial (n + 1)) →
+        (Kurama404.jointCredit n N + (Kurama406.momentOwners n N).card) *
+            (Kurama404.jointCredit n M + (Kurama406.momentOwners n M).card) ≤
+          87616 * ExactFlickerTheorem.PrimePulseGenerator.RecursivePrimeWaveBankPromotion.genPrimorial n ^ 2
+Kurama406.moment_digit_pair : ∀ (i : ℕ), (2 * i) ^ i ≤ (i + 1).factorial ^ 2
+Kurama406.moment_promoted_scale : ∀ (n : ℕ),
+  ExactFlickerTheorem.PrimePulseGenerator.RecursivePrimeWaveBankPromotion.genPrimeAt (n + 1) ≤
+    16 * (Nat.log 2 (ExactFlickerTheorem.PrimePulseGenerator.RecursivePrimeWaveBankPromotion.genPrimorial (n + 1)) + 1)
+@Kurama406.moment_rung : ∀ {n : ℕ},
+  8 ≤ n →
+    have T := ExactFlickerTheorem.PrimePulseGenerator.RecursivePrimeWaveBankPromotion.genPrimorial (n + 1);
+    have k := Nat.log 2 T / 5;
+    5 ≤ k ∧
+      4 * k * (4 ^ k) ^ 2 ≤ T ∧
+        ExactFlickerTheorem.PrimePulseGenerator.RecursivePrimeWaveBankPromotion.genPrimeAt (n + 1) ≤ 96 * k
+Kurama406.clearRail : Finset ℕ → ℕ → Prop
+Kurama406.clearRailDec : (L : Finset ℕ) → (x : ℕ) → Decidable (Kurama406.clearRail L x)
+Kurama406.railTag : ℕ → Finset ℕ → ℕ → Prop
+Kurama406.railTagDec : (N : ℕ) → (L : Finset ℕ) → (x : ℕ) → Decidable (Kurama406.railTag N L x)
+Kurama406.railWindow : ℕ → ℕ → ℕ → Finset ℕ → Finset ℕ → (tag : Prop) → [Decidable tag] → Finset ℕ
+Kurama406.loomCover : ℕ → ℕ → ℕ → ℕ → ℕ → Finset ℕ → Finset ℕ → (tag : Prop) → [Decidable tag] → Finset ℕ
+@Kurama406.loom_covers : ∀ {N V a b δ : ℕ} {A B C L : Finset ℕ},
+  30 ≤ N →
+    a.Coprime b →
+      L ⊆ Finset.Icc 2 N →
+        A ⊆ Kurama403.midRows N B →
+          A ⊆ C →
+            ∀ (tag : Prop) [inst : Decidable tag],
+              (∀ y ∈ A, Kurama406.railTag N L y ↔ tag) →
+                Kurama403.dialOwners N A ⊆ Kurama406.loomCover N V a b δ L C tag
+@Kurama406.loom_floor : ∀ {N D r a b : ℕ} {A B C L : Finset ℕ},
+  30 ≤ N →
+    a.Coprime b →
+      L ⊆ Finset.Icc 2 N →
+        A ⊆ Kurama403.midRows N B →
+          A ⊆ C →
+            D = Kurama403.dialStride N ∨ D = (Kurama403.dialRung N).factorial →
+              (∀ x ∈ A, x % D = r) →
+                ∀ (V δ : ℕ),
+                  (Finset.filter (Kurama406.railTag N L) A).card - (Kurama406.loomCover N V a b δ L C True).card +
+                      ({x ∈ A | ¬Kurama406.railTag N L x}.card - (Kurama406.loomCover N V a b δ L C False).card) ≤
+                    (Finset.filter Nat.Prime A).card
+@Kurama406.loom_exact : ∀ {N D V r : ℕ} {A B C : Finset ℕ},
+  30 ≤ N →
+    A ⊆ Kurama403.midRows N B →
+      A ⊆ C → Kurama404.phaseRows A D r ∩ Kurama404.footprint N D r V C = {x ∈ Kurama404.phaseRows A D r | ¬Nat.Prime x}
+Kurama406.localHit : ℕ → ℕ → ℕ → ℕ
+Kurama406.localLight : ℕ → ℕ → ℕ → ℕ
+Kurama406.edgeCost : (ℕ → ℕ) → Finset ℕ → Finset ℕ → ℕ → ℕ → ℚ
+Kurama406.local_conserve : ∀ (n L : ℕ) {X : Finset ℕ},
+  (∀ i ∈ X, 30 ≤ i) →
+    ∑ i ∈ X, Kurama406.localLight n L i + ∑ i ∈ X, Kurama406.localHit n L i = ∑ i ∈ X, Kurama404.fineHosts n L i
+@Kurama406.local_step : ∀ {n L : ℕ} {X Y : Finset ℕ},
+  Disjoint X Y →
+    (∀ i ∈ X ∪ Y, 30 ≤ i) →
+      0 &lt; ∑ i ∈ X, Kurama404.fineHosts n L i →
+        ∀ {U V : ℕ},
+          ∑ i ∈ X, Kurama406.localHit n L i ≤ U →
+            V ≤ ∑ i ∈ Y, Kurama406.localHit n L i →
+              have f := Kurama404.creditRate (Kurama406.localLight n L) (Kurama404.fineHosts n L);
+              Kurama404.clearedLoss (f (X ∪ Y)) (f X) ≤ Kurama406.edgeCost (Kurama404.fineHosts n L) X Y U V
+@Kurama406.placement_shell : ∀ {n N d : ℕ},
+  8 ≤ n →
+    N ∈ Kurama404.activeRoots n →
+      ∀ (I : ℕ → Finset ℕ),
+        I 0 = Kurama404.stageBand (Kurama404.coveredStart n N) →
+          I d = {N} →
+            (∀ i &lt; d, I (i + 1) ⊆ I i) →
+              ∀ (U V : ℕ → ℕ),
+                (have L := Kurama404.coveredStart n N;
+                  0 &lt; Kurama404.fineHosts n L N ∧
+                    (∀ i &lt; d,
+                        ∑ j ∈ I (i + 1), Kurama406.localHit n L j ≤ U i ∧
+                          V i ≤ ∑ j ∈ I i \ I (i + 1), Kurama406.localHit n L j) ∧
+                      ∑ i ∈ Finset.range d,
+                          Kurama406.edgeCost (Kurama404.fineHosts n L) (I (i + 1)) (I i \ I (i + 1)) (U i) (V i) ≤
+                        1 / 100) →
+                  ∃ x, N ^ 2 &lt; x ∧ x &lt; (N + 1) ^ 2 ∧ Nat.Prime x
+</code></pre>
+<nav><a href="../index.html">All reports</a><a href="../archive/Astra_Kurama9thTail_ReflectorLoomChildPlacement_v406/SIGNATURES.md">Markdown</a><a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_ReflectorLoomChildPlacement_v406/SIGNATURES.md">Original in research</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

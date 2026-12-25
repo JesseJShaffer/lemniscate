@@ -1,0 +1,150 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phoenix · Two Crescent pools over a continuous interval · Kurama</title><link rel="stylesheet" href="../reader/style.css">
+</head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <a href="../../kurama-reports.html" style="font-size:13px;opacity:.85">← Portal</a> <a href="../../phoenix.html" style="font-size:13px;opacity:.85">Phoenix</a>
+<a href="../README.md">Shelf notes ↗</a></div></header><main><article><small>notes/PhoenixRational/README.md</small><nav><a href="../index.html">All reports</a><a href="../notes/PhoenixRational/README.md">Markdown</a></nav><h1 id="phoenix--two-crescent-pools-over-a-continuous-interval" data-line="1">Phoenix · Two Crescent pools over a continuous interval</h1>
+<p data-line="3"><a href="../notes/PhoenixRational/lab/cover.py">Calculation</a> · <a href="../notes/PhoenixRational/lab/rational.py">Rational arithmetic</a> · <a href="../notes/PhoenixRational/lab/receipt.json">Receipt</a> · <a href="../../FlightOfThePhoenix/RationalCover/IntervalFloor.lean">Lean</a> · <a href="601b44cd87ba.html#verification">Verification</a></p>
+<p data-line="5">Jesse proposed covering a moving interval by failure-set exclusion. Kirara supplied the ThreeVen moments. This test keeps the same sixteen prime powers as <a href="44625595896a.html">Crescent Bands</a>. It changes how the archimedean integral is enclosed and how the signed terms are grouped.</p>
+<h2 id="result" data-line="7">Result</h2>
+<p data-line="9">For the normalized eight-box spline with (q=2,m=4,L=1/2) the calculation gives
+[
+W_{\rm arch}(\tau)-W_{\rm prime}(\tau)
+\ \ge\ 112718947/10^{12}, \qquad 9/2\le\tau\le18 .
+]
+One polynomial covers the whole real interval including its endpoints. The lower bound follows by combining the analytic enclosures below, an integer interval calculation and a Lean-checked polynomial inequality. <strong>The analytic enclosures and the construction of the polynomial from them are outside Lean.</strong> The last implication in Lean assumes the corresponding majorization of the polynomial by the physical gap.</p>
+<table data-line="16">
+<thead>
+<tr>
+<th>Residual groups</th>
+<th style="text-align:right">Lower bound over the whole interval</th>
+<th style="text-align:right">Lower estimate at 5, rounded down</th>
+<th style="text-align:right">Sixth moment</th>
+</tr>
+</thead>
+<tbody data-line="18">
+<tr>
+<td>All six about 12</td>
+<td style="text-align:right">0.000058290795</td>
+<td style="text-align:right">0.000306668022</td>
+<td style="text-align:right">0.000008889721614 or less</td>
+</tr>
+<tr data-line="19">
+<td>Slot split about 12 and 18</td>
+<td style="text-align:right">0.000112718947</td>
+<td style="text-align:right">0.000335494007</td>
+<td style="text-align:right">0.000000066730693 or less</td>
+</tr>
+</tbody>
+</table>
+<p data-line="21">The earlier direct value at 5 is about 0.000335992871. Both rows above use signed pooling alone. The unsigned bound at 5 is about −0.24381349. Omitting the sixth-order penalty on the first row would exceed the directly evaluated balance. The previous <a href="../../FlightOfThePhoenix/CompactLantern/HEIGHT.md">all-center certificate</a> already covers this fixed scale using Arb and individual phases. The gain here is a rational construction and control of the six residual rows by two shared frequencies.</p>
+<h2 id="a-set-partition-that-keeps-the-physical-signs" data-line="23">A set partition that keeps the physical signs</h2>
+<p data-line="25">Write (B) for the convolution of eight unit-area boxes of width (1/2), (h=\log 4), and (G_\tau(x)=B(x)\cos(\tau x)). In the normalization of <a href="../../FlightOfThePhoenix/CompactLantern/README.md">Compact Lantern</a> put
+[
+F_\tau(x)=5G_\tau(x)-2G_\tau(x+h)-2G_\tau(x-h),\quad
+P(\tau)=\sum_{n=p^r}\frac{2\log p}{\sqrt n}F_\tau(\log n).
+]
+A positive exponential series with its geometric tail gives (29&lt;4e^2&lt;30). The up tap vanishes since (\log8&gt;2). The down tap is active on all prime powers from 2 through 29. The carrier is exactly
+[
+{2,4,8,16}\ \sqcup\ {3,5,7,9,25,27}\ \sqcup\ {11,13,17,19,23,29}.
+]
+The code checks the EFT prime bank against each cardinal record and an independent finite set subtraction. The first two sets form the retained debit. For owner 2 the signed contribution to (A-P) is
+[
+2\log 2,[G_\tau(0)-\sqrt2G_\tau(\log2)-2G_\tau(h)].
+]
+This follows by collecting the depth coefficients after the two shifts. The seam at 4 contributes a positive constant. The other retained owners keep both of their active taps where present.</p>
+<p data-line="40">For each remaining address put (\lambda_n=\log(n/4)), (\alpha_n=4(\log n)B(\lambda_n)/\sqrt n). Its contribution to the gap is (+\alpha_n\cos(\tau\lambda_n)). On a subset (J) with physical anchor (b), write (c=\log(b/4)) and
+[
+R_j(J,b)=\sum_{n\in J}\alpha_n\log^j(n/b).
+]
+Taylor's theorem gives, simultaneously for all real heights,
+[
+\sum_{n\in J}\alpha_n\cos(\tau\lambda_n)
+\ \ge<br />
+\sum_{j=0}^5\frac{\tau^j R_j}{j!}\cos(\tau c+j\pi/2)
+-\frac{\tau^6 R_6}{720}.
+]
+The odd moments keep their signs. At (b=12) the first two addresses supply 98.39446% of the mass. The addresses 17 and 19 supply 92.19841% of (R_6). This suggested a second pool. All rows lie on the upper wing of wave zero, so the slot is (4/(n-4)). Cut at (1/3), equivalently (n\le16). Use 12 for ({11,13}) and 18 for ({17,19,23,29}). Both are multiples of six. The second frequency is (\log(9/2)=2\log3-\log2). The anchors need not be occupied prime powers.</p>
+<p data-line="53">This split reduces the penalty by a factor between 133.21 and 133.22. It was chosen after examining this carrier. At 12 the one-pool penalty is about 0.03686745, well below (R_0\approx0.16628983). The crossing (t^6R_6/720=R_0) lies between 15.42 and 15.43. Which lower bound is better at a specific height also depends on the signed polynomial.</p>
+<p data-line="55">For arbitrary pools an exact width rule follows. If (|\log(n/b)|\le d_J) on every pool and (|\tau|\le T), then the combined penalty is at most
+[
+\frac{1}{720}\sum_J (T d_J)^6\sum_{n\in J}\alpha_n .
+]
+The bound measures where to split as support grows. It still needs a simultaneous lower bound on the retained and archimedean terms.</p>
+<h2 id="rational-enclosure-of-the-archimedean-term" data-line="61">Rational enclosure of the archimedean term</h2>
+<p data-line="63">The three integrated spectral moments vary with height. Bounding just two trigonometric phases leaves that dependence unpriced. Instead use the physical identity from <a href="../../FlightOfThePhoenix/CompactLantern/lab/compact.py#L45">the existing replay</a>. For (a(t)=\Re\psi(1/4+it/2)-\log\pi), the digamma series gives
+[
+a(t)-a(0)=\int_0^\infty \frac{e^{x/2}}{\sinh x}(1-\cos tx),dx.
+]
+Indeed, expand the kernel as (2\sum_{n\ge0}\exp(-(2n+1/2)x)) and integrate each term. The even spectral weight is nonnegative, so the nonnegative integral can be exchanged before Fourier inversion. The transform of the eight boxes is the eighth power of sinc. Thus, using (2+h&lt;4), we have
+[
+A(\tau)=C F_\tau(0)+\int_0^4 J(x)\frac{F_\tau(0)-F_\tau(x)}x,dx,\qquad
+J(x)=\frac{e^{x/2}}{\sinh(x)/x},\qquad
+C=-\gamma-\pi/2-3\log 2-\log\pi+4\sum_{j\ge0}\frac{e^{-2(4j+1)}}{4j+1}.
+]
+The last sum integrates the infinite tail exactly. The constant at zero uses the quarter-argument digamma identity. There is no Stirling sign assumption or quadrature mesh.</p>
+<h3 id="brackets-for-the-constants" data-line="75">Brackets for the constants</h3>
+<p data-line="77">All interval endpoints are integers divided by (2^{512}) with outward rounding. The denominator is a precision choice. The real constants themselves need not be rational. Integer square root brackets (\sqrt n). After exact power-of-two reduction into ([1,2]), use (\theta=(x-1)/(x+1)) and
+[
+0\le\log x-2\sum_{j&lt;k}\frac{\theta^{2j+1}}{2j+1}
+\le\frac{2\theta^{2k+1}}{(2k+1)(1-\theta^2)}.
+]
+Machin's identity and alternating arctangent remainders bracket (\pi). The positive exponential series bounds (e^2) by a finite sum and the first omitted term divided by one minus a ratio bound. The tail in (C) has ratio below (e^{-8}).</p>
+<p data-line="84">For Euler's constant use (d_n=H_n-\log n-1/(2n)+1/(12n^2)). With (z=1/(2n+1)), expansion of the consecutive difference gives
+[
+d_n-d_{n+1}=\sum_{j\ge2}\left(\frac2{2j+1}-2+\frac{4j}3\right)z^{2j+1}.
+]
+Every term is positive. The sum is bounded by
+((4/3)z^5(2-z^2)/(1-z^2)^2\le4z^5) since (z\le1/3).
+Summing and comparing with the integral of (x^{-5}) gives
+(0&lt;d_n-\gamma\le1/(8n^5)+1/(32n^4)). The implementation takes (n=4096).</p>
+<h3 id="a-single-polynomial-for-the-regularized-kernel" data-line="93">A single polynomial for the regularized kernel</h3>
+<p data-line="95">Put (V(x)=\sinh(x)/x), (E(x)=e^{x/2}). Use the Maclaurin polynomials (V_<em>,E_</em>) of degree at most 75. Bound their tails on ([0,4]) by
+[
+T(u)=\frac{u^{76}}{76!}\frac{77}{77-u},\qquad u=4,2
+]
+respectively. Translate both polynomials to (y=x-2). A truncated division produces a degree-72 dyadic polynomial (P). Its quality is checked separately by multiplying back. With (|f|<em>*=\sum_i|f_i|2^i) in the shifted coordinate, (V\ge1) yields
+[
+|P-J|\le|P V</em><em>-E_</em>|<em>*+T(4)|P|</em>*+T(2)=:\delta&lt;3.5\cdot10^{-20}.
+]
+The bound does not depend on trusting the fit. Since (J\le e^2&lt;8), (|P|\le9).</p>
+<h3 id="exact-integration-of-the-moment-polynomials" data-line="105">Exact integration of the moment polynomials</h3>
+<p data-line="107">Use the truncated-power representation
+[
+B(u)=\frac{2^8}{7!}\sum_{j=0}^{8}(-1)^j\binom8j(u+2-j/2)_+^7.
+]
+The positive part applies to the argument before raising to the seventh power. The shifted knots for all three taps, together with 0 and 4, give 14 spans. Their strict ordering is checked using rational endpoints. The calculation expands the cosine through degree 143, retaining the even terms. For each tap (s=0,h,-h) and each even (k), expand (B(x+s)(x+s)^k) on the span. Integrate against (P(x)/x) using ordinary powers and, for exponent −1, (\log b-\log a). On the first span the constant coefficient cancels <em>before</em> division by (x). Thus no (\log 0) enters the computation.</p>
+<p data-line="113">The spline has (|B|<em>\infty\le2) by convolution and (|B'|</em>\infty\le8) by the difference of two translated seven-box convolutions. For height (|\tau|\le18), write
+[
+e_0=36^{144}/144!,\qquad e_1=18\cdot36^{143}/143!.
+]
+Taylor's theorem bounds the cosine error and its spatial derivative by (e_0,e_1) on every active tap. This derivative estimate is necessary near the removable singularity. With (C_<em>) the midpoint used by the polynomial, the archimedean error is at most
+[
+18|C-C_</em>|+4\cdot9(8+36)\delta+
+5\cdot18 e_0+4\cdot9\cdot9(8e_0+2e_1).
+]
+Here (5) bounds (|C_*|), and 9 is the sum of the absolute stencil weights. The quotient of each difference by (x) is controlled by its derivative on the interval. The retained prime error adds (e_0) times the sum of absolute active coefficients. For each pool the two trigonometric series add at most (e_0\sum_{j=0}^5 18^j|R_j|/j!), since (0&lt;c&lt;2). The sixth-order penalty is already in the polynomial. This approach never evaluates a residual phase in the certificate.</p>
+<h2 id="from-one-polynomial-to-the-whole-real-interval" data-line="124">From one polynomial to the whole real interval</h2>
+<p data-line="126">Combine all coefficients first. Every surviving power is even. Set (v=(\tau/18)^2\in[1/16,1]). The code rounds the lower endpoint of each coefficient down to an integer multiple of (10^{-32}), deducting the common error from the constant term with upward rounding. Every power of (v) is nonnegative, so this gives a lower polynomial (f(v)/10^{32}). Both arrays have 75 entries with zero padding allowed.</p>
+<p data-line="128">The first check converts to Bernstein coefficients and restricts to the desired cell by downward-rounded de Casteljau steps. A second check in <a href="../notes/PhoenixRational/lab/verify.py">verify.py</a> expands
+[
+(16+16z)^{74}\left[f\left(\frac{1+16z}{16+16z}\right)-b,10^{20}\right],
+]
+directly by the binomial formula. All coefficients are positive for (b=58290795) and (112718947) in the respective cases. At (9/2) increasing either integer by one fails for that exported polynomial. These are rounded floors for particular lower polynomials, not estimates of the minimum of the true gap.</p>
+<p data-line="134"><a href="../../FlightOfThePhoenix/RationalCover/IntervalFloor.lean#L103">The Lean check</a> uses a homogeneous Horner recurrence with (X=16v-1,\ Y=16(1-v)). Both variables are nonnegative, (Y+16X=240v,\ 16Y+16X=240). This avoids division at either endpoint. Positive and negative coefficient lanes are exact naturals. Three chunks of 25 inputs per polynomial keep reduction within the default recursion limit. The kernel checks each intermediate state by definitional equality. The <a href="../../FlightOfThePhoenix/RationalCover/IntervalFloor.lean#L371">one-pool floor</a> and <a href="../../FlightOfThePhoenix/RationalCover/IntervalFloor.lean#L649">two-pool floor</a> quantify over an arbitrary linearly ordered field.</p>
+<h2 id="verification" data-line="136">Verification</h2>
+<p data-line="138"><a href="../../FlightOfThePhoenix/RationalCover/CHECK.log">Lean build and checker</a> · <a href="../../FlightOfThePhoenix/RationalCover/AXIOMS.log">Axioms</a> · <a href="../notes/PhoenixRational/CROSSCHECK.log">Independent checks</a> · <a href="../notes/PhoenixRational/REPLAY.log">Replay</a> · <a href="../notes/PhoenixRational/AUDIT.log">NFF audit</a></p>
+<p data-line="140">Run from this directory. The two comparisons to older reports in the independent script are read only after the integer positivity tests. They supply no certificate inputs.</p>
+<pre data-line="142"><code>set -eo pipefail
+python3 -B lab/cover.py | cmp - lab/receipt.json
+python3 -B lab/verify.py
+python3 -B ../../../FlightOfThePhoenix/RationalCover/export.py
+python3 -B ../../../ExactFlickerTheorem/Tracking/Build_Audits/audit_nff_research_lab.py --mode eft --check-scale-guards lab
+sha256sum -c SHA256SUMS
+</code></pre>
+<p data-line="149">The receipt stores rational endpoint pairs with scales indicated by field. The simple moment, share and pointwise decimal fields use (10^{18}), the kernel fields and error costs use (10^{26}), and the dual sixth moment uses (10^{24}). Each cover row stores two numerators with a common denominator (2^k), followed by the selected bound and a lower numerator over (10^{32}). The additional one-pool check on ([0,18]) needed subdivision. Only ([9/2,18]) is in the Lean statement.</p>
+<p data-line="151">The next formal obligation is to derive the lower-polynomial comparison in <a href="../../FlightOfThePhoenix/RationalCover/IntervalFloor.lean#L663">dual_gap_floor</a> from the physical integral and the signed prime sum. The moving-height result is for this fixed compact scale. Growing widths and other test functions require their own bounds.</p>
+<nav><a href="../index.html">All reports</a><a href="../notes/PhoenixRational/README.md">Markdown</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

@@ -1,0 +1,28 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phoenix 9B.15 • Continuing aligned bisection · Kurama</title><link rel="stylesheet" href="../reader/style.css">
+</head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <a href="../../kurama-reports.html" style="font-size:13px;opacity:.85">← Portal</a> <a href="../../phoenix.html" style="font-size:13px;opacity:.85">Phoenix</a>
+<a href="../README.md">Shelf notes ↗</a></div></header><main><article><small>archive/EFT_Step9B15_Aligned_Bisection/README.md</small><nav><a href="../index.html">All reports</a><a href="../archive/EFT_Step9B15_Aligned_Bisection/README.md">Markdown</a><a href="../../ExactFlickerTheorem/research/EFT_Step9B15_Aligned_Bisection/README.md">Original in research</a></nav><h1 id="phoenix-9b15--continuing-aligned-bisection" data-line="1">Phoenix 9B.15 • Continuing aligned bisection</h1>
+<p data-line="2">Companion to 9B.14. Volume 1 Act XXVIII supplies the factorial/primorial coprimality rule. Volume 2 AlignedBisection438 uses a common residue class to control wheel errors. This is a derived complex extrapolation. No monotonicity of complex phases is assumed.</p>
+<h2 id="two-separate-effects" data-line="4">Two separate effects</h2>
+<p data-line="5">At a fixed wheel W the lower-prime exclusions are identical at each cutoff. For X=m! and W=product of primes ≤m, the number of complete copies of the wheel is Γ=X/W. At level j, X/2^j stays aligned exactly when 2^j divides Γ. Both children then contain the same count per allowed residue. The maximum depth r=v₂(Γ)=m−popcount(m)−1 for m≥2. In the example X=40320, W=210, Γ=192. The last aligned endpoint is 630. The next is 315 and requires a partial-wave correction. Equal counts do not force equal complex masses.</p>
+<p data-line="7">Let C be the density-centered unit sum from 9B.14. A_r(X) uses the prefix endpoints X, X/2, ..., X/2^r. At each halving the right child is recovered by subtraction. This extrapolation uses nested prefixes, without claiming that every child separately has a fixed sign.
+A₀(X)=C(W,X;s),   u_j=2^(-(s+2j−1)),
+A_j(X)=[A_(j−1)(X)−u_j A_(j−1)(X/2)]/(1−u_j).
+It preserves a constant and annihilates the error proportional to X^(-(s+2j−1)). All operators commute since each is a polynomial in halving. This removes endpoint terms while retaining the oscillatory phase. The new-prime operation deletes precisely the struck q-multiples at every aligned depth. The correction at qX is (1−q^(-s))A_r(X) plus the same extrapolation on the fresh centered arms. At a composite factorial step the multiplier is 1. Use only depths shared by parent and child in this identity. An additional child depth needs its own data.</p>
+<h2 id="absolute-remainder" data-line="12">Absolute remainder</h2>
+<p data-line="13">Write h=2r+2 and D=h−1. The Euler–Maclaurin formula at each divisor cutoff X/d, through the h-th Bernoulli term, cancels the half endpoint by inclusion-exclusion. The r transformations remove the earlier odd inverse powers. Bound the last endpoint and the integral using sup |B_h(x)|≤|B_h| for even h on [0,1], from the absolutely convergent periodic Fourier expansion. With rising factorial (s)<em>D, take
+K=|B_h| |(s)<em>D|/h! · (1+|s+D|/(σ+D)).
+Then
+|A_r−Eζ| ≤ K X^(−σ−D) product</em>{p|W}(1+p^D) product</em>{j=1..r} (1+4^(r+1−j))/|1−u_j|.
+Indeed each application on the remainder multiplies its bound by (1+|u_j|2^(σ+D))/|1−u_j|. The criterion is |A_r| greater than this bound. Smallness of the bound alone cannot pass the criterion. At r=0 the bound here includes the first endpoint, unlike the separately corrected statistic in 9B.14.</p>
+<h2 id="convergence-on-growing-heights" data-line="19">Convergence on growing heights</h2>
+<p data-line="20">For X=m!, r=v₂(Γ) tending to infinity, 1/2≤σ≤0.6 and |t|≤Γ^(1/3), the normalized error |A_r/E−ζ| is at most 2^(−r²/3+O(r)), hence summable over m. This is an absolute approximation statement and does not assert relative precision near zeros.
+Proof. Γ≥2^r and m≤2r+3 by counting even factors. For sufficiently large r, h+1≤Γ^(1/3). Hence K≤(4 Γ^(1/3))^h using |B_h|/h!≤1. Bound the divisor product by 2W^D for r≥1 and |E|^(-1)≤4^m. Each denominator is at least 1/2, so the extrapolation product is at most 4^r 2^(r(r+1)). Dropping X^(-σ) leaves Γ^(−D+h/3) times 2^(r²+O(r)), giving the stated exponent. Thus a whole fLog block T&lt;(k+1)! is covered for approximation once Γ≥((k+1)!)³ and r is sufficiently large. The factorial lower bound in 9B.14 gives this for m=6(k+1). The cost of direct enumeration still grows factorially.</p>
+<h2 id="test-limits" data-line="23">Test limits</h2>
+<p data-line="24">Run python3 aligned.py 32 and python3 aligned.py 48, then python3 check.py. mpmath 1.3.0, assertions enabled. t=14.1347251417346938 exactly as a decimal input, not a certified zero. CSV rows give the two interval quantities compared. Both precisions use the same interval library. These are isolated point checks, not a continuous zero exclusion window. The Lean draft covers algebra only and is uncompiled. No kernel or site edits.</p>
+<nav><a href="../index.html">All reports</a><a href="../archive/EFT_Step9B15_Aligned_Bisection/README.md">Markdown</a><a href="../../ExactFlickerTheorem/research/EFT_Step9B15_Aligned_Bisection/README.md">Original in research</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

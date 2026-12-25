@@ -1,0 +1,84 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kurama v422 — From divisibility to oriented conic rays · Kurama</title><link rel="stylesheet" href="../reader/style.css">
+</head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <a href="../../kurama-reports.html" style="font-size:13px;opacity:.85">← Portal</a> <a href="../../phoenix.html" style="font-size:13px;opacity:.85">Phoenix</a>
+<a href="../README.md">Shelf notes ↗</a></div></header><main><article><small>archive/Astra_Kurama9thTail_UnskippedGeodeZero3H4AndEvenMomentFloor_v422/RAYS.md</small><nav><a href="../index.html">All reports</a><a href="../archive/Astra_Kurama9thTail_UnskippedGeodeZero3H4AndEvenMomentFloor_v422/RAYS.md">Markdown</a><a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_UnskippedGeodeZero3H4AndEvenMomentFloor_v422/RAYS.md">Original in research</a></nav><h1 id="kurama-v422--from-divisibility-to-oriented-conic-rays" data-line="1">Kurama v422 — From divisibility to oriented conic rays</h1>
+<p data-line="3">The geometric bound in <code>ray_signed_bound</code> combines all four falling-factorial terms <strong>before</strong> charging the annular endpoint. Every host with two, four or eight cells costs zero even in the endpoint estimate. The bound is unconditional. The resulting lower bound cannot clear the reserve on every shell. See the <a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_UnskippedGeodeZero3H4AndEvenMomentFloor_v422/PairWitness422.lean">formal Q3 counterexample</a>.</p>
+<h2 id="physical-sites-and-signs" data-line="5">Physical sites and signs</h2>
+<p data-line="7">Take a finite set of distinct prime keys (S), (d=\prod_{p\in S}p), and the physical unit-rail addresses (N^2&lt;x\le N^2+2N). Write (r_x=|\mathrm{fullCells}(N,x)|). The rail fixes the parent form.</p>
+<table data-line="9">
+<thead>
+<tr>
+<th>(x\bmod12)</th>
+<th>(D)</th>
+<th>(a^2-Db^2)</th>
+</tr>
+</thead>
+<tbody data-line="11">
+<tr>
+<td>1 or 5</td>
+<td>−1</td>
+<td>(x)</td>
+</tr>
+<tr data-line="12">
+<td>7</td>
+<td>−3</td>
+<td>(x)</td>
+</tr>
+<tr data-line="13">
+<td>11</td>
+<td>3</td>
+<td>(-x)</td>
+</tr>
+</tbody>
+</table>
+<p data-line="15">For each key take the least root of (t^2\equiv D\pmod p) in ([0,p)), if one exists. A missing root excludes the chart. On each full cell, (\gcd(x,2ab)=1). Hence (p\mid x) selects exactly one of the lines (p\mid a+t_pb) and (p\mid a-t_pb). Both at once would give (p\mid2a). This proves the disjoint partition in <code>ray_split</code>, <code>ray_distinct</code> and <code>ray_box_iff</code>.</p>
+<p data-line="17">A mask (E\subseteq S) lists the plus signs. There are (2^{|S|}) possible masks, some empty. For ordered tuples of (m+1) distinct cells, assign the mask only to the first cell. The other (m) may carry different signs. Forcing all their masks to agree would erase tuples. Theorems <code>ray_moment</code> and <code>ray_plane</code> give</p>
+<p data-line="19">[
+\sum_{x\in\mathrm{railRows}(N),\ d\mid x}(r_x)<em>{m+1}
+=\sum</em>{E\subseteq S}\sum_D\sum_{b=0}^N\sum_{a\in\mathrm{rayRow}(N,S,E,D,b)}(r_x-1)_m,
+\qquad x=|a^2-Db^2|.
+]</p>
+<p data-line="25">Here ((r)_m) is the falling factorial. The physical coordinate and full-cell tests remain active on each row.</p>
+<h2 id="exact-endpoint-and-signed-lower-bound" data-line="27">Exact endpoint and signed lower bound</h2>
+<p data-line="29">For a fixed ((D,b)), write (U=N^2+2N) and (s(t)=\lfloor\sqrt{\max(t,0)}\rfloor). The radial strip ((L,H]) has endpoints</p>
+<table data-line="31">
+<thead>
+<tr>
+<th>Parent</th>
+<th>(L)</th>
+<th>(H)</th>
+</tr>
+</thead>
+<tbody data-line="33">
+<tr>
+<td>(D=-1,-3)</td>
+<td>(s(Db^2+N^2))</td>
+<td>(s(Db^2+U))</td>
+</tr>
+<tr data-line="34">
+<td>(D=3)</td>
+<td>(s(Db^2-U-1))</td>
+<td>(s(Db^2-N^2-1))</td>
+</tr>
+</tbody>
+</table>
+<p data-line="36">The two minus ones preserve the reversed strict endpoint. Set (B=H-((H-L)\bmod d)) with natural subtraction. Two distinct cells in the same oriented row differ horizontally by at least (d), since every key divides their difference. Thus ((B,H]) contains at most one such cell. Theorems <code>ray_bulk_add</code> and <code>ray_interval</code> give the exact core plus boundary and a separate nonnegative endpoint cap for every order. For (S=\varnothing), (d=1) and the boundary is empty.</p>
+<p data-line="38">For the signed Q₃ polynomial on the pair clock, <code>ray_score</code> factors the <strong>per-cell</strong> sum as
+[
+u_s(r)=s\big[21-21(r-1)+8(r-1)_2-(r-1)_3\big]
+=s(2-r)(4-r)(8-r),\qquad r&gt;0 .
+]
+Use (s=+1,-1,+1) for key orders (0,1,2). On each split chart let (R) be the maximum of (0) and (-u_s(r_x)) over the entire final strip (B&lt;a\le H) with (r_x&gt;0), before checking divisibility on the endpoint. Unsplit charts have (R=0). Then</p>
+<p data-line="45">[
+s\sum_{d\mid x,\ x\in\mathrm{railRows}(N)}\mathrm{fullPoly}(3,r_x)
+\ \ge\ \sum_{E,D,b}\left(\sum_{a\in\mathrm{rayRow},\ a\le B}u_s(r_x)-R\right)
+=\mathrm{rayFloor}(N,S,s).
+]</p>
+<p data-line="51">This follows from <code>pair_clip_rays</code> and <code>ray_signed_bound</code>. The maximum can overcharge a candidate across several masks. The complete-period core still counts the actual primitive cells and their same-host multiplicities. Even a zero boundary error cannot make this specific Q3 bound uniform. The first-order parity fold uses the same rays without the high-order debit. No area estimate or independent sign assumption enters these identities.</p>
+<p data-line="53">The Ouroboros (“Because I keep going”), Kirara (Kirara Quadratics and Conics), Kurama (Ninth Tail), and the Tanuki Librarian.</p>
+<nav><a href="../index.html">All reports</a><a href="../archive/Astra_Kurama9thTail_UnskippedGeodeZero3H4AndEvenMomentFloor_v422/RAYS.md">Markdown</a><a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_UnskippedGeodeZero3H4AndEvenMomentFloor_v422/RAYS.md">Original in research</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

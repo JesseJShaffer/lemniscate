@@ -1,0 +1,153 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verification · Kurama396 · Kurama</title><link rel="stylesheet" href="../reader/style.css">
+</head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <a href="../../kurama-reports.html" style="font-size:13px;opacity:.85">← Portal</a> <a href="../../phoenix.html" style="font-size:13px;opacity:.85">Phoenix</a>
+<a href="../README.md">Shelf notes ↗</a></div></header><main><article><small>archive/Astra_Kurama9thTail_PostV396/VERIFICATION.md</small><nav><a href="../index.html">All reports</a><a href="../archive/Astra_Kurama9thTail_PostV396/VERIFICATION.md">Markdown</a><a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_PostV396/VERIFICATION.md">Original in research</a></nav><h1 id="verification--kurama396" data-line="1">Verification · Kurama396</h1>
+<p data-line="3">Local isolated cache replay for Outcome B. The proof of the input to Kurama396.relay remains open.</p>
+<table data-line="5">
+<thead>
+<tr>
+<th>Source</th>
+<th style="text-align:right">Lines</th>
+<th style="text-align:right">Theorems</th>
+<th style="text-align:right">Definitions</th>
+</tr>
+</thead>
+<tbody data-line="7">
+<tr>
+<td>AxisRefinement.lean</td>
+<td style="text-align:right">53</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr data-line="8">
+<td>BoardRelay.lean</td>
+<td style="text-align:right">91</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">3</td>
+</tr>
+<tr data-line="9">
+<td>ContactMoments.lean</td>
+<td style="text-align:right">107</td>
+<td style="text-align:right">7</td>
+<td style="text-align:right">7</td>
+</tr>
+<tr data-line="10">
+<td>EarlyRead.lean</td>
+<td style="text-align:right">72</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">2</td>
+</tr>
+<tr data-line="11">
+<td>EarlySquare.lean</td>
+<td style="text-align:right">78</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">2</td>
+</tr>
+<tr data-line="12">
+<td>OptimalPrice.lean</td>
+<td style="text-align:right">56</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">3</td>
+</tr>
+<tr data-line="13">
+<td>PowerSaving.lean</td>
+<td style="text-align:right">76</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr data-line="14">
+<td>Total</td>
+<td style="text-align:right">533</td>
+<td style="text-align:right">25</td>
+<td style="text-align:right">17</td>
+</tr>
+</tbody>
+</table>
+<h2 id="isolated-compilation-and-replay" data-line="16">Isolated compilation and replay</h2>
+<pre><code data-line="18" class="language-text">Lean (version 4.36.0-rc1, x86_64-unknown-linux-gnu, commit c9afcddf514a6772bd4d649f7cfc04eff0b9f15e, Release)
+Compiling ContactMoments
+replaying ContactMoments
+Compiling OptimalPrice
+replaying OptimalPrice
+Compiling EarlySquare
+replaying EarlySquare
+Compiling EarlyRead
+replaying EarlyRead
+Compiling BoardRelay
+replaying BoardRelay
+Compiling PowerSaving
+replaying PowerSaving
+Compiling AxisRefinement
+replaying AxisRefinement
+7 modules 42 declarations
+Axioms pass for 42 declarations
+stress.json exact arithmetic receipt
+crest.json exact arithmetic receipt
+rotor.json exact arithmetic receipt
+axis.json exact arithmetic receipt
+NFF-LAW-2c Audit [PASS] | mode=eft | target=NewMagik/ExactFlickerTheorem/research/Astra_Kurama9thTail_PostV396 | py=4 | receipts=4 | csv=0 | violations=0
+eft_theorem_crystal_ro.sqlite: OK
+research_runs_crystal_ro.sqlite: OK
+fiberspace_5iber_crystal_ro.sqlite: OK
+es_zeros_crystal_ro.sqlite: OK
+python_tools_crystal_ro.sqlite: OK
+mission_roadmap_crystal_ro.sqlite: OK
+crystal_v2_overlay_ro.sqlite: OK
+</code></pre>
+<h2 id="independent-second-run-of-the-four-scripts" data-line="50">Independent second run of the four scripts</h2>
+<p data-line="52">The regenerated files matched their original SHA-256 values. Each receipt carries integer counts or exact numerator and denominator pairs. Source scan found no Python floating-point literals.</p>
+<pre><code data-line="54" class="language-text">axis.json: OK
+crest.json: OK
+rotor.json: OK
+stress.json: OK
+</code></pre>
+<h2 id="axiom-audit" data-line="61">Axiom audit</h2>
+<pre><code data-line="63" class="language-text">'Kurama396.axis_first_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kurama396.axis_price_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kurama396.earlyBoard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kurama396.pool' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kurama396.shell_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kurama396.board_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kurama396.board_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kurama396.window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kurama396.relay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kurama396.contacts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kurama396.rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kurama396.mass' depends on axioms: [propext, Quot.sound]
+'Kurama396.first' depends on axioms: [propext, Quot.sound]
+'Kurama396.second' depends on axioms: [propext, Quot.sound]
+'Kurama396.price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kurama396.contact_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kurama396.rank_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kurama396.late_le_contacts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kurama396.late_contact_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kurama396.root' does not depend on any axioms
+'Kurama396.first_le_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kurama396.root_bracket' depends on axioms: [propext]
+'Kurama396.root_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kurama396.pulseRead' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kurama396.front' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kurama396.no_late_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kurama396.pulse_read_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kurama396.k' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kurama396.corrected_rank_le_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kurama396.supply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kurama396.square_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kurama396.square_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kurama396.admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kurama396.two_node_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kurama396.integer_quadratic_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kurama396.pick' does not depend on any axioms
+'Kurama396.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kurama396.bound_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kurama396.bound_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kurama396.moment_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kurama396.eighth_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kurama396.seventh_discount' depends on axioms: [propext, Classical.choice, Quot.sound]
+</code></pre>
+<nav><a href="../index.html">All reports</a><a href="../archive/Astra_Kurama9thTail_PostV396/VERIFICATION.md">Markdown</a><a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_PostV396/VERIFICATION.md">Original in research</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

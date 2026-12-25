@@ -1,0 +1,310 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kurama v411 · The sixth-root screen · Kurama</title><link rel="stylesheet" href="../reader/style.css">
+</head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <a href="../../kurama-reports.html" style="font-size:13px;opacity:.85">← Portal</a> <a href="../../phoenix.html" style="font-size:13px;opacity:.85">Phoenix</a>
+<a href="../README.md">Shelf notes ↗</a></div></header><main><article><small>archive/Astra_Kurama9thTail_SixthRootPureP3AndWedgeCaps_v411/README.md</small><nav><a href="../index.html">All reports</a><a href="../archive/Astra_Kurama9thTail_SixthRootPureP3AndWedgeCaps_v411/README.md">Markdown</a><a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_SixthRootPureP3AndWedgeCaps_v411/README.md">Original in research</a></nav><h1 id="kurama-v411--the-sixth-root-screen" data-line="1">Kurama v411 · The sixth-root screen</h1>
+<p data-line="3"><strong>Result.</strong> The two sorted prime-pair sums, the shared addresses and the terminal count recover the exact shadow in Lean. The charge also equals the clipped midpoint key count. The smallest surviving address in every growing shell remains an open problem.</p>
+<p data-line="5">The work here builds on Kurama v407–v410. The Ouroboros, Kirara and the Tanuki Librarian supplied the geometric questions. This directory contains research only.</p>
+<h2 id="what-is-counted" data-line="7">What is counted</h2>
+<p data-line="9">Use the integer shell (N^2 &lt; x \le U=N^2+2N), an integer head (U&lt;(z+1)^3) and (b=\lfloor\sqrt z\rfloor\ge5). The replay uses the least such (z=\lfloor\sqrt[3]U\rfloor). A chosen rail read (R) retains a pair ((d,u)) with (z&lt;d\le N&lt;u), (du=x), and both arms clear of primes through (b). For the shadow, first require the address to have exactly one eligible split <strong>on the full head-5 carrier across all rails</strong>. Only then select the rail. Each retained pair owns one physical address.</p>
+<p data-line="11">The screen is a sixth root of the address. The inequality ((b+1)^2&gt;z) turns each bounded nontrivial factor in the front and back limits into a prime. The classification is uniform in the head under the hypotheses above.</p>
+<table data-line="13">
+<thead>
+<tr>
+<th>Ordered arm types</th>
+<th>Exact class</th>
+</tr>
+</thead>
+<tbody data-line="15">
+<tr>
+<td>Both prime</td>
+<td>Two distinct primes. This set is precisely the terminal envelope at head (z).</td>
+</tr>
+<tr data-line="16">
+<td>Only (d) prime, (d\nmid u)</td>
+<td>(u=q_1q_2&gt;N) with (b&lt;q_1\le q_2\le z&lt;d).</td>
+</tr>
+<tr data-line="17">
+<td>Only (d) prime, (d\mid u)</td>
+<td>(u=ad), (b&lt;a\le z) prime. The shell pins at most one (d) for each (a).</td>
+</tr>
+<tr data-line="18">
+<td>Only (u) prime</td>
+<td>(d=q_1q_2\le N) with (b&lt;q_1\le q_2\le z&lt;u).</td>
+</tr>
+<tr data-line="19">
+<td>Both composite</td>
+<td>A shared prime cube divides (x). The depth is four when (d\nmid u) and five when (d\mid u).</td>
+</tr>
+</tbody>
+</table>
+<p data-line="21">For a one-prime row the multiplicity is three. The diagonal and shared-arm cases have two distinct sources. Only the three-distinct case satisfies <code>IsPurePk 3</code>. At depth five, swapping which two factors go on the short arm preserves admissibility since any triple exceeds (N). Uniqueness forces (d=p^2,\ u=p^3). The physical witness (N=2536, x=23^5=6,436,343) has arms 529 and 12,167. The whole gcd is 529, so testing the cube of the gcd would wrongly reject it. The canonical owner is the least prime of the long arm.</p>
+<h2 id="exact-cost-and-the-looser-bound" data-line="23">Exact cost and the looser bound</h2>
+<p data-line="25">Let (J) consist of the ordered-by-size pairs (b&lt;q_1\le q_2\le z) of primes, including equal primes. For each pair put (v=q_1q_2). A head-(b) bank constructs the prime list through (z) exactly. It needs no primality labels on the free arm.</p>
+<ul data-line="27">
+<li>For (v&gt;N), try only the first odd (d) with (dv&gt;N^2). Demand (z&lt;d\le N), (dv\le U) and the specified predicate on ((d,v)). This is the lower mask.</li>
+<li>For (z&lt;v\le N), use the actual row of odd (u) with (N^2&lt;vu\le U). The row has at most (\lfloor N/v\rfloor+1) entries. With (z\ge48) each child of width at most 96 contains at most one. The row sums are additive at every cut.</li>
+<li>Let (Y=|\texttt{refinedTail}|). For the prefix bound, the predicate checks the rail and the head-(b) screen. Pay the entire small prime list and every possible cube column separately. In the receipt this gives (B_0=Y+L_0+U_0+#{b&lt;p\le z}+|\texttt{cubeColumns}|). The prime count in this expression ranges over primes only.</li>
+<li>For the sharp cost, also require full-carrier uniqueness and coprimality of the arms. Let (C) be the number of noncoprime shadow pairs, including both types of exception exactly once. The endpoint filters are <code>pairTest</code>. The two reverse injections recover the sorted factors and, on the upper row, the midpoint.</li>
+</ul>
+<p data-line="32">[
+\boxed{Y+L_2+U_2+C=\texttt{sixthBill}=|\texttt{shadowPairs}|=|\texttt{sixthKeys}|.}
+]</p>
+<p data-line="36">The first equality defines the bill. The second follows from <a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_SixthRootPureP3AndWedgeCaps_v411/WedgeEquality.lean">WedgeEquality.lean</a> for any rail read. The key equality needs a valid arm stride. <a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_SixthRootPureP3AndWedgeCaps_v411/ZeroPacket.lean">ZeroPacket.lean</a> supplies the two instances at widths 48 and 96. The sharp read uses the original shadow test. Its equality gives a new way of counting the same objects, with no automatic gain in the analytic inequality. The prefix bound removes that test from both one-prime sums and pays more for the exceptions.</p>
+<h2 id="paired-replay" data-line="38">Paired replay</h2>
+<p data-line="40">The band comprises the 962 integer roots 2,310 through 3,271. Each large center also has its own left and right neighbors. The 971 roots scan 33,405,151 odd slots. At a promotion the left neighbor still uses its earlier ruler. For example the three roots around 19# use widths 30,030, 510,510 and 510,510 before bisection. Square-relative tags and the aligned wave bisection are checked separately.</p>
+<p data-line="42">The first two counts in each wedge column are prefix and sharp. The last number is the post-label count for that arm alone. The lower total includes shared squares. Band entries are sums, with no pooling across addresses in the tests.</p>
+<table data-line="44">
+<thead>
+<tr>
+<th>Read</th>
+<th style="text-align:right">Root</th>
+<th style="text-align:right">Lower L0 / L2 / actual</th>
+<th style="text-align:right">Upper U0 / U2 / actual</th>
+<th style="text-align:right">C</th>
+<th style="text-align:right">Both composite</th>
+<th style="text-align:right">Y</th>
+<th style="text-align:right">Exact bill</th>
+</tr>
+</thead>
+<tbody data-line="46">
+<tr>
+<td>24</td>
+<td style="text-align:right">band</td>
+<td style="text-align:right">20349 / 14147 / 14305</td>
+<td style="text-align:right">33145 / 18802 / 18802</td>
+<td style="text-align:right">253</td>
+<td style="text-align:right">95</td>
+<td style="text-align:right">49386</td>
+<td style="text-align:right">82588</td>
+</tr>
+<tr data-line="47">
+<td>24</td>
+<td style="text-align:right">30030</td>
+<td style="text-align:right">186 / 123 / 123</td>
+<td style="text-align:right">258 / 138 / 138</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">452</td>
+<td style="text-align:right">713</td>
+</tr>
+<tr data-line="48">
+<td>24</td>
+<td style="text-align:right">510510</td>
+<td style="text-align:right">2718 / 1805 / 1807</td>
+<td style="text-align:right">4128 / 2229 / 2229</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">6151</td>
+<td style="text-align:right">10187</td>
+</tr>
+<tr data-line="49">
+<td>24</td>
+<td style="text-align:right">9699690</td>
+<td style="text-align:right">42899 / 28667 / 28667</td>
+<td style="text-align:right">66869 / 35912 / 35912</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">97426</td>
+<td style="text-align:right">162005</td>
+</tr>
+<tr data-line="50">
+<td>Cyclic 120</td>
+<td style="text-align:right">band</td>
+<td style="text-align:right">8794 / 5766 / 5820</td>
+<td style="text-align:right">16685 / 9284 / 9284</td>
+<td style="text-align:right">118</td>
+<td style="text-align:right">64</td>
+<td style="text-align:right">17651</td>
+<td style="text-align:right">32819</td>
+</tr>
+<tr data-line="51">
+<td>Cyclic 120</td>
+<td style="text-align:right">30030</td>
+<td style="text-align:right">74 / 47 / 47</td>
+<td style="text-align:right">105 / 60 / 60</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">168</td>
+<td style="text-align:right">275</td>
+</tr>
+<tr data-line="52">
+<td>Cyclic 120</td>
+<td style="text-align:right">510510</td>
+<td style="text-align:right">1079 / 700 / 701</td>
+<td style="text-align:right">1753 / 953 / 953</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">2498</td>
+<td style="text-align:right">4152</td>
+</tr>
+<tr data-line="53">
+<td>Cyclic 120</td>
+<td style="text-align:right">9699690</td>
+<td style="text-align:right">16897 / 11324 / 11324</td>
+<td style="text-align:right">26719 / 14406 / 14406</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">38343</td>
+<td style="text-align:right">64073</td>
+</tr>
+</tbody>
+</table>
+<p data-line="55">At 19# the exact head is <strong>45,481</strong> and (b=213). The 4,668 primes in the open-closed band generate 10,535,185 long pairs and 362,261 short pairs. The raw upper bound sums to 1,577,016 odd opportunities before the screen and rail filters. The mod-24 one-prime rows split into 63,817 pure P-3 and 762 repeated triples. Cyclic-120 gives 25,139 and 591. No fourth or fifth depths occur at these three centers. The neighbor 510,509 has a mod-24 fourth-depth exception.</p>
+<p data-line="57">Both supplies are computed before the label audit. The mod-24 read reuses the v410 six-chart integer raster. The cyclic read removes the mass of a live address if either ordering of a mod-24 rectangle violates the cyclic test. On the live carrier both nontrivial factors exceed (z), and the open shell orders them strictly across (N). Thus the check can use the existing rectangle list. This is the protected <code>physicalRead</code> of <a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_SixthRootPureP3AndWedgeCaps_v411/WedgeGate.lean">WedgeGate.lean</a>. The separate <code>cycleRead</code> polynomial receiver remains available. This run does not claim an all-input polynomial equivalence. The geometric read agrees with all 962 archived cyclic supplies. Only after counting do the controls check (F=P+2Y) and the arm labels.</p>
+<h3 id="gaussian-pressure-and-normalization" data-line="59">Gaussian pressure and normalization</h3>
+<p data-line="61">All 971 single-shell tests and all 963 centered triples pass per rail at both the prefix and sharp costs with the translated floor. There are 960 consecutive triples wholly in the band, plus three isolated promotion triples. The following are <strong>strict upper bounds</strong> on the translated pressure, in units of (10^{-10}), computed by integer division plus one. Each band entry takes the maximum over its 960 triples. The two margin columns give the minimum single-shell margin (F-2B) on the band or the center margin on a promotion.</p>
+<table data-line="63">
+<thead>
+<tr>
+<th>Read</th>
+<th style="text-align:right">Roots</th>
+<th style="text-align:right">Prefix pressure units</th>
+<th style="text-align:right">Sharp pressure units</th>
+<th style="text-align:right">Prefix margin</th>
+<th style="text-align:right">Sharp margin</th>
+</tr>
+</thead>
+<tbody data-line="65">
+<tr>
+<td>24</td>
+<td style="text-align:right">band</td>
+<td style="text-align:right">3641084680</td>
+<td style="text-align:right">369850893</td>
+<td style="text-align:right">68</td>
+<td style="text-align:right">210</td>
+</tr>
+<tr data-line="66">
+<td>24</td>
+<td style="text-align:right">30030</td>
+<td style="text-align:right">15202330</td>
+<td style="text-align:right">24256764</td>
+<td style="text-align:right">1625</td>
+<td style="text-align:right">2395</td>
+</tr>
+<tr data-line="67">
+<td>24</td>
+<td style="text-align:right">510510</td>
+<td style="text-align:right">335560</td>
+<td style="text-align:right">109124</td>
+<td style="text-align:right">23235</td>
+<td style="text-align:right">30899</td>
+</tr>
+<tr data-line="68">
+<td>24</td>
+<td style="text-align:right">9699690</td>
+<td style="text-align:right">83144</td>
+<td style="text-align:right">42007</td>
+<td style="text-align:right">372679</td>
+<td style="text-align:right">474231</td>
+</tr>
+<tr data-line="69">
+<td>Cyclic 120</td>
+<td style="text-align:right">band</td>
+<td style="text-align:right">616276523</td>
+<td style="text-align:right">168516554</td>
+<td style="text-align:right">127</td>
+<td style="text-align:right">242</td>
+</tr>
+<tr data-line="70">
+<td>Cyclic 120</td>
+<td style="text-align:right">30030</td>
+<td style="text-align:right">12668834</td>
+<td style="text-align:right">7941032</td>
+<td style="text-align:right">2155</td>
+<td style="text-align:right">2703</td>
+</tr>
+<tr data-line="71">
+<td>Cyclic 120</td>
+<td style="text-align:right">510510</td>
+<td style="text-align:right">254572</td>
+<td style="text-align:right">48264</td>
+<td style="text-align:right">31263</td>
+<td style="text-align:right">35663</td>
+</tr>
+<tr data-line="72">
+<td>Cyclic 120</td>
+<td style="text-align:right">9699690</td>
+<td style="text-align:right">44546</td>
+<td style="text-align:right">26165</td>
+<td style="text-align:right">504983</td>
+<td style="text-align:right">551929</td>
+</tr>
+</tbody>
+</table>
+<p data-line="74">For every packet set (T_i=F_i-B_i), (m=\min F_i), and use (a/b=\min B_i/T_i) in the translated receiver. Its denominator (b) is independent of the screening head. Zero translation passed <strong>0/960</strong> mod-24 and <strong>856/960</strong> cyclic band triples with the loose prefix bill. Translation lifts both to 960/960. The sharp bill passes all 960 even without translation. A smaller bill can increase the pressure of a specific triple, as at 30,030 on mod-24. Recompute the floor and Gram bound after changing costs.</p>
+<p data-line="76">The fixed-head figures in the brief reproduce exactly as the <strong>old charged margin divided by F</strong>. The paired percentages in that brief divide by <strong>P</strong>. For an equal comparison the last three columns below all divide the uncharged margin by P. These finite ratios establish no limiting constant.</p>
+<table data-line="78">
+<thead>
+<tr>
+<th>Root</th>
+<th style="text-align:right">Original fixed-5 charged / F, mod-24</th>
+<th style="text-align:right">Fixed-5 / P, mod-24</th>
+<th style="text-align:right">Sixth-root / P, mod-24</th>
+<th style="text-align:right">Sixth-root / P, cyclic</th>
+</tr>
+</thead>
+<tbody data-line="80">
+<tr>
+<td>30030</td>
+<td style="text-align:right">1743/3821</td>
+<td style="text-align:right">1765/2917</td>
+<td style="text-align:right">2395/2917</td>
+<td style="text-align:right">2703/2917</td>
+</tr>
+<tr data-line="81">
+<td>510510</td>
+<td style="text-align:right">18499/51273</td>
+<td style="text-align:right">18585/38971</td>
+<td style="text-align:right">30899/38971</td>
+<td style="text-align:right">35663/38971</td>
+</tr>
+<tr data-line="82">
+<td>9699690</td>
+<td style="text-align:right">239567/798241</td>
+<td style="text-align:right">239935/603389</td>
+<td style="text-align:right">474231/603389</td>
+<td style="text-align:right">551929/603389</td>
+</tr>
+</tbody>
+</table>
+<p data-line="84">The rail-first reversal adds 93,417 false singletons at head 5 in the band. Keeping only a strict residue-one arm loses 12,933 of the 38,343 cyclic contacts at 19#. The negative tests give zero false positives over 27,188 single-shell deletion and parity checks, 80,892 one-dark-shell substitutions and 107,856 packet ghost checks. Ghost scale two doubles both sides. Every packet deletion recomputes the floor. See <a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_SixthRootPureP3AndWedgeCaps_v411/receipt.json">receipt.json</a> for the integer rows, all seven bills and the exact fractions.</p>
+<h2 id="objective-lean-kernel-if-gate" data-line="86">Objective Lean-Kernel IF-Gate</h2>
+<p data-line="88">The remaining task is to establish the following hypotheses on a family of packets covering all sufficiently large roots and certify the finite prefix. For the direct receiver it suffices to prove (2,\texttt{sixthBill}&lt;F) at every such root. Neither the classification nor the finite packet tests prove that inequality. Legendre remains open.</p>
+<p data-line="90">The following is the verbatim statement in <a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_SixthRootPureP3AndWedgeCaps_v411/WedgeGate.lean">WedgeGate.lean</a>. The mod-24 instance uses <code>zero_protects24</code> and <code>zero_read24</code>. Full cyclic uses <code>physical_protects</code> and <code>zero_read120</code>. <a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_SixthRootPureP3AndWedgeCaps_v411/ZeroGram.lean">ZeroGram.lean</a> also accepts the looser symbolic upper bounds.</p>
+<pre><code data-line="92" class="language-lean">theorem wedge_gaussian {I : Finset ℕ} {F T B V Z : ℕ → ℕ} {a b m : ℕ}
+    (hp : protects G R) (hr : zeroRead R arm c)
+    (hh : ∀ i ∈ I, 5 ≤ (Z i).sqrt ∧ i.sqrt ≤ Z i ∧ Z i ≤ i ∧ headValid i (Z i))
+    (hs : ∀ i ∈ I, F i = refinedSupply G i (Z i))
+    (hb : ∀ i ∈ I, B i = sixthBill R i (Z i))
+    (hm : ∀ i ∈ I, m ≤ F i) (ht : ∀ i ∈ I, F i = T i + B i)
+    (hl : ∀ i ∈ I, b * B i = a * T i + V i)
+    (h : 2*dotOn I F B &lt; dotOn I F F)
+    (he : 4*(dotOn I F F - m^2)*gramCap I T (fun i =&gt; V i^2) &lt;
+      b^2*(m^2*(dotOn I F F - 2*dotOn I F B)^2)) :
+    ∀ i ∈ I, ShellPrime i := by
+</code></pre>
+<h2 id="source-map-and-reproduction" data-line="106">Source map and reproduction</h2>
+<ul data-line="108">
+<li><code>ShadowRows</code>, <code>SixthArms</code>, <code>SixthShared</code>, <code>SixthClock</code>, <code>SixthSpecies</code>, <code>CubeDepth</code>, <code>FifthPin</code> give the disjoint census, ordered factors, shared cap, Exact Species, depth iff and fifth-power pin.</li>
+<li><code>WedgeLower</code>, <code>WedgeUpper</code>, <code>WedgeSlices</code>, <code>WedgeLedger</code>, <code>TerminalWedge</code>, <code>WedgeCost</code> give both masks, additive clipping, the prefix upper bound, terminal recovery and the shared charge.</li>
+<li><code>PairPin</code>, <code>LowerReverse</code>, <code>UpperReverse</code>, <code>WedgeEquality</code> provide the reverse injections and exact cost.</li>
+<li><code>ZeroArms</code>, <code>ZeroGram</code>, <code>ZeroPacket</code>, <code>WedgeGate</code> link the key and geometric receivers. Full types are in <a href="a52d3b659b74.html">SIGNATURES.md</a>.</li>
+<li><a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_SixthRootPureP3AndWedgeCaps_v411/wedges.cpp">wedges.cpp</a> uses the sealed v410 grid, sweep and raster. The two masks stream the sorted pair bank. No dense array covers the square horizon. <a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_SixthRootPureP3AndWedgeCaps_v411/replay.py">replay.py</a> imports the v410 generated roster, scale guards and translated Gram controls. The local parent manifests are pinned in <a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_SixthRootPureP3AndWedgeCaps_v411/DEPENDENCIES.sha256">DEPENDENCIES.sha256</a>.</li>
+</ul>
+<p data-line="114">From this directory on the sealed workstation run the following. The manifest covers top-level sources and receipts. Local build products are confined to <code>.work</code>. The external manifests must still identify the same parent artifacts.</p>
+<pre><code data-line="116" class="language-bash">sha256sum --quiet -c SHA256SUMS
+bash inputs.sh
+bash verify.sh
+bash imports.sh
+bash replay.sh
+bash check_native.sh
+bash audit.sh
+bash handoff_check.sh
+</code></pre>
+<p data-line="127"><a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_SixthRootPureP3AndWedgeCaps_v411/VERIFY.log">VERIFY.log</a> and <a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_SixthRootPureP3AndWedgeCaps_v411/AXIOMS.log">AXIOMS.log</a> record strict compilation, kernel replay and the standard axiom audit. <a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_SixthRootPureP3AndWedgeCaps_v411/IMPORTS.log">IMPORTS.log</a> lists each import whose removal broke the module. <a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_SixthRootPureP3AndWedgeCaps_v411/REPLAY.log">REPLAY.log</a>, <a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_SixthRootPureP3AndWedgeCaps_v411/NATIVE.log">NATIVE.log</a> and <a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_SixthRootPureP3AndWedgeCaps_v411/AUDIT.log">AUDIT.log</a> cover the three identical receipts, the independent undefined-behaviour build comparison and the hardware-scale audit.</p>
+<nav><a href="../index.html">All reports</a><a href="../archive/Astra_Kurama9thTail_SixthRootPureP3AndWedgeCaps_v411/README.md">Markdown</a><a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_SixthRootPureP3AndWedgeCaps_v411/README.md">Original in research</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

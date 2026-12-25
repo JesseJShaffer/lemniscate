@@ -1,0 +1,34 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Single-shell cubic clock · Kurama</title><link rel="stylesheet" href="../reader/style.css">
+</head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <a href="../../kurama-reports.html" style="font-size:13px;opacity:.85">← Portal</a> <a href="../../phoenix.html" style="font-size:13px;opacity:.85">Phoenix</a>
+<a href="../README.md">Shelf notes ↗</a></div></header><main><article><small>archive/Astra_Kurama9thTail_Base2PowerTowerTelescopingAndEighthRootCubicClock_v421/CLOCK.md</small><nav><a href="../index.html">All reports</a><a href="../archive/Astra_Kurama9thTail_Base2PowerTowerTelescopingAndEighthRootCubicClock_v421/CLOCK.md">Markdown</a><a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_Base2PowerTowerTelescopingAndEighthRootCubicClock_v421/CLOCK.md">Original in research</a></nav><h1 id="single-shell-cubic-clock" data-line="1">Single-shell cubic clock</h1>
+<p data-line="3">Kurama v421 follows the Ouroboros’s factorial ruler. The counts below refer to physical addresses in (I_N=(N^2,N^2+2N]). Kirara’s conic multiplicities need a separate support check before this unsigned loss can be used on a signed weight.</p>
+<h2 id="the-clock-grows" data-line="5">The clock grows</h2>
+<p data-line="7">In <code>ClockDepth421</code>, let (w=\lfloor(N^2+2N)^{1/8}\rfloor), (k=\operatorname{fLog}(\lfloor 2N/w^3\rfloor)), and (B=k!). For (N\ge1), <code>eighth_exact</code> in <code>ClockScreen421</code> and <code>cubic_anchor_fit</code> give</p>
+<p data-line="9">[
+w^4\le N&lt;(w+1)^4,\qquad B w^3\le 2N&lt;(k+1)!w^3.
+]</p>
+<p data-line="13">By <code>cubic_onset</code>, any fixed rung (J) stays below the selected depth once ((J!)^4\le16N). Indeed ((J!w^3)^4\le16N\cdot N^3). This proves eventual growth even when a root transition lowers the depth at a particular step. At (29#=6{,}469{,}693{,}230), the two sides are (120\cdot283^3=2{,}719{,}822{,}440) and (720\cdot283^3=16{,}318{,}934{,}640), with (2N=12{,}939{,}386{,}460) between them.</p>
+<h2 id="exact-period-and-boundary" data-line="15">Exact period and boundary</h2>
+<p data-line="17">Start with (x\in I_N) coprime to (B). Use the distinct keys (k&lt;p\le w) from the prime bank. For a subset (D) of keys, put (d=\prod_{p\in D}p), (m=Bd), and (r=2N\bmod m). In <code>ClockPeriod421</code>, <code>cubic_bins_card</code> maps each unit (v\bmod B) to (vd\bmod m) bijectively. The count struck by all keys of (D) is therefore</p>
+<p data-line="19">[
+Q_D=\varphi(B)\lfloor2N/m\rfloor + c_D,\qquad
+0\le c_D\le\min!\left(\varphi(B),
+\left\lfloor\frac{N^2+r}{d}\right\rfloor-\left\lfloor\frac{N^2}{d}\right\rfloor\right).
+]</p>
+<p data-line="25"><code>cubic_bill_exact</code> retains the clip at the original phase (N^2) via <code>phaseGap_split</code>. The upper bound in <code>ClockFloor421.cubic_clip_cap</code> uses the injection (x\mapsto x/d) on that clip. Every (|D|\le3) gets at least one complete period by <code>cubic_key_fit</code>. The empty subset supplies the base count.</p>
+<h2 id="what-the-polynomial-counts" data-line="27">What the polynomial counts</h2>
+<p data-line="29">For (t) distinct keys striking one site, <code>ClockCubic421</code> proves</p>
+<p data-line="31">[
+1-t+\binom{t}{2}-\binom{t}{3}
+=-\frac{(t-1)(t-2)(t-3)}6
+=\mathbf1_{t=0}-\binom{\max(t-1,0)}3 .
+]</p>
+<p data-line="37"><code>cubic_moment_exact</code> transposes the #090 moments to (M_j=\sum_{|D|=j}Q_D). The all-scale theorem <code>cubic_shell_all</code> identifies (M_0-M_1+M_2-M_3) with the number of (\max(k,w))-rough addresses less the sum of the displayed binomial losses. For every (N\ge81), <code>cubic_depth_le</code> gives (k\le w), so the effective screen equals (w). At (N=80), (k=3&gt;w=2) and the odd address (6405) is lost to 3. At (N=81), (3!\cdot3^3=162=2N).</p>
+<p data-line="39">A loss first occurs at four keys. Restriction to a support with at most three distinct prime divisors makes the local read exact for either sign. Full periods alone give no uniform lower bound for signed conic mass and the rough count alone does not certify a prime.</p>
+<nav><a href="../index.html">All reports</a><a href="../archive/Astra_Kurama9thTail_Base2PowerTowerTelescopingAndEighthRootCubicClock_v421/CLOCK.md">Markdown</a><a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_Base2PowerTowerTelescopingAndEighthRootCubicClock_v421/CLOCK.md">Original in research</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

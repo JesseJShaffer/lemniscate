@@ -1,0 +1,46 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kirara’s Padé step stays on the same side of the root · Kurama</title><link rel="stylesheet" href="../reader/style.css">
+</head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <a href="../../kurama-reports.html" style="font-size:13px;opacity:.85">← Portal</a> <a href="../../phoenix.html" style="font-size:13px;opacity:.85">Phoenix</a>
+<a href="../README.md">Shelf notes ↗</a></div></header><main><article><small>archive/KuramaSection9LanternsHandoff_v398/KIRARA.md</small><nav><a href="../index.html">All reports</a><a href="../archive/KuramaSection9LanternsHandoff_v398/KIRARA.md">Markdown</a><a href="../../ExactFlickerTheorem/research/KuramaSection9LanternsHandoff_v398/KIRARA.md">Original in research</a></nav><h1 id="kiraras-padé-step-stays-on-the-same-side-of-the-root" data-line="1">Kirara’s Padé step stays on the same side of the root</h1>
+<p data-line="3">Companion to Act I. Paper proof with exact polynomial coefficient checks in pade.py. No new Lean theorem or production change is claimed.</p>
+<h2 id="relation-to-the-existing-formula" data-line="5">Relation to the existing formula</h2>
+<p data-line="7">Use the depressed cubic f = f(x) = x³ − 3hx + q, with Δ = 4h³ − q² &gt; 0. Thus h &gt; 0. The notation translates to p = −3h in KiraraBandPadeOrder5AndOriginCircleCubicBridge.lean. Put</p>
+<pre data-line="9"><code>d = 3(x²−h),    A = 6x²+3h,    w = 2hx−q,
+B = A d² − 9x(3x²+3h) f,
+D = A d⁴ − 3x(15x²+12h)d² f + (45x⁴+45x²h−9h²) f².
+</code></pre>
+<p data-line="13">At d ≠ 0, clearing the denominators in kiraraBandPade22Step gives</p>
+<pre data-line="15"><code>T(x) = x − f d B / D.
+</code></pre>
+<p data-line="17">The original Padé denominator U5 in kiraraBandPade22_rat_residual_order5 satisfies d⁶ U5 = D. The existing lead-positivity statement alone leaves U5 ≠ 0 as a separate premise.</p>
+<h2 id="a-rational-certificate-for-the-whole-denominator" data-line="19">A rational certificate for the whole denominator</h2>
+<p data-line="21">Put k = h(x²+h) − qx. Expand to find</p>
+<pre data-line="23"><code>4hk = w² + Δ,
+B = 27[x²(x²−h)² + (x²+h)k],
+32h D = 32h A (3xf)²
+        + d² [h(16f+9w)² + 27(16x²+5h)w² + 72AΔ].
+</code></pre>
+<p data-line="28">Hence k and B are strictly positive. For d ≠ 0 the last bracket proves D &gt; 0. If d = 0, then x² = h and f = −w ≠ 0 because q² &lt; 4h³. The first summand proves D &gt; 0 there too. All three identities can be checked by ring after substituting p = −3h. The inequalities only need the ordered-field laws.</p>
+<p data-line="30">The two points with d = 0 are fixed points of the cleared map even though f ≠ 0. At x = ±1 for x³−3x−1 the step stalls. Keep the d ≠ 0 guard when interpreting the original formula. The sign hypothesis is the full Δ &gt; 0.</p>
+<h2 id="exact-error-in-the-root-and-convergence" data-line="32">Exact error in the root and convergence</h2>
+<p data-line="34">For a real root r use q = 3hr − r³. Set</p>
+<pre data-line="36"><code>e = x−r,   s = 2x+r,   t = 12h−3r²,
+R = 2t³ + t²[(2e−s)²+5s²]
+    + 10s²t[(2e+s)²+2s²]
+    + s⁴[4(2e+s)²+(2e+3s)²+13s²].
+</code></pre>
+<p data-line="41">Now Δ = (4h−r²)(h−r²)² &gt; 0, so t &gt; 0 and R &gt; 0. Direct polynomial expansion gives</p>
+<pre data-line="43"><code>64[(x−r) D − f d B] = (x−r)⁵ R,
+T(x) − r = (x−r)⁵ R / (64D).
+</code></pre>
+<p data-line="46">This controls the error in the root itself. The existing fifth-order residual identity controls f(T(x)). The coefficient R/(64D) is strictly positive and continuous at the simple root, giving exact order five for a nonstationary convergent iteration.</p>
+<p data-line="48">The two critical points separate three open intervals of strict monotonicity. Each contains one root because the extrema have opposite signs. Choose r on the same interval as x. For a nonroot x the sign of f d is the sign of x−r, so T(x) moves strictly toward r. The error identity keeps T(x) strictly on the original side of r. The iterates stay in the closed interval between the seed and its root and converge monotonically. Continuity makes the limit a fixed point. This interval contains no critical point and B &gt; 0, so its only fixed point is r.</p>
+<p data-line="50">For rational h,q, take seeds −(1+h), 0, 1+h. The outer seeds have square greater than h, so they select the three branches without evaluating radicals. On x³−3x−1 they give first steps −169/110, −9/26, 3319/1766. Each step uses rational arithmetic. The limit argument lives over the reals. It gives no finite straightedge-and-compass construction or general comparison of bit complexity with Newton iteration.</p>
+<h2 id="reproduction" data-line="52">Reproduction</h2>
+<p data-line="54">Run python3 -B pade.py. It expands sparse three-variable polynomials over the integers and checks equality coefficient by coefficient. The first pass takes independent variables x,h,q. The second takes x,h,r and substitutes q = 3hr−r³. The script also checks the stalled seeds and first positive step. The polynomial identities, order reasoning and real limit argument are distinct obligations for formalization.</p>
+<nav><a href="../index.html">All reports</a><a href="../archive/KuramaSection9LanternsHandoff_v398/KIRARA.md">Markdown</a><a href="../../ExactFlickerTheorem/research/KuramaSection9LanternsHandoff_v398/KIRARA.md">Original in research</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

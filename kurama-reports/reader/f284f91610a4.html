@@ -1,0 +1,40 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What survives the restored root · Kurama</title><link rel="stylesheet" href="../reader/style.css">
+</head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <a href="../../kurama-reports.html" style="font-size:13px;opacity:.85">← Portal</a> <a href="../../phoenix.html" style="font-size:13px;opacity:.85">Phoenix</a>
+<a href="../README.md">Shelf notes ↗</a></div></header><main><article><small>archive/Astra_Kurama9thTail_UnskippedGeodeZero3H4AndEvenMomentFloor_v422/GEODE.md</small><nav><a href="../index.html">All reports</a><a href="../archive/Astra_Kurama9thTail_UnskippedGeodeZero3H4AndEvenMomentFloor_v422/GEODE.md">Markdown</a><a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_UnskippedGeodeZero3H4AndEvenMomentFloor_v422/GEODE.md">Original in research</a></nav><h1 id="what-survives-the-restored-root" data-line="1">What survives the restored root</h1>
+<p data-line="3">Kurama v422 · The Ouroboros (“Because I keep going”), Kirara (Kirara Quadratics and Conics), Kurama (Ninth Tail), and the Tanuki Librarian.</p>
+<h2 id="the-polynomial-and-its-normalization" data-line="5">The polynomial and its normalization</h2>
+<p data-line="7">Use the v421 physical addresses (I_N=(N^2,N^2+2N]), with (r_x) the primitive cell count in the prescribed conic parent. The parent is fixed by the address. Put (Q_D=[D]!_2). The integer full geode in <a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_UnskippedGeodeZero3H4AndEvenMomentFloor_v422/FullPoly422.lean">FullPoly422</a> satisfies, for (D\ge2),</p>
+<p data-line="9">[
+F_D(r)=r\prod_{j=1}^D(2^j-r)
+=(4-r),\mathrm{skipPoly}(D,2,r)
+=Q_D,\mathrm{speciesGeodeG}(D,r).
+]</p>
+<p data-line="15">The restored factor is three at the singleton and zero at four. The old loss at four disappears after dividing by the new singleton amplitude (Q_D). For every odd (D), (F_D(2^k)=0) on (1\le k\le D), and (F_D(2^k)&lt;0) for every (k&gt;D). The proofs reuse the canonical rational geode sign theorem and clear its positive denominator.</p>
+<h2 id="the-fixed-gated-read" data-line="17">The fixed gated read</h2>
+<p data-line="19"><a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_UnskippedGeodeZero3H4AndEvenMomentFloor_v422/FullSupport422.lean">FullSupport422</a> clips above (2^D) and removes represented odd powers using the two geometric cell counts. The result is stronger than the required cubic recovery. On <strong>each</strong> rail address with (N\ge2), it is already (Q_D) times the prime indicator. Indeed, every positive primitive multiplicity is dyadic. Every nonsingleton is clipped or is a polynomial root. The geometric power gate resolves the remaining singleton ambiguity.</p>
+<p data-line="21">For (N\ge81) the factorial anchor retains all shell primes, and every prime has zero external key contacts. Thus at degree seven the four moments in <a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_UnskippedGeodeZero3H4AndEvenMomentFloor_v422/FullClock422.lean">FullClock422</a> and <a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_UnskippedGeodeZero3H4AndEvenMomentFloor_v422/FullMoment422.lean">FullMoment422</a> are exactly</p>
+<p data-line="23">[
+(M_0,M_1,M_2,M_3)=(78{,}129{,}765,P_N,0,0,0).
+]</p>
+<p data-line="27">In fact every positive key order vanishes, even before the four terms are added. There is no residual prime-cancellation estimate to gain from those three higher moments. The formal boundary is</p>
+<pre><code data-line="29" class="language-lean">theorem full_floor_iff (hn : 81 ≤ N) (D : ℕ) : 0 &lt; fullMoment N D 0 ↔ ShellPrime N
+</code></pre>
+<p data-line="33">Consequently an independent proof of the base floor is required. Treating any positive reconstructed prime count as a geometric lower-bound input would assume the desired result.</p>
+<h2 id="the-unclipped-read" data-line="35">The unclipped read</h2>
+<p data-line="37"><a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_UnskippedGeodeZero3H4AndEvenMomentFloor_v422/FullRaw422.lean">FullRaw422</a> takes (D=\mathrm{stoppingDepth}(N)+1), which is odd. The upstream rank cap puts the entire anchored grid within the roots. Only singletons contribute. Each has at most one distinct prime divisor, so the raw clock reduces to orders zero and one without clipping or local power checks.</p>
+<p data-line="39">Let (A) count represented odd powers on the anchored grid and (E) count those surviving the eighth-root screen. <a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_UnskippedGeodeZero3H4AndEvenMomentFloor_v422/FullPower422.lean">FullPower422</a> gives</p>
+<p data-line="41">[
+(M_0,M_1,M_2,M_3)=Q_D(P_N+A,\ A-E,\ 0,\ 0).
+]</p>
+<p data-line="45">The first key moment therefore removes only pure powers. The remaining exceptions can occur at the three sites (\lfloor U^{1/e}\rfloor^e), (e\in{3,5,7}), where (U=N^2+2N). Each candidate still needs membership in the shell and the represented-power screen. The exact strict test is (Q_D E&lt;\mathrm{rawFullClock}(N)). A sufficient condition with no exception evaluation is</p>
+<pre><code data-line="47" class="language-lean">theorem raw_full_gate (hn : 81 ≤ N) (budget : 3*(qFact2 (oddDepth N):ℤ) &lt; rawFullClock N) :
+    ShellPrime N
+</code></pre>
+<p data-line="52">The factor three here is a finite power reserve. The coefficient of the four-cell population is zero. A uniform proof of a sufficient budget remains open.</p>
+<nav><a href="../index.html">All reports</a><a href="../archive/Astra_Kurama9thTail_UnskippedGeodeZero3H4AndEvenMomentFloor_v422/GEODE.md">Markdown</a><a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_UnskippedGeodeZero3H4AndEvenMomentFloor_v422/GEODE.md">Original in research</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

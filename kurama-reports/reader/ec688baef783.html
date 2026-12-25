@@ -1,0 +1,241 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bilateral mirror moments v408 declarations · Kurama</title><link rel="stylesheet" href="../reader/style.css">
+</head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <a href="../../kurama-reports.html" style="font-size:13px;opacity:.85">← Portal</a> <a href="../../phoenix.html" style="font-size:13px;opacity:.85">Phoenix</a>
+<a href="../README.md">Shelf notes ↗</a></div></header><main><article><small>archive/Astra_Kurama9thTail_BilateralMirrorMoments_v408/SIGNATURES.md</small><nav><a href="../index.html">All reports</a><a href="../archive/Astra_Kurama9thTail_BilateralMirrorMoments_v408/SIGNATURES.md">Markdown</a><a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_BilateralMirrorMoments_v408/SIGNATURES.md">Original in research</a></nav><h1 id="bilateral-mirror-moments-v408-declarations" data-line="1">Bilateral mirror moments v408 declarations</h1>
+<p data-line="3">Lean 4.36.0-rc1 signatures in source order within each module.</p>
+<pre><code data-line="5" class="language-lean">@Kurama408.envelope_must_grow : ∀ {N z b B a k : ℕ},
+  Kurama408.coversBank B b →
+    1 &lt; B →
+      0 &lt; a →
+        z ≤ a * B →
+          2 ^ k * a * B ^ 2 ≤ N →
+            ∀ {G : ℕ → Prop} [inst : DecidablePred G],
+              2 * (Kurama408.ownerEnvelope Kurama407.cyclic120 False N z b).card &lt; Kurama407.refinedSupply G N z →
+                k &lt; 4 * B ^ 2
+@Kurama408.fixed_envelope_expires : ∀ {N z b B : ℕ},
+  Kurama408.coversBank B b →
+    1 &lt; B →
+      0 &lt; z →
+        z ^ 3 ≤ N * N + 2 * N →
+          3 * (2 ^ (4 * B ^ 2) * B ^ 2) ^ 3 ≤ N →
+            ∀ (G : ℕ → Prop) [inst : DecidablePred G],
+              Kurama407.refinedSupply G N z ≤ 2 * (Kurama408.ownerEnvelope Kurama407.cyclic120 False N z b).card
+Kurama408.coversBank : ℕ → ℕ → Prop
+@Kurama408.one_residue_clear : ∀ {b B p : ℕ},
+  Kurama408.coversBank B b → p % B = 1 → ExactFlickerTheorem.Research.CubicRSCTrapezoidGrammar.isZRough b p
+@Kurama408.envelope_contains : ∀ {N z b B p u : ℕ},
+  Kurama408.coversBank B b →
+    z &lt; p →
+      p ≤ N →
+        N * N &lt; p * u →
+          p * u ≤ N * N + 2 * N →
+            p % B = 1 → u % B = 1 → (p, u) ∈ Kurama408.ownerEnvelope Kurama407.cyclic120 False N z b
+Kurama408.shell_supply_cap : ∀ (G : ℕ → Prop) [inst : DecidablePred G] (N z : ℕ), Kurama407.refinedSupply G N z ≤ 4 * N
+@Kurama408.rough_step : ∀ {b q : ℕ},
+  Nat.Prime q →
+    b &lt; q →
+      (∀ (p : ℕ), Nat.Prime p → b &lt; p → q ≤ p) →
+        ∀ (x : ℕ),
+          ExactFlickerTheorem.Research.CubicRSCTrapezoidGrammar.isZRough q x ↔
+            ExactFlickerTheorem.Research.CubicRSCTrapezoidGrammar.isZRough b x ∧ ¬q ∣ x
+Kurama408.clipPairs : (R : Kurama407.pairRead) →
+  [DecidableRel R] → ℕ → ℕ → ℕ → (C : ℕ → Prop) → [DecidablePred C] → Finset (ℕ × ℕ)
+@Kurama408.next_pairs : ∀ {b q : ℕ},
+  Nat.Prime q →
+    b &lt; q →
+      (∀ (p : ℕ), Nat.Prime p → b &lt; p → q ≤ p) →
+        ∀ (R : Kurama407.pairRead) [inst : DecidableRel R] (N z : ℕ) (C : ℕ → Prop) [inst_1 : DecidablePred C],
+          Kurama408.clipPairs R N z q C = {t ∈ Kurama408.clipPairs R N z b C | ¬q ∣ t.1 * t.2}
+@Kurama408.clip_drop : ∀ {b q : ℕ},
+  Nat.Prime q →
+    b &lt; q →
+      (∀ (p : ℕ), Nat.Prime p → b &lt; p → q ≤ p) →
+        ∀ (R : Kurama407.pairRead) [inst : DecidableRel R] (N z : ℕ) (C : ℕ → Prop) [inst_1 : DecidablePred C],
+          (Kurama408.clipPairs R N z q C).card + {t ∈ Kurama408.clipPairs R N z b C | q ∣ t.1 * t.2}.card =
+            (Kurama408.clipPairs R N z b C).card
+@Kurama408.clip_promote : ∀ {q : ℕ} (R : Kurama407.pairRead) [inst : DecidableRel R] (N z b W j : ℕ),
+  0 &lt; q →
+    (Kurama408.clipPairs R N z b fun x =&gt; x / (W * q) = j).card =
+      ∑ i ∈ Finset.Ico (j * q) ((j + 1) * q), (Kurama408.clipPairs R N z b fun x =&gt; x / W = i).card
+Kurama408.bankFirst : ℕ → ℕ → ℕ → ℕ
+Kurama408.bankSecond : ℕ → ℕ → ℕ → ℕ → ℕ
+Kurama408.bankCell : ℕ → ℕ → ℕ → ℕ × ℕ → ℕ × ℕ
+@Kurama408.bankCell_injective : ∀ {B : ℕ}, 0 &lt; B → ∀ (N a : ℕ), Function.Injective (Kurama408.bankCell B N a)
+@Kurama408.bankSecond_bounds : ∀ {B N p j : ℕ},
+  0 &lt; B → N * N / p + 1 ≤ Kurama408.bankSecond B N p j ∧ Kurama408.bankSecond B N p j ≤ N * N / p + (j + 1) * B
+@Kurama408.bank_block : ∀ {B N z a : ℕ} {T : Finset (ℕ × ℕ)},
+  (∀ (p u : ℕ), z &lt; p → p ≤ N → N * N &lt; p * u → p * u ≤ N * N + 2 * N → p % B = 1 → u % B = 1 → (p, u) ∈ T) →
+    1 &lt; B → 0 &lt; a → z ≤ a * B → 2 * a * B ^ 2 ≤ N → N ≤ 2 * B ^ 2 * {t ∈ T | a * B &lt; t.1 ∧ t.1 ≤ 2 * a * B}.card
+@Kurama408.fixed_bank_wall : ∀ {B N z a k : ℕ} {T : Finset (ℕ × ℕ)},
+  (∀ (p u : ℕ), z &lt; p → p ≤ N → N * N &lt; p * u → p * u ≤ N * N + 2 * N → p % B = 1 → u % B = 1 → (p, u) ∈ T) →
+    1 &lt; B → 0 &lt; a → z ≤ a * B → 2 ^ k * a * B ^ 2 ≤ N → k * N ≤ 2 * B ^ 2 * T.card
+Kurama408.dip : (ℕ → ℕ) → ℕ → ℕ → ℤ
+Kurama408.spike : (ℕ → ℕ) → ℕ → ℕ → ℤ
+@Kurama408.mirror_budget : ∀ {J : Finset ℕ} {n : ℕ} {F Y : ℕ → ℕ} {A B : ℤ},
+  ∑ j ∈ J, Kurama408.dip F n j ≤ A →
+    ∑ j ∈ J, Kurama408.spike Y n j ≤ B → A + 2 * B &lt; ∑ j ∈ J, Kurama408.netArm F Y n j → 2 * Y n &lt; F n
+Kurama408.affine_cancel : ∀ (a b n j : ℤ), a * (n - j) + b + (a * (n + j) + b) - 2 * (a * n + b) = 0
+Kurama408.arms : (ℕ → ℕ) → ℕ → ℕ → ℤ
+Kurama408.tilt : (ℕ → ℕ) → (ℕ → ℕ) → ℕ → ℕ → ℤ
+Kurama408.foldTilt : (ℕ → ℕ) → (ℕ → ℕ) → ℕ → ℕ → ℤ
+Kurama408.netArm : (ℕ → ℕ) → (ℕ → ℕ) → ℕ → ℕ → ℤ
+Kurama408.center_identity : ∀ (F Y : ℕ → ℕ) (n j : ℕ),
+  ↑(F n) * Kurama408.netArm F Y n j + 2 * Kurama408.foldTilt F Y n j = (↑(F n) - 2 * ↑(Y n)) * Kurama408.arms F n j
+Kurama408.mirror_saving : ∀ (a b : ℤ), (a + b) ^ 2 + (a - b) ^ 2 = 2 * (a ^ 2 + b ^ 2)
+Kurama408.dark_tilt : ∀ (F Y : ℕ → ℕ) (n j : ℕ),
+  F n ≤ 2 * Y n → ↑(F n) * Kurama408.netArm F Y n j ≤ -2 * Kurama408.foldTilt F Y n j
+Kurama408.foldedGate : (ℕ → ℕ) → (ℕ → ℕ) → ℕ → Finset ℕ → ℕ → Prop
+Kurama408.folded_center : ∀ (F Y : ℕ → ℕ) (n : ℕ) {J : Finset ℕ} {m : ℕ},
+  m ≤ F n → Kurama408.foldedGate F Y n J m → 2 * Y n &lt; F n
+Kurama408.directionalGate : (ℕ → ℕ) → (ℕ → ℕ) → ℕ → Finset ℕ → ℕ → Prop
+Kurama408.directional_center : ∀ (F Y : ℕ → ℕ) (n : ℕ) {J : Finset ℕ} {m : ℕ},
+  m ≤ F n → Kurama408.directionalGate F Y n J m → 2 * Y n &lt; F n
+@Kurama408.center_shell_prime : ∀ {G : ℕ → Prop} [inst : DecidablePred G] {R : Kurama407.pairRead}
+  [inst_1 : DecidableRel R] {z : ℕ → ℕ} {n m : ℕ} {J : Finset ℕ},
+  Kurama407.protects G R →
+    5 ≤ z n →
+      Kurama407.headValid n (z n) →
+        m ≤ Kurama407.refinedSupply G n (z n) →
+          (have F := fun i =&gt; Kurama407.refinedSupply G i (z i);
+            have Y := fun i =&gt; (Kurama407.refinedTail R i (z i)).card;
+            Kurama408.foldedGate F Y n J m ∨ Kurama408.directionalGate F Y n J m) →
+            ExactFlickerTheorem.Research.FirstWave.ShellPrime n
+@Kurama408.root_from_norm : ∀ {x R k s : ℤ},
+  IsCoprime x k → x ∣ s ^ 2 + s * k - k ^ 2 → x ∣ s + k * R → x ∣ R ^ 2 - R - 1
+@Kurama408.quartic_linear : ∀ {x R v t D : ℤ},
+  x ∣ R ^ 2 - R - 1 → x ∣ v ^ 2 - D * (R - 3) → x ∣ t * (R + 2) - v → x ∣ 5 * t ^ 2 - D * (4 * R - 7)
+@Kurama408.quartic_lower : ∀ {x R v t D : ℤ},
+  IsCoprime x 5 → x ∣ R ^ 2 - R - 1 → x ∣ v ^ 2 - D * (R - 3) → x ∣ t * (R + 2) - v → x ∣ Kurama407.fivePoly D t
+@Kurama408.quartic_lift : ∀ {x t D : ℤ},
+  IsCoprime x (4 * D) →
+    x ∣ Kurama407.fivePoly D t → ∃ R v, x ∣ R ^ 2 - R - 1 ∧ x ∣ v ^ 2 - D * (R - 3) ∧ x ∣ t * (R + 2) - v
+Kurama408.normS : ℤ → ℤ → ℤ → ℤ → ℤ → ℤ
+Kurama408.normK : ℤ → ℤ → ℤ → ℤ → ℤ → ℤ
+Kurama408.raster_expand : ∀ (D a b c e R : ℤ),
+  (a + b * R) ^ 2 - D * (R - 3) * (c + e * R) ^ 2 =
+    Kurama408.normS D a b c e + Kurama408.normK D a b c e * R +
+      (R ^ 2 - R - 1) * (b ^ 2 - D * (2 * c * e + e ^ 2 * (R - 2)))
+@Kurama408.raster_quartic : ∀ {x R t D a b c e : ℤ},
+  IsCoprime x 5 →
+    IsCoprime x (Kurama408.normK D a b c e) →
+      x ∣
+          Kurama408.normS D a b c e ^ 2 + Kurama408.normS D a b c e * Kurama408.normK D a b c e -
+            Kurama408.normK D a b c e ^ 2 →
+        x ∣ Kurama408.normS D a b c e + Kurama408.normK D a b c e * R →
+          IsCoprime x ((c + e * R) * (R + 2)) →
+            x ∣ t * ((c + e * R) * (R + 2)) - (a + b * R) → x ∣ Kurama407.fivePoly D t
+@Kurama408.raster_quadratic : ∀ {x t D a b : ℤ},
+  IsCoprime x b → x ∣ a ^ 2 - 5 * D * b ^ 2 → x ∣ t * b - a → x ∣ t ^ 2 - 5 * D
+Kurama408.oddSlots : ℕ → ℕ → ℕ
+Kurama408.odd_slots_clip : ∀ (i : ℕ) {p : ℕ}, 0 &lt; p → Kurama408.oddSlots i p ≤ (i - 1) / p + 1
+@Kurama408.owner_column_clip : ∀ {R : Kurama407.pairRead} [inst : DecidableRel R] {z : ℕ → ℕ} {i : ℕ},
+  i * i + 2 * i &lt; (z i + 1) ^ 3 →
+    ∀ {p : ℕ},
+      0 &lt; p →
+        ∀ (f : ℕ → ℕ),
+          (∀ b ∈ Kurama407.refinedTail R i (z i),
+              f (ExactFlickerTheorem.Research.CubicRSCTrapezoidGrammar.area i b) = p →
+                p ∣ ExactFlickerTheorem.Research.CubicRSCTrapezoidGrammar.area i b) →
+            Kurama408.ownerColumn R z f i p ≤ Kurama408.oddSlots i p
+@Kurama408.low_column_clip : ∀ {i : ℕ} (R : Kurama407.pairRead) [inst : DecidableRel R] (z : ℕ → ℕ),
+  i * i + 2 * i &lt; (z i + 1) ^ 3 → ∀ {p : ℕ}, 0 &lt; p → Kurama408.ownerColumn R z Nat.minFac i p ≤ Kurama408.oddSlots i p
+@Kurama408.high_column_unique : ∀ {i : ℕ} (R : Kurama407.pairRead) [inst : DecidableRel R] (z : ℕ → ℕ),
+  i * i + 2 * i &lt; (z i + 1) ^ 3 →
+    ∀ (u : ℕ), Kurama408.ownerColumn R z ExactFlickerTheorem.LimitsAndBounds.GPFownershipRules.gpfOf i u ≤ 1
+Kurama408.ownerTilt : (R : Kurama407.pairRead) → [DecidableRel R] → (ℕ → ℕ) → (ℕ → ℕ) → (ℕ → ℕ) → ℕ → ℕ → ℕ → ℤ
+Kurama408.owner_tilt_sum : ∀ (R : Kurama407.pairRead) [inst : DecidableRel R] (z F : ℕ → ℕ) {I : Finset ℕ} {i j : ℕ},
+  i ∈ I →
+    j ∈ I →
+      ∀ (f : ℕ → ℕ),
+        ∑ p ∈ Kurama408.ownerAxis R z I f, Kurama408.ownerTilt R z F f i j p =
+          ↑(F i) * ↑(Kurama407.refinedTail R j (z j)).card - ↑(F j) * ↑(Kurama407.refinedTail R i (z i)).card
+Kurama408.ownerRectangle : (R : Kurama407.pairRead) → [DecidableRel R] → (ℕ → ℕ) → (ℕ → ℕ) → Finset ℕ → ℕ → ℕ → ℤ
+Kurama408.owner_rectangle_exact : ∀ (R : Kurama407.pairRead) [inst : DecidableRel R] (z F : ℕ → ℕ) {I : Finset ℕ}
+  {i j : ℕ},
+  i ∈ I →
+    j ∈ I →
+      Kurama408.ownerRectangle R z F I i j =
+        (↑(F i) * ↑(Kurama407.refinedTail R j (z j)).card - ↑(F j) * ↑(Kurama407.refinedTail R i (z i)).card) ^ 2
+Kurama408.owner_tilt_square : ∀ (a b : ℕ), ↑((max a b - min a b) ^ 2) = (↑a - ↑b) ^ 2
+Kurama408.owner_bilateral_energy : ∀ (R : Kurama407.pairRead) [inst : DecidableRel R] (z F : ℕ → ℕ) (I : Finset ℕ),
+  have Y := fun i =&gt; (Kurama407.refinedTail R i (z i)).card;
+  ↑(4 * Kurama407.deficit I F Y) = 2 * ∑ i ∈ I, ∑ j ∈ I, Kurama408.ownerRectangle R z F I i j
+Kurama408.ownerEnvelope : (R : Kurama407.pairRead) →
+  [DecidableRel R] → (primeOnly : Prop) → [Decidable primeOnly] → ℕ → ℕ → ℕ → Finset (ℕ × ℕ)
+@Kurama408.owner_bank_mono : ∀ {b c u : ℕ},
+  b ≤ c →
+    ExactFlickerTheorem.Research.CubicRSCTrapezoidGrammar.isZRough c u →
+      ExactFlickerTheorem.Research.CubicRSCTrapezoidGrammar.isZRough b u
+Kurama408.owner_envelope_anti : ∀ (primeOnly : Prop) [inst : Decidable primeOnly] {b c : ℕ} (R : Kurama407.pairRead)
+  [inst_1 : DecidableRel R] (N z : ℕ),
+  b ≤ c → Kurama408.ownerEnvelope R primeOnly N z c ⊆ Kurama408.ownerEnvelope R primeOnly N z b
+Kurama408.owner_envelope_bound : ∀ (primeOnly : Prop) [inst : Decidable primeOnly] {N z b : ℕ} (R : Kurama407.pairRead)
+  [inst_1 : DecidableRel R],
+  b ≤ z →
+    N * N + 2 * N &lt; (z + 1) ^ 3 → (Kurama407.refinedTail R N z).card ≤ (Kurama408.ownerEnvelope R primeOnly N z b).card
+Kurama408.owner_envelope_exact : ∀ (primeOnly : Prop) [inst : Decidable primeOnly] {N z : ℕ} (R : Kurama407.pairRead)
+  [inst_1 : DecidableRel R],
+  5 ≤ z →
+    N * N + 2 * N &lt; (z + 1) ^ 3 → (Kurama408.ownerEnvelope R primeOnly N z z).card = (Kurama407.refinedTail R N z).card
+Kurama408.owner_envelope_receiver : ∀ (primeOnly : Prop) [inst : Decidable primeOnly] {N z b : ℕ}
+  {R : Kurama407.pairRead} [inst_1 : DecidableRel R] {G : ℕ → Prop} [inst_2 : DecidablePred G],
+  Kurama407.protects G R →
+    b ≤ z →
+      5 ≤ z →
+        Kurama407.headValid N z →
+          2 * (Kurama408.ownerEnvelope R primeOnly N z b).card &lt; Kurama407.refinedSupply G N z →
+            ExactFlickerTheorem.Research.FirstWave.ShellPrime N
+@Kurama408.owner_pins : ∀ {R : Kurama407.pairRead} [inst : DecidableRel R] {i z : ℕ} {b : ℕ × ℕ},
+  i * i + 2 * i &lt; (z + 1) ^ 3 →
+    b ∈ Kurama407.refinedTail R i z →
+      have p := (ExactFlickerTheorem.Research.CubicRSCTrapezoidGrammar.sides i b).1;
+      have u := (ExactFlickerTheorem.Research.CubicRSCTrapezoidGrammar.sides i b).2;
+      Nat.Prime p ∧
+        Nat.Prime u ∧
+          (ExactFlickerTheorem.Research.CubicRSCTrapezoidGrammar.area i b).minFac = p ∧
+            ExactFlickerTheorem.LimitsAndBounds.GPFownershipRules.gpfOf
+                  (ExactFlickerTheorem.Research.CubicRSCTrapezoidGrammar.area i b) =
+                u ∧
+              z &lt; p ∧
+                p ≤ i ∧
+                  i &lt; u ∧
+                    u ≤ (i * i + 2 * i) / (z + 1) ∧
+                      ExactFlickerTheorem.Research.CubicRSCTrapezoidGrammar.area i b = p * u
+Kurama408.ownerAxis : (R : Kurama407.pairRead) → [DecidableRel R] → (ℕ → ℕ) → Finset ℕ → (ℕ → ℕ) → Finset ℕ
+Kurama408.ownerColumn : (R : Kurama407.pairRead) → [DecidableRel R] → (ℕ → ℕ) → (ℕ → ℕ) → ℕ → ℕ → ℕ
+@Kurama408.owner_sum : ∀ {i : ℕ} (R : Kurama407.pairRead) [inst : DecidableRel R] (z f : ℕ → ℕ) {I : Finset ℕ},
+  i ∈ I → ∑ p ∈ Kurama408.ownerAxis R z I f, Kurama408.ownerColumn R z f i p = (Kurama407.refinedTail R i (z i)).card
+Kurama408.rawHits : ℕ → ℕ → ℕ → Finset ℕ
+@Kurama408.cut_pulses : ∀ {p : ℕ} (N r : ℕ),
+  Nat.Prime p → {x ∈ Kurama408.interiorCuts N r | p ∣ x}.card = (N + r) / p - (N - r) / p
+@Kurama408.raw_pulse_count : ∀ {N r p : ℕ},
+  r ≤ N →
+    Nat.Prime p →
+      (Kurama408.rawHits N r p).card + ((N + r) / p - (N - r) / p) = Kurama408.rightCut N r / p - (N - r) * (N - r) / p
+@Kurama408.raw_floor : ∀ {N r p : ℕ}, r ≤ N → Nat.Prime p → p ≤ N → 2 * (2 * r + 1) ≤ (Kurama408.rawHits N r p).card + 1
+@Kurama408.five_of_six : ∀ {N : ℕ}, Nat.Prime N → 3 &lt; N → (Kurama408.rawHits N 1 N).card = 5
+Kurama408.stencil : ℕ → ℕ → Finset ℕ
+Kurama408.stitched : ℕ → ℕ → Finset ℕ
+Kurama408.interiorCuts : ℕ → ℕ → Finset ℕ
+Kurama408.rightCut : ℕ → ℕ → ℕ
+Kurama408.envelope : ℕ → ℕ → Finset ℕ
+@Kurama408.stencil_card : ∀ {N r : ℕ}, r ≤ N → (Kurama408.stencil N r).card = 2 * r + 1
+@Kurama408.root_of_shell : ∀ {x i : ℕ},
+  x ∈ ExactFlickerTheorem.Research.CubicRSCTrapezoidGrammar.shellSet i → x.sqrt = i
+Kurama408.stencil_disjoint : ∀ (N r : ℕ),
+  (↑(Kurama408.stencil N r)).PairwiseDisjoint ExactFlickerTheorem.Research.CubicRSCTrapezoidGrammar.shellSet
+Kurama408.stitch_sum : ∀ (N r : ℕ) (f : ℕ → ℕ),
+  ∑ x ∈ Kurama408.stitched N r, f x =
+    ∑ s ∈ Kurama408.stencil N r, ∑ x ∈ ExactFlickerTheorem.Research.CubicRSCTrapezoidGrammar.shellSet s, f x
+Kurama408.stitch_cuts_disjoint : ∀ (N r : ℕ), Disjoint (Kurama408.stitched N r) (Kurama408.interiorCuts N r)
+Kurama408.stitch_union : ∀ (N r : ℕ), Kurama408.stitched N r ∪ Kurama408.interiorCuts N r = Kurama408.envelope N r
+@Kurama408.cuts_card : ∀ {N r : ℕ}, r ≤ N → (Kurama408.interiorCuts N r).card = 2 * r
+@Kurama408.stitch_width : ∀ {N r : ℕ}, r ≤ N → Kurama408.rightCut N r = (N - r) * (N - r) + 2 * (2 * r + 1) * N + 2 * r
+@Kurama408.stitch_card : ∀ {N r : ℕ}, r ≤ N → (Kurama408.stitched N r).card = 2 * (2 * r + 1) * N
+</code></pre>
+<nav><a href="../index.html">All reports</a><a href="../archive/Astra_Kurama9thTail_BilateralMirrorMoments_v408/SIGNATURES.md">Markdown</a><a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_BilateralMirrorMoments_v408/SIGNATURES.md">Original in research</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

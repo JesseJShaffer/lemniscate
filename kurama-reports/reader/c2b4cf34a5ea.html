@@ -1,0 +1,117 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phoenix · Reciprocal bands and the missing cofactor · Kurama</title><link rel="stylesheet" href="../reader/style.css">
+</head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <a href="../../kurama-reports.html" style="font-size:13px;opacity:.85">← Portal</a> <a href="../../phoenix.html" style="font-size:13px;opacity:.85">Phoenix</a>
+<a href="../README.md">Shelf notes ↗</a></div></header><main><article><small>notes/PhoenixCofactors/README.md</small><nav><a href="../index.html">All reports</a><a href="../notes/PhoenixCofactors/README.md">Markdown</a></nav><h1 id="phoenix--reciprocal-bands-and-the-missing-cofactor" data-line="1">Phoenix · Reciprocal bands and the missing cofactor</h1>
+<p data-line="3">24 December 2026 · <a href="../../FlightOfThePhoenix/ReciprocalCofactors/README.md">Lean project</a> · <a href="../../FlightOfThePhoenix/ReciprocalCofactors/CHECK.log">Check log</a> · <a href="../notes/PhoenixCofactors/lab/replay.py">Exact replay</a> · <a href="../notes/PhoenixCofactors/lab/receipt.json">Receipt</a> · <a href="../notes/PhoenixCofactors/AUDIT.log">Audit</a></p>
+<p data-line="5"><strong>The reciprocal coordinate retains the fractional position on the wave. To recover the physical visit, carry the stride and the slot too.</strong> At the first pair, the physical squares are $25,49$. The reciprocal radii are $24/25,24/49$. Their smaller value divided by their difference is exactly $25/24$. This is the #085 coordinate of wave 1, slot 1, stride 24.</p>
+<h2 id="from-the-digamma-estimate-to-the-pentagonal-coordinate" data-line="7">From the digamma estimate to the pentagonal coordinate</h2>
+<p data-line="9">Write $B=2m+1$, $N_m=m(m+1)$, $z_m=N_m+1/4+it/2$, and distinguish the odd base $B$ from the optimal radius $\rho$ and its inverse $s$.</p>
+<p data-line="11">$$
+\rho(B)=\frac{\Re z_m}{6}=\frac{B^2}{24}
+=\frac{N_m}{6}+\frac1{24},\qquad s(B)=\frac1{\rho(B)}.
+$$</p>
+<p data-line="16">For $\gcd(B,6)=1$, $\rho(B)=P(B)+1/24$, with the kernel’s pentagonal coordinate $P(B)=(B^2-1)/24$. The remaining odd bases $B=6a+3$ have radius $3a(a+1)/2+3/8$. Their analytic bound still applies. The one-twenty-fourth slot requires the six-unit hypothesis.</p>
+<p data-line="18">The <a href="../../ExactFlickerTheorem/Goldbach/Research/PairedContinuation/PythagoreanPentagonalAndCubicSpawningBridge.lean#L90">pentagonal theorem</a> already gives the two branches $P(6a\pm1)=a(3a\pm1)/2$. Successive gaps alternate between $a$ inside a pair and $2a+1$ to the next pair, starting at $a=1$. In the reciprocal direction the <a href="../../FlightOfThePhoenix/ReciprocalCofactors/RadiusCoordinate.lean#L55">new spacing law</a> is</p>
+<p data-line="20">$$
+s(x)-s(y)=(\rho(y)-\rho(x)),s(x)s(y).
+$$</p>
+<p data-line="24">Thus the same two integer steps survive after dividing the reciprocal difference by the product of the endpoints. This is an exact difference of reciprocals.</p>
+<h2 id="the-cofactor-shared-by-the-two-rails" data-line="26">The cofactor shared by the two rails</h2>
+<p data-line="28">Let $W=\prod_{p\le n}p$ for $n\ge3$. Write $a=W/6$ and $j=(W-2)/4$. The earlier <a href="../../FlightOfThePhoenix/PronicCauchy/HarmonicPrefix.lean#L104">paired shifts</a> give $N_-=Wj$ and $N_+=W(j+1)$. Dividing by six gives <a href="../../FlightOfThePhoenix/ReciprocalCofactors/SquareWaves.lean#L19">the common factor</a></p>
+<p data-line="30">$$
+P(W-1)=aj,\qquad P(W+1)=a(j+1),\qquad
+\gcd(P(W-1),P(W+1))=a.
+$$</p>
+<p data-line="35">So $a$ counts the part of the primorial left after removing $2$ and $3$. The primitive pair is consecutive. Multiplying the pentagonal coordinates by 24 and adding 1 restores the physical addresses</p>
+<p data-line="37">$$
+X=(W-1)^2=4Wj+1,\qquad Y=(W+1)^2=4W(j+1)+1.
+$$</p>
+<table data-line="41">
+<thead>
+<tr>
+<th style="text-align:right">$W$</th>
+<th style="text-align:right">$a$</th>
+<th>Pentagonal pair</th>
+<th>Physical squares</th>
+<th style="text-align:right">Stride</th>
+<th>Wave and fractional slot</th>
+</tr>
+</thead>
+<tbody data-line="43">
+<tr>
+<td style="text-align:right">6</td>
+<td style="text-align:right">1</td>
+<td>1, 2</td>
+<td>25, 49</td>
+<td style="text-align:right">24</td>
+<td>$1+1/24$</td>
+</tr>
+<tr data-line="44">
+<td style="text-align:right">30</td>
+<td style="text-align:right">5</td>
+<td>35, 40</td>
+<td>841, 961</td>
+<td style="text-align:right">120</td>
+<td>$7+1/120$</td>
+</tr>
+<tr data-line="45">
+<td style="text-align:right">210</td>
+<td style="text-align:right">35</td>
+<td>1820, 1855</td>
+<td>43681, 44521</td>
+<td style="text-align:right">840</td>
+<td>$52+1/840$</td>
+</tr>
+</tbody>
+</table>
+<p data-line="47">With $s_\pm=s(W\pm1)$, <a href="../../FlightOfThePhoenix/ReciprocalCofactors/SquareWaves.lean#L65">the exact inverse reading</a> is</p>
+<p data-line="49">$$
+\theta=\frac{Y-X}{Y+X}=\frac{s_--s_+}{s_-+s_+}=\frac{2W}{W^2+1},\qquad
+\boxed{\frac{1-\theta}{2\theta}=\frac{s_+}{s_--s_+}=j+\frac1{4W}.}
+$$</p>
+<p data-line="54">Here $s_-&gt;s_+$. Reversal of numerical order under reciprocation explains the sign. These addresses are perfect squares with the <a href="../../FlightOfThePhoenix/Scales/RatioBirth.lean#L6">Phoenix $H_{PQ}$ arithmetic support</a>. They need not be prime powers or members of the sixteen-address spline sum.</p>
+<h2 id="the-second-cofactor-and-promotion" data-line="56">The second cofactor and promotion</h2>
+<p data-line="58">There is a different, freely chosen multiplier $c\ge1$. Multiplying <strong>both bases</strong> by $c$ scales the physical squares by $c^2$, the two inverse radii by $c^{-2}$, and preserves the fractional coordinate. Lean <a href="../../FlightOfThePhoenix/ReciprocalCofactors/SquareWaves.lean#L95">tracks the original visits</a> at</p>
+<p data-line="60">$$
+(A',r',j')=(4Wc^2,c^2,j),\qquad \gcd(A',r')=c^2.
+$$</p>
+<p data-line="64">The slot is a unit on $W$ iff $\gcd(c,W)=1$. A new coprime wheel factor $q&gt;1$ cannot be added to $W$ for this <strong>same reduced ratio</strong> at any stride or prefix under the adjacent-wave unit-slot rule. By <a href="../../FlightOfThePhoenix/Scales/WaveBirth.lean#L40">stride_required</a>, $qW$ would divide $4W$, hence $q\mid4$. Since $W$ is even and $q$ is coprime to $W$, that is impossible. Constructing the new neighbor pair for $qW$ changes the ratio.</p>
+<p data-line="66">For $W=6$, $c=5$ gives $(625,1225)=(600+25,1200+25)$. The two slot readings are $1+1/24=1+25/600$. The new slot 25 is eligible on 6, ineligible on 30.</p>
+<p data-line="68">There is also a second way of seeing this example. <a href="../../ExactFlickerTheorem/LimitsAndBounds/PrimeGaps/Sharp4WMaximalSquareInvariantMarkedOwnerAndLinearGramBridge.lean#L244">Tail 7’s carried quotient</a> at unit remainder 1 gives, for $B,c$ coprime to six,</p>
+<p data-line="70">$$
+P(cB)=c^2P(B)+P(c).
+$$</p>
+<p data-line="74">The <a href="../../ExactFlickerTheorem/Goldbach/Research/PairedContinuation/PythagoreanPentagonalAndCubicSpawningBridge.lean#L214">kernel’s exact depth test</a> reads $p^e\mid B$ iff $P(B)\bmod p^{2e}=P(p^e)$ for $p\ge5$ prime, $e\ge1$. For the new bases $25,35$, the coordinates are $26,51$, with common remainder 1 modulo 25. Dividing by 25 gives back $1,2$. The carried remainder survives the integer division when stored together with its quotient.</p>
+<h2 id="the-height-sensitive-estimate" data-line="76">The height-sensitive estimate</h2>
+<p data-line="78">The <a href="../../FlightOfThePhoenix/ReciprocalCofactors/CofactorEstimate.lean#L16">factorial reduction</a> is exact. Set $D=7!,5^4=3,150,000$. Then</p>
+<p data-line="80">$$
+C=\frac{1327104}{21875}=\frac{2^{14}3^4}{5^5,7}=\frac{(4!)^6}{D}.
+$$</p>
+<p data-line="84">Indeed $1008\cdot 5^5=7!\cdot5^4$ and $4^6 6^6=24^6$. The numerator and denominator of the reduced fraction have the indicated prime supports. The Cauchy argument fixes those factors. There is no step that replaces 5 and 7 by arbitrary neighboring primes.</p>
+<p data-line="86">For the <a href="fb1d6abf3ef1.html">corrected model</a>, the entire pointwise bound at height $t$ is</p>
+<p data-line="88">$$
+|w(t)-\mathcal W_m^+(t)|\le
+H(s,t)=\frac{s^6}{D,[1+(st/12)^2]^2}
+\le \frac1{D\rho^6}.
+$$</p>
+<p data-line="94">Let $L_m(t)$ be the <strong>first omitted rational rail</strong>, with index $N_m$ in the zero-based sum. Direct substitution gives</p>
+<p data-line="96">$$
+L_m(t)=\frac{4B^2}{B^4+4t^2}=\frac{s}{6[1+(st/12)^2]},\qquad
+\boxed{H(s,t)=\frac{s^4}{87500}L_m(t)^2.}
+$$</p>
+<p data-line="101"><a href="../../FlightOfThePhoenix/ReciprocalCofactors/CofactorEstimate.lean#L49">Lean proves both formulas</a>. At $|t|=12\rho=B^2/2$ the price is exactly one quarter of the uniform ceiling. The formulas give an upper bound on the error. They do not assert equality with the error.</p>
+<p data-line="103">For $c\ge1$ the same change of coordinates gives the <a href="../../FlightOfThePhoenix/ReciprocalCofactors/CofactorEstimate.lean#L90">two scaling laws</a></p>
+<p data-line="105">$$
+H(s/c^2,c^2t)=c^{-12}H(s,t),\qquad
+c^{-12}H(s,t)\le H(s/c^2,t)\le c^{-4}H(s,t).
+$$</p>
+<p data-line="110">For an odd multiplier $c=2d+1$ the corresponding pronic index is $m'=cm+d$. Only the upper side of the fixed-height comparison transfers to the absolute error. The lower side compares two upper bounds.</p>
+<h2 id="verification-and-next-use" data-line="112">Verification and next use</h2>
+<p data-line="114">The <a href="../notes/PhoenixCofactors/lab/replay.py">integer and rational replay</a> uses the original precomputed prime bank, checks the unchanged sixteen-row partition, five successive wheels and 1,830 cofactor and height combinations. Two <a href="../notes/PhoenixCofactors/REPLAY.log">byte-identical runs</a> and the EFT audit passed. The three Lean modules passed independent kernel and <a href="../../FlightOfThePhoenix/ReciprocalCofactors/AXIOMS.log">axiom checks</a>.</p>
+<p data-line="116">For a spectral integral at center $t_0$, the relevant height is $t=t_0+x$. A local estimate can bound $H$ over an integration cell from the minimum of $|t_0+x|$ there. A cell crossing zero retains the full price. The <a href="../../FlightOfThePhoenix/PronicCauchy/PronicWindow.lean#L92">finite comparison</a> still needs a signed lower bound on the integral itself. The new coordinate supplies no sign by itself.</p>
+<nav><a href="../index.html">All reports</a><a href="../notes/PhoenixCofactors/README.md">Markdown</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

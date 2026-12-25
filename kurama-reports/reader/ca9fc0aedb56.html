@@ -1,0 +1,50 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Step 3 • Species aggregation and Oriel handoff · Kurama</title><link rel="stylesheet" href="../reader/style.css">
+</head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <a href="../../kurama-reports.html" style="font-size:13px;opacity:.85">← Portal</a> <a href="../../phoenix.html" style="font-size:13px;opacity:.85">Phoenix</a>
+<a href="../README.md">Shelf notes ↗</a></div></header><main><article><small>archive/EFT_Step3_Oriel_Audit/Step3.md</small><nav><a href="../index.html">All reports</a><a href="../archive/EFT_Step3_Oriel_Audit/Step3.md">Markdown</a><a href="../../ExactFlickerTheorem/research/EFT_Step3_Oriel_Audit/Step3.md">Original in research</a></nav><h1 id="step-3--species-aggregation-and-oriel-handoff" data-line="1">Step 3 • Species aggregation and Oriel handoff</h1>
+<p data-line="2">ExactFlickerTheorem v4.09.1-slim | 23 December 2026 | targeted read-only source review</p>
+<h2 id="decision" data-line="4">Decision</h2>
+<p data-line="5">Keep the 14 original tags. Compute the proposed Oriel observable per term before discarding its prime support, reciprocal band and exponent. An auxiliary moment is sufficient for a fixed observable. Retain the term data if later queries can change the anchor or band. Treat Oriel15 as experimental until the v424 E6 membership rule is recovered. No changes to kernel or to the previous package.</p>
+<h2 id="source-trace" data-line="7">Source trace</h2>
+<p data-line="8">Numbers refer to the Lean source list below. These are distinct constructions, not a single sequential conversion.</p>
+<ul data-line="10">
+<li>[1] kernelFourteenSeries_partition sums masked series exactly for Re(s)&gt;1 and bounded weights. The total does not retain the individual terms.</li>
+<li>[2] deterministicExactSpecies14_partition_coarsening_and_purePk proves finite equalities for Re(s)&gt;0 with bounded phases. P_A, P_B and P_SQ match separately. SQ_A+SQ_B+SQ_SQ maps to psSQ. The seven C-bearing terms match the sum of four pseudo terms collectively. This statement alone gives no individual inversion. The complete B14 record still exists.</li>
+<li>[3] The FTDM master bridge passes H_PQC, H_Q and H_P limits at Re(s)&gt;1. The contour equality is a separate conjunct. The last positivity implication there assumes critical-line zeros and a residue-shift contract. It cannot supply those zeros from the species limits. [11] references separate explicit formula discharges; this is not a claim that every route still needs that contract.</li>
+<li>[6] primePowerWeilTerm tests isSingleSourceFlicker before summing. It retains both character and conjugate inside each term. On prime powers only six exact tags occur. [4] defines another three-way exponent partition: P_A | SQ_A + SQ_B | C_A + SQ_A_C_A + SQ_B_C_A. This correspondence follows from exponents. I did not establish a direct call from [6] to [4].</li>
+<li>[5] The cyclotomic Q12 twist adds four characters at n. Since the prime term is additive in the twist including its conjugate, that preserves the sum. Separate character diagnostics require retaining the components. [7] explicitly distinguishes two Gaussian primes of norm 5 with phases 1 and i, whose squares cancel. Norm alone does not determine that twist.</li>
+<li>[9] gives the chiral difference. The staged Oriel15 uses a rational k-Crescent. [8] uses ((sigma-1)^2+t^2)/(sigma^2+t^2) and a Taylor lower-bound hypothesis. [10] concerns complex inversion. A transfer theorem must specify the coordinate map, domain, scaling and error before a rational diagnostic can enter this analytic bound.</li>
+</ul>
+<h2 id="exact-test-and-criterion" data-line="17">Exact test and criterion</h2>
+<p data-line="18">For an odd prime support [p] and y=q^k, use the proposed signed weight
+w(x)=chi4(p)/(p-chi4(p)) * (y-x)/(y+x). Use the same band [1/50,1/20) in 1/x and y=27.
+For x=25 and 49 the weights are 1/104 and 11/304. With synthetic amplitudes +1,-1 the raw sum is zero and the weighted sum is -105/3952. The all-zero input shares that raw sum. This tests information recovery for arbitrary inputs. It does not show that actual zeta coefficients take these values or that E6 selects both.</p>
+<p data-line="22">For each group G let A_G=sum a_n and M_G=sum w_n a_n. For arbitrary amplitudes M_G is recoverable from A_G alone iff w is constant on G. Sufficiency follows by factoring. Necessity follows by taking +1,-1 on any unequal pair. More generally choose c_G and retain the residual sum (w_n-c_G)a_n. Its modulus is bounded by sum |w_n-c_G||a_n|. A later squared-norm computation must include cross terms between groups.</p>
+<h2 id="acceptance-tests-for-the-integrator" data-line="24">Acceptance tests for the integrator</h2>
+<ol data-line="25">
+<li>Recover the v424 selector and its domain. Prove how prime support is derived from x, including p=2, UNIT, repeats and any multi-prime case. The staged ps argument is supplied externally. Keep the original full coefficient in the baseline.</li>
+<li>For a fixed band and anchor, accumulate A_G and M_G separately. Recombine each against its own ungrouped reference. Include the conjugate and negative-log term. For a weight depending on a character, apply it before combining characters. Keep the 720 prefix/tail split consistent.</li>
+<li>Prove summability for the selected weighted kernel before interchanging infinite sums. For valid odd prime lists the chiral difference has modulus at most 1, and the positive-input Crescent has modulus below 1. Absolute summability of the original term would suffice by domination.</li>
+<li>Compare the resulting bound to the exact analytic requirement in [8], err_rs &lt; m_slope<em>delta - K_curv</em>delta^2. No improvement is inferred from conservation. A positive lower bound for the actual analytic function still requires the Taylor certificate and full height coverage.</li>
+</ol>
+<p data-line="30">Run python3 audit.py for an exact finite test. The fixtures use synthetic signed amplitudes, odd primes through 1000, exponents 1–10 and powers at most 100000. No Lean build or exhaustive import-graph validation was performed.</p>
+<h2 id="source-files-and-starting-lines" data-line="32">Source files and starting lines</h2>
+<ol data-line="33">
+<li><a href="https://drive.google.com/file/d/1EV4jDaaCAH5PDGNDbLsi0jdj2b54psoT/view?usp=drivesdk">NativeSpeciesEulerAndPeriodicLBridge.lean</a> — 134</li>
+<li><a href="https://drive.google.com/file/d/1aHr-huKgZH-tDuClZd65S9D6ji1lI24l/view?usp=drivesdk">DeterministicExactSpecies14AndProjectedCircleBridge.lean</a> — 105</li>
+<li><a href="https://drive.google.com/file/d/1z90UpHoRKkkNpozbDjPvWRebeU27YyCf/view?usp=drivesdk">DeterministicFTDMExactSpeciesRHBridge.lean</a> — 320</li>
+<li><a href="https://drive.google.com/file/d/1BWSROehTmYbKWc3qp3mKV4npOq8ndHOB/view?usp=drivesdk">SpeciesResolvedSpectralContourMellinAndEvenKERHBridge.lean</a> — 146</li>
+<li><a href="https://drive.google.com/file/d/1PB9J-eWM_Kvymng8lBvoTpSQeUxoKVXy/view?usp=drivesdk">DedekindCyclotomic12WeilExplicitDischargeBridge.lean</a> — 261</li>
+<li><a href="https://drive.google.com/file/d/1wpwGT0gVuNZgVkB6ikhJxTG2MwHSwvGo/view?usp=drivesdk">GuinandWeilExplicitFormulaBridge.lean</a> — 494</li>
+<li><a href="https://drive.google.com/file/d/1f54Lj7eYE9k_aAssV2BNBYx2jyhS1OEh/view?usp=drivesdk">GaussianNineChannelFPSKAndHRegBridge.lean</a> — 122</li>
+<li><a href="https://drive.google.com/file/d/1c1q_557we4RmSmxxmcvtcB2emHtntcYg/view?usp=drivesdk">OuroborosV409b_Burner4TwoSidedLehmerCliffPsi0Psi1Bridge.lean</a> — 465</li>
+<li><a href="https://drive.google.com/file/d/1-5o7bkFdjxSZ77FKrqVHYjJpNoUNnx2S/view?usp=drivesdk">KiraraV414_ChiralOrielPowerTowerAndGaussianTotientBridge.lean</a> — 154</li>
+<li><a href="https://drive.google.com/file/d/1v6wrb4rVuGtbE6EtygaXo620YcmyPqf2/view?usp=drivesdk">Crescent085PencilBeltramiHNFAndFLogBooleBridge.lean</a> — module</li>
+<li><a href="https://drive.google.com/file/d/14DycufYTgB4Sr_qlw9aDIKWSLM4I3Sf1/view?usp=drivesdk">ERHThreeChannelDecoupledAlignmentBridge.lean</a> — 342</li>
+</ol>
+<nav><a href="../index.html">All reports</a><a href="../archive/EFT_Step3_Oriel_Audit/Step3.md">Markdown</a><a href="../../ExactFlickerTheorem/research/EFT_Step3_Oriel_Audit/Step3.md">Original in research</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

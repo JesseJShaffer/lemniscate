@@ -1,0 +1,82 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kurama v437 · The fourth tower · Kurama</title><link rel="stylesheet" href="../reader/style.css">
+</head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <a href="../../kurama-reports.html" style="font-size:13px;opacity:.85">← Portal</a> <a href="../../phoenix.html" style="font-size:13px;opacity:.85">Phoenix</a>
+<a href="../README.md">Shelf notes ↗</a></div></header><main><article><small>archive/Sol_Kurama_FourthTowerOrigamiPascalLimiterAndPronicCatalan_v437/README.md</small><nav><a href="../index.html">All reports</a><a href="../archive/Sol_Kurama_FourthTowerOrigamiPascalLimiterAndPronicCatalan_v437/README.md">Markdown</a><a href="../../ExactFlickerTheorem/research/Sol_Kurama_FourthTowerOrigamiPascalLimiterAndPronicCatalan_v437/README.md">Original in research</a></nav><h1 id="kurama-v437--the-fourth-tower" data-line="1">Kurama v437 · The fourth tower</h1>
+<p data-line="3"><strong>The fourth tower keeps the prime's sign before squaring.</strong> In the 2,283-shell replay the shared square reserve dropped from 10,359 to 4,416 addresses. All 302 repeated bounded four-cell hosts survived. The conservative all-rail check gained 117 shells. The uniform decoder and the reserve bounds are proved independently of this sample.</p>
+<p data-line="5">This is Track A for the Ouroboros, Kirara and the Tanuki Librarian. See <a href="a6fef355edf2.html">the contract</a>, <a href="../../ExactFlickerTheorem/research/Sol_Kurama_FourthTowerOrigamiPascalLimiterAndPronicCatalan_v437/receipt_437.json">the compact receipt</a> and <a href="../../ExactFlickerTheorem/research/Sol_Kurama_FourthTowerOrigamiPascalLimiterAndPronicCatalan_v437/VERIFY.log">verification</a>.</p>
+<h2 id="how-the-reserve-works" data-line="7">How the reserve works</h2>
+<p data-line="9"><a href="../../ExactFlickerTheorem/research/Sol_Kurama_FourthTowerOrigamiPascalLimiterAndPronicCatalan_v437/FourthTowerOrigamiReserveAndPascalLimiter437.lean">FourthTowerOrigamiReserveAndPascalLimiter437.lean</a> uses Kirara's #174 crease. For every k ≥ 2 the values at (1,1) and (1,−1) are 0 and 2⌊k/2⌋. Thus the projector returns exactly 1 and 0. Higher k preserves the very same accepted set. The gain comes from retaining the sign of p while x still determines the parent.</p>
+<p data-line="11">For x = p²u in the v436 screened union, keep x when some witness p accepts its parent rail. The permitted p residues are 1 and 5 for parents 1 or 5, 1 and 7 for parent 7, and 1 and 11 for parent 11. The filtered union charges each x once. Theorems parent_four, repeat_inside and fourth_reserve use parent_sign_read and full_copies to prove, for every N ≥ 33 and rail selection T,</p>
+<pre data-line="13"><code>sum of selected repeated four-cell hosts ≤ orientedSquarePrice N T ≤ screenedPrice N T.
+</code></pre>
+<p data-line="15">The 302 consist of 244 in −C, 52 in B and 6 in C. At N = 2310, x = 5,339,909 = 53² · 1901 has two primitive cells (190,2303) and (847,2150). The extra candidate (1378,1855) has gcd(x,2ab) = 2809. A square witness alone cannot certify four cells.</p>
+<h2 id="the-ouroboross-multiplicity-limits" data-line="17">The Ouroboros's multiplicity limits</h2>
+<p data-line="19">A composition of k ≥ 1 uses any subset of k−1 cuts. Exactly m cuts admit choose(k−1,m) choices. For any increasing eligible prime list P indexed from zero, top_limit and oriel_max allow skipped primes and bound each ordered composition by the last e.length entries strictly below index L. The bound is attained by those consecutive ranks. For a fixed final owner g, Lock A uses the largest two eligible predecessors a,b. If abg ≤ N², lock_excludes_owner excludes the entire distinct triple fibre. The replay excluded 513 of 3,824 Band C candidate (N,g) pairs. At N = 2217, 163 · 167 · 173 = 4,709,233 ≤ 4,915,089 even though 173³ exceeds the lower edge.</p>
+<p data-line="21">For A = abg, B = b²g, C = bg², D = g³ the exact identities are BD = C² and A+C−2B = bg(a+g−2b). Equal gaps give the arithmetic progression. Irregular prime gaps leave the displayed correction. The geometric ladder retains the degree-two crease in its second difference. The factorial power difference assumes p ≥ 2 and k ≥ 3. Its fourth-power divisibility by 24p² assumes prime p ≥ 5.</p>
+<p data-line="23">At N ≥ 55, double_separates uses FiveVen's mod-60 owner cap to separate genuine Band B doubles. The paired invoice retains 441 admissible second windows, of which 15 actually contain both hosts. The two cofactors differ by 12 and are coprime. Summing four independent mod-60 capacities would lose that coupling.</p>
+<h2 id="reading-cardinality-from-the-midpoint" data-line="25">Reading cardinality from the midpoint</h2>
+<p data-line="27"><a href="../../ExactFlickerTheorem/research/Sol_Kurama_FourthTowerOrigamiPascalLimiterAndPronicCatalan_v437/PronicMidpointCatalanDecoderAndOrientedCalibratedGate437.lean">PronicMidpointCatalanDecoderAndOrientedCalibratedGate437.lean</a> takes arbitrary subsets of shell addresses coprime to six. Put M = N(N+1). On one side of M the distance sum on a single mod-12 rail satisfies 24 Σd ≤ (N+6)². Removing the largest distance shrinks the remaining radius by at least twelve. The two sides have opposite error signs so either side alone bounds the signed error in its own direction.</p>
+<p data-line="29">For N ≥ 33, each rail has absolute decoding error at most (2N+3)(N+6)²/(24N³) &lt; 1/8. A sign lane has twice this bound, strictly below 1/4. With C± the positive reciprocal-square masses on the two lanes, rounding M²(C+ + C−) recovers cardinality. Rounding M²(C+ − C−) recovers signed imbalance, using the production catalanWeightQ. read_supply applies this to the actual selected singleton sets.</p>
+<p data-line="31">The replay checked 9,132 sign-by-arm moments and 576 rail-by-species bins, of which 242 were populated. It also recovered 144 combined counts and signed imbalances. Each reciprocal has directed error below 2⁻⁹⁶. The upper error uses the rail capacity. The receipt label pair denotes two primitive cells, including nonsquarefree hosts. At N = 579 the recovered scores were (−32,0,2,4). Selection retained rails 7 and 11.</p>
+<h2 id="physical-comparison-and-exact-boundary" data-line="33">Physical comparison and exact boundary</h2>
+<table data-line="35">
+<thead>
+<tr>
+<th style="text-align:right">N</th>
+<th style="text-align:right">Previous all-rail margin</th>
+<th style="text-align:right">Oriented margin</th>
+<th>C owners removed</th>
+</tr>
+</thead>
+<tbody data-line="37">
+<tr>
+<td style="text-align:right">2310</td>
+<td style="text-align:right">74</td>
+<td style="text-align:right">106</td>
+<td>179</td>
+</tr>
+<tr data-line="38">
+<td style="text-align:right">5000</td>
+<td style="text-align:right">165</td>
+<td style="text-align:right">221</td>
+<td>293</td>
+</tr>
+<tr data-line="39">
+<td style="text-align:right">19180</td>
+<td style="text-align:right">663</td>
+<td style="text-align:right">727</td>
+<td>719</td>
+</tr>
+<tr data-line="40">
+<td style="text-align:right">30030</td>
+<td style="text-align:right">997</td>
+<td style="text-align:right">1093</td>
+<td>967, 971</td>
+</tr>
+<tr data-line="41">
+<td style="text-align:right">100003</td>
+<td style="text-align:right">2886</td>
+<td style="text-align:right">3094</td>
+<td>2161</td>
+</tr>
+<tr data-line="42">
+<td style="text-align:right">250000</td>
+<td style="text-align:right">6019</td>
+<td style="text-align:right">6307</td>
+<td>3989</td>
+</tr>
+</tbody>
+</table>
+<p data-line="44">The conservative integer test passed 2,134 before and 2,251 after. All 32 remaining misses have N ≤ 936. The v436 selection below 2310 and the oriented invoice thereafter passed the calibrated test on every sampled root. The roster covers 33 through 2309 and the six landmarks only. Prime deletion, raw w⁺ and w⁺/2 gave zero false positives using the direct signed score before conservative overcharges. Of 242,550 positive-weight ghost rows, 392 had nonzero cost. The cube reserve is charged once on the physical and deleted carriers and has zero ghost weight.</p>
+<p data-line="46">Theorem old_implies_oriented transports Kurama436.CalibratedCheck forward. In old_exact the reverse comparison restores eight times the saved invoice. Theorem w1_sufficient uses W1's refined upper enclosure of 183681/250000. Theorem centered_iff accounts for both sides of the centering and retains the v436 calibration offset. Theorems oriented_floor and oriented_target give the conditional route through OrielRailFloor to LegendreConjectureTarget.</p>
+<h3 id="next-symbolic-lean-obligation" data-line="48">Next symbolic Lean obligation</h3>
+<pre><code data-line="50" class="language-lean">Kurama437.OrientedCheck
+∀ N : ℕ, 33 ≤ N → ∃ T ⊆ mod12UnitRailsFinset, (N &lt; transition → T = winners N) ∧
+    centered N T w1 &lt; (1-w1) * pronicSupply N T
+</code></pre>
+<nav><a href="../index.html">All reports</a><a href="../archive/Sol_Kurama_FourthTowerOrigamiPascalLimiterAndPronicCatalan_v437/README.md">Markdown</a><a href="../../ExactFlickerTheorem/research/Sol_Kurama_FourthTowerOrigamiPascalLimiterAndPronicCatalan_v437/README.md">Original in research</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

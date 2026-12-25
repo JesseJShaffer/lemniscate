@@ -1,0 +1,34 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phoenix 9B.10 • Dyadic gates · Kurama</title><link rel="stylesheet" href="../reader/style.css">
+</head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <a href="../../kurama-reports.html" style="font-size:13px;opacity:.85">← Portal</a> <a href="../../phoenix.html" style="font-size:13px;opacity:.85">Phoenix</a>
+<a href="../README.md">Shelf notes ↗</a></div></header><main><article><small>archive/EFT_Step9B10_Dyadic_Gates/README.md</small><nav><a href="../index.html">All reports</a><a href="../archive/EFT_Step9B10_Dyadic_Gates/README.md">Markdown</a><a href="../../ExactFlickerTheorem/research/EFT_Step9B10_Dyadic_Gates/README.md">Original in research</a></nav><h1 id="phoenix-9b10--dyadic-gates" data-line="1">Phoenix 9B.10 • Dyadic gates</h1>
+<h2 id="adventure-log-index" data-line="3">Adventure log index</h2>
+<p data-line="4">Volume 1, Act VIII, lines 140–148 gives the original four gates and the distinction between multiplying by zero and raising to zero. Act XIV, lines 270–275 adds ThreeVen. Act XVI, lines 319–345 develops FiveVen and inserts 4. Search for “Complete 7-Tier Sky-Bridge Gate Tower” at line 337. Act XXVII, line 676 gives the dual-raster application. Act XXXVI, line 923 pairs kernels #173 and #174. Act LI, line 1329 discusses the binary pump.
+Volume 2, Act LXXIV, line 295 lists Crescent085NorthCuspGate (GAP-R2A), Crescent085SouthPoleSiegelGate (GAP-R1C), and Walsh energy. Lines 724–727 discuss the vertical p^k tower.</p>
+<p data-line="7">Read-only source checks</p>
+<ul data-line="8">
+<li><a href="https://drive.google.com/file/d/1_SmDEcbsGLL6qRtUA3Ke-sISUBiFSpt_/view">#173</a> classifySkyBridgeTier sends 0,1,2,3,4,5 to distinct constructors and every input ≥6 to minorPvenGe7. The name alone supplies no primality or ≥7 proof. The log treats 6 separately as 2·3.</li>
+<li><a href="https://drive.google.com/file/d/1ozVawZka7iZGjKrdqE3BhX50nK-uKeQ_/view">#174</a> origamiHField at degree 2 gives H(x)=(x²−x)/2. weighted_origami_D2_variance_identity uses rational inputs and a weighted mean hypothesis. The real polynomial identities below are direct extensions. Use positive multiplicities for zero detection. Signed weights can cancel.</li>
+</ul>
+<h2 id="exact-fold-and-phase" data-line="11">Exact fold and phase</h2>
+<p data-line="12">For s=x+it in the open strip, the #085 defect |s|²(1−|1−1/s|²) equals 2x−1. This removes the height denominator. Its square equals 8H(x)+1, the per-point normalized phase energy of 9B.9 for t≠0. Use the real coordinate x, never H(s) as a positive energy.
+H(2x)=4H(x)+x. The MUR pair has excess
+H(Dx)+H(D(1−x))−2H(D/2)=D²(x−1/2)².
+For D=2,4,8 this gives 1,4,16 times the squared defect. The earlier coefficients alone do not imply an iteration. Here doubling D defines one. This is p^k at p=2, distinct from iterated squaring 2,4,16,256. Center first so reflection is exact and the anchor contributes zero.</p>
+<h2 id="integer-gate-and-count-interface" data-line="17">Integer gate and count interface</h2>
+<p data-line="18">At depth k≥1 take D=2^k, d=|x−1/2|, r=floor(Dd). Use integer MUR endpoints D/2±r. The excess is r². This is a new diagnostic, not an existing kernel classification. Since floor(2Dd)=2r+b with b either zero or one, the next excess is 4r²+b(4r+1). The correction is the odd increment between consecutive squares.</p>
+<p data-line="20">Take nested finite multisets Z_k of nontrivial zeta zeros exhausting all heights, retaining multiplicity. Let T_k sum r² over Z_k. Then T_(k+1)≥4T_k, including any newcomers. Equivalently, letting C_k(j) count points with d≥j/D,
+T_k = sum over j=1..D/2 of (2j−1) C_k(j).
+This follows by summing the first r odd numbers. Exact counts require inclusive thresholds. For each point 0≤d²−r²/D²≤1/D.</p>
+<p data-line="24">RH is equivalent to liminf T_k/4^k = 0. On-line points give zero. A single off-line zero eventually enters and has r≥1 at some level K. Every later normalized total is at least 4^(−K). This also works on any unbounded subsequence. An independent bound T_k≤C·2^k there would suffice. Dividing by population size could lose a persistent exception. The same logic requires a separately exhaustive zero family for any generalized target.</p>
+<h2 id="signed-interference" data-line="26">Signed interference</h2>
+<p data-line="27">Keep v=sign(x−1/2)r per occurrence. Pad with zeros to a power of eight if needed. Each Walsh butterfly (a+b,a−b) doubles squared energy. Three stages multiply it by eight. For length n=8^m the unnormalized output energy is n T_k. A vanishing constant coefficient only records cancellation. Reflection pairs can have all their energy in the difference channel. These stages change coordinates at fixed k and must not be counted as grid refinement.</p>
+<h2 id="integration-target" data-line="29">Integration target</h2>
+<p data-line="30">A sufficient bridge would majorize each C_k(j) by certified counts from the kernel whose odd-weighted sum grows subquadratically in D along unbounded depths. Alternatively, bound the total directly. A certificate must include all zero multiplicities. Arithmetic carrier counts alone have no established domination here. A finite check can bound C_k(j) by counting all unresolved roots plus roots in certified boxes meeting the threshold, excluding boxes confined to d&lt;j/D. Never infer on-line status from r=0 at one finite depth.</p>
+<p data-line="32">Run python3 gates.py. Synthetic rational examples only. PhoenixDyadicGates.lean is an uncompiled Mathlib draft covering algebra and conditional persistence. The floor and zero-count arguments above are mathematical proofs on paper. No analytic bound or RH closure is claimed.</p>
+<nav><a href="../index.html">All reports</a><a href="../archive/EFT_Step9B10_Dyadic_Gates/README.md">Markdown</a><a href="../../ExactFlickerTheorem/research/EFT_Step9B10_Dyadic_Gates/README.md">Original in research</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

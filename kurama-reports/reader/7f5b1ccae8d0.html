@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rail 11 and the reflected endpoint · Kurama</title><link rel="stylesheet" href="../reader/style.css">
+</head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <a href="../../kurama-reports.html" style="font-size:13px;opacity:.85">← Portal</a> <a href="../../phoenix.html" style="font-size:13px;opacity:.85">Phoenix</a>
+<a href="../README.md">Shelf notes ↗</a></div></header><main><article><small>archive/Astra_Kurama9thTail_DyadicHenselRowSplitRail11AndMultiLanternCover_v424/PELL.md</small><nav><a href="../index.html">All reports</a><a href="../archive/Astra_Kurama9thTail_DyadicHenselRowSplitRail11AndMultiLanternCover_v424/PELL.md">Markdown</a><a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_DyadicHenselRowSplitRail11AndMultiLanternCover_v424/PELL.md">Original in research</a></nav><h1 id="rail-11-and-the-reflected-endpoint" data-line="1">Rail 11 and the reflected endpoint</h1>
+<p data-line="3">The production definition <code>LegendreGammaCrossing.InertForm.inertCell</code> uses (0&lt;a&lt;b) and (a^2+x=3b^2). This gives exactly the reflected component of <code>railCells</code>. Its shell bound is (b\le N).</p>
+<h2 id="why-the-proposed-clip-loses-a-prime" data-line="5">Why the proposed clip loses a prime</h2>
+<p data-line="7">At (N=13), (x=191=3\cdot8^2-1^2) has primitive cell ((1,8)). The alternate sector (b&lt;a&lt;2b), (b\le N+1), has no such cell. (b) would have to be 10 through 14 and the five possible squares are 109, 172, 241, 316 and 397. <code>clipped_wedge_miss</code> proves the failure including the shell and coprimality conditions.</p>
+<p data-line="9">The two charts have an exact change of coordinates
+[
+(a,b)\longmapsto(3b-2a,2b-a).
+]
+It preserves (3b^2-a^2), commutes with scaling, squares to the identity on the indicated sectors, and sends (0&lt;a&lt;b) to (b'&lt;a') with (2a'&lt;3b'). The converse holds. The safe transformed height is (b'&lt;2N). Here the transformed pair is ((22,15)). <code>PellReturn424</code> proves these maps and bounds. We use the production sector throughout the row calculation. Both sectors are homogeneous, as proved by <code>wedge_scale</code> and <code>inert_scale</code>.</p>
+<h2 id="scales-and-rows" data-line="15">Scales and rows</h2>
+<p data-line="17">Use the same squarefree scales as v423. On writing ((a,b)=(du,dv)), the value is (d^2(3v^2-u^2)), with (0&lt;u&lt;v). The inner norm is at least 11, so the common cap (\lfloor\sqrt{(N^2+2N)/5}\rfloor) suffices. Any common scale divides the address, so on a unit bucket the scale also avoids the ruler's factors. Each physical pair occurs once at each common squarefree scale. This multiplicity is odd exactly for primitive pairs. <code>pell_equiv</code> and <code>pell_mobius_rows</code> prove the reindexing and parity identities.</p>
+<p data-line="19">Set
+[
+R(T,d,v)=\left\lfloor\sqrt{\max(0,3v^2-1-\lfloor T/d^2\rfloor)}\right\rfloor.
+]
+For positive (u) the condition (u\le R(T,d,v)) is equivalent to the scaled value being strictly above (T). Hence the horizontal row starts at (L=1+R(N^2+2N,d,v)) and ends at (H=\min(v-1,N,R(N^2,d,v))). Test the scaled value directly modulo (W) at (L+j), (0\le j&lt;W). No inverse is needed. For an occupied progression both the initial index and its translates in the row are below (v), so natural-number subtraction is exact. Its odd contribution is precisely
+[
+L+j\le H\quad\text{and}\quad (H-L-j)\bmod(2W)&lt;W.
+]
+<code>pell_count</code> and <code>pell_endpoint</code> prove these steps using the v423 progression count.</p>
+<h2 id="correction-and-gate" data-line="29">Correction and gate</h2>
+<p data-line="31">For each distinct root-power address (x) in the bucket, each row has at most one candidate (u=\lfloor\sqrt{\max(0,3v^2-\lfloor x/d^2\rfloor)}\rfloor). Retest the bounds and exact equation there. These unfiltered point counts give the primitive parity at the address. Adding this correction to the AP endpoint parity removes odd prime powers. No coordinate gcd or primality test enters the evaluation.</p>
+<p data-line="33"><code>all_row_exact</code> and <code>all_row_gate</code> select the reflected row on 11 modulo 12 and the v423 positive rows on 1, 5 and 7. For (N\ge2), (W&gt;0), (12\mid W) and a unit residue on these rails, a positive corrected bit certifies a prime in the open shell. They give no universal assertion that a prescribed ruler has such a bit.</p>
+<p data-line="35">The sum <code>allRowMass</code> ranges over unit residues exactly once. If every address in <code>railRows N</code> is a unit modulo (W), <code>all_row_mass</code> identifies this sum with the complete <code>zResidueFold N W</code>. This side condition holds for (W=3\cdot 2^j) with (j\ge2). More generally, <code>all_row_prime_mass</code> requires coprimality only for shell primes. Any skipped non-unit bucket then has corrected mass zero. This yields <code>all_row_factorial</code> for every (4\le k\le N^2), even if (k!) is larger than the whole shell. The relevant bound is on the index (k), since a prime dividing (k!) is at most (k).</p>
+<nav><a href="../index.html">All reports</a><a href="../archive/Astra_Kurama9thTail_DyadicHenselRowSplitRail11AndMultiLanternCover_v424/PELL.md">Markdown</a><a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_DyadicHenselRowSplitRail11AndMultiLanternCover_v424/PELL.md">Original in research</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

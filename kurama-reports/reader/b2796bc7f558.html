@@ -1,0 +1,115 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What the two mirrors measure · Kurama</title><link rel="stylesheet" href="../reader/style.css">
+</head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <a href="../../kurama-reports.html" style="font-size:13px;opacity:.85">← Portal</a> <a href="../../phoenix.html" style="font-size:13px;opacity:.85">Phoenix</a>
+<a href="../README.md">Shelf notes ↗</a></div></header><main><article><small>archive/Astra_Kurama9thTail_BilateralMirrorMoments_v408/MIRRORS.md</small><nav><a href="../index.html">All reports</a><a href="../archive/Astra_Kurama9thTail_BilateralMirrorMoments_v408/MIRRORS.md">Markdown</a><a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_BilateralMirrorMoments_v408/MIRRORS.md">Original in research</a></nav><h1 id="what-the-two-mirrors-measure" data-line="1">What the two mirrors measure</h1>
+<h2 id="supply-from-the-quartic" data-line="3">Supply from the quartic</h2>
+<p data-line="5">On each open shell use the v407 six-chart minimum, screened through $z=\lfloor\sqrt[3]{N^2+2N}\rfloor$. The FiveVen twists are $D\in{1,-1,-2,-3}$. Preserve the existing exception branches in <a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_WaveWithinWave_v407/TwistPoly.lean">TwistPoly</a>, including 73 and 97 modulo 120. The direct polynomial scan in v407 checked 99 roots. The following alternative first generates a list of witnesses with no yTrim data and no prime labels.</p>
+<p data-line="7">For the quadratic read seek $x\mid a^2-5Db^2$ with $b$ invertible. A multiple of $x$ suffices. The six v407 cones themselves do not define a new cone for $5D$. For the quartic read, <a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_BilateralMirrorMoments_v408/NormDescent.lean">NormDescent</a> reduces the test modulo $x$ to</p>
+<p data-line="9">$$R^2=R+1,\qquad v^2=D(R-3),\qquad t(R+2)=v.$$</p>
+<p data-line="11">These imply $5t^4+10Dt^2+D^2=0$ when $5$ is invertible. The reverse implication requires $4D$ invertible. A small <strong>binary</strong> quartic box alone only has order $\sqrt x$ pairs. Instead use four coordinates with</p>
+<p data-line="13">$$s=a^2+b^2+D(3c^2+2e^2-2ce),\qquad k=2ab+b^2-D(c^2-e^2-4ce).$$</p>
+<p data-line="15">If $x\mid s^2+sk-k^2$, take $R=-s/k$ and $t=(a+bR)/((c+eR)(R+2))$ when both denominators are invertible. <a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_BilateralMirrorMoments_v408/NormRaster.lean">NormRaster</a> proves this implication over integer divisibility, including composite hosts. <a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_BilateralMirrorMoments_v408/raster.cpp">raster.cpp</a> emits the reduced roots. <a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_BilateralMirrorMoments_v408/geo.py">geo.py</a> checks the original congruence separately for every positive witness.</p>
+<p data-line="17">For roots in $[a_0,b_0)$, the quadratic coordinates run from 1 to $b_0$. The quartic pass uses $L=\lceil\sqrt{b_0}\rceil$, bounds $2L,2L,L,L$ up to independent vector signs, and norm multipliers 1 through 16. These are finite work choices. Only certified positive cells contribute. With fixed multipliers the norm pass visits order $b_0^2$ grid points, amortized order $b_0$ per root on a band of proportional length. This counts visits, excluding bit costs, modular inversions, the independent audit and the other raster steps. This implementation limits the upper root to 10,000 and the dense span to ten million. Neither is a mathematical cutoff.</p>
+<p data-line="19">On the moving band the scan verified 338,429 quadratic and 163,959 quartic witnesses. The quadratic exceptions add 11,266 and 11,396 addresses on rails 73 and 97. The cyclic exceptions contribute 191,843 addresses. These are addresses before multiplicity. The post-scan audit checks the equality $F(x)=1_{\rm prime}(x)+2,1_{\rm debit}(x)$ <strong>address by address</strong>, including all zero cells. It certifies finite saturation of the upper bounds. No universal box-completeness claim is used.</p>
+<table data-line="21">
+<thead>
+<tr>
+<th>Read</th>
+<th style="text-align:right">$F$</th>
+<th style="text-align:right">$Y$</th>
+<th style="text-align:right">$F-2Y$</th>
+<th style="text-align:right">Minimum $F$</th>
+</tr>
+</thead>
+<tbody data-line="23">
+<tr>
+<td>Six charts</td>
+<td style="text-align:right">436,923</td>
+<td style="text-align:right">49,386</td>
+<td style="text-align:right">338,151</td>
+<td style="text-align:right">364</td>
+</tr>
+<tr data-line="24">
+<td>Quadratic</td>
+<td style="text-align:right">384,031</td>
+<td style="text-align:right">22,940</td>
+<td style="text-align:right">338,151</td>
+<td style="text-align:right">318</td>
+</tr>
+<tr data-line="25">
+<td>Cyclic</td>
+<td style="text-align:right">373,453</td>
+<td style="text-align:right">17,651</td>
+<td style="text-align:right">338,151</td>
+<td style="text-align:right">306</td>
+</tr>
+</tbody>
+</table>
+<p data-line="27">For a shared head use 220, the upper cut. The cyclic counts then become 372,997 and 17,423 with the same net. The extra panel $5000\le N\le5010$ gave 7,114 and 308, hence 6,498.</p>
+<h2 id="reflection-and-signed-energy" data-line="29">Reflection and signed energy</h2>
+<p data-line="31">For a radius $r\le N$, $K=2r+1$, <a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_BilateralMirrorMoments_v408/StitchShell.lean">StitchShell</a> stitches exactly $2KN$ addresses by removing $2r$ internal squares. <a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_BilateralMirrorMoments_v408/StitchPulse.lean">StitchPulse</a> proves a raw floor of $2K-1$ multiples of a prime $p\le N$, sharp for $r=1$ and $p=N$ prime above 3. <a href="73ddd361b8a6.html">CLOCKS.md</a> gives counterexamples to applying the raw count to screened hits. <a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_BilateralMirrorMoments_v408/OwnerPins.lean">OwnerPins</a> and <a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_BilateralMirrorMoments_v408/OwnerClip.lean">OwnerClip</a> put each admitted pair at $z&lt;p\le i&lt;u\le (i^2+2i)/(z+1)$. The upper prime owns at most one odd address in that shell. The lower prime owns at most $1+\lfloor(i-1)/p\rfloor$.</p>
+<p data-line="33">Write $\beta_{ij}=F_iY_j-F_jY_i$ and $(A,C,H)=(\sum F_i^2,\sum F_iY_i,\sum Y_i^2)$. <a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_BilateralMirrorMoments_v408/OwnerEnergy.lean">OwnerEnergy</a> computes $4(AH-C^2)=2\sum_{i,j}\beta_{ij}^2$. In each square the first factor of $\beta_{ij}$ is summed by least owners and the second by greatest owners. The rectangular sum includes negative cross terms. The two ownership reads describe the same debit.</p>
+<p data-line="35">For all unordered pairs of roots separated by 1 through 10 in the main band, the cyclic sum of squared tilts was 37,948,190,022. Multiplying the two owner absolute sums first gave 1,564,022,287,078. Keeping the signs recovers the original energy exactly. This is a comparison against a loose estimate. Pairing the opposite pronic arms and taking absolute values by arm gave 72,186,674,498 versus 71,268,400,314 for matching arms. Four cyclic debit rows occurred at unpaired endpoints $N(N+1)+N$. They stay in a separate third class.</p>
+<h2 id="a-gate-for-one-prescribed-center" data-line="37">A gate for one prescribed center</h2>
+<p data-line="39">For $j=1,\ldots,r$ put $U_j=F_{N-j}+F_{N+j}$, $V_j=Y_{N-j}+Y_{N+j}$, $S=\sum_j(U_j-2V_j)$ and $D_j=F_NV_j-Y_NU_j$. With $0\le m\le F_N$, <a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_BilateralMirrorMoments_v408/MirrorCenter.lean">MirrorCenter</a> and <a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_BilateralMirrorMoments_v408/MirrorReceiver.lean">MirrorReceiver</a> prove</p>
+<p data-line="41">$$S&gt;0,\qquad 4r\sum_j D_j^2 &lt; m^2 S^2\quad\Longrightarrow\quad \mathrm{ShellPrime}(N)$$</p>
+<p data-line="43">for a protected v407 read and valid center head. Indeed $F_N(U_j-2V_j)+2D_j=(F_N-2Y_N)U_j$. A dark center forces the reverse bound by Cauchy. Pairing before squaring saves exactly $4r\sum_j(\beta_{N,N-j}-\beta_{N,N+j})^2$ against the corresponding unpaired estimate. Any pairing has this identity. The alternate directed version with $m=F_N$ is equivalent to positive center credit plus at least one positive paired neighbor. Using it with that exact floor would just relocate the question.</p>
+<p data-line="45">The determinant uses the minimum of its own window. For the center tests below $m$ is the empirical minimum over the entire panel for that channel. The two gates have different conclusions. The determinant covers every member, the paired test only the center.</p>
+<table data-line="47">
+<thead>
+<tr>
+<th>Cyclic window</th>
+<th style="text-align:right">Centers</th>
+<th style="text-align:right">Worst original determinant</th>
+<th style="text-align:right">Worst paired</th>
+<th style="text-align:right">Worst unpaired</th>
+</tr>
+</thead>
+<tbody data-line="49">
+<tr>
+<td>3</td>
+<td style="text-align:right">960</td>
+<td style="text-align:right">6,751</td>
+<td style="text-align:right">10,196</td>
+<td style="text-align:right">10,539</td>
+</tr>
+<tr data-line="50">
+<td>5</td>
+<td style="text-align:right">958</td>
+<td style="text-align:right">8,753</td>
+<td style="text-align:right">11,926</td>
+<td style="text-align:right">12,323</td>
+</tr>
+<tr data-line="51">
+<td>7</td>
+<td style="text-align:right">956</td>
+<td style="text-align:right">10,397</td>
+<td style="text-align:right">11,086</td>
+<td style="text-align:right">11,353</td>
+</tr>
+<tr data-line="52">
+<td>9</td>
+<td style="text-align:right">954</td>
+<td style="text-align:right">10,835</td>
+<td style="text-align:right">10,477</td>
+<td style="text-align:right">10,730</td>
+</tr>
+<tr data-line="53">
+<td>11</td>
+<td style="text-align:right">952</td>
+<td style="text-align:right">11,713</td>
+<td style="text-align:right">9,323</td>
+<td style="text-align:right">9,631</td>
+</tr>
+</tbody>
+</table>
+<p data-line="55">Entries are floor parts per million of the appropriate threshold. The ratios in <a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_BilateralMirrorMoments_v408/receipt.json">receipt.json</a> are exact. At $K=11$ the matched peak was $340296535/36498574116$ at $N=2958$. Matching beat the mean over <strong>all</strong> front permutations on 487 of 952 centers. The latter is computed analytically by averaging the cross term. The v407 determinant is invariant under reordering. At the 942 roots admitting all three placements the centered window beat the future-only window 458 times and the past-only one 488 times. Adjacent covariance of raw cyclic debit counts was positive, $2014472/923521$. This tests a different observable from wave occupancy.</p>
+<p data-line="57">Only an affine trend cancels automatically. <a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_BilateralMirrorMoments_v408/MirrorBudget.lean">MirrorBudget</a> gives an alternative uniform target. Bound the supply dip $\sum_j(U_j-2F_N)\le a$ and debit spike $\sum_j(2Y_N-V_j)\le b$ independently. It suffices that $a+2b&lt;S$. The eleven-shell cyclic sample gave maxima 461 and 141 against minimum 2,949. Those are measured extrema, with no theorem controlling their growth.</p>
+<h2 id="controls" data-line="59">Controls</h2>
+<p data-line="61">The moving, common and extra panels each use the three reads and every odd window from 3 through 11, taking only centers with both arms available. There were 28,755 center deletions with zero false passes. The independent prime deletion and normalized and raw parity masks act on each physical address. The raw parity ghost has weight 2 on semiprimes and its debit is weighted by the same factor. Empty or zero-denominator gates cannot pass. The independent small-triple test includes negative net rows, even though all measured credits were positive.</p>
+<nav><a href="../index.html">All reports</a><a href="../archive/Astra_Kurama9thTail_BilateralMirrorMoments_v408/MIRRORS.md">Markdown</a><a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_BilateralMirrorMoments_v408/MIRRORS.md">Original in research</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

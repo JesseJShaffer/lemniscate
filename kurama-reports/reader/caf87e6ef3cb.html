@@ -1,0 +1,159 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Squared weights on the projected chord prism · Kurama</title><link rel="stylesheet" href="../reader/style.css">
+</head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <a href="../../kurama-reports.html" style="font-size:13px;opacity:.85">← Portal</a> <a href="../../phoenix.html" style="font-size:13px;opacity:.85">Phoenix</a>
+<a href="../README.md">Shelf notes ↗</a></div></header><main><article><small>archive/Astra_Kurama9thTail_CoupledFTDMFPSKQAMConicAndEndpointTower_v419/PRISM.md</small><nav><a href="../index.html">All reports</a><a href="../archive/Astra_Kurama9thTail_CoupledFTDMFPSKQAMConicAndEndpointTower_v419/PRISM.md">Markdown</a><a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_CoupledFTDMFPSKQAMConicAndEndpointTower_v419/PRISM.md">Original in research</a></nav><h1 id="squared-weights-on-the-projected-chord-prism" data-line="1">Squared weights on the projected chord prism</h1>
+<p data-line="3">This page records the unfiltered quotient comparison. The <a href="d0c79b89bf7b.html">parent-clock extension</a> and <a href="bf3ae29652e9.html">tables</a> retain both parent signs and grow the unit filter from 5! to j!.</p>
+<p data-line="5"><a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_CoupledFTDMFPSKQAMConicAndEndpointTower_v419/PrismImage419.lean">PrismImage419</a> projects the broadened factor window onto physical addresses <strong>before</strong> summation. The coordinates satisfy v &lt; p &lt; q &lt; u, x = pqu, p³ &lt; U and (v+1)q² &lt; U, where U=N²+2N and v=⌊U^(1/5)⌋. The two smaller arms are prime. The parent chart controls all three arm signs. The residual arm can retain smaller factors. The projection keeps D-rough sites with at least four primitive cells and merges duplicate physical addresses. Here D ≤ v.</p>
+<p data-line="7">Write t for the number of distinct bank primes in (D,v] dividing a projected address. Every screened h₄ site projects into this carrier with t=0 by the v418 chord-prism bijection. The charge (t−1)² is nonnegative, kills single hits, and satisfies</p>
+<pre data-line="9"><code>(t−1)² + t = 1 + t(t−1).
+</code></pre>
+<p data-line="11">The last term counts ordered pairs of distinct keys. For t&gt;0 it bounds the square. For t=0 the site has at least 24 ordered primitive triples. <a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_CoupledFTDMFPSKQAMConicAndEndpointTower_v419/PrismClips419.lean">PrismClips419</a> transposes ordered pair hits onto the exact open-shell multiple counts. Each key product ab satisfies k!ab ≤ k!v² ≤ 2N at the fifth-rung depth k. The following inequalities are unconditional in <a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_CoupledFTDMFPSKQAMConicAndEndpointTower_v419/ChordPrismClock419.lean">ChordPrismClock419</a>.</p>
+<pre data-line="13"><code>price(N,D) = ∑_{D&lt;a,b≤v primes, a≠b} (⌊U/(ab)⌋ − ⌊N²/(ab)⌋)
+h₄ ≤ prismSquare ≤ prismCeiling = ⌊C₃/24⌋ + price(N,D).
+</code></pre>
+<p data-line="16">The computational test uses the last upper bound. It does not enumerate the projected prism. There are two sources of slack. The quiet estimate pays h₄ + 14h₈, and the endpoint price counts every pair-hit multiple even outside the projected carrier. In particular D=v leaves an empty key bank and zero surcharge. Raising D makes this upper bound weakly smaller by construction. No improvement of the actual squared charge or independent estimate for C₃ follows from that monotonicity.</p>
+<h2 id="finite-paired-replay" data-line="18">Finite paired replay</h2>
+<p data-line="20"><a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_CoupledFTDMFPSKQAMConicAndEndpointTower_v419/prism419.py">prism419.py</a> uses v418's frozen 999-shell roster. It regenerates each finite bank through v and checks the square-clock fit for every pair, the quotient difference against the clipped remainder construction, the cubic identity and the inherited physical margin. The shell score is</p>
+<pre data-line="22"><code>net = 7(h₁−e) − 32(⌊C₃/24⌋ + price + T),
+</code></pre>
+<p data-line="24">where e counts represented prime cubes and T is the v418 three-hit debit. Twice this score bounds shellLower − 14e from below. The box column instead charges all v418 three-power candidates before parent-chart selection. The worst-phase comparison retains the identical ordered key pairs and charges ⌈2N/(ab)⌉ per pair. Every pass is strict.</p>
+<table data-line="26">
+<thead>
+<tr>
+<th>D</th>
+<th style="text-align:right">Exact T passes</th>
+<th style="text-align:right">Box passes</th>
+<th style="text-align:right">Worst-phase passes with T</th>
+<th style="text-align:right">Minimum net with T</th>
+<th style="text-align:right">N at minimum</th>
+</tr>
+</thead>
+<tbody data-line="28">
+<tr>
+<td>⌊v/2⌋</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">−1,740,845,922</td>
+<td style="text-align:right">6,469,693,230</td>
+</tr>
+<tr data-line="29">
+<td>⌊2v/3⌋</td>
+<td style="text-align:right">221</td>
+<td style="text-align:right">220</td>
+<td style="text-align:right">220</td>
+<td style="text-align:right">−5,860,521</td>
+<td style="text-align:right">223,092,872</td>
+</tr>
+<tr data-line="30">
+<td>⌊3v/4⌋</td>
+<td style="text-align:right">991</td>
+<td style="text-align:right">990</td>
+<td style="text-align:right">988</td>
+<td style="text-align:right">−132</td>
+<td style="text-align:right">2,367</td>
+</tr>
+<tr data-line="31">
+<td>⌊4v/5⌋</td>
+<td style="text-align:right">999</td>
+<td style="text-align:right">999</td>
+<td style="text-align:right">999</td>
+<td style="text-align:right">246</td>
+<td style="text-align:right">2,605</td>
+</tr>
+<tr data-line="32">
+<td>v</td>
+<td style="text-align:right">999</td>
+<td style="text-align:right">999</td>
+<td style="text-align:right">999</td>
+<td style="text-align:right">762</td>
+<td style="text-align:right">2,960</td>
+</tr>
+</tbody>
+</table>
+<p data-line="34">At ⌊4v/5⌋ the endpoint phase reduces the sum of ordered charges from 11,044,536 to 11,012,276. Both choices pass every shell here. At ⌊3v/4⌋ the actual phase recovers three extra passes. These five choices are sensitivity points, with no claim that 4/5 is a sharp or universal cutoff.</p>
+<table data-line="36">
+<thead>
+<tr>
+<th>Shell</th>
+<th style="text-align:right">v</th>
+<th style="text-align:right">⌊4v/5⌋</th>
+<th style="text-align:right">C₃/24</th>
+<th style="text-align:right">Price</th>
+<th style="text-align:right">Net with T</th>
+<th style="text-align:right">Net with box</th>
+</tr>
+</thead>
+<tbody data-line="38">
+<tr>
+<td>11#</td>
+<td style="text-align:right">22</td>
+<td style="text-align:right">17</td>
+<td style="text-align:right">21</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">1,414</td>
+<td style="text-align:right">1,414</td>
+</tr>
+<tr data-line="39">
+<td>13#</td>
+<td style="text-align:right">61</td>
+<td style="text-align:right">48</td>
+<td style="text-align:right">301</td>
+<td style="text-align:right">108</td>
+<td style="text-align:right">7,331</td>
+<td style="text-align:right">7,331</td>
+</tr>
+<tr data-line="40">
+<td>17#</td>
+<td style="text-align:right">191</td>
+<td style="text-align:right">152</td>
+<td style="text-align:right">4,552</td>
+<td style="text-align:right">1,442</td>
+<td style="text-align:right">80,989</td>
+<td style="text-align:right">80,989</td>
+</tr>
+<tr data-line="41">
+<td>19#</td>
+<td style="text-align:right">623</td>
+<td style="text-align:right">498</td>
+<td style="text-align:right">72,910</td>
+<td style="text-align:right">23,244</td>
+<td style="text-align:right">1,146,795</td>
+<td style="text-align:right">1,146,795</td>
+</tr>
+<tr data-line="42">
+<td>23#</td>
+<td style="text-align:right">2,184</td>
+<td style="text-align:right">1,747</td>
+<td style="text-align:right">1,443,097</td>
+<td style="text-align:right">343,536</td>
+<td style="text-align:right">24,075,218</td>
+<td style="text-align:right">24,075,218</td>
+</tr>
+<tr data-line="43">
+<td>29#</td>
+<td style="text-align:right">8,401</td>
+<td style="text-align:right">6,720</td>
+<td style="text-align:right">36,071,968</td>
+<td style="text-align:right">7,690,156</td>
+<td style="text-align:right">604,287,390</td>
+<td style="text-align:right">604,287,390</td>
+</tr>
+</tbody>
+</table>
+<p data-line="45">The <a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_CoupledFTDMFPSKQAMConicAndEndpointTower_v419/prism.json">integer replay</a> stores ordered prices at shells[str(N)][str(s)] for s = 2,3,4,5 with D=⌊(s−1)v/s⌋. Summary minima are [margin, N, D, price]. The D=v summary has zero price throughout. Removing the prime contribution while keeping cubes and debits yielded zero false positives in 4,995 additional deterministic controls. The all-stage comparison still requires the compiled hypothesis</p>
+<pre><code data-line="47" class="language-lean">(budget : 32*(prismCeiling N D + (tripleDebt N).card) + 7*fifthCubes N &lt; 7*hostCount N 1)
+</code></pre>
+<p data-line="51">Run inside the v419 room with the parent receipts in place.</p>
+<pre><code data-line="53" class="language-bash">source env.sh
+for j in 1 2 3; do
+  python3 -B prism419.py &gt; .work/prism-$j
+  cmp .work/prism-$j prism.json
+done
+</code></pre>
+<nav><a href="../index.html">All reports</a><a href="../archive/Astra_Kurama9thTail_CoupledFTDMFPSKQAMConicAndEndpointTower_v419/PRISM.md">Markdown</a><a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_CoupledFTDMFPSKQAMConicAndEndpointTower_v419/PRISM.md">Original in research</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

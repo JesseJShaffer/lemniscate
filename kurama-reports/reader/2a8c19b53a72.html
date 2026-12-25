@@ -1,0 +1,166 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phoenix P3b · Which row survives? · Kurama</title><link rel="stylesheet" href="../reader/style.css">
+</head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <a href="../../kurama-reports.html" style="font-size:13px;opacity:.85">← Portal</a> <a href="../../phoenix.html" style="font-size:13px;opacity:.85">Phoenix</a>
+<a href="../README.md">Shelf notes ↗</a></div></header><main><article><small>notes/PhoenixP3b/README.md</small><nav><a href="../index.html">All reports</a><a href="../notes/PhoenixP3b/README.md">Markdown</a></nav><h1 id="phoenix-p3b--which-row-survives" data-line="1">Phoenix P3b · Which row survives?</h1>
+<p data-line="3">Jesse, Kirara and Kurama · Flight of the Phoenix · 24 December 2026</p>
+<p data-line="5"><strong><a href="../notes/PhoenixP3b/fold.html">Try the integer scratchpad</a></strong> · <a href="../notes/PhoenixP3/strip.html">Previous bisection map</a> · <a href="../../FrontierMCP/rooms/phoenix/p3b/CONTRACT.md">Contract</a> · <a href="../../FrontierMCP/rooms/phoenix/p3b/lab/receipt.json">Exact replay</a></p>
+<p data-line="7">Jesse brought back Kirara’s reciprocal rows and a second note about applying their two mirrors to finite Dirichlet sums. The question that started the flight was whether we can identify the first power that survives a cancellation. <strong>The signed product of the two wings reads the order exactly.</strong> A phase projection can hide a surviving component, so we keep its perpendicular companion.</p>
+<h2 id="1--a-pencil-test" data-line="9">1 · A pencil test</h2>
+<p data-line="11">Take z positive and w = 1/z. Put u = z + w − 2 = (z−1)²/z. For the whole family</p>
+<pre data-line="13"><code>Fₐ(z) = z⁵ − a z³ + a z² − 1
+</code></pre>
+<p data-line="15">peel off z−1 and divide the remaining palindromic quartic by z². This gives</p>
+<pre data-line="17"><code>Fₐ(z) = (z−1) z² [u² + 5u + 5−a]
+Fₐ(z) Fₐ(w) = −u [u² + 5u + 5−a]².
+</code></pre>
+<p data-line="20">At a = 4 the first surviving power of u is one. At a = 5 the product starts at −25u³ and the first surviving power is three. The occupied slots agree. The signed weights determine the cancellation.</p>
+<p data-line="22">For a = 5 the original leading coefficient at z = 1 is 5. The raw factor (z+1)²+z equals 11/4 at z = 1/2. The global bound of 5 belongs to the centered factor ((z+1)²+z)/z = u+5. Under z = bˣ, b &gt; 1, ratios 2ᵏ are limits as x approaches zero. For instance u(2x) = u(x)(u(x)+4) exactly.</p>
+<h2 id="2--one-product-arbitrary-degree" data-line="24">2 · One product, arbitrary degree</h2>
+<p data-line="26"><a href="../../FrontierMCP/rooms/phoenix/p3b/lean/OrigamiOrder.lean">OrigamiOrder.lean</a> uses <a href="../../ExactFlickerTheorem/Operations/KiraraQuadraticsOrigamiTowerAndSimplicialFoldCore.lean#L238">Kirara’s second crease</a>. Its cleared value is zu. Work over an integral domain, put h = z−1, and keep both polynomial coordinates P and Q.</p>
+<pre data-line="28"><code>h² = u(1+h)
+F(z) = P(u) + h Q(u)
+</code></pre>
+<p data-line="31">Process the coefficients in descending degree, starting at P = Q = 0. For each coefficient a, update simultaneously.</p>
+<pre data-line="33"><code>P′ = a + P + uQ
+Q′ = P + (1+u)Q
+</code></pre>
+<p data-line="36">The conjugate step w−1 satisfies h+(w−1)=u and h(w−1)=−u. Consequently</p>
+<pre data-line="38"><code>N_F(u) = F(z) F(w) = P² + uPQ − uQ².
+</code></pre>
+<p data-line="40">There are no half-powers or divisions by two in this computation. A midpoint shift changes the two individual coordinates and preserves N_F. If F(z)=(z−1)ᵏ G(z) with G(1)≠0, then</p>
+<pre data-line="42"><code>N_F(u) = (−u)ᵏ N_G(u)           N_G(0) = G(1)²
+ord₀ N_F = ord₁ F = k          [uᵏ] N_F = (−1)ᵏ G(1)².
+</code></pre>
+<p data-line="45">This is the universal statement <a href="../../FrontierMCP/rooms/phoenix/p3b/lean/OrigamiOrder.lean#L104">origami_order</a>. The zero polynomial has no first surviving row. For a real leading coefficient, the sign of the product tells us parity. Retain the wings to recover orientation. With complex coefficients the leading coefficient is a complex square, so its sign alone cannot encode parity.</p>
+<p data-line="47">For any integer midpoint m put H(z)=z⁻ᵐF(z). The doubled rows D and B in Jesse’s notes satisfy</p>
+<pre data-line="49"><code>H(z)+H(w) = D(u)          H(z)−H(w) = (z−w) B(u)
+4N_F(u) = D(u)² − u(u+4)B(u)².
+</code></pre>
+<p data-line="52">Over characteristic zero the possible leading orders on the right are 2 ord₀ D and 1 + 2 ord₀ B. They cannot tie at a finite value. Their minimum gives k even if one mirror vanishes identically. Lean checks the two cases for the unshifted representation and proves the norm invariant under powers of z. The displayed shifted identity follows by multiplying the two mirror formulas. The named Pascal coefficient triangles were also checked by exact finite replay.</p>
+<table data-line="54">
+<thead>
+<tr>
+<th>Input</th>
+<th style="text-align:right">Order at one</th>
+<th style="text-align:right">Leading coefficient</th>
+<th style="text-align:right">First signed product term</th>
+</tr>
+</thead>
+<tbody data-line="56">
+<tr>
+<td>Quintic, a = 5</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">−25u³</td>
+</tr>
+<tr data-line="57">
+<td>Seventh degree, Row 7 + 7z Row 5</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">7</td>
+<td style="text-align:right">−49u⁵</td>
+</tr>
+<tr data-line="58">
+<td>Seventh degree, adding 14z² Row 3</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">14</td>
+<td style="text-align:right">−196u³</td>
+</tr>
+<tr data-line="59">
+<td>Sixth degree, Row 6 + 6z Row 4</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">36u⁴</td>
+</tr>
+<tr data-line="60">
+<td>Mixed quartic (z−1)³(z+2)</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">−9u³</td>
+</tr>
+</tbody>
+</table>
+<p data-line="62">In the supplied shifted bases, “degree 2m” or “degree 2m+1” specifies the reflection frame. Individual shifted rows may have smaller ordinary degree. Also u ≥ 0 is a positive-real ruler statement.</p>
+<h2 id="3--the-new-dirichlet-operation-and-the-reciprocal-bands" data-line="64">3 · The new Dirichlet operation and the reciprocal bands</h2>
+<p data-line="66">Fix a finite set S of distinct positive integers, complex weights wₙ = aₙ n⁻ˢ⁰, and let L = D(s₀+d), R = D(s₀−d). Each address n has its own xₙ = nᵈ, yₙ = 1/xₙ. With uₙ=xₙ+yₙ−2 and σₙ=xₙ−yₙ the two rows are exactly</p>
+<pre data-line="68"><code>L + R = 2 D(s₀) + ∑ wₙ uₙ
+L − R = −∑ wₙ σₙ.
+</code></pre>
+<p data-line="71">The product and quotient folds satisfy uₚq−uₚ/q = σₚσq and uₚq+uₚ/q = uₚuq+2uₚ+2uq. <a href="../../FrontierMCP/rooms/phoenix/p3b/lean/DirichletMirrors.lean#L32">DirichletMirrors.lean</a> checks the composition algebra and finite wing formulas. In a general bank the uₙ are distinct functions of the shared d. A single integer polynomial in a common u applies directly on a geometric ladder.</p>
+<p data-line="73">Multiplying the sums and combining each off-diagonal pair gives a second way to use the same operation.</p>
+<pre data-line="75"><code>L R = D(s₀)² + ∑_{n&lt;m} wₙ wₘ [(m/n)ᵈ + (n/m)ᵈ − 2].
+</code></pre>
+<p data-line="77"><a href="../../FrontierMCP/rooms/phoenix/p3b/lean/ReciprocalPairs.lean">ReciprocalPairs.lean</a> proves the identity for arbitrary reciprocal steps and verifies grouping with summed weights. For each reduced ratio b/a, the physical pairs (ja,jb) contribute their full sum of wⱼₐ wⱼᵦ. There is no conjugation in this product.</p>
+<p data-line="79"><strong>Six-address control.</strong> At d = 1/3 use the cubes 1, 8, 27, 64, 125, 216 and seam weights 1, 1, 1, 1, 1, −2. Fifteen physical pairs give eleven reduced ratios. The pairs (1,8), (8,64) and (27,216) all give ratio 8, and their weights add to 1+1−2 = 0. Summing the fibers agrees with direct multiplication at 117/20. Keeping only the first representative of each ratio gives 187/20. This is a designed cancellation test.</p>
+<h2 id="4--how-many-orders-can-vanish" data-line="81">4 · How many orders can vanish?</h2>
+<p data-line="83"><a href="../../FrontierMCP/rooms/phoenix/p3b/lean/FiniteContributors.lean#L88">FiniteContributors.lean</a> proves that a nonzero finite Dirichlet sum with M distinct positive addresses has order at most M−1 at <strong>every complex center</strong>. Zero weights can be removed. First combine coincident addresses, and exclude the case when all net weights vanish.</p>
+<p data-line="85">Here is the elimination argument. Put vₙ = −log n and Mⱼ = ∑ wₙ vₙʲ. These are derivatives at the chosen center. If the first M moments vanished, choose a contributor b. The M−1 known differences</p>
+<pre data-line="87"><code>Mⱼ₊₁ − vᵦ Mⱼ = ∑_{n≠b} wₙ (vₙ−vᵦ) vₙʲ
+</code></pre>
+<p data-line="89">remove exactly b and preserve the nonzero status of every remaining weight. Induction forces all remaining weights to vanish. The constant moment then forces wᵦ = 0.</p>
+<p data-line="91">The ceiling is sharp. On 1,b,…,bᵏ take the signed Pascal weights (−1)ᵏ⁻ʲ choose(k,j) after centering. They give (b⁻ᵈ−1)ᵏ, of exact order k for every integer b &gt; 1. <a href="../../FrontierMCP/rooms/phoenix/p3b/lean/FiniteContributors.lean#L117">pascal_order</a> checks this for every k, including the six-ruler b = 6. This bounds the search for a first surviving moment. It supplies no uniform positive lower bound on that moment as the bank grows.</p>
+<h2 id="5--a-single-projection-can-lose-an-order" data-line="93">5 · A single projection can lose an order</h2>
+<p data-line="95">For |v|=1 define Zᵥ = vL + conjugate(vR). The supplied symmetry is exact for fixed v. The resulting finite function is a constructed approximation. Its identification with any particular completed function requires a separate estimate. Keep the perpendicular phase iv as well.</p>
+<pre data-line="97"><code>Zᵥ − i Zᵢᵥ = 2vL          Zᵥ + i Zᵢᵥ = 2 conjugate(vR)
+|Zᵥ|² + |Zᵢᵥ|² = 2(|L|²+|R|²) = 4J².
+</code></pre>
+<p data-line="100">For example take L = 6⁻ᵈ−1, R = 6ᵈ−1 and v = 1. The first projection is u₆, order two. The second is −iσ₆, order one. The raw sum has order one. Both mirrors can be nonzero as functions. Parity selects the earliest order, and the later component may vanish to any higher allowed order or vanish identically. The table of doubling ratios in the note needs this qualification.</p>
+<p data-line="102">The <a href="../../FrontierMCP/rooms/phoenix/p3b/lean/DirichletMirrors.lean#L78">projection proof and transfer test</a> retain the phase information. If the two actual projected errors are bounded by e and b, then e²+b² below the squared length of the computed pair excludes a simultaneous zero of the true wings. The earlier reflected-zero theorem gives the zeta conclusion in the open strip.</p>
+<h3 id="reusing-all-132-p3a-tiles" data-line="104">Reusing all 132 P3a tiles</h3>
+<p data-line="106">Write the screened wings as E ± dO. Half of Z₁ reads Re E and d Im O. Half of Zᵢ reads −Im E and d Re O. We split the already priced P3a rectangles along these axes, with their original upper offset h and rounding. This is a fixed pair of axes, without an assumption about the numerical Hardy phase.</p>
+<table data-line="108">
+<thead>
+<tr>
+<th>Positive lower coefficient on the original partition</th>
+<th style="text-align:right">Tiles</th>
+</tr>
+</thead>
+<tbody data-line="110">
+<tr>
+<td>First axis alone</td>
+<td style="text-align:right">92</td>
+</tr>
+<tr data-line="111">
+<td>Perpendicular alone</td>
+<td style="text-align:right">94</td>
+</tr>
+<tr data-line="112">
+<td>Both individually positive</td>
+<td style="text-align:right">54</td>
+</tr>
+<tr data-line="113">
+<td>At least one positive</td>
+<td style="text-align:right">132</td>
+</tr>
+<tr data-line="114">
+<td>Joint coefficient equal to original P3a</td>
+<td style="text-align:right">132</td>
+</tr>
+</tbody>
+</table>
+<p data-line="116">The two axes made the information loss measurable. The comparison adds no new height coverage. An unresolved single-axis interval does not establish a zero.</p>
+<h2 id="6--what-transfers-to-the-actual-zeta-function" data-line="118">6 · What transfers to the actual zeta function</h2>
+<p data-line="120"><a href="../../FrontierMCP/rooms/phoenix/p3b/lean/PhoenixCollar.lean#L121">PhoenixCollar.lean</a> proves a local result independent of a simplicity assumption. For <strong>each fixed finite height interval</strong> [a,b] there exist an integer k ≥ 0 and real constants c &gt; 0, 0 &lt; ρ ≤ 1/2 such that</p>
+<pre data-line="122"><code>c |d|ᵏ ≤ |ζ(1/2 + it + d)|    for every t ∈ [a,b] and |d| &lt; ρ.
+</code></pre>
+<p data-line="124">The proof uses analyticity away from the pole, nontriviality, local factorization and compactness. Each center admits a finite order. A finite cover takes the largest required order and the smallest safe constant and radius. This is an existence result. The constants depend on the interval and the proof gives no numerical width. It is consistent with off-line zeros at a larger distance.</p>
+<p data-line="126">At each seam center s₀ the analytic product also factors locally as (−d²)ᵏ g(d)g(−d) with g(0)≠0. This uses the squared displacement in place of u. <a href="../../FrontierMCP/rooms/phoenix/p3b/lean/DirichletMirrors.lean#L14">The rational receiver</a> applies the promoted Zone-3 theorem to a quantity divided by dᵏ only at d&gt;0.</p>
+<p data-line="128"><strong>Next obligation.</strong> For a chosen outer width and a matched leading coefficient A, establish a relative error estimate of the form</p>
+<pre data-line="130"><code>|L R − (−d²)ᵏ A| ≤ |d|²ᵏ e,       e &lt; |A|.
+</code></pre>
+<p data-line="132">The <a href="../../FrontierMCP/rooms/phoenix/p3b/lean/PhoenixCollar.lean#L155">product gate</a> then excludes either zero. A fixed absolute error cannot provide this all the way to d=0 when k&gt;0. In the test family (z−1)ᵏ(2z−1)(z−2), all nine cases k=0,…,8 correctly fail at the reflected roots 2 and 1/2. Neither the finite order bound nor the compactness argument resolves the required growing-height estimate.</p>
+<h2 id="verification" data-line="134">Verification</h2>
+<p data-line="136"><a href="../../FrontierMCP/rooms/phoenix/p3b/lean/VERIFY.log">Five local Lean modules</a> · <a href="../../FrontierMCP/rooms/phoenix/p3b/lean/AXIOMS.log">Axiom checks</a> · <a href="../../FrontierMCP/rooms/phoenix/p3b/lean/monitor.json">Two live Librarian checks</a> · <a href="../../FrontierMCP/rooms/phoenix/p3b/lab/replay.py">Python replay</a> · <a href="../../FrontierMCP/rooms/phoenix/p3b/SHA256SUMS">Manifest</a></p>
+<p data-line="138">Lean 4.36.0 checked 41 public theorems with warnings as errors, leanchecker and standard axioms. The Librarian sampled composition and perpendicular energy for nonvacuity. The exact tests ran twice byte-identically and passed the EFT audit. The checks included all 19,683 nine-slot vectors over −1,0,1 with the all-zero input treated separately, row families through m=32, and the supplied examples. The offline scratchpad uses BigInt and passed a simulated DOM test including degree 64. Independent reader review is pending.</p>
+<p data-line="140">From FrontierMCP/rooms/phoenix/p3b with the prior local packages available, run</p>
+<pre data-line="142"><code>sha256sum --quiet -c SHA256SUMS
+(cd lean &amp;&amp; bash check_lean.sh)
+(cd lab &amp;&amp; python3 -B replay.py | cmp - receipt.json)
+(cd lab &amp;&amp; python3 -B ../../../../../ExactFlickerTheorem/Tracking/Build_Audits/audit_nff_research_lab.py . --mode eft --require-receipt --check-scale-guards)
+</code></pre>
+<p data-line="147">From Kurama_Reports/notes/PhoenixP3b run <code>node test_fold.js</code>.</p>
+<nav><a href="../index.html">All reports</a><a href="../notes/PhoenixP3b/README.md">Markdown</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

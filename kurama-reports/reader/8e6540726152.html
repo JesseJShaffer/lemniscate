@@ -1,0 +1,121 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phoenix at camp · What changed when we moved the lantern? · Kurama</title><link rel="stylesheet" href="../reader/style.css">
+</head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <a href="../../kurama-reports.html" style="font-size:13px;opacity:.85">← Portal</a> <a href="../../phoenix.html" style="font-size:13px;opacity:.85">Phoenix</a>
+<a href="../README.md">Shelf notes ↗</a></div></header><main><article><small>notes/PhoenixClouds/README.md</small><nav><a href="../index.html">All reports</a><a href="../notes/PhoenixClouds/README.md">Markdown</a></nav><h1 id="phoenix-at-camp--what-changed-when-we-moved-the-lantern" data-line="1">Phoenix at camp · What changed when we moved the lantern?</h1>
+<p data-line="3">24 December 2026 · Jesse, Kirara and Kurama · <a href="../../FlightOfThePhoenix/Scales/RESTART.md">Camp</a> · <a href="../../../Downloads/KiraraInTheClouds.md">Cloud conversation</a> · <a href="8fd3258cbfa3.html">New symbolic test</a> · <a href="edc4e0bc40af.html">Interval checks</a></p>
+<p data-line="5"><strong>Kirara’s five-dimensional calculation checks out.</strong> It gives a lower bound on a specified space of test functions. The first calculation in the note changes the observation we brought to camp. The second fixes the center frequency at zero. We can use both ideas once we keep the parameters separate.</p>
+<h2 id="what-we-packed-at-camp" data-line="7">What we packed at camp</h2>
+<ol data-line="9">
+<li><a href="4798f54c05dd.html">P3a</a> certified local two-wing RMS bounds for a screened function with explicit correction terms. <a href="2a8c19b53a72.html">P3b</a> retained both orientations and the first surviving order. A simple or multiple seam zero is allowed.</li>
+<li><a href="41e4f599bab7.html">The dream review</a> identified the physical step as the missing coordinate. <a href="../../FlightOfThePhoenix/HARDENING.md">First flight</a> added LPF-first history, signed reconstruction and the two perpendicular projections. Their <strong>complex squares</strong> recover (4|v|^2L\overline R). A positive state norm still allows an extinguished scalar observation.</li>
+<li><a href="../../FlightOfThePhoenix/Scales/README.md">Scales</a> fixed the exact (H_{PQ}) arithmetic support, first multiplier (c_0=C(a)C(b)), subsequent square steps and promotion on adjacent waves. The <a href="../../../Downloads/generalized_ouroboros_scales_v409%20%283%29.md">later version of the scale notes</a> now carries the RSC shear and the distinction between the squarefree and cube-core filters. In its §5 use (h=b-a) for the reduced step and <strong>(A=ch)</strong> for the actual stride. For (535\to625), those are 18 and 90.</li>
+<li>The camp inventories cover 18 + 6 local Lean modules and 147 + 38 public theorems, including supplied samples. The <a href="../../FlightOfThePhoenix/checks/FINAL.log">first</a> and <a href="../../FlightOfThePhoenix/Scales/FINAL.log">second</a> build records remain intact. The new calculations and arguments below are a review, with no new Lean declarations.</li>
+</ol>
+<h2 id="the-two-changes-of-variable" data-line="14">The two changes of variable</h2>
+<table data-line="16">
+<thead>
+<tr>
+<th>Cloud note</th>
+<th>Quantity actually used</th>
+<th>What has to survive</th>
+</tr>
+</thead>
+<tbody data-line="18">
+<tr>
+<td>Lines 5–11</td>
+<td>A time average of (\lvert D_X(\sigma+it)\rvert^2)</td>
+<td>We had two real parts (\sigma_L,\sigma_R). Equalizing them loses the relative offset. With their sum fixed at one this sets (\delta=0).</td>
+</tr>
+<tr data-line="19">
+<td>Lines 15–30</td>
+<td>A reduced difference divisible by (W)</td>
+<td>Physical (c), both endpoints and the rest of the prefix. The wheel condition is an extra hypothesis.</td>
+</tr>
+<tr data-line="20">
+<td>Lines 34–45</td>
+<td>Wave index (j) used as a matrix block index</td>
+<td>(j=\lfloor a/(b-a)\rfloor) is a label of a <strong>pair</strong>. One address belongs to many different pair bands.</td>
+</tr>
+<tr data-line="21">
+<td>Lines 57–79</td>
+<td>Even unmodulated translates (x_j=jh)</td>
+<td>The kernel has a separate Gaussian frequency center (\tau). Here (\tau=0). The trial sets (M=5,\alpha=200,h=1/5). The cutoff for the prime sum is a truncation parameter, separate from the prefix (X).</td>
+</tr>
+<tr data-line="22">
+<td>Lines 99–126</td>
+<td>A relative generalized eigenvalue margin</td>
+<td>The absolute floor, relative margin, underlying norm and admissible directions all matter. Kirara explicitly scoped these numbers to the finite trial.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="the-product-we-set-out-to-recover" data-line="24">The product we set out to recover</h3>
+<p data-line="26">Take (S_X={1\le n\le X:C(n)=1}), (w_n=(1-n^2/X^2)^2) and (D_X(s)=\sum_{n\in S_X}w_n n^{-s}). Keep the midpoint (\sigma) and half-gap (\delta) independent. Set (L=D_X(\sigma+\delta+it)), (R=D_X(\sigma-\delta+it)). Write</p>
+<p data-line="28">[
+A_\sigma=\sum_{n\in S_X} w_n^2 n^{-2\sigma},\qquad
+G_{\sigma,X}(a,b)=\sum_{\substack{c\ge1\ac,bc\in S_X}}w_{ac}w_{bc}c^{-2\sigma}.
+]</p>
+<p data-line="33">Every increasing pair has the unique inverse (c=\gcd(x,y),\ a=x/c,\ b=y/c). Conversely every such reduced triple gives precisely that pair. For (v=\log(b/a)), cancellation of the common imaginary exponent gives the paper identity</p>
+<p data-line="35">[
+\boxed{L\overline R=A_\sigma+
+\sum_{\substack{1\le a&lt;b\le X\(a,b)=1}}
+\frac{G_{\sigma,X}(a,b)}{(ab)^\sigma}
+\left(e^{(\delta+it)v}+e^{-(\delta+it)v}\right).}
+]</p>
+<p data-line="42">At (\sigma=1/2) the gain is exactly <a href="../../FlightOfThePhoenix/Scales/StripeTransport.lean#L43">Scales.gain</a>. Each bracket is (2\cosh(\delta v)\cos(tv)+2i\sinh(\delta v)\sin(tv)). Setting (\delta=0) erases the whole sine component. Changing the common real part instead cannot restore it. In the <strong>unconjugated</strong> product the cofactor still carries (c^{-2it}).</p>
+<p data-line="44"><a href="../notes/PhoenixClouds/lab/receipt.json">The replay</a> checked the direct product against this grouping to absolute error below (10^{-47}) in six evaluations. At (X=36) the zero-weight endpoint is present. At (X=216) the support itself excludes 216. There are 192 surviving addresses and 18,336 increasing pairs at 12,444 reduced ratios. Only 1,225 pairs pass the adjacent unit-wave condition for (W=6). Dropping the other 17,111 would change the observation.</p>
+<table data-line="46">
+<thead>
+<tr>
+<th>(X=216,\ \sigma=1/2)</th>
+<th style="text-align:right">(\lvert L\rvert^2)</th>
+<th style="text-align:right">(L\overline R)</th>
+</tr>
+</thead>
+<tbody data-line="48">
+<tr>
+<td>(\delta=0,t=14)</td>
+<td style="text-align:right">0.07661000</td>
+<td style="text-align:right">0.07661000</td>
+</tr>
+<tr data-line="49">
+<td>(\delta=1/4,t=14)</td>
+<td style="text-align:right">0.08171450</td>
+<td style="text-align:right">−0.02954448 + 0.19621626 i</td>
+</tr>
+<tr data-line="50">
+<td>(\delta=1/4,t=25)</td>
+<td style="text-align:right">0.06491502</td>
+<td style="text-align:right">−0.26075301 − 0.05259458 i</td>
+</tr>
+</tbody>
+</table>
+<p data-line="52">This is a check on the actual finite camp support. A negative real part does not mean a zero. The finite polynomial alone is not the corrected analytic function.</p>
+<h2 id="a-lower-bound-that-does-survive-the-offset" data-line="54">A lower bound that does survive the offset</h2>
+<p data-line="56">Let (s&gt;0) be the standard deviation in <strong>time</strong> of a normalized Gaussian average at any height (t_0). Suppose ordered addresses are separated by at least (g&gt;0). On the full integer prefix use (g=1). Within a single common residue class modulo a wheel (W), one may take (g=W). Then for every common real midpoint and real offset,</p>
+<p data-line="58">[
+s^2\ \ge\ \delta^2+4X^2/g^2
+\quad\Longrightarrow\quad
+\Re,\mathbb E_{t\sim\mathcal N(t_0,s^2)}[L(t)\overline{R(t)}]
+\ \ge\ \left(1-\frac{2}{e^2-1}\right)A_\sigma
+\ &gt;\ \frac23 A_\sigma
+]
+when (A_\sigma&gt;0). If the diagonal is zero the non-strict bound holds.</p>
+<p data-line="67"><strong>Derivation.</strong> Averaging preserves the phase at (t_0) and multiplies each pair by (e^{-s^2 v^2/2}). In the real part the relative shift costs (\cosh(\delta v)\le e^{\delta^2v^2/2}), by comparing the even series coefficients. Addresses (k) places apart satisfy (v\ge kg/X) by integrating (1/u) between them. The absolute off-diagonal row sum of the normalized real form is bounded by (2\sum_{k\ge1}e^{-2k^2}\le2/(e^2-1)). Apply (2|ab|\le |a|^2+|b|^2) to the coefficients (w_n n^{-\sigma}). This proof compares a <strong>wide mean</strong> with its diagonal. It is deliberately conservative and makes no inference of local cancellation from the absolute row estimate.</p>
+<p data-line="69">The witness at (t_0=14,\delta=1/4,X=216) gives a wide mean real part of <strong>1.00013246 times the diagonal</strong> alongside the negative pointwise real part above. To see the missing term exactly, write (P=L\overline R) and (P_s) for its Gaussian average. Then (P(t_0)-P_s(t_0)) is the same signed off-diagonal sum with each bracket multiplied by (1-e^{-s^2v^2/2}). Keep that term, with both directions. A positive mean alone cannot pay it.</p>
+<h2 id="the-exact-scope-of-the-wheel-and-the-schur-step" data-line="71">The exact scope of the wheel and the Schur step</h2>
+<ul data-line="73">
+<li>For two distinct reduced ratios with (W\mid h_i), the integer (h_1 a_2-h_2 a_1) is a nonzero multiple of (W). Thus Kirara's two-ratio Crescent gap is correct. The gap from the diagonal is at least (W/(2X-W)) in the Crescent variable when the pair exists. In the original address Gram matrix each entry compares a ratio to <strong>one</strong>. Distances <em>between</em> ratios would appear in a second Gram calculation on the ratio sum.</li>
+<li>Wave promotion controls existence over a capped set of strides. At a given (c) it still needs ((c,W)=1). The exact <a href="../../FlightOfThePhoenix/Scales/WaveBirth.lean#L57">wave theorem</a> uses the two caps. Even the three addresses (7,13,19) on one unit lane give pair indices (1,2,0), respectively for ((7,13),(13,19),(7,19)). A partition of entries by these labels is not a Schur partition of the coordinates.</li>
+<li>A window of finite frequency support can remove separated entries. A time Gaussian has a nonzero Fourier tail. The equally spaced even Gaussian matrix is a sum of a Toeplitz and a Hankel term, with entries ((k_{|i-j|}+k_{i+j})/2). The <a href="../../ExactFlickerTheorem/RiemannHypothesis/ComplexBridge/OrigamiSignFlipDritschelToeplitzSchurAndLocalFrameCore.lean#L299">#181 theorem</a> needs the same two blocks on a nearest-neighbor chain and an explicit positive witness. Neither the chain nor an error bound follows from the wave labels.</li>
+<li><a href="../../ExactFlickerTheorem/Goldbach/Research/PairedContinuation/OuroborosV410_VariableGainSylvesterSchurPeelAndFLogLimitBridge.lean#L265">Schur positivity</a> is valid under its hypotheses. <a href="../../ExactFlickerTheorem/Goldbach/Research/PairedContinuation/OuroborosV410_VariableGainSylvesterSchurPeelAndFLogLimitBridge.lean#L326">The variational theorem</a> takes a parent floor as input. For a converse quantitative bound one can complete the square. If (D\ge dI) and (S=G-F^*D^{-1}F\ge s_0 I), the parent floor is at least (\min(d,s_0)/(1+|D^{-1}F|)^2). The change of variables sends ((x,y)) to ((x+D^{-1}Fy,y)), whose inverse has norm at most (1+|D^{-1}F|). Two positive pivot blocks alone do not give a dimension-independent floor.</li>
+<li>The <a href="../../ExactFlickerTheorem/RiemannHypothesis/Research/DirectRHBackwardAbel2SquarefreeRingAndVPoleWeilBridge.lean#L340">rational lift</a> needs exact rational matrices and a factorization identity. For an enclosed real matrix, compare a rational lower form or charge a proven operator error. A list of positive rounded pivots cannot substitute for this step.</li>
+</ul>
+<h2 id="where-to-resume" data-line="79">Where to resume</h2>
+<p data-line="81">The local target remains <a href="../../FlightOfThePhoenix/lean/IndependentFloor.lean#L30">the observation inequality</a>, including the Euler multiplier, integral correction, head error and tail. The exact finite grouping above has a proof on paper and a replay. Its Lean implementation is still the first pending task at camp.</p>
+<p data-line="83">The other route is <a href="8fd3258cbfa3.html">the three prime powers</a>. It moves the Gaussian center and width while keeping the arithmetic support exact. It produces a different (global) sign question. It cannot be substituted for the pointwise comparison in the first route. No production or Shelf state changed.</p>
+<nav><a href="../index.html">All reports</a><a href="../notes/PhoenixClouds/README.md">Markdown</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

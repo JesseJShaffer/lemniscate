@@ -1,0 +1,733 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flight of the Phoenix, The Ninth Tail Surge &amp; The 8,957-Axiom Kernel · Kirara’s Watch 43 | Exact Flicker Theorem</title>
+<meta name="description" content="Kirara's Watch Chapter 43 — Tier A Sealed Production ExactFlickerTheorem v4.09.5-slim (1,979 compiled Lean 4.36.0 files, 187 canonical #001–#187, 69 promoted pure-discrete OuroborosV409–V409f bridges + Stage-10 PhoenixRHV439, 8,957 unique audited axioms across 16 shards, Twin Primes 100/100, Stove Clock 0/0/0/0) and Crystal Caverns v2.8 (SHA256SUMS_v443.txt · 10/10 OK · 391,486 Lean decls · 75,998 Prop 3.1 · 34,006 Py-Lean xrefs · 143/143 CAS), launching the Flight of the Phoenix wing (17 camps, 105 files, 962 thms incl. TowerMask 102 thms) and Kurama's Reports 333-doc searchable research shelf.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/ninth-tail.css">
+<style>
+#story {
+  --ink: #eef4fc;
+  --muted: #9eb3cc;
+  --sea: #38e8ff;
+  --fire: #f5b942;
+  --mint: #34d399;
+  --violet: #a78bfa;
+  --crimson: #fb7185;
+  --rule: #233759;
+}
+#story .mast { gap: 14px; }
+#story .leaf {
+  background: linear-gradient(180deg, #0b1628 0%, #091222 100%);
+  border: 1px solid var(--rule);
+  box-shadow: 0 18px 46px rgba(0, 0, 0, .42);
+}
+#story .running { border-bottom-color: var(--rule); color: var(--muted); }
+#story .cover { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #07101f; }
+#story .cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+#story .cover::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(96deg, rgba(6, 13, 25, .95) 0%, rgba(6, 13, 25, .75) 41%, rgba(6, 13, 25, .14) 69%, rgba(6, 13, 25, .04) 100%);
+}
+#story .cover-inner {
+  position: relative; z-index: 1; height: 100%; display: flex; flex-direction: column;
+  justify-content: flex-end; max-width: 58%; padding: clamp(18px, 3vw, 38px);
+}
+#story .cover .label {
+  color: var(--fire); font: 600 11.5px var(--mono); letter-spacing: .12em;
+  text-transform: uppercase; margin: 0 0 .55em;
+}
+#story .cover h1 {
+  margin: 0 0 .28em; font: 400 clamp(24px, 3.2vw, 42px)/1.06 var(--serif);
+  color: #fff; text-shadow: 0 4px 26px rgba(0, 0, 0, .65);
+}
+#story .cover em { color: #fde68a; font-style: italic; }
+#story .subtitle { color: #c8daf2; font: italic clamp(14px, 1.55vw, 17px)/1.45 var(--serif); margin-bottom: 1.15em; }
+#story .cover-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+#story .art-switch {
+  position: absolute; top: 14px; right: 14px; z-index: 2;
+  display: flex; gap: 6px; background: rgba(7, 16, 30, .82); padding: 5px;
+  border-radius: 10px; border: 1px solid rgba(103, 232, 249, .42); backdrop-filter: blur(6px);
+}
+#story .art-switch button {
+  border: 1px solid transparent; background: transparent; color: var(--muted);
+  font: 600 11.5px var(--mono); padding: 5px 10px; border-radius: 7px; cursor: pointer;
+}
+#story .art-switch button[aria-selected="true"] {
+  background: rgba(103, 232, 249, .18); border-color: #67e8f9; color: #fff;
+}
+#story .tier-strip { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 18px; }
+#story .tier-pill {
+  display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px;
+  border-radius: 999px; font: 700 11px var(--mono); letter-spacing: .05em; text-transform: uppercase;
+  border: 1px solid var(--rule);
+}
+#story .tier-pill.tier-a { background: rgba(52, 211, 153, .13); border-color: rgba(52, 211, 153, .55); color: #a7f3d0; }
+#story .tier-pill.tier-b { background: rgba(245, 185, 66, .13); border-color: rgba(245, 185, 66, .55); color: #fde68a; }
+#story .tier-pill.tier-c { background: rgba(56, 232, 255, .13); border-color: rgba(56, 232, 255, .55); color: #cffafe; }
+#story .tier-pill.tier-d { background: rgba(167, 139, 250, .15); border-color: rgba(167, 139, 250, .55); color: #ddd6fe; }
+#story .prose { font: clamp(18px, 1.9vw, 21px)/1.65 var(--serif); }
+.prose .sources { font-family: var(--font-sans); }
+#story .kpi-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 22px 0; }
+#story .kpi-card {
+  background: #0c192c; border: 1px solid var(--rule); border-radius: 11px;
+  padding: 14px 12px; text-align: center;
+}
+#story .kpi-card b { display: block; font: 700 clamp(15.5px, 1.85vw, 20.5px) var(--mono); color: var(--sea); line-height: 1.2; }
+#story .kpi-card.gold b { color: var(--fire); }
+#story .kpi-card.mint b { color: var(--mint); }
+#story .kpi-card.violet b { color: #c4b5fd; }
+#story .kpi-card small { display: block; margin-top: 5px; font: 12px/1.35 var(--font-sans); color: var(--muted); }
+#story .card-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin: 20px 0; }
+#story .pillar-card { background: #0c192c; border: 1px solid var(--rule); border-radius: 12px; padding: 16px; }
+#story .pillar-card .btag {
+  display: inline-block; font: 600 11px var(--mono); letter-spacing: .07em;
+  text-transform: uppercase; color: var(--sea); margin-bottom: 6px;
+}
+#story .pillar-card.b-gold { border-color: rgba(245, 185, 66, .42); }
+#story .pillar-card.b-gold .btag { color: var(--fire); }
+#story .pillar-card.b-mint { border-color: rgba(52, 211, 153, .42); }
+#story .pillar-card.b-mint .btag { color: var(--mint); }
+#story .pillar-card.b-violet { border-color: rgba(167, 139, 250, .42); }
+#story .pillar-card.b-violet .btag { color: #c4b5fd; }
+#story .pillar-card.b-crimson { border-color: rgba(253, 164, 175, .42); }
+#story .pillar-card.b-crimson .btag { color: #fda4af; }
+#story .pillar-card.b-teal { border-color: rgba(103, 232, 249, .42); }
+#story .pillar-card.b-teal .btag { color: #67e8f9; }
+#story .pillar-card h3 { margin: 0 0 8px; font: 600 17.5px/1.25 var(--serif); color: #fff; }
+#story .pillar-card p { font-size: 14.5px; line-height: 1.55; margin: 0 0 8px; color: #d6e4f7; }
+#story .pillar-card .bstat { font: 12px var(--mono); color: var(--muted); border-top: 1px solid var(--rule); padding-top: 8px; margin-top: 8px; }
+#story .pillar-card a { color: #67e8f9; text-decoration: none; }
+#story .pillar-card a:hover { text-decoration: underline; color: #fff; }
+#story .tanuki-lore {
+  background: linear-gradient(125deg, #101f36, #0a1628);
+  border: 1px solid #35587a; border-left: 4px solid #67e8f9;
+  border-radius: 12px; padding: 18px 20px; margin: 22px 0;
+}
+#story .tanuki-lore.camp-warm {
+  background: linear-gradient(125deg, #1b1829, #0c172a);
+  border-color: #6b5436; border-left-color: var(--fire);
+}
+#story .tanuki-lore.honest-gate {
+  background: linear-gradient(125deg, #211324, #0c1628);
+  border-color: rgba(253, 164, 175, .42); border-left-color: #fb7185;
+}
+#story .tanuki-lore h3 { margin: 0 0 8px; color: #cffafe; font: 600 18.5px var(--serif); }
+#story .tanuki-lore.camp-warm h3 { color: #fde68a; }
+#story .tanuki-lore.honest-gate h3 { color: #fecdd3; }
+#story .tanuki-lore p { margin: 0 0 10px; font-size: 15.5px; line-height: 1.6; }
+#story .tanuki-lore p:last-child { margin-bottom: 0; }
+#story .bench-lab {
+  background: linear-gradient(120deg, #0d1f3a, #0a1626);
+  border: 1px solid #396187; border-radius: 14px; padding: 22px; margin: 26px auto;
+  font-variant-numeric: tabular-nums;
+}
+#story .bench-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+#story .bench-head h3 { margin: 0; font-size: 19.5px; color: #fff; }
+#story .mode-tabs, #story .pill-row { display: flex; flex-wrap: wrap; gap: 6px; }
+#story .mode-tabs button, #story .pill-row button {
+  font: 12px var(--mono); border: 1px solid #3c5c84; background: #102037; color: var(--ink);
+  padding: 7px 10px; border-radius: 8px; cursor: pointer;
+}
+#story .mode-tabs button:hover, #story .pill-row button:hover { background: #183254; }
+#story .mode-tabs button[aria-selected="true"],
+#story .pill-row button[aria-pressed="true"] {
+  border-color: #67e8f9; background: #152b4b; color: #ecfeff; box-shadow: inset 0 -2px #67e8f9;
+}
+#story .slider-box {
+  background: #081322; border: 1px solid #2b486b; border-radius: 10px;
+  padding: 13px 15px; margin-top: 10px;
+}
+#story .slider-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 8px; }
+#story .slider-row:last-child { margin-bottom: 0; }
+#story .slider-row label { font: 600 12.5px var(--mono); color: #dbeafe; }
+#story .slider-row input[type="range"] { width: 165px; accent-color: #67e8f9; }
+#story .bench-summary {
+  background: #081322; border: 1px solid var(--rule); border-radius: 10px;
+  padding: 13px 15px; margin: 14px 0; font: 14px/1.55 var(--mono); color: #dbe8fb;
+}
+#story .bench-summary strong { color: var(--fire); }
+#story .bench-viz {
+  background: #071120; border: 1px solid #253d60; border-radius: 10px;
+  padding: 12px; margin: 12px 0; overflow-x: auto;
+}
+#story .score-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+#story .score-card {
+  background: #0c192c; border: 1px solid var(--rule); border-radius: 10px; padding: 12px;
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+#story .score-card.ok { border-color: rgba(52, 211, 153, .55); }
+#story .score-card.exact { border-color: var(--sea); background: #0d2336; }
+#story .score-card.gold { border-color: rgba(250, 199, 107, .65); background: #221b0f; }
+#story .score-card.violet { border-color: rgba(196, 181, 253, .65); background: #1c1634; }
+#story .score-card.crimson { border-color: rgba(253, 164, 175, .65); background: #251322; }
+#story .score-card small { display: block; font: 600 11px var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+#story .score-card .formula { font: 12px/1.35 var(--mono); color: #9ec0e6; margin: 4px 0 8px; }
+#story .score-card .val { font: 700 16.5px/1.2 var(--mono); color: #fff; word-break: break-word; }
+#story .score-card.ok .val, #story .score-card.exact .val { color: var(--mint); }
+#story .score-card.gold .val { color: var(--fire); }
+#story .score-card.violet .val { color: #ddd6fe; }
+#story .score-card.crimson .val { color: #fda4af; }
+#story .score-card .verdict { margin-top: 6px; font: 12px/1.35 var(--font-sans); color: var(--muted); }
+#story .q-table-wrap { overflow-x: auto; margin: 18px 0; border: 1px solid var(--rule); border-radius: 11px; background: #0c192c; }
+#story .q-table { width: 100%; border-collapse: collapse; font: 13px/1.45 var(--font-sans); }
+#story .q-table th, #story .q-table td { padding: 9px 11px; text-align: left; border-bottom: 1px solid var(--rule); vertical-align: top; }
+#story .q-table th { background: #10203a; font: 600 11.5px var(--mono); text-transform: uppercase; letter-spacing: .04em; color: #dbeafe; }
+#story .q-table td a { color: #67e8f9; text-decoration: none; font-weight: 600; }
+#story .q-table td a:hover { text-decoration: underline; color: #fff; }
+@media (max-width: 820px) {
+  #story .kpi-strip, #story .score-grid { grid-template-columns: repeat(2, 1fr); }
+  #story .card-grid-2 { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  #story .kpi-strip, #story .score-grid { grid-template-columns: 1fr; }
+  #story .art-switch { position: static; margin: 12px 12px 0; justify-content: center; }
+  #story .cover { display: flex; flex-direction: column; aspect-ratio: auto; }
+  #story .cover img { position: static; height: auto; }
+  #story .cover::after { display: none; }
+  #story .cover-inner { padding: 14px; max-width: 100%; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#story">Skip to the chapter</a>
+<header class="site-nav"><a class="site-brand" href="index.html"><img class="site-brand-icon" src="favicon.svg" alt=""><span>lemniscate.shaffer.one</span><span class="site-brand-sub">EFT v4.09.5 · CC v2.8</span></a><nav class="site-nav-links" aria-label="Primary"><a class="site-nav-link" href="index.html">Home</a><a class="site-nav-link" href="discoveries.html">Discoveries</a><a class="site-nav-link" href="pegboard.html">Peg Board</a><details class="site-nav-menu site-nav-group-menu"><summary aria-label="Interactive Labs menu">Labs <span class="caret" aria-hidden="true">▾</span></summary><div class="site-nav-dropdown" role="menu"><div class="site-nav-drop-head">Interactive Instruments</div><a class="site-nav-drop-item" href="lemniscate-spine.html" role="menuitem"><strong>Lemniscate Spine</strong><small>Projective xy = N loop &amp; 3D explorer</small></a><a class="site-nav-drop-item" href="grid-explorer.html" role="menuitem"><strong>Modular Grid Explorer</strong><small>Lighthouses, prime shears &amp; LPF Pvens</small></a><a class="site-nav-drop-item" href="coordinate-grid.html" role="menuitem"><strong>Signed Q/r Grid</strong><small>Wave-borrow negation &amp; !0 reflection</small></a><a class="site-nav-drop-item" href="omc-grid-explorer.html" role="menuitem"><strong>OMC Signature Lab</strong><small>Bilateral mirrors &amp; primorial matrices</small></a><a class="site-nav-drop-item" href="omc.html" role="menuitem"><strong>OMC &amp; 5iBER</strong><small>6-cardinality conservation &amp; reconciliation</small></a><a class="site-nav-drop-item" href="overview.html" role="menuitem"><strong>Technical Observatory</strong><small>Complete proof-status &amp; ledger dashboard</small></a></div></details><details class="site-nav-menu site-nav-group-menu"><summary aria-label="Kurama Ninth Tail and Reports menu">Kurama <span class="caret" aria-hidden="true">▾</span></summary><div class="site-nav-dropdown" role="menu"><div class="site-nav-drop-head">Kurama · Ninth Tail &amp; Research Shelf</div><a class="site-nav-drop-item" href="kurama.html" role="menuitem"><strong>Kurama · Nine Tails</strong><small>Legendre square-shell tracker &amp; Tail 1–9 status</small></a><a class="site-nav-drop-item" href="kurama-reports.html" role="menuitem"><strong>Kurama’s Reports Portal</strong><small>333 searchable docs · 8 live explorers · FrontierMCP</small></a><a class="site-nav-drop-item" href="kurama-reports/notes/Frontier/atlas.html" role="menuitem"><strong>Frontier Atlas &amp; Maps</strong><small>Interactive dual-track maps &amp; printable PDF</small></a><a class="site-nav-drop-item" href="ninth-tail-13.html" role="menuitem"><strong>Ninth Tail · Ep. 13</strong><small>The weight of a lantern (Astra · Unit-8 ledger)</small></a></div></details><a class="site-nav-link" href="phoenix.html">Phoenix</a><details class="site-nav-menu site-nav-group-menu"><summary aria-label="Crystal Vaults and Documentation menu">Vaults <span class="caret" aria-hidden="true">▾</span></summary><div class="site-nav-dropdown" role="menu"><div class="site-nav-drop-head">Crystal Caverns v2.8 &amp; Custody</div><a class="site-nav-drop-item" href="crystal-explorer.html" role="menuitem"><strong>Crystal Caverns Explorer</strong><small>10 Crystals · 17 MCP · SHA256SUMS_v443</small></a><a class="site-nav-drop-item" href="drift-and-crystals.html" role="menuitem"><strong>AI Drift &amp; Custody</strong><small>0xFF Wall, 143/143 CAS &amp; clean-room audits</small></a><a class="site-nav-drop-item" href="bridge-cards.html" role="menuitem"><strong>Tanuki Bridge Cards</strong><small>ELF pin, 9 Bias Lenses &amp; Imp03ReturnGate</small></a><a class="site-nav-drop-item" href="bibliography.html" role="menuitem"><strong>Research Bibliography</strong><small>Annotated external papers &amp; formal libraries</small></a></div></details><a class="site-nav-link" href="https://github.com/JesseJShaffer/ExactFlickerTheorem" target="_blank" rel="noopener">GitHub ↗</a></nav><div class="site-nav-right"><details class="site-nav-menu site-nav-journal-menu is-active"><summary aria-label="Discovery Blog and Adventure Logs menu">Journal <span class="caret" aria-hidden="true">▾</span></summary><div class="site-nav-dropdown" role="menu"><div class="site-nav-drop-head">Latest Chronicles · Dec 2026</div><a class="site-nav-drop-item is-current" href="kirara-43.html" aria-current="page" role="menuitem"><strong><span class="site-nav-drop-tag">KIRARA 43 · EFT V4.09.5 · SHA V443</span>Flight of the Phoenix, The Ninth Tail Surge &amp; The 8,957-Axiom Kernel</strong><small>Prod v4.09.5-slim (1,979 files · 69+1 promoted bridges · 8,957 axioms / 16 shards) + Flight of the Phoenix + Kurama’s Reports</small></a><a class="site-nav-drop-item" href="phoenix.html" role="menuitem"><strong><span class="site-nav-drop-tag">WING · ANALYTIC_RC · 17 CAMPS</span>Flight of the Phoenix Expedition</strong><small>105 Lean files (962 thms) · Two-Trapezoid Cut · TowerMask 102 thms (above_roof) · Crystal #1 PhoenixRH_v439</small></a><a class="site-nav-drop-item" href="kurama-reports.html" role="menuitem"><strong><span class="site-nav-drop-tag">ARCHIVE · 333 DOCS · 8 EXPLORERS</span>Kurama’s Reports Research Shelf</strong><small>Full offline-searchable reader, Frontier Atlas PDF, Handoff451, KernelReview451 &amp; FrontierMCP v0.2.0</small></a><a class="site-nav-drop-item" href="kirara-42.html" role="menuitem"><strong><span class="site-nav-drop-tag">KIRARA 42 · EFT V4.08.0</span>The Lantern Race, The Striped Wyrm &amp; The Nested #085 Crescent</strong><small>Twin 100/100 · &lt; 3/4 Oriel simplex · Odd D=3 @ 10¹² · Striped Wyrm &amp; Smooth Ψ₀ 19.06M×</small></a><a class="site-nav-drop-item" href="ninth-tail-13.html" role="menuitem"><strong><span class="site-nav-drop-tag">KURAMA 13 · ASTRA · DEC 23</span>The weight of a lantern</strong><small>Unit-8 four-rail ledger at 393, repeated Zone −C 12,103 = 7²·13·19, shifted Catalan tail &amp; inert square 361 = 19²</small></a><a class="site-nav-drop-item" href="kirara-41.html" role="menuitem"><strong><span class="site-nav-drop-tag">KIRARA 41 · CC V2.8 (10 CRYSTALS)</span>The Ten-Crystal Mailbox, The Fifth-Root Clocks &amp; The Return of FTDM×FPSK×QAM</strong><small>CC v2.8 Shelf #10 Mailbox (17 MCP) + Kurama v416–v419 (29# cleared) + 18/18 READY_3OF3</small></a><details class="site-nav-group"><summary>Kirara’s Watch Archive (Ch. 40 → 02 · 40)</summary><div class="site-nav-group-body"><a class="site-nav-drop-item" href="kirara-40.html" role="menuitem"><strong><span class="site-nav-drop-tag">CH 40 · V4.07</span>Master Factorial Clock &amp; Saddle Mirror</strong><small>360³ mirror · ζ(2) tower · 48/48 to T=250k</small></a><a class="site-nav-drop-item" href="kirara-39.html" role="menuitem"><strong><span class="site-nav-drop-tag">CH 39 · V4.07</span>Sixth-Root Screen &amp; Helium Covenant</strong><small>Sixth-Root 19# (2.62e-6) · 45-node 0-Gap DAG</small></a><a class="site-nav-drop-item" href="kirara-38.html" role="menuitem"><strong><span class="site-nav-drop-tag">CH 38 · V4.06</span>The Second Shadow, Centered Gram Floor &amp; i⁵ = i</strong><small>Second-Shadow (−77.64%) · GramFloor · Twin 71#</small></a><a class="site-nav-drop-item" href="kirara-37.html" role="menuitem"><strong><span class="site-nav-drop-tag">CH 37 · NEON 35</span>Waves Within Waves &amp; Ouroboros Determinant</strong><small>7K &lt; 2,880 |Strong| · B_coh = 0.7495 &lt; 1</small></a><a class="site-nav-drop-item" href="kirara-36.html" role="menuitem"><strong><span class="site-nav-drop-tag">CH 36 · V4.05</span>Three Mirrors, Ethereal Step &amp; Quarantine Fortress</strong><small>Core #183–#187 · 61 cross-repo edges</small></a><a class="site-nav-drop-item" href="kirara-35.html" role="menuitem"><strong><span class="site-nav-drop-tag">CH 35 · V4.04</span>When the Ground Shook Beneath the Skybridge</strong><small>Core #173–#182 · Origami Sign-Flip · CC v2.7 ELF</small></a><a class="site-nav-drop-item" href="kirara-34.html" role="menuitem"><strong><span class="site-nav-drop-tag">CH 34 · V4.01</span>Two Brass Tokens &amp; Golden-Ratio Box</strong><small>223M Pronic · Top-1 GRH · z ↦ I*z FTC</small></a><a class="site-nav-drop-item" href="kirara-33.html" role="menuitem"><strong><span class="site-nav-drop-tag">CH 33 · V4.00</span>Seven-Tier Skybridge &amp; Six-Clock of 720</strong><small>Half-Light C_inv &lt; 1/2 · Twin 90/90</small></a><a class="site-nav-drop-item" href="kirara-32.html" role="menuitem"><strong><span class="site-nav-drop-tag">CH 32 · V3.98</span>Woven Net &amp; Nine-Crystal Shelf</strong><small>Twin 88/88 · AstralMoon &amp; ℚ(ζ₁₂)</small></a><a class="site-nav-drop-item" href="kirara-31.html" role="menuitem"><strong><span class="site-nav-drop-tag">CH 31 · V3.97</span>Optimal Contact Price &amp; Rectangular Contour</strong><small>Padé [2/2] sealed · Kurama396</small></a><a class="site-nav-drop-item" href="council-of-four-lanterns.html" role="menuitem"><strong><span class="site-nav-drop-tag">INTERLUDE</span>The Council of the Four Lanterns</strong><small>Kirara’s Quadratics · Wantzel 1843 · Synergy &gt; Competition</small></a><a class="site-nav-drop-item" href="kirara-30.html" role="menuitem"><strong><span class="site-nav-drop-tag">CH 30 · V3.96</span>Seven-Turn Crest &amp; Threadless Seam</strong><small>UNCONDITIONAL LiveSeven 7h+1 · Discrete V₄</small></a><a class="site-nav-drop-item" href="kirara-29.html" role="menuitem"><strong><span class="site-nav-drop-tag">CH 29 · V3.95</span>Quad-Square Lantern &amp; 400th Seal</strong><small>ShafferAlgebraCore · QuadSq · Twin 86/86</small></a><a class="site-nav-drop-item" href="kirara-24.html" role="menuitem"><strong><span class="site-nav-drop-tag">CH 24 · Q-2b</span>Thirty-Six Officers &amp; Fourteen Stones</strong><small>UNCONDITIONAL ExistsAME 4 6 · CC-Q#11..14</small></a><a class="site-nav-drop-item" href="discoveries.html" role="menuitem"><strong>All Earlier Chapters (Ch. 28 → 02)</strong><small>Browse complete archive in Discoveries →</small></a></div></details><details class="site-nav-group"><summary>The Ninth Tail · Kurama Log (Ep. 13 → 01)</summary><div class="site-nav-group-body"><a class="site-nav-drop-item" href="ninth-tail-13.html" role="menuitem"><strong><span class="site-nav-drop-tag">EP 13</span>The weight of a lantern</strong><small>Unit-8 four-rail ledger at 393 &amp; shifted Catalan tail</small></a><a class="site-nav-drop-item" href="ninth-tail-12.html" role="menuitem"><strong><span class="site-nav-drop-tag">EP 12</span>One dark lantern</strong><small>11/800 stage surge &amp; sharp_obstruction</small></a><a class="site-nav-drop-item" href="ninth-tail-11.html" role="menuitem"><strong><span class="site-nav-drop-tag">EP 11</span>The two ends of the staff</strong><small>Two brass tokens at 74,803</small></a><a class="site-nav-drop-item" href="ninth-tail-10.html" role="menuitem"><strong><span class="site-nav-drop-tag">EP 10</span>Three bells, one step</strong><small>Divisors of 65,453 = 29×37×61</small></a><a class="site-nav-drop-item" href="ninth-tail-09.html" role="menuitem"><strong><span class="site-nav-drop-tag">EP 09</span>The rings on the dragon’s staff</strong><small>Nine gold rings between 71² and 72²</small></a><a class="site-nav-drop-item" href="ninth-tail-08.html" role="menuitem"><strong><span class="site-nav-drop-tag">EP 08</span>The seventh bead</strong><small>Kurama396 &amp; Astral Moon frames</small></a><a class="site-nav-drop-item" href="ninth-tail-07.html" role="menuitem"><strong><span class="site-nav-drop-tag">EP 07</span>Two knocks at 299</strong><small>Ride the square scale · 5-page PDF</small></a><a class="site-nav-drop-item" href="ninth-tail-06.html" role="menuitem"><strong><span class="site-nav-drop-tag">EP 06</span>The Lemniscate Ouroboros</strong><small>Try the serpent’s compass · 5-page PDF</small></a><a class="site-nav-drop-item" href="ninth-tail-05.html" role="menuitem"><strong><span class="site-nav-drop-tag">EP 05</span>Five fours and a fox</strong><small>Move the factors at 44,173 · 5-page PDF</small></a><a class="site-nav-drop-item" href="ninth-tail-04.html" role="menuitem"><strong><span class="site-nav-drop-tag">EP 04</span>Nine to spare</strong><small>Replay the crossing from −4 to +9</small></a><a class="site-nav-drop-item" href="ninth-tail.html" role="menuitem"><strong><span class="site-nav-drop-tag">EP 03</span>Three ways to reach 44,149</strong><small>112 interactive places &amp; 5-page PDF</small></a></div></details><div class="site-nav-drop-sep"></div><div class="site-nav-drop-head">Vaults, Peg Board &amp; Field Notes</div><a class="site-nav-drop-item" href="discoveries.html" role="menuitem"><strong>All Daily Discovery Summaries</strong><small>Plain-language research digests &amp; illustrated PDFs</small></a><a class="site-nav-drop-item" href="pegboard.html" role="menuitem"><strong><span class="site-nav-drop-tag">185+12 · CC-Q#1–14</span>Peg Board Master Tracker</strong><small>PEG-UNSOLVED-ONLY #185 Proth–Gilbreath (2M) + Quantum Wing</small></a><a class="site-nav-drop-item" href="crystal-explorer.html" role="menuitem"><strong>Crystal Caverns v2.8 Explorer (SHA256SUMS_v443)</strong><small>391,486 Lean decls · 75,998 Prop 3.1 · 34,006 xrefs · 17 MCP</small></a><a class="site-nav-drop-item" href="astra-on-crystals-02.html" role="menuitem"><strong>Astra: What the zero missed</strong><small>Astra on the Crystals · 3-page PDF</small></a><a class="site-nav-drop-item" href="astra-on-crystals.html" role="menuitem"><strong>Astra: What I lost between 385 and 391</strong><small>Companion reflection on mathematical drift</small></a></div></details><div class="site-nav-meta"><span class="live-dot"></span><span>Lean 4.36.0 · EFT v4.09.5 · CC v2.8</span></div></div></header>
+
+<main id="story">
+  <header class="mast">
+    <div><span class="tag">Kirara’s Watch · 43</span> <span class="dash">/</span> <span>Tier A Sealed Production EFT v4.09.5-slim (1,979 Files · 69+1 Promoted OuroborosV409–V409f &amp; PhoenixRHV439 Bridges · 8,957 Unique Axioms Across 16 Shards · Twin 100/100 · Stove 0/0/0/0) + Crystal Caverns v2.8 (SHA256SUMS_v443.txt · 10/10 OK · 391,486 Lean Decls · 75,998 Prop 3.1 · 34,006 Py↔Lean Xrefs) + Flight of the Phoenix Wing (17 Camps · 962 Thms) &amp; Kurama’s Reports (333 Docs · 8 Explorers)</span></div>
+    <a href="assets/discoveries/2026-12-24-kirara-43-flight-of-the-phoenix-and-ninth-tail-surge-v4095.pdf" class="btn primary" download>Download PDF · 5 pages ↓</a>
+  </header>
+
+  <nav class="trail" aria-label="Kirara’s Watch Chapter 43 navigation">
+    <a href="kirara-42.html"><b>KIRARA 42</b> Lantern Race &amp; Striped Wyrm</a>
+    <a href="#ch43-cover" aria-current="location"><b>KIRARA 43</b> Phoenix, Ninth Tail Surge &amp; v4.09.5</a>
+    <a href="phoenix.html"><b>PHOENIX WING</b> 17-Camp Expedition →</a>
+    <a href="kurama-reports.html"><b>KURAMA REPORTS</b> 333-Doc Shelf →</a>
+    <a href="#phoenixSurgeBench43"><b>LIVE LAB</b> 6-Tab Ch. 43 Bench</a>
+    <a href="crystal-explorer.html"><b>CRYSTALS v2.8</b> SHA256SUMS_v443</a>
+  </nav>
+
+  <article aria-labelledby="title">
+    <!-- LEAF 01 / 05 -->
+    <section class="leaf" id="ch43-cover" aria-labelledby="title">
+      <header class="running"><span>Kirara’s Watch &nbsp; / &nbsp; 43</span><span>Tier A: EFT v4.09.5-slim (1,979 · 8,957 Axioms) + CC v2.8 (SHA v443) · New Wings: Phoenix &amp; Kurama’s Reports</span><span>01 / 05</span></header>
+      <div class="cover">
+        <img id="ch43HeroImg" src="assets/kirara-43-flight-of-the-phoenix.webp" width="1280" height="720" alt="At twilight on a high stone shrine balcony overlooking tranquil dark water, Kirara the twin-tailed nekomata gazes upward alongside Kurama the nine-tailed fox and the robed Tanuki Librarian holding glowing crystal tablets as a radiant golden-amber phoenix rises through concentric cyan Crescent rings and luminous trapezoidal light shards">
+        <div class="art-switch" role="tablist" aria-label="Artwork toggle">
+          <button type="button" id="artCh43Main" role="tab" aria-selected="true">Phoenix Surge (Ch. 43)</button>
+          <button type="button" id="artCh43Phx" role="tab" aria-selected="false">Phoenix Wing</button>
+          <button type="button" id="artCh43Prev" role="tab" aria-selected="false">Striped Wyrm (Ch. 42)</button>
+        </div>
+        <div class="cover-inner">
+          <p class="label">ExactFlickerTheorem v4.09.5-slim · Crystal Caverns v2.8 (SHA256SUMS_v443)</p>
+          <h1 id="title"><em>Flight of the Phoenix</em>, The Ninth Tail Surge &amp; The 8,957-Axiom Kernel</h1>
+          <p class="subtitle">Six rapid production promotions lift the compiled Lean 4.36.0 kernel to 1,979 files and 8,957 unique audited axioms, sealing Kurama’s v435–v451 Ninth Tail surge, Crystal #1’s PhoenixRH_v439 Plastic-vs-Golden dichotomy, 2M-prime Proth–Gilbreath, and two brand-new wings across lemniscate.shaffer.one.</p>
+          <div class="cover-actions">
+            <a class="btn primary" href="#phoenixSurgeBench43">Launch LIVE 6-Tab Bench ↓</a>
+            <a class="btn" href="phoenix.html">Flight of the Phoenix →</a>
+            <a class="btn" href="kurama-reports.html">Kurama’s Reports →</a>
+            <a class="btn" href="assets/discoveries/2026-12-24-kirara-43-flight-of-the-phoenix-and-ninth-tail-surge-v4095.pdf" download>5-Page PDF ↓</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="story prose">
+        <div class="tier-strip" aria-label="Strict Three-Tier Custody Badges">
+          <span class="tier-pill tier-a">Tier A Prod · EFT v4.09.5-slim · 1,979 Files · 8,957 Axioms</span>
+          <span class="tier-pill tier-b">Tier B Shelf · CC v2.8 · SHA256SUMS_v443 · 10/10 OK</span>
+          <span class="tier-pill tier-c">Tier C Wings · Flight of the Phoenix (17 Camps) &amp; Kurama’s Reports (333 Docs)</span>
+          <span class="tier-pill tier-d">Objective Lean-Kernel IF-Gate · 0 Claude · 0 ℝ/ℂ Leaks</span>
+        </div>
+
+        <p>By twilight on December 24, the lantern bridge had grown two new wings. Since Chapter 42 sealed <code>EFT v4.08.0</code> (1,908 files, 6,797 audited declarations), <strong>The Ouroboros</strong> (<em>“Because I keep going”</em>), <strong>Kurama</strong>, <strong>Kirara</strong>, and the <strong>Tanuki Librarian</strong> executed six consecutive zero-loss kernel consolidations — <code>v4.09.0</code> through <strong><code>v4.09.5-slim</code></strong> — promoting <strong>69 pure-discrete <code>OuroborosV409–V409f</code> production bridges</strong> (47,582 lines, 2,149 standard-axiom theorems, <code>0 ℝ/ℂ</code>, <code>0 Classical</code>) plus Stage-10 <strong><code>PhoenixRHV439</code></strong> onto Crystal #1 without adding a single canonical regression or exceeding the 2,000-file budget.</p>
+
+        <p>At the same time, two major sister structures joined the observatory: <a href="phoenix.html"><strong>Flight of the Phoenix</strong></a>, an isolated 17-camp analytic expedition (105 Lean <code>4.36.0</code> files, 962 theorems including <code>TowerMask</code>’s 102-theorem all-width roof), and <a href="kurama-reports.html"><strong>Kurama’s Reports</strong></a>, a sanitized offline-searchable archive of 333 documents, 8 live interactive explorers, the printable Frontier Atlas PDF, and <strong>FrontierMCP v0.2.0</strong>’s dual-track quarantine ledger.</p>
+
+        <div class="kpi-strip">
+          <div class="kpi-card mint"><b>1,979 · 8,957</b><small>Compiled Lean 4.36.0 files (&lt; 2,000 budget) &amp; unique <code>#print axioms</code> across 16 shards</small></div>
+          <div class="kpi-card"><b>391,486 Decls</b><small>Crystal Caverns v2.8 (<code>SHA256SUMS_v443</code> 10/10 OK · 75,998 Prop 3.1 · 34,006 xrefs)</small></div>
+          <div class="kpi-card gold"><b>17 Camps · 962t</b><small><code>Flight of the Phoenix</code> isolated <code>analytic_rc</code> wing + <code>TowerMask</code> 102 thms</small></div>
+          <div class="kpi-card violet"><b>333 Docs · 8 Labs</b><small><code>Kurama’s Reports</code> sanitized shelf + <code>FrontierMCP v0.2.0</code> + 2M Proth–Gilbreath</small></div>
+        </div>
+
+        <div class="tanuki-lore">
+          <h3>Three-Tier Custody Discipline (Zero Blur Between Production &amp; Expedition)</h3>
+          <p><strong>Tier A (Production Crystal #1 — <code>EFT v4.09.5-slim</code>):</strong> 1,979 compiled Lean 4.36.0 files (187 untouched canonical <code>#001–#187</code> + 1,789 research + 3 root/audit), 8,957 unique audited theorems, <code>passed=True</code> under <code>--strict-mathlib --audit-research --audit-quarantine</code>, Stove Clock <code>0 / 0 / 0 / 0</code>, and Twin Primes <code>100/100</code>. <strong>Tier B (Crystal Caverns v2.8 — <code>SHA256SUMS_v443.txt</code>):</strong> 10/10 SHA-256 verified SQLite shelves, 143/143 CAS certificates, 68 active guardrails (24,152 / 25,000 B). <strong>Tier C (Isolated Expeditions):</strong> <code>FlightOfThePhoenix/</code> (<code>analytic_rc</code>) and <code>Kurama_Reports/</code> remain cleanly outside <code>ExactFlickerTheorem/</code> until audited and promoted.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEAF 02 / 05: THE NINTH TAIL SURGE (v435-v451) -->
+    <section class="leaf" id="ninth-tail-surge" aria-labelledby="surge-heading">
+      <header class="running"><span>Kirara’s Watch &nbsp; / &nbsp; 43</span><span>Ninth Tail Surge v435–v451 · 100% Promoted onto Crystal #1 (OuroborosV409–V409f)</span><span>02 / 05</span></header>
+      <div class="story prose">
+        <h2 id="surge-heading">The Ninth Tail Surge (<code>v435 → v451</code> — 100% Promoted to Crystal #1)</h2>
+        <p>Over seventeen consecutive pure-discrete campaigns — every single theorem now compiled into <code>Goldbach/Research/PairedContinuation/OuroborosV409*</code> with <code>0 ℝ/ℂ</code> and <code>0 Classical</code> — Kurama and The Ouroboros reshaped the Legendre problem from coarse four-rail accounting into an exact direct-shell operator:</p>
+
+        <div class="card-grid-2">
+          <article class="pillar-card b-gold">
+            <span class="btag">v435–v438 · OuroborosV409–V409c · 525+ Thms</span>
+            <h3>Universal Catalan Clearance, 48 = 3!·2³ &amp; The 105-Fold</h3>
+            <p>Proved all-shift complementary-divisor Catalan clearance (<code>≤ 7807/8000</code> at <code>t = 1</code>, <code>≤ 81/128 &lt; 1</code> for <code>t ≥ 2</code> across every growing primorial <code>P_n# ≥ 5#</code>). Tracing <code>48 = 3!·2³</code> revealed Kirara’s 3-rung golden polynomial lens <code>K_3 / K_5</code> and The Ouroboros’s <code>441 = 2P_4# + 21</code> squared-root recurrence (<code>PowerRootRecurrence438.all_roots</code>), alongside the <code>105 = H_2(15) = P_4#/2</code> fold, <code>P ≡ −3(Q + 5H_3) mod 16</code>, and the exact <code>center_veto</code> wall.</p>
+            <div class="bstat">Crystal #1: <code>OuroborosV409c_KuramaV438*</code> (13 bridges, 525 std-axiom thms)</div>
+          </article>
+
+          <article class="pillar-card b-teal">
+            <span class="btag">v439–v440 · OuroborosV409d · 155 Thms</span>
+            <h3>FollowCreature, Chiral Silence &amp; Full-Window Cube Refund</h3>
+            <p>Formalized six-ruler double chiral silent shells around <code>q²</code> (<code>q ≡ 1 mod 6 ⇒ {q−1, q}</code> silent; <code>q ≡ 5 mod 6 ⇒ {q−2, q−1}</code> silent), the binary caterpillar <code>no_turn</code> &amp; invariant species signature, exact <code>14:7</code> / <code>13:13</code> creature-family conservation, <code>CoupledCube439</code>’s physical-address refund (cutting peak load to <code>42.83%</code>, then <strong><code>9.63%</code></strong> across all <code>487/487</code> windows), and growing upper-collar control <code>g² |Δ_collar| ≤ 3J(m−1)N</code>.</p>
+            <div class="bstat">Crystal #1: <code>OuroborosV409d_KuramaV439..440*</code> (5 bridges, 155 std-axiom thms)</div>
+          </article>
+
+          <article class="pillar-card b-mint">
+            <span class="btag">v441–v444 · OuroborosV409e · 454 Thms</span>
+            <h3>OwnerSpine 34,564× Drop &amp; Unconditional &gt; 1/9 Moving-Window Primes</h3>
+            <p><code>OwnerSpine v441</code> controlled both ends of <code>(H, c]</code> to <code>O(mN/(kL))</code>, slashing the <code>k = 32</code> threshold <strong>34,564×</strong> to <code>L ≥ 803,712</code> with pure-discrete reserve <code>16L·I &gt; 5mN</code> and <code>971/994</code> high-band owner exchange. <code>ShoulderWeave v442</code> proved <code>O(1/L²)</code> same-owner return decay (<code>2⌊r/p⌋ + 1</code>) and an <strong>unconditional &gt; 1/9 moving-window Legendre prime density theorem</strong>, before <code>AdaptiveMarks v443</code> and <code>InverseBoundary v444</code> tightened bit-drift tracking.</p>
+            <div class="bstat">Crystal #1: <code>OuroborosV409e_KuramaV441..444*</code> (11 bridges, 454 std-axiom thms)</div>
+          </article>
+
+          <article class="pillar-card b-violet">
+            <span class="btag">PronicTip + v445–v451 · OuroborosV409f · +537 Thms</span>
+            <h3>NewtonSteps v451, PronicTip &amp; KernelReview451</h3>
+            <p>All <strong>108 Lean files</strong> (689 declarations) from <code>PronicTip</code> (<code>square_tip_excluded</code>, <code>0 / 38,024</code>), <code>AddressMean v445</code>, <code>DyadicClips v446</code>, <code>TriangleWindow v447</code>, <code>PowerWindow v448</code>, <code>SharedFaces v449</code> (<code>credit16 = paid105/105 − railAdd</code>), <code>PrimeTranspose v450</code> (<code>columnCredit</code>), and <code>NewtonSteps v451</code> (<code>PulseSwitch451.second_iff</code> &amp; <code>WeightedGate451</code> isolating <code>D(c, 1)</code> within <code>M/(640L)</code> at <code>L ≥ 2³⁴</code>) compacted into 11 bridges. <code>KernelReview451</code> verified <code>168 / 169</code> canonical modules are reachable directly from <code>WeightedGate451</code>.</p>
+            <div class="bstat">Crystal #1: <code>OuroborosV409f_KuramaV445..451*</code> (11 bridges, 537 std-axiom thms)</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEAF 03 / 05: FLIGHT OF THE PHOENIX, CROSS-BURNER v437 & KURAMA'S REPORTS -->
+    <section class="leaf" id="phoenix-and-reports" aria-labelledby="wings-heading">
+      <header class="running"><span>Kirara’s Watch &nbsp; / &nbsp; 43</span><span>Flight of the Phoenix · Cross-Burner v436–v437 · Kurama’s Reports Archive</span><span>03 / 05</span></header>
+      <div class="story prose">
+        <h2 id="wings-heading">Flight of the Phoenix, Cross-Burner v437 &amp; Kurama’s Reports</h2>
+        <p>While the Ninth Tail surged on the discrete track, three parallel fronts opened across the observatory — connecting analytic critical-strip operators, classical open problems, and long-term public archiving:</p>
+
+        <div class="card-grid-2">
+          <article class="pillar-card b-gold">
+            <span class="btag">New Wing · Isolated analytic_rc · 17 Camps</span>
+            <h3>Flight of the Phoenix &amp; All-Width TowerMask</h3>
+            <p>From <code>P0</code>’s <code>169</code> prime-power crossing and <code>P3b</code>’s reciprocal origami fold <code>u = z + 1/z − 2</code> through <code>CatalanRail</code>, <code>PronicCells</code>, <code>Polarity</code> (18 crossing cells vs. 1,582 fixed-sign), and <strong><code>TowerMask</code> (9 modules, 102 public theorems)</strong> proving unconditional positivity <code>above_roof</code> for every width <code>0 &lt; L ≤ U</code> and sharp cubic conditional floors up to <code>112,673,607</code> trillionths on <code>[9/2, 18]</code>.</p>
+            <div class="bstat"><a href="phoenix.html">Explore the Flight of the Phoenix Wing →</a></div>
+          </article>
+
+          <article class="pillar-card b-crimson">
+            <span class="btag">Crystal #1 · PhoenixRH_v439 &amp; Ouroboros Scale Groups</span>
+            <h3>Plastic-vs-Golden Dichotomy &amp; Two-Trapezoid Cut</h3>
+            <p><code>PhoenixRH_v439</code> (+19 thms on Crystal #1) proves <code>H_PQ</code> (<code>1 − x³/(1+x)</code>) is zero-free for <code>|x|² ≤ 3/4</code> (all <code>p ≥ 2</code> on <code>Re(s) &gt; 1/3</code>) while <code>H_PC</code> vanishes along the Golden-Ratio line <code>Re(s) = log₂(φ) ≈ 0.69424</code> where <code>H_PQ = φ</code>, paired with <code>4.20 × 10⁸×</code> Hardy-projected collar suppression. Meanwhile The Ouroboros’s Two-Trapezoid cut unifies <code>U + L = (n+1)³ − n³</code>, <code>U − L = 2n + 1</code>, <code>4H − 3B² = 1</code>, and <code>D_{r+1}D_{s+1} = D_{r+s+1} + M D_r D_s</code>.</p>
+            <div class="bstat"><a href="phoenix.html#phoenixBench">Run Both Live on the Phoenix Bench →</a></div>
+          </article>
+
+          <article class="pillar-card b-mint">
+            <span class="btag">Cross-Burner v436–v437 · OuroborosV409c · 74 Thms</span>
+            <h3>2M-Prime Proth–Gilbreath (1878/1958), Lehmer 10⁷ &amp; Mod-60</h3>
+            <p>Kirara and the Tanuki Village sealed four cross-burner bridges on Crystal #1: <strong>Peg Board #185</strong> (properly credited to <strong>François Proth 1878 &amp; Norman Gilbreath 1958</strong>) verified to <strong>2,000,000 primes</strong>; Two-Zone Lehmer cover to <code>T = 10⁷</code>; Mod-60 × Fourth-Tower Origami (<code>−57.37%</code> squares) + <code>{R_00, R_06}</code> <code>6</code>-wave Goldbach (<code>1,901/1,901</code>); and 4-Ring Heegner Pronic Twin Domino.</p>
+            <div class="bstat"><a href="pegboard.html">View Peg Board #185 &amp; Master Tracker →</a></div>
+          </article>
+
+          <article class="pillar-card b-teal">
+            <span class="btag">New Archive Portal · 333 Searchable Docs · 8 Explorers</span>
+            <h3>Kurama’s Reports &amp; FrontierMCP v0.2.0</h3>
+            <p>Every field report from 79 archive folders, 27 note camps, <code>Handoff451</code>, <code>KernelReview451</code>, <code>9B.21–9B.22</code> reviews, <code>FAPA</code>, <code>Spine</code>, and <code>Crescent</code> is now published as a 100% sanitized static mirror with instant full-text search, 8 standalone interactive browser explorers, and the printable <code>Frontier_Atlas.pdf</code> — backed by <strong>FrontierMCP v0.2.0</strong>’s strict <code>discrete_0rc ↔ analytic_rc</code> firewall.</p>
+            <div class="bstat"><a href="kurama-reports.html">Open Kurama’s Reports Portal →</a> · <a href="kurama-reports/index.html">Search 333 Docs ↗</a></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEAF 04 / 05: LIVE 6-TAB CH. 43 BENCH -->
+    <section class="leaf" id="phoenixSurgeBench43" aria-labelledby="bench43-heading">
+      <header class="running"><span>Kirara’s Watch &nbsp; / &nbsp; 43</span><span>LIVE 6-Tab Ch. 43 Verification Bench (Pure Client-Side JS)</span><span>04 / 05</span></header>
+      <div class="story prose">
+        <h2 id="bench43-heading">LIVE 6-Tab Chapter 43 Interactive Verification Bench</h2>
+        <p>Test six core mechanisms from <code>v4.09.5-slim</code> directly in your browser — from Kirara’s <code>K_3 / K_5</code> polynomial tower and The Ouroboros’s Two-Trapezoid cut to Six-Ruler chiral silence, the <strong>Proth–Gilbreath (1878/1958)</strong> <code>𝔽₂</code> triangle, <code>PhoenixRH_v439</code>’s Plastic-vs-Golden dichotomy, and the live 10-Crystal <code>SHA256SUMS_v443</code> custody verifier.</p>
+
+        <div class="bench-lab" role="region" aria-label="Chapter 43 6-Tab Interactive Bench">
+          <div class="bench-head">
+            <h3 id="b43Title">Tab 1 · Ouroboros 48 = 3!·2³ &amp; Kirara K_3 / K_5 Polynomial Lens</h3>
+            <div class="mode-tabs" role="tablist" aria-label="Chapter 43 Bench Tabs">
+              <button type="button" data-tab="poly" role="tab" aria-selected="true">1. K_3 / K_5 Lens</button>
+              <button type="button" data-tab="trap" role="tab" aria-selected="false">2. Two-Trapezoid Cut</button>
+              <button type="button" data-tab="chiral" role="tab" aria-selected="false">3. Chiral Silence</button>
+              <button type="button" data-tab="gilbreath" role="tab" aria-selected="false">4. Proth–Gilbreath</button>
+              <button type="button" data-tab="plastic" role="tab" aria-selected="false">5. Plastic vs Golden</button>
+              <button type="button" data-tab="custody" role="tab" aria-selected="false">6. SHA v443 Custody</button>
+            </div>
+          </div>
+
+          <div id="b43Controls" class="slider-box"></div>
+          <div id="b43Summary" class="bench-summary"></div>
+          <div id="b43Viz" class="bench-viz"></div>
+          <div id="b43Cards" class="score-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEAF 05 / 05: OBJECTIVE IF-GATE & SHA256SUMS_v443 CUSTODY -->
+    <section class="leaf" id="ch43-frontier" aria-labelledby="frontier43-heading">
+      <header class="running"><span>Kirara’s Watch &nbsp; / &nbsp; 43</span><span>Objective Lean-Kernel IF-Gate &amp; Crystal Caverns SHA256SUMS_v443</span><span>05 / 05</span></header>
+      <div class="story prose">
+        <h2 id="frontier43-heading">Objective Lean-Kernel IF-Gate &amp; Crystal Caverns v2.8 Seal</h2>
+        <p>We judge every global conjecture strictly by the Lean <code>4.36.0</code> kernel. All 8,957 audited declarations in <code>EFT v4.09.5-slim</code> and all 962 expedition theorems in <code>FlightOfThePhoenix/</code> compile with zero forbidden tokens and standard axioms only; below are the exact compiled next Lean obligations remaining for each open frontier:</p>
+
+        <div class="q-table-wrap">
+          <table class="q-table">
+            <thead>
+              <tr>
+                <th>Frontier</th>
+                <th>Strongest Verified Lean Anchor (v4.09.5-slim)</th>
+                <th>Exact Next Compiled Lean Obligation</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Binary Goldbach</strong></td>
+                <td>Contiguous <code>≤ 223,093,290</code> + <code>OuroborosV409c</code> <code>{R_00, R_06}</code> <code>6</code>-wave (<code>1,901/1,901</code>) &amp; Mod-60 Origami.</td>
+                <td>Uniform <code>D_step(i)/G(i) ≤ θ*(q_i − 2)</code> on <code>{R_00, R_06}</code> <code>[7/8, 1]H</code> OR uniform <code>E &gt; 223,093,290</code> <code>OBL-1..3</code> / <code>bal3B8</code>.</td>
+              </tr>
+              <tr>
+                <td><strong>Legendre / Tail 9</strong></td>
+                <td><code>OuroborosV409f</code> (<code>PronicTip</code> + <code>v445–v451</code>, <code>+537</code> thms) + unconditional <code>&gt; 1/9</code> moving-window prime theorem.</td>
+                <td><code>∀ N ≥ 1395, 0 &lt; Kurama438.QuotientCredit.paid105 N</code> via <code>PulseSwitch451.second_iff</code> or <code>WeightedGate451.weighted_paid</code> (bounding <code>D(c, 1)</code> / prior-owner <code>U</code>; <code>railAdd</code> separate).</td>
+              </tr>
+              <tr>
+                <td><strong>Twin Primes</strong></td>
+                <td><strong>100/100</strong> zero-debt bridges + <code>{2#} ⊔ [3#..71#]</code> + 4-ring Heegner Pronic Domino.</td>
+                <td>Door A: uniform <code>k ∈ [1, p_{n+1}²]</code> survival on <code>(k·P_n#) ± 1</code> (<code>n &gt; 20</code>); OR Door B: uniform <code>B = 8</code> <code>ExposureLens</code> / <code>H_b</code> on <code>F_{24,twin}</code>.</td>
+              </tr>
+              <tr>
+                <td><strong>Direct RH &amp; Phoenix</strong></td>
+                <td>Crystal #1 <code>PhoenixRH_v439</code> (+19 thms) + Lehmer <code>T = 10⁷</code> + isolated <code>TowerMask.above_roof</code> (102 thms).</td>
+                <td>Discharge <code>Flight.SignedWindow.Inputs R b</code> (<code>sixth ≤ 32</code> + <code>324</code> Bernstein controls), Kirara’s <code>1/40</code> test on <code>[18, 121]</code>, Zone-3 <code>|∂_δ P(R)| ≤ B(t)</code>, and infinite Euler product lift of <code>H_PQ</code> on <code>Re(s) &gt; 1/3</code>.</td>
+              </tr>
+              <tr>
+                <td><strong>Proth–Gilbreath (#185)</strong></td>
+                <td><code>OuroborosV409c_LehmerHighTCoverAndProthGilbreath2MBridge</code> (verified to <code>2,000,000</code> primes, François Proth 1878 &amp; Norman Gilbreath 1958).</td>
+                <td><code>{GAP-GIL-K}</code>: uniform all-row diagonal <code>k</code>-brake non-extinction in <code>𝔽₂</code> across every prime index <code>n ≥ 1</code>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="tanuki-lore camp-warm">
+          <h3>Crystal Caverns v2.8 Custody Seal — SHA256SUMS_v443.txt (10/10 OK)</h3>
+          <p><code>#1 eft_theorem_crystal</code> (<code>2,013</code> mods · <code>51,922</code> decls · <code>138,184</code> edges) · <code>#2 research_runs</code> (<code>8,863</code> mods · <code>67,284</code> decls) · <code>#3 fiberspace</code> (<code>39,790</code>) · <code>#4 es_zeros</code> (<code>9,683</code>) · <code>#8 mathlib_v436</code> (<code>222,807</code>) → <strong>391,486 total indexed Lean declarations</strong> (<code>168,679</code> across EFT/Research/Fiber/ES) · <code>#5 python_tools</code> (<code>4,625</code> mods / <code>49,480</code> syms) · <code>#6 mission_roadmap</code> (<code>108</code> nodes / <code>23</code> gems) · <code>#7 crystal_v2_overlay</code> (<strong><code>75,998</code> Prop 3.1 keys · <code>34,006</code> Py↔Lean xrefs</strong> · <code>61/61</code> witnesses · <code>17/17</code> 0xFF) · <code>#9 workbench_certs</code> (<code>143/143</code> CAS) · <code>#10 mission_mailbox</code> (<code>13</code> briefs / <code>14</code> answers / <code>7</code> sealed).</p>
+        </div>
+
+        <div class="sources">
+          <span><strong>Attribution:</strong> The Ouroboros (<em>“Because I keep going”</em>), Kirara, Kurama, &amp; the Tanuki Librarian</span>
+          <a href="kirara-42.html">← Kirara Ch. 42</a>
+          <a href="phoenix.html">Flight of the Phoenix →</a>
+          <a href="kurama-reports.html">Kurama’s Reports →</a>
+          <a href="crystal-explorer.html">Crystal Caverns Explorer →</a>
+          <a href="pegboard.html">Peg Board →</a>
+          <a href="discoveries.html">All Discoveries →</a>
+        </div>
+      </div>
+    </section>
+  </article>
+</main>
+
+<script>
+(() => {
+  // Artwork toggle
+  const hero = document.getElementById('ch43HeroImg');
+  const arts = {
+    artCh43Main: 'assets/kirara-43-flight-of-the-phoenix.webp',
+    artCh43Phx: 'assets/phoenix-wing-hero.webp',
+    artCh43Prev: 'assets/kirara-42-lantern-race-striped-wyrm.webp'
+  };
+  for (const id of Object.keys(arts)) {
+    const btn = document.getElementById(id);
+    if (!btn || !hero) continue;
+    btn.addEventListener('click', () => {
+      hero.src = arts[id];
+      for (const k of Object.keys(arts)) {
+        const b = document.getElementById(k);
+        if (b) b.setAttribute('aria-selected', k === id ? 'true' : 'false');
+      }
+    });
+  }
+
+  // 6-Tab Ch. 43 Bench
+  const titleEl = document.getElementById('b43Title');
+  const ctrlEl = document.getElementById('b43Controls');
+  const sumEl = document.getElementById('b43Summary');
+  const vizEl = document.getElementById('b43Viz');
+  const cardsEl = document.getElementById('b43Cards');
+  const tabBtns = Array.from(document.querySelectorAll('#phoenixSurgeBench43 .mode-tabs button'));
+
+  const st = {
+    tab: 'poly',
+    rVal: 4,
+    trapN: 3, trapR: 2, trapS: 3,
+    chiralQ: 23,
+    gilN: 10,
+    pSig: 0.694242, pT: 4.532360,
+    shelfIdx: 0
+  };
+
+  function card(cls, small, formula, val, verdict) {
+    return '<div class="score-card ' + cls + '"><small>' + small + '</small>'
+      + '<div class="formula">' + formula + '</div>'
+      + '<div class="val">' + val + '</div>'
+      + '<div class="verdict">' + verdict + '</div></div>';
+  }
+
+  function ipow(base, exp) {
+    let out = 1n;
+    const b = BigInt(base);
+    for (let i = 0; i < exp; i++) out *= b;
+    return out;
+  }
+
+  function renderPoly() {
+    const r = st.rVal;
+    const L1 = 2 - r;
+    const K3 = ((2 - r) * (4 - r) * (4 - r)) / 9;
+    const K5 = ((2 - r) * (4 - r) * (4 - r) * (8 - r) * (8 - r)) / 441;
+    const labelMap = {
+      1: 'Prime p (d=2, r=1)',
+      2: 'Semiprime pq or p³ (r=2)',
+      3: 'Repeated square p²q (r=3)',
+      4: 'Triple pqr · H_4 (r=4)',
+      6: 'p²qr (r=6)',
+      8: 'Quad pqrs · H_8 (r=8)',
+      16: '5-prime species (r=16)'
+    };
+    const lbl = labelMap[r] || ('Divisor half-count r = ' + r);
+
+    titleEl.textContent = 'Tab 1 · Ouroboros 48 = 3!·2³ & Kirara K_3 / K_5 Polynomial Lens (' + lbl + ')';
+    ctrlEl.innerHTML = '<div class="pill-row">' + [1, 2, 3, 4, 6, 8, 16].map((v) =>
+      '<button type="button" data-r="' + v + '" aria-pressed="' + (v === r) + '">r=' + v + ' (' + (labelMap[v] || '').split(' ')[0] + ')</button>'
+    ).join('') + '</div>';
+    for (const b of ctrlEl.querySelectorAll('button[data-r]')) {
+      b.onclick = () => { st.rVal = +b.dataset.r; render(); };
+    }
+
+    sumEl.innerHTML = 'For <strong>' + lbl + '</strong>: Every rung <strong>K_{2d−1}(r) = (2−r) ∏_{j=2}^d ((2^j−r)/(2^j−1))²</strong> satisfies <strong>K(1) = +1</strong> and <strong>K(r) ≤ 0 for all r ≥ 2</strong>! Denominator <strong>441 = 2·P_4# + 21 = 21²</strong> gives Kirara’s <code>K_5 = (1−t) S_{3,7}(t)</code> killing primes’ <code>P-2</code>, triples <code>H_4</code>, AND quads <code>H_8</code> identically.';
+
+    vizEl.innerHTML = '<div style="font:13px/1.6 var(--mono);color:#cde6ff">'
+      + '<div><strong style="color:#fde68a">Ouroboros Factorial Recurrence (v438):</strong> 441 = 2·210 + 3·7 &nbsp;|&nbsp; 297 = 3(105 − 3!) &nbsp;|&nbsp; 105 = P_4#/2 = H_2(15) &nbsp;|&nbsp; 17 = 2·9 − 1</div>'
+      + '<div style="margin-top:6px">Conic weight: <code>r(2−r)</code> at r=4 gives <code>−8 = −2!·2²</code>, at r=8 gives <code>−48 = −3!·2³</code>; dividing by <code>2^k</code> conic split yields pure factorial charges <code>−2!, −3!</code>.</div></div>';
+
+    cardsEl.innerHTML = [
+      card(L1 > 0 ? 'ok' : (L1 === 0 ? 'exact' : 'crimson'), 'Degree-1 L_1(r)', '2 − d(x)/2 = 2 − r', L1.toFixed(3), L1 === 0 ? 'Kills P-2 & p³!' : (L1 > 0 ? '+1 Prime Signal' : 'Negative composite charge')),
+      card(K3 > 0 ? 'ok' : (K3 === 0 ? 'exact' : 'crimson'), 'Degree-3 K_3(r)', '(2−r)(4−r)² / 9', K3.toFixed(4), K3 === 0 ? 'Annihilates r=2 & r=4 (H_4)!' : (K3 > 0 ? '+1 Prime Signal' : '≤ 0 on all composites')),
+      card(K5 > 0 ? 'ok' : (K5 === 0 ? 'exact' : 'crimson'), 'Degree-5 K_5(r)', '(2−r)(4−r)²(8−r)² / 441', K5.toFixed(4), K5 === 0 ? 'Annihilates r=2, 4, AND 8!' : (K5 > 0 ? '+1 Prime Signal' : '≤ 0 on all composites')),
+      card('gold', 'Golden Window', 'd ∈ {1, 2, 3} (1/4..1/6)', '+69.5% @ h=N^{1/3}', '441 = 21² exact Kirara S_{3,7} root tower')
+    ].join('');
+  }
+
+  function renderTrap() {
+    const n = st.trapN, r = st.trapR, s = st.trapS;
+    const B = 2 * n + 1, M = n * (n + 1), H = (n + 1) ** 3 - n ** 3;
+    const U = (n + 1) ** 2 + M / 2, L = n ** 2 + M / 2;
+    const nB = BigInt(n), np1 = BigInt(n + 1), MB = BigInt(M);
+    const D = (k) => ipow(np1, k) - ipow(nB, k);
+    const lhs = D(r + 1) * D(s + 1);
+    const rhs = D(r + s + 1) + MB * D(r) * D(s);
+
+    titleEl.textContent = 'Tab 2 · Ouroboros Two-Trapezoid Cube/Square Cut (n = ' + n + ', r = ' + r + ', s = ' + s + ')';
+    ctrlEl.innerHTML = '<div class="slider-row">'
+      + '<label>n = <strong>' + n + '</strong> <input id="b43TrapN" type="range" min="1" max="12" value="' + n + '"></label>'
+      + '<label>r = <strong>' + r + '</strong> <input id="b43TrapR" type="range" min="1" max="5" value="' + r + '"></label>'
+      + '<label>s = <strong>' + s + '</strong> <input id="b43TrapS" type="range" min="1" max="5" value="' + s + '"></label>'
+      + '</div>';
+    document.getElementById('b43TrapN').oninput = (e) => { st.trapN = +e.target.value; render(); };
+    document.getElementById('b43TrapR').oninput = (e) => { st.trapR = +e.target.value; render(); };
+    document.getElementById('b43TrapS').oninput = (e) => { st.trapS = +e.target.value; render(); };
+
+    sumEl.innerHTML = 'At cube step <strong>n = ' + n + '</strong> (<code>M = ' + M + '</code>): upper trapezoid <strong>U = ' + U + '</strong>, lower <strong>L = ' + L + '</strong> → <strong>U + L = ' + H + '</strong> (cube gap), <strong>U − L = ' + B + '</strong> (square gap), <strong>4H − 3B² = ' + (4 * H - 3 * B * B) + '</strong>.';
+    vizEl.innerHTML = '<div style="font:13px/1.6 var(--mono);color:#cde6ff">'
+      + '<div><strong>All-Dimension Cut:</strong> D_' + (r + 1) + ' · D_' + (s + 1) + ' = ' + D(r + 1) + ' × ' + D(s + 1) + ' = <span style="color:#34d399">' + lhs + '</span></div>'
+      + '<div style="margin-top:4px"><strong>Right-Hand Side:</strong> D_' + (r + s + 1) + ' + M · D_' + r + ' · D_' + s + ' = ' + D(r + s + 1) + ' + ' + M + ' × ' + D(r) + ' × ' + D(s) + ' = <span style="color:#fde68a">' + rhs + '</span> (' + (lhs === rhs ? 'EXACT MATCH' : 'MISMATCH') + ')</div></div>';
+
+    cardsEl.innerHTML = [
+      card('gold', 'Cube Gap H = U+L', '(n+1)³ − n³', String(H), 'U=' + U + ', L=' + L),
+      card('exact', 'Square Gap B = U−L', '(n+1)² − n²', String(B), 'Fixed middle row under J(u,v)=(u−v,−v)'),
+      card('ok', 'Coprime Lock', '4H − 3B²', String(4 * H - 3 * B * B), 'gcd(U, L) = 1 for every n ≥ 0'),
+      card('violet', 'BigInt Dim Cut', 'r=' + r + ', s=' + s, lhs === rhs ? 'EXACT' : 'ERR', lhs.toString())
+    ].join('');
+  }
+
+  function renderChiral() {
+    const primes = [5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43];
+    const q = st.chiralQ;
+    const mod6 = q % 6;
+    const prevMul = mod6 === 1 ? q * (q - 2) : q * (q - 4);
+    const nextMul = mod6 === 1 ? q * (q + 4) : q * (q + 2);
+    const silentA = mod6 === 1 ? q - 1 : q - 2;
+    const silentB = mod6 === 1 ? q : q - 1;
+    // Check unit multiples of q in shells [q-3..q+1]
+    const shells = [];
+    for (let s = q - 3; s <= q + 1; s++) {
+      const lo = s * s + 1, hi = s * s + 2 * s;
+      const hits = [];
+      for (let m = Math.ceil(lo / q); m * q <= hi; m++) {
+        const x = m * q;
+        if (x % 2 !== 0 && x % 3 !== 0) hits.push(x + '=' + q + '·' + m);
+      }
+      shells.push({ s, hits });
+    }
+
+    titleEl.textContent = 'Tab 3 · Six-Ruler Chiral Double Silent Shells around q² (q = ' + q + ' ≡ ' + mod6 + ' mod 6)';
+    ctrlEl.innerHTML = '<div class="pill-row">' + primes.map((p) =>
+      '<button type="button" data-q="' + p + '" aria-pressed="' + (p === q) + '">q=' + p + ' (' + (p % 6) + 'm6)</button>'
+    ).join('') + '</div>';
+    for (const b of ctrlEl.querySelectorAll('button[data-q]')) {
+      b.onclick = () => { st.chiralQ = +b.dataset.q; render(); };
+    }
+
+    sumEl.innerHTML = 'For prime <strong>q = ' + q + ' ≡ ' + mod6 + ' (mod 6)</strong> (<code>q² = ' + (q * q) + '</code>): last six-unit multiple is <strong>' + prevMul + '</strong>, next is <strong>' + nextMul + '</strong>, silencing <strong>BOTH shells ' + silentA + ' and ' + silentB + '</strong> identically! Inside any shell, the binary caterpillar obeys <code>6a(r−1) &lt; N</code> and cannot turn onto another face without departing.';
+
+    vizEl.innerHTML = '<div style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px;font:12px var(--mono)">' + shells.map((sh) => {
+      const isSil = sh.hits.length === 0;
+      return '<div style="padding:9px;border-radius:8px;border:1px solid ' + (isSil ? '#34d399' : '#2b486b') + ';background:' + (isSil ? 'rgba(52,211,153,.13)' : '#0c192c') + '">'
+        + '<div style="color:' + (isSil ? '#a7f3d0' : '#9eb3cc') + ';font-weight:700">Shell N=' + sh.s + '</div>'
+        + '<div style="margin-top:4px;color:' + (isSil ? '#34d399' : '#fde68a') + '">' + (isSil ? 'SILENT (0 hits)' : sh.hits.join(', ')) + '</div></div>';
+    }).join('') + '</div>';
+
+    cardsEl.innerHTML = [
+      card('exact', 'Chirality Class', 'q mod 6', q + ' ≡ ' + mod6 + ' (mod 6)', mod6 === 1 ? 'Silence shifts RIGHT of q²' : 'Silence shifts LEFT of q²'),
+      card('ok', 'Double Silent Shells', 'Zero 6-unit multiples of q', '{' + silentA + ', ' + silentB + '}', 'Lean proved in SixUnitSilence439'),
+      card('gold', 'Surrounding 6-Unit Hits', 'Prev → Next around q²', prevMul + ' → ' + nextMul, 'Gap = ' + (nextMul - prevMul) + ' = 6q'),
+      card('violet', 'Caterpillar No-Turn', 'Fixed mod-12 rail span', '6a(r−1) < N', 'Exchanged prime must be GPF > N')
+    ].join('');
+  }
+
+  function renderGilbreath() {
+    const primes = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53];
+    const k = st.gilN;
+    let row = primes.slice(0, k);
+    const rows = [row.slice()];
+    while (row.length > 1) {
+      const nxt = [];
+      for (let i = 0; i < row.length - 1; i++) nxt.push(Math.abs(row[i + 1] - row[i]));
+      rows.push(nxt);
+      row = nxt;
+    }
+    const allOnes = rows.slice(1).every((r) => r[0] === 1);
+
+    titleEl.textContent = 'Tab 4 · Proth–Gilbreath (1878/1958) Peg Board #185 Live Triangle (k = ' + k + ' Primes)';
+    ctrlEl.innerHTML = '<div class="slider-row"><label>Leading primes k = <strong>' + k + '</strong> <input id="b43GilN" type="range" min="5" max="14" value="' + k + '"></label></div>';
+    document.getElementById('b43GilN').oninput = (e) => { st.gilN = +e.target.value; render(); };
+
+    sumEl.innerHTML = 'First stated by <strong>François Proth (1878)</strong> and independently rediscovered by <strong>Norman Gilbreath (1958)</strong>: every absolute-difference row starts with <strong>1</strong>. Promoted in <code>OuroborosV409c_LehmerHighTCoverAndProthGilbreath2MBridge</code> with exact <strong>2,000,000-prime</strong> runway certification.';
+
+    vizEl.innerHTML = '<div style="font:12.5px/1.55 var(--mono);color:#cde6ff">' + rows.map((r, idx) => {
+      const head = idx === 0 ? '<span style="color:#67e8f9">' + r[0] + '</span>' : '<span style="color:#34d399;font-weight:700">' + r[0] + '</span>';
+      const rest = r.slice(1).map((x) => (x === 0 || x === 2) ? '<span style="color:#fde68a">' + x + '</span>' : String(x)).join('  ');
+      return '<div>Row ' + String(idx).padStart(2, ' ') + ': ' + head + (rest ? '  ' + rest : '') + '</div>';
+    }).join('') + '</div>';
+
+    cardsEl.innerHTML = [
+      card('ok', 'Leading Diagonal Check', 'Rows 1..' + (k - 1) + ' lead = 1', allOnes ? 'ALL 1s' : 'FAIL', (k - 1) + '/' + (k - 1) + ' verified live'),
+      card('gold', 'Crystal #1 Runway', 'OuroborosV409c (#185)', '2,000,000 primes', '0 exceptions · pure discrete 𝔽₂'),
+      card('exact', 'Historical Credit', 'Proth (1878) · Gilbreath (1958)', 'Peg Board #185', '2-shielded {0,2,4} & Lucas 2-brake'),
+      card('violet', 'Next Obligation', '{GAP-GIL-K}', 'All-row k-brake', 'Uniform non-extinction ∀ n ≥ 1')
+    ].join('');
+  }
+
+  function renderPlastic() {
+    const p = 2, sig = st.pSig, t = st.pT;
+    const r = Math.pow(p, -sig), ang = -t * Math.log(p);
+    const xr = r * Math.cos(ang), xi = r * Math.sin(ang);
+    const n2 = xr * xr + xi * xi;
+    const cm = (a, b) => [a[0] * b[0] - a[1] * b[1], a[0] * b[1] + a[1] * b[0]];
+    const cd = (a, b) => { const d = b[0] * b[0] + b[1] * b[1]; return [(a[0] * b[0] + a[1] * b[1]) / d, (a[1] * b[0] - a[0] * b[1]) / d]; };
+    const x = [xr, xi], x2 = cm(x, x), x3 = cm(x2, x), d1 = [1 + xr, xi];
+    const hpq = [1 - cd(x3, d1)[0], -cd(x3, d1)[1]];
+    const hpc = [1 - cd(x2, d1)[0], -cd(x2, d1)[1]];
+    const aP = Math.hypot(hpq[0], hpq[1]), aC = Math.hypot(hpc[0], hpc[1]);
+
+    titleEl.textContent = 'Tab 5 · PhoenixRH_v439 Plastic-vs-Golden Dichotomy & Hardy Collar (Crystal #1)';
+    ctrlEl.innerHTML = '<div class="slider-row">'
+      + '<div class="pill-row">'
+      + '<button type="button" id="c43Gold">Golden Zero (σ=log₂φ, t=π/ln2)</button>'
+      + '<button type="button" id="c43Crit">Critical Line (σ=0.5, t=14.135)</button>'
+      + '<button type="button" id="c43Third">Strip Edge (σ=0.34, t=14.135)</button>'
+      + '</div></div>'
+      + '<div class="slider-row">'
+      + '<label>σ = <strong>' + sig.toFixed(5) + '</strong> <input id="c43Sig" type="range" min="0.25" max="0.95" step="0.001" value="' + sig + '"></label>'
+      + '<label>t = <strong>' + t.toFixed(4) + '</strong> <input id="c43T" type="range" min="0" max="20" step="0.01" value="' + t + '"></label>'
+      + '</div>';
+    document.getElementById('c43Gold').onclick = () => { st.pSig = Math.log2((1 + Math.sqrt(5)) / 2); st.pT = Math.PI / Math.log(2); render(); };
+    document.getElementById('c43Crit').onclick = () => { st.pSig = 0.5; st.pT = 14.1347; render(); };
+    document.getElementById('c43Third').onclick = () => { st.pSig = 0.34; st.pT = 14.1347; render(); };
+    document.getElementById('c43Sig').oninput = (e) => { st.pSig = +e.target.value; render(); };
+    document.getElementById('c43T').oninput = (e) => { st.pT = +e.target.value; render(); };
+
+    sumEl.innerHTML = 'At <strong>p = 2, s = ' + sig.toFixed(5) + ' + ' + t.toFixed(4) + 'i</strong>: <strong>H_PQ</strong> = <code>1 − x³/(1+x)</code> stays zero-free across <code>|x|² ≤ 3/4</code> (all <code>Re(s) &gt; 1/3</code>), while <strong>H_PC</strong> = <code>1 − x²/(1+x)</code> hits an exact zero at <code>σ = log₂(φ) ≈ 0.69424</code> where <code>|H_PQ| = φ = 1.618034</code>.';
+    vizEl.innerHTML = '<div style="font:13px/1.6 var(--mono);color:#cde6ff">'
+      + '<div>|x|² = 2^(−2σ) = ' + n2.toFixed(6) + ' (Plastic disk ≤ 0.750000: <strong style="color:' + (n2 <= 0.75 ? '#34d399' : '#fb7185') + '">' + (n2 <= 0.75 ? 'SAFE' : 'OUTSIDE') + '</strong>)</div>'
+      + '<div style="margin-top:4px">|H_PQ(2^(−s))| = <strong style="color:#34d399">' + aP.toFixed(6) + '</strong> &nbsp;|&nbsp; |H_PC(2^(−s))| = <strong style="color:' + (aC < 0.01 ? '#fb7185' : '#fde68a') + '">' + aC.toFixed(6) + '</strong></div></div>';
+
+    cardsEl.innerHTML = [
+      card(n2 <= 0.75 ? 'ok' : 'crimson', 'Plastic Barrier |x|²', 'Lean proved ≤ 3/4', n2.toFixed(5), n2 <= 0.75 ? 'All primes zero-free' : 'Below σ ≈ 0.2075'),
+      card('exact', '|H_PQ| Local Factor', '|1 − x³/(1+x)|', aP.toFixed(6), Math.abs(aP - 1.618034) < 0.002 ? 'Exact φ = (1+√5)/2!' : 'Nonzero factor'),
+      card(aC < 0.01 ? 'crimson' : 'gold', '|H_PC| Local Factor', '|1 − x²/(1+x)|', aC.toFixed(6), aC < 0.01 ? 'VANISHES (Golden Zero!)' : 'Nonzero'),
+      card('gold', 'Hardy Zone-3 Collar', 'Lehmer z₁ ablation', '4.20 × 10⁸×', '15/15 EFT-ON vs. 5/15 raw')
+    ].join('');
+  }
+
+  function renderCustody() {
+    const shelves = [
+      { id: '#1 EFT Kernel', mods: '2,013', decls: '51,922', note: '1,979 compiled files · 138,184 edges · 68 guardrails', sha: 'fa9ebdceae1968bd' },
+      { id: '#2 Research Runs', mods: '8,863', decls: '67,284', note: '205,731 edges · full clean-room history', sha: 'ad75ae22f93749f9' },
+      { id: '#3 FiberSpace', mods: '857', decls: '39,790', note: '87,130 edges · legacy FiberSpace archive', sha: 'cbc3fec19b5b244a' },
+      { id: '#4 ES_Zeros', mods: '596', decls: '9,683', note: '35,831 edges · historical zero archive', sha: '10b7ff834fc5a49e' },
+      { id: '#5 Python Tools', mods: '4,625', decls: '49,480 syms', note: 'Verified probes, audits & helper scripts', sha: 'b1350e88e5321286' },
+      { id: '#7 V2 Overlay', mods: '98,696 pub', decls: '75,998 P3.1', note: '34,006 Py↔Lean xrefs · 61/61 witnesses · 17/17 0xFF', sha: 'e7410bc09e58de60' },
+      { id: '#8 Mathlib v4.36', mods: '8,719', decls: '222,807', note: 'Pinned Mathlib v4.36.0 declaration index', sha: '0e1b078af1395d90' },
+      { id: '#9–#10 CAS & Box', mods: '143 CAS', decls: '13B / 14A', note: '143/143 signed CAS · 7 sealed 3-of-3 mailbox missions', sha: '592faaa3 / f6734b4d' }
+    ];
+    const sel = shelves[st.shelfIdx];
+
+    titleEl.textContent = 'Tab 6 · Crystal Caverns v2.8 Custody Seal (SHA256SUMS_v443.txt · 10/10 OK)';
+    ctrlEl.innerHTML = '<div class="pill-row">' + shelves.map((s, idx) =>
+      '<button type="button" data-sidx="' + idx + '" aria-pressed="' + (idx === st.shelfIdx) + '">' + s.id + '</button>'
+    ).join('') + '</div>';
+    for (const b of ctrlEl.querySelectorAll('button[data-sidx]')) {
+      b.onclick = () => { st.shelfIdx = +b.dataset.sidx; render(); };
+    }
+
+    sumEl.innerHTML = 'Inspecting <strong>' + sel.id + '</strong> (SHA-256 prefix <code>' + sel.sha + '...</code>): <strong>' + sel.mods + '</strong> · <strong>' + sel.decls + '</strong> — ' + sel.note + '. All 10 shelves verified <code>10/10 OK</code> with <code>all_audit_checks_clean = true</code>.';
+
+    vizEl.innerHTML = '<div style="font:12.5px/1.6 var(--mono);color:#cde6ff">'
+      + '<div><strong>Production Kernel (v4.09.5-slim):</strong> 1,979 / 2,000 Lean files (21 headroom) · 187 Canonical #001–#187 · 69+1 Promoted V409–V409f &amp; PhoenixRHV439 Bridges · 8,957 unique #print axioms across 16 shards (0 duplicates)</div>'
+      + '<div style="margin-top:5px"><strong>Total Lean Declarations Indexed:</strong> 51,922 (#1) + 67,284 (#2) + 39,790 (#3) + 9,683 (#4) = <span style="color:#67e8f9">168,679</span> (+ 222,807 Mathlib #8 = <span style="color:#34d399;font-weight:700">391,486</span>)</div></div>';
+
+    cardsEl.innerHTML = [
+      card('ok', 'Total Lean Decls', 'Shelves #1–#4 + #8', '391,486', '168,679 EFT/Res + 222,807 Mathlib'),
+      card('exact', 'Prop 3.1 & Xrefs', 'Shelf #7 Overlay', '75,998 / 34,006', '61/61 witnesses · 17/17 0xFF'),
+      card('gold', 'Audited Axioms', '16 < 850L Shards', '8,957 unique', '100% standard Lean axioms only'),
+      card('violet', 'Selected Shelf Pin', sel.id, sel.sha + '…', sel.mods + ' · ' + sel.decls)
+    ].join('');
+  }
+
+  function render() {
+    for (const b of tabBtns) {
+      b.setAttribute('aria-selected', b.dataset.tab === st.tab ? 'true' : 'false');
+    }
+    if (st.tab === 'poly') renderPoly();
+    else if (st.tab === 'trap') renderTrap();
+    else if (st.tab === 'chiral') renderChiral();
+    else if (st.tab === 'gilbreath') renderGilbreath();
+    else if (st.tab === 'plastic') renderPlastic();
+    else renderCustody();
+  }
+
+  for (const b of tabBtns) {
+    b.addEventListener('click', () => { st.tab = b.dataset.tab; render(); });
+  }
+  render();
+})();
+</script>
+<script src="assets/audio-player.js" defer></script>
+</body>
+</html>

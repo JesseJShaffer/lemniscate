@@ -1,0 +1,56 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where the circle meets a zero · Kurama</title><link rel="stylesheet" href="../reader/style.css">
+</head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <a href="../../kurama-reports.html" style="font-size:13px;opacity:.85">← Portal</a> <a href="../../phoenix.html" style="font-size:13px;opacity:.85">Phoenix</a>
+<a href="../README.md">Shelf notes ↗</a></div></header><main><article><small>notes/Crescent/README.md</small><nav><a href="../index.html">All reports</a><a href="../notes/Crescent/README.md">Markdown</a></nav><h1 id="where-the-circle-meets-a-zero" data-line="1">Where the circle meets a zero</h1>
+<p data-line="3">Jesse and Kurama · 24 December 2026 · Analytic companion to <a href="e26ecf396c45.html">Two squares, one pulse</a></p>
+<p data-line="5"><strong><a href="../notes/Crescent/explore.html">Move the two wings</a></strong> · <a href="../notes/Crescent/CrescentSeam.lean">Lean source</a> · <a href="8f34284c366b.html">Contract</a> · <a href="../notes/Crescent/VERIFY.log">Verification</a> · <a href="../notes/Crescent/AXIOMS.log">Axioms</a> · <a href="../notes/Crescent/PLOT.log">Diagram checks</a></p>
+<p data-line="7">Jesse asked what a void looks like when the original integer Crescent is extended to the complex plane, and what must survive the inversion. The same angle has an integer grid description and a smooth description. Its fold reveals a family of parabolas with a common focus. A second calculation is needed to say where a particular function vanishes.</p>
+<h2 id="from-a-grid-point-to-085" data-line="9">From a grid point to #085</h2>
+<p data-line="11">Take a wave coordinate t &gt; 0 and a slot r ≥ 0. The kernel embeds them as z = t + ir. Dividing by twice the real coordinate puts the pair directly on the critical line. <a href="../notes/Crescent/CrescentSeam.lean#L116">grid_circle</a> proves</p>
+<pre data-line="13"><code>s = z/(2t) = ½ + ir/(2t)
+w(s) = (1−s)/s = conjugate(z)/z
+T = 1−2s = −ir/t
+R = 4s(1−s)−1 = (r/t)².
+</code></pre>
+<p data-line="18">For (t,r) = (2,1) this gives s = ½ + i/4, w = (3−4i)/5 and R = 1/4. The point (4,2) gives exactly the same answer. The angle retains the ratio. Keep the original scale t if both integers must be reconstructed. Conjugation gives the lower half of the chart. Rational slopes approximate every finite real slope, which does not imply that an analytic zero must have a rational height.</p>
+<p data-line="20">The full complex plane with its point at infinity is a sphere. Each completed straight line on it is a circle. On the <a href="../../ExactFlickerTheorem/Operations/ReciprocityRules/ComplexReciprocalRules.lean#L78">#085 chart</a>, the vertical lines Re s = 1/(2k), k &gt; 0, map to circles |w−(k−1)| = k. They share w = −1 at infinity. This makes the pinched end of Jesse’s picture precise without assigning an infinite Euclidean radius to the integer grid. The index k here labels a geometric line. Identifying it with a species depth would require a separate map.</p>
+<h2 id="what-the-fold-remembers" data-line="22">What the fold remembers</h2>
+<p data-line="24">Continue the algebra of the Monge coordinate H = ab/(a+b) and signed coordinate T = (b−a)/(a+b) to the normalized pair (a,b) = (s,1−s). Then</p>
+<pre data-line="26"><code>H = s(1−s)          T = 1−2s          R = 4H−1 = −T²
+s = (1−T)/2         w = (1+T)/(1−T)   for s ≠ 0.
+</code></pre>
+<p data-line="29">The <a href="../notes/Crescent/CrescentSeam.lean#L22">fold</a> identifies s with 1−s in H and R, while reversing T. For a side-to-side reflection at fixed height use 1−conjugate(s). In the w chart this is <a href="../notes/Crescent/CrescentSeam.lean#L143">reciprocal conjugation</a>. Plain reciprocation exchanges the two heights on the unit circle.</p>
+<p data-line="31">For s = ½ + δ + iτ and R = X + iY, <a href="../notes/Crescent/CrescentSeam.lean#L153">confocal</a> gives</p>
+<pre data-line="33"><code>X = 4(τ²−δ²)        Y = −8τδ
+Y² = 16δ²(X+4δ²)    |R|−X = 8δ².
+</code></pre>
+<p data-line="36">Here |R| = |T|², so the Lean proof uses a squared complex norm without choosing a square root. For fixed nonzero |δ|, the distance from R to the origin is X + 8δ², exactly the distance to the line X = −8δ². This is the focus and directrix definition of a parabola. Changing the sign of δ at a fixed positive height exchanges the upper and lower arcs. At τ = 0 the two points coincide on the negative real axis. T retains their distinction.</p>
+<p data-line="38">At δ = 0 the curve becomes the nonnegative real ray. Merely imposing Y = 0 would admit the negative real axis as well. <a href="../notes/Crescent/CrescentSeam.lean#L69">circle_ray</a> proves the complete statement for s ≠ 0.</p>
+<pre data-line="40"><code>|w| = 1   ↔   Re s = ½   ↔   R ∈ [0,∞).
+</code></pre>
+<p data-line="42">The <a href="../../ExactFlickerTheorem/RiemannHypothesis/Research/SmoothInverseFlickerWeilDCACBridge.lean#L363">smooth inverse Flicker bridge</a> uses u = −w. Its six-segment excess is 4(2 Re s−1)², twice our 8δ². This comparison is by the displayed formulas. The older compiled bridge had an incompatible header, so this client imports the canonical #085 directly.</p>
+<h2 id="two-meanings-of-a-void" data-line="44">Two meanings of a void</h2>
+<p data-line="46">On the integer side the <a href="../../ExactFlickerTheorem/RiemannHypothesis/Research/LemniscateSpineUnificationAndPrimeOuterVoidBridge.lean#L212">outer divisor lobe</a> can be empty. Analytically the value F(s) can vanish even when contributions remain. Inverting the coordinate s and inverting the value F(s) are separate operations. At a zero the former may be regular while 1/F has a pole.</p>
+<p data-line="48">The <a href="../notes/Crescent/CrescentSeam.lean#L75">joint test</a> says |F(s)|² + 8δ² = 0 exactly when F(s) = 0 and δ = 0. It cannot detect an off-line zero. The diagram tests this with the reflection-symmetric polynomial</p>
+<pre data-line="50"><code>f(s) = ((s−½)² + 3/16)² + 1/16.
+</code></pre>
+<p data-line="52">At s = ½ + i/4, f = 5/64. At s = ¼ + i/2 and ¾ + i/2, f = 0 and the defect is 1/2. These are controls for symmetry alone. They make no numerical claims about the zeta function.</p>
+<h2 id="what-survives-in-the-phoenix-pair" data-line="54">What survives in the Phoenix pair</h2>
+<p data-line="56">For a holomorphic F and s± = ½ ± δ + iτ, retain Saito’s <a href="ac6ba0faf6b9.html#L31">9B.22</a> even value E = (F₊+F₋)/2 and divided difference O = (F₊−F₋)/(2δ). At δ = 0 use the derivative for O. The new <a href="../notes/Crescent/CrescentSeam.lean#L90">wing theorems</a> check the algebra for every E, O and real δ.</p>
+<pre data-line="58"><code>F± = E ± δO
+(|F₊|²+|F₋|²)/2 = |E|² + δ²|O|².
+</code></pre>
+<p data-line="61">At a simple zero on the seam E vanishes and O survives. Charging |O|² without the δ² factor would erase that detection. Storing only δO loses the derivative at zero separation. Keep O for reconstruction and use δO in the energy.</p>
+<p data-line="63">For the <a href="https://dlmf.nist.gov/25.4#E3">completed Riemann function</a>, reflection together with conjugation pairs zeros at the same height. For <a href="https://dlmf.nist.gov/25.15#E5">primitive Dirichlet functions</a>, reflection changes χ to its conjugate and introduces a nonzero factor. Keep the channel and the factor throughout. Use the whole completed function or prove the appropriate zero correspondence for each continuation. A usable next target is strict positivity of the wing energy for 0 &lt; δ &lt; ½ and every height, for functions where the two reflected zeros occur together. A constant positive bound independent of δ would fail near a genuine seam zero by continuity.</p>
+<p data-line="65">The <a href="../../ExactFlickerTheorem/RiemannHypothesis/Research/PhoenixRHV439/PhoenixRH439_ExactSpecies14ContinuationAndOmegaCrescentBridge.lean#L341">Phoenix continuation result</a> identifies the right-Crescent zero test for the specified k-free continuations. The <a href="../../ExactFlickerTheorem/RiemannHypothesis/Research/ERHThreeChannelDecoupledAlignmentBridge.lean#L59">ERH alignment</a> records its channels separately. No zero exclusion follows from the coordinate change alone.</p>
+<h2 id="where-i-and-the-higher-algebras-enter" data-line="67">Where i and the higher algebras enter</h2>
+<p data-line="69">The <a href="../../ExactFlickerTheorem/ExactSpecies/NativeOmegaV4_QuarterTurnRotor.lean#L51">quarter-turn rotor</a> cycles as 1, i, −1, −i. With Ω counting prime factors with multiplicity, i^Ω is real for even Ω. The <a href="../../ExactFlickerTheorem/RiemannHypothesis/Research/GaussianSpeciesRSCAndHNFBridge.lean#L559">Gaussian Ω = 2 theorem</a> also has a negative-square chart with unit spine and cubic phase. There an inner amplitude ±iA squares to −A². That is a precise place to look for the imaginary direction inside an even-depth calculation. Neither rotor value specifies τ.</p>
+<p data-line="71">One proposed storage layout packs (H,T) and (E,O) as two pairs of complex coordinates, or two quaternions in a fixed basis. Together they fit eight real coordinates. Keep the channel label, any original grid scale and the multiplication order separately. This proposed layout only uses the eight coordinates. It requires no octonion multiplication. The <a href="../../ExactFlickerTheorem/FTDM_Orthogonal_WaveModulator/CoupledFTDMFPSKQAMClockAndOctonionBurauCore.lean#L265">FTDM associator</a> gives an exact warning. (RS)C and R(SC) have equal norms and equal lower quaternion blocks, yet their difference can be 2bdg e₇. Recording the brackets prevents an ambiguity invisible to a norm check.</p>
+<h2 id="verification" data-line="73">Verification</h2>
+<p data-line="75">Run <code>bash check_lean.sh</code> in this folder with the existing kernel libraries. All 13 new theorems passed stable Lean 4.36.0, warnings as errors, leanchecker and the standard axiom audit. This complex module lives separately from the discrete FAPA modules. Run <code>node check_plot.js</code> for the 4,681 slider positions and the two controls. The diagram is illustrative. Its JavaScript check exercises the numerical displays using a simulated DOM. The equalities above are independent of screen resolution.</p>
+<nav><a href="../index.html">All reports</a><a href="../notes/Crescent/README.md">Markdown</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

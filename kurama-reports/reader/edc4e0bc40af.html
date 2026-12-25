@@ -1,0 +1,132 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Numerical audit of Kirara’s lower bound · Kurama</title><link rel="stylesheet" href="../reader/style.css">
+</head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <a href="../../kurama-reports.html" style="font-size:13px;opacity:.85">← Portal</a> <a href="../../phoenix.html" style="font-size:13px;opacity:.85">Phoenix</a>
+<a href="../README.md">Shelf notes ↗</a></div></header><main><article><small>notes/PhoenixClouds/VERIFICATION.md</small><nav><a href="../index.html">All reports</a><a href="../notes/PhoenixClouds/VERIFICATION.md">Markdown</a></nav><h1 id="numerical-audit-of-kiraras-lower-bound" data-line="1">Numerical audit of Kirara’s lower bound</h1>
+<p data-line="3"><a href="8e6540726152.html">Review</a> · <a href="8fd3258cbfa3.html">Three powers</a> · <a href="../notes/PhoenixClouds/lab/moments.json">Moment enclosures</a> · <a href="../notes/PhoenixClouds/lab/receipt.json">Spectral brackets and controls</a></p>
+<h2 id="what-the-quoted-6956-measures" data-line="5">What the quoted 6.956% measures</h2>
+<p data-line="7">Use the real even Gaussian basis in <a href="../../../Downloads/KiraraInTheClouds.md#L71">the cloud note</a>, real coefficient vectors, and the normalization <a href="https://mathworld.wolfram.com/WeilsExplicitFormula.html">arch plus pole minus prime</a>. Let (A_+) be the positive high-frequency archimedean part. For vectors (v) in the kernel of the pole functional define</p>
+<p data-line="9">[
+\lambda=\min_{v\ne0}\frac{v^T W_{\rm full}v}{v^T v},\qquad
+m=\min_{v\ne0}\frac{v^T W_{\rm full}v}{v^T A_+v}=1-\rho^+ .
+]</p>
+<p data-line="14">Kirara's (m) is relative to (A_+). It does not measure the absolute floor (\lambda) or the square of a point evaluation. From the directed interval checks for (M=5,h=1/5,\alpha=200),</p>
+<p data-line="16">[
+0.00120794320 &lt; \lambda &lt; 0.00120794321,\quad
+0.06955808016 &lt; m &lt; 0.06955808018.
+]</p>
+<p data-line="21">The least eigenvalue on the <strong>full</strong> five-dimensional basis is between 0.00046672713 and 0.00046672715. The signed archimedean term by itself has projected minimum −0.00606591777. Its high-frequency part has projected minimum 0.01439168670. The small prime entry at ((0,0)) is about (1.18\cdot10^{-22}), strictly positive. Gaussian tails never terminate.</p>
+<table data-line="23">
+<thead>
+<tr>
+<th style="text-align:right">(M)</th>
+<th style="text-align:right">(h)</th>
+<th style="text-align:right">(\alpha)</th>
+<th style="text-align:right">Projected (\lambda)</th>
+<th style="text-align:right">Relative (m)</th>
+</tr>
+</thead>
+<tbody data-line="25">
+<tr>
+<td style="text-align:right">5</td>
+<td style="text-align:right">1/5</td>
+<td style="text-align:right">200</td>
+<td style="text-align:right">0.0012079432</td>
+<td style="text-align:right">0.0695580802</td>
+</tr>
+<tr data-line="26">
+<td style="text-align:right">6</td>
+<td style="text-align:right">1/5</td>
+<td style="text-align:right">200</td>
+<td style="text-align:right">0.0008987238</td>
+<td style="text-align:right">0.0319874357</td>
+</tr>
+<tr data-line="27">
+<td style="text-align:right">8</td>
+<td style="text-align:right">1/5</td>
+<td style="text-align:right">200</td>
+<td style="text-align:right">0.0000859932</td>
+<td style="text-align:right">0.0062511780</td>
+</tr>
+<tr data-line="28">
+<td style="text-align:right">10</td>
+<td style="text-align:right">1/5</td>
+<td style="text-align:right">200</td>
+<td style="text-align:right">0.0000534412</td>
+<td style="text-align:right">0.0039921301</td>
+</tr>
+<tr data-line="29">
+<td style="text-align:right">12</td>
+<td style="text-align:right">1/5</td>
+<td style="text-align:right">200</td>
+<td style="text-align:right">0.0000162088</td>
+<td style="text-align:right">0.0010168135</td>
+</tr>
+<tr data-line="30">
+<td style="text-align:right">5</td>
+<td style="text-align:right">1/10</td>
+<td style="text-align:right">200</td>
+<td style="text-align:right">0.0010918726</td>
+<td style="text-align:right">0.0562650196</td>
+</tr>
+<tr data-line="31">
+<td style="text-align:right">5</td>
+<td style="text-align:right">1/20</td>
+<td style="text-align:right">200</td>
+<td style="text-align:right">0.0002266348</td>
+<td style="text-align:right">0.9870669265</td>
+</tr>
+<tr data-line="32">
+<td style="text-align:right">5</td>
+<td style="text-align:right">1/5</td>
+<td style="text-align:right">100</td>
+<td style="text-align:right">0.0001480409</td>
+<td style="text-align:right">0.0143787498</td>
+</tr>
+<tr data-line="33">
+<td style="text-align:right">5</td>
+<td style="text-align:right">1/5</td>
+<td style="text-align:right">400</td>
+<td style="text-align:right">0.0037472148</td>
+<td style="text-align:right">0.1670807525</td>
+</tr>
+</tbody>
+</table>
+<p data-line="35">Rows are rounded. The receipt gives exact dyadic brackets. Holding the grid fixed and appending a zero coefficient embeds every old admissible vector in the new space. Both minima must be nonincreasing in (M). Decreasing (h) changes the basis. At (h=1/20) the apparent 98.7% relative margin coexists with a much smaller absolute floor.</p>
+<h2 id="why-a-constant-independent-of-the-dimension-is-the-wrong-target" data-line="37">Why a constant independent of the dimension is the wrong target</h2>
+<p data-line="39">This argument is <strong>conditional on all zeros being on the line</strong>, solely to test what one should expect even in the intended case. Hold (h,\alpha&gt;0) fixed. A coefficient vector gives a polynomial (P(u)=\sum_j v_j T_j(u)) in (u=\cos(ht)), with (T_j) the Chebyshev polynomials. Pole cancellation means (P(c)=0) for (c=\cosh(h/2)&gt;1). As (M) varies we obtain every (P=(u-c)Q).</p>
+<p data-line="41">Under that hypothesis the full quadratic form is the integral of (P^2) against a finite <strong>atomic</strong> measure on ([-1,1]), supported on the countable list (\cos(h\gamma_\rho)) with Gaussian weights. The (A_+) form is the integral of (P^2) against a nonzero <strong>absolutely continuous</strong> measure. This follows by splitting the positive tail into monotone cosine arcs and changing variables on each arc. Multiplying both measures by ((u-c)^2) preserves their respective types.</p>
+<p data-line="43">If (m\ge\epsilon&gt;0) uniformly in (M), the atomic measure after multiplication would dominate (\epsilon) times the continuous one on all polynomial squares (Q^2). Approximating the square root of each nonnegative continuous function uniformly by polynomials extends that inequality to all such functions, hence to the measures. The complement of the countable atomic set contradicts it. Thus <strong>under the intended hypothesis the relative minima actually tend to zero</strong>. This is independent of the finite data. Even allowing dense atoms does not change the argument. The same reasoning using the cosine orthogonality measure bounds the coefficient norm from below up to a factor of two and rules out an absolute dimension-independent gap as well.</p>
+<h2 id="independent-enclosure-method" data-line="45">Independent enclosure method</h2>
+<ol data-line="47">
+<li><strong>Size and metric.</strong> For either archimedean part, the prime part and pole part, form scalar cosine moments (k(v)) and recover each entry as ((k((j+k)h)+k(|j-k|h))/2). For example the signed archimedean moment is
+[
+\alpha^{-1}\int_0^\infty e^{-t^2/(2\alpha)}a(t)\cos(vt),dt
+]
+and the pole moment is ((2\pi/\alpha)e^{1/(8\alpha)}\cosh(v/2)). Use the spanning columns (V_j=e_j-\cosh(jh/2)e_0), (j=1,\ldots,M-1). These remove the pole for every (h) and keep the metric (V^TV). This avoids a basis-dependent comparison of individual LDL pivots.</li>
+<li><strong>Archimedean tail.</strong> The <a href="https://dlmf.nist.gov/5.7.E6">digamma series</a> gives
+[
+a(t)-a(0)=\sum_{n\ge0}\frac{(t/2)^2}{(n+1/4)((n+1/4)^2+(t/2)^2)} .
+]
+It is strictly increasing for positive (t). The sum of inverse cubes is at most (64+8=72) by the integral bound. With (-6&lt;a(0)&lt;0), use (|a(t)|\le6+18t^2). Bisection encloses the unique crossing at 6.28983598883690278. The short unresolved interval is charged to both parts. Beyond (T), integration by parts bounds the normalized tail by
+(e^{-T^2/(2\alpha)}[6/T+18(T+\alpha/T)]).
+For the three-power test at (0\le\tau\le T), use (t\ge\tau+T), (t\le2(t-\tau)), the coefficient 72 in place of 18 and the factor ((q+1)^4). Quadrature integrates the meromorphic digamma expression before taking its real part. The integrations use Arb balls through python-flint, without floating-point eigenvalue calls.</li>
+<li><strong>Prime tail.</strong> Fetch all prime powers through (C) from EFT Space's prime bank and successive multiplication. Let (v_<em>) be the largest log shift. Double (C) until (\log C&gt;v_</em>), (\alpha(\log C-v_<em>)&gt;2) and (\alpha(\log C-v_</em>)^2/2&gt;100+2\log C). Monotonicity then gives (e^{-\alpha(\log n-v)^2/2}\le e^{-100}n^{-2}) for all (|v|\le v_*, n&gt;C). Use (\Lambda(n)/\sqrt{n}\le\log n/\sqrt{n}\le1) and (\sum_{n&gt;C}n^{-2}\le 1/C). Charge both signs with (2\sqrt{\pi/(2\alpha)}e^{-100}/C), multiplied by ((q+1)^4) for the five signed shifts. This replaces the arbitrary 200,000 cutoff with an explicit tail. The controls used 32, 256 and 16 as caps for their three Gaussian banks and 4,096 for the moving-center test. No nonzero Gaussian weight was assumed absent.</li>
+<li><strong>Lower and upper brackets.</strong> Round scalar moments outward on the (10^{-27}) grid. Check positive pivots of (V^T(W-\ell I)V) at a lower trial (\ell), and a strictly negative pivot after positive pivots at an upper trial. For (m), substitute (A_+) for the identity after verifying its restricted positivity. Use the full basis for the unrestricted minimum. Abort on a pivot containing zero. The final brackets have width (2^{-49}). No truncated zero list enters a lower bound. A separate first-60-ordinates check of the cloud matrix and the three additional values agreed within (10^{-22}). This check prices no omitted zero tail.</li>
+<li><strong>Independent controls.</strong> The direct product is evaluated from both physical sums. The folded expression regenerates every reduced triple and consumes the physical pair set exactly once. The synthetic quartet compares the direct exponential form with the folded square and checks the sign reversal. One constructed address (5^{12}=244140625) lies outside the precomputed ten-million bank. Its source is known exactly by construction and is retained. The receipt distinguishes the eleven address lookups from the twelve constructed powers.</li>
+</ol>
+<h2 id="reproduce-from-newmagik" data-line="63">Reproduce from NewMagik</h2>
+<p data-line="65">Use the existing P2 interpreter with python-flint 0.9.0. The first command below reuses the saved quadrature. To regenerate the quadrature independently, run the last command. The cloud source is <a href="../../../Downloads/KiraraInTheClouds.md">KiraraInTheClouds.md</a>, SHA-256 ac6cba70404bcdc4f79edfa07bb1165f56a834eb402916e39386219313d556fa.</p>
+<pre data-line="67"><code>P=FrontierMCP/rooms/phoenix/p2/.venv/bin/python3
+R=Kurama_Reports/notes/PhoenixClouds
+&quot;$P&quot; -B &quot;$R/lab/review.py&quot; | cmp - &quot;$R/lab/receipt.json&quot;
+python3 -B ExactFlickerTheorem/Tracking/Build_Audits/audit_nff_research_lab.py --mode eft --check-scale-guards &quot;$R/lab&quot;
+(cd &quot;$R&quot; &amp;&amp; sha256sum -c SHA256SUMS)
+&quot;$P&quot; -B &quot;$R/lab/moments.py&quot; | cmp - &quot;$R/lab/moments.json&quot;
+</code></pre>
+<p data-line="74"><a href="../notes/PhoenixClouds/lab/moments.py">Moments code</a> · <a href="../notes/PhoenixClouds/lab/review.py">Review code</a> · <a href="32467378d112.html">Scope</a>. The camp inventories and all ten entries in SHA256SUMS_v442.txt passed at review time. The live Crystal Librarian returned the Wave-0 Schur theorem from the EFT shelf. The root finder, finite matrices, signs and spectral brackets are computer-assisted results. The limit argument and symbolic tests are on paper. No Lean recompile was run.</p>
+<nav><a href="../index.html">All reports</a><a href="../notes/PhoenixClouds/VERIFICATION.md">Markdown</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

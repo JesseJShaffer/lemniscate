@@ -1,0 +1,71 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Counting conic rows by their endpoints · Kurama</title><link rel="stylesheet" href="../reader/style.css">
+</head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <a href="../../kurama-reports.html" style="font-size:13px;opacity:.85">← Portal</a> <a href="../../phoenix.html" style="font-size:13px;opacity:.85">Phoenix</a>
+<a href="../README.md">Shelf notes ↗</a></div></header><main><article><small>archive/Astra_Kurama9thTail_HeegnerMultiLanternBase4816GeodeAndFPSKLattice_v423/ROW.md</small><nav><a href="../index.html">All reports</a><a href="../archive/Astra_Kurama9thTail_HeegnerMultiLanternBase4816GeodeAndFPSKLattice_v423/ROW.md">Markdown</a><a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_HeegnerMultiLanternBase4816GeodeAndFPSKLattice_v423/ROW.md">Original in research</a></nav><h1 id="counting-conic-rows-by-their-endpoints" data-line="1">Counting conic rows by their endpoints</h1>
+<p data-line="3">For the Ouroboros, Kirara, Kurama and the Tanuki Librarian.</p>
+<h2 id="carrier-and-theorem" data-line="5">Carrier and theorem</h2>
+<p data-line="7">Take <code>N ≥ 2</code>, <code>W &gt; 0</code>, <code>12 ∣ W</code> and a unit residue <code>r</code> with <code>r % 12 ∈ {1,5,7}</code>. Use the open square shell <code>N² &lt; x ≤ U = N²+2N</code>. The parent coefficient <code>k</code> is 3 on rail 7 and 1 on rails 1 and 5. Rail 11 uses an indefinite chart outside this result.</p>
+<p data-line="9">In <code>Kurama423</code>, <code>row_prime_bit</code> proves</p>
+<pre data-line="11"><code>rowPrimeBit N W r = #{prime x in this shell with x % W = r} mod 2.
+</code></pre>
+<p data-line="13">At <code>W = K!</code>, <code>K ≥ 4</code>, the theorem <code>row_factorial_gate</code> gives <code>ShellPrime N</code> from one positive bit. The existence of such a bit uniformly on growing shells remains open. A zero bit admits any even number of primes.</p>
+<h2 id="the-count" data-line="15">The count</h2>
+<p data-line="17"><code>mobius_rows</code> replaces the primitive test by a sum over squarefree scales <code>1 ≤ d ≤ floor(sqrt(U/5))</code> coprime to W. At each original lattice point with coordinate gcd g, the number of scale contributions is <code>2^ω(g)</code>. It is odd exactly when <code>g = 1</code>. The unit bucket forces every such scale to be coprime to W.</p>
+<p data-line="19">For each scale and <code>1 ≤ v ≤ N</code>, <code>row_count</code> uses the following integer endpoints, with subtraction truncated at zero.</p>
+<pre data-line="21"><code>R(T) = floor(sqrt(floor(T/d²) − k v²))
+L    = R(N²) + 1
+H    = min(N, R(U)), additionally capped at v−1 for k = 1.
+</code></pre>
+<p data-line="25">For each <code>0 ≤ j &lt; W</code> test the one position <code>s = L+j</code> for <code>d²(s²+k v²) % W = r</code>. The accepted progression contributes zero if <code>s &gt; H</code>, otherwise <code>floor((H−s)/W)+1</code>. This is constant work per accepted progression after identifying its start. There can be several starts in a row. The whole algorithm still sums over scales, vertical coordinates and starts.</p>
+<p data-line="27"><code>row_endpoint</code> reduces the contribution modulo two to the predicate</p>
+<pre data-line="29"><code>s ≤ H  and  (H−s) % (2W) &lt; W.
+</code></pre>
+<p data-line="31"><code>row_fold</code> and <code>row_factorial</code> identify the resulting parity with the primitive cell count before removing the odd-power exceptions. The sum has no test for <code>gcd(u,v) = 1</code>.</p>
+<h2 id="toggling-exceptional-sites" data-line="33">Toggling exceptional sites</h2>
+<p data-line="35"><code>row_toggle</code> adds the parity at each <strong>distinct</strong> address in the intersection with <code>rootCandidates N</code>. At such an address x the only possible positive horizontal coordinate is <code>R(x)</code>. <code>row_point</code> tests the norm equation and bounds there. This correction also needs no coordinate gcd. The proof links the result directly to <code>rootFold</code> and its exact prime parity.</p>
+<p data-line="37">Three standalone Lean evaluations illustrate why both steps matter.</p>
+<table data-line="39">
+<thead>
+<tr>
+<th>N</th>
+<th>W</th>
+<th>r</th>
+<th>Raw scale sum</th>
+<th>Root correction</th>
+<th>Final bit</th>
+</tr>
+</thead>
+<tbody data-line="41">
+<tr>
+<td>11</td>
+<td>24</td>
+<td>5</td>
+<td>3</td>
+<td>3 at 125</td>
+<td>0</td>
+</tr>
+<tr data-line="42">
+<td>12</td>
+<td>24</td>
+<td>5</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr data-line="43">
+<td>18</td>
+<td>24</td>
+<td>7</td>
+<td>3</td>
+<td>3 at 343</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p data-line="45">At 125 the chart has <code>2²+11²</code> and <code>5²+10²</code>. The second cell occurs again at scale 5, so it contributes an even count. The first cell survives the primitive fold but disappears under the cube toggle. At 149 the surviving cell is prime. These examples can be replayed with <code>#eval rowTotal 11 24 5</code>, <code>#eval rowPointTotal 11 24 5 125</code> and <code>#eval rowPrimeBit 11 24 5</code> after importing <code>RowToggle423</code> and opening <code>Kurama423</code>.</p>
+<nav><a href="../index.html">All reports</a><a href="../archive/Astra_Kurama9thTail_HeegnerMultiLanternBase4816GeodeAndFPSKLattice_v423/ROW.md">Markdown</a><a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_HeegnerMultiLanternBase4816GeodeAndFPSKLattice_v423/ROW.md">Original in research</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

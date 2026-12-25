@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phoenix Step 9B.3 · Catalan transport, Abel variation and signed curvature · Kurama</title><link rel="stylesheet" href="../reader/style.css">
+</head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <a href="../../kurama-reports.html" style="font-size:13px;opacity:.85">← Portal</a> <a href="../../phoenix.html" style="font-size:13px;opacity:.85">Phoenix</a>
+<a href="../README.md">Shelf notes ↗</a></div></header><main><article><small>archive/EFT_Step9B3_Abel_Curvature/README.md</small><nav><a href="../index.html">All reports</a><a href="../archive/EFT_Step9B3_Abel_Curvature/README.md">Markdown</a><a href="../../ExactFlickerTheorem/research/EFT_Step9B3_Abel_Curvature/README.md">Original in research</a></nav><h1 id="phoenix-step-9b3--catalan-transport-abel-variation-and-signed-curvature" data-line="1">Phoenix Step 9B.3 · Catalan transport, Abel variation and signed curvature</h1>
+<h2 id="what-changed" data-line="3">What changed</h2>
+<p data-line="5">Step 8 already covered three separated windows using direct component tests. This experiment changes how we justify the part touching the line. It adds no new height coverage. The native theorem is specialized in PhoenixCatalanAbel.lean, an uncompiled draft. Python uses the Step 9B.1 mirror of that classifier. No Lean or Lake was available. No kernel edits or new RH conclusion.</p>
+<h2 id="replay" data-line="7">Replay</h2>
+<p data-line="9">Use Python 3.12 with python-flint==0.9.0, assertions enabled. Run in the extracted directory.</p>
+<pre data-line="11"><code>python transport.py 192
+python transport.py 224
+python residual.py 192
+python residual.py 224
+python stress.py 192
+</code></pre>
+<p data-line="17">cover.py and cover192.csv / cover224.csv come from Step 8. Read Step8_derivation.md for the analytic majorants, Riemann–Siegel split and disk bounds. Its historical replay instructions and file inventory refer to the original Step 8 archive. The supplied input rectangles are the original leaves. Do not regenerate them for a matched replay. The comparison script checks the original B,D,K balls against their saved strings. Output CSV decimals are for inspection. The decisions use Arb balls except that residual.py selects candidate rows from the displayed split margins. The two runs use the same arithmetic library.</p>
+<h2 id="exact-transport" data-line="19">Exact transport</h2>
+<p data-line="21">For each finite term k=2^a u with u odd, take w(u)=χ₄(u)/u² and H(u)=χ₄(u)u² times that term. Then wH is exactly the term. The neutral unit and every removed layer are retained. Bucket by a, first striking odd prime in 3,5,7,11,13 or survivor, and the Fine-14 label of k. These are disjoint strata, including P_C. The explorer example 15875=5³·127 has LPF 5, GPF 127, weight −1/252015625 and belongs to the 5-stratum. The script tests it. This experiment uses nested divisibility strata, not a pairwise time-series estimate on the Step 9B.2 edges.</p>
+<p data-line="23">Order each bucket by u. With M_i the inclusive prefix of weights, replace its sum by M_last H_last + Σ M_i(H_i−H_{i+1}). This is a signed dipole decomposition. Evaluate it on both finite series before multiplying the dual by the functional equation factor. Series multiplication includes all derivative terms. All 33 Taylor coefficients overlap the direct calculation at each of 409 height centers at both precisions. This is an enclosure consistency check. D uses ζ directly and is independent of this choice of main term.</p>
+<h2 id="results-and-control" data-line="25">Results and control</h2>
+<p data-line="27">The three windows are [14,15], [999.5,1000.5], [7004.5,7005.5] with 0&lt;δ≤0.1. Of 858 leaves, 409 touch δ=0 and can use the two derivative budgets. The 449 detached leaves retain their Step 8 justification. Blank CSV margins are intentional.</p>
+<p data-line="29">Direct and Abel forms both clear the same 393 line-adjacent leaves. Split each δ interval into four equal subintervals, recompute the derivative bounds, and use their maxima on the original interval. Both variants now clear the same 400. The gain comes from reducing interval overestimation. The source checks agreement with a direct four-part control. It does not credit subdivision to Catalan cancellation.</p>
+<p data-line="31">In stress.csv, N=210,2310,30030 are independent finite cutoffs, not replacements for the Step 8 Riemann–Siegel cutoff. At σ=0.501,0.6 and t=1000,7005.081 the 24 direct and dual finite first derivatives agree with their Abel forms before the functional equation factor. Taking absolute values immediately on Abel terms inflates the direct termwise triangle bound by about 40 to 883146 times. The inverse weight grows like u². Retaining phase until each cell is summed reduces the cellwise cost to 4.5%–48.6% of the direct termwise triangle baseline. Direct cell sums permit the same reduction. This does not transport the chronicle's whole-wave clearance constant to ζ.</p>
+<h2 id="curvature-fallback" data-line="33">Curvature fallback</h2>
+<p data-line="35">For a fixed height choose ε=±1 constant throughout the box. Define X(δ)=ε Re(exp(iθ(t))ζ(1/2+δ+it)). If X(0)≥L, X'(0)≥a and X''(δ)≥c&gt;0 throughout the collar, integration twice gives</p>
+<pre data-line="37"><code>X(δ) ≥ L+aδ+cδ²/2 ≥ L−a²/(2c).
+</code></pre>
+<p data-line="39">Thus a² &lt; 2cL is sufficient. The Lean draft proves the algebraic implication conditional on the Taylor envelope. The analytic implication requires a separate formal proof. No simplicity assumption enters this real-component test.</p>
+<p data-line="41">All nine remaining leaves lie at t in [28692811/4096,28692820/4096] with 0≤δ≤1/40. The sign is positive. Use the Step 8 zeta jet and its j=2 Cauchy tail on four closed subintervals. Every lower curvature bound exceeds 16.86. Every completed-square lower bound exceeds 0.00394 at both precisions. The column margin is the weaker linear estimate and quadratic is the completed-square estimate. This is a local numerical enclosure, not a universal curvature assertion.</p>
+<h2 id="integration" data-line="43">Integration</h2>
+<p data-line="45">Use the existing native definitions in ExactSpecies/Catalan/CatalanWeightingFunctions.lean and FlickerWaveform/ExactFlicker.lean. Verify the draft imports and run --wfail, leanchecker and axiom audits in the integrator's environment. A production consumer still needs the derivative enclosure hypotheses, an interval verification path and coverage outside these three windows. No fifth-screen truncation was applied.</p>
+<nav><a href="../index.html">All reports</a><a href="../archive/EFT_Step9B3_Abel_Curvature/README.md">Markdown</a><a href="../../ExactFlickerTheorem/research/EFT_Step9B3_Abel_Curvature/README.md">Original in research</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

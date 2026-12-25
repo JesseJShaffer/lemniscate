@@ -1,0 +1,112 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>v424 · A geometric cover on the cofactor · Kurama</title><link rel="stylesheet" href="../reader/style.css">
+</head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <a href="../../kurama-reports.html" style="font-size:13px;opacity:.85">← Portal</a> <a href="../../phoenix.html" style="font-size:13px;opacity:.85">Phoenix</a>
+<a href="../README.md">Shelf notes ↗</a></div></header><main><article><small>archive/Astra_Kurama9thTail_DyadicHenselRowSplitRail11AndMultiLanternCover_v424/COVER.md</small><nav><a href="../index.html">All reports</a><a href="../archive/Astra_Kurama9thTail_DyadicHenselRowSplitRail11AndMultiLanternCover_v424/COVER.md">Markdown</a><a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_DyadicHenselRowSplitRail11AndMultiLanternCover_v424/COVER.md">Original in research</a></nav><h1 id="v424--a-geometric-cover-on-the-cofactor" data-line="1">v424 · A geometric cover on the cofactor</h1>
+<p data-line="3">For either chart family (L={1,2,3}) or (L={1,2,3,7}), take
+(N^2&lt;x\le U=N^2+2N). The v423 primitive cell at (k) has positive,
+coprime coordinates (a,b) with (a^2+kb^2=x), and (a&lt;b) for (k=1).
+The host must have a cell on every selected chart. Multiple representations
+still occupy one physical address.</p>
+<h2 id="the-owner-map" data-line="9">The owner map</h2>
+<p data-line="11"><code>coverSupply</code> requires these simultaneous cells, discards ((h+1)^3) and
+excludes prime divisors at most (h) or in ((N/2,N]). The replay uses
+(h=\lfloor\sqrt[3]{N^2}\rfloor). The Lean implication permits arbitrary
+natural (N,h) and any submask of this supply.</p>
+<p data-line="16">Every composite in the supply has a least prime divisor (p\le N).
+Thus (h&lt;p\le N/2) and (u=x/p&gt;N). All prime divisors of (u)
+come from (x). The v423 slope criterion transports all primitive cells
+to (u), including repeated factors. This is <code>active_divisor</code> in
+<code>CoverDigit424</code>. The pair ((p,u)) belongs to <code>conicPairs</code> by
+<code>split_owner_mem</code> in <code>CoverOwner424</code>. Its product recovers (x).</p>
+<p data-line="23">The older <code>restrictedPairs</code> asks that (p) be prime, both digits be
+(1\bmod24), both lie in ({1,2,4}\bmod7) if (7\in L), and
+(u) be coprime to (5\cdot7\cdot11\cdot13).
+The new cover also requires all the primitive charts on (u).
+The distinct product image <code>ownerSites</code> removes duplicate charges.</p>
+<h2 id="why-the-fast-test-is-exact" data-line="29">Why the fast test is exact</h2>
+<ul data-line="31">
+<li><code>CoverDigit424.primitive_cofactor_iff</code> reduces simultaneous primitive cells
+to the required digits and quadratic slopes at every prime divisor.
+The necessary mod-24 digit follows by inspecting primitive representations
+at each prime modulo 12 and 8.</li>
+<li><code>CoverSymbols424.digit_slope</code> uses the two v407 quadratic reciprocity
+declarations. For a prime (p\equiv1\pmod{24}), the symbols of
+(-1,2,3) are positive. The additional symbol of (7) is positive
+for exactly the selected nonzero squares mod 7. This gives
+<code>active_iff_digits</code> for every integer above one and
+<code>conic_digit_eq</code> for the entire set of pairs.</li>
+<li><code>CoverCut424.bounded_digits</code> uses cancellation in the permitted digits.
+Given the correct digit of (u), strip its least prime while it is
+composite. The remaining quotient has the correct digit too. Checking
+the prime factors through
+(\lfloor\sqrt{\lfloor U/(h+1)\rfloor}\rfloor) therefore suffices
+for every candidate cofactor.</li>
+<li><code>CoverImage424.digit_address_iff</code> shows that checking these directions on
+(pu) is equivalent to checking them on (u), since (p) is already
+accepted. This justifies the shared clipped raster in <code>cover424.cpp</code>.
+The test never asks whether (u) itself is prime.</li>
+</ul>
+<h2 id="bound-and-scope" data-line="52">Bound and scope</h2>
+<p data-line="54"><code>CoverGate424.pooled_floor</code> proves that if at most (e) members of a finite
+set (A) lie outside <code>coverSupply</code>, then</p>
+<p data-line="57">[
+|A|\le |\mathrm{Primes\ in\ shell}| + |\mathrm{ownerSites}| + e .
+]</p>
+<p data-line="61">Thus strict surplus implies <code>ShellPrime N</code>. The same implication holds
+with the larger pair bill (<code>conic_gate</code>) or the original v423 bill
+(<code>restricted_gate</code>). With (A) equal to the screened supply take (e=0).
+<code>split_cover_floor</code> applies to arbitrary submasks, so prime deletion
+cannot leave a strict surplus. A doubled control must double both sides.</p>
+<p data-line="67">At (29#=6,469,693,230) the finite replay gives the following counts.</p>
+<table data-line="69">
+<thead>
+<tr>
+<th>Family</th>
+<th style="text-align:right">Supply</th>
+<th style="text-align:right">v423 pairs</th>
+<th style="text-align:right">Conic pairs</th>
+<th style="text-align:right">Distinct products</th>
+<th style="text-align:right">Lower bound</th>
+</tr>
+</thead>
+<tbody data-line="71">
+<tr>
+<td>Three</td>
+<td style="text-align:right">38,619,125</td>
+<td style="text-align:right">14,501,387</td>
+<td style="text-align:right">3,404,849</td>
+<td style="text-align:right">3,216,318</td>
+<td style="text-align:right">35,402,807</td>
+</tr>
+<tr data-line="72">
+<td>Four</td>
+<td style="text-align:right">18,602,850</td>
+<td style="text-align:right">3,623,766</td>
+<td style="text-align:right">760,383</td>
+<td style="text-align:right">741,175</td>
+<td style="text-align:right">17,861,675</td>
+</tr>
+</tbody>
+</table>
+<p data-line="74">These counts are finite experimental inputs. Proving a uniform positive
+surplus on growing shells remains open.</p>
+<h2 id="reproducibility" data-line="77">Reproducibility</h2>
+<p data-line="79">From this room with the stable production dependencies pinned, run
+<code>bash cover.sh</code> before the shared verification. It re-elaborates unchanged
+v423 proof bodies in the local workspace. It retains the full norm-cell,
+reduction, slope, spectrum and norm-unit modules, the chart families
+and active predicate, the mod-4 and mod-12 lemmas, the fourth rail and
+the primitive hand-unit lemma. The three family literals compile in a
+separate helper so production private specialization caches cannot affect
+their code generation. The v407 import uses exactly the two symbol
+theorems from lines 304–358 of
+<code>KuramaV407_SixChartJacobiConeFiveVenQuarticAndThreeMomentBridge.lean</code>.
+This keeps the unrelated v423 Jacobi dependency and its incompatible
+compiler header outside the stable replay. The six new modules use the same
+public declaration names and statements as the corresponding full imports.</p>
+<nav><a href="../index.html">All reports</a><a href="../archive/Astra_Kurama9thTail_DyadicHenselRowSplitRail11AndMultiLanternCover_v424/COVER.md">Markdown</a><a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_DyadicHenselRowSplitRail11AndMultiLanternCover_v424/COVER.md">Original in research</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

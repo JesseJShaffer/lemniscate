@@ -1,0 +1,169 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Six norm charts on the same mod-24 address · Kurama</title><link rel="stylesheet" href="../reader/style.css">
+</head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <a href="../../kurama-reports.html" style="font-size:13px;opacity:.85">← Portal</a> <a href="../../phoenix.html" style="font-size:13px;opacity:.85">Phoenix</a>
+<a href="../README.md">Shelf notes ↗</a></div></header><main><article><small>archive/Astra_Kurama9thTail_WaveWithinWave_v407/LANTERNS.md</small><nav><a href="../index.html">All reports</a><a href="../archive/Astra_Kurama9thTail_WaveWithinWave_v407/LANTERNS.md">Markdown</a><a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_WaveWithinWave_v407/LANTERNS.md">Original in research</a></nav><h1 id="six-norm-charts-on-the-same-mod-24-address" data-line="1">Six norm charts on the same mod-24 address</h1>
+<p data-line="3"><a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_WaveWithinWave_v407/lanterns.py">lanterns.py</a> implements a finite replay. The six-chart multiplicity argument below is a mathematical derivation for later Lean work. The existing <a href="../../ExactFlickerTheorem/Goldbach/Research/LegendreHeadCapAndAdaptiveGeode/DualRaster23PrimorialWave0SaturationAndEdgeRasterBridge.lean#L127">mod-12 receiver</a> and <a href="../../ExactFlickerTheorem/Goldbach/Research/CubicRSC/CubeRootHeadTailSplit.lean#L187">cube-root pulse</a> provide the comparison and the head/tail split.</p>
+<h2 id="carrier-and-two-reads" data-line="5">Carrier and two reads</h2>
+<p data-line="7">Fix $N\ge16$, $U=N^2+2N$, $\lfloor\sqrt[3]U\rfloor\le h\le N$. Keep $N^2&lt;x\le U$ free of every generated pulse through $h$. Every prime survives. Since $(h+1)^3&gt;U$ and the shell omits squares, the only other survivors are $x=du$ for distinct primes $h&lt;d\le N&lt;u$. The yTrim coordinates $M=(u+d)/2$, $y=(u-d)/2$ recover the unique pair from $x=M^2-y^2$. Count a debit $Y_{24}$ when $d$ or $u$ is $1\bmod24$.</p>
+<p data-line="9">Independently, let $c_D(x)$ count positive integer pairs with $|a^2-Db^2|=x$. Use the following restrictions to take one representative per conjugate pair. Each address is squarefree, so the coordinates are automatically coprime.</p>
+<table data-line="11">
+<thead>
+<tr>
+<th>$D$</th>
+<th>Restriction</th>
+</tr>
+</thead>
+<tbody data-line="13">
+<tr>
+<td>$-1$</td>
+<td>$a&gt;b$</td>
+</tr>
+<tr data-line="14">
+<td>$-2,-3$</td>
+<td>none</td>
+</tr>
+<tr data-line="15">
+<td>$2$</td>
+<td>$(a-2b)^2&gt;2b^2$</td>
+</tr>
+<tr data-line="16">
+<td>$3$</td>
+<td>$a&gt;3b$ or $a&lt;b$</td>
+</tr>
+<tr data-line="17">
+<td>$6$</td>
+<td>$a&gt;3b$ or $a&lt;2b$</td>
+</tr>
+</tbody>
+</table>
+<p data-line="19">Take the <strong>minimum</strong> $c_D(x)$ over the selected columns of that same $x$, then sum over the live addresses to obtain $F_{24}$. Every prime rail has an entry, including $23$.</p>
+<table data-line="21">
+<thead>
+<tr>
+<th>$x\bmod24$</th>
+<th>1</th>
+<th>5</th>
+<th>7</th>
+<th>11</th>
+<th>13</th>
+<th>17</th>
+<th>19</th>
+<th>23</th>
+</tr>
+</thead>
+<tbody data-line="23">
+<tr>
+<td>$D$</td>
+<td>$-1,-3,-2$</td>
+<td>$-1,6$</td>
+<td>$-3,2$</td>
+<td>$-2,3$</td>
+<td>$-1,-3$</td>
+<td>$-1,-2$</td>
+<td>$-3,-2$</td>
+<td>$3,2$</td>
+</tr>
+</tbody>
+</table>
+<h2 id="projective-certificate" data-line="25">Projective certificate</h2>
+<p data-line="27"><a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_WaveWithinWave_v407/ConeCredit.lean">ConeCredit.lean</a> counts one unit for any nonempty chart. A second unit requires two cells $(a,b),(c,e)$ for which $x$ divides neither $ae-cb$ nor $ae+cb$. This distinguishes projective directions even after conjugation. The theorems <code>cone_le_two</code>, <code>cone_prime</code> and <code>cone_slope</code> give a cap of two, a prime cap of one, and the residue-root condition at every divisor.</p>
+<p data-line="29">Before any square-cutoff labels, the replay checks <strong>all six</strong> charts. For every generated cell it rechecks the cone and signed norm, $1\le a,b\le2x$, and $\gcd(x,b)=1$ using #008. A missing chart contributes zero. A second cell is tested against both signs and a third triggers a failure. The code uses the resulting projective credit and requires agreement with the unrestricted count on this carrier. Both heads on the 5, 7 and 11 promotion panels agree.</p>
+<p data-line="31">The scan clips the box by solving for $a^2$ at each $b$ using integer square roots. For $D=2,3,6$ the positive-norm cones force $x&gt;9b^2,6b^2,3b^2$ respectively. The negative-norm cones force $x&gt;b^2,2b^2,2b^2$ respectively. Thus the shortened $b$ ranges include every possible cell. The full multiplicity argument below is stronger than the one-sided Lean certificate.</p>
+<h2 id="multiplicity-argument" data-line="33">Multiplicity argument</h2>
+<p data-line="35"><strong>Roots and representations.</strong> For each primitive vector there is a root $r=a/b\bmod x$ of $r^2=D$, since any common divisor of $b,x$ divides $a^2$. Conversely for each such root take two points with equal $a-rb\bmod x$ in the rectangle from $(0,0)$ to $(\lfloor\sqrt{cx}\rfloor,\lfloor\sqrt{fx}\rfloor)$. The following choices give more than $x$ points since $cf\ge1$.</p>
+<table data-line="37">
+<thead>
+<tr>
+<th>$D$</th>
+<th style="text-align:right">$c$</th>
+<th style="text-align:right">$f$</th>
+<th>Possible absolute norms of their difference</th>
+</tr>
+</thead>
+<tbody data-line="39">
+<tr>
+<td>$-1$</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+<td>$x$</td>
+</tr>
+<tr data-line="40">
+<td>$-2$</td>
+<td style="text-align:right">$3/2$</td>
+<td style="text-align:right">$3/4$</td>
+<td>$x,2x$</td>
+</tr>
+<tr data-line="41">
+<td>$-3$</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">$2/3$</td>
+<td>$x,3x$</td>
+</tr>
+<tr data-line="42">
+<td>$2,3$</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">$2/D$</td>
+<td>$x$</td>
+</tr>
+<tr data-line="43">
+<td>$6$</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">$1/2$</td>
+<td>$x,2x$</td>
+</tr>
+</tbody>
+</table>
+<p data-line="45">Both differences are nonzero since $r$ is a unit and the side lengths are less than $x$. The norm is a nonzero multiple of $x$. The bounds follow by substitution. For $-3$, each prime factor admitting the root is $1\bmod3$, so $2x$ fails modulo 3. For $D=-2,-3$, an extra factor $|D|$ forces $|D|\mid a$ and division by $\sqrt D$ preserves the root. For $D=6$, an extra factor 2 forces even $a$. Divide by $2+\sqrt6$ to get $(3b-a)+(a/2-b)\sqrt6$ of absolute norm $x$. In these divisions the divisor's norm is coprime to $x$.</p>
+<p data-line="47"><strong>Uniqueness.</strong> Two resulting vectors $(a,b),(c,d)$ at the same root have $x\mid ac-Dbd$ and $x\mid ad-bc$. Their quotient in $\mathbb Z[\sqrt D]$ is therefore an integral unit. Conjugation exchanges $r,-r$, which are distinct. For $D&lt;0$ the units are the two signs and, for $D=-1$, the two quarter turns. The stated restrictions remove these copies.</p>
+<p data-line="49">For $D=2,3,6$, the least units above one are respectively $\epsilon=1+\sqrt2,2+\sqrt3,5+2\sqrt6$. To check minimality, any smaller unit $v&gt;1$ has $0&lt;b\le(v+1/v)/(2\sqrt D)$, so only $b=1,2$ need checking in $a^2-Db^2=\pm1$. Multiplication by powers of $\epsilon$ gives one positive representative in $(\sqrt x,\epsilon\sqrt x)$ per root. The conjugate root maps $\alpha$ to $\epsilon x/\alpha$. The lower endpoint is impossible for a primitive norm here, and the midpoint would identify the two distinct roots. Thus exactly one representative per root pair satisfies $\sqrt x&lt;\alpha&lt;\sqrt{\epsilon x}$. Both coordinates are positive because $\alpha&gt;|{\bar\alpha}|$. Clearing the upper inequality on each norm sign gives exactly the three integral cones above.</p>
+<p data-line="51"><strong>Parent choice.</strong> For primes above 3, $-1,-3,-2$ split respectively on $1\bmod4$, $1\bmod3$, and ${1,3}\bmod8$. The positive $D$ signs follow by multiplication. Checking the eight unit residues shows that the common split residues for each selected column tuple are exactly ${1,x\bmod24}$. A prime therefore has one conjugate pair in each selected chart. At $x=du$, two roots on each factor give four on $x$ by the coprime lift, hence two pairs. A nonsplit factor gives none. Since every unit squares to 1 modulo 24, both factors pass every selected chart precisely when one is $1\bmod24$. The resulting identity is</p>
+<p data-line="53">$$F_{24}=P+2Y_{24}.$$</p>
+<p data-line="55">This gives an exact read. Uniform strict positivity still needs an independent lower bound for $F_{24}-2Y_{24}$.</p>
+<h2 id="replay-and-scope" data-line="57">Replay and scope</h2>
+<p data-line="59">After sourcing env.sh here, use <code>python3 -B -c 'from lanterns import panel; print([list(map(sum,zip(*panel(f)))) for f in (False,True)])'</code>. The default generates the promotion through 11 and uses $2310\le N&lt;3272$. Moving $h$ reads the last address of each shell. Frozen $h=220$ reads the last address of the entire band. The earlier fixed head 174 would leave three-factor rows. The maximum ratio is taken over individual shells.</p>
+<table data-line="61">
+<thead>
+<tr>
+<th>Head</th>
+<th style="text-align:right">$P$</th>
+<th style="text-align:right">$F_{24}$</th>
+<th style="text-align:right">$Y_{24}$</th>
+<th style="text-align:right">All $Y$</th>
+<th style="text-align:right">$Y_{12}$</th>
+<th style="text-align:right">$Y_{q120}$</th>
+<th style="text-align:right">$Y_{\rm cyc120}$</th>
+<th style="text-align:right">Max $2Y_{24}/F_{24}$</th>
+</tr>
+</thead>
+<tbody data-line="63">
+<tr>
+<td>Moving</td>
+<td style="text-align:right">338151</td>
+<td style="text-align:right">436923</td>
+<td style="text-align:right">49386</td>
+<td style="text-align:right">226736</td>
+<td style="text-align:right">96447</td>
+<td style="text-align:right">22940</td>
+<td style="text-align:right">17651</td>
+<td style="text-align:right">$31/98$ at 2456</td>
+</tr>
+<tr data-line="64">
+<td>Frozen</td>
+<td style="text-align:right">338151</td>
+<td style="text-align:right">433707</td>
+<td style="text-align:right">47778</td>
+<td style="text-align:right">220299</td>
+<td style="text-align:right">93913</td>
+<td style="text-align:right">22581</td>
+<td style="text-align:right">17423</td>
+<td style="text-align:right">$65/216$ at 2462</td>
+</tr>
+</tbody>
+</table>
+<p data-line="66">The final two debits are diagnostics only. They require either factor in ${1,49}\bmod120$ or $d$ in the subgroup generated by $x\bmod120$, respectively. Substituting either into the mod-24 subtraction would introduce false light. After computing both geometric reads, independent square-cutoff power pulses verify every prime, pair, and physical address. The deleted-prime, normalized even-depth and doubled even-depth controls give zero at each retained address, scaling both arms together. The first two masks coincide on this carrier.</p>
+<nav><a href="../index.html">All reports</a><a href="../archive/Astra_Kurama9thTail_WaveWithinWave_v407/LANTERNS.md">Markdown</a><a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_WaveWithinWave_v407/LANTERNS.md">Original in research</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

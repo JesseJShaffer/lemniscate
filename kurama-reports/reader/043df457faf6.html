@@ -1,0 +1,474 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Run 44 Research Log — Coordinate-Grid FAPA (44-GRID), Valuation-Conditioned FAPA Gram Receiver &amp; L/p^k Bisection (44-VAL), Periodic-vs-Rank Balance &amp; Newton&#x27;s Shadow Clock (44-SPECIES + 44-NEWTON), Prime-Preserving P_{n+1}# Continuation (44-PN1), One-Sided Weil/BL/Li Positivity (44-R1), PrimeEX Parity × All--D Even-k ERH (44-R2-ERH), &amp; Permanent Anti-Theater + Conserved X-Axis Audit (44-SET) · Kurama</title><link rel="stylesheet" href="../reader/style.css">
+</head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <a href="../../kurama-reports.html" style="font-size:13px;opacity:.85">← Portal</a> <a href="../../phoenix.html" style="font-size:13px;opacity:.85">Phoenix</a>
+<a href="../README.md">Shelf notes ↗</a></div></header><main><article><small>archive/Run44_GridFAPA_ValGram_NewtonPn1_OneSidedWeil_Lab/RESEARCH_LOG_44.md</small><nav><a href="../index.html">All reports</a><a href="../archive/Run44_GridFAPA_ValGram_NewtonPn1_OneSidedWeil_Lab/RESEARCH_LOG_44.md">Markdown</a><a href="../../ExactFlickerTheorem/research/Run44_GridFAPA_ValGram_NewtonPn1_OneSidedWeil_Lab/RESEARCH_LOG_44.md">Original in research</a></nav><h1 id="run-44-research-log--coordinate-grid-fapa-44-grid-valuation-conditioned-fapa-gram-receiver--lpk-bisection-44-val-periodic-vs-rank-balance--newtons-shadow-clock-44-species--44-newton-prime-preserving-p_n1-continuation-44-pn1-one-sided-weilblli-positivity-44-r1-primeex-parity--all--d-even-k-erh-44-r2-erh--permanent-anti-theater--conserved-x-axis-audit-44-set" data-line="1">Run 44 Research Log — Coordinate-Grid FAPA (<code>44-GRID</code>), Valuation-Conditioned FAPA Gram Receiver &amp; <code>L/p^k</code> Bisection (<code>44-VAL</code>), Periodic-vs-Rank Balance &amp; Newton's Shadow Clock (<code>44-SPECIES</code> + <code>44-NEWTON</code>), Prime-Preserving <code>P_{n+1}#</code> Continuation (<code>44-PN1</code>), One-Sided Weil/BL/Li Positivity (<code>44-R1</code>), <code>PrimeEX</code> Parity × All-<code>-D</code> Even-<code>k</code> ERH (<code>44-R2-ERH</code>), &amp; Permanent Anti-Theater + Conserved X-Axis Audit (<code>44-SET</code>)</h1>
+<p data-line="3"><strong>Lab Directory:</strong> <code>ExactFlickerTheorem/research/Run44_GridFAPA_ValGram_NewtonPn1_OneSidedWeil_Lab/</code> (<strong><code>10</code> files exact</strong>: <code>4</code> producers, <code>4</code> deterministic JSON receipts, <code>RESEARCH_LOG_44.md</code>, <code>MANIFEST_R44.md</code>; <code>0</code> <code>.csv</code>, <code>0</code> <code>__pycache__</code>, <code>0</code> <code>.so</code>, <code>0</code> edits outside the lab dir)<br />
+<strong>Date:</strong> <code>2026-12-08</code> · <strong>Baseline Kernel:</strong> <code>ExactFlickerTheorem v3.15.0</code> (Pillar 32: <code>166</code> canonical modules <code>#001</code>–<code>#166</code>, <code>782</code> research modules, <code>4,283</code> <code>AxiomAudit.lean</code> checks, <code>534</code> guardrails)<br />
+<strong>Epistemic Tier:</strong> Strictly <strong>Tier <code>(C)</code></strong> <code>NFF-LAW-2c+</code> pure-Python-3-stdlib exact-integer arithmetic (<code>0</code> <code>float</code>, <code>0</code> <code>/</code>, <code>0</code> <code>**</code>, <code>0</code> <code>pow</code>, <code>0</code> <code>math</code>/<code>fractions</code>/<code>decimal</code>/<code>numpy</code>/<code>mpmath</code>/<code>sympy</code>/<code>csv</code>, <code>0</code> <code>gcd</code>/<code>lcm</code>/Euclidean <code>while</code>, <code>0</code> JSON floats, <code>0</code> non-ASCII bytes, <code>0</code> timing/date keys or ISO strings in receipts; <code>0</code> <code>.lean</code>/<code>Tracking/**</code>/<code>lakefile.toml</code> edits, <code>0</code> <code>lake build</code>, <code>0</code> <code>git commit</code>/<code>push</code>)</p>
+<hr data-line="7" />
+<h2 id="0-executive-summary-consolidated-crosscheck_r44_s29--stage-24-governance" data-line="9">0. Executive Summary, Consolidated <code>CROSSCHECK_R44_S29</code> &amp; Stage 2–4 Governance</h2>
+<h3 id="01-top-line-run-44-achievements--honest-boundaries" data-line="11">0.1 Top-Line Run 44 Achievements &amp; Honest Boundaries</h3>
+<ol data-line="12">
+<li><strong>Conserved X-Axis <code>44-GRID</code>, <code>44-VAL</code> Valuation-Conditioned FAPA Gram Receiver, <code>44-SPECIES</code> &amp; <code>44-NEWTON</code> (<code>W1</code> — <code>0</code> Violations):</strong>
+<ul data-line="13">
+<li>Verified <code>#010</code> <code>GridCoord A</code>, <code>qrAdd</code>/<code>qrMul</code>/<code>qrSubBorrow</code>/<code>qrRebase</code>/<code>qrCrossMul</code>, <code>#166</code> <code>VariableAnchor</code> depth transport (<code>7</code> chains incl. <code>6! -&gt; (6!)^2</code>), Conserved X-Axis ($X = At + r = du + v$, $|S| = \sum_\lambda |S_\lambda|$), <code>mod6_quotient_chiral_flip</code> ($\chi_4(6t+r) = (-1)^t \chi_4(r)$) vs. static chiral lock on <code>4*P_n#</code> (<code>24, 120, 840, 9240</code>), factorial (<code>720</code>), squarorial (<code>36, 900</code>, <code>518,400</code> slice), and cuborial (<code>216, 1728</code>) grids, plus all mandatory negative controls (<code>175 = (7, 7) χ_4 = -1 V_{5,2,3}</code> vs. <code>245 = (10, 5) χ_4 = +1 V_{5,1,3}</code> at <code>A = 24</code>, <code>175</code> cross-zone at <code>q_0 = 5, U = 180</code>).</li>
+<li>Verified complete-wave <code>1/p^{k-1}</code>, self-similar exact shell $\varphi(P_p#)$ (independent of $k$), pure-$\mathbb{N}$ <code>PrimeEX</code> parity sandwich, and all <code>3</code> arbitrary-carrier masked FAPA Gram identities ($G_{k,l}(S) = (p-1)\Delta_{p,l}(S)$, $G_{k,k}(S) = (p-1)C_{p,k}(S) + (p-2)\Delta_{p,k}(S)$, and exact masked <code>PrimeEX</code> telescoping) across <code>8</code> masked carriers (<code>0</code> violations). Mapped the exact <code>L / p^k</code> Cofactor-Period Bisection Seam across Legendre shells $I_N = (N^2, N^2+2N]$ (<code>N = 10^6, L = 2,000,000, √L ≈ 1,414</code>: <code>p = 19 &lt;&lt; √L</code> attains <code>5,540 / 105,263</code> vs. <code>1/19</code> with $\Delta_{19,1} = -3$, while <code>p = 4,003 &gt; √L</code> quantizes cleanly to <code>0</code> square hits).</li>
+<li>Verified Legendre Flicker polynomial specialization $\mathcal{L}<em>N(X, T; w)$, Rank-Linear conservation $M_1 - |A</em>{\mathrm{miss}}| = |Q| + 2|T|$ (<code>q_0 = 5, U = 624</code>: <code>R = 207, M_1 = 110, Q = 9, T = 3, A_miss = 95, PA = 112</code> $\implies 207 - 110 + 9 + 6 = 112$; <code>N = 10^6</code> pronic: <code>R = 278, A_miss = 122, M_1 = 134, Q = 0, T = 6, PA = 156</code>), disjoint LPF $U^{1/3}$ confinement, sharpened birth horizons $b_{p,k,r}$, periodic $\Phi_p(t) = \Phi_{p^-}(t) - \Phi_{p^-}(\lfloor t/p \rfloor)$, and Newton's Shadow Clock stride &amp; $k$-shell cancellation (<code>0</code> violations).</li>
+<li><strong>Honest Advance Verdict on <code>BOUNDARY-R43-W1</code> (Strict Active-Channel <code>Mode C</code>):</strong> After Challenger Round 1 caught an <code>8×</code> all-tail-prime budget inflation loophole in legacy Modes A/B (<code>R44-BLOCK-W1-01/02</code>), strict active-channel <strong>Mode C</strong> (<code>p1_band &gt;= 4</code> and <code>1 + n_act &lt; p1_band</code>, <code>0</code> bands <code>&gt;= p1_band</code>, <code>0</code> bands <code>&gt;= mod24_ints</code>, <code>0</code> singleton/empty <code>p1</code> bands) achieves <strong><code>2.82×</code> strict active-channel Zone-3 compression</strong> at <code>N = 10^6</code> pronic (<code>272</code> bands + <code>2,829</code> arcs = <strong><code>3,101</code> ops <code>&lt; 8,760</code> covered <code>1 mod 24</code> primes</strong>, an <strong><code>8.3×</code> op reduction</strong> vs. Run 43's <code>25,724</code> Zone-3 ops!) with <code>0</code> per-tile soundness violations on Challenger <code>N = 104,300</code> (<code>raw_per_tile_over_true = 1 &lt;= uncomp_p1 = 203</code>), while honestly saturating across Zones 1–2 below the Diophantine-Curvature Seam $q \sim ((16/3),\mathrm{mid},(\ln q)^2)^{1/3} \approx 68,600$ (<code>advance44_pronic_0pct_enum_breaks_saturation = false</code>, <code>cap_over_R = 278/278</code>, <code>floor = 0</code>, <code>unenum_bp = 9883</code>, <code>up1 = 911</code>, <code>RELAXATION_LIMITATION</code>).</li>
+</ul>
+</li>
+<li><strong>One-Sided Weil / Bombieri–Lagarias / Li Positivity Breaks Run 43's Two-Sided <code>L_eff ~ 6.40</code> Ceiling (<code>W2</code> — <code>44-R1</code>):</strong>
+<ul data-line="18">
+<li>Strictly respecting <code>R43-GUARD-W2-03/04</code> (<code>0</code> retries of two-sided <code>D - R &gt; 0</code>), purely one-sided $K \odot W_n - T_{\mathrm{tail_hi}} I_n &gt; 0$ passes <strong><code>504/504</code></strong> odd/even frames (<code>7</code> anchors <code>B = 12..720,720</code> × <code>6</code> dims <code>n ∈ {15, 24, 31, 63, 64, 65}</code> × <code>3</code> generators × <code>4</code> regimes incl. <code>100%</code> un-damped <code>K = 1</code>), reaching full-bandwidth <strong><code>L_eff_onesided(n = 65) = 65/1</code></strong> at BOTH <code>B = 360,360</code> (<strong><code>10.1564×</code></strong> Run 43's <code>6.3999</code> ceiling) and <code>B = 720,720</code> (<strong><code>8.5702×</code></strong> Run 43's <code>7.5844</code> ceiling).</li>
+<li>Passes <strong><code>63/63</code></strong> all-dim <code>GRH50b.3</code> circle certificates after <code>T_tail_hi</code> (<code>max T_tail_hi = 0.0007965505</code>, min margin <strong><code>+1,010,654,678,124,373 / 500,000,000,000,000,000 ≈ +0.002021309</code></strong> at <code>W_B64_Leff760/cubicBSpline @ B = 360,360</code>, <code>L_eff = 7.6037 &gt; 6.40</code>) + <strong><code>21/21</code></strong> exact algebraic Fejér–Rayleigh all-dim certificates (<code>F_65 ⊙ W</code>, <code>L_eff = 33.0</code>).</li>
+<li>Lane B1 4-part contour–residue Mellin harness (<code>PaperLib §1D</code> derivation footnote ONLY, <code>0</code> external Lean imports) closes with <code>0</code> drift; non-convolutional shifted-collar forms <code>M_BL_Hankel</code>, <code>||C_Lag||_1^2</code>-tail-deducted <code>M_BL_Lag</code>, and Gershgorin-tail-deducted <code>#085</code> Möbius–Li <code>M_LiMob</code> certify strict one-sided Bareiss PD across all <code>7/7</code> anchors, and <code>sech1</code> clears <code>B ≥ 27,720</code>.</li>
+<li>Honestly logs sharp-cutoff 65-lag Dirichlet circle-symbol Gibbs undershoot (<code>-0.023</code> to <code>-0.668</code> on <code>cubicBSpline</code>) and finite-<code>B</code> decay of $\lambda_{\min}(W_{65})$ (<code>GENUINE_OBSTRUCTION_CONFIRMED</code>), keeping uniform <code>B → ∞</code> symbolic closure strictly separated as <code>ARTIFACT_CLEARED_NEEDS_SYMBOLIC_BOUND</code>.</li>
+</ul>
+</li>
+<li><strong>Hard <code>head ∤ E</code> <code>0%</code>-Z1 Split-Bonferroni Breakthrough on <code>E = 518,400</code> (<code>+1,666</code>), Priority 7 Obstruction, &amp; <code>12/12</code> Even-<code>k</code> <code>GRH48a.3</code> Conductors (<code>W3</code> — <code>44-PN1</code> + <code>44-R2-ERH</code>):</strong>
+<ul data-line="23">
+<li>Verified <code>#166</code> <code>properWindowPrimeWaveHitMass &lt;= windowPrimeWaveHitMass</code> (<code>5</code> targets <code>E = 720..250M</code>), <code>Z_proper</code>/<code>P_proper</code> recurrence, <code>target_reflection_grid_borrow</code>, <code>StrictPnPlusOneContinuanceCertificate</code>, Newton Shadow Clock, mirrored Goldbach FAPA Gram receiver (<code>15/15</code> cases <code>0</code> viol AND <code>15/15</code> strictly diverging from unrestricted $\Phi_p$), <code>omcProperPairedAt</code> vs. <code>#165</code> (<code>0</code> union symdiff; <code>M_1_diff = 36, 1472, 20678</code> on <code>E = 720, 30030, 518400</code>, minimal witness <code>15 = 3·5</code>), and signed-minorant negative control (<code>E = 720</code>: <code>13</code> <code>CC</code> FP pairs, <code>+22</code> false mass).</li>
+<li><strong>Genuine <code>ADVANCE_ZERO_ENUM_BOUND</code> Breakthrough (<code>R44-GUARD-W3-03</code>):</strong> On hard <code>head ∤ E</code> <code>E = 518,400</code> <code>[30030, 150150)</code> (<code>W = 2,925, R_live = 15,840</code>), strictly <strong><code>0%</code>-Zone-1-enumeration</strong> pure source-side CRT Split-Bonferroni <code>(3, 2×2)</code> (<code>Q_A ≤ 59</code>, <code>11</code> primes, <code>0</code> <code>R_live</code>/<code>Z1_union</code> bitmap peeking, <code>0</code> target-primality oracle, strictly nonnegative <code>gb(2, rAl) * gb(2, rAu) &gt;= 0</code>) certifies <strong><code>floor = +1,666</code></strong> (<code>56.96%</code> of <code>W = 2,925</code>). On <code>E = 250M</code> <code>[510510, 600600)</code> (<code>W = 601, R_live = 5,238</code>), degree-3 hits a <code>RELAXATION_LIMITATION</code> wall (<code>raw = -389</code>, <code>floor = 0</code>), while progressive Zone-1 <code>L3</code> breaks <code>0</code> at <code>q_z1 = 137</code> (<code>1.42%</code> of tail, <code>floor = +8 -&gt; +601</code>).</li>
+<li><strong>Saito Priority 7 (<code>B_X + O_X &lt; S_n</code>, <code>R44-GUARD-W3-04</code>):</strong> Closes ONLY at <code>E = 720</code> (<code>64 &lt; 88</code>) and fails on every <code>E ≥ 30,030</code> (<code>515 &gt; 480</code>, <code>23013 &gt; 15840</code>, <code>10416 &gt; 5760</code>, <code>9889 &gt; 5238</code>; <code>pn1_44_priority7_symbolic_turnover_budget_closed = false</code>).</li>
+<li><strong><code>44-R2-ERH</code> (<code>R44-GUARD-W3-05</code>):</strong> All <code>12/12</code> extreme fundamental discriminants (<code>8</code> Run 43 + <code>4</code> fresh <code>&gt; 1.334M</code>: <code>2</code> composite <code>1,417,483 = 383·3701</code>, <code>1,603,987 = 7·11·37·563</code> + <code>2</code> prime <code>2,055,307</code>, <code>2,056,147</code>) clear even-<code>k</code> <code>GRH48a.3</code> (<code>ordinary_min_even_k = 0</code>, <code>4^9 = 262,144 &gt; max RHS_ord = 64,709.3748</code>). Track <code>44-VAL</code>'s exact <code>1/(p+1)</code> parity law proves the universal $1 - 1/p^2 \to 6/\pi^2$ (<code>-39.21%</code>) <code>PrimeEX</code> Lead compression, explaining BOTH <code>D = 991,027</code>'s <code>PX k = 2</code> dip (<code>-13.2273</code> vs <code>ORD +58.8333</code>, <code>erh44_D991027_primeex_min_even_k = 4</code>) AND newly discovered <code>D = 2,055,307</code>'s <code>PX k = 0</code> dip (<code>-1.9608</code> vs <code>ORD +1.0741</code>, recovering at <code>k = 2</code>), while uniform all-<code>-D</code> symbolic closure stays honestly open (<code>false</code>).</li>
+</ul>
+</li>
+<li><strong>Permanent Stage-2 <code>W_SET</code> Audit (<code>0</code> Coding Artifacts, <code>0</code> Advisories, <code>14/14</code> Producers, <code>0</code> Discrepancies, <code>10^6..10^{24}</code> Lift):</strong>
+<ul data-line="28">
+<li><code>coding_artifacts_remaining_in_w1_w3 == 0</code>, <code>non_blocking_advisories == []</code>, <code>5/5</code> synthetic anti-theater self-tests + <code>14/14</code> live producers (<code>217</code> live assignment checks, <code>0</code> bare discards, <code>0</code> assert-only/dead vars, <code>0</code> transitive <code>factorize_exact</code> hits in <code>advance_*</code>, <code>0</code> exemptions) + Conserved X-Axis gate PASS, <code>18/18</code> guardrails programmatically verified in the 6 canonical epistemic buckets, <code>0</code> discrepancies on standalone zero-import dynamic pure-<code>set</code> reconstruction, and <code>0</code> violations across <code>7</code> cosmic scales <code>10^6..10^{24}</code>.</li>
+</ul>
+</li>
+</ol>
+<hr data-line="30" />
+<h3 id="02-verbatim-consolidated-crosscheck_r44_s29-11-schema-parity-with-saito-v29" data-line="32">0.2 Verbatim Consolidated <code>CROSSCHECK_R44_S29</code> (1:1 Schema Parity With Saito <code>v29</code>)</h3>
+<pre><code data-line="34" class="language-json">{
+  &quot;schema_id&quot;: &quot;CROSSCHECK_R44_S29&quot;,
+  &quot;w1_grid_valgram_species_newton&quot;: {
+    &quot;grid44_conserved_xaxis_qrmul_and_175_245_0_viol&quot;: true,
+    &quot;val44_complete_wave_and_primeex_sandwich_0_viol&quot;: true,
+    &quot;val44_masked_gram_imbalance_identities_0_viol&quot;: true,
+    &quot;val44_cofactor_bisection_N1M_p19_sq_ratio&quot;: {&quot;num&quot;: 5540, &quot;den&quot;: 105263},
+    &quot;val44_cofactor_bisection_N1M_p4003_sq_hits&quot;: 0,
+    &quot;species44_legendre_poly_specialization_0_viol&quot;: true,
+    &quot;species44_q0_5_U624_rank_linear_exact&quot;: {&quot;R&quot;: 207, &quot;M1&quot;: 110, &quot;Q&quot;: 9, &quot;T&quot;: 3, &quot;A_miss&quot;: 95, &quot;PA&quot;: 112},
+    &quot;newton44_stride_and_kshell_cancel_0_viol&quot;: true,
+    &quot;advance44_pronic_0pct_enum_breaks_saturation&quot;: false,
+    &quot;advance44_pronic_N1M_best_0pct_cap_over_R&quot;: {&quot;num&quot;: 278, &quot;den&quot;: 278},
+    &quot;advance44_pronic_N1M_best_unenum_share_bp&quot;: 9883,
+    &quot;advance44_pronic_N1M_certified_floor&quot;: 0,
+    &quot;advance44_N104300_tile_regression_0_viol&quot;: true
+  },
+  &quot;w2_onesided_weil_bl_li_contour&quot;: {
+    &quot;r1_44_onesided_all_odd_even_PD_after_T_tail_hi&quot;: true,
+    &quot;r1_44_onesided_breaks_twosided_Leff_64_ceiling&quot;: true,
+    &quot;r1_44_onesided_max_Leff_at_B360360_n65&quot;: {&quot;num&quot;: 65, &quot;den&quot;: 1},
+    &quot;r1_44_onesided_max_Leff_at_B720720_n65&quot;: {&quot;num&quot;: 65, &quot;den&quot;: 1},
+    &quot;r1_44_min_all_dim_margin_after_T_tail_hi&quot;: {&quot;num&quot;: 1010654678124373, &quot;den&quot;: 500000000000000000}
+  },
+  &quot;w3_pn1_newton_bilateral_and_erh&quot;: {
+    &quot;pn1_44_proper_hitmass_le_raw_and_zproper_0_viol&quot;: true,
+    &quot;pn1_44_mirrored_goldbach_gram_imbalance_0_viol&quot;: true,
+    &quot;pn1_44_omc_vs_square_onset_union_eq_and_M1_diff_verified&quot;: true,
+    &quot;pn1_44_hard_E518400_best_0pct_z1_floor&quot;: 1666,
+    &quot;pn1_44_hard_E250M_best_0pct_z1_floor&quot;: 0,
+    &quot;pn1_44_priority7_symbolic_turnover_budget_closed&quot;: false,
+    &quot;erh44_extreme_8_plus_4_fresh_even_k_all_cleared&quot;: true,
+    &quot;erh44_D991027_primeex_min_even_k&quot;: 4,
+    &quot;erh44_all_D_uniform_symbolic_bound_closed&quot;: false
+  },
+  &quot;w_set_audit_and_lift&quot;: {
+    &quot;coding_artifacts_remaining_in_w1_w3&quot;: 0,
+    &quot;active_carrier_callgraph_and_xaxis_gate_passed&quot;: true,
+    &quot;independent_dynamic_reconstruction_0_discrepancies&quot;: true,
+    &quot;cosmic_intensional_lift_1e6_to_1e24_0_viol&quot;: true
+  }
+}
+</code></pre>
+<hr data-line="79" />
+<h3 id="03-stage-3-challenger_r44-independent-20-gate-adversarial-audit-trail-1720--1920--2020-pass" data-line="81">0.3 Stage-3 <code>challenger_r44</code> Independent 20-Gate Adversarial Audit Trail (<code>17/20 → 19/20 → 20/20 PASS</code>)</h3>
+<table data-line="83">
+<thead>
+<tr>
+<th style="text-align:center">Round</th>
+<th style="text-align:center">Score</th>
+<th style="text-align:left">Blockers Surfaced</th>
+<th style="text-align:left">Advisories Surfaced</th>
+<th style="text-align:left">Resolution Verified</th>
+</tr>
+</thead>
+<tbody data-line="85">
+<tr>
+<td style="text-align:center"><strong>Round 1</strong></td>
+<td style="text-align:center"><strong><code>17/20</code></strong> (<code>W2 5/5</code>, <code>W3 5/5</code>, <code>W1 3/5</code>, <code>W_SET 4/5</code>)</td>
+<td style="text-align:left"><code>R44-BLOCK-W1-01</code> (Modes A/B <code>1 + na &lt; p_band</code> gave <code>8×</code> all-tail inflation over active <code>1 mod 24</code> channel: <code>13,881 &gt; 9,663</code>, <code>40/255</code> Zone 1–2 bands <code>&gt;= mod24_ints</code>); <code>R44-BLOCK-W1-02</code> (<code>ADVANCE_ZERO_ENUM_BOUND</code> / <code>breaks_saturation = true</code> overclaim + hardcoded <code>&quot;8,768&quot;</code> vs <code>8,760</code>); <code>R44-BLOCK-WSET-01</code> (mirrored W1 Mode A/B bucketing)</td>
+<td style="text-align:left"><code>W1-ADV-02</code> (unconditional <code>raw_per_tile_over_true</code>); <code>W2-ADV-01..03</code> (explicit tail deduction on <code>M_LiMob</code> &amp; <code>||C_Lag||_1^2</code>-scaled <code>M_BL_Lag</code>, 1-key <code>CROSSCHECK_R44_S29</code>, single <code>\u2014</code> em-dash); <code>W3-ADV-01..03</code> (live <code>proper_flicker_165</code> in ERH, remove unused <code>poly_union</code>, add <code>p | E</code> branch in <code>S3_A</code>); <code>WSET-ADV-01</code> (transitive <code>advance_*</code> <code>factorize_exact</code> check + drop <code>poly_union</code> exemption)</td>
+<td style="text-align:left">All <code>3</code> Round-1 blockers AND all <code>8</code> advisories remediated across <code>W1</code>, <code>W2</code>, <code>W3</code>, <code>W_SET</code>.</td>
+</tr>
+<tr data-line="86">
+<td style="text-align:center"><strong>Round 2</strong></td>
+<td style="text-align:center"><strong><code>19/20</code></strong> (<code>W2 5/5</code>, <code>W3 5/5</code>, <code>W_SET 5/5</code>, <code>W1 4/5</code>)</td>
+<td style="text-align:left"><code>R44-BLOCK-W1-03</code> (fresh 1-line out-of-taxonomy enum <code>&quot;epistemic_bucket&quot;: &quot;PARTIAL_ADVANCE&quot;</code> in <code>R44-GUARD-W1-04</code> at <code>probe_r44_w1:L3863</code>)</td>
+<td style="text-align:left"><strong><code>0</code> remaining advisories</strong></td>
+<td style="text-align:left">Fixed <code>L3863</code> → <code>&quot;ADVANCE_PARTIALLY_ENUMERATED_BOUND&quot;</code>; added programmatic 6-bucket enum assertion across all <code>18/18</code> <code>W1</code>–<code>W_SET</code> guardrails in <code>W_SET</code>; replayed <code>W1</code> &amp; <code>W_SET</code> <code>2×</code> byte-identically.</td>
+</tr>
+<tr data-line="87">
+<td style="text-align:center"><strong>Round 3</strong></td>
+<td style="text-align:center"><strong><code>20/20 PASS</code></strong> (<code>W1 5/5</code>, <code>W2 5/5</code>, <code>W3 5/5</code>, <code>W_SET 5/5</code>)</td>
+<td style="text-align:left"><strong><code>0</code> blockers</strong></td>
+<td style="text-align:left"><strong><code>0</code> advisories</strong></td>
+<td style="text-align:left">Cleared for Stage-4 <code>2×</code> sequential replays (<code>40.551 s</code> / <code>39.906 s</code>), <code>NFF-LAW-2c+</code> PASS (<code>violation_count = 0</code>), and custody seal.</td>
+</tr>
+</tbody>
+</table>
+<hr data-line="89" />
+<h2 id="1-strict-6-bucket-epistemic-taxonomy-across-run-44" data-line="91">1. Strict 6-Bucket Epistemic Taxonomy Across Run 44</h2>
+<table data-line="93">
+<thead>
+<tr>
+<th style="text-align:left">Epistemic Bucket</th>
+<th style="text-align:left">Certified Run 44 Results &amp; Boundaries</th>
+</tr>
+</thead>
+<tbody data-line="95">
+<tr>
+<td style="text-align:left"><strong><code>ALL_SCALE_SET_THEOREM</code></strong></td>
+<td style="text-align:left">(1) <strong><code>W1</code> <code>44-GRID</code>:</strong> Conserved X-Axis ($X = At + r = du + v$, $</td>
+</tr>
+<tr data-line="96">
+<td style="text-align:left"><strong><code>ADVANCE_ZERO_ENUM_BOUND</code></strong></td>
+<td style="text-align:left"><strong><code>W3</code> <code>44-PN1</code> Hard <code>head ∤ E</code> <code>E = 518,400</code> <code>[30030, 150150)</code>:</strong> Pure source-side CRT Split-Bonferroni <code>(3, 2×2)</code> (<code>Q_A ≤ 59</code>, <code>11</code> primes, <code>0</code> <code>R_live</code>/<code>Z1_union</code> bitmap peeking, <code>0</code> target-primality oracle, nonnegative <code>gb(2, rAl) * gb(2, rAu) &gt;= 0</code>) certifies <strong><code>floor = +1,666</code></strong> (<code>56.96%</code> of <code>W = 2,925</code>, independently verified with <code>0</code> discrepancies).</td>
+</tr>
+<tr data-line="97">
+<td style="text-align:left"><strong><code>ADVANCE_PARTIALLY_ENUMERATED_BOUND</code></strong></td>
+<td style="text-align:left">(1) <strong><code>W1</code> <code>44-ADVANCE</code> Mode C Zone-3 Compression:</strong> <code>272</code> bands + <code>2,829</code> arcs = <code>3,101</code> ops <code>&lt; 8,760</code> covered <code>1 mod 24</code> primes (<code>2.82×</code> strict active-channel compression; <code>8.3×</code> fewer ops than Run 43's <code>25,724</code>). (2) <strong><code>W2</code> <code>44-R1</code> Finite-<code>B</code> One-Sided Weil Positivity:</strong> <code>504/504</code> odd/even frames PD after <code>T_tail_hi</code> (<code>B = 12..720,720</code>, <code>L_eff_onesided(n=65) = 65/1</code>), <code>63/63</code> <code>GRH50b.3</code> all-dim circles (<code>min = +0.002021</code> at <code>B_64 L_eff = 7.6037</code>), <code>21/21</code> Fejér–Rayleigh all-dim (<code>L_eff = 33.0</code>). (3) <strong><code>W3</code> <code>E = 250M</code> Progressive Zone-1 <code>L3</code>:</strong> Breaks <code>0</code> at <code>q_z1 = 137</code> (<code>26/1,835 = 1.42%</code> of tail, <code>floor = +8 -&gt; +601/601</code>).</td>
+</tr>
+<tr data-line="98">
+<td style="text-align:left"><strong><code>RELAXATION_LIMITATION</code></strong></td>
+<td style="text-align:left">(1) <strong><code>W1</code> Centered-Pronic Active-Channel Mode C Seam (<code>R44-GUARD-W1-05</code>):</strong> Honestly saturates across Zones 1–2 below $q \approx 68,600$ (<code>C_coupled = 278/278</code>, <code>floor = 0</code>, <code>up1 = 911</code>, <code>9883 bp</code>; legacy all-tail Modes A/B inflate the <code>1 mod 24</code> budget <code>8×</code> and are rejected as active-channel bounds). (2) <strong><code>W3</code> Hard <code>E = 250M</code> Degree-3 Split-Bonferroni Wall:</strong> <code>S_1 / R_live = 9889 / 5238</code> forces best <code>0%</code>-Z1 degree-3 lower bound to <code>-389</code> (<code>floor = 0</code>) at <code>Q_A ≤ 97</code>.</td>
+</tr>
+<tr data-line="99">
+<td style="text-align:left"><strong><code>ARTIFACT_CLEARED_NEEDS_SYMBOLIC_BOUND</code></strong></td>
+<td style="text-align:left">Four uniform all-scale symbolic closure targets (all coding artifacts and advisories cleared to <code>0</code>): (1) All-<code>N</code> centered-pronic <code>0%</code>-enum prime floor under strict <code>1 mod 24</code> active-channel compression below <code>q ~ 68,600</code>; (2) Uniform all-<code>B</code>, all-dim symbolic one-sided Weil positivity (<code>B → ∞</code>); (3) Uniform all-<code>E</code> hard <code>head ∤ E</code> <code>0%</code>-Z1 symbolic bilateral Goldbach floor past <code>E = 250M</code>; (4) Uniform all-<code>-D</code> even-<code>k</code> <code>GRH48a.3</code> positivity past the <code>O(log D)</code> vs. $\Omega(D^{1/4})$ Siegel-zero barrier.</td>
+</tr>
+<tr data-line="100">
+<td style="text-align:left"><strong><code>GENUINE_OBSTRUCTION_CONFIRMED</code></strong></td>
+<td style="text-align:left">(1) <strong><code>W2</code> Sharp-Cutoff Dirichlet <code>W_65</code> Gibbs Undershoot &amp; Finite-<code>B</code> $\lambda_{\min}(W_{65})$ Decay (<code>R44-GUARD-W2-03</code>):</strong> Raw 65-lag Dirichlet symbol dips negative (<code>-0.023</code> to <code>-0.668</code> on <code>cubicBSpline</code>) even while $W_{65} - T_{\mathrm{tail_hi}} I &gt; 0$; raw $\lambda_{\min}(W_{65})$ drops to <code>1.8e-9</code> at <code>B = 360,360</code> before rebounding <code>17×</code> to <code>3.15e-8</code> at <code>B = 720,720</code>. (2) <strong><code>W3</code> Saito Priority 7 Symbolic Segment Turnover Budget <code>B_X + O_X &lt; S_n</code> (<code>R44-GUARD-W3-04</code>):</strong> Raw sums fail on every <code>E ≥ 30,030</code>; exact identity <code>(|B_X| + |O_X|) - S_n == |B_X \cap O_X| - W_seg</code> shows even union sums hit <code>97.38%</code> (<code>5,101 / 5,238</code>) at <code>E = 250M</code> and break asymptotically once <code>2 / p_{n+1} &gt; W_seg / S_n</code>.</td>
+</tr>
+</tbody>
+</table>
+<hr data-line="102" />
+<h2 id="2-worker-w1-44-grid--44-val--44-species--44-newton-detailed-synthesis" data-line="104">2. Worker <code>W1</code> (<code>44-GRID</code> + <code>44-VAL</code> + <code>44-SPECIES</code> + <code>44-NEWTON</code>) Detailed Synthesis</h2>
+<ul data-line="106">
+<li><strong>Script / Receipt:</strong> <a href="../../ExactFlickerTheorem/research/Run44_GridFAPA_ValGram_NewtonPn1_OneSidedWeil_Lab/probe_r44_w1_grid_valgram_species_newton.py">probe_r44_w1_grid_valgram_species_newton.py</a> (<code>4,053</code>L, <code>174,248</code> B) → <a href="../../ExactFlickerTheorem/research/Run44_GridFAPA_ValGram_NewtonPn1_OneSidedWeil_Lab/r44_w1_grid_valgram_species_newton_receipt.json">r44_w1_grid_valgram_species_newton_receipt.json</a> (<code>110,648</code> B, <code>11/11</code> checks OK, <code>24/24</code> positive <code>int</code> NORs, <code>pulse_016_evaluations = 415,503</code>, Pass 1 = <code>6.376 s</code>, Pass 2 = <code>6.425 s</code>, <code>100%</code> byte-identical).</li>
+<li><strong>Track <code>44-GRID</code>:</strong> Exact <code>#010</code> <code>GridCoord A</code>, <code>qrAdd</code>/<code>qrMul</code>/<code>qrSubBorrow</code>/<code>qrRebase</code>/<code>qrCrossMul</code>, <code>#166</code> <code>VariableAnchor</code> (<code>7</code> refinement chains), joint tensor $\mathcal{V}_{24,p,k,\Omega,\sigma}(t,r)$ Hadamard disjointness on <code>[2, 2400]</code>, exact <code>qrMul</code> carry generation (<code>p^k, pq, p^2q, pqr, R S^2 C^3</code>), <code>mod6</code> alternating chiral flip vs. <code>4*P_n#</code> static chiral lock, and mandatory negative controls (<code>175 = (7, 7) χ_4 = -1 V_{5,2,3}</code> vs. <code>245 = (10, 5) χ_4 = +1 V_{5,1,3}</code> at <code>A = 24</code>; <code>175</code> cross-zone at <code>q_0 = 5, U = 180</code> with <code>B_1 = 6, B_2 = 7, B_3 = 13</code>).</li>
+<li><strong>Track <code>44-VAL</code>:</strong> Complete-wave <code>1/p^{k-1}</code>, self-similar exact shell $\varphi(P_p#)$, pure-$\mathbb{N}$ <code>PrimeEX</code> sandwich across <code>p ∈ {2,3,5,7}</code>, <code>k ∈ {1..4}</code>, <code>t ∈ {0,1,7}</code> (<code>0</code> viol); all <code>3</code> arbitrary-carrier masked FAPA Gram identities (<code>G_{k,l}</code>, <code>G_{k,k}</code>, masked <code>PrimeEX</code> telescoping) across <code>8</code> masked carriers (<code>0</code> viol); <code>L/p^k</code> Cofactor-Period Bisection Seam across Legendre shells $I_N = (N^2, N^2+2N]$ (<code>N = 10^4, 10^5, 10^6</code>): at <code>N = 10^6</code> (<code>L = 2,000,000, √L ≈ 1,414</code>), <code>p = 19</code> hits <code>5,540 / 105,263</code> (<code>19·5540 - 105263 = -3</code>, ultra-tight <code>1/19</code> convergence), while <code>p = 4,003 &gt; √L</code> hits <code>0</code> square strikes.</li>
+<li><strong>Track <code>44-SPECIES</code> + <code>44-NEWTON</code> + <code>44-ADVANCE</code>:</strong>
+<ul data-line="110">
+<li>Exact Legendre Flicker polynomial $\mathcal{L}<em>N(X,T;w)$, Rank-Linear <code>q_0 = 5, U = 624</code> (<code>[207, 110, 9, 3, 95, 112]</code>) and pronic <code>N = 1024..10^6</code>, disjoint LPF $U^{1/3}$ confinement, birth horizons $b</em>{p,k,r}$, periodic $\Phi_p$ recurrence, and Newton Shadow Clock stride/$k$-shell cancellation (<code>0</code> viol).</li>
+<li><strong>Three-Regime Honest Advance Audit (<code>N = 10^6</code> centered pronic, <code>|R| = 278</code>, <code>9,671</code> active <code>1 mod 24</code> primes):</strong>
+<ul data-line="112">
+<li><strong>Mode C (Headline Strict Active-Channel <code>p1_band &gt;= 4, 1 + n_act &lt; p1_band</code>):</strong> <code>272</code> bands + <code>2,829</code> arcs = <strong><code>3,101</code> ops <code>&lt; 8,760</code> covered <code>1 mod 24</code> primes</strong> (<code>2.82×</code> compression, <code>0</code> bands <code>&gt;= p1_band</code>, <code>0</code> bands <code>&gt;= mod24_ints</code>, <code>0</code> singletons), <code>up1 = 911</code> (<code>9883 bp</code>), <code>C_coupled = 278/278</code>, <code>floor = 0</code> (<code>RELAXATION_LIMITATION</code> below <code>q ~ 68,600</code>); <code>0/4</code> finite <code>θ = 3/4</code> Mode C breaks (at <code>N = 10^6</code>, <code>3,083</code> ops <code>&lt; 8,745</code> covered <code>1 mod 24</code> primes, <code>up1 = 581</code>). Challenger <code>N = 104,300</code> tile regression passes with <code>0</code> per-tile violations (<code>ModeC_raw_per_tile_over_true = 1 &lt;= uncomp_p1 = 203</code>).</li>
+<li><strong>Legacy Modes A/B (Secondary All-Tail-Prime Comparators Only — NOT Claimed as Active-Channel <code>0%</code>-Enum):</strong> Mode B (<code>13,881</code> ops <code>&gt; 9,663</code> <code>p1</code>, <code>bands_ops_ge_p1b = 329</code>, <code>bands_ops_ge_mod24_ints = 50</code>); Mode A (<code>13,276</code> ops <code>&gt; 9,671</code> <code>p1</code>, <code>singleton_or_empty_p1_bands = 292</code>).</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<hr data-line="115" />
+<h2 id="3-worker-w2-44-r1--one-sided-weil--bombierilagarias--li-positivity--lane-b1-contourmellin-detailed-synthesis" data-line="117">3. Worker <code>W2</code> (<code>44-R1</code> — One-Sided Weil / Bombieri–Lagarias / Li Positivity &amp; Lane B1 Contour–Mellin) Detailed Synthesis</h2>
+<ul data-line="119">
+<li><strong>Script / Receipt:</strong> <a href="../../ExactFlickerTheorem/research/Run44_GridFAPA_ValGram_NewtonPn1_OneSidedWeil_Lab/probe_r44_w2_onesided_weil_bl_li_contour_mellin.py">probe_r44_w2_onesided_weil_bl_li_contour_mellin.py</a> (<code>4,521</code>L, <code>191,664</code> B) → <a href="../../ExactFlickerTheorem/research/Run44_GridFAPA_ValGram_NewtonPn1_OneSidedWeil_Lab/r44_w2_onesided_weil_bl_li_contour_mellin_receipt.json">r44_w2_onesided_weil_bl_li_contour_mellin_receipt.json</a> (<code>272,082</code> B, <code>9/9</code> checks OK, <code>26/26</code> positive <code>int</code> NORs, <code>pulse_016_evaluations = 47,766</code>, Pass 1 = <code>15.864 s</code>, Pass 2 = <code>15.462 s</code>, <code>100%</code> byte-identical).</li>
+<li><strong>Module 1 (Species-Resolved <code>GRH14</code> + <code>#049</code> Valuation-Gram + <code>S10</code>):</strong> <code>0</code> violations across <code>7</code> anchors <code>B = 12..720,720</code> × <code>6</code> odd/even dims <code>n ∈ {15, 24, 31, 63, 64, 65}</code> (incl. <code>3×3 det = -35, det(P) = -14, det(M) = 10</code>), complete orthogonal Valuation-Gram $G_{k,l} = \delta_{k,l}(p-1)p^{D-k}$ (<code>p ∈ {2,3,5,7}</code> Bareiss PD), <code>F11</code>/<code>F12</code> localized affine leakage, and <code>F9</code> prime-power depth energy <code>e(p-1)^2 + 1</code>.</li>
+<li><strong>Module 2(a) (Purely One-Sided Weil Positivity):</strong>
+<ul data-line="122">
+<li><code>504/504</code> finite-dim odd/even frames pass Bareiss PD strictly after deducting certified <code>T_tail_hi</code> (<code>max T_tail_hi = 0.0007965505</code>), reaching full bandwidth <strong><code>L_eff_onesided(n = 65) = 65/1</code></strong> at both <code>B = 360,360</code> (<code>10.1564×</code> Run 43's <code>6.3999</code>) and <code>B = 720,720</code> (<code>8.5702×</code> Run 43's <code>7.5844</code>).</li>
+<li><code>63/63</code> direct <code>GRH50b.3</code> all-dim circles PASS across <code>D_raw</code>, <code>BL_B14 ⊙ W</code>, and <code>B_64 ⊙ W</code> (<code>L_eff = 7.6037 &gt; 6.40</code>, global min margin <code>+1,010,654,678,124,373 / 500,000,000,000,000,000 ≈ +0.002021309</code> at <code>W_B64_Leff760/cubicBSpline @ B = 360,360</code>), plus <code>21/21</code> exact algebraic Fejér–Rayleigh all-dim certificates (<code>F_65 ⊙ W</code>, <code>L_eff = 33.0</code>, min <code>+1.8e-9</code>).</li>
+<li>Honest obstruction boundaries (<code>R44-GUARD-W2-03</code>): sharp 65-lag Dirichlet symbol dips negative (<code>-0.023..-0.668</code> on <code>cubicBSpline</code>), and raw $\lambda_{\min}(W_{65})$ decays strongly on <code>cubicBSpline</code> (<code>1.38e-2 → 1.8e-9 → 3.15e-8</code>; milder <code>5.39e-2 → 1.005e-4 → 2.66e-4</code> on <code>fejerTent</code>), remaining <code>28×</code> to <code>5.17e9×</code> above <code>T_tail_hi</code> on <code>B ≤ 720,720</code>.</li>
+</ul>
+</li>
+<li><strong>Module 2(b) (Non-Convolutional BL / Möbius–Li / <code>sech1</code> &amp; Lane B1 Contour–Mellin):</strong> <code>PaperLib §1D</code> strictly a derivation footnote (<code>0</code> external Lean imports); <code>0</code>-drift 4-part contour-residue harness (<code>σ = 2</code>, <code>α ∈ {1/8, 1/16, 1/32}</code>, poles <code>s = 1, 0</code>, <code>T ∈ {4, 6, 8}</code>); <code>M_BL_Hankel</code>, <code>||C_Lag||_1^2</code>-tail-deducted <code>M_BL_Lag</code> (<code>1/1, 169/4, 5329/36</code>), and Gershgorin-tail-deducted <code>#085</code> Möbius–Li <code>M_LiMob</code> all pass <code>7/7</code> anchors Bareiss PD; <code>sech1</code> passes for all <code>B ≥ 27,720</code> (<code>+8.88e-5 → +9.52e-5</code>).</li>
+</ul>
+<hr data-line="127" />
+<h2 id="4-worker-w3-44-pn1--44-newton-bilateral-goldbach--44-r2-erh-primeex-parity--12-extreme-conductors-detailed-synthesis" data-line="129">4. Worker <code>W3</code> (<code>44-PN1</code> + <code>44-NEWTON</code> Bilateral Goldbach &amp; <code>44-R2-ERH</code> <code>PrimeEX</code> Parity × <code>12</code> Extreme Conductors) Detailed Synthesis</h2>
+<ul data-line="131">
+<li><strong>Script / Receipt:</strong> <a href="../../ExactFlickerTheorem/research/Run44_GridFAPA_ValGram_NewtonPn1_OneSidedWeil_Lab/probe_r44_w3_pn1_newton_bilateral_and_primeex_erh.py">probe_r44_w3_pn1_newton_bilateral_and_primeex_erh.py</a> (<code>3,842</code>L, <code>162,964</code> B) → <a href="../../ExactFlickerTheorem/research/Run44_GridFAPA_ValGram_NewtonPn1_OneSidedWeil_Lab/r44_w3_pn1_newton_bilateral_and_primeex_erh_receipt.json">r44_w3_pn1_newton_bilateral_and_primeex_erh_receipt.json</a> (<code>105,613</code> B, <code>7/7</code> checks OK, <code>36/36</code> positive <code>int</code> NORs, <code>pulse_016_evaluations = 433,669</code>, Pass 1 = <code>15.867 s</code>, Pass 2 = <code>15.468 s</code>, <code>100%</code> byte-identical).</li>
+<li><strong>Track <code>44-PN1</code> + <code>44-NEWTON</code> + Mirrored Gram Receiver:</strong>
+<ul data-line="133">
+<li><code>0</code> violations across <code>E ∈ {720, 30030, 518400, 9699690 (19#), 250000000 (sq = 15811 &gt; 15001)}</code> for <code>#166</code> hit-mass tightening (savings <code>3, 8, 2, 0, 1</code>), <code>Z_proper</code>/<code>P_proper</code>, <code>VariableAnchor</code>, <code>target_reflection_grid_borrow</code>, <code>StrictPnPlusOneContinuanceCertificate</code>, Newton Shadow Clock, and mirrored Goldbach FAPA Gram (<code>15/15</code> cases <code>0</code> viol AND <code>15/15</code> strictly diverging from unrestricted $\Phi_p$).</li>
+<li>Mandatory negative controls: <code>omcProperPairedAt</code> vs. <code>#165</code> (<code>0</code> union symdiff; <code>M_1_diff = 36, 1472, 20678</code> on <code>E = 720, 30030, 518400</code>, minimal <code>15 = 3·5</code>); <code>E = 720</code> bilateral signed-minorant counterexample (<code>13</code> <code>CC</code> FP pairs, <code>+22</code> false mass, <code>57 &gt; W = 39</code>).</li>
+<li>Hard <code>head ∤ E</code> <code>0%</code>-Z1 Split-Bonferroni <code>(3, 2×2)</code> (with full paired-arm <code>p | E</code> coincidence branch in both <code>S2_A</code> and <code>S3_A</code>): <strong><code>E = 518,400</code> <code>[30030, 150150)</code> certifies <code>floor = +1,666</code></strong> (<code>R_live = 15,840, S1_A = 11,222, S2_A = 3,615, S3_A = 675, f_lo = 7,558, sub = 5,892, floor = 1,666 &lt;= W = 2,925</code>; <code>0</code> bitmap peeking, <code>0</code> target-primality oracle, strictly nonnegative <code>gb(2, rAl)*gb(2, rAu) &gt;= 0</code>); <strong><code>E = 250M</code> <code>[510510, 600600)</code> hits degree-3 <code>RELAXATION_LIMITATION</code> (<code>raw = -389, floor = 0</code>)</strong>, while progressive <code>L3</code> breaks <code>0</code> at <code>q_z1 = 137</code> (<code>1.42%</code> of tail, <code>floor = +8 -&gt; +601</code>).</li>
+<li>Saito Priority 7 <code>B_X + O_X &lt; S_n</code>: closes ONLY at <code>E = 720</code> (<code>64 &lt; 88</code>), fails across all <code>E ≥ 30,030</code> (<code>pn1_44_priority7_symbolic_turnover_budget_closed = false</code>).</li>
+</ul>
+</li>
+<li><strong>Track <code>44-R2-ERH</code> (<code>12/12</code> Extreme Conductors):</strong>
+<ul data-line="138">
+<li>All <code>8</code> Run 43 conductors (<code>100003, 111763, 222643, 289963, 656755, 951043, 991027, 1333963</code>) PLUS <code>4</code> fresh high conductors (<code>&gt; 1,333,963</code>, ZERO prime-only filter: <code>2</code> composite <code>1,417,483 = 383·3701</code>, <code>1,603,987 = 7·11·37·563</code> + <code>2</code> prime <code>2,055,307</code>, <code>2,056,147</code>) clear even-<code>k</code> <code>GRH48a.3</code> (<code>ordinary_min_even_k = 0</code>, <code>K ≤ 4</code>, <code>4^9 = 262,144 &gt; max RHS_ord = 64,709.3748</code>).</li>
+<li>Exact <code>1/(p+1)</code> Lead compression (<code>6/π²</code>, <code>-39.21%</code>) explains <code>D = 991,027</code>'s <code>PX k = 2</code> dip (<code>-13.2273</code> vs <code>ORD +58.8333</code>, <code>erh44_D991027_primeex_min_even_k = 4</code>) AND newly discovered <code>D = 2,055,307</code>'s <code>PX k = 0</code> dip (<code>-1.9608</code> vs <code>ORD +1.0741</code>, recovering at <code>k = 2</code>). Uniform all-<code>-D</code> symbolic closure remains honestly open (<code>false</code>).</li>
+</ul>
+</li>
+</ul>
+<hr data-line="141" />
+<h2 id="5-worker-w_set-44-set-ast-data-flow--liveness-anti-theater--conserved-x-axis-matrix--1061024-lift" data-line="143">5. Worker <code>W_SET</code> (<code>44-SET</code>) AST Data-Flow / Liveness Anti-Theater + Conserved X-Axis Matrix &amp; <code>10^6..10^{24}</code> Lift</h2>
+<ul data-line="145">
+<li><strong>Script / Receipt:</strong> <a href="../../ExactFlickerTheorem/research/Run44_GridFAPA_ValGram_NewtonPn1_OneSidedWeil_Lab/probe_r44_wset_grid_liveness_and_infinity_lift.py">probe_r44_wset_grid_liveness_and_infinity_lift.py</a> (<code>4,011</code>L, <code>172,592</code> B) → <a href="../../ExactFlickerTheorem/research/Run44_GridFAPA_ValGram_NewtonPn1_OneSidedWeil_Lab/r44_wset_grid_liveness_and_infinity_lift_receipt.json">r44_wset_grid_liveness_and_infinity_lift_receipt.json</a> (<code>69,554</code> B, <code>10/10</code> checks OK, <code>21/21</code> positive <code>int</code> NORs, <code>pulse_016_evaluations = 534,025</code>, Pass 1 = <code>2.443 s</code>, Pass 2 = <code>2.550 s</code>, <code>100%</code> byte-identical).</li>
+<li><strong>Part 1 (Forensic Coding-Artifact Audit):</strong> <code>coding_artifacts_remaining_in_w1_w3 = 0</code> (<code>W1 = 0, W2 = 0, W3 = 0</code>), <code>non_blocking_advisories = []</code>, <code>18/18</code> cross-worker guardrails verified strictly inside the 6 canonical epistemic buckets, <code>W1</code> Mode C programmatic active-channel invariants (<code>bands_ops_ge_p1b = 0</code>, <code>bands_ops_ge_mod24_ints = 0</code>, <code>singleton_or_empty_p1_bands = 0</code>, <code>3,101 &lt; 8,760</code>) verified.</li>
+<li><strong>Part 2 (<code>5/5</code> Synthetic Anti-Theater Self-Tests + <code>14/14</code> Live Producer Call-Graph Matrix — <code>217</code> Live Assignment Checks, <code>0</code> Exemptions):</strong></li>
+</ul>
+<table data-line="149">
+<thead>
+<tr>
+<th style="text-align:center">Worker</th>
+<th style="text-align:left">Producer Function</th>
+<th style="text-align:center"><code>#010/#013</code> Grid</th>
+<th style="text-align:center"><code>#049/#165</code> Flicker</th>
+<th style="text-align:center">Species</th>
+<th style="text-align:center">Hadamard <code>⊙</code></th>
+<th style="text-align:center">Live Assigns</th>
+<th style="text-align:center">Bare Discards</th>
+<th style="text-align:center">Dead/Assert</th>
+<th style="text-align:center">Trans. <code>fact_exact</code></th>
+<th style="text-align:center">Gate</th>
+</tr>
+</thead>
+<tbody data-line="151">
+<tr>
+<td style="text-align:center"><code>W1</code></td>
+<td style="text-align:left"><code>advance_c_coupled_and_tile_burau_44</code></td>
+<td style="text-align:center"><code>4</code></td>
+<td style="text-align:center"><code>4</code></td>
+<td style="text-align:center"><code>2</code></td>
+<td style="text-align:center"><code>4</code></td>
+<td style="text-align:center"><code>33</code></td>
+<td style="text-align:center"><code>0</code></td>
+<td style="text-align:center"><code>0</code></td>
+<td style="text-align:center"><code>0</code></td>
+<td style="text-align:center"><strong>PASS</strong></td>
+</tr>
+<tr data-line="152">
+<td style="text-align:center"><code>W1</code></td>
+<td style="text-align:left"><code>advance_hybrid_k123_allzone_arcs</code></td>
+<td style="text-align:center"><code>4</code></td>
+<td style="text-align:center"><code>4</code></td>
+<td style="text-align:center"><code>2</code></td>
+<td style="text-align:center"><code>3</code></td>
+<td style="text-align:center"><code>13</code></td>
+<td style="text-align:center"><code>0</code></td>
+<td style="text-align:center"><code>0</code></td>
+<td style="text-align:center"><code>0</code></td>
+<td style="text-align:center"><strong>PASS</strong></td>
+</tr>
+<tr data-line="153">
+<td style="text-align:center"><code>W1</code></td>
+<td style="text-align:left"><code>run_track_grid_44</code></td>
+<td style="text-align:center"><code>3</code></td>
+<td style="text-align:center"><code>4</code></td>
+<td style="text-align:center"><code>1</code></td>
+<td style="text-align:center"><code>2</code></td>
+<td style="text-align:center"><code>15</code></td>
+<td style="text-align:center"><code>0</code></td>
+<td style="text-align:center"><code>0</code></td>
+<td style="text-align:center"><code>0</code></td>
+<td style="text-align:center"><strong>PASS</strong></td>
+</tr>
+<tr data-line="154">
+<td style="text-align:center"><code>W1</code></td>
+<td style="text-align:left"><code>run_track_species_newton_44</code></td>
+<td style="text-align:center"><code>2</code></td>
+<td style="text-align:center"><code>3</code></td>
+<td style="text-align:center"><code>2</code></td>
+<td style="text-align:center"><code>3</code></td>
+<td style="text-align:center"><code>14</code></td>
+<td style="text-align:center"><code>0</code></td>
+<td style="text-align:center"><code>0</code></td>
+<td style="text-align:center"><code>0</code></td>
+<td style="text-align:center"><strong>PASS</strong></td>
+</tr>
+<tr data-line="155">
+<td style="text-align:center"><code>W1</code></td>
+<td style="text-align:left"><code>run_track_val_44</code></td>
+<td style="text-align:center"><code>2</code></td>
+<td style="text-align:center"><code>4</code></td>
+<td style="text-align:center"><code>2</code></td>
+<td style="text-align:center"><code>2</code></td>
+<td style="text-align:center"><code>8</code></td>
+<td style="text-align:center"><code>0</code></td>
+<td style="text-align:center"><code>0</code></td>
+<td style="text-align:center"><code>0</code></td>
+<td style="text-align:center"><strong>PASS</strong></td>
+</tr>
+<tr data-line="156">
+<td style="text-align:center"><code>W2</code></td>
+<td style="text-align:left"><code>advance_onesided_weil_positivity_engine</code></td>
+<td style="text-align:center"><code>3</code></td>
+<td style="text-align:center"><code>4</code></td>
+<td style="text-align:center"><code>1</code></td>
+<td style="text-align:center"><code>1</code></td>
+<td style="text-align:center"><code>16</code></td>
+<td style="text-align:center"><code>0</code></td>
+<td style="text-align:center"><code>0</code></td>
+<td style="text-align:center"><code>0</code></td>
+<td style="text-align:center"><strong>PASS</strong></td>
+</tr>
+<tr data-line="157">
+<td style="text-align:center"><code>W2</code></td>
+<td style="text-align:left"><code>spectral_build_species_flicker_carrier</code></td>
+<td style="text-align:center"><code>3</code></td>
+<td style="text-align:center"><code>4</code></td>
+<td style="text-align:center"><code>1</code></td>
+<td style="text-align:center"><code>1</code></td>
+<td style="text-align:center"><code>16</code></td>
+<td style="text-align:center"><code>0</code></td>
+<td style="text-align:center"><code>0</code></td>
+<td style="text-align:center"><code>0</code></td>
+<td style="text-align:center"><strong>PASS</strong></td>
+</tr>
+<tr data-line="158">
+<td style="text-align:center"><code>W2</code></td>
+<td style="text-align:left"><code>spectral_laneb1_bl_li_nonconvolutional_harness</code></td>
+<td style="text-align:center"><code>3</code></td>
+<td style="text-align:center"><code>4</code></td>
+<td style="text-align:center"><code>1</code></td>
+<td style="text-align:center"><code>1</code></td>
+<td style="text-align:center"><code>17</code></td>
+<td style="text-align:center"><code>0</code></td>
+<td style="text-align:center"><code>0</code></td>
+<td style="text-align:center"><code>0</code></td>
+<td style="text-align:center"><strong>PASS</strong></td>
+</tr>
+<tr data-line="159">
+<td style="text-align:center"><code>W2</code></td>
+<td style="text-align:left"><code>spectral_mod10_species_valgram_pipeline</code></td>
+<td style="text-align:center"><code>3</code></td>
+<td style="text-align:center"><code>4</code></td>
+<td style="text-align:center"><code>1</code></td>
+<td style="text-align:center"><code>1</code></td>
+<td style="text-align:center"><code>19</code></td>
+<td style="text-align:center"><code>0</code></td>
+<td style="text-align:center"><code>0</code></td>
+<td style="text-align:center"><code>0</code></td>
+<td style="text-align:center"><strong>PASS</strong></td>
+</tr>
+<tr data-line="160">
+<td style="text-align:center"><code>W3</code></td>
+<td style="text-align:left"><code>advance_track_44_pn1_hard_0pct_z1_and_priority7</code></td>
+<td style="text-align:center"><code>5</code></td>
+<td style="text-align:center"><code>4</code></td>
+<td style="text-align:center"><code>1</code></td>
+<td style="text-align:center"><code>3</code></td>
+<td style="text-align:center"><code>8</code></td>
+<td style="text-align:center"><code>0</code></td>
+<td style="text-align:center"><code>0</code></td>
+<td style="text-align:center"><code>0</code></td>
+<td style="text-align:center"><strong>PASS</strong></td>
+</tr>
+<tr data-line="161">
+<td style="text-align:center"><code>W3</code></td>
+<td style="text-align:left"><code>run_track_44_negative_controls_omc_and_minorants</code></td>
+<td style="text-align:center"><code>4</code></td>
+<td style="text-align:center"><code>4</code></td>
+<td style="text-align:center"><code>1</code></td>
+<td style="text-align:center"><code>3</code></td>
+<td style="text-align:center"><code>10</code></td>
+<td style="text-align:center"><code>0</code></td>
+<td style="text-align:center"><code>0</code></td>
+<td style="text-align:center"><code>0</code></td>
+<td style="text-align:center"><strong>PASS</strong></td>
+</tr>
+<tr data-line="162">
+<td style="text-align:center"><code>W3</code></td>
+<td style="text-align:left"><code>run_track_44_pn1_hitmass_zproper_newton_grid</code></td>
+<td style="text-align:center"><code>4</code></td>
+<td style="text-align:center"><code>4</code></td>
+<td style="text-align:center"><code>1</code></td>
+<td style="text-align:center"><code>3</code></td>
+<td style="text-align:center"><code>33</code></td>
+<td style="text-align:center"><code>0</code></td>
+<td style="text-align:center"><code>0</code></td>
+<td style="text-align:center"><code>0</code></td>
+<td style="text-align:center"><strong>PASS</strong></td>
+</tr>
+<tr data-line="163">
+<td style="text-align:center"><code>W3</code></td>
+<td style="text-align:left"><code>run_track_44_r2_erh_primeex_val_parity_and_12_conductors</code></td>
+<td style="text-align:center"><code>4</code></td>
+<td style="text-align:center"><code>4</code></td>
+<td style="text-align:center"><code>1</code></td>
+<td style="text-align:center"><code>3</code></td>
+<td style="text-align:center"><code>8</code></td>
+<td style="text-align:center"><code>0</code></td>
+<td style="text-align:center"><code>0</code></td>
+<td style="text-align:center"><code>0</code></td>
+<td style="text-align:center"><strong>PASS</strong></td>
+</tr>
+<tr data-line="164">
+<td style="text-align:center"><code>W3</code></td>
+<td style="text-align:left"><code>run_track_44_val_gram_receiver_mirrored_goldbach</code></td>
+<td style="text-align:center"><code>4</code></td>
+<td style="text-align:center"><code>4</code></td>
+<td style="text-align:center"><code>1</code></td>
+<td style="text-align:center"><code>3</code></td>
+<td style="text-align:center"><code>7</code></td>
+<td style="text-align:center"><code>0</code></td>
+<td style="text-align:center"><code>0</code></td>
+<td style="text-align:center"><code>0</code></td>
+<td style="text-align:center"><strong>PASS</strong></td>
+</tr>
+</tbody>
+</table>
+<ul data-line="166">
+<li><strong>Part 3 (Standalone Dynamic Pure-<code>set</code> Reconstruction):</strong> Fresh <code>DynamicPrimeBankSet</code> (<code>78,498</code> primes <code>≤ 1,000,000</code>, <code>0</code> imports from <code>W1</code>–<code>W3</code>) verified <code>0</code> discrepancies across all <code>6</code> tracks (<code>44-GRID</code>, <code>44-VAL</code>, <code>44-SPECIES</code>/<code>44-NEWTON</code>, <code>44-PN1</code> incl. <code>E = 518,400</code> <code>+1,666</code> Split-Bonferroni, <code>44-R1</code> point-evaluated <code>fejerTent</code> one-sided Bareiss PD on <code>B = 12, 60, 720</code>, and <code>44-R2-ERH</code> all <code>12/12</code> fundamental discriminants &amp; <code>D = 991,027</code> <code>k = 2</code> vs <code>k = 4</code>).</li>
+<li><strong>Part 4 (Cosmic Intensional Lift <code>10^6..10^{24}</code>):</strong> <code>0</code> violations across <code>7</code> cosmic scales <code>N ∈ {10^6, 10^9, 10^12, 63^8, 64^8, 10^18, 10^24}</code>.</li>
+</ul>
+<hr data-line="169" />
+<h2 id="6-consolidated-run-44-guardrail-ledger-18-guardrails-sealed-verbatim-across-all-4-receipts" data-line="171">6. Consolidated Run 44 Guardrail Ledger (<code>18</code> Guardrails Sealed Verbatim Across All <code>4</code> Receipts)</h2>
+<h3 id="61-worker-w1-r44-guard-w1-01--r44-guard-w1-05" data-line="173">6.1 Worker <code>W1</code> (<code>R44-GUARD-W1-01</code> – <code>R44-GUARD-W1-05</code>)</h3>
+<ol data-line="174">
+<li><strong><code>R44-GUARD-W1-01</code> [<code>ALL_SCALE_SET_THEOREM</code>] (<code>KEEP_EXACT_ALL_SCALE_IDENTITY</code> — Conserved X-Axis GridCoord Loom, <code>qrMul</code> Carry Algebra &amp; <code>175</code> vs <code>245</code> Negative Control):</strong> <code>Conserved X-Axis (X = A*t + r = d*u + v, |S| = sum |S_lambda|), qrMul carry generation (p^k, pq, p^2*q, pqr, R*S^2*C^3), VariableAnchor depth transport, and mod-6 chiral flip chi4(6*t+r) = (-1)^t*chi4(r) hold with 0 violations across P_n#, 4*P_n#, factorial, squarorial, and cuborial grids; 175=(7,7) chi4=-1 V_{5,2,3} vs 245=(10,5) chi4=+1 V_{5,1,3} at A=24 and 175 cross-zone (q_0=5, U=180) verified cleanly.</code></li>
+<li><strong><code>R44-GUARD-W1-02</code> [<code>ALL_SCALE_SET_THEOREM</code>] (<code>KEEP_EXACT_VALUATION_GRAM_BRIDGE</code> — Disjoint Pven Valuation Shells, Masked FAPA Gram Receiver &amp; <code>L / p^k</code> Bisection Seam):</strong> <code>Complete-wave 1/p^(k-1), self-similar exact shell phi(P_p#), pure-N PrimeEX parity sandwich, and all 3 arbitrary-carrier masked FAPA Gram identities (G_kl = (p-1)*Delta_l, G_kk = (p-1)*C_pk + (p-2)*Delta_k, and masked PrimeEX telescoping) hold with 0 violations. On Legendre shell I_1M = (10^12, 10^12 + 2*10^6] (L=2M, sqrt(L)=1414), p=19 &lt;&lt; sqrt(L) attains tight 5540/105263 convergence to 1/19 while p=4003 &gt; sqrt(L) quantizes cleanly to 0 square hits.</code></li>
+<li><strong><code>R44-GUARD-W1-03</code> [<code>ALL_SCALE_SET_THEOREM</code>] (<code>KEEP_EXACT_SPECIES_AND_NEWTON_CLOCK</code> — Legendre Flicker Reference Specialization, Rank-Linear Conservation &amp; Newton Shadow Clock):</strong> <code>Legendre Flicker polynomial L_N(X,T;w) (T=0 PA, [T^1] composite, T=1 carrier, Square Cutoff primary), Rank-Linear conservation M_1 - |A_miss| = |Q| + 2*|T| (q_0=5, U=624 exact [207, 110, 9, 3, 95, 112] and pronic N=1024..1M), sharpened birth horizons b_{p,k,r} &amp; P-3, exact periodic exponent budget C_{p,k} via Phi_p(t) = Phi_{p^-}(t) - Phi_{p^-}(t//p), and Newton's Shadow Clock stride &amp; k-shell cancellation all verify with 0 violations.</code></li>
+<li><strong><code>R44-GUARD-W1-04</code> [<code>ADVANCE_PARTIALLY_ENUMERATED_BOUND</code>] (<code>KEEP_STRICT_ACTIVE_CHANNEL_ZONE3_COMPRESSION</code> — Strict Active-Channel <code>1-mod-24</code> Compression [Mode C]: <code>2.82x</code> Zone-3 Compression &amp; <code>8.3x</code> Op Reduction vs Run 43):</strong> <code>Under strict active-channel compression (Mode C: p1_band &gt;= 4 and 1 + n_act &lt; p1_band, 0 bands &gt;= p1_band, 0 bands &gt;= mod-24 integers, 0 singleton/empty p1 bands), hybrid K_1+K_2 compresses Zone 3 at N=1M pronic using 272 bands + 2829 arcs = 3101 ops &lt;&lt; 8760 covered 1-mod-24 primes (2.82x strict active-channel compression; 8.3x fewer ops than Run 43's 25,724 Zone-3 ops). On theta=3/4 anchors, strict active-channel Mode C breaks 0%-enum saturation on 0/4 scales. Challenger N=104,300 tile [10878594680,10878594712] passes with 0 per-tile soundness violations (unconditional raw_per_tile_over_true=1 &lt;= uncomp_p1=203).</code></li>
+<li><strong><code>R44-GUARD-W1-05</code> [<code>RELAXATION_LIMITATION</code>] (<code>NARROW_PRONIC_ACTIVE_CHANNEL_DIOPHANTINE_CURVATURE_SEAM</code> — Centered-Pronic Active-Channel Diophantine-Curvature Seam &amp; Legacy All-Tail Budget Inflation Guard):</strong> <code>Because norm-locking R* excludes 7/8 of tail primes in O(1), genuine 0%-enum compression must beat the active 1-mod-24 channel count (1 + n_act &lt; p1_band). On centered pronic N=1M, strict Mode C honestly saturates at 278/278 (floor=0, up1=911, 9883 bp) across the exact Diophantine-Curvature Seam below q ~ (16/3*mid*(ln q)^2)^(1/3) ~ 68,600. Secondary legacy all-tail-prime comparators (1 + n_act &lt; p_band) inflate the budget 8x and are NOT claimed as active-channel 0%-enum breakthroughs: Mode B uses 13881 ops &gt; 9663 covered p1 (bands_ops_ge_p1b=329, bands_ops_ge_mod24_ints=50); Mode A has singleton_or_empty_p1_bands=292.</code></li>
+</ol>
+<h3 id="62-worker-w2-r44-guard-w2-01--r44-guard-w2-04" data-line="180">6.2 Worker <code>W2</code> (<code>R44-GUARD-W2-01</code> – <code>R44-GUARD-W2-04</code>)</h3>
+<ol start="6" data-line="181">
+<li><strong><code>R44-GUARD-W2-01</code> [<code>ALL_SCALE_SET_THEOREM</code>] (<code>ENFORCED</code> — Species-Resolved 3-Channel <code>GRH14</code> Carrier, <code>#010/#011/#013</code> Conserved X-Axis &amp; <code>#049</code> <code>depthBand</code> Valuation-Gram):</strong> <code>Universal set-algebra &amp; exact arithmetic identities verified with 0 violations across B=12..720,720 and odd/even dims n in {15,24,31,63,64,65}: (i) #010/#011/#013 conserved X-axis (qrMul, qrSubBorrow, A*t+r == p*u+rem, tile spans &amp; LPF rail ages); (ii) #049 depthPulse/depthBand complete diagonal Valuation-Gram G_{k,l} == delta_{k,l}*(p-1)*p^{D-k} (p in {2,3,5,7}, Bareiss PD) + localized affine F11/F12 incomplete-frame leakage + F9 prime-power depth energy e*(p-1)^2 + 1; (iii) 3-channel GRH14 disjointness (P_A, SQ_even, Odd_pow_ge3), 0 moment-partition/recombination drift, and S10 odd/even reflection congruence (incl. 3x3 det = -35, det(P) = -14, det(M) = 10 negative control).</code></li>
+<li><strong><code>R44-GUARD-W2-02</code> [<code>ADVANCE_PARTIALLY_ENUMERATED_BOUND</code>] (<code>VERIFIED_FINITE_B_BREAKTHROUGH</code> — Purely One-Sided Weil Positivity Breaks Run 43 Two-Sided <code>L_eff ~ 6.40</code> Ceiling on All <code>504</code> Finite-<code>B</code> Frames &amp; <code>63</code> All-Dim Circles):</strong> <code>ONESIDED_BREAKS_TWO_SIDED_CEILING: Respecting R43-GUARD-W2-03/04 (zero retry of two-sided D-R&gt;0), purely one-sided W_n - T_tail_hi*I &gt; 0 passes 504/504 odd/even frames across B=12..720,720, n in {15,24,31,63,64,65}, 3 generators, and all 4 regimes (un-damped K=1, log B, B^(1/4), Fejer F_n). Exact one-sided L_eff_max(n=65) hits full-bandwidth 65/1 at BOTH B=360,360 (10.1564x Run 43's 6.3999) and B=720,720 (8.5702x Run 43's 7.5844). All-dim (forall N &gt;= 1) GRH50b.3 circles pass 63/63 across D_raw, BL_B14 o W, and B_64 o W (L_eff=7.6037 &gt; 6.40; min all-dim margin = 0.002021 at W_B64_Leff760/cubicBSpline @ B=360360), plus 21/21 exact Fejer-Rayleigh all-dim F_65 o W (L_eff=33.0, min = 0.0000000018). Strictly scoped to finite B &lt;= 720,720 (zero zero-oracle); never extrapolate finite-B passes to uniform B -&gt; inf.</code></li>
+<li><strong><code>R44-GUARD-W2-03</code> [<code>GENUINE_OBSTRUCTION_CONFIRMED</code>] (<code>HONEST_BOUNDARY</code> — Sharp-Cutoff Dirichlet <code>W_65</code> Gibbs Undershoot vs. Smooth Compact All-Dim Symbols &amp; Finite-<code>B</code> <code>lambda_min(W_65)</code> Scaling):</strong> <code>Two genuine one-sided spectral boundaries are separated cleanly: (1) Raw sharp-cutoff 65-lag Dirichlet circle symbol W_0 + 2*sum_{r=1}^{64} W_r cos(r*theta) exhibits genuine Gibbs undershoot &lt; 0 across all 7 anchors (-0.023 to -0.668 on cubicBSpline) EVEN WHILE the matrix W_65 - T_tail_hi*I_65 IS strictly PD -- showing sharp lag truncation fails the circle-symbol test whereas compact positive-definite kernels (F_65 L_eff=33.0, B_64 L_eff=7.6037, BL_B14) stay strictly positive on the entire circle. (2) Raw dim-65 lambda_min(W_65) decays strongly with B on C^2 cubicBSpline (1.38e-2 at B=12 down to 1.8e-9 at B=360,360 before rebounding to 3.15e-8 at B=720,720; milder 5.39e-2 -&gt; 1.005e-4 -&gt; 2.66e-4 on fejerTent), remaining 28x to 5.17e9x above T_tail_hi across B &lt;= 720,720 yet requiring an analytic all-B lower bound before claiming uniform B -&gt; inf.</code></li>
+<li><strong><code>R44-GUARD-W2-04</code> [<code>ARTIFACT_CLEARED_NEEDS_SYMBOLIC_BOUND</code>] (<code>OPEN_SYMBOLIC_BOUND</code> — Non-Convolutional BL / Mobius-Li / <code>sech1</code> Shifted-Collar Quadratic Forms &amp; Uniform <code>B -&gt; inf</code> Symbolic Closure Gap):</strong> <code>PaperLib sec 1D derivation footnote only (0 external Lean imports): Lane B1 4-part contour-residue Mellin harness closes with 0 drift across sigma=2, collars alpha in {1/8, 1/16, 1/32}, s=1/s=0 poles, T_height in {4,6,8}, BL f_{1,n,X}, and Mobius u(s)=1-1/s. Non-convolutional shifted-collar forms M_BL_Hankel, Associated-Laguerre M_BL_Lag = C_Lag^T M_BL C_Lag, and #085 Mobius-Li Toeplitz M_LiMob (S10 decoupled) certify strict one-sided Bareiss PD after analytic prime-tail deduction across all 7 anchors B=12..720,720 (d=1..2 at alpha=1/8, d=3..4 at 1/16, d=4..5 at 1/32), and sech1 (sech(2y)) verifies exact rational prime sum 4*pm^2/(pm^4+1) + strictly positive margin after certified prime tail for B &gt;= 27,720 (~8.88e-5 at 27,720 -&gt; ~9.52e-5 at 720,720). Zero coding artifacts remain, yet uniform all-B, all-dim symbolic Weil positivity (B -&gt; inf, n -&gt; inf) remains an open symbolic bound.</code></li>
+</ol>
+<h3 id="63-worker-w3-r44-guard-w3-01--r44-guard-w3-05" data-line="186">6.3 Worker <code>W3</code> (<code>R44-GUARD-W3-01</code> – <code>R44-GUARD-W3-05</code>)</h3>
+<ol start="10" data-line="187">
+<li><strong><code>R44-GUARD-W3-01</code> [<code>ALL_SCALE_SET_THEOREM</code>] (<code>ACTIVE</code> — <code>#166</code> Proper Hit-Mass Tightening, <code>Z_proper</code>/<code>P_proper</code> Recurrence, Newton Shadow Clock &amp; Mirrored FAPA Gram Receiver Hold with <code>0</code> Violations):</strong> <code>Across all 5 Goldbach targets E in {720, 30030, 518400, 9699690 (19#), 250000000 (sq=15811&gt;15001)}, #166 properWindowPrimeWaveHitMass &lt;= windowPrimeWaveHitMass, properUpperGoldbachHitCount, prime-preserving Z_proper(X) = P_W(X^q) - X^q &amp; P_proper(X) = P_{qW}(X) + X^q, VariableAnchor transport, SignedGridCoord target_reflection_grid_borrow (E-n = A*(T-t-b) + (R+A*b-r)), StrictPnPlusOneContinuanceCertificate, Newton's Shadow Clock (W_p|h stride &amp; p^{k+1}*B|h k-shell), and Valuation-Conditioned FAPA Gram Receiver (G_{k,l}=(p-1)*Delta_{p,l}, G_{k,k}=(p-1)*C_{p,k}+(p-2)*Delta_{p,k}, (p+1)*E_{2m}^&lt; identity) pass with 0 violations while non-periodic mirrored S_E strictly diverges from unrestricted interval Phi_p.</code></li>
+<li><strong><code>R44-GUARD-W3-02</code> [<code>ALL_SCALE_SET_THEOREM</code>] (<code>ACTIVE</code> — Mandatory Negative Controls: <code>omcProperPairedAt</code> vs <code>#165</code> <code>ProperFlicker</code> <code>M_1</code> Divergence &amp; Signed-Minorant Product Exclusion):</strong> <code>omcProperPairedAt (p &lt; x) and #165 ProperFlicker (p^2 &lt;= x) agree identically on composite unions and first-owner LPF across E in {720, 30030, 518400} (0 symmetric difference) while diverging strictly on semiprime M_1 incidence (minimal witness M=16, R=1, 15=3*5, p=5 + full M_1_diff &gt; 0 on all 3 targets). Multiplying two signed arm lower minorants creates false positives (-)*(-)=(+) &gt; 0 on CC pairs on E=720; all advance bounds strictly forbid negative-minorant multiplication and use nonnegative gb(2,rAl)*gb(2,rAu) &gt;= 0.</code></li>
+<li><strong><code>R44-GUARD-W3-03</code> [<code>ADVANCE_ZERO_ENUM_BOUND</code>] (<code>ACTIVE</code> — Hard <code>head !| E</code> <code>0%</code>-Z1 CRT Split-Bonferroni <code>(3, 2x2)</code> Breaks Zero-Floor on <code>E = 518,400</code> (<code>+1666</code>) vs Degree-3 Saturation Wall on <code>E = 250M</code> (<code>0</code>)):</strong> <code>On hard head!|E E=518,400 [30030,150150) (W=2925, R_live=15840), degree-1 R_pd saturates to 0 (S1=23013&gt;15840), but strictly 0%-Zone-1-enumeration pure source-side CRT Split-Bonferroni (3, 2x2) (Q_A&lt;=59, 11 primes, ZERO R_live/Z1_union bitmap, ZERO target-primality oracle, strictly nonnegative gb(2,rAl)*gb(2,rAu)&gt;=0) certifies floor=+1666 (56.96% of W). On E=250M [510510,600600) (W=601, R_live=5238, S1/R_live=9889/5238), degree-3 hits a genuine RELAXATION_LIMITATION wall (best raw_0pct_z1_lb=-389 at Q_A&lt;=97, clamped floor=0), while progressive Zone-1 L3 breaks 0 at q_z1=137 (26/1835 = 1.42% of active tail primes, floor=+8 -&gt; +601/601).</code></li>
+<li><strong><code>R44-GUARD-W3-04</code> [<code>GENUINE_OBSTRUCTION_CONFIRMED</code>] (<code>ACTIVE</code> — Saito Priority 7 Symbolic Segment Turnover Budget <code>B_X + O_X &lt; S_n</code> Fails Symbolically Past <code>E = 720</code>):</strong> <code>Raw activated physical obstruction sums B_X + O_X stay below S_n ONLY at tiny E=720 (64 &lt; 88); across all E in {30030, 518400, 19#, 250M}, raw B_X + O_X strictly exceeds S_n (515&gt;480, 23013&gt;15840, 10416&gt;5760, 9889&gt;5238). Furthermore, exact set-union conservation (|B_X|+|O_X|) - S_n == |B_X cap O_X| - W_seg shows even exact union sums reach 97.38% of S_n at E=250M (5101/5238) and break asymptotically once 2/p_{n+1} &gt; W_seg/S_n.</code></li>
+<li><strong><code>R44-GUARD-W3-05</code> [<code>ARTIFACT_CLEARED_NEEDS_SYMBOLIC_BOUND</code>] (<code>ACTIVE</code> — Track <code>44-VAL</code> <code>1/(p+1)</code> Parity Explains <code>D = 991,027</code> <code>PrimeEX</code> <code>k = 2</code> Dip &amp; <code>D = 2,055,307</code> <code>k = 0</code> Dip; All <code>12/12</code> Conductors Clear Even-<code>k</code> <code>GRH48a.3</code>):</strong> <code>Wiring #166 primeEX_even_valuation_parity_sandwich (1/(p+1) even vs p/(p+1) odd) proves the universal per-prime 1 - 1/p^2 -&gt; 6/pi^2 PrimeEX Lead compression across inert, split, and ramified primes: at k=2 on D=991,027, iterErfc_2 concentrates on untouched n=1 so inert-square stripping saves less than the 39.21% Lead drop (PX k=2=-13.2273 vs ORD=58.8333, PX recovers at k=4=656.6542 -&gt; min_even_k=4; similarly fresh prime D=2,055,307 dips at PX k=0=-1.9608 vs ORD k=0=1.0741). Even-k GRH48a.3 clears ALL 12/12 extreme conductors (8 Run 43 + 4 fresh &gt;1.334M, 2 composite + 2 prime, all ordinary_min_even_k=0, 4^9=262144 &gt; max RHS_ord=64709.3748), while unconditional uniform all-(-D) closure remains open against the effective O(log D) vs Omega(D^(1/4)) Siegel-zero barrier.</code></li>
+</ol>
+<h3 id="64-worker-w_set-r44-guard-wset-01--r44-guard-wset-04" data-line="193">6.4 Worker <code>W_SET</code> (<code>R44-GUARD-WSET-01</code> – <code>R44-GUARD-WSET-04</code>)</h3>
+<ol start="15" data-line="194">
+<li><strong><code>R44-GUARD-WSET-01</code> [<code>ALL_SCALE_SET_THEOREM</code>] (<code>CLEARED_0_ARTIFACTS_0_ADVISORIES</code> — Forensic Coding-Artifact Scan Cleared Across <code>W1</code>–<code>W3</code> [<code>0</code> Artifacts; <code>0</code> Remaining Advisories]):</strong> <code>Programmatic AST + live receipt audit across W1, W2, W3 yields coding_artifacts_remaining_in_w1_w3 = 0 (W1=0, W2=0, W3=0) and non_blocking_advisories = 0: dynamic pure-addition prime banks throughout, 0 hardcoded consecutive prime banks, 0 fixed owner caps (&lt; isqrt(U)), 0 prime-only conductor filters (12/12 fundamental discriminants: 6 composite + 6 prime, fresh 4 = 2 composite + 2 prime), 0 float/non-ASCII/banned-AST/timing/ISO leaks, 0 retired Lane A/D or textbook sieve leaks, 0 target-primality oracle leaks in W1 or W3, 0 R_live/Z1_union bitmap peeking or negative-minorant multiplication in W3's E=518,400 Split-Bonferroni (+1,666), and full Stage-3 remediation verified for W1-ADV-01/02 (strict active-channel Mode C headline: bands_ops_ge_p1b=0, bands_ops_ge_mod24_ints=0, singleton_or_empty_p1_bands=0, 3101&lt;8760, floor=0, unconditional raw_per_tile_over_true), W2-ADV-01..03 (pure ASCII &amp; clean CROSSCHECK_R44_S29), and W3-ADV-01..03 (live proper_flicker_165 in ERH, poly_union removed, S3_A paired-arm coincidence branch added).</code></li>
+<li><strong><code>R44-GUARD-WSET-02</code> [<code>ALL_SCALE_SET_THEOREM</code>] (<code>VERIFIED</code> — Upgraded AST Data-Flow Liveness Anti-Theater + Conserved X-Axis Gate PASSED [<code>14/14</code> Producers, <code>5/5</code> Self-Tests]):</strong> <code>All 5/5 negative synthetic anti-theater self-tests (+ positive 4-pillar control) passed, and all 14 live producers (W1: 5/5, W2: 4/4, W3: 5/5) transitively reach AND genuinely consume non-stub #010/#013 Grid/WaveShear (qrMul/qrSubBorrow/reflection), #049 depthPulse/depthBand + #165/#166 Flicker, Exact Species, and sparse W_A Hadamard odot, with 0 bare discards, 0 dead/assert-only assigned carrier vars, 0 transitive pure-advance nested/helper factorize_exact calls, 0 orphaned core carriers (0 exemptions), and 100% Conserved X-Axis Invariant compliance (175 vs 245, omcProperPairedAt vs p^2&lt;=x, bilateral signed-minorant negative control, non-substitution of unrestricted Phi_p).</code></li>
+<li><strong><code>R44-GUARD-WSET-03</code> [<code>ALL_SCALE_SET_THEOREM</code>] (<code>VERIFIED</code> — Standalone Zero-Import Dynamic Pure-<code>set</code> &amp; Hadamard Reconstruction Achieves <code>0</code> Discrepancies):</strong> <code>Fresh standalone DynamicPrimeBankSet (78,498 primes &lt;= 1,000,000, ZERO W1-W3 imports) verified 0 discrepancies across 44-GRID (qrMul/qrSubBorrow/reflection, 175=(7,7) vs 245=(10,5), mod-6 flip &amp; 4*P_n# lock), 44-VAL (1/p^{k-1}, phi(P_p#), PrimeEX sandwich, masked Gram imbalances, N=1M bisection p=19 -&gt; 5540/105263 &amp; p=4003 -&gt; 0), 44-SPECIES/NEWTON (q_0=5 U=624 [207,110,9,3,95,112], N=1M pronic R=278/PA=156, Challenger N=104,300 3889*2797273 &amp; strict active-channel Mode C 3101&lt;8760), 44-PN1 (5-target hitmass, Z_proper, mirrored Gram E=720/30030, omc vs #165 M1 diff 36/1472, E=518,400 Split-Bonf +1,666&lt;=2,925), 44-R1 (#049 complete Gram, S10 3x3 det=-35, 1..2520 species, point-evaluated one-sided fejerTent Bareiss PD on B=12,60,720), and 44-R2-ERH (all 12/12 conductors factorizations/fundamental/Kronecker/exact h(-D) + D=991,027 PrimeEX k=2 dip &amp; k=4 recovery).</code></li>
+<li><strong><code>R44-GUARD-WSET-04</code> [<code>ARTIFACT_CLEARED_NEEDS_SYMBOLIC_BOUND</code>] (<code>ENFORCED</code> — Cosmic Intensional Lift [<code>10^6..10^{24}</code>] Certified [<code>0</code> Viol] &amp; 6-Bucket Epistemic Discipline Enforced):</strong> <code>Pure integer-multiplication intensional lift verified 0 violations across all 7 cosmic scales N in {10^6, 10^9, 10^12, 63^8, 64^8, 10^18, 10^24} (GridCoord qrMul &amp; reflection borrow, V_{p,k,r} birth horizons, 1/p^{k-1} &amp; PrimeEX (p+1)*E_{2m} sandwich, masked Gram imbalances, Newton stride/k-shell cancellation, Rank-Linear &amp; 4*P_n# chiral promotion). Strictly separates ALL_SCALE_SET_THEOREM (4 families), ADVANCE_ZERO_ENUM_BOUND (strictly W3 E=518,400 0%-Z1 Split-Bonf +1,666), ADVANCE_PARTIALLY_ENUMERATED_BOUND (W2 finite-B one-sided Weil &amp; W3 E=250M L3), RELAXATION_LIMITATION (W1 Mode C centered-pronic p1_band seam 278/278 floor=0 &amp; W3 E=250M deg-3 wall), ARTIFACT_CLEARED_NEEDS_SYMBOLIC_BOUND (4 global uniform closure targets), and GENUINE_OBSTRUCTION_CONFIRMED (Dirichlet Gibbs undershoot &amp; Priority 7 B_X+O_X&lt;S_n).</code></li>
+</ol>
+<hr data-line="199" />
+<h2 id="7-clean-v3160-pillar-33-lean-436-promotion-candidates-vs-open-run-45-boundaries" data-line="201">7. Clean <code>v3.16.0</code> (Pillar 33) Lean 4.36 Promotion Candidates vs. Open Run 45 Boundaries</h2>
+<h3 id="71-v3160-pillar-33-pure-discrete--pure-ℚ-lean-436-promotion-candidates-all_scale_set_theorem-only-0-lean-edits-made-here" data-line="203">7.1 <code>v3.16.0</code> (Pillar 33) Pure-Discrete / Pure-<code>ℚ</code> Lean 4.36 Promotion Candidates (<code>ALL_SCALE_SET_THEOREM</code> Only; <code>0</code> <code>.lean</code> Edits Made Here)</h3>
+<ol data-line="204">
+<li><strong><code>R44-LEAN-01</code> (Arbitrary-Carrier Valuation-Conditioned FAPA Gram Receiver &amp; <code>PrimeEX</code> Masked Telescoping):</strong> Formalize $G_{k,l}(S) = (p-1)\Delta_{p,l}(S)$ ($k &lt; l$), $G_{k,k}(S) = (p-1)C_{p,k}(S) + (p-2)\Delta_{p,k}(S)$, and $(p+1)E_{2m}^&lt;(S) = C_{p,1}(S) - C_{p,2m-1}(S) + \sum_{i=0}^{m-2}(\Delta_{p,2i+1}(S) - \Delta_{p,2i+2}(S))$ for arbitrary <code>Finset ℕ</code> carriers $S$ (<code>0</code> periodicity hypothesis needed!).</li>
+<li><strong><code>R44-LEAN-02</code> (Nonnegative Bilateral Split-Bonferroni <code>(3, 2×2)</code> Soundness &amp; Paired-Arm <code>p | E</code> Identity):</strong> Formalize pure-<code>ℤ</code> nonnegative <code>gb(2, a) * gb(2, b) &gt;= 0</code> bilateral lower minorant soundness (contrasting cleanly against <code>S28-FAPA-GUARD-02</code> negative-minorant multiplication) + exact paired-arm coincidence identity for <code>S2_A</code> and <code>S3_A</code>.</li>
+<li><strong><code>R44-LEAN-03</code> (Pure-<code>ℚ</code> One-Sided Fejér–Rayleigh All-Dim Toeplitz Positivity &amp; <code>PrimeEX</code> <code>1 - 1/p^2</code> Lead-Compression Identity):</strong> Formalize exact algebraic Fejér–Rayleigh all-dim lower bound from finite <code>W_n &gt; 0</code> (<code>F_n ⊙ W</code>), <code>||C_Lag||_1^2</code> congruence tail scaling, and <code>PrimeEX</code> per-prime <code>1/(p+1)</code> vs <code>1 - 1/p^2</code> Lead-compression identity + certified <code>12/12</code> even-<code>k</code> <code>GRH48a.3</code> receipts.</li>
+</ol>
+<h3 id="72-strictly-separated-open-analytic-boundaries-queued-for-run-45" data-line="208">7.2 Strictly Separated Open Analytic Boundaries Queued for Run 45</h3>
+<ol data-line="209">
+<li><strong><code>BOUNDARY-R44-W1</code> (Active-Channel <code>1 mod 24</code> Diophantine-Curvature Seam Below <code>q ~ 68,600</code>):</strong> Close the Zones 1–2 compression gap under strict <code>1 + n_act &lt; p1_band</code> without all-tail budget inflation.</li>
+<li><strong><code>BOUNDARY-R44-W2</code> (All-<code>B</code>, All-Dim One-Sided Symbolic Lower Bound):</strong> Upgrade finite-<code>B ≤ 720,720</code> one-sided <code>W_n - T_tail_hi * I &gt; 0</code> (<code>65/1</code> bandwidth, <code>63/63</code> circles) to a uniform all-<code>B</code> symbolic lower bound on $\lambda_{\min}(W_n(B))$ / compact smooth circle symbols.</li>
+<li><strong><code>BOUNDARY-R44-W3-GB</code> (Higher-Degree / All-<code>E</code> <code>0%</code>-Z1 Bilateral Split-Bonferroni Beyond <code>E = 250M</code>):</strong> Lift <code>E = 518,400</code>'s <code>+1,666</code> <code>0%</code>-Z1 Split-Bonferroni <code>(3, 2×2)</code> breakthrough past degree-3's <code>E = 250M</code> wall (<code>S_1 / R_live = 9889 / 5238</code>).</li>
+<li><strong><code>BOUNDARY-R44-W3-ERH</code> (Uniform All-<code>-D</code> Even-<code>k</code> <code>GRH48a.3</code>):</strong> Bridge the effective $O(\log D)$ vs. $\Omega(D^{1/4})$ Siegel-zero barrier across all negative fundamental discriminants <code>-D</code>.</li>
+</ol>
+<nav><a href="../index.html">All reports</a><a href="../archive/Run44_GridFAPA_ValGram_NewtonPn1_OneSidedWeil_Lab/RESEARCH_LOG_44.md">Markdown</a><a href="../../ExactFlickerTheorem/research/Run44_GridFAPA_ValGram_NewtonPn1_OneSidedWeil_Lab/RESEARCH_LOG_44.md">Original in research</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

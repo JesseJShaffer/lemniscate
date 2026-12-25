@@ -1,0 +1,556 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kurama v413 declarations · Kurama</title><link rel="stylesheet" href="../reader/style.css">
+</head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <a href="../../kurama-reports.html" style="font-size:13px;opacity:.85">← Portal</a> <a href="../../phoenix.html" style="font-size:13px;opacity:.85">Phoenix</a>
+<a href="../README.md">Shelf notes ↗</a></div></header><main><article><small>archive/Astra_Kurama9thTail_SingleShellTimedStoppingAndSquaredClockSieve_v413/SIGNATURES.md</small><nav><a href="../index.html">All reports</a><a href="../archive/Astra_Kurama9thTail_SingleShellTimedStoppingAndSquaredClockSieve_v413/SIGNATURES.md">Markdown</a><a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_SingleShellTimedStoppingAndSquaredClockSieve_v413/SIGNATURES.md">Original in research</a></nav><h1 id="kurama-v413-declarations" data-line="1">Kurama v413 declarations</h1>
+<p data-line="3">Lean 4.36.0-rc1 signatures in source order within each module.</p>
+<pre><code data-line="5" class="language-lean">Kurama413.anchorHits : (R : Kurama407.pairRead) → [DecidableRel R] → ℕ → ℕ → ℕ → ℤ
+Kurama413.anchoredDelta : (R : Kurama407.pairRead) → [DecidableRel R] → ℕ → ℕ → ℕ → ℕ → ℕ → ℤ
+Kurama413.anchor_unit : ∀ (R : Kurama407.pairRead) [inst : DecidableRel R] {z L H T : ℕ},
+  Kurama413.anchoredDelta R z L H T 1 = 0
+Kurama413.anchorError : (R : Kurama407.pairRead) → [DecidableRel R] → Finset ℕ → (ℕ → ℤ) → ℕ → ℕ → ℕ → ℕ → ℤ
+Kurama413.anchored_transpose : ∀ (R : Kurama407.pairRead) [inst : DecidableRel R] {D : Finset ℕ} {w : ℕ → ℤ}
+  {z L H T : ℕ},
+  ↑T * Kurama413.squaredWedge D w R z L H - Kurama413.anchorHits R z L H * Kurama413.weightGram D T w w =
+    ∑ d ∈ D, ∑ e ∈ D, w d * w e * Kurama413.anchoredDelta R z L H T (d.lcm e)
+Kurama413.anchored_upper : ∀ (R : Kurama407.pairRead) [inst : DecidableRel R] {D : Finset ℕ} {w : ℕ → ℤ} {z L H T : ℕ},
+  ↑T * Kurama413.squaredWedge D w R z L H ≤
+    Kurama413.anchorHits R z L H * Kurama413.weightGram D T w w + Kurama413.anchorError R D w z L H T
+Kurama413.anchorBill : (R : Kurama407.pairRead) → [DecidableRel R] → Finset ℕ → (ℕ → ℤ) → ℕ → ℕ → ℕ → ℤ
+Kurama413.anchor_majorizes : ∀ (R : Kurama407.pairRead) [inst : DecidableRel R] {D : Finset ℕ} {w : ℕ → ℤ} {z N T : ℕ},
+  ↑T * Kurama413.squaredBill D w R N z ≤ Kurama413.anchorBill R D w N z T
+@Kurama413.anchored_stopping : ∀ {R : Kurama407.pairRead} [inst : DecidableRel R] {D : Finset ℕ} {w : ℕ → ℤ} {z N T : ℕ}
+  {G : ℕ → Prop} [inst_1 : DecidablePred G] {arm : ℕ → Prop} {c : ℕ},
+  Kurama407.protects G R →
+    Kurama411.zeroRead R arm c →
+      Kurama412.armPeriodic R →
+        Kurama413.shortSupport D z.sqrt →
+          0 &lt; w 1 →
+            (∀ (d u : ℕ), Kurama412.keep0 R z d u → Kurama412.keep0 R z u d) →
+              5 ≤ z.sqrt →
+                N.sqrt ≤ z →
+                  z ≤ N →
+                    Kurama407.headValid N z →
+                      0 &lt; T →
+                        2 * Kurama413.anchorBill R D w N z T &lt; ↑T * (w 1 ^ 2 * ↑(Kurama407.refinedSupply G N z)) →
+                          ExactFlickerTheorem.Research.FirstWave.ShellPrime N
+Kurama413.bankMass : Finset ℕ → ℕ → ℕ
+@Kurama413.bank_dyadic : ∀ {A : Finset ℕ} {R h D : ℕ},
+  30 * 2 ^ h ≤ D →
+    (∀ n ∈ Finset.Icc 1 D, n.Coprime 30 → Squarefree n → n ∈ A) →
+      (∀ n ∈ A, 0 &lt; n) →
+        (∀ d ∈ A, d.totient ∣ R) →
+          ∀ {C : Finset ℕ},
+            C ⊆ Finset.range 30 → (∀ a ∈ C, a.Coprime 30) → h * R * C.card ≤ 120 * Kurama413.bankMass A R
+@Kurama413.bank_eight : ∀ {A : Finset ℕ} {R h D : ℕ},
+  30 * 2 ^ h ≤ D →
+    (∀ n ∈ Finset.Icc 1 D, n.Coprime 30 → Squarefree n → n ∈ A) →
+      (∀ n ∈ A, 0 &lt; n) → (∀ d ∈ A, d.totient ∣ R) → h * R ≤ 15 * Kurama413.bankMass A R
+Kurama413.activePrefixBill : (R : Kurama407.pairRead) → [DecidableRel R] → ℕ → ℕ → ℕ
+@Kurama413.full_pair_clear : ∀ {z : ℕ} {q : ℕ × ℕ},
+  q ∈ Kurama411.wedgePairs z → ExactFlickerTheorem.Research.CubicRSCTrapezoidGrammar.isZRough z.sqrt (q.1 * q.2)
+@Kurama413.full_list_read : ∀ {R : Kurama407.pairRead} [inst : DecidableRel R] {M z v x : ℕ},
+  Kurama412.armPeriodic R →
+    (∀ (d u : ℕ), R (d % 120) u → R d u) →
+      Kurama412.clockFits M z.sqrt z →
+        ExactFlickerTheorem.Research.CubicRSCTrapezoidGrammar.isZRough z.sqrt v →
+          (x % M ∈ Kurama412.clockList R v M z.sqrt ↔ Kurama412.keep0 R z x v)
+@Kurama413.full_cost_window : ∀ {R : Kurama407.pairRead} [inst : DecidableRel R] {N M z v : ℕ},
+  Kurama412.armPeriodic R →
+    (∀ (d u : ℕ), R (d % 120) u → R d u) →
+      Kurama412.clockFits M z.sqrt z →
+        ExactFlickerTheorem.Research.CubicRSCTrapezoidGrammar.isZRough z.sqrt v →
+          Kurama412.timedCost R M z.sqrt z (N * N) (Kurama412.shellTop N) v = (Kurama413.fullWindow R N z v).card
+@Kurama413.full_timed_eq : ∀ {R : Kurama407.pairRead} [inst : DecidableRel R] {N M z : ℕ},
+  Kurama412.armPeriodic R →
+    (∀ (d u : ℕ), R (d % 120) u → R d u) →
+      Kurama412.clockFits M z.sqrt z →
+        5 ≤ z.sqrt →
+          (∀ (d u : ℕ), Kurama412.keep0 R z d u → Kurama412.keep0 R z u d) →
+            Kurama412.timedBill R M z.sqrt z N = Kurama413.activePrefixBill R N z
+@Kurama413.full_timed24 : ∀ {N M z : ℕ},
+  Kurama412.clockFits M z.sqrt z →
+    5 ≤ z.sqrt →
+      Kurama412.timedBill Kurama407.accepts24 M z.sqrt z N = Kurama413.activePrefixBill Kurama407.accepts24 N z
+@Kurama413.full_timed120 : ∀ {N M z : ℕ},
+  Kurama412.clockFits M z.sqrt z →
+    5 ≤ z.sqrt →
+      Kurama412.timedBill Kurama407.cyclic120 M z.sqrt z N = Kurama413.activePrefixBill Kurama407.cyclic120 N z
+Kurama413.fullWindow : (R : Kurama407.pairRead) → [DecidableRel R] → ℕ → ℕ → ℕ → Finset ℕ
+@Kurama413.full_member : ∀ {R : Kurama407.pairRead} [inst : DecidableRel R] {z N v x : ℕ},
+  0 &lt; v →
+    x ∈ Kurama413.fullWindow R N z v →
+      z &lt; x ∧ x * v ∈ ExactFlickerTheorem.Research.CubicRSCTrapezoidGrammar.shellSet N ∧ Kurama412.keep0 R z x v
+@Kurama413.full_short : ∀ {R : Kurama407.pairRead} [inst : DecidableRel R] {z N v : ℕ},
+  5 ≤ z.sqrt →
+    0 &lt; v →
+      (∀ (d u : ℕ), Kurama412.keep0 R z d u → Kurama412.keep0 R z u d) →
+        (Kurama413.fullWindow R N z v).card ≤ (Kurama410.rowWindow (N * N) (N * N + 2 * N) v (Kurama412.keep0 R z)).card
+@Kurama413.full_long : ∀ {R : Kurama407.pairRead} [inst : DecidableRel R] {z N v x : ℕ},
+  5 ≤ z.sqrt →
+    N &lt; v →
+      x ∈ Kurama413.fullWindow R N z v →
+        Kurama409.firstOdd N v = x ∧
+          z &lt; x ∧
+            x ≤ N ∧ x * v ∈ ExactFlickerTheorem.Research.CubicRSCTrapezoidGrammar.shellSet N ∧ Kurama412.keep0 R z x v
+@Kurama413.full_reverse : ∀ {R : Kurama407.pairRead} [inst : DecidableRel R] {z N : ℕ},
+  5 ≤ z.sqrt →
+    (∀ (d u : ℕ), Kurama412.keep0 R z d u → Kurama412.keep0 R z u d) →
+      ∑ q ∈ Kurama411.wedgePairs z, (Kurama413.fullWindow R N z (q.1 * q.2)).card ≤
+        (Kurama411.lowerWedgeMask N z (Kurama412.keep0 R z)).card + Kurama411.upperWedgeBill N z (Kurama412.keep0 R z)
+@Kurama413.primorial_clock_fits : ∀ {w z : ℕ},
+  5 ≤ w →
+    w ≤ z.sqrt →
+      Kurama412.clockFits
+        (4 * ExactFlickerTheorem.PrimePulseGenerator.FactorialPrimorialGeneratorSource.primorialUpTo w) w z
+@Kurama413.active_stopping24 : ∀ {N z : ℕ},
+  5 ≤ z.sqrt →
+    N.sqrt ≤ z →
+      z ≤ N →
+        Kurama407.headValid N z →
+          2 * Kurama413.activePrefixBill Kurama407.accepts24 N z &lt; Kurama407.refinedSupply (fun x =&gt; True) N z →
+            ExactFlickerTheorem.Research.FirstWave.ShellPrime N
+@Kurama413.active_stopping120 : ∀ {N z : ℕ},
+  5 ≤ z.sqrt →
+    N.sqrt ≤ z →
+      z ≤ N →
+        Kurama407.headValid N z →
+          2 * Kurama413.activePrefixBill Kurama407.cyclic120 N z &lt; Kurama407.refinedSupply Kurama411.physicalRead N z →
+            ExactFlickerTheorem.Research.FirstWave.ShellPrime N
+@Kurama413.growing_support : ∀ {D z : ℕ},
+  1 ≤ D →
+    D ≤ z.sqrt →
+      Kurama413.shortSupport (Kurama413.shortBank D) z.sqrt ∧
+        Kurama413.periodBase (Kurama413.shortBank D) (∏ d ∈ Kurama413.shortBank D, d)
+Kurama413.clockDen : ℕ → ℕ
+Kurama413.clockWeight : ℕ → ℕ → ℤ
+@Kurama413.growing_clock : ∀ {h D z : ℕ},
+  30 * 2 ^ h ≤ D →
+    D ≤ z.sqrt →
+      have T := Kurama413.clockDen D;
+      have w := Kurama413.clockWeight D;
+      Kurama413.shortSupport (Kurama413.shortBank D) z.sqrt ∧
+        Kurama413.periodBase (Kurama413.shortBank D) T ∧
+          0 &lt; w 1 ∧
+            (∀ d ∈ Kurama413.shortBank D, ∀ e ∈ Kurama413.shortBank D, 120 * d.lcm e ≤ 120 * z) ∧
+              (∀ (u : ℕ → ℤ),
+                  u 1 ^ 2 * Kurama413.weightGram (Kurama413.shortBank D) T w w ≤
+                    w 1 ^ 2 * Kurama413.weightGram (Kurama413.shortBank D) T u u) ∧
+                ↑h * Kurama413.weightGram (Kurama413.shortBank D) T w w ≤ 15 * ↑T * w 1 ^ 2
+Kurama413.growthBill : (R : Kurama407.pairRead) → [DecidableRel R] → Finset ℕ → (ℕ → ℤ) → ℕ → ℕ → ℕ → ℕ → ℤ
+Kurama413.growth_majorizes : ∀ (R : Kurama407.pairRead) [inst : DecidableRel R] {N z T h : ℕ} {A : Finset ℕ}
+  {w : ℕ → ℤ},
+  ↑h * Kurama413.weightGram A T w w ≤ 15 * ↑T * w 1 ^ 2 →
+    ↑h * Kurama413.anchorBill R A w N z T ≤ Kurama413.growthBill R A w N z T h
+@Kurama413.growth_stopping : ∀ {R : Kurama407.pairRead} [inst : DecidableRel R] {N z h D : ℕ} {G : ℕ → Prop}
+  [inst_1 : DecidablePred G] {arm : ℕ → Prop} {c : ℕ},
+  Kurama407.protects G R →
+    Kurama411.zeroRead R arm c →
+      Kurama412.armPeriodic R →
+        (∀ (d u : ℕ), Kurama412.keep0 R z d u → Kurama412.keep0 R z u d) →
+          5 ≤ z.sqrt →
+            N.sqrt ≤ z →
+              z ≤ N →
+                Kurama407.headValid N z →
+                  0 &lt; h →
+                    30 * 2 ^ h ≤ D →
+                      D ≤ z.sqrt →
+                        2 *
+                              Kurama413.growthBill R (Kurama413.shortBank D) (Kurama413.clockWeight D) N z
+                                (Kurama413.clockDen D) h &lt;
+                            ↑h *
+                              (↑(Kurama413.clockDen D) *
+                                (Kurama413.clockWeight D 1 ^ 2 * ↑(Kurama407.refinedSupply G N z))) →
+                          ExactFlickerTheorem.Research.FirstWave.ShellPrime N
+Kurama413.shortBank : ℕ → Finset ℕ
+Kurama413.short_closed : ∀ (D : ℕ), Kurama413.closedBank (Kurama413.shortBank D)
+@Kurama413.short_one : ∀ {D : ℕ}, 1 ≤ D → 1 ∈ Kurama413.shortBank D
+@Kurama413.short_normal_mass : ∀ {R D h : ℕ},
+  30 * 2 ^ h ≤ D →
+    (∀ d ∈ Kurama413.shortBank D, d.totient ∣ R) → h * R ≤ 15 * Kurama413.bankMass (Kurama413.shortBank D) R
+@Kurama413.main_decay : ∀ {R T D h : ℕ} {w : ℕ → ℤ},
+  30 * 2 ^ h ≤ D →
+    Kurama413.normalClock (Kurama413.shortBank D) R w →
+      (∀ d ∈ Kurama413.shortBank D, d.totient ∣ R) →
+        (∀ d ∈ Kurama413.shortBank D, ∀ e ∈ Kurama413.shortBank D, d.lcm e ∣ T) →
+          ↑h * Kurama413.weightGram (Kurama413.shortBank D) T w w ≤ 15 * ↑T * w 1 ^ 2
+@Kurama413.gram_mu_row : ∀ {m d : ℕ} (h : ℕ),
+  d ∈ m.divisors →
+    ArithmeticFunction.moebius d * ↑(h.gcd d) =
+      ∑ r ∈ m.divisors, (if r ∣ d then ArithmeticFunction.moebius d else 0) * if r ∣ h then ↑r.totient else 0
+@Kurama413.gram_mu : ∀ {m h : ℕ},
+  Squarefree m →
+    ∑ d ∈ m.divisors, ArithmeticFunction.moebius d * ↑(h.gcd d) =
+      if m ∣ h then ArithmeticFunction.moebius m * ↑m.totient else 0
+@Kurama413.strip_mu : ∀ {m r : ℕ},
+  Squarefree m →
+    r ∣ m →
+      (∑ d ∈ m.divisors, if r ∣ d then ArithmeticFunction.moebius d else 0) =
+        if r = m then ArithmeticFunction.moebius m else 0
+@Kurama413.normal_row : ∀ {A : Finset ℕ} {R T h : ℕ} {w : ℕ → ℤ},
+  Kurama413.closedBank A →
+    Kurama413.normalClock A R w →
+      (∀ d ∈ A, d.totient ∣ R) →
+        h ∈ A → (∀ d ∈ A, h.lcm d ∣ T) → ↑h * Kurama413.weightRow A T w h = if h = 1 then ↑R * ↑T else 0
+@Kurama413.normal_stationary : ∀ {A : Finset ℕ} {R T : ℕ} {w : ℕ → ℤ},
+  Kurama413.closedBank A →
+    Kurama413.normalClock A R w →
+      (∀ d ∈ A, d.totient ∣ R) → (∀ d ∈ A, ∀ e ∈ A, d.lcm e ∣ T) → Kurama413.stationary A T w
+@Kurama413.normal_gram : ∀ {A : Finset ℕ} {R T : ℕ} {w : ℕ → ℤ},
+  Kurama413.closedBank A →
+    Kurama413.normalClock A R w →
+      (∀ d ∈ A, d.totient ∣ R) → 1 ∈ A → (∀ d ∈ A, ∀ e ∈ A, d.lcm e ∣ T) → Kurama413.weightGram A T w w = w 1 * ↑R * ↑T
+Kurama413.normalClock : Finset ℕ → ℕ → (ℕ → ℤ) → Prop
+Kurama413.closedBank : Finset ℕ → Prop
+@Kurama413.normal_unit : ∀ {A : Finset ℕ} {R : ℕ} {w : ℕ → ℤ},
+  1 ∈ A → Kurama413.normalClock A R w → w 1 = ↑(∑ d ∈ A, R / d.totient)
+@Kurama413.clear_lcm : ∀ {T h d : ℕ}, h.lcm d ∣ T → h * d * (T / h.lcm d) = h.gcd d * T
+@Kurama413.selected_divisors : ∀ {A : Finset ℕ} {m : ℕ}, Kurama413.closedBank A → m ∈ A → {d ∈ A | d ∣ m} = m.divisors
+@Kurama413.row_transpose : ∀ {A : Finset ℕ} {R T h : ℕ} {w : ℕ → ℤ},
+  Kurama413.closedBank A →
+    Kurama413.normalClock A R w →
+      (∀ d ∈ A, h.lcm d ∣ T) →
+        ↑h * Kurama413.weightRow A T w h =
+          ∑ m ∈ A, (∑ d ∈ m.divisors, ArithmeticFunction.moebius d * ↑(h.gcd d)) * ↑(R / m.totient) * ↑T
+@Kurama413.scaled_error : ∀ {A : ℕ → Prop} [inst : DecidablePred A] {k l h T : ℕ},
+  Kurama413.fixedRail A →
+    0 &lt; k →
+      k.Coprime 120 →
+        k ∣ T →
+          ∀ (a : ℤ),
+            |120 * ↑T * (a * ↑{x ∈ Kurama413.goodWindow l h A | k ∣ x}.card) -
+                  ↑(Kurama413.railBins A) * ↑(h - l) * (a * ↑(T / k))| ≤
+              120 * ↑T * ↑(Kurama413.railBins A) * |a|
+Kurama413.periodBase : Finset ℕ → ℕ → Prop
+Kurama413.weightSize : Finset ℕ → (ℕ → ℤ) → ℤ
+@Kurama413.pair_main_error : ∀ {A : ℕ → Prop} [inst : DecidablePred A] {l h T : ℕ} {D : Finset ℕ} {w : ℕ → ℤ},
+  Kurama413.fixedRail A →
+    Kurama413.periodBase D T →
+      |120 * ↑T * Kurama413.pairClock D w l h A - ↑(Kurama413.railBins A) * ↑(h - l) * Kurama413.weightGram D T w w| ≤
+        120 * ↑T * ↑(Kurama413.railBins A) * Kurama413.weightSize D w ^ 2
+Kurama413.phaseRem : ℕ → ℕ → ℕ → List ℕ → ℕ
+@Kurama413.phaseGap_split : ∀ {l h m r : ℕ},
+  0 &lt; m → Kurama412.phaseGap l h m r = (h - l) / m + Kurama412.phaseGap l (l + (h - l) % m) m r
+@Kurama413.phaseBill_split : ∀ {l h m : ℕ} {R : List ℕ},
+  0 &lt; m → Kurama412.phaseBill l h m R = R.length * ((h - l) / m) + Kurama413.phaseRem l h m R
+@Kurama413.phaseRem_le : ∀ {l h m : ℕ} {R : List ℕ},
+  0 &lt; m → R.Nodup → (∀ r ∈ R, r &lt; m) → Kurama413.phaseRem l h m R ≤ min R.length ((h - l) % m)
+@Kurama413.phaseBill_main_rem : ∀ {l h m : ℕ} {R : List ℕ},
+  0 &lt; m →
+    R.Nodup →
+      (∀ r ∈ R, r &lt; m) →
+        Kurama412.phaseBill l h m R = R.length * ((h - l) / m) + Kurama413.phaseRem l h m R ∧
+          Kurama413.phaseRem l h m R ≤ min R.length ((h - l) % m)
+Kurama413.phaseSlot : ℕ → ℕ → ℕ → ℕ
+@Kurama413.phase_slot_read : ∀ {m r j : ℕ},
+  r &lt; m → Kurama413.phaseSlot m r j % m = r ∧ Kurama413.phaseSlot m r j + Kurama412.phaseOffset m r = (j + 1) * m
+@Kurama413.phase_slot_of_gap : ∀ {l h m r j : ℕ},
+  0 &lt; m →
+    r &lt; m →
+      j &lt; Kurama412.phaseGap l h m r →
+        have x := Kurama413.phaseSlot m r (j + Kurama412.phaseCount m r l);
+        l &lt; x ∧ x ≤ h ∧ Kurama412.phaseKey m x = (r, j + (Kurama412.phaseCount m r l + 1))
+@Kurama413.phase_packets_nodup : ∀ {l h m : ℕ} {R : List ℕ}, R.Nodup → (Kurama412.phasePackets l h m R).Nodup
+@Kurama413.phase_packets_bijection : ∀ {m : ℕ} {R : List ℕ} (l h : ℕ),
+  0 &lt; m →
+    (∀ r ∈ R, r &lt; m) →
+      Set.BijOn (Kurama412.phaseKey m) ↑({x ∈ Finset.Ioc l h | x % m ∈ R}) ↑(Kurama412.phasePackets l h m R).toFinset
+@Kurama413.phaseBill_eq_window_card : ∀ {l h m : ℕ} {R : List ℕ},
+  0 &lt; m → R.Nodup → (∀ r ∈ R, r &lt; m) → Kurama412.phaseBill l h m R = {x ∈ Finset.Ioc l h | x % m ∈ R}.card
+@Kurama413.phaseBill_discrepancy : ∀ {l h m : ℕ} {R : List ℕ},
+  0 &lt; m →
+    ↑m * ↑(Kurama412.phaseBill l h m R) - ↑R.length * ↑(h - l) =
+      ↑(m * Kurama413.phaseRem l h m R) - ↑(R.length * ((h - l) % m))
+@Kurama413.phaseBill_error : ∀ {l h m : ℕ} {R : List ℕ},
+  0 &lt; m → R.Nodup → (∀ r ∈ R, r &lt; m) → |↑m * ↑(Kurama412.phaseBill l h m R) - ↑R.length * ↑(h - l)| ≤ ↑m * ↑R.length
+Kurama413.fixedRail : (ℕ → Prop) → Prop
+Kurama413.railBins : (A : ℕ → Prop) → [DecidablePred A] → ℕ
+Kurama413.shortList : (A : ℕ → Prop) → [DecidablePred A] → ℕ → List ℕ
+@Kurama413.short_mem : ∀ {A : ℕ → Prop} [inst : DecidablePred A] {k x : ℕ},
+  x ∈ Kurama413.shortList A k ↔ x &lt; 120 * k ∧ A x ∧ k ∣ x
+@Kurama413.short_endpoint : ∀ {A : ℕ → Prop} [inst : DecidablePred A] {k l h : ℕ},
+  Kurama413.fixedRail A →
+    0 &lt; k → Kurama412.phaseBill l h (120 * k) (Kurama413.shortList A k) = {x ∈ Kurama413.goodWindow l h A | k ∣ x}.card
+@Kurama413.rail_perm : ∀ {k : ℕ},
+  k.Coprime 120 → Finset.image (fun i =&gt; i * k % 120) (Finset.range 120) = Finset.range 120
+@Kurama413.short_size : ∀ {A : ℕ → Prop} [inst : DecidablePred A] {k : ℕ},
+  Kurama413.fixedRail A → 0 &lt; k → k.Coprime 120 → (Kurama413.shortList A k).length = Kurama413.railBins A
+@Kurama413.short_error : ∀ {A : ℕ → Prop} [inst : DecidablePred A] {k l h : ℕ},
+  Kurama413.fixedRail A →
+    0 &lt; k →
+      k.Coprime 120 →
+        |120 * ↑k * ↑{x ∈ Kurama413.goodWindow l h A | k ∣ x}.card - ↑(Kurama413.railBins A) * ↑(h - l)| ≤
+          120 * ↑k * ↑(Kurama413.railBins A)
+@Kurama413.short_certificate : ∀ {D : Finset ℕ} {s : ℕ},
+  1 ∈ D →
+    (∀ d ∈ D, ∀ (p : ℕ), Nat.Prime p → p ∣ d → 5 &lt; p ∧ p ≤ s) →
+      Kurama413.shortSupport D s ∧ Kurama413.periodBase D (∏ d ∈ D, d)
+Kurama413.phasePairRow : (R : Kurama407.pairRead) → [DecidableRel R] → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ
+@Kurama413.short_phase_identity : ∀ {D : Finset ℕ} {T z L H : ℕ} {w : ℕ → ℤ} (R : Kurama407.pairRead)
+  [inst : DecidableRel R],
+  Kurama413.periodBase D T →
+    Kurama413.squaredWedge D w R z L H =
+      ∑ q ∈ Kurama411.wedgePairs z,
+        ∑ d ∈ D, ∑ e ∈ D, w d * w e * ↑(Kurama413.phasePairRow R (q.1 * q.2) (d.lcm e) z L H)
+@Kurama413.square_cover : ∀ {S D : ℕ} {A : Finset ℕ},
+  (∀ n ∈ Finset.Icc 1 D, n.Coprime 30 → Squarefree n → n ∈ A) →
+    ∑ n ∈ Finset.Icc 1 D with n.Coprime 30, S / n ≤ ∑ a ∈ A, ∑ b ∈ Finset.Icc 1 D, S / (a * b ^ 2)
+@Kurama413.square_tail_step : ∀ {S a b : ℕ}, 0 &lt; a → 0 &lt; b → S / (a * (b + 1) ^ 2) + S / (a * (b + 1)) ≤ S / (a * b)
+@Kurama413.square_tail_remainder : ∀ {S a : ℕ} (D : ℕ),
+  0 &lt; a → ∑ b ∈ Finset.Icc 1 (D + 1), S / (a * b ^ 2) + S / (a * (D + 1)) ≤ 2 * (S / a)
+@Kurama413.square_tail_free : ∀ {S a : ℕ} (D : ℕ), 0 &lt; a → ∑ b ∈ Finset.Icc 1 D, S / (a * b ^ 2) ≤ 2 * (S / a)
+Kurama413.goodWindow : ℕ → ℕ → (A : ℕ → Prop) → [DecidablePred A] → Finset ℕ
+Kurama413.pairClock : Finset ℕ → (ℕ → ℤ) → ℕ → ℕ → (A : ℕ → Prop) → [DecidablePred A] → ℤ
+Kurama413.divisorRead : Finset ℕ → (ℕ → ℤ) → ℕ → ℤ
+Kurama413.shortSupport : Finset ℕ → ℕ → Prop
+@Kurama413.short_of_factors : ∀ {D : Finset ℕ} {s : ℕ},
+  1 ∈ D → (∀ d ∈ D, ∀ (p : ℕ), Nat.Prime p → p ∣ d → 5 &lt; p ∧ p ≤ s) → Kurama413.shortSupport D s
+@Kurama413.divider_exact : ∀ {D : Finset ℕ} {s x : ℕ} {wt : ℕ → ℤ},
+  Kurama413.shortSupport D s →
+    ExactFlickerTheorem.Research.CubicRSCTrapezoidGrammar.isZRough s x → Kurama413.divisorRead D wt x = wt 1
+@Kurama413.squared_pointwise : ∀ {D : Finset ℕ} {s x : ℕ} {wt : ℕ → ℤ} {b : ℤ},
+  Kurama413.shortSupport D s →
+    wt 1 = b →
+      ExactFlickerTheorem.Research.CubicRSCTrapezoidGrammar.isZRough s x → b ^ 2 ≤ Kurama413.divisorRead D wt x ^ 2
+Kurama413.common_count : ∀ (W : Finset ℕ) (d e : ℕ) (u v : ℤ),
+  u * v * ↑{x ∈ W | d.lcm e ∣ x}.card = ∑ x ∈ W, (if d ∣ x then u else 0) * if e ∣ x then v else 0
+@Kurama413.pair_clock_eq : ∀ {D : Finset ℕ} {l h : ℕ} {wt : ℕ → ℤ} {A : ℕ → Prop} [inst : DecidablePred A],
+  Kurama413.pairClock D wt l h A = ∑ x ∈ Kurama413.goodWindow l h A, Kurama413.divisorRead D wt x ^ 2
+@Kurama413.squared_window : ∀ {D : Finset ℕ} {s l h : ℕ} {wt : ℕ → ℤ} {b : ℤ} {A : ℕ → Prop} [inst : DecidablePred A]
+  {S : Finset ℕ},
+  Kurama413.shortSupport D s →
+    wt 1 = b →
+      S ⊆ Kurama413.goodWindow l h A →
+        (∀ x ∈ S, ExactFlickerTheorem.Research.CubicRSCTrapezoidGrammar.isZRough s x) →
+          b ^ 2 * ↑S.card ≤ Kurama413.pairClock D wt l h A
+@Kurama413.squared_period_bound : ∀ {d e M : ℕ}, 0 &lt; d → 0 &lt; e → d ≤ M → e ≤ M → 120 * d.lcm e ≤ 120 * M ^ 2
+Kurama413.weightGram : Finset ℕ → ℕ → (ℕ → ℤ) → (ℕ → ℤ) → ℤ
+Kurama413.weightRow : Finset ℕ → ℕ → (ℕ → ℤ) → ℕ → ℤ
+Kurama413.stationary : Finset ℕ → ℕ → (ℕ → ℤ) → Prop
+@Kurama413.weight_gram_psd : ∀ {D : Finset ℕ} {T : ℕ},
+  (∀ d ∈ D, 0 &lt; d) → ∀ (u : ℕ → ℤ), 0 ≤ Kurama413.weightGram D T u u
+@Kurama413.weight_gram_swap : ∀ {D : Finset ℕ} {T : ℕ} (u w : ℕ → ℤ),
+  Kurama413.weightGram D T u w = Kurama413.weightGram D T w u
+@Kurama413.stationary_cross : ∀ {D : Finset ℕ} {T : ℕ} {w : ℕ → ℤ},
+  Kurama413.stationary D T w → ∀ (u : ℕ → ℤ), w 1 * Kurama413.weightGram D T u w = u 1 * Kurama413.weightGram D T w w
+@Kurama413.weight_gap : ∀ {D : Finset ℕ} {T : ℕ} {w : ℕ → ℤ},
+  Kurama413.stationary D T w →
+    ∀ (u : ℕ → ℤ),
+      have v := fun d =&gt; w 1 * u d - u 1 * w d;
+      Kurama413.weightGram D T v v = w 1 ^ 2 * Kurama413.weightGram D T u u - u 1 ^ 2 * Kurama413.weightGram D T w w
+@Kurama413.optimal_weight : ∀ {D : Finset ℕ} {T : ℕ} {w : ℕ → ℤ},
+  (∀ d ∈ D, 0 &lt; d) →
+    Kurama413.stationary D T w →
+      ∀ (u : ℕ → ℤ), u 1 ^ 2 * Kurama413.weightGram D T w w ≤ w 1 ^ 2 * Kurama413.weightGram D T u u
+Kurama413.wedgeScreen : (R : Kurama407.pairRead) → [DecidableRel R] → ℕ → ℕ → ℕ → ℕ → Finset ℕ
+Kurama413.squaredWedge : Finset ℕ → (ℕ → ℤ) → (R : Kurama407.pairRead) → [DecidableRel R] → ℕ → ℕ → ℕ → ℤ
+@Kurama413.screen_sites : ∀ {R : Kurama407.pairRead} [inst : DecidableRel R] {z t L H v : ℕ},
+  z &lt; v →
+    (∀ (d u : ℕ), Kurama412.keep0 R z d u → Kurama412.keep0 R z u d) →
+      (Kurama412.longSites t z L H v R).card + (Kurama412.shortSites z L H v R).card ≤
+        (Kurama413.wedgeScreen R z L H v).card
+@Kurama413.squared_screen : ∀ {R : Kurama407.pairRead} [inst : DecidableRel R] {z L H v : ℕ} {D : Finset ℕ} {wt : ℕ → ℤ}
+  {b : ℤ},
+  Kurama412.armPeriodic R →
+    5 ≤ z.sqrt →
+      Kurama413.shortSupport D z.sqrt →
+        wt 1 = b →
+          b ^ 2 * ↑(Kurama413.wedgeScreen R z L H v).card ≤
+            Kurama413.pairClock D wt (max z (L / v)) (H / v) fun x =&gt; x.Coprime 30 ∧ R (x % 120) v
+@Kurama413.squared_block : ∀ {R : Kurama407.pairRead} [inst : DecidableRel R] {z n k : ℕ} {D : Finset ℕ} {wt : ℕ → ℤ}
+  {b : ℤ},
+  Kurama412.armPeriodic R →
+    5 ≤ z.sqrt →
+      (∀ (d u : ℕ), Kurama412.keep0 R z d u → Kurama412.keep0 R z u d) →
+        Kurama413.shortSupport D z.sqrt →
+          wt 1 = b →
+            b ^ 2 *
+                ↑(∑ i ∈ Finset.Ico n (n + k + 1),
+                    ((Kurama411.lowerWedgeMask i z (Kurama412.keep0 R z)).card +
+                      Kurama411.upperWedgeBill i z (Kurama412.keep0 R z))) ≤
+              Kurama413.squaredWedge D wt R z (n * n) (Kurama412.shellTop (n + k))
+@Kurama413.squared_shell : ∀ {R : Kurama407.pairRead} [inst : DecidableRel R] {z n : ℕ} {D : Finset ℕ} {wt : ℕ → ℤ}
+  {b : ℤ},
+  Kurama412.armPeriodic R →
+    5 ≤ z.sqrt →
+      (∀ (d u : ℕ), Kurama412.keep0 R z d u → Kurama412.keep0 R z u d) →
+        Kurama413.shortSupport D z.sqrt →
+          wt 1 = b →
+            b ^ 2 *
+                ↑((Kurama411.lowerWedgeMask n z (Kurama412.keep0 R z)).card +
+                    Kurama411.upperWedgeBill n z (Kurama412.keep0 R z)) ≤
+              Kurama413.squaredWedge D wt R z (n * n) (Kurama412.shellTop n)
+Kurama413.fixedCharge : (R : Kurama407.pairRead) → [DecidableRel R] → ℕ → ℕ → ℕ
+Kurama413.squaredBill : Finset ℕ → (ℕ → ℤ) → (R : Kurama407.pairRead) → [DecidableRel R] → ℕ → ℕ → ℤ
+@Kurama413.squared_budget : ∀ {R : Kurama407.pairRead} [inst : DecidableRel R] {N z : ℕ} {D : Finset ℕ} {wt : ℕ → ℤ},
+  Kurama412.armPeriodic R →
+    5 ≤ z.sqrt →
+      (∀ (d u : ℕ), Kurama412.keep0 R z d u → Kurama412.keep0 R z u d) →
+        Kurama413.shortSupport D z.sqrt →
+          N * N + 2 * N &lt; (z + 1) ^ 3 →
+            wt 1 ^ 2 * ↑(Kurama411.shadowPairs R N z).card ≤ Kurama413.squaredBill D wt R N z
+@Kurama413.squared_stopping : ∀ {R : Kurama407.pairRead} [inst : DecidableRel R] {G : ℕ → Prop}
+  [inst_1 : DecidablePred G] {arm : ℕ → Prop} {c N z : ℕ} {D : Finset ℕ} {wt : ℕ → ℤ},
+  Kurama407.protects G R →
+    Kurama411.zeroRead R arm c →
+      Kurama412.armPeriodic R →
+        Kurama413.shortSupport D z.sqrt →
+          0 &lt; wt 1 →
+            (∀ (d u : ℕ), Kurama412.keep0 R z d u → Kurama412.keep0 R z u d) →
+              5 ≤ z.sqrt →
+                N.sqrt ≤ z →
+                  z ≤ N →
+                    Kurama407.headValid N z →
+                      2 * Kurama413.squaredBill D wt R N z &lt; wt 1 ^ 2 * ↑(Kurama407.refinedSupply G N z) →
+                        ExactFlickerTheorem.Research.FirstWave.ShellPrime N
+@Kurama413.squared_stopping24 : ∀ {N z : ℕ} {D : Finset ℕ} {wt : ℕ → ℤ},
+  Kurama413.shortSupport D z.sqrt →
+    0 &lt; wt 1 →
+      5 ≤ z.sqrt →
+        N.sqrt ≤ z →
+          z ≤ N →
+            Kurama407.headValid N z →
+              2 * Kurama413.squaredBill D wt Kurama407.accepts24 N z &lt;
+                  wt 1 ^ 2 * ↑(Kurama407.refinedSupply (fun x =&gt; True) N z) →
+                ExactFlickerTheorem.Research.FirstWave.ShellPrime N
+@Kurama413.squared_stopping120 : ∀ {N z : ℕ} {D : Finset ℕ} {wt : ℕ → ℤ},
+  Kurama413.shortSupport D z.sqrt →
+    0 &lt; wt 1 →
+      5 ≤ z.sqrt →
+        N.sqrt ≤ z →
+          z ≤ N →
+            Kurama407.headValid N z →
+              2 * Kurama413.squaredBill D wt Kurama407.cyclic120 N z &lt;
+                  wt 1 ^ 2 * ↑(Kurama407.refinedSupply Kurama411.physicalRead N z) →
+                ExactFlickerTheorem.Research.FirstWave.ShellPrime N
+@Kurama413.timed_stopping : ∀ {R : Kurama407.pairRead} [inst : DecidableRel R] {G : ℕ → Prop} [inst_1 : DecidablePred G]
+  {arm : ℕ → Prop} {c N z M w : ℕ},
+  Kurama407.protects G R →
+    Kurama411.zeroRead R arm c →
+      Kurama412.armPeriodic R →
+        Kurama412.clockFits M w z →
+          (∀ (d u : ℕ), Kurama412.keep0 R z d u → Kurama412.keep0 R z u d) →
+            5 ≤ z.sqrt →
+              N.sqrt ≤ z →
+                z ≤ N →
+                  Kurama407.headValid N z →
+                    2 * Kurama412.timedBill R M w z N &lt; Kurama407.refinedSupply G N z →
+                      ExactFlickerTheorem.Research.FirstWave.ShellPrime N
+@Kurama413.timed_stopping24 : ∀ {N z M w : ℕ},
+  Kurama412.clockFits M w z →
+    5 ≤ z.sqrt →
+      N.sqrt ≤ z →
+        z ≤ N →
+          Kurama407.headValid N z →
+            2 * Kurama412.timedBill Kurama407.accepts24 M w z N &lt; Kurama407.refinedSupply (fun x =&gt; True) N z →
+              ExactFlickerTheorem.Research.FirstWave.ShellPrime N
+@Kurama413.timed_stopping120 : ∀ {N z M w : ℕ},
+  Kurama412.clockFits M w z →
+    5 ≤ z.sqrt →
+      N.sqrt ≤ z →
+        z ≤ N →
+          Kurama407.headValid N z →
+            2 * Kurama412.timedBill Kurama407.cyclic120 M w z N &lt; Kurama407.refinedSupply Kurama411.physicalRead N z →
+              ExactFlickerTheorem.Research.FirstWave.ShellPrime N
+@Kurama413.rail_edge : ∀ {a i k : ℕ}, a &lt; 30 → i &lt; k → 30 * i + a ≤ 30 * k
+@Kurama413.unit_rung : ∀ {S D t a : ℕ},
+  a &lt; 30 →
+    (∀ n ∈ Finset.Icc 1 D, n ∣ S) → 0 &lt; t → 30 * (2 * t) ≤ D → S ≤ 60 * ∑ i ∈ Finset.Ico t (2 * t), S / (30 * i + a)
+@Kurama413.unit_ladder : ∀ {S D h a : ℕ},
+  a &lt; 30 → (∀ n ∈ Finset.Icc 1 D, n ∣ S) → 30 * 2 ^ h ≤ D → h * S ≤ 60 * ∑ i ∈ Finset.Ico 1 (2 ^ h), S / (30 * i + a)
+@Kurama413.unit_rungs : ∀ {S D h : ℕ},
+  (∀ n ∈ Finset.Icc 1 D, n ∣ S) →
+    30 * 2 ^ h ≤ D →
+      ∀ {C : Finset ℕ},
+        C ⊆ Finset.range 30 →
+          (∀ a ∈ C, a.Coprime 30) → h * S * C.card ≤ 60 * ∑ n ∈ Finset.Icc 1 D with n.Coprime 30, S / n
+@Kurama413.clipped_pair_error : ∀ {D : Finset ℕ} {T : ℕ} {w : ℕ → ℤ} {A : ℕ → Prop} [inst : DecidablePred A] {l h : ℕ},
+  Kurama413.fixedRail A →
+    Kurama413.periodBase D T →
+      |120 * ↑T * Kurama413.pairClock D w l h A - ↑(Kurama413.railBins A) * ↑(h - l) * Kurama413.weightGram D T w w| ≤
+        (120 * ↑T * if l &lt; h then ↑(Kurama413.railBins A) else 0) * Kurama413.weightSize D w ^ 2
+Kurama413.arm_rail : ∀ (R : Kurama407.pairRead) (v : ℕ), Kurama413.fixedRail fun x =&gt; x.Coprime 30 ∧ R (x % 120) v
+Kurama413.rowBins : (R : Kurama407.pairRead) → [DecidableRel R] → ℕ → ℤ
+Kurama413.wedgeMass : (R : Kurama407.pairRead) → [DecidableRel R] → ℕ → ℕ → ℕ → ℤ
+Kurama413.wedgeBins : (R : Kurama407.pairRead) → [DecidableRel R] → ℕ → ℕ → ℕ → ℤ
+@Kurama413.wedge_main_error : ∀ {D : Finset ℕ} {T z L H : ℕ} {w : ℕ → ℤ} (R : Kurama407.pairRead)
+  [inst : DecidableRel R],
+  Kurama413.periodBase D T →
+    |120 * ↑T * Kurama413.squaredWedge D w R z L H - Kurama413.wedgeMass R z L H * Kurama413.weightGram D T w w| ≤
+      120 * ↑T * Kurama413.wedgeBins R z L H * Kurama413.weightSize D w ^ 2
+Kurama413.pooledHits : (R : Kurama407.pairRead) → [DecidableRel R] → ℕ → ℕ → ℕ → ℕ → ℤ
+Kurama413.pooledDelta : (R : Kurama407.pairRead) → [DecidableRel R] → ℕ → ℕ → ℕ → ℕ → ℕ → ℤ
+@Kurama413.squared_pooled : ∀ {D : Finset ℕ} {z L H : ℕ} {w : ℕ → ℤ} (R : Kurama407.pairRead) [inst : DecidableRel R],
+  Kurama413.squaredWedge D w R z L H = ∑ d ∈ D, ∑ e ∈ D, w d * w e * Kurama413.pooledHits R z L H (d.lcm e)
+@Kurama413.signed_transpose : ∀ {D : Finset ℕ} {T z L H : ℕ} {w : ℕ → ℤ} (R : Kurama407.pairRead)
+  [inst : DecidableRel R],
+  120 * ↑T * Kurama413.squaredWedge D w R z L H - Kurama413.wedgeMass R z L H * Kurama413.weightGram D T w w =
+    ∑ d ∈ D, ∑ e ∈ D, w d * w e * Kurama413.pooledDelta R z L H T (d.lcm e)
+@Kurama413.pooled_error : ∀ {D : Finset ℕ} {T z L H : ℕ} {w : ℕ → ℤ} (R : Kurama407.pairRead) [inst : DecidableRel R],
+  |120 * ↑T * Kurama413.squaredWedge D w R z L H - Kurama413.wedgeMass R z L H * Kurama413.weightGram D T w w| ≤
+    ∑ d ∈ D, ∑ e ∈ D, |w d * w e| * |Kurama413.pooledDelta R z L H T (d.lcm e)|
+@Kurama413.pooled_upper : ∀ {D : Finset ℕ} {T z L H : ℕ} {w : ℕ → ℤ} (R : Kurama407.pairRead) [inst : DecidableRel R],
+  120 * ↑T * Kurama413.squaredWedge D w R z L H ≤
+    Kurama413.wedgeMass R z L H * Kurama413.weightGram D T w w +
+      ∑ d ∈ D, ∑ e ∈ D, max 0 (w d * w e * Kurama413.pooledDelta R z L H T (d.lcm e))
+@Kurama413.pooled_positive_le_abs : ∀ {D : Finset ℕ} {T z L H : ℕ} {w : ℕ → ℤ} (R : Kurama407.pairRead)
+  [inst : DecidableRel R],
+  ∑ d ∈ D, ∑ e ∈ D, max 0 (w d * w e * Kurama413.pooledDelta R z L H T (d.lcm e)) ≤
+    ∑ d ∈ D, ∑ e ∈ D, |w d * w e| * |Kurama413.pooledDelta R z L H T (d.lcm e)|
+@Kurama413.clipped_unit : ∀ {T k l h : ℕ} {A : ℕ → Prop} [inst : DecidablePred A],
+  Kurama413.fixedRail A →
+    0 &lt; k →
+      k.Coprime 120 →
+        k ∣ T →
+          |120 * ↑T * ↑{x ∈ Kurama413.goodWindow l h A | k ∣ x}.card - ↑(Kurama413.railBins A) * ↑(h - l) * ↑(T / k)| ≤
+            120 * ↑T * if l &lt; h then ↑(Kurama413.railBins A) else 0
+@Kurama413.pooled_delta_bound : ∀ {T z L H : ℕ} (R : Kurama407.pairRead) [inst : DecidableRel R] {k : ℕ},
+  0 &lt; k → k.Coprime 120 → k ∣ T → |Kurama413.pooledDelta R z L H T k| ≤ 120 * ↑T * Kurama413.wedgeBins R z L H
+@Kurama413.pooled_le_coarse : ∀ {D : Finset ℕ} {T z L H : ℕ} {w : ℕ → ℤ} (R : Kurama407.pairRead)
+  [inst : DecidableRel R],
+  Kurama413.periodBase D T →
+    ∑ d ∈ D, ∑ e ∈ D, |w d * w e| * |Kurama413.pooledDelta R z L H T (d.lcm e)| ≤
+      120 * ↑T * Kurama413.wedgeBins R z L H * Kurama413.weightSize D w ^ 2
+@Kurama413.unit_complement : ∀ {m a : ℕ}, Squarefree m → a ∣ m → a.Coprime (m / a)
+@Kurama413.mass_slice : ∀ {m R d : ℕ},
+  Squarefree m → m.totient ∣ R → d ∣ m → d * (R / m.totient) = ∑ a ∈ d.divisors, R / (m / a).totient
+@Kurama413.mass_injection : ∀ {A : Finset ℕ} {d : ℕ},
+  Kurama413.closedBank A → Set.InjOn (fun t =&gt; t.1 / t.2) ↑({m ∈ A | d ∣ m} ×ˢ d.divisors)
+@Kurama413.mass_slice_le : ∀ {A : Finset ℕ} {R d : ℕ},
+  Kurama413.closedBank A → (∀ m ∈ A, m.totient ∣ R) → d * ∑ m ∈ A with d ∣ m, R / m.totient ≤ Kurama413.bankMass A R
+@Kurama413.normal_abs : ∀ {A : Finset ℕ} {R d : ℕ} {w : ℕ → ℤ},
+  Kurama413.closedBank A → Kurama413.normalClock A R w → (∀ m ∈ A, m.totient ∣ R) → 1 ∈ A → d ∈ A → |w d| ≤ w 1
+@Kurama413.clock_abs : ∀ {d D : ℕ},
+  1 ≤ D → d ∈ Kurama413.shortBank D → |Kurama413.clockWeight D d| ≤ Kurama413.clockWeight D 1
+Kurama413.clock_quadratic_error : ∀ (R : Kurama407.pairRead) [inst : DecidableRel R] {D z L H : ℕ},
+  1 ≤ D →
+    D ≤ z.sqrt →
+      |120 * ↑(Kurama413.clockDen D) *
+              Kurama413.squaredWedge (Kurama413.shortBank D) (Kurama413.clockWeight D) R z L H -
+            Kurama413.wedgeMass R z L H *
+              Kurama413.weightGram (Kurama413.shortBank D) (Kurama413.clockDen D) (Kurama413.clockWeight D)
+                (Kurama413.clockWeight D)| ≤
+        120 * ↑(Kurama413.clockDen D) * Kurama413.wedgeBins R z L H *
+          (↑(Kurama413.shortBank D).card * Kurama413.clockWeight D 1) ^ 2
+@Kurama413.short_period_z : ∀ {z m d e : ℕ}, 0 &lt; d → 0 &lt; e → d ≤ m → e ≤ m → m ≤ z.sqrt → 120 * d.lcm e ≤ 120 * z
+@Kurama413.cut_div : ∀ {v z L : ℕ}, 0 &lt; v → max z (L / v) = max (v * z) L / v
+@Kurama413.division_padding : ∀ {v : ℕ} (x : ℕ), 0 &lt; v → x ≤ v - 1 + v * (x / v)
+@Kurama413.physical_length : ∀ {v z L H : ℕ},
+  0 &lt; v →
+    v * (H / v - max z (L / v)) ≤ H - max (v * z) L + (v - 1) ∧
+      H - max (v * z) L ≤ v * (H / v - max z (L / v)) + (v - 1)
+@Kurama413.weight_size_cap : ∀ {D : Finset ℕ} {w : ℕ → ℤ} {b : ℤ},
+  (∀ d ∈ D, |w d| ≤ b) → Kurama413.weightSize D w ^ 2 ≤ (↑D.card * b) ^ 2
+@Kurama413.quadratic_error : ∀ {z L H T : ℕ} {D : Finset ℕ} {w : ℕ → ℤ} (R : Kurama407.pairRead)
+  [inst : DecidableRel R],
+  Kurama413.periodBase D T →
+    ∀ {b : ℤ},
+      (∀ d ∈ D, |w d| ≤ b) →
+        |120 * ↑T * Kurama413.squaredWedge D w R z L H - Kurama413.wedgeMass R z L H * Kurama413.weightGram D T w w| ≤
+          120 * ↑T * Kurama413.wedgeBins R z L H * (↑D.card * b) ^ 2
+</code></pre>
+<nav><a href="../index.html">All reports</a><a href="../archive/Astra_Kurama9thTail_SingleShellTimedStoppingAndSquaredClockSieve_v413/SIGNATURES.md">Markdown</a><a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_SingleShellTimedStoppingAndSquaredClockSieve_v413/SIGNATURES.md">Original in research</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

@@ -1,0 +1,86 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flight of the Phoenix · Step 8 · Zone 3 · Kurama</title><link rel="stylesheet" href="../reader/style.css">
+</head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <a href="../../kurama-reports.html" style="font-size:13px;opacity:.85">← Portal</a> <a href="../../phoenix.html" style="font-size:13px;opacity:.85">Phoenix</a>
+<a href="../README.md">Shelf notes ↗</a></div></header><main><article><small>archive/EFT_Step8_Phoenix_Collar/README.md</small><nav><a href="../index.html">All reports</a><a href="../archive/EFT_Step8_Phoenix_Collar/README.md">Markdown</a><a href="../../ExactFlickerTheorem/research/EFT_Step8_Phoenix_Collar/README.md">Original in research</a></nav><h1 id="flight-of-the-phoenix--step-8--zone-3" data-line="1">Flight of the Phoenix · Step 8 · Zone 3</h1>
+<p data-line="3">Staged for v4.09.2-slim / PhoenixRH_v439. The supplied integrator update is the contract. I checked the <a href="https://docs.google.com/document/d/1Yz8bp1hMubxpQUVqKEeCjMnW8KBq6uqY/edit">tracking note</a> but could not locate the v439 source in the shared tree. Check the main term below before importing any numbers. No production changes. Lean and Lake unavailable locally. PhoenixCollar8.lean is an uncompiled, standalone algebra and cover draft. It does not verify FLINT output or formalize the analytic estimates.</p>
+<h2 id="result-and-replay" data-line="5">Result and replay</h2>
+<p data-line="7">With Python and python-flint==0.9.0, run in this directory</p>
+<pre data-line="9"><code>python cover.py 192
+python cover.py 224
+python audit.py
+python witness.py 192
+python witness.py 224
+</code></pre>
+<p data-line="15">The cover files contain rational endpoints and Arb bounds. The audit checks exact adjacency, branch tags and matching partitions. Run cover.py to recompute the inequalities. The two runs use the same library and are consistency checks. The mathematical argument below relies on correct ball enclosures. No formal interval certification is claimed.</p>
+<p data-line="17">For all three closed height windows the target is 0 &lt; δ ≤ 1/10. Both endpoints in height are included. Each leaf uses a closed rectangle, with δ=0 excluded from the conclusion. P and F mean the projected and fallback tests. Both means both pass. Real and imag are direct component exclusions, used after earlier tests. Counts record which test ended the search. Negative margins on detached leaves have no budget interpretation because they do not enclose the whole path from zero.</p>
+<table data-line="19">
+<thead>
+<tr>
+<th>Height</th>
+<th style="text-align:right">P only</th>
+<th style="text-align:right">F only</th>
+<th style="text-align:right">Both</th>
+<th style="text-align:right">Real</th>
+<th style="text-align:right">Imag</th>
+</tr>
+</thead>
+<tbody data-line="21">
+<tr>
+<td>14 to 15</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">31</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr data-line="22">
+<td>999.5 to 1000.5</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">25</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr data-line="23">
+<td>7004.5 to 7005.5</td>
+<td style="text-align:right">312</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">13</td>
+<td style="text-align:right">418</td>
+<td style="text-align:right">47</td>
+</tr>
+</tbody>
+</table>
+<p data-line="25">The optional slope branch was never needed. The third window required additional tests. At t in [28692811/4096,7173203/1024] and δ in [0,1/40], P and F margins are about -0.022394 and -0.009797. Direct evaluation gives |Re(rot ζ)| &gt; 0.000239. See witness.log. These are disjoint height windows. There is no coverage claim between them, at arbitrary heights, or for other L-functions.</p>
+<h2 id="explicit-bounds" data-line="27">Explicit bounds</h2>
+<p data-line="29">Write s=1/2+δ+it and rot=exp(i θ(t)), with the standard Riemann–Siegel theta fixed during horizontal differentiation. Use
+χ(s)=π^(s−1/2) Γ((1−s)/2)/Γ(s/2),
+N=floor(sqrt(t/(2π))),
+G=Σ_{k≤N} k^(−s) + χ(s) Σ_{k≤N} k^(s−1),
+R=ζ−G. On the line χ=rot^(−2), so rot G and rot ζ are real. Thus P(R)=Im(rot R) vanishes there. No post hoc constant correction is needed. A δ-independent correction leaves B unchanged. For another main term G+C add sup |P(C′)| to B and recompute m,K, or subtract its coefficients directly with its own tail.</p>
+<p data-line="35">At c=1/2+iτ (mid-height, τ≥14), put h=δ+i(t−τ), r≥|h|, R0=7/5. On |s−c|≤R0 take Mζ=20(τ+4)^2 and MG=MR=10^8(τ+4)^5. Here is a derivation.</p>
+<ul data-line="37">
+<li>−0.9≤σ≤1.9. Euler–Maclaurin from 1 bounds ζ by 1/|s−1|+1/2+|s|/12+|s(s+1)|/(12(σ+1)), using |B₂({x})|≤1/6. This gives Mζ.</li>
+<li>Use χ=2^s π^(s−1) sin(πs/2) Γ(3−s)/((1−s)(2−s)). Rotate the gamma integral toward the sign of Im(3−s) by angle α=π/2−1/(τ+2). The sector arcs vanish by positive real part and cos α&gt;0. With a=3−σ in [1.1,3.9], b=|Im s|, the gamma bound is Γ(a)(cos α)^(−a) exp(−bα). Γ(a)≤6 by log convexity, cos α≥1/(2(τ+2)), and |sin(πs/2)|≤exp(πb/2). The denominator is at least b²≥(τ+2)²/4. Thus |χ|≤20000(τ+2)². Each finite sum is bounded by N²≤τ+4. These estimates imply the stated majorants, also for ζ−G. All functions used for these Taylor bounds are holomorphic on the disk with N held fixed. The code rejects a cutoff crossing.</li>
+<li>Let J_j(f)=Σ from k=j to 32 of (k falling j) f^(k)(c) h^(k−j)/k!. For j=0,1,2 set q=r/R0 and
+E_j(M)=M 33^j q^(33−j) / (R0^j (1−q(34/33)^j)).
+Cauchy's coefficient estimate and a geometric majorant of the consecutive ratios using k^j give this error whenever the denominator is positive. For a height interval use interval h and rot. Add ±E_j to each rotated component after polynomial evaluation.</li>
+</ul>
+<p data-line="43">On [0,d] times a height interval, take B as the upper absolute imaginary endpoint bound for rot J_1(R) with E_1(MR), and D as the upper absolute real bound for rot J_1(ζ) with E_1(Mζ). Take K as half the upper absolute imaginary bound for rot J_2(G) with its error. On δ=0 take m as the lower absolute imaginary bound for rot J_1(G) with error and L as the lower absolute real bound for rot J_0(ζ) with error. This yields explicit computable bounds using only finite jets and elementary tails, independent of RH. The CSV columns use these definitions.</p>
+<p data-line="45">Taylor's theorem and integration give</p>
+<pre data-line="47"><code>|P(ζ)| ≥ δ (m−B−Kδ)
+|Re(rot ζ)| ≥ L−Dδ.
+</code></pre>
+<p data-line="50">Either positive budget suffices. If both fail, directly enclose either component on the leaf. A useful sign-sensitive alternative on a leaf touching zero is to enclose ∫₀¹ P(ζ′(1/2+uδ+it)) du, which equals P(ζ)/δ for δ&gt;0. The interval hull of the derivative suffices. This keeps the cancellation between G′ and R′. A direct component test may include δ=0 only when that component stays nonzero there.</p>
+<h2 id="extension-and-remaining-obstruction" data-line="52">Extension and remaining obstruction</h2>
+<p data-line="54">An explicit local width works whenever m&gt;B or L&gt;0. With x₊=max(x,0), take min(1/10, max((m−B)₊/(2(K+1)), L/(2(D+1)))) using bounds valid over the full collar. Cover the rest with detached rectangles. At a simple line zero, the signed derivative branch works locally by differentiating the real Hardy function along the line. At a line point with ζ nonzero the real branch works locally. Compactness gives a positive inner width on each compact height interval with only simple line zeros, without giving a uniform width or clearing the outer remainder. Multiple line zeros require a higher order argument. A growing-window proof must supply quantitative margins or separate zero counts and control the detached region. The code starts with 32 height bins, permits 7 height bisections and 11 horizontal bisections, and reports unresolved leaves as gaps. Split at RS cutoffs for new windows or use a single fixed N with its matching remainder and recheck the majorant.</p>
+<h2 id="h_pq-and-project-invariants" data-line="56">H_PQ and project invariants</h2>
+<p data-line="58">Let U=H_PQ/ζ denote the Euler correction by its product, including at ζ zeros. For p≥5 and σ≥1/2, |p^(−3s)/(1+p^(−s))|≤2 p^(−3/2)&lt;1/2. The sum of absolute tail logs is ≤4 Σ_{n≥5} n^(−3/2)≤4. At p=2,3 the supplied polynomial guard gives a positive minimum on the compact disk |x|≤1/√p. Thus U and 1/U are uniformly bounded here. The product gives no automatic improved horizontal derivative bound. Differentiating Uζ introduces U′ζ and changes the phase. Indeed for x=p^(−s), u=1−x³/(1+x), u′=(log p)x³(3+2x)/(1+x)², so the derivative series is absolutely controlled on the boundary too. A sharper estimate would require joint cancellation. Dividing out U recovers exactly the ζ test. No H_PC substitution or p=2 omission was used. Keep E6 as N!=P_N# Γ_N and all 14 species unchanged. Oriel is diagnostic. No finite Möbius convergence assumption enters Zone 3.</p>
+<h2 id="references" data-line="60">References</h2>
+<p data-line="62"><a href="https://dlmf.nist.gov/25.2">Zeta expansions</a>, <a href="https://dlmf.nist.gov/25.4">functional equation</a>, <a href="https://flintlib.org/doc/acb_poly/_acb_poly_zeta_series.html">FLINT zeta series</a>.</p>
+<nav><a href="../index.html">All reports</a><a href="../archive/EFT_Step8_Phoenix_Collar/README.md">Markdown</a><a href="../../ExactFlickerTheorem/research/EFT_Step8_Phoenix_Collar/README.md">Original in research</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

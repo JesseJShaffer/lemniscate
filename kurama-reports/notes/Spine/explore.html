@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two squares, one pulse · Kurama</title>
+<link rel="stylesheet" href="../../reader/style.css">
+<style>
+main{max-width:1040px}h1{font-size:clamp(36px,6vw,58px)}.grid[hidden]{display:none}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.panel,.controls{border:1px solid var(--line);background:#fffdf8;padding:21px;border-radius:9px;min-width:0}
+.controls{margin:22px 0;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.controls label{display:grid;gap:2px}input,select,button{font:inherit;font-weight:520;line-height:1.3;padding:8px 10px;color:var(--navy);background:white;border-radius:5px;border:1px solid #99afa7}
+input{width:9em;flex:none}button{cursor:pointer}button:hover{background:#d9ebdf}#more{display:flex;gap:6px;flex-wrap:wrap}
+h2{font-size:25px;margin:8px 0}p{margin:8px 0}.read{font-variant-numeric:tabular-nums;color:var(--teal);font-weight:650;overflow-wrap:anywhere}
+svg{width:100%;display:block;max-height:250px} .bars{height:158px;display:flex;gap:4px;align-items:flex-end;margin:18px 0 3px}
+.bars>div{flex:1;text-align:center;background:#d5e7de;border-bottom:3px solid #167469;min-width:0;font-weight:680;font-size:13px}
+.bars>.selected{background:#ffcf91;border-color:#b34415}#slots{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}
+.chip{font:15px ui-monospace,monospace;border:1px solid var(--line);background:#f1f4ef;padding:10px;border-radius:5px}
+.span{grid-column:1/-1}.chip.active{background:#ffdfbe}#err{color:#952c0a}small{display:block}
+@media(max-width:720px){.grid{grid-template-columns:1fr}.panel{padding:15px}.controls{padding:14px}input{width:8em}}
+</style></head>
+<body>
+<div style="background:#0e1726;color:#d8eae5;padding:7px 18px;font:600 12.5px/1.4 system-ui,sans-serif;display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid #243852"><span><a href="../../../phoenix.html" style="color:#f4c465;text-decoration:none">← Flight of the Phoenix</a> &nbsp;·&nbsp; <a href="../../../kurama-reports.html" style="color:#7de2e8;text-decoration:none">Kurama’s Reports</a></span><a href="../../../index.html" style="color:#d8eae5;text-decoration:none">lemniscate.shaffer.one</a></div><header><div class="wrap"><a class="brand" href="../../index.html">NewMagik / Kurama</a><a href="../../reader/e26ecf396c45.html">Read the proof notes ↗</a></div></header>
+<main><div class="kicker">Interactive notebook · FAPA</div><h1>Two squares, one pulse</h1>
+<p>Move the midpoint <b>M</b> or change the radius <b>r</b>. The geometry reads the product <b>Mr</b>. The prime test always takes a separate reading at <b>r = 1</b>.</p>
+<div class="controls">
+<label><small>Midpoint M</small><input id="m" type="number" min="2" value="35"></label>
+<label><small>Radius r</small><input id="r" type="number" min="1" value="1"></label>
+<label><small>Wheel W → qW</small><select id="width"></select></label>
+<div><small>Examples</small><div id="more"></div></div></div>
+<div id="err" role="alert"></div>
+<div class="grid" id="content">
+<section class="panel"><div class="kicker">01 / Cayley triangles</div><h2 id="endpoints"></h2>
+<svg id="triangle" viewBox="0 0 388 208" role="img" aria-label="Cayley area triangles with common base, heights a and b"></svg>
+<div id="areas" class="read"></div><small>Each triangle has base 2r. Their areas are ra and rb. Heights and base use separate drawing scales.</small></section>
+<section class="panel"><div class="kicker">02 / Monge and the spine</div><h2 id="recover"></h2>
+<svg id="curve" viewBox="0 0 388 208" role="img" aria-label="Normalized lemniscate and reciprocal orientation"></svg>
+<div id="chart" class="read"></div><small>Orange marks the chosen orientation. Teal exchanges the endpoints. The horizontal Monge coordinate H supplies scale.</small></section>
+<section class="panel"><div class="kicker">03 / Square levels</div><h2 id="mod"></h2><div id="slots"></div>
+<div id="gap" class="read"></div><p id="level"></p><small>Take the forward difference modulo 4W before dividing by four. Matching levels detect W dividing Mr.</small></section>
+<section class="panel"><div class="kicker">04 / Proper sources of M</div><h2 id="pulse"></h2>
+<p id="sources"></p><div class="read" id="score"></div><p id="explanation"></p>
+<small>Only prime sources with p² ≤ M enter. Cubic prime weight is 3, quintic prime weight is 60. Negative scores measure loss.</small></section>
+<section class="panel span"><div class="kicker">05 / Waves within waves</div><h2 id="block"></h2>
+<div class="bars" id="bars"></div><p id="address" class="read"></p><small id="counter"></small></section></div>
+<nav><a href="../../index.html">Library</a><a href="receipt.json">Replay</a><a href="MongeGrid.lean">Lean geometry</a><a href="NestedPulse.lean">Lean pulses</a></nav>
+<small id="limits"></small></main>
+<script id="tables" type="application/json">{"bound":4619,"exceptions":[5005,85085,1616615],"wheels":[[6,5],[30,7],[210,11]],"primes":[2,3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89,97,101,103,107,109,113,127,131,137,139,149,151,157,163,167,173,179,181,191,193,197,199,211,223,227,229,233,239,241,251,257,263,269,271,277,281,283,293,307,311,313,317,331,337,347,349,353,359,367,373,379,383,389,397,401,409,419,421,431,433,439,443,449,457,461,463,467,479,487,491,499,503,509,521,523,541,547,557,563,569,571,577,587,593,599,601,607,613,617,619,631,641,643,647,653,659,661,673,677,683,691,701,709,719,727,733,739,743,751,757,761,769,773,787,797,809,811,821,823,827,829,839,853,857,859,863,877,881,883,887,907,911,919,929,937,941,947,953,967,971,977,983,991,997,1009,1013,1019,1021,1031,1033,1039,1049,1051,1061,1063,1069,1087,1091,1093,1097,1103,1109,1117,1123,1129,1151,1153,1163,1171,1181,1187,1193,1201,1213,1217,1223,1229,1231,1237,1249,1259],"blocks":{"6":{"0":[3,2,2,2,1],"1":[1,2,2,1,1],"2":[1,2,1,2,1],"3":[0,2,2,2,0],"4":[0,2,1,1,1],"5":[1,1,2,1,1],"6":[1,1,2,1,0],"7":[1,0,2,2,1],"8":[1,1,1,1,1],"9":[1,2,1,1,0],"10":[0,2,2,0,0],"11":[1,1,1,2,1],"12":[0,1,1,2,1],"13":[0,2,0,1,1],"14":[1,1,1,2,1],"15":[0,2,2,0,1],"16":[0,2,0,2,1],"17":[0,1,1,0,0],"18":[1,1,1,1,1],"19":[1,1,1,1,1],"20":[1,1,2,1,0],"21":[1,1,2,1,1],"22":[1,0,2,1,0],"23":[1,1,0,1,1],"24":[0,1,1,2,0],"25":[1,2,0,2,0],"26":[0,1,1,0,1],"27":[1,1,2,1,1],"28":[0,0,2,2,0],"29":[0,2,2,0,0],"30":[0,2,0,1,1],"31":[0,2,1,1,0],"32":[0,2,1,1,0],"33":[1,1,0,2,1],"34":[1,1,1,1,1],"35":[1,1,1,1,0],"36":[0,2,2,1,1],"37":[0,1,1,1,0],"38":[0,1,1,1,0],"39":[1,1,1,1,0],"40":[1,0,2,1,1],"41":[1,1,0,1,1],"42":[0,0,1,2,1],"43":[1,2,2,0,1],"44":[1,1,0,0,0],"45":[0,1,1,1,0],"46":[1,0,0,1,1],"47":[0,0,2,2,1],"48":[0,2,1,1,0],"49":[1,1,2,2,1],"50":[0,1,0,1,0],"51":[1,0,1,2,1],"52":[0,2,0,2,0],"53":[0,2,1,2,1],"54":[1,1,1,0,0],"55":[0,1,2,1,0],"56":[0,0,2,1,1],"57":[0,1,1,1,0],"58":[1,1,1,1,0],"59":[0,1,2,1,0],"60":[1,1,0,1,0],"61":[1,0,1,0,0],"62":[1,2,2,1,1],"63":[0,1,1,1,0],"64":[0,1,1,0,1],"65":[1,0,0,1,1],"66":[0,1,2,2,0],"67":[1,1,1,1,1],"68":[0,0,1,1,1],"69":[0,1,2,1,1],"70":[0,1,1,0,1],"71":[1,2,1,1,0],"72":[1,0,0,1,0],"73":[0,0,2,1,0],"74":[1,0,1,2,0],"75":[1,0,1,2,0],"76":[1,1,2,0,1],"77":[1,0,0,1,1],"78":[1,2,1,0,0],"79":[1,2,1,2,1],"80":[0,1,1,1,0],"81":[0,2,1,0,1],"82":[0,1,2,0,0],"83":[0,0,1,0,0],"84":[1,1,0,2,1],"85":[1,1,0,0,1],"86":[0,1,1,0,1],"87":[0,2,0,1,0],"88":[0,1,1,2,0],"89":[1,1,2,2,1],"90":[0,2,1,1,1],"91":[1,1,0,2,0],"92":[0,1,1,0,1],"93":[1,2,1,0,1],"94":[0,0,2,1,0],"95":[1,2,0,0,1],"96":[0,1,1,1,1],"97":[0,1,1,0,1],"98":[0,0,2,1,1],"99":[1,0,0,0,1],"100":[1,1,0,2,0],"101":[0,2,0,1,0],"102":[1,1,0,2,1],"103":[0,0,0,1,1],"104":[1,0,1,0,0],"105":[0,0,2,1,0],"106":[1,2,0,1,1],"107":[0,2,0,1,0],"108":[0,1,2,1,0],"109":[1,0,0,0,1],"110":[1,1,1,2,1],"111":[1,0,2,0,1],"112":[1,1,1,0,1],"113":[1,0,1,1,0],"114":[0,0,1,0,1],"115":[0,2,2,1,0],"116":[0,1,0,1,0],"117":[1,1,1,2,1],"118":[1,1,1,1,0],"119":[1,1,1,1,0],"120":[0,1,2,1,0],"121":[1,1,1,0,1],"122":[0,1,2,0,0],"123":[1,2,0,1,1],"124":[0,1,1,1,0],"125":[0,1,1,1,1],"126":[0,0,2,1,0],"127":[0,1,1,1,0],"128":[0,2,1,1,0],"129":[0,2,0,1,0],"130":[0,2,1,2,1],"131":[1,0,2,0,0],"132":[0,1,0,0,1],"133":[0,1,2,1,1],"134":[1,1,0,0,1],"135":[1,1,0,1,1],"136":[0,1,1,1,0],"137":[1,0,1,2,1],"138":[0,0,2,1,0],"139":[0,1,0,0,0],"140":[1,1,1,1,1],"141":[1,1,1,1,1],"142":[1,1,1,1,1],"143":[0,1,0,0,0],"144":[0,1,1,1,1],"145":[0,1,1,1,0],"146":[0,1,1,0,1],"147":[0,1,1,0,0],"148":[1,2,1,1,0],"149":[0,1,1,1,0],"150":[0,1,2,2,0],"151":[0,0,1,1,0],"152":[1,1,0,1,0],"153":[1,1,1,0,0],"166":[0,1,1,2,1],"2836":[1,2,1,1,1],"53887":[1,2,2,1,1]},"30":{"0":[10,7,7,6,5,6,5],"1":[6,5,5,4,6,5,4],"2":[6,5,5,2,5,5,5],"3":[6,4,4,4,5,3,6],"4":[4,4,4,4,4,5,5],"5":[4,6,3,3,4,5,4],"6":[4,6,2,3,3,5,4],"7":[7,2,5,4,6,3,4],"8":[4,3,4,4,3,2,7],"9":[3,3,3,5,5,3,5],"10":[3,5,2,3,4,4,5],"11":[3,4,7,3,4,3,1],"12":[5,3,3,3,4,7,5],"13":[4,3,5,3,4,4,3],"14":[4,2,4,3,5,2,2],"15":[3,5,3,4,2,6,4],"16":[4,3,2,5,2,6,4],"17":[4,4,4,3,5,3,4],"18":[3,3,4,3,6,3,2],"19":[5,3,4,3,5,3,1],"20":[5,5,5,1,4,3,3],"21":[2,5,3,5,2,3,3],"23":[1,4,3,4,5,5,4],"405":[1,6,2,2,2,4,4],"7698":[3,7,2,3,2,1,0]},"210":{"0":[46,35,33,32,30,29,27,31,27,27,26],"1":[25,30,26,22,27,26,27,24,24,26,23],"2":[26,26,22,24,26,27,20,25,23,25,23],"36":[18,20,17,16,18,19,19,19,17,21,17],"699":[12,16,13,16,16,14,14,13,13,18,16]}}}</script>
+<script>
+const $=id=>document.getElementById(id), say=(k,t)=>$(k).textContent=t;
+const {bound,exceptions,wheels,primes,blocks}=JSON.parse($("tables").textContent);
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+function ratio(a,b){const k=gcd(Math.abs(a),b);return b===k?String(a/k):(a/k)+"⁄"+(b/k)}
+$("width").innerHTML=wheels.map(([w,p])=>'<option value="'+w+'">'+w+' → '+w*p+'</option>').join("");
+function choose(m,r){$("m").value=m;$("r").value=r;draw()}
+for(const [label,m,r] of [["35 × 6",35,6],["37",37,1],["49",49,1],...exceptions.map((v,j)=>["Rank "+(4+j),v,1])]){
+ const el=document.createElement("button");el.textContent=label;el.onclick=()=>choose(m,r);$("more").appendChild(el)}
+say("limits","The local tables cover M from 2 through "+bound+" and three additional examples. The proofs allow arbitrary positive widths. Only drawing positions are rounded.");
+const pt=(u,v)=>[194+167*u,104-167*v].join(",");
+const outline=[-1,1].map(s=>Array.from({length:301},(_,j)=>{let t=(j-150)/150,k=s*Math.sqrt(1-t*t)/(1+t*t);return (j?"L":"M")+pt(k,k*t)}).join("")).join("");
+function draw(){
+ const m=+$("m").value,r=+$("r").value,w=+$("width").value,q=wheels.find(row=>row[0]===w)[1];
+ const valid=Number.isInteger(m)&&Number.isInteger(r)&&m>=2&&(m<=bound||exceptions.includes(m))&&r>0&&r<m;
+ $("content").hidden=!valid;say("err",valid?"":"Choose an available integer midpoint and a positive integer radius below it.");
+ if(!valid)return;
+ const a=m-r,b=m+r,D=4*w,A=a*a%D,B=b*b%D,slot=(B-A+D)%D/4;
+ say("endpoints",a+"   ←   "+m+"   →   "+b);
+ let y=104-86*a/b;
+ $("triangle").innerHTML='<path fill="#c7e5d9" stroke="#13695c" stroke-width="2" d="M34 104H354L194 '+y+'Z"/><path fill="#f7d4a1" stroke="#a3451e" stroke-width="2" d="M34 104H354L194 190Z"/><path stroke="#122b3a" stroke-dasharray="3 4" d="M194 '+y+'V190"/><g fill="#122b3a" font-size="14"><text x="247" y="24">a = '+a+'</text><text x="247" y="194">b = '+b+'</text><text x="12" y="36">2r = '+2*r+'</text></g>';
+ say("areas","2("+r*a+" + "+r*b+") = "+4*m*r+" = b² − a²");
+ say("recover","2H + r·t = "+m);
+ const t=r/m,u=Math.sqrt(1-t*t)/(1+t*t),cx=194+167*u,cy=167*u*t;
+ $("curve").innerHTML='<path d="M16 104H372M194 6V202" stroke="#d6d5c8"/><path d="'+outline+'" fill="#e6f0ea" stroke="#126057" stroke-width="2"/><path d="M194 104L'+cx+' '+(104-cy)+'" stroke="#b24112"/><circle cx="'+cx+'" cy="'+(104+cy)+'" r="6" fill="#126057"/><circle cx="'+cx+'" cy="'+(104-cy)+'" r="4" fill="#cb4814"/>';
+ say("chart","H = "+ratio(a*b,a+b)+"    ·    t = "+ratio(r,m)+"    ·    ab = "+a*b);
+ say("mod","Square slots modulo "+D);
+ $("slots").innerHTML='<span class="chip">a² ↦ '+A+'</span><span class="chip">b² ↦ '+B+'</span><span class="chip active">'+(B<A?"Wrap":"Direct")+'</span>';
+ say("gap","(("+B+" − "+A+") mod "+D+") / 4 = "+slot);
+ say("level",(slot===0?"Matched. ":"Different. ")+"Mr = "+m*r+" has slot "+slot+" on wheel "+w+".");
+ const hits=primes.filter(p=>p*p<=m&&(m-1)**2%(4*p)===(m+1)**2%(4*p)),k=hits.length;
+ const c=(1-k)*(2-k)*(3-k)/2,f=c*(4-k)*(5-k);
+ say("pulse",m+(k?" is composite":" is prime"));
+ say("sources","Proper prime sources at radius one  ·  "+(hits.join(", ")||"none"));
+ say("score","Rank "+k+"    ·    cubic "+c+"    ·    quintic "+f);
+ say("explanation",k>5?"The quintic has passed its last zero and loses exactness here.":k>3?"The quintic recovers the zero missed by the cubic.":"Both readouts agree after division by their prime weights.");
+ const top=Math.floor(m/(w*q)),j=Math.floor(m/w)%q,counts=blocks[w][top],high=Math.max(1,...counts);
+ say("block","["+top*w*q+", "+(top+1)*w*q+") contains "+counts.reduce((x,y)=>x+y,0)+" primes");
+ $("bars").innerHTML=counts.map((c,index)=>'<div title="Wave '+(top*q+index)+'" class="'+(j===index?"selected":"")+'" style="height:'+(20+77*c/high)+'%">'+c+'</div>').join("");
+ say("address",m+" = "+w*q+" × "+top+" + "+w+" × "+j+" + "+m%w);
+ say("counter","Each bar counts actual primes in a width-"+w+" wave. The highlighted child contains M. The colored bars count each address once.");
+}
+for(const id of ["m","r","width"])$(id).addEventListener("input",draw);
+draw();
+</script></body></html>

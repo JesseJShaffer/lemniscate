@@ -1,0 +1,159 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phoenix · A height bound for every width up to U · Kurama</title><link rel="stylesheet" href="../reader/style.css">
+</head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <a href="../../kurama-reports.html" style="font-size:13px;opacity:.85">← Portal</a> <a href="../../phoenix.html" style="font-size:13px;opacity:.85">Phoenix</a>
+<a href="../README.md">Shelf notes ↗</a></div></header><main><article><small>notes/PhoenixTowerMask/README.md</small><nav><a href="../index.html">All reports</a><a href="../notes/PhoenixTowerMask/README.md">Markdown</a></nav><h1 id="phoenix--a-height-bound-for-every-width-up-to-u" data-line="1">Phoenix · A height bound for every width up to U</h1>
+<p data-line="3">24 December 2026 · Jesse's scale question and Kirara's cubic mask · <a href="../../FlightOfThePhoenix/TowerMask/README.md">Lean package</a> · <a href="../notes/PhoenixTowerMask/lab/towers.py">Replay</a> · <a href="../notes/PhoenixTowerMask/lab/receipt.json">Exact receipt</a> · <a href="013b38be3e7c.html">Previous camp</a></p>
+<p data-line="5"><strong>A single threshold works throughout $0&lt;L\le U$.</strong> For the physical three-tap test with $q=2$ and order eight, <a href="../../FlightOfThePhoenix/TowerMask/SupportRange.lean#L85">above_roof</a> proves</p>
+<p data-line="7">$$
+\forall U&gt;0,\quad\forall,0&lt;L\le U,\quad |t|&gt;T(U)
+\quad\Longrightarrow\quad W_{\rm arch}(L,t)-W_{\rm prime}(L,t)&gt;0.
+$$</p>
+<p data-line="12">No numerical hypothesis or presumed zeta-zero location enters this implication. The height is conservative and can be very large. The remaining inequality includes the whole interior $|t|\le T(U)$ and equality at the threshold. The threshold varies with $U$. This does not imply RH or assert any theorem for all possible test functions.</p>
+<h2 id="1-how-the-two-wings-give-the-height-bound" data-line="14">1. How the two wings give the height bound</h2>
+<p data-line="16">Write $w(v)=\Re\psi(1/4+iv/2)-\log\pi$, $a(v)=5-4\cos(v\log 4)$, $K_L(x)=\operatorname{sinc}^8(Lx/2)$ with $\operatorname{sinc} y=\sin(y)/y$ at nonzero $y$, and $\mu_L=\int_{\mathbb R}K_L(x),dx$. The concrete <a href="../../FlightOfThePhoenix/TowerMask/MovingHeight.lean">archimedean term</a> is</p>
+<p data-line="18">$$
+W_{\rm arch}(L,t)=\frac1{2\pi}\int_{\mathbb R} K_L(x)a(t+x)w(t+x),dx.
+$$</p>
+<p data-line="22"><strong>Reflection.</strong> Of $t+x$ and $t-x$, at least one has absolute value at least $|t|$. Whenever $w(t)\ge0$, the farther wing contributes at least $w(t)$ by <a href="../../FlightOfThePhoenix/CatalanRail/MonotoneRail.lean#L76">absolute-height monotonicity</a> and $a\ge1$. The other contributes at least $-9|w(0)|$ because $1\le a\le9$. This uses the polarity idea even when a pair has opposite signs.</p>
+<p data-line="24"><strong>Integration.</strong> The <a href="../../FlightOfThePhoenix/TowerMask/MovingHeight.lean#L42">integrability proof</a> uses $(1+|x|)(1+x^2)K_L(x)\le4(1+(2/L)^8)$ and the existing linear growth bound on $w$. The even kernel is nonnegative and has positive mass by continuity at zero. Reflecting $x$ in the integral counts the original integral twice, giving</p>
+<p data-line="26">$$
+4\pi W_{\rm arch}(L,t)\ \ge\ \mu_L\big(w(t)-9|w(0)|\big).
+$$</p>
+<p data-line="30"><strong>Width.</strong> Let $A_L$ be the sum of absolute tap amplitudes, before multiplication by cosine. Set</p>
+<p data-line="32">$$
+\mathcal B(U)=\sum_{\substack{p\ {\rm prime},,k\ge1\p^k&lt;4e^{4U}}}
+\frac{\log p}{\sqrt{p^k}}.
+$$</p>
+<p data-line="37">The physical spline is bounded by $1/L$ because a normalized box average preserves a uniform bound and the two-box tent starts at $1/L$. The three magnitudes sum to $5+2+2=9$ and the prime weight supplies a factor two. <a href="../../FlightOfThePhoenix/TowerMask/SupportRange.lean#L55">All taps</a> gives $LA_L\le18\mathcal B(U)$. Meanwhile <a href="../../FlightOfThePhoenix/TowerMask/WidthTail.lean#L9">mass_scale</a> gives $\mu_L=\mu_{1/2}/(2L)$. This is the cancellation of width. A sufficient comparison for every width in the band is</p>
+<p data-line="39">$$
+w(t)&gt;C(U),\qquad C(U)=9|w(0)|+\frac{144\pi,\mathcal B(U)}{\mu_{1/2}}.
+$$</p>
+<p data-line="43">Here $144=4\cdot 2\cdot18$. The formula keeps the positive mass integral symbolic. It needs no rationality assumption on $\pi$, digamma, or the logarithms.</p>
+<p data-line="45"><strong>Six-ruler threshold.</strong> With $\operatorname{rail}_i(v)=4(4i+1)/((4i+1)^2+4v^2)$ define</p>
+<p data-line="47">$$
+c=\log\pi+\frac16+\sum_{i=0}^5\operatorname{rail}_i(0),\qquad
+T(U)=2\exp(C(U)+c).
+$$</p>
+<p data-line="52">The <a href="../../FlightOfThePhoenix/TowerMask/WidthTail.lean#L55">shifted digamma bound</a> gives $w(t)\ge\log(|t|/2)-c$ for $t\ne0$. At a specific width one can replace $C(U)$ by $9|w(0)|+4\pi A_L/\mu_L$. <a href="../../FlightOfThePhoenix/TowerMask/WidthTail.lean#L46">from_pronic</a> also permits the height-dependent cofactor estimate at any shift $m$. These are sufficient conditions. The theorem gives no numerical onset at 18 or 121.</p>
+<p data-line="54"><strong>How conservative is this threshold?</strong> A paper check using the <a href="../notes/PhoenixTowerMask/lab/receipt.json">exact replay</a> gives $\mathcal B(1/2)&gt;8$. For $|x|\le4$ the kernel at width ½ is at most one. Outside, it is at most $(4/|x|)^8$. Integrating these two bounds gives $\mu_{1/2}\le 8+8/7=64/7$. Even discarding the positive offset and the pit cost, the exponent in $T(1/2)$ exceeds $144\cdot3\cdot8\cdot7/64=378$. The degree-six Taylor sum for $\exp(7/3)$ exceeds 10, so <strong>this particular sufficient threshold exceeds $10^{162}$</strong>. This estimate of the threshold is separate from the Lean proof. It says nothing about the earliest height where positivity holds. The enormous gap explains why tighter signed estimates still matter.</p>
+<h2 id="2-what-changes-at-a-promotion" data-line="56">2. What changes at a promotion</h2>
+<p data-line="58"><a href="../../FlightOfThePhoenix/TowerMask/OwnerBank.lean">OwnerBank</a> uses the pure-power support envelope $S_L={p^k:k\ge1,\ p^k&lt;4e^{4L}}$. An address can lie inside this envelope while some or all taps vanish. The exclusive natural bound is the ceiling, so exact equality at the endpoint costs zero. The <a href="../../ExactFlickerTheorem/PrimePulseGenerator/RecursivePrimeWaveBankPromotion.lean">generated bank</a> covers the envelope once its bank lead reaches the ceiling. Lean proves such a stage exists. Its $(p,k)$ sum and the physical sum coincide for every row price. The inverse uses the LPF coordinate and FTDM pulse depth, and the canonical roles reconstruct $R S^2 C^3$. The <a href="../../FlightOfThePhoenix/TowerMask/OwnerBank.lean#L28">fixed slice</a> agrees identically with the previous 16-address price.</p>
+<p data-line="60">For $2\le k\le p$ the v422 rising and falling products bracket $p^k$. The <a href="../../FlightOfThePhoenix/TowerMask/OrigamiBank.lean">admission test</a> falls back to $p+2H_k(p)=p^k$ both on overlap and outside this domain, including $p=2,k=3$. This prevents a missing cube. Under promotion from $L$ to $U$, the signed change in the prime sum is exactly</p>
+<p data-line="62">$$
+\sum_{n\in S_L}(b_U(n,t)-b_L(n,t))
++\sum_{n\in S_U\setminus S_L} b_U(n,t),
+$$</p>
+<p data-line="67">where $b$ already includes all three signed taps. <a href="../../FlightOfThePhoenix/TowerMask/WidthTail.lean#L97">signed_step</a> preserves both terms and the archimedean change.</p>
+<p data-line="69">The replay uses the local EFT prime and cardinal banks, integer interval arithmetic and a normalized dilation of the half-width spline. The final two columns are changes at $t=0$, rounded for display, relative to the preceding width. The <a href="../notes/PhoenixTowerMask/lab/receipt.json">receipt</a> stores outward endpoints in trillionths.</p>
+<table data-line="71">
+<thead>
+<tr>
+<th>Width</th>
+<th style="text-align:right">Addresses</th>
+<th style="text-align:right">Owners</th>
+<th style="text-align:right">Max depth</th>
+<th style="text-align:right">Active central / up / down taps</th>
+<th style="text-align:right">Old rows</th>
+<th style="text-align:right">New rows</th>
+</tr>
+</thead>
+<tbody data-line="73">
+<tr>
+<td>1/4</td>
+<td style="text-align:right">7</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">1 / 0 / 7</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr data-line="74">
+<td>1/2</td>
+<td style="text-align:right">16</td>
+<td style="text-align:right">10</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">5 / 0 / 16</td>
+<td style="text-align:right">+1.420782</td>
+<td style="text-align:right">−0.167444</td>
+</tr>
+<tr data-line="75">
+<td>3/4</td>
+<td style="text-align:right">31</td>
+<td style="text-align:right">22</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">12 / 4 / 31</td>
+<td style="text-align:right">+1.633335</td>
+<td style="text-align:right">−0.005349</td>
+</tr>
+<tr data-line="76">
+<td>1</td>
+<td style="text-align:right">61</td>
+<td style="text-align:right">47</td>
+<td style="text-align:right">7</td>
+<td style="text-align:right">24 / 9 / 61</td>
+<td style="text-align:right">+1.240056</td>
+<td style="text-align:right">−0.000867</td>
+</tr>
+<tr data-line="77">
+<td>5/4</td>
+<td style="text-align:right">129</td>
+<td style="text-align:right">108</td>
+<td style="text-align:right">9</td>
+<td style="text-align:right">47 / 19 / 129</td>
+<td style="text-align:right">+0.855242</td>
+<td style="text-align:right">−0.000289</td>
+</tr>
+</tbody>
+</table>
+<p data-line="79">The former omission of the up tap would already lose four terms at $L=3/4$. All four promotions have opposite signs on old versus new contributions at this height. That is a finite observation. No uniform sign for a promotion is assumed.</p>
+<h2 id="3-audit-of-the-supplied-leads" data-line="81">3. Audit of the supplied leads</h2>
+<ul data-line="83">
+<li>The <a href="../../FlightOfThePhoenix/TowerMask/INPUT.log">original sample log</a> contains 13 diagnostics involving the derivative chain, inferred measure and integrand, and competing interval namespaces. <a href="../../FlightOfThePhoenix/TowerMask/SixthDerivativeAndCubicMaskBounds.lean">The repaired copy</a> preserves all 23 named results. The raw term structure does not validate itself. <a href="../../FlightOfThePhoenix/TowerMask/TapDerivative.lean#L59">tap_spec</a> supplies the actual owner, depth, lane, rotor and frequency. A residue modulo six is only a lane. The RSC triple and the analytic phase stay separate.</li>
+<li>Phoenix already used <a href="../../FlightOfThePhoenix/lean/SourceUpdate.lean">PrimeEX and FTDM</a> and <a href="../../FlightOfThePhoenix/Scales/NewtonScale.lean">canonical RSC</a>. The new work connects them to the variable-width operator. <a href="../../FlightOfThePhoenix/TowerMask/TapDerivative.lean#L91">price_sixth</a> proves the actual iterated derivative. An absolute sum of candidate terms alone would leave that identification to the caller.</li>
+<li>All four linked sources <a href="../../FlightOfThePhoenix/TowerMask/SOURCES.sha256">match the local SHA-256 fingerprints</a>. The <a href="../../ExactFlickerTheorem/research/FlexponentKorialHorizonsSemiprimeKLikeAndOrigamiPowerNets_v422/FlexponentKorialHorizonsSemiprimeKLikeAndOrigamiPowerNetsBridge.lean#L442">v422 net</a> has an all-order theorem with domain restrictions. Its <a href="../../ExactFlickerTheorem/research/FlexponentKorialHorizonsSemiprimeKLikeAndOrigamiPowerNets_v422/README.md">15.48-fold gain</a> is a finite measurement. The <a href="../../ExactFlickerTheorem/research/TwinPrimesAlternatingInertPowerTowerDomino_v426/AlternatingInertPowerTowerAndPronicFlexponentBridge.lean#L299">alternating inert tower</a> belongs to v426. Its density cannot replace a signed spline amplitude. The unsquared geometric factor is $1/\sqrt p$ per step. A squared reciprocal weight is where $1/p$ applies.</li>
+<li><a href="../../ExactFlickerTheorem/RiemannHypothesis/Research/OptionCThreeBurners/Burner7_DirectRHT121ZeroHypothesisUnconditionalClosureMasterBridge.lean#L117">Burner 7</a> lists 38 ordinates and covers zeros in the strict upper strip below 121. The displayed conclusion gives no separate multiplicity theorem. <a href="../../ExactFlickerTheorem/RiemannHypothesis/Research/OptionCThreeBurners/Burner8_AllHeightXiDslopeArgSplitStirlingAndPrefixTailBisectionBridge.lean#L719">Burner 8</a> excludes the endpoint via horizontal negativity and reflection. Its count with a supplied multiplicity function assumes unit multiplicity in the prefix. Sixteen cached dependencies used release-candidate headers. The <a href="../../FlightOfThePhoenix/TowerMask/HEIGHT.log">private stable rebuild</a> checked their sources and the final theorem's axioms.</li>
+<li><a href="../../ExactFlickerTheorem/RiemannHypothesis/ComplexBridge/AllHeightXiLogGammaEulerMaclaurinAndPrefixTailCore.lean#L280">The general split</a> reduces a zero-location problem to a tail given a prefix. <a href="../../ExactFlickerTheorem/Goldbach/Research/PairedContinuation/OuroborosV409d_PhoenixRH439HardyProjectedFivePoleAndOrielTrifectaBridge.lean#L95">The five-pole collar</a> still requires the projected transfer. Neither supplies the sign of this test. The new bound uses the concrete integrand directly.</li>
+</ul>
+<h2 id="4-the-fixed-interval-and-the-cubic-mask" data-line="89">4. The fixed interval and the cubic mask</h2>
+<p data-line="91">Take $L=1/2$ and $9/2\le t\le18$. The old <a href="12e1c1581b89.html">signed comparison</a> retains ten owner rows plus two pools of six residual addresses in total. Its signed discrepancy includes the moving polynomial penalty. Denote that discrepancy by $D_R$ at integration radius $R$.</p>
+<p data-line="93">On each of 54 cells, let $u=32(t-c)$ and use the six nodes $\pm1,\pm3,\pm4$. The sample's two factorizations give the sharp maximum of $|(u^2-1)(u^2-9)(u^2-16)|$ at $u^2=13/3$. <a href="../../FlightOfThePhoenix/TowerMask/MaskRolle.lean">MaskRolle</a> constructs the extra zero, sorts the seven distinct zeros, and applies Rolle six times. Node equality is handled separately. This discharges the sample's assumed remainder formula. The maximum interpolation cost if $|D_R^{(6)}|\le32$ is</p>
+<p data-line="95">$$
+\frac{32}{6!,32^6}\cdot\frac{4900}{27}
+=\frac{245}{32614907904}&lt;\frac{7512}{10^{12}}.
+$$</p>
+<p data-line="100"><a href="../../FlightOfThePhoenix/TowerMask/BernsteinWindow.lean">BernsteinWindow</a> proves the exact coefficient map and transfer using a common lower bound for the six controls per cell. The replay checks all 324 controls per radius from the 271 distinct saved nodes and verifies all input source hashes. It uses the older quadrature and calculus estimates as paper inputs.</p>
+<table data-line="102">
+<thead>
+<tr>
+<th>Radius</th>
+<th style="text-align:right">Paper bound on sixth derivative, rounded up</th>
+<th style="text-align:right">Control floor in trillionths</th>
+<th style="text-align:right">Comparison allowance in trillionths</th>
+<th style="text-align:right">Conditional physical floor in trillionths</th>
+</tr>
+</thead>
+<tbody data-line="104">
+<tr>
+<td>25</td>
+<td style="text-align:right">31.667873</td>
+<td style="text-align:right">−726,778</td>
+<td style="text-align:right">734,290</td>
+<td style="text-align:right">111,947,952</td>
+</tr>
+<tr data-line="105">
+<td>128</td>
+<td style="text-align:right">31.425827</td>
+<td style="text-align:right">−1,123</td>
+<td style="text-align:right">8,635</td>
+<td style="text-align:right">112,673,607</td>
+</tr>
+</tbody>
+</table>
+<p data-line="107">The physical floor uses $112718947-36705-\text{allowance}$ in trillionths. Both radii use <a href="../../FlightOfThePhoenix/Polarity/PositiveTails.lean#L126">one-sided exterior positivity</a>. The short computation uses fewer offsets. The long computation leaves the stronger margin.</p>
+<p data-line="109"><strong>Next proof.</strong> For either radius discharge <a href="../../FlightOfThePhoenix/TowerMask/BernsteinWindow.lean#L74">Inputs</a>. The sixth derivative of the signed discrepancy must be bounded by 32 including boundary terms. The nodal enclosures must imply the corresponding control floors in Lean. A cap on just the prime sum does not discharge the first premise. For the width problem the next useful improvement is to charge $9|w(0)|$ only on the offsets where the nearer wing has absolute height below $6.2899$.</p>
+<nav><a href="../index.html">All reports</a><a href="../notes/PhoenixTowerMask/README.md">Markdown</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

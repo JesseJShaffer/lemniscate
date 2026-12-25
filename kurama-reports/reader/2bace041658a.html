@@ -1,0 +1,475 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kurama v419 declarations · Kurama</title><link rel="stylesheet" href="../reader/style.css">
+</head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <a href="../../kurama-reports.html" style="font-size:13px;opacity:.85">← Portal</a> <a href="../../phoenix.html" style="font-size:13px;opacity:.85">Phoenix</a>
+<a href="../README.md">Shelf notes ↗</a></div></header><main><article><small>archive/Astra_Kurama9thTail_CoupledFTDMFPSKQAMConicAndEndpointTower_v419/SIGNATURES.md</small><nav><a href="../index.html">All reports</a><a href="../archive/Astra_Kurama9thTail_CoupledFTDMFPSKQAMConicAndEndpointTower_v419/SIGNATURES.md">Markdown</a><a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_CoupledFTDMFPSKQAMConicAndEndpointTower_v419/SIGNATURES.md">Original in research</a></nav><h1 id="kurama-v419-declarations" data-line="1">Kurama v419 declarations</h1>
+<p data-line="3">Lean 4.36.0-rc1 signatures in source order within each module.</p>
+<pre><code data-line="5" class="language-lean">Kurama419.arcMask : (ℕ → ℤ) → ℕ → ℕ → Finset ℕ
+Kurama419.arcPeriod : Finset ℕ → ℕ
+Kurama419.arcTeeth : (ℕ → ℤ) → Finset ℕ → Finset ℕ
+Kurama419.arcRead : (ℕ → ℤ) → ℕ → ℕ → ℤ
+@Kurama419.arc_period_pos : ∀ {z : ℕ} {S : Finset ℕ},
+  S ⊆ ExactFlickerTheorem.Research.CubicRSCTrapezoidGrammar.pulseBank z → 0 &lt; Kurama419.arcPeriod S
+@Kurama419.arc_fiber_count : ∀ {z : ℕ} {S : Finset ℕ} (f : ℕ → ℤ) (R : ℕ),
+  S ⊆ ExactFlickerTheorem.Research.CubicRSCTrapezoidGrammar.pulseBank z →
+    (∀ p ∈ ExactFlickerTheorem.Research.CubicRSCTrapezoidGrammar.pulseBank z,
+        ∀ (b t : ℕ), b % p = t % p → (↑p ∣ f b ↔ ↑p ∣ f t)) →
+      ∑ t ∈ Kurama419.arcTeeth f S, Kurama412.phaseGap 0 R (Kurama419.arcPeriod S) t =
+        {b ∈ Finset.Ioc 0 R | ∀ p ∈ S, ↑p ∣ f b}.card
+Kurama419.arc_site_sum : ∀ (P : Finset ℕ) (y : ℤ),
+  (if ∀ p ∈ P, ¬↑p ∣ y then 1 else 0) = ∑ S ∈ P.powerset, (-1) ^ S.card * if ∀ p ∈ S, ↑p ∣ y then 1 else 0
+Kurama419.arc_mask_exact : ∀ (f : ℕ → ℤ) (z R : ℕ),
+  (∀ p ∈ ExactFlickerTheorem.Research.CubicRSCTrapezoidGrammar.pulseBank z,
+      ∀ (b t : ℕ), b % p = t % p → (↑p ∣ f b ↔ ↑p ∣ f t)) →
+    ↑(Kurama419.arcMask f z R).card = Kurama419.arcRead f z R
+Kurama419.prismWeight : ℕ → ℕ
+Kurama419.prismSquare : ℕ → ℕ → ℕ
+Kurama419.prismCeiling : ℕ → ℕ → ℕ
+Kurama419.prism_weight_shift : ∀ (t : ℕ), Kurama419.prismWeight (t + 1) = t ^ 2
+Kurama419.prism_weight_identity : ∀ (s : Finset ℕ), Kurama419.prismWeight s.card + s.card = 1 + s.offDiag.card
+Kurama419.prism_square_balance : ∀ (N D : ℕ),
+  Kurama419.prismSquare N D + ∑ x ∈ Kurama419.prismRows N D, (Kurama419.prismHits N D x).card =
+    (Kurama419.prismRows N D).card + ∑ ab ∈ (Kurama419.prismKeys N D).offDiag, (Kurama419.prismCharged N D ab).card
+@Kurama419.prism_square_floor : ∀ {N D : ℕ},
+  D ≤ Kurama417.fifthHead N → Kurama418.hostCount N 4 ≤ Kurama419.prismSquare N D
+Kurama419.prism_weight_coupon : ∀ (s : Finset ℕ),
+  Kurama419.prismWeight s.card ≤ (if s.card = 0 then 1 else 0) + s.offDiag.card
+Kurama419.prism_square_ceiling : ∀ (N D : ℕ), Kurama419.prismSquare N D ≤ Kurama419.prismCeiling N D
+@Kurama419.prism_clock_bound : ∀ {N D : ℕ},
+  D ≤ Kurama417.fifthHead N → Kurama418.hostCount N 4 ≤ Kurama418.C₃ N / 24 + Kurama419.prismPrice N D
+@Kurama419.prism_clock_lower : ∀ {N D : ℕ},
+  2 ≤ N →
+    D ≤ Kurama417.fifthHead N →
+      14 * ↑(Kurama418.hostCount N 1) - 64 * ↑(Kurama419.prismCeiling N D) - 64 * ↑(Kurama418.tripleDebt N).card ≤
+        Kurama418.shellLower N
+@Kurama419.prism_clock_gate : ∀ {N D : ℕ},
+  2 ≤ N →
+    D ≤ Kurama417.fifthHead N →
+      32 * (Kurama419.prismCeiling N D + (Kurama418.tripleDebt N).card) + 7 * Kurama417.fifthCubes N &lt;
+          7 * Kurama418.hostCount N 1 →
+        ExactFlickerTheorem.Research.FirstWave.ShellPrime N
+Kurama419.collisionKey : ℕ → ℕ → ℕ
+Kurama419.conicAmplitude : ℕ → ℕ
+Kurama419.carrierWord : ℕ → ℕ → ExactFlickerTheorem.Topologies.Domains.SignedIntegerDomains.GaussInt
+@Kurama419.collision_key : ∀ {N x : ℕ},
+  x ∈ ExactFlickerTheorem.Research.LegendreAllNWaveExpirationAssault.railRows N →
+    Kurama419.collisionKey N x =
+      1 + (ExactFlickerTheorem.Research.LegendreAllNWaveExpirationAssault.fullCells N x).card.choose 2
+@Kurama419.carrier_cases : ∀ {N x : ℕ},
+  2 ≤ N →
+    x ∈ Kurama417.fifthScreen N →
+      have r := (ExactFlickerTheorem.Research.LegendreAllNWaveExpirationAssault.fullCells N x).card;
+      have word := Kurama419.carrierWord N x;
+      r = 0 ∧ Kurama419.collisionKey N x = 1 ∧ word = { re := 0, im := 0 } ∨
+        r = 1 ∧ Kurama419.collisionKey N x = 1 ∧ word = { re := 0, im := 7 } ∨
+          r = 2 ∧ Kurama419.collisionKey N x = 2 ∧ word = { re := -16, im := 0 } ∨
+            r = 4 ∧ Kurama419.collisionKey N x = 7 ∧ word = { re := 0, im := -32 } ∨
+              r = 8 ∧ Kurama419.collisionKey N x = 29 ∧ word = { re := 0, im := 0 }
+@Kurama419.carrier_score : ∀ {N x : ℕ},
+  2 ≤ N →
+    x ∈ Kurama417.fifthScreen N →
+      (Kurama419.carrierWord N x).im =
+        Kurama418.hostScore (ExactFlickerTheorem.Research.LegendreAllNWaveExpirationAssault.fullCells N x).card
+Kurama419.Probe : Type
+Kurama419.probeRead : ℕ → ℕ → Kurama419.Probe → ℤ
+Kurama419.packetInput : ℕ →
+  Kurama419.Probe → ExactFlickerTheorem.FTDM_Orthogonal_WaveModulator.SquierLDLTB4NilpotentDualAndColumnFPSKCore.Vec8
+Kurama419.conicFrame : ℕ →
+  Kurama419.Probe → ExactFlickerTheorem.FTDM_Orthogonal_WaveModulator.SquierLDLTB4NilpotentDualAndColumnFPSKCore.Vec8
+Kurama419.packetLane : Fin 8 →
+  ExactFlickerTheorem.FTDM_Orthogonal_WaveModulator.SquierLDLTB4NilpotentDualAndColumnFPSKCore.Vec8 → ℤ
+Kurama419.demodulate : (Kurama419.Probe →
+    ExactFlickerTheorem.FTDM_Orthogonal_WaveModulator.SquierLDLTB4NilpotentDualAndColumnFPSKCore.Vec8) →
+  Fin 8 → Kurama419.Probe → ℤ
+Kurama419.laneSites : ℕ → Fin 8 → Finset ℕ
+Kurama419.laneCount : ℕ → Fin 8 → ℕ → ℤ
+Kurama419.packet_lane_eq : ∀ (A : Finset ℕ) (w : ℕ → ℤ) (i : Fin 8),
+  Kurama419.packetLane i (Kurama419.railPacket A w) = Kurama419.laneSum A w i
+Kurama419.demodulate_eq : ∀ (N : ℕ) (i : Fin 8) (p : Kurama419.Probe),
+  Kurama419.demodulate (Kurama419.conicFrame N) i p = ∑ x ∈ Kurama419.laneSites N i, Kurama419.probeRead N x p
+Kurama419.frame_parseval : ∀ (N : ℕ) (p : Kurama419.Probe),
+  ExactFlickerTheorem.FTDM_Orthogonal_WaveModulator.SquierLDLTB4NilpotentDualAndColumnFPSKCore.energy8
+      (Kurama419.conicFrame N p) =
+    8 *
+      ExactFlickerTheorem.FTDM_Orthogonal_WaveModulator.SquierLDLTB4NilpotentDualAndColumnFPSKCore.energy8
+        (Kurama419.packetInput N p)
+Kurama419.frame_inversion : ∀ (N : ℕ) (p : Kurama419.Probe),
+  Kurama419.unpackPacket (Kurama419.conicFrame N p) = Kurama419.packetInput N p
+Kurama419.siteBit : ℕ → ℕ → ℕ → ℤ
+Kurama419.lane_bit_sum : ∀ (N : ℕ) (i : Fin 8) (r : ℕ),
+  ∑ x ∈ Kurama419.laneSites N i, Kurama419.siteBit N x r = Kurama419.laneCount N i r
+@Kurama419.probe_equations : ∀ {N x : ℕ},
+  2 ≤ N →
+    x ∈ Kurama417.fifthScreen N →
+      have z := Kurama419.probeRead N x;
+      have h := Kurama419.siteBit N x;
+      z Kurama419.Probe.magnitude + z Kurama419.Probe.quadrature = 14 * h 1 ∧
+        -z Kurama419.Probe.inPhase = 16 * h 2 ∧
+          z Kurama419.Probe.magnitude - z Kurama419.Probe.quadrature = 64 * h 4 ∧
+            z Kurama419.Probe.octet = h 8 ∧ z Kurama419.Probe.reference = h 0 + h 1 + h 2 + h 4 + h 8
+@Kurama419.lane_equations : ∀ {N : ℕ},
+  2 ≤ N →
+    ∀ (i : Fin 8),
+      have z := Kurama419.demodulate (Kurama419.conicFrame N) i;
+      have h := Kurama419.laneCount N i;
+      z Kurama419.Probe.magnitude + z Kurama419.Probe.quadrature = 14 * h 1 ∧
+        -z Kurama419.Probe.inPhase = 16 * h 2 ∧
+          z Kurama419.Probe.magnitude - z Kurama419.Probe.quadrature = 64 * h 4 ∧
+            z Kurama419.Probe.octet = h 8 ∧ z Kurama419.Probe.reference = h 0 + h 1 + h 2 + h 4 + h 8
+Kurama419.recoverBins : (Kurama419.Probe → ℤ) → ℤ × ℤ × ℤ × ℤ × ℤ
+@Kurama419.frame_bins : ∀ {N : ℕ},
+  2 ≤ N →
+    ∀ (i : Fin 8),
+      Kurama419.recoverBins (Kurama419.demodulate (Kurama419.conicFrame N) i) =
+        (Kurama419.laneCount N i 0, Kurama419.laneCount N i 1, Kurama419.laneCount N i 2, Kurama419.laneCount N i 4,
+          Kurama419.laneCount N i 8)
+Kurama419.frame_dc : ∀ (N : ℕ) (p : Kurama419.Probe),
+  (Kurama419.conicFrame N p).x0 = ∑ x ∈ Kurama417.fifthScreen N, Kurama419.probeRead N x p
+@Kurama419.quadrature_falling : ∀ {N : ℕ},
+  2 ≤ N →
+    (Kurama419.conicFrame N Kurama419.Probe.quadrature).x0 =
+      7 * ↑(Kurama418.C₁ N) - 7 * ↑(Kurama418.C₂ N) + ↑(Kurama418.C₃ N)
+@Kurama419.quadrature_layers : ∀ {N : ℕ},
+  2 ≤ N →
+    (Kurama419.conicFrame N Kurama419.Probe.quadrature).x0 =
+      7 * ↑(Kurama418.hostCount N 1) - 32 * ↑(Kurama418.hostCount N 4)
+@Kurama419.quadrature_lower : ∀ {N : ℕ},
+  2 ≤ N →
+    2 * (Kurama419.conicFrame N Kurama419.Probe.quadrature).x0 =
+      Kurama418.shellLower N + 64 * ↑(Kurama418.tripleDebt N).card
+@Kurama419.quadrature_iff : ∀ {N : ℕ},
+  2 ≤ N →
+    (7 * ↑(Kurama417.fifthCubes N) &lt; (Kurama419.conicFrame N Kurama419.Probe.quadrature).x0 ↔
+      32 * Kurama418.hostCount N 4 + 7 * Kurama417.fifthCubes N &lt; 7 * Kurama418.hostCount N 1)
+@Kurama419.quadrature_gate : ∀ {N : ℕ},
+  2 ≤ N →
+    7 * ↑(Kurama417.fifthCubes N) &lt; (Kurama419.conicFrame N Kurama419.Probe.quadrature).x0 →
+      ExactFlickerTheorem.Research.FirstWave.ShellPrime N
+Kurama419.endpointDeficit : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ
+@Kurama419.endpoint_bounds : ∀ {N z R S B L h : ℕ},
+  Kurama419.StripFit N z R S →
+    0 &lt; L →
+      24 ∣ L →
+        (∀ p ∈ L.primeFactors, p ≤ z) →
+          Kurama418.towerPooled N B h (ExactFlickerTheorem.Research.CubicRSCTrapezoidGrammar.pulse1Survivors 6 N z)
+                Kurama407.coneCredit ≤
+              Kurama419.endpointDeficit N z R S B h ∧
+            Kurama417.conicLoss (ExactFlickerTheorem.Research.CubicRSCTrapezoidGrammar.pulse1Survivors 6 N z)
+                Kurama407.coneCredit ≤
+              Kurama419.lossEndpoint N L
+@Kurama419.strip_cycle_floor : ∀ {N z R S B h l m : ℕ},
+  Kurama419.StripFit N z R S →
+    Kurama417.conicLoss (ExactFlickerTheorem.Research.CubicRSCTrapezoidGrammar.pulse1Survivors 6 N z)
+          Kurama407.coneCredit ≤
+        l →
+      (Kurama417.missingCycle N z).card ≤ m →
+        Kurama418.polynomialFloor N B h (Kurama419.endpointDeficit N z R S B h) l m ≤ Kurama417.cycleFloor N z
+@Kurama419.arc_count_cap : ∀ {N z R S : ℕ},
+  Kurama419.StripFit N z R S →
+    Kurama419.arcMass N z R S ≤ 2 * (ExactFlickerTheorem.Research.CubicRSCTrapezoidGrammar.pulse1Survivors 6 N z).card
+@Kurama419.loss_cap_size : ∀ {N z L : ℕ},
+  0 &lt; L →
+    (∀ p ∈ L.primeFactors, p ≤ z) →
+      6 * (ExactFlickerTheorem.Research.CubicRSCTrapezoidGrammar.pulse1Survivors 6 N z).card ≤
+        Kurama419.lossEndpoint N L
+@Kurama419.endpoint_zero : ∀ {N z R S B L h m : ℕ},
+  Kurama419.StripFit N z R S →
+    0 &lt; L →
+      (∀ p ∈ L.primeFactors, p ≤ z) →
+        Kurama418.polynomialFloor N B h (Kurama419.endpointDeficit N z R S B h) (Kurama419.lossEndpoint N L) m = 0
+@Kurama419.factorial_clip_fit : ∀ {D k : ℕ}, 4 ≤ k → k ≤ D → Kurama419.ClipFit k.factorial D
+@Kurama419.factorial_slot_iff : ∀ {k u : ℕ} {ab : ℕ × ℕ},
+  4 ≤ k →
+    (u % k.factorial ∈ Kurama419.parentSlots k.factorial ab ↔
+      ExactFlickerTheorem.Research.CubicRSCTrapezoidGrammar.isZRough k u ∧
+        ExactFlickerTheorem.Research.LegendreAllNWaveExpirationAssault.railAccept (u * (ab.1 * ab.2)) ab.1 ∧
+          ExactFlickerTheorem.Research.LegendreAllNWaveExpirationAssault.railAccept (u * (ab.1 * ab.2)) ab.2)
+@Kurama419.parent_slot_down : ∀ {L K u : ℕ} {ab : ℕ × ℕ},
+  0 &lt; L → 12 ∣ L → L ∣ K → u % K ∈ Kurama419.parentSlots K ab → u % L ∈ Kurama419.parentSlots L ab
+@Kurama419.parent_price_down : ∀ {N D L K : ℕ},
+  0 &lt; L → 0 &lt; K → 12 ∣ L → L ∣ K → Kurama419.parentPrice N D K ≤ Kurama419.parentPrice N D L
+@Kurama419.factorial_price_down : ∀ {N D k j : ℕ},
+  4 ≤ j → j ≤ k → Kurama419.parentPrice N D k.factorial ≤ Kurama419.parentPrice N D j.factorial
+@Kurama419.factorial_clock_gate : ∀ {N D k : ℕ},
+  2 ≤ N →
+    4 ≤ k →
+      k ≤ D →
+        D ≤ Kurama417.fifthHead N →
+          32 * (Kurama419.parentCeiling N D k.factorial + (Kurama418.tripleDebt N).card) + 7 * Kurama417.fifthCubes N &lt;
+              7 * Kurama418.hostCount N 1 →
+            ExactFlickerTheorem.Research.FirstWave.ShellPrime N
+@Kurama419.cube_factorial : ∀ {r : ℕ}, 8 ≤ r → 54 * r ^ 3 &lt; r.factorial
+@Kurama419.width_rung_fit : ∀ {N : ℕ},
+  2020 ≤ N → 5 ≤ Kurama415.clockDepth N 1 ∧ Kurama415.clockDepth N 1 ≤ Kurama417.fifthHead N / 3
+@Kurama419.width_parent_gate : ∀ {N : ℕ},
+  2020 ≤ N →
+    32 *
+            (Kurama419.parentCeiling N (Kurama417.fifthHead N / 3) (Kurama415.clockDepth N 1).factorial +
+              (Kurama418.tripleDebt N).card) +
+          7 * Kurama417.fifthCubes N &lt;
+        7 * Kurama418.hostCount N 1 →
+      ExactFlickerTheorem.Research.FirstWave.ShellPrime N
+Kurama419.lossSlot : ℕ → ℕ
+Kurama419.lossEndpoint : ℕ → ℕ → ℕ
+Kurama419.credit_cases : ∀ (D : ℤ) (x : ℕ),
+  Kurama407.coneCredit D x = 0 ∨ Kurama407.coneCredit D x = 1 ∨ Kurama407.coneCredit D x = 2
+@Kurama419.loss_two_charts : ∀ {A C : ℤ},
+  A ≠ C → ∀ (x : ℕ), ∑ D ∈ {A, C}, ∑ E ∈ {A, C}, (Kurama407.coneCredit D x - Kurama407.coneCredit E x) ≤ 2
+@Kurama419.loss_three_charts : ∀ {A C F : ℤ},
+  A ≠ C →
+    A ≠ F →
+      C ≠ F → ∀ (x : ℕ), ∑ D ∈ {A, C, F}, ∑ E ∈ {A, C, F}, (Kurama407.coneCredit D x - Kurama407.coneCredit E x) ≤ 4
+Kurama419.loss_slot_bound : ∀ (x : ℕ),
+  Kurama417.chartScale x * Kurama417.chartLoss Kurama407.coneCredit x ≤ Kurama419.lossSlot x
+@Kurama419.pulse_to_unit_bin : ∀ {N z B x : ℕ},
+  0 &lt; B →
+    (∀ p ∈ B.primeFactors, p ≤ z) →
+      x ∈ ExactFlickerTheorem.Research.CubicRSCTrapezoidGrammar.pulse1Survivors 6 N z → x % B ∈ Kurama418.unitBins B
+@Kurama419.loss_endpoint_bound : ∀ {N z B : ℕ},
+  0 &lt; B →
+    24 ∣ B →
+      (∀ p ∈ B.primeFactors, p ≤ z) →
+        Kurama417.conicLoss (ExactFlickerTheorem.Research.CubicRSCTrapezoidGrammar.pulse1Survivors 6 N z)
+            Kurama407.coneCredit ≤
+          Kurama419.lossEndpoint N B
+Kurama419.ClipFit : ℕ → ℕ → Prop
+Kurama419.parentSlots : ℕ → ℕ × ℕ → Finset ℕ
+Kurama419.quotientClip : ℕ → ℕ × ℕ → Finset ℕ
+Kurama419.parentClip : ℕ → ℕ → ℕ × ℕ → ℕ
+Kurama419.parentPrice : ℕ → ℕ → ℕ → ℕ
+@Kurama419.parent_clip_card : ∀ {N L : ℕ} {ab : ℕ × ℕ},
+  0 &lt; L → Kurama419.parentClip N L ab = {u ∈ Kurama419.quotientClip N ab | u % L ∈ Kurama419.parentSlots L ab}.card
+@Kurama419.charged_sign : ∀ {N D x : ℕ},
+  x ∈ Kurama419.prismRows N D →
+    ∀ {p : ℕ},
+      p ∈ Kurama419.prismHits N D x → ExactFlickerTheorem.Research.LegendreAllNWaveExpirationAssault.railAccept x p
+@Kurama419.charged_slot : ∀ {N L D x : ℕ} {ab : ℕ × ℕ},
+  Kurama419.ClipFit L D → x ∈ Kurama419.prismCharged N D ab → x / (ab.1 * ab.2) % L ∈ Kurama419.parentSlots L ab
+@Kurama419.parent_charge_clip : ∀ {N L D : ℕ} {ab : ℕ × ℕ},
+  Kurama419.ClipFit L D →
+    ab ∈ (Kurama419.prismKeys N D).offDiag → (Kurama419.prismCharged N D ab).card ≤ Kurama419.parentClip N L ab
+@Kurama419.parent_price_le : ∀ {N L D : ℕ}, 0 &lt; L → Kurama419.parentPrice N D L ≤ Kurama419.prismPrice N D
+Kurama419.parentCeiling : ℕ → ℕ → ℕ → ℕ
+@Kurama419.parent_clock_bound : ∀ {N D L : ℕ},
+  Kurama419.ClipFit L D → D ≤ Kurama417.fifthHead N → Kurama418.hostCount N 4 ≤ Kurama419.parentCeiling N D L
+@Kurama419.parent_clock_floor : ∀ {N D L : ℕ},
+  2 ≤ N →
+    Kurama419.ClipFit L D →
+      D ≤ Kurama417.fifthHead N →
+        14 * ↑(Kurama418.hostCount N 1) - 64 * ↑(Kurama419.parentCeiling N D L) - 64 * ↑(Kurama418.tripleDebt N).card ≤
+          Kurama418.shellLower N
+@Kurama419.parent_clock_gate : ∀ {N D L : ℕ},
+  2 ≤ N →
+    Kurama419.ClipFit L D →
+      D ≤ Kurama417.fifthHead N →
+        32 * (Kurama419.parentCeiling N D L + (Kurama418.tripleDebt N).card) + 7 * Kurama417.fifthCubes N &lt;
+            7 * Kurama418.hostCount N 1 →
+          ExactFlickerTheorem.Research.FirstWave.ShellPrime N
+Kurama419.prismClip : ℕ → ℕ → ℕ
+Kurama419.prismPrice : ℕ → ℕ → ℕ
+Kurama419.prismCharged : ℕ → ℕ → ℕ × ℕ → Finset ℕ
+@Kurama419.prism_key_clock : ∀ {N D : ℕ} {ab : ℕ × ℕ},
+  2 ≤ N → ab ∈ (Kurama419.prismKeys N D).offDiag → (Kurama417.fifthDepth N).factorial * (ab.1 * ab.2) ≤ 2 * N
+@Kurama419.prism_pair_divides : ∀ {N D x : ℕ} {ab : ℕ × ℕ}, ab ∈ (Kurama419.prismHits N D x).offDiag → ab.1 * ab.2 ∣ x
+@Kurama419.prism_charge_clip : ∀ {N D : ℕ} {ab : ℕ × ℕ},
+  ab ∈ (Kurama419.prismKeys N D).offDiag → (Kurama419.prismCharged N D ab).card ≤ Kurama419.prismClip N (ab.1 * ab.2)
+Kurama419.prism_offdiag_sum : ∀ (N D : ℕ),
+  ∑ x ∈ Kurama419.prismRows N D, (Kurama419.prismHits N D x).offDiag.card =
+    ∑ ab ∈ (Kurama419.prismKeys N D).offDiag, (Kurama419.prismCharged N D ab).card
+Kurama419.prism_offdiag_cap : ∀ (N D : ℕ),
+  ∑ x ∈ Kurama419.prismRows N D, (Kurama419.prismHits N D x).offDiag.card ≤ Kurama419.prismPrice N D
+Kurama419.prismWindow : ℕ → Finset (ℕ × ℕ × ℕ)
+Kurama419.prismRows : ℕ → ℕ → Finset ℕ
+Kurama419.prismKeys : ℕ → ℕ → Finset ℕ
+Kurama419.prismHits : ℕ → ℕ → ℕ → Finset ℕ
+Kurama419.prismQuiet : ℕ → ℕ → Finset ℕ
+Kurama419.prism_window_subset : ∀ (N : ℕ), Kurama418.chordPrism N ⊆ Kurama419.prismWindow N
+@Kurama419.prism_four_quiet : ∀ {N D : ℕ},
+  D ≤ Kurama417.fifthHead N → Kurama418.hostLayer N 4 ⊆ Kurama419.prismQuiet N D
+@Kurama419.prism_quiet_screen : ∀ {N D : ℕ}, Kurama419.prismQuiet N D ⊆ Kurama417.fifthScreen N
+Kurama419.prism_quiet_cap : ∀ (N D : ℕ), (Kurama419.prismQuiet N D).card ≤ Kurama418.C₃ N / 24
+Kurama419.laneSum : Finset ℕ → (ℕ → ℤ) → Fin 8 → ℤ
+Kurama419.railPacket : Finset ℕ →
+  (ℕ → ℤ) → ExactFlickerTheorem.FTDM_Orthogonal_WaveModulator.SquierLDLTB4NilpotentDualAndColumnFPSKCore.Vec8
+Kurama419.unpackPacket : ExactFlickerTheorem.FTDM_Orthogonal_WaveModulator.SquierLDLTB4NilpotentDualAndColumnFPSKCore.Vec8 →
+  ExactFlickerTheorem.FTDM_Orthogonal_WaveModulator.SquierLDLTB4NilpotentDualAndColumnFPSKCore.Vec8
+Kurama419.unpack_packet_eq : ∀
+  (v : ExactFlickerTheorem.FTDM_Orthogonal_WaveModulator.SquierLDLTB4NilpotentDualAndColumnFPSKCore.Vec8),
+  Kurama419.unpackPacket
+      (ExactFlickerTheorem.FTDM_Orthogonal_WaveModulator.SquierLDLTB4NilpotentDualAndColumnFPSKCore.wht8 v) =
+    v
+@Kurama419.packet_lossless : ∀
+  {u v : ExactFlickerTheorem.FTDM_Orthogonal_WaveModulator.SquierLDLTB4NilpotentDualAndColumnFPSKCore.Vec8},
+  ExactFlickerTheorem.FTDM_Orthogonal_WaveModulator.SquierLDLTB4NilpotentDualAndColumnFPSKCore.wht8 u =
+      ExactFlickerTheorem.FTDM_Orthogonal_WaveModulator.SquierLDLTB4NilpotentDualAndColumnFPSKCore.wht8 v →
+    u = v
+@Kurama419.packet_dc : ∀ {A : Finset ℕ},
+  (∀ x ∈ A, x.Coprime 6) →
+    ∀ (w : ℕ → ℤ),
+      (ExactFlickerTheorem.FTDM_Orthogonal_WaveModulator.SquierLDLTB4NilpotentDualAndColumnFPSKCore.wht8
+            (Kurama419.railPacket A w)).x0 =
+        ∑ x ∈ A, w x
+Kurama419.roundTooth : ℕ → ℕ → ℤ
+Kurama419.backTooth : ℕ → ℕ → ℤ
+Kurama419.roundSite : ℕ → ℕ → ℕ
+Kurama419.backSite : ℕ → ℕ → ℕ
+@Kurama419.round_period : ∀ {i j p : ℕ} (N : ℕ),
+  i % p = j % p → (↑p ∣ Kurama419.roundTooth N i ↔ ↑p ∣ Kurama419.roundTooth N j)
+@Kurama419.back_period : ∀ {i j p : ℕ} (N : ℕ),
+  i % p = j % p → (↑p ∣ Kurama419.backTooth N i ↔ ↑p ∣ Kurama419.backTooth N j)
+@Kurama419.tooth_coprime : ∀ {b x z : ℕ},
+  ExactFlickerTheorem.Research.CubicRSCTrapezoidGrammar.isZRough z x → 0 &lt; b → b ≤ z → x.Coprime b
+@Kurama419.round_cone_chart : ∀ {N i : ℕ},
+  (Kurama419.roundSite N i).Coprime 6 → -1 ∈ Kurama407.charts24 (Kurama419.roundSite N i % 24)
+@Kurama419.back_cone_chart : ∀ {N i x : ℕ},
+  2 ∣ N → x.Coprime 6 → ↑x = Kurama419.backTooth N i → 2 ∈ Kurama407.charts24 (x % 24)
+@Kurama419.mass_of_point : ∀ {b x : ℕ} {D : ℤ} {a : ℕ},
+  D ∈ Kurama407.charts24 (x % 24) → (a, b) ∈ Kurama407.coneCells D x → 2 ≤ Kurama418.towerMassAt Kurama407.coneCredit x
+@Kurama419.strip_capacity : ∀ {N z R S : ℕ}, Kurama419.StripFit N z R S → Kurama419.arcMass N z R S ≤ 2 * (R + S)
+@Kurama419.strip_required : ∀ {N z R S B h l m j : ℕ},
+  Kurama419.StripFit N z R S →
+    j &lt; Kurama418.polynomialFloor N B h (Kurama419.endpointDeficit N z R S B h) l m → (j + 2 * m) * 6 + l &lt; 2 * (R + S)
+Kurama419.arcMass : ℕ → ℕ → ℕ → ℕ → ℕ
+Kurama419.StripFit : ℕ → ℕ → ℕ → ℕ → Prop
+Kurama419.front_count : ∀ (N z R : ℕ),
+  (Kurama419.frontArc N z R).card = (Kurama419.arcRead (Kurama419.roundTooth N) z R).toNat
+@Kurama419.back_count : ∀ {N S z : ℕ},
+  (2 * S) ^ 2 ≤ N → (Kurama419.backArc N z S).card = (Kurama419.arcRead (Kurama419.backTooth N) z S).toNat
+@Kurama419.arc_disjoint : ∀ {N R S z : ℕ},
+  Kurama419.StripFit N z R S → Disjoint (Kurama419.frontArc N z R) (Kurama419.backArc N z S)
+@Kurama419.arc_mass_floor : ∀ {N R S z : ℕ},
+  Kurama419.StripFit N z R S →
+    Kurama419.arcMass N z R S ≤
+      Kurama417.conicMass (ExactFlickerTheorem.Research.CubicRSCTrapezoidGrammar.pulse1Survivors 6 N z)
+        Kurama407.coneCredit
+Kurama419.armWord : ℕ →
+  ℕ → ℕ → ExactFlickerTheorem.FTDM_Orthogonal_WaveModulator.CoupledFTDMFPSKQAMClockAndOctonionBurauCore.EFQAMSymbol
+Kurama419.cellPayload : ℕ →
+  ℕ × ℕ →
+    ExactFlickerTheorem.ExactSpecies.GaussianZiEFTMirrorAndFPSKRowClockCore.FPSKRowClock ×
+      ExactFlickerTheorem.FTDM_Orthogonal_WaveModulator.CoupledFTDMFPSKQAMClockAndOctonionBurauCore.EFQAMSymbol
+Kurama419.pairPayload : ℕ →
+  (ℕ × ℕ) × ℕ × ℕ →
+    ExactFlickerTheorem.FTDM_Orthogonal_WaveModulator.CoupledFTDMFPSKQAMClockAndOctonionBurauCore.EFQAMSymbol
+Kurama419.cellTrace : ExactFlickerTheorem.ExactSpecies.GaussianZiEFTMirrorAndFPSKRowClockCore.FPSKRowClock ×
+    ExactFlickerTheorem.FTDM_Orthogonal_WaveModulator.CoupledFTDMFPSKQAMClockAndOctonionBurauCore.EFQAMSymbol →
+  ℕ
+Kurama419.markTrace : ExactFlickerTheorem.FTDM_Orthogonal_WaveModulator.CoupledFTDMFPSKQAMClockAndOctonionBurauCore.EFQAMSymbol →
+  ℕ
+Kurama419.cellTally : ℕ → ℕ → ℕ
+Kurama419.pairTally : ℕ → ℕ → ℕ
+@Kurama419.arm_roundtrip : ∀ {x : ℕ},
+  0 &lt; x →
+    ∀ (a b : ℕ),
+      ExactFlickerTheorem.FTDM_Orthogonal_WaveModulator.CoupledFTDMFPSKQAMClockAndOctonionBurauCore.decodeEFQAM
+            (Kurama419.armWord x a b) =
+          some ((↑a, x), ↑b, x) ∧
+        (Kurama419.armWord x a b).sigI.scaleGcd = a.gcd x ∧ (Kurama419.armWord x a b).sigQ.scaleGcd = b.gcd x
+@Kurama419.cell_decode : ∀ {x N : ℕ} {v : ℕ × ℕ},
+  x ∈ ExactFlickerTheorem.Research.LegendreAllNWaveExpirationAssault.railRows N →
+    v ∈ ExactFlickerTheorem.Research.LegendreAllNWaveExpirationAssault.fullCells N x →
+      have s := (Kurama419.cellPayload x v).2;
+      ExactFlickerTheorem.FTDM_Orthogonal_WaveModulator.CoupledFTDMFPSKQAMClockAndOctonionBurauCore.decodeEFQAM s =
+          some ((↑v.1, x), ↑v.2, x) ∧
+        s.sigI.scaleGcd = 1 ∧ s.sigQ.scaleGcd = 1
+@Kurama419.cell_clock : ∀ {x N : ℕ} {v : ℕ × ℕ},
+  v ∈ ExactFlickerTheorem.Research.LegendreAllNWaveExpirationAssault.fullCells N x →
+    ∀ (i j s : ℕ),
+      have c := (Kurama419.cellPayload x v).1;
+      0 &lt; c.row_step ∧
+        0 &lt; c.period ∧
+          c.row_step ∣ c.period ∧
+            ↑c.period * ↑c.row_step =
+                ExactFlickerTheorem.Topologies.Domains.SignedIntegerDomains.gaussNormSq { re := ↑v.1, im := ↑v.2 } ∧
+              ExactFlickerTheorem.ExactSpecies.GaussianZiEFTMirrorAndFPSKRowClockCore.fpskWOrth2D c (i + s * c.period)
+                  j =
+                ExactFlickerTheorem.ExactSpecies.GaussianZiEFTMirrorAndFPSKRowClockCore.fpskWOrth2D c i j
+@Kurama419.pair_decode : ∀ {x N : ℕ} {v w : ℕ × ℕ},
+  x ∈ ExactFlickerTheorem.Research.LegendreAllNWaveExpirationAssault.railRows N →
+    (v, w) ∈ Kurama418.pairSites N x →
+      have s := Kurama419.pairPayload x (v, w);
+      have d :=
+        ExactFlickerTheorem.Goldbach.Research.LegendreHeadCapAndAdaptiveGeode.TwoThirdsChordGateSpillLedgerAndBalancedWaveRelayBridge.chord
+          x v w;
+      ExactFlickerTheorem.FTDM_Orthogonal_WaveModulator.CoupledFTDMFPSKQAMClockAndOctonionBurauCore.decodeEFQAM s =
+          some ((↑d, x), ↑(x / d), x) ∧
+        s.sigI.scaleGcd = d ∧ s.sigQ.scaleGcd = x / d ∧ 1 &lt; d ∧ 1 &lt; x / d ∧ d * (x / d) = x
+@Kurama419.cell_trace : ∀ {x N : ℕ} {v : ℕ × ℕ},
+  x ∈ ExactFlickerTheorem.Research.LegendreAllNWaveExpirationAssault.railRows N →
+    v ∈ ExactFlickerTheorem.Research.LegendreAllNWaveExpirationAssault.fullCells N x →
+      Kurama419.cellTrace (Kurama419.cellPayload x v) = 1
+@Kurama419.mark_trace : ∀ {x N : ℕ} {vw : (ℕ × ℕ) × ℕ × ℕ},
+  x ∈ ExactFlickerTheorem.Research.LegendreAllNWaveExpirationAssault.railRows N →
+    vw ∈ Kurama418.pairSites N x → Kurama419.markTrace (Kurama419.pairPayload x vw) = 1
+@Kurama419.cell_tally : ∀ {x N : ℕ},
+  x ∈ ExactFlickerTheorem.Research.LegendreAllNWaveExpirationAssault.railRows N →
+    Kurama419.cellTally N x = (ExactFlickerTheorem.Research.LegendreAllNWaveExpirationAssault.fullCells N x).card
+@Kurama419.pair_tally : ∀ {x N : ℕ},
+  x ∈ ExactFlickerTheorem.Research.LegendreAllNWaveExpirationAssault.railRows N →
+    Kurama419.pairTally N x = (Kurama418.pairSites N x).card
+Kurama419.jointPayload : ℕ →
+  (ℕ × ℕ) × ℕ × ℕ →
+    (ExactFlickerTheorem.ExactSpecies.GaussianZiEFTMirrorAndFPSKRowClockCore.FPSKRowClock ×
+        ExactFlickerTheorem.FTDM_Orthogonal_WaveModulator.CoupledFTDMFPSKQAMClockAndOctonionBurauCore.EFQAMSymbol) ×
+      ExactFlickerTheorem.FTDM_Orthogonal_WaveModulator.CoupledFTDMFPSKQAMClockAndOctonionBurauCore.EFQAMSymbol
+Kurama419.jointDecode : (ExactFlickerTheorem.ExactSpecies.GaussianZiEFTMirrorAndFPSKRowClockCore.FPSKRowClock ×
+      ExactFlickerTheorem.FTDM_Orthogonal_WaveModulator.CoupledFTDMFPSKQAMClockAndOctonionBurauCore.EFQAMSymbol) ×
+    ExactFlickerTheorem.FTDM_Orthogonal_WaveModulator.CoupledFTDMFPSKQAMClockAndOctonionBurauCore.EFQAMSymbol →
+  Option (ℕ × (ℕ × ℕ) × ℕ)
+@Kurama419.cell_word_injective : ∀ {N x y : ℕ} {v w : ℕ × ℕ},
+  x ∈ ExactFlickerTheorem.Research.LegendreAllNWaveExpirationAssault.railRows N →
+    v ∈ ExactFlickerTheorem.Research.LegendreAllNWaveExpirationAssault.fullCells N x →
+      y ∈ ExactFlickerTheorem.Research.LegendreAllNWaveExpirationAssault.railRows N →
+        w ∈ ExactFlickerTheorem.Research.LegendreAllNWaveExpirationAssault.fullCells N y →
+          Kurama419.cellPayload x v = Kurama419.cellPayload y w → x = y ∧ v = w
+@Kurama419.joint_decode_exact : ∀ {N x : ℕ} {a : (ℕ × ℕ) × ℕ × ℕ},
+  x ∈ ExactFlickerTheorem.Research.LegendreAllNWaveExpirationAssault.railRows N →
+    a ∈ Kurama418.pairSites N x →
+      Kurama419.jointDecode (Kurama419.jointPayload x a) = some (x, Kurama418.chordPairMap x a)
+@Kurama419.joint_word_injective : ∀ {N x y : ℕ} {a b : (ℕ × ℕ) × ℕ × ℕ},
+  x ∈ ExactFlickerTheorem.Research.LegendreAllNWaveExpirationAssault.railRows N →
+    a ∈ Kurama418.pairSites N x →
+      y ∈ ExactFlickerTheorem.Research.LegendreAllNWaveExpirationAssault.railRows N →
+        b ∈ Kurama418.pairSites N y → Kurama419.jointPayload x a = Kurama419.jointPayload y b → x = y ∧ a = b
+@Kurama419.primitive_and_chord_disjoint : ∀ {N x y : ℕ} {v : ℕ × ℕ} {b : (ℕ × ℕ) × ℕ × ℕ},
+  x ∈ ExactFlickerTheorem.Research.LegendreAllNWaveExpirationAssault.railRows N →
+    v ∈ ExactFlickerTheorem.Research.LegendreAllNWaveExpirationAssault.fullCells N x →
+      y ∈ ExactFlickerTheorem.Research.LegendreAllNWaveExpirationAssault.railRows N →
+        b ∈ Kurama418.pairSites N y → (Kurama419.cellPayload x v).2 ≠ Kurama419.pairPayload y b
+Kurama419.frontArc : ℕ → ℕ → ℕ → Finset ℕ
+Kurama419.backArc : ℕ → ℕ → ℕ → Finset ℕ
+@Kurama419.pulse_from_strip : ∀ {N R i x z : ℕ} {f : ℕ → ℤ},
+  6 ≤ z →
+    i ∈ Kurama419.arcMask f z R →
+      ↑x = f i →
+        N ^ 2 &lt; x ∧ x ≤ N ^ 2 + 2 * N → x ∈ ExactFlickerTheorem.Research.CubicRSCTrapezoidGrammar.pulse1Survivors 6 N z
+@Kurama419.front_point : ∀ {N R i z : ℕ},
+  2 ≤ N →
+    6 ≤ z →
+      R ≤ z →
+        R &lt; N →
+          R ^ 2 ≤ 2 * N →
+            i ∈ Kurama419.arcMask (Kurama419.roundTooth N) z R →
+              Kurama419.roundSite N i ∈ ExactFlickerTheorem.Research.CubicRSCTrapezoidGrammar.pulse1Survivors 6 N z ∧
+                2 ≤ Kurama418.towerMassAt Kurama407.coneCredit (Kurama419.roundSite N i)
+@Kurama419.back_strip : ∀ {N S i : ℕ},
+  i ∈ Finset.Ioc 0 S →
+    (2 * S) ^ 2 ≤ N →
+      N ^ 2 &lt; Kurama419.backSite N i ∧
+        Kurama419.backSite N i ≤ N ^ 2 + 2 * N ∧ ↑(Kurama419.backSite N i) = Kurama419.backTooth N i
+@Kurama419.back_point : ∀ {N S i z : ℕ},
+  2 ≤ N →
+    2 ∣ N →
+      6 ≤ z →
+        2 * S ≤ z →
+          4 * (2 * S) ≤ N →
+            (2 * S) ^ 2 ≤ N →
+              i ∈ Kurama419.arcMask (Kurama419.backTooth N) z S →
+                Kurama419.backSite N i ∈ ExactFlickerTheorem.Research.CubicRSCTrapezoidGrammar.pulse1Survivors 6 N z ∧
+                  2 ≤ Kurama418.towerMassAt Kurama407.coneCredit (Kurama419.backSite N i)
+</code></pre>
+<nav><a href="../index.html">All reports</a><a href="../archive/Astra_Kurama9thTail_CoupledFTDMFPSKQAMConicAndEndpointTower_v419/SIGNATURES.md">Markdown</a><a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_CoupledFTDMFPSKQAMConicAndEndpointTower_v419/SIGNATURES.md">Original in research</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

@@ -1,0 +1,68 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revision 2 · One odd residue certifies a shell · Kurama</title><link rel="stylesheet" href="../reader/style.css">
+</head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <a href="../../kurama-reports.html" style="font-size:13px;opacity:.85">← Portal</a> <a href="../../phoenix.html" style="font-size:13px;opacity:.85">Phoenix</a>
+<a href="../README.md">Shelf notes ↗</a></div></header><main><article><small>archive/Astra_Kurama9thTail_HeegnerMultiLanternBase4816GeodeAndFPSKLattice_v423/FACTORIAL.md</small><nav><a href="../index.html">All reports</a><a href="../archive/Astra_Kurama9thTail_HeegnerMultiLanternBase4816GeodeAndFPSKLattice_v423/FACTORIAL.md">Markdown</a><a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_HeegnerMultiLanternBase4816GeodeAndFPSKLattice_v423/FACTORIAL.md">Original in research</a></nav><h1 id="revision-2--one-odd-residue-certifies-a-shell" data-line="1">Revision 2 · One odd residue certifies a shell</h1>
+<p data-line="3">For (N\ge2), set (U=N^2+2N,\ z=\lfloor\sqrt[3]U\rfloor). The shell is ((N^2,U]). See <a href="b00fb9ae7c69.html">ZERO.md</a> for the proof at each physical address, <a href="f37f58e25160.html">MOBIUS.md</a> for squarefree scales, and <a href="37fc17d1f11b.html">ROW.md</a> for the progression count.</p>
+<h2 id="what-changes-at-a-factorial-step" data-line="5">What changes at a factorial step</h2>
+<p data-line="7">Let (B_W) be the number of odd buckets after the power correction. For (W\mid V) with both positive, let (c_i) count the odd buckets modulo (V) over (i\bmod W). Then
+[
+B_V=B_W+2\sum_{i&lt;W}\lfloor c_i/2\rfloor.
+]
+<code>OddChildren423.bit_growth</code> proves strict growth iff some parent has at least two odd children. When the parent has bit zero, any odd child forces a second one. The exact two-child case adds two precisely when both are odd. This uses only the partition by physical residue.</p>
+<p data-line="13">For any subfamily of primitive cells and its complement, remove the exceptional root addresses on <strong>both</strong> sides. If (S_W) is the sum of their separate odd-bucket counts and (J_W) counts residues odd on both sides, <code>StripProduct423.strip_product</code> gives (S_W=B_W+2J_W). The gate is (S_W&gt;2J_W). A raw positive strip count is unsafe. Here the split is (2b\le N) versus (2b&gt;N). At (5!), ignoring the overlap inflates the count on 902 of 999 roots. No assumption on the strips' relative sizes enters the identity.</p>
+<h2 id="what-the-finite-run-found" data-line="15">What the finite run found</h2>
+<p data-line="17">The same 999 roots as v422 comprise every root from 2310 through 3271, the nine neighbors including the center at each of 13#, 17#, 19# and 23#, and 29#. All three independent executions agreed byte for byte. The third column restricts to positive parents on 1, 5 and 7 modulo 12, where <code>row_factorial_gate</code> applies.</p>
+<table data-line="19">
+<thead>
+<tr>
+<th>Ruler</th>
+<th style="text-align:right">All rails positive, minimum</th>
+<th style="text-align:right">Positive parents positive, minimum</th>
+<th style="text-align:right">(Wz\le2N)</th>
+</tr>
+</thead>
+<tbody data-line="21">
+<tr>
+<td>4!</td>
+<td style="text-align:right">994, 0</td>
+<td style="text-align:right">984, 0</td>
+<td style="text-align:right">999</td>
+</tr>
+<tr data-line="22">
+<td>5!</td>
+<td style="text-align:right">999, 7</td>
+<td style="text-align:right">999, 5</td>
+<td style="text-align:right">28</td>
+</tr>
+<tr data-line="23">
+<td>6!</td>
+<td style="text-align:right">999, 72</td>
+<td style="text-align:right">999, 54</td>
+<td style="text-align:right">10</td>
+</tr>
+<tr data-line="24">
+<td>7!</td>
+<td style="text-align:right">999, 268</td>
+<td style="text-align:right">999, 200</td>
+<td style="text-align:right">0</td>
+</tr>
+</tbody>
+</table>
+<ul data-line="26">
+<li>The five zeros at (4!) are 2545, 2549, 2573, 2940 and 3011. They have 324, 336, 312, 352 and 388 primes respectively. Refining to (5!) produces 16, 16, 14, 20 and 16 odd residues. All three successive refinements increase (B_W) on every sampled root.</li>
+<li>At (N=2668), 329 primes give exactly <strong>7</strong> odd residues modulo (5!), namely 43, 49, 73, 79, 83, 103 and 119. The first five survive the positive-parent restriction. The quoted 11 was the minimum on <strong>39 v422 fallback roots</strong>, at 2405. Those 39 had at most one bit under the old fifth-root test.</li>
+<li>At (29#=6469693230), (z=3472075). The four corrected counts are 4, 18, 92 and 580. Here (6!z\le2N&lt;7!z). The period bound suffices for one full period of each individual key. The zero-key root toggle and clipped AP formulas need no such bound. In particular none of the five (4!) rescues uses a claim that (5!z\le2N).</li>
+<li>The slot test remains sufficient. A universal proof would have to force a positive bucket on a specified growing ruler or supply another argument for every zero. At widths beyond the whole shell this reduces to finding a prime directly.</li>
+</ul>
+<h2 id="independent-checks-and-sizes" data-line="31">Independent checks and sizes</h2>
+<p data-line="33"><code>walk423.cpp</code> follows integer conic boundaries and counts primitive cells in two strips, folding counters into a pair of 5040-bit masks. The original physical address uses a signed 128-bit intermediate at 29#. Only the shell offset and the reduced square enter a slot update. <code>factor423.py</code> generates 16 distinct exceptional addresses across the roster, of which eight change the total parity. No candidate base is tested for primality. It checks all 999 raw first moments against v422. <code>control423.cpp</code> independently builds the square-horizon reference in bounded pages on the 30-anchor. Its sole role is auditing after the geometric prediction. The 999 counts match v422's eight-rail sums and every reference mask matches the corrected mask.</p>
+<p data-line="35">On the complete 962-shell band, <code>mobwalk423.cpp</code> walks squarefree common scales. It retains all starts per residue and computes the exact clipped AP length using one division per start. It agrees on both strips before toggling, including 23,559 runs longer than one at width 24. The test includes a reflected chart as a numerical check. The Lean AP theorem covers the two positive forms only. For a unit bucket the scale is automatically coprime to the ruler. For the supplementary nonunit checks the replay also retains scales sharing 5 or 7 with the ruler. The same band has an independent address-by-address primitive raster with every single-key contact through (z), and checks the AP correction at all 11 candidate addresses on positive parents. On the remaining 37 roots the large walk uses the proved root-toggle identity. No exhaustive large AP or single-key enumeration is claimed.</p>
+<p data-line="37">Deletion removes the reference mask and leaves zero at all 3,996 shell-width pairs. The normalized even-depth ghost and its doubled version have zero parity at every multiple-source rank. The script checks the entire rank range per shell and explicitly checks 894,030 even-multiplicity sites on the 962-shell band. Single-source shell composites are odd powers and are removed. The 3,996 ghost checks are consequences of this rank test at the four widths. Neither control establishes a uniform positive bit.</p>
+<h2 id="reproduction" data-line="39">Reproduction</h2>
+<p data-line="41">Run <code>bash factorial.sh ledger</code> for the three sealed input streams, or <code>bash factorial.sh rebuild</code> to rebuild them after <code>bash replay.sh rebuild</code>. The ledger reads the pinned v422 data via <code>env.sh</code>. <code>FACTORIAL.json</code> records each step as [corrected bits, strip overlap, pairs gained on the next step, period-fit flag, positive-chart bits]. The last step has no successor in this replay. <code>FACTORIAL.sha256</code> identifies the streams and all three identical ledgers.</p>
+<nav><a href="../index.html">All reports</a><a href="../archive/Astra_Kurama9thTail_HeegnerMultiLanternBase4816GeodeAndFPSKLattice_v423/FACTORIAL.md">Markdown</a><a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_HeegnerMultiLanternBase4816GeodeAndFPSKLattice_v423/FACTORIAL.md">Original in research</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

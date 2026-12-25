@@ -1,0 +1,182 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One local server, two research workspaces · Kurama</title><link rel="stylesheet" href="../reader/style.css">
+</head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <a href="../../kurama-reports.html" style="font-size:13px;opacity:.85">← Portal</a> <a href="../../phoenix.html" style="font-size:13px;opacity:.85">Phoenix</a>
+<a href="../README.md">Shelf notes ↗</a></div></header><main><article><small>notes/Frontier/BUILD.md</small><nav><a href="../index.html">All reports</a><a href="../notes/Frontier/BUILD.md">Markdown</a></nav><h1 id="one-local-server-two-research-workspaces" data-line="1">One local server, two research workspaces</h1>
+<p data-line="3"><a href="../notes/Frontier/atlas.html#system">Atlas</a> · <a href="0fea8e7a3537.html">Scope</a> · <a href="1010ba61b2af.html">Acceptance tests</a> · <a href="f07e4e08f1a2.html">Research</a></p>
+<p data-line="5"><strong>Working name</strong>  <code>newmagik_frontier</code>. Build beside the Librarian. Keep the existing MCP registration, production Lean tree and all Crystal masters unchanged. A caller selects <code>phoenix</code> or <code>kurama</code> on every request. A shared catalogue holds versioned arithmetic references and explicit transfers. There is no global “current mission”.</p>
+<h2 id="1--the-small-first-release" data-line="7">1 · The small first release</h2>
+<p data-line="9">A fresh session should be able to ask for one proof obligation and get a compact, source-linked answer. Phoenix can explore independently even if the team is out of tokens. The server stores and retrieves evidence. Running a reasoning session still needs an active researcher or model.</p>
+<p data-line="11">Proposed folder layout under NewMagik, created only at implementation time</p>
+<pre data-line="13"><code>FrontierMCP/
+  src/                 protocol, workspace, validation, snapshot and export
+  tests/fixtures/      sanitized small records and known failures
+  plans/               reviewed job descriptions and mathematical contracts
+  state/
+    events.sqlite      mutable local ledger, separate from Crystal masters
+    objects/           immutable evidence keyed by SHA-256
+    snapshots/         bounded local research excerpts plus provenance
+    exports/           pending packages and acknowledgement records
+  rooms/
+    phoenix/           scoped analytics, species and interval experiments
+    kurama/            discrete Lean and exact arithmetic
+    common/            proposed shared interfaces under review
+</code></pre>
+<p data-line="27">Store relative paths and a configured project root. Keep source, local state, output rooms and evidence distinct. Use a standalone pinned environment. The inspected system Python had no <code>mcp</code> module. Select and lock an interoperable release of the <a href="https://github.com/modelcontextprotocol/python-sdk">official Python SDK</a> in a dedicated environment once a round-trip smoke test passes. Keep pure ledger tests independent of the SDK. Use <code>python3 -B</code> and no bytecode in the source tree.</p>
+<h3 id="connection-map" data-line="29">Connection map</h3>
+<ol data-line="31">
+<li>A local client starts the Frontier process over <a href="https://modelcontextprotocol.io/specification/2025-11-25/basic/transports">MCP stdio</a>. One JSON-RPC message per line. Logs on stderr. Negotiate capabilities and version at <a href="https://modelcontextprotocol.io/specification/2025-11-25/basic/lifecycle">initialization</a>. Verify tools/list and tools/call on the real client. No network listener or scheduled process is needed.</li>
+<li>Register Frontier and the Librarian as separate peers. The client can read a live mission with <code>crystal_mission_read</code> and hand the selected, bounded fields to Frontier. One server cannot assume access to the client’s other MCP connections. Keep host-provided records marked as such. Enable independent local readback using a fixed read-only adapter to <a href="../../CrystalCaverns/TheoremCrystal/mission_mailbox.py#L861">mission_mailbox.read_mission</a> only after testing that it leaves the masters and staging untouched. Use its merged view of archive and staging.</li>
+<li>Require an explicitly identified local snapshot when the provider is unavailable. Include source date, manifest hash, mission revision, brief SHA3-256, applicable anchor pins, answer hashes and freshness at capture. Local work may continue. Block live certification and publication until a fresh comparison. A successful file check does not establish the freshness of any particular mission anchor.</li>
+<li>Continue using the <a href="../../CrystalCaverns/TheoremCrystal/LEAN_ML_WHITEBOARD_BLACKBOARD.md">Librarian’s Lean whiteboard</a>, premise packs, witnesses, tombstones and Hall Monitor through the client. Reuse their evidence with an exact provenance record. The <a href="../../CrystalCaverns/TheoremCrystal/crystal_v2_mcp_server.py#L414">existing server</a> reports a specific protocol version and returns text-wrapped JSON. Keep its parsing in one adapter. Test its fixture separately from the new negotiated connection.</li>
+</ol>
+<h2 id="2--proposed-tool-contracts" data-line="36">2 · Proposed tool contracts</h2>
+<p data-line="38">Expose <a href="https://modelcontextprotocol.io/specification/2025-11-25/server/tools">MCP tools</a> with strict schemas and small structured replies. Tool names below are proposals. Ship only the first three at M1. An optional mission link is different from a required local project ID.</p>
+<table data-line="40">
+<thead>
+<tr>
+<th>Tool</th>
+<th>Minimal inputs beyond track</th>
+<th>Output and effect</th>
+</tr>
+</thead>
+<tbody data-line="42">
+<tr>
+<td><code>frontier_health</code></td>
+<td>source mode</td>
+<td>Protocol, provider, revision, manifest and freshness with specific errors. Read only.</td>
+</tr>
+<tr data-line="43">
+<td><code>frontier_resume</code></td>
+<td>project, byte budget, optional revision</td>
+<td>Goal, carrier, pins, first witness, latest correction, verification state, failure, next step and links. Read only.</td>
+</tr>
+<tr data-line="44">
+<td><code>frontier_trace</code></td>
+<td>claim or evidence ID, cursor</td>
+<td>Ordered dependency path, same-carrier checks, provenance and status. Read only.</td>
+</tr>
+<tr data-line="45">
+<td><code>frontier_record</code></td>
+<td>project, kind, payload, expected head, request ID</td>
+<td>Append locally or return identical prior receipt. Conflicting reused key or stale head returns a conflict.</td>
+</tr>
+<tr data-line="46">
+<td><code>frontier_freeze</code></td>
+<td>project, contract hash, rule, source snapshot, controls, box selection procedure</td>
+<td>Immutable plan digest. Changes require a new revision.</td>
+</tr>
+<tr data-line="47">
+<td><code>frontier_compare</code></td>
+<td>left and right record IDs, explicit source and destination tracks</td>
+<td>Report mismatches in population, coordinates, hypotheses, cuts, weighting, costs and proof direction. Read only.</td>
+</tr>
+<tr data-line="48">
+<td><code>frontier_export</code></td>
+<td>linked mission, record ID, expected pins</td>
+<td>Validate a draft for publication, prepare payload and digest, no Shelf write.</td>
+</tr>
+<tr data-line="49">
+<td><code>frontier_ack</code></td>
+<td>local export ID, remote receipt digest</td>
+<td>Reconcile by matching retrieved remote content and revision. Append acknowledgement locally.</td>
+</tr>
+</tbody>
+</table>
+<p data-line="51">Illustrative request for the first read-only test</p>
+<pre data-line="53"><code>{&quot;track&quot;:&quot;kurama&quot;,&quot;project&quot;:&quot;newtonsteps-v451&quot;,&quot;budget_bytes&quot;:4096}
+</code></pre>
+<p data-line="55">Expect the direct target, the hypothesis N ≥ 1395, the restriction L ≥ 2^34 on the separate weighted result, and the v451 restart hash. Default budget 4096 UTF-8 bytes is a transport setting. Measure the encoded response. Return evidence references with cursors for long material. If required hypotheses do not fit, return <code>budget_too_small</code> with the minimum. Never silently truncate the carrier. Real theorem statements stay accessible by hash. Measure bytes and calls separately from model tokens.</p>
+<h2 id="3--evidence-and-recovery" data-line="57">3 · Evidence and recovery</h2>
+<p data-line="59">Use one local writer transaction per event. Keep content objects outside the database, write to a temporary file, verify its digest, then atomically rename before committing the reference. Enforce unique (track, project, request ID) and expected revision in the same transaction. A retry with identical content returns the same ID, including after a restart. Leave unreferenced objects quarantined until a verified backup exists. Treat a digest as an integrity check. Independent authorship and a verified signature are different assertions.</p>
+<table data-line="61">
+<thead>
+<tr>
+<th>Entity</th>
+<th>Required fields and invariant</th>
+</tr>
+</thead>
+<tbody data-line="63">
+<tr>
+<td>Project</td>
+<td>Track, local ID, branch, optional Shelf ID, parent, current revision</td>
+</tr>
+<tr data-line="64">
+<td>Snapshot</td>
+<td>Source mode, observed time, manifest digest, brief revision and hash when linked, anchor checks, answer digests</td>
+</tr>
+<tr data-line="65">
+<td>Contract</td>
+<td>Quantifiers, admissible set, coordinates, ownership, excluded cases, proposed implication, first witness with membership, stopping condition</td>
+</tr>
+<tr data-line="66">
+<td>Event</td>
+<td>Record ID, parent, actor and attribution mode, kind, input snapshot, content digest, timestamp, superseded ID if any</td>
+</tr>
+<tr data-line="67">
+<td>Evidence</td>
+<td>Artifact hash and size, input hashes, toolchain, declared domain, command profile, exit status, control outcomes, resource use</td>
+</tr>
+<tr data-line="68">
+<td>Export</td>
+<td>Local revision, destination, exact outgoing bytes and hash, acknowledgement or unresolved status</td>
+</tr>
+</tbody>
+</table>
+<p data-line="70">Represent rationals as reduced signed numerator and positive denominator <strong>strings</strong>. Use decimal strings for large integers where a client might round. Disallow nonfinite numbers and floating JSON receipts. Record the precision and outward endpoints of analytic intervals. Keep elapsed time in integer milliseconds. Never turn a research record into a Lean import.</p>
+<p data-line="72">Maintain separate fields for review, mathematical scope, execution and publication. Examples include <code>draft / reviewed / changes_requested</code>, <code>proposal / identity / sufficient_condition / finite_only / uniform_bound</code>, <code>untested / failed / reproduced / lean_checked</code>, and <code>local / prepared / acknowledged</code>. A conditional theorem can be Lean-checked and still require an unproved premise. A local draft with no linked mission has no remote status.</p>
+<h2 id="4--implementation-order" data-line="74">4 · Implementation order</h2>
+<table data-line="76">
+<thead>
+<tr>
+<th>Stage</th>
+<th>Working output</th>
+<th>Exit test</th>
+</tr>
+</thead>
+<tbody data-line="78">
+<tr>
+<td>M0 · Inventory</td>
+<td>Fixture for each track, one counterexample correction, one unavailable provider, manifest and restore procedure</td>
+<td>Spot-check by hand against original sources and hash the fixture files. Use no live writes.</td>
+</tr>
+<tr data-line="79">
+<td>M1 · Read</td>
+<td>CLI plus three stdio queries on the same query layer</td>
+<td>Demonstrate v451 live and offline, a separate Phoenix draft and trace to its first witness. Record response size against the full dossier.</td>
+</tr>
+<tr data-line="80">
+<td>M2 · Record</td>
+<td>Local append ledger, artifact store, review links and restart generation</td>
+<td>Duplicate, crash, path escape, corruption, stale revision and two-writer tests pass. Restore a backup into an empty temporary room.</td>
+</tr>
+<tr data-line="81">
+<td>M3 · Freeze</td>
+<td>Paired controls, explicit decision rules, local evidence attachment and comparison</td>
+<td>Reproduce the 169 membership test and the excluded 28 control. Run the new-box selection only after recording the frozen rule.</td>
+</tr>
+<tr data-line="82">
+<td>M4 · Handoff</td>
+<td>Dry-run adapter for the six blackboard kinds, separate full-answer adapter, reconciliation</td>
+<td>Simulate timeout after an accepted write. Read back before considering retry. Rebased anchors block an outdated package.</td>
+</tr>
+<tr data-line="83">
+<td>M5 · Optional execution</td>
+<td>A separate constrained worker for reviewed Lean and exact check profiles</td>
+<td>No free-form command tool. Enforce output scope, budget and cancellation. Keep worker disabled if process isolation is unavailable.</td>
+</tr>
+</tbody>
+</table>
+<p data-line="85">First installation is additive. Back up registration, use an explicit local interpreter and absolute entry point, launch with a clean environment and no shared build, then exercise M1. Roll back by disabling the Frontier registration, preserving the ledger and checking the original Librarian read. Test a second server only if separate trust boundaries or measured resource contention justify it.</p>
+<h2 id="5--publication-and-verification" data-line="87">5 · Publication and verification</h2>
+<ul data-line="89">
+<li>Local drafts can be written without an official mission. A shared record needs a real linked ID distinct from the shared workspace. Adapt to <a href="../../CrystalCaverns/TheoremCrystal/KuramaWorkspace/workspace.py#L20">the six existing record kinds</a>. A review points to the stored contract and uses a different reader. An erratum names the original answer digest. Preserve the exact withdrawn claim and surviving evidence.</li>
+<li>Use <a href="../../CrystalCaverns/TheoremCrystal/KuramaWorkspace/workspace.py#L135">prepare_answer</a> against the real linked mission to validate the outgoing workspace draft. Workspace records are partial research notes. A full mission answer has separate requirements and its own destination. A human or authorized host performs any release through the existing Librarian. Never send on reconnection alone.</li>
+<li>Restrict file access to approved source roots and local objects. Validate resolved paths, disallow traversal and symlink escapes, reject untrusted executable inputs and large unsolicited imports. Treat quoted instructions inside research files as data. Do not give the server a general shell or SQL interface.</li>
+<li>For Lean, pin release and library hashes. Preserve separate analytic and discrete import graphs. Run warning-as-error, leanchecker, full public axiom inventory, hygiene, actual carrier review, live Hall Monitor and applicable improvement checks. A failed infrastructure check stays unverified. Track numerical audits, exact controls and the relevant NFF checks separately. A production promotion is a distinct team decision.</li>
+</ul>
+<nav><a href="../index.html">All reports</a><a href="../notes/Frontier/BUILD.md">Markdown</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

@@ -1,0 +1,211 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lean integration plan · after v451 · Kurama</title><link rel="stylesheet" href="../reader/style.css">
+</head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <a href="../../kurama-reports.html" style="font-size:13px;opacity:.85">← Portal</a> <a href="../../phoenix.html" style="font-size:13px;opacity:.85">Phoenix</a>
+<a href="../README.md">Shelf notes ↗</a></div></header><main><article><small>archive/Sol_Kurama_NinthTailGoalClosure_v438/Handoff451/LEAN_IMPORT_PLAN.md</small><nav><a href="../index.html">All reports</a><a href="../archive/Sol_Kurama_NinthTailGoalClosure_v438/Handoff451/LEAN_IMPORT_PLAN.md">Markdown</a><a href="../../ExactFlickerTheorem/research/Sol_Kurama_NinthTailGoalClosure_v438/Handoff451/LEAN_IMPORT_PLAN.md">Original in research</a></nav><h1 id="lean-integration-plan--after-v451" data-line="1">Lean integration plan · after v451</h1>
+<p data-line="3"><strong>Decision for the next authorized promotion</strong> — Preserve all 108 local modules as 15 production bridges in <code>Goldbach.Research.PairedContinuation</code>. That adds 537 theorems, 150 definitions, one abbreviation and one instance, for 689 named declarations. Keep the research originals and their evidence sealed. This plan stages no production changes. The name segment <code>OuroborosV409f</code> is provisional until the next release owner allocates it.</p>
+<h2 id="source-of-truth" data-line="5">Source of truth</h2>
+<p data-line="7"><a href="../archive/Sol_Kurama_NinthTailGoalClosure_v438/Handoff451/IMPORT_ORDER.tsv">IMPORT_ORDER.tsv</a> is the ordered source list, with raw imports and SHA-256 per source. <a href="../archive/Sol_Kurama_NinthTailGoalClosure_v438/Handoff451/BRIDGES.tsv">BRIDGES.tsv</a> maps contiguous ranges to proposed fully qualified imports and their dependencies. <a href="../archive/Sol_Kurama_NinthTailGoalClosure_v438/Handoff451/DECLARATIONS.tsv">DECLARATIONS.tsv</a> maps every Lean name to source, line and destination. <a href="../archive/Sol_Kurama_NinthTailGoalClosure_v438/Handoff451/EVIDENCE.tsv">EVIDENCE.tsv</a> ties each room to its logs and seal. All paths inside the data files are relative to the v438 root. These data describe this snapshot only.</p>
+<p data-line="9">The v442 production anchor is</p>
+<pre><code data-line="11" class="language-lean">import Goldbach.Research.PairedContinuation.OuroborosV409e_KuramaV444UpperWindowDepthGateSpanCountAndFaceExchangeBridge
+</code></pre>
+<p data-line="15">The production source SHA-256 was <code>6a6ee39e25cef54d51fc3d8145f9d1f088ce6149ded9f4cd7e1f3e3a3985dad2</code>. Its Shelf #1 row and the disk source agreed. It provides the v444 face-exchange declarations. Use this anchor in place of the old short import <code>FaceExchange444</code> in the staged tip. <a href="../../ExactFlickerTheorem/research/Sol_Kurama_NinthTailGoalClosure_v438/AddressMean/RoofExclusion445.lean">RoofExclusion445</a> already uses it. The existing v438–v444 production bridges remain authoritative. Do not import the older chain from <code>.work</code> into a production module.</p>
+<p data-line="17"><strong>Two branches need deliberate inclusion.</strong> The transitive local imports of <code>WeightedGate451</code> cover 106 files. <a href="../../ExactFlickerTheorem/research/Sol_Kurama_NinthTailGoalClosure_v438/PronicTip/PronicTip444.lean">PronicTip444</a> is the one older file outside the promoted v444 bundle. Keep <code>Kurama444.square_tip_excluded</code> under its original hypotheses and namespace. <a href="../../ExactFlickerTheorem/research/Sol_Kurama_NinthTailGoalClosure_v438/AddressMean/NeckLimit445.lean">NeckLimit445</a> depends on <code>SquareMean445</code> and ends a branch before <code>DistinctGate445</code>. Include <code>shift_bound</code> and <code>empty_neck</code>. Group 01 includes both branches. The old <a href="../../ExactFlickerTheorem/research/Sol_Kurama_NinthTailGoalClosure_v438/PronicTip/PROMOTION_ORDER.tsv">PronicTip list</a> is historical and would duplicate 100 promoted sources if replayed wholesale.</p>
+<h2 id="proposed-assembly-order" data-line="19">Proposed assembly order</h2>
+<p data-line="21">Each bridge after 01 imports its direct predecessor. This is sufficient for the recorded DAG, including the second import in <code>PrimeClips450</code>. Ranges refer to the source list, not line numbers. The last column is the modeled size before optional release comments.</p>
+<table data-line="23">
+<thead>
+<tr>
+<th>Group</th>
+<th>Source rows</th>
+<th>Purpose</th>
+<th style="text-align:right">Theorems</th>
+<th style="text-align:right">Lines</th>
+</tr>
+</thead>
+<tbody data-line="25">
+<tr>
+<td>01</td>
+<td>1–7</td>
+<td>v444 tip and v445 roof, address multiplicity, neck and signed mean</td>
+<td style="text-align:right">33</td>
+<td style="text-align:right">620</td>
+</tr>
+<tr data-line="26">
+<td>02</td>
+<td>8–13</td>
+<td>v446 tower and sorted triple spans</td>
+<td style="text-align:right">32</td>
+<td style="text-align:right">553</td>
+</tr>
+<tr data-line="27">
+<td>03</td>
+<td>14–18</td>
+<td>Nested clips, factorial band and joint price</td>
+<td style="text-align:right">24</td>
+<td style="text-align:right">366</td>
+</tr>
+<tr data-line="28">
+<td>04</td>
+<td>19–28</td>
+<td>v447 triangle cover and signed trace</td>
+<td style="text-align:right">49</td>
+<td style="text-align:right">738</td>
+</tr>
+<tr data-line="29">
+<td>05</td>
+<td>29–34</td>
+<td>v448 power head and owner trace</td>
+<td style="text-align:right">29</td>
+<td style="text-align:right">468</td>
+</tr>
+<tr data-line="30">
+<td>06</td>
+<td>35–42</td>
+<td>Face grid, selected bands and moving endpoint</td>
+<td style="text-align:right">32</td>
+<td style="text-align:right">610</td>
+</tr>
+<tr data-line="31">
+<td>07</td>
+<td>43–49</td>
+<td>v449 common mass and lower suppression</td>
+<td style="text-align:right">30</td>
+<td style="text-align:right">514</td>
+</tr>
+<tr data-line="32">
+<td>08</td>
+<td>50–56</td>
+<td>Signed join and joint lanes</td>
+<td style="text-align:right">32</td>
+<td style="text-align:right">467</td>
+</tr>
+<tr data-line="33">
+<td>09</td>
+<td>57–64</td>
+<td>Direct/rail conversion and cube edge</td>
+<td style="text-align:right">41</td>
+<td style="text-align:right">659</td>
+</tr>
+<tr data-line="34">
+<td>10</td>
+<td>65–73</td>
+<td>v450 prime clips and signed threshold</td>
+<td style="text-align:right">43</td>
+<td style="text-align:right">700</td>
+</tr>
+<tr data-line="35">
+<td>11</td>
+<td>74–82</td>
+<td>Interior rows, frozen cube test and center correction</td>
+<td style="text-align:right">42</td>
+<td style="text-align:right">627</td>
+</tr>
+<tr data-line="36">
+<td>12</td>
+<td>83–90</td>
+<td>v451 Newton return, powers and depth gate</td>
+<td style="text-align:right">46</td>
+<td style="text-align:right">610</td>
+</tr>
+<tr data-line="37">
+<td>13</td>
+<td>91–97</td>
+<td>Second marks, exact test and echo gate</td>
+<td style="text-align:right">43</td>
+<td style="text-align:right">585</td>
+</tr>
+<tr data-line="38">
+<td>14</td>
+<td>98–103</td>
+<td>Outer carrier, rail receiver, back mirror and frontier</td>
+<td style="text-align:right">32</td>
+<td style="text-align:right">473</td>
+</tr>
+<tr data-line="39">
+<td>15</td>
+<td>104–108</td>
+<td>Newton series, K-orial order and weighted gate</td>
+<td style="text-align:right">29</td>
+<td style="text-align:right">429</td>
+</tr>
+</tbody>
+</table>
+<h2 id="before-the-next-build" data-line="41">Before the next build</h2>
+<p data-line="43">From <code>ExactFlickerTheorem/research/Sol_Kurama_NinthTailGoalClosure_v438</code> run these read-only checks.</p>
+<pre><code data-line="45" class="language-bash">set -e
+(cd Handoff451 &amp;&amp; sha256sum -c SHA256SUMS)
+sha256sum --quiet -c Handoff451/INPUTS.sha256
+for room in PronicTip AddressMean DyadicClips TriangleWindow PowerWindow SharedFaces PrimeTranspose NewtonSteps
+do
+  (cd &quot;$room&quot; &amp;&amp; sha256sum --quiet -c SHA256SUMS)
+done
+(cd ../.. &amp;&amp; lean --version)
+</code></pre>
+<p data-line="56">If the team has refreshed the Shelf, compare the latest seal and anchor with this baseline. A new valid release may change a recorded input. Inspect what changed before regenerating the map. The 25 original mission pins and the later v444 module are separate checks. Read the original mission with the Librarian or the local <code>eft_dag.py mission get</code> fallback. The historical answer stays in place.</p>
+<p data-line="58">Use Lean 4.36.0 stable. The previous standalone research setup used the build library in <code>[local-path]</code>. Check the project and actual library location on return. The opt-in target <a href="../../ExactFlickerTheorem/lakefile.toml#L74">GoldbachResearch</a> includes <code>Goldbach.Research.+</code> by glob. A default build alone will miss this target. No change to default targets or the pin is planned.</p>
+<h2 id="reconstruct-and-compare-before-writing-production-files" data-line="60">Reconstruct and compare before writing production files</h2>
+<p data-line="62">The following in-memory recipe reproduces the proposed byte layout. Run from the v438 root. It writes nothing. The hashes describe planning output only. The production build must still elaborate the files. For actual promotion, render first to a fresh staging tree at the same module paths and make the staged dependency path take precedence over the release build. Remove the inherited local <code>.work</code> paths for this test.</p>
+<pre><code data-line="64" class="language-python">from pathlib import Path
+import csv, hashlib, re
+
+def records(filename):
+    with (Path(&quot;Handoff451&quot;) / filename).open() as f:
+        return list(csv.DictReader(f, delimiter=&quot;\t&quot;))
+
+def render(group, sources):
+    blocks = []
+    for row in sources:
+        if row[&quot;group&quot;] != group[&quot;group&quot;]:
+            continue
+        path = Path(row[&quot;source&quot;])
+        data = path.read_bytes()
+        assert hashlib.sha256(data).hexdigest() == row[&quot;sha256&quot;]
+        text = data.decode()
+        head = re.match(r&quot;^(?:import [^\n]+\n)+\s*set_option autoImplicit false\s*&quot;, text)
+        assert head
+        body = text[head.end():].rstrip()
+        blocks.append(f&quot;section -- {path.stem}\n{body}\nend\n&quot;)
+    assert len(blocks) == int(group[&quot;files&quot;])
+    header = &quot;import &quot; + group[&quot;prerequisite&quot;] + &quot;\n\nset_option autoImplicit false\n\n&quot;
+    return header + &quot;\n&quot;.join(blocks)
+
+sources = records(&quot;IMPORT_ORDER.tsv&quot;)
+for group in records(&quot;BRIDGES.tsv&quot;):
+    model = render(group, sources)
+    assert len(model.splitlines()) == int(group[&quot;modeled_lines&quot;]) &lt;= 850
+    assert hashlib.sha256(model.encode()).hexdigest() == group[&quot;model_sha256&quot;]
+</code></pre>
+<p data-line="96">Keep each original namespace block and wrap it in an anonymous section to scope local variables and opens. Preserve all proofs and type signatures, especially <code>Kurama446.thresholdDecidable</code> and <code>Kurama446.Row</code>. Repeated short names such as <code>charge</code>, <code>extra</code> and <code>bill</code> must remain qualified by namespace. Recompute model hashes if release names change. Never copy local compiled objects, audit scripts, test data or mailbox records into the Lean library.</p>
+<h2 id="acceptance-on-the-authorized-build" data-line="98">Acceptance on the authorized build</h2>
+<ol data-line="100">
+<li>Check the latest production tree for names already promoted. Reconcile by qualified name and full type. Do not generate a second declaration just because its file name changed. Verify all original sources against the inventory.</li>
+<li>Compile the staged groups in numeric order with <code>lean -D warningAsError=true</code> and run <code>leanchecker</code> per full import path. Require each body ≤850 lines, pure discrete imports, and the project token audit. A failed concatenation is a packaging issue until the original source and environment have been checked. Keep the corresponding section separate if necessary.</li>
+<li>Import the final bridge alone in a clean consumer. Confirm all 689 fully qualified names from the declarations file, compare their types with the original research builds and run <code>#print axioms</code> for each. The only permitted inherited axioms are <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>. Inspect the signatures of the five receivers below, including their quantifiers, scaling and charges.</li>
+<li>Re-run the live Hall Monitor on the scoped rules with nonvacuous results, verified IMP-05 comparisons and no infrastructure failures. Recheck the research NFF audits with scale guards and replay the receipts twice in an isolated copy if rebuilding the evidence. The saved logs cover the original sources. They cannot certify a changed binary. Retain the four v451 restored controls and the two physical regressions in <a href="e0fe415cb16f.html#finite-checks-to-keep-nearby">the restart</a>.</li>
+<li>After authorization and when the build slot is free, stage the 15 new modules under <code>Goldbach/Research/PairedContinuation/</code> only. Build <code>lake build GoldbachResearch --wfail</code> from the project root, check the import-only consumer again without research paths, run the strict project hygiene audit and save the import and axiom receipts. A failed stage should leave the last verified release in service.</li>
+<li>Only after those checks, update the release ledger with the actual names and counts and have the Shelf owner run the normal refresh. Compare source hashes, the declarations and the new custody manifest to the promoted tree. Recheck both side branches and the last gate on Crystal #1. Keep the previous seal readable. Record a new shared restart with the final import and release hash, and keep G2 marked as a conditional reduction.</li>
+</ol>
+<p data-line="107"><strong>Consumer checks for the proposed names</strong> (to run after staging)</p>
+<pre><code data-line="109" class="language-lean">import Goldbach.Research.PairedContinuation.OuroborosV409f_KuramaV451NewtonSeriesKorialOrderAndWeightedGateBridge
+
+#check Kurama444.square_tip_excluded
+#check Kurama445.empty_neck
+#check Kurama446.thresholdDecidable
+#check Kurama446.Row
+#check Kurama449.rail_recover
+#check Kurama450.exact_test
+#check Kurama451.second_iff
+#check Kurama451.depth_rails
+#check Kurama451.shadow_rails
+#check Kurama451.surge_rails
+#check Kurama451.weighted_paid
+#check Kurama451.weighted_prime
+#check Kurama438.stitched_target
+</code></pre>
+<p data-line="127">The unconditional result needed for the original G2 is still a separate theorem. Neither the consumer test nor a successful package build discharges its hypotheses.</p>
+<nav><a href="../index.html">All reports</a><a href="../archive/Sol_Kurama_NinthTailGoalClosure_v438/Handoff451/LEAN_IMPORT_PLAN.md">Markdown</a><a href="../../ExactFlickerTheorem/research/Sol_Kurama_NinthTailGoalClosure_v438/Handoff451/LEAN_IMPORT_PLAN.md">Original in research</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

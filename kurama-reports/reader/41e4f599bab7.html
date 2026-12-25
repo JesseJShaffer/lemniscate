@@ -1,0 +1,138 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Does Kurama dream of Kirara? · Kurama</title><link rel="stylesheet" href="../reader/style.css">
+</head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <a href="../../kurama-reports.html" style="font-size:13px;opacity:.85">← Portal</a> <a href="../../phoenix.html" style="font-size:13px;opacity:.85">Phoenix</a>
+<a href="../README.md">Shelf notes ↗</a></div></header><main><article><small>PHOENIX_DREAM_REVIEW.md</small><nav><a href="../index.html">All reports</a><a href="../PHOENIX_DREAM_REVIEW.md">Markdown</a></nav><h1 id="does-kurama-dream-of-kirara" data-line="1">Does Kurama dream of Kirara?</h1>
+<p data-line="3">24 December 2026 · A consultation at <a href="0c349638f6b2.html">Phoenix camp</a></p>
+<p data-line="5"><em>Kirara put three pairs of lanterns on the table. Kurama had written the same number between each pair. She asked him to measure the distance between the lanterns, too.</em></p>
+<p data-line="7">The source is <a href="../../../Downloads/Kurama-KiraraDreams.md">Kurama-KiraraDreams.md</a>, especially lines 200–264. This note records paper deductions and small exact checks. The <a href="2a8c19b53a72.html">P3b results</a> remain sealed. The deductions below have no new Lean verification.</p>
+<h2 id="1--the-forgotten-coordinate-is-the-step" data-line="9">1 · The forgotten coordinate is the step</h2>
+<p data-line="11">Fix a finite set (S) of positive addresses and a reduced ratio (b/a&gt;1). Write the two addresses as ((ca,cb)). At a fixed ratio the additive Shadow Weave step recovers the entire pair.</p>
+<p data-line="13">[
+J={c\ge1: ca,cb\in S},\qquad h=cb-ca=c(b-a),\qquad
+c=\frac{h}{b-a}.
+]</p>
+<p data-line="18">So <strong>each ratio and step together select at most one pair</strong>. In the kernel <a href="../../ExactFlickerTheorem/Goldbach/Research/LegendreHeadCapAndAdaptiveGeode/ShadowWeaveJumpEnergyAndPairCoveringBridge.lean#L96">stepPairs</a> stores the lower endpoint. At step (h), require (b-a\mid h) and (ah/(b-a)\in\mathrm{stepPairs}(S,h)). This restores the physical endpoints with no duplication. Shadow Weave's prime-covering inequality needs its own hypotheses. The indexing identity alone supplies no sign.</p>
+<table data-line="20">
+<thead>
+<tr>
+<th>Pair on the cube bank through 216</th>
+<th style="text-align:right">Ratio</th>
+<th style="text-align:right">Step (h)</th>
+<th style="text-align:right">Multiplier (c)</th>
+</tr>
+</thead>
+<tbody data-line="22">
+<tr>
+<td>(1,8)</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">7</td>
+<td style="text-align:right">1</td>
+</tr>
+<tr data-line="23">
+<td>(8,64)</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">56</td>
+<td style="text-align:right">8</td>
+</tr>
+<tr data-line="24">
+<td>(27,216)</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">189</td>
+<td style="text-align:right">27</td>
+</tr>
+</tbody>
+</table>
+<p data-line="26">The full interval has 27 such pairs. Its subset of cubes has three. The conditional density (1/p^{k-1}) counts multiples of (p^k) among multiples of (p) over complete periods. It does not fix (J).</p>
+<h2 id="2--a-uniform-bound-even-when-the-cofactor-phase-turns" data-line="28">2 · A uniform bound even when the cofactor phase turns</h2>
+<p data-line="30">Set (s_0=1/2+it), (w_n=A_n n^{-s_0}). The coefficient of one ratio in <a href="../../FrontierMCP/rooms/phoenix/p3b/lean/ReciprocalPairs.lean#L12">reciprocal_pairs</a> is</p>
+<p data-line="32">[
+B_{b/a}=\sum_{c\in J}w_{ca}w_{cb}
+=(ab)^{-s_0}\sum_{c\in J} A_{ca}A_{cb},c^{-1-2it}.
+]</p>
+<p data-line="37">The old (+1,+1,-2) were deliberately chosen <strong>seam weights</strong>. With ordinary coefficients (A_n=1), the same cube bank gives</p>
+<p data-line="39">[
+\sqrt8,|B_8|\ \ge\ 1-\frac18-\frac1{27}=\frac{181}{216}
+\quad\text{for every real }t.
+]</p>
+<p data-line="44">This has a general form. Suppose (S) consists of perfect (k)-th powers, (k\ge2), and the primitive pair ((a,b)) survives. Assume (|A_a A_b|=1) and (|A_{ca}A_{cb}|\le1) for the remaining pairs. Since (c=\gcd(ca,cb)) is the gcd of two perfect (k)-th powers, (c=j^k). Each (j) occurs at most once. Therefore</p>
+<p data-line="46">[
+\boxed{\sqrt{ab},|B_{b/a}|\ \ge<br />
+1-\frac{k+1}{(k-1)2^k}&gt;0.}
+]</p>
+<p data-line="51">Indeed, isolate (j=2). For (j\ge3), expanding the difference of two powers gives
+[
+\frac{1}{j^k}\le
+\frac{(j-1)^{1-k}-j^{1-k}}{k-1}.
+]
+Summing telescopes. The tail costs at most (2^{-k}+2^{1-k}/(k-1)). Squares retain at least (1/4), cubes at least (3/4), uniformly in the height and cutoff. The bound controls the coefficient before the fold factor, which itself vanishes at the seam. Clipping away (c=1) removes this argument. The full odd Dirichlet bank also contains many non-powers.</p>
+<h3 id="bring-the-newton-shadow-back-to-the-full-bank" data-line="58">Bring the Newton shadow back to the full bank</h3>
+<p data-line="60">Apply the power decomposition to <strong>the common multiplier</strong>. On the full interval, odd prefix or wheel prefix (S={n\le X:\gcd(n,W)=1}), take ordinary coefficients and (\gcd(ab,W)=1). Put (H=\lfloor X/b\rfloor). Fix one (k\ge2). Write every (c) uniquely as (D j^k), by taking each prime exponent modulo (k) for (D). For (k=2) this is the Newton squarefree shadow. No coprimality between (D) and (j) is required.</p>
+<p data-line="62">[
+(ab)^{s_0}B_{b/a}=
+\sum_{\substack{D\le H,\ D\ k\text{-free}\(D,W)=1}}D^{-1-2it}
+\underbrace{\sum_{\substack{D j^k\le H\(j,W)=1}}
+j^{-k-2ikt}}<em>{T</em>{D,k}(t)} .
+]</p>
+<p data-line="69">Every occupied family now contains (j=1). Thus (|T_{D,k}(t)-1|\le (k+1)/((k-1)2^k)). The whole inner sum stays in a disk about 1, with a positive real part. On an even wheel the first possible extra (j) is at least 3, so the same calculation starting at 3 gives (3^{-k}(1+3/(k-1))). More generally use the first (j_<em>&gt;1) coprime to (W) and the bound (j_</em>^{-k}(1+j_<em>/(k-1))). For a primorial this is the next prime. If (D j_</em>^k&gt;H), then (T_{D,k}=1) exactly.</p>
+<table data-line="71">
+<thead>
+<tr>
+<th>Finite check</th>
+<th style="text-align:right">Total pairs</th>
+<th style="text-align:right">Squarefree (D) groups</th>
+<th style="text-align:right">Cube-free (D) groups</th>
+</tr>
+</thead>
+<tbody data-line="73">
+<tr>
+<td>Ratio 8 in (1,\ldots,216)</td>
+<td style="text-align:right">27</td>
+<td style="text-align:right">17</td>
+<td style="text-align:right">23</td>
+</tr>
+<tr data-line="74">
+<td>Ratio 3 on the odd prefix at P3a's (X=9360)</td>
+<td style="text-align:right">1,560</td>
+<td style="text-align:right">1,266</td>
+<td style="text-align:right">1,483</td>
+</tr>
+</tbody>
+</table>
+<p data-line="76">The three original ratio-eight pairs are exactly the (D=1,\ k=3) group of the first row. In the second row the square groups retain at least (5/9) of each leading magnitude and the cube groups at least (49/54). Each column is a separate partition. Adding the columns would count each pair twice.</p>
+<p data-line="78">All (D) with (H/(m+1)^k&lt;D\le H/m^k) share the same inner sum. This leaves an exact question about cancellation among the outer (D^{-1-2it}) on these intervals. A lower bound for each group cannot be added across their different phases. In a clipped window a missing (j=1) must be checked again.</p>
+<h2 id="3--two-mirrors-make-kiraras-calculation-available" data-line="80">3 · Two mirrors make Kirara's calculation available</h2>
+<p data-line="82">Write (D(s)=\sum_{n\in S} A_n n^{-s}), (L=D(s_0+d)), (R=D(s_0-d)) for real (d). The dream computes (|D|^2). The same cofactor cancellation survives on opposite wings in (L\overline R). With the lower address on the left its directed contribution is</p>
+<p data-line="84">[
+\frac{(b/a)^{d+it}}{\sqrt{ab}}
+\sum_{c\in J}\frac{A_{ca}\overline{A_{cb}}}{c}.
+]</p>
+<p data-line="89">Include the reverse pair and diagonal when reconstructing the product. For completely multiplicative coefficients the numerator inside the sum is (|A_c|^2 A_a\overline{A_b}). Nonnegative tapers preserve this phase. Möbius signs also agree within a surviving ratio because squarefreeness forces (\gcd(c,ab)=1). General multiplicative functions need a separate overlap check.</p>
+<p data-line="91">For (Z_v=vL+\overline{vR}), multiply the two identities in <a href="../../FrontierMCP/rooms/phoenix/p3b/lean/DirichletMirrors.lean#L78">projected_recovery</a>.</p>
+<p data-line="93">[
+Z_v^2+Z_{iv}^2=4|v|^2L\overline R,\qquad
+|L\overline R|=|LR|.
+]</p>
+<p data-line="98">These are <strong>complex squares</strong>. The sum of squared magnitudes instead gives the energy. For a germ (D(s_0+d)=d^k g(d)) with (g(0)\ne0),
+[
+\lim_{d\to0,\ d\in\mathbb R}\frac{L\overline R}{d^{2k}}
+=(-1)^k|g(0)|^2.
+]
+This recovers the parity of the first surviving order without fitting the argument of (g(0)). A magnitude bound transfers exactly. A signed estimate for (LR) requires its own phase.</p>
+<h2 id="4--which-species-actually-survive" data-line="105">4 · Which species actually survive?</h2>
+<ul data-line="107">
+<li>The <a href="../../ExactFlickerTheorem/ExactSpecies/Catalan/CatalanWeightingFunctions.lean#L12">canonical Catalan weight</a> is (\chi_4(n)/n^2). It kills <strong>every</strong> ratio-eight pair. On odd (a,b,c) its pair sign is (\chi_4(ab)). For a six-ruler example take (S={j^3:1\le j\le49,\ \gcd(j,6)=1}). At ratio (7^3) the surviving multipliers are (1,125,343). All three Catalan products are negative. The individual endpoint signs are ( (+,-),(+,-),(-,+)).</li>
+<li>A (k)-free pair requires (v_p(c)+\max(v_p(a),v_p(b))&lt;k) for every prime (p). Coprimality of (c) to (ab) is necessary in the squarefree case. For cube-free numbers, ((2,4)) already allows overlap.</li>
+<li>The <a href="../../ExactFlickerTheorem/RiemannHypothesis/Research/PhoenixRHV439/PhoenixRH439_ExactSpecies14ContinuationAndOmegaCrescentBridge.lean#L77">Phoenix v439 local factor</a> for (H_{PQ}) is (1+x+x^2/(1-x^2)). It admits exponents (0,1,2,4,6,\ldots). Thus (8) is excluded individually, yet <strong>((2,16)) survives at ratio 8</strong>. Through 216 the seven multipliers on the full interval are (2,6,10,14,18,22,26). The three cube pairs are all absent. Removing an address and removing its ratio are different operations.</li>
+</ul>
+<h2 id="5--what-would-actually-advance-phoenix" data-line="111">5 · What would actually advance Phoenix?</h2>
+<p data-line="113">Keep <a href="4798f54c05dd.html#3--why-the-truncation-errors-shrink">P3a's finite odd sum</a>, Euler multiplier, integral correction and error accounted for separately. A phase fixed at height (t) cannot force unequal wing magnitudes to agree. Use the perpendicular pair above or the full (s)-dependent completion. The <a href="../../ExactFlickerTheorem/Goldbach/Research/PairedContinuation/OuroborosV410_VariableGainSylvesterSchurPeelAndFLogLimitBridge.lean#L326">Schur bound</a> assumes a parent floor. The <a href="../../ExactFlickerTheorem/RiemannHypothesis/Research/DirectRHMabsFiberSawtooth/ReverseTriangleMabsAndFiberCapstone.lean#L72">joint-head receiver</a> assumes a strict tail comparison.</p>
+<p data-line="115">There is a genuine shortcut to estimating the order. <a href="../../ExactFlickerTheorem/RiemannHypothesis/Research/GuinandWeilStripBoundsAndZeroCountBridge.lean#L760">xiZeta_unitStrip_zeroLayer</a> bounds the <strong>sum of multiplicities</strong> in each unit layer by (C_1\log(n+4)). The <a href="../../ExactFlickerTheorem/RiemannHypothesis/Research/GuinandWeilStripBoundsAndZeroCountBridge.lean#L630">completion factors</a> are analytic and nonzero along the seam. Thus each seam order for (|t|\le T) is bounded by (\lceil C_1\log(T+4)\rceil). The <a href="../../FrontierMCP/rooms/phoenix/p3b/lean/PhoenixCollar.lean#L98">compact collar proof</a> takes maxima of local orders, so the same exponent suffices. This deduction leaves (C_1) existential and supplies neither a computable radius nor a uniform lower coefficient.</p>
+<p data-line="117"><strong>A control to keep.</strong> Take (D(s)=1+5\cdot 6^{-s}+6\cdot36^{-s}=(1+2\cdot6^{-s})(1+3\cdot6^{-s})). All coefficient products are positive. At height (\pi/\log 6) both reflected points with real parts (\log_6 2,\log_6 3) vanish. Agreement inside each ratio allows cancellation between different ratios. This finite example tests a proposed inference about positive weights. Its coefficients do not model zeta.</p>
+<p data-line="119"><strong>Next question for the team.</strong> On the actual odd bank, can the signed contributions from different ratios be bounded together after including the Euler and integral corrections, with an error smaller than the surviving term of order (2k)?</p>
+<p data-line="121">Small checks used exact integer and rational arithmetic for the two cube banks, the seven (H_{PQ}) pairs, and the projection identity for all 15,625 triples (L,R,v) with real and imaginary parts in ({-2,-1,0,1,2}). The algebra above supplies the general arguments. No new tiles, promotions or mission submissions.</p>
+<nav><a href="../index.html">All reports</a><a href="../PHOENIX_DREAM_REVIEW.md">Markdown</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

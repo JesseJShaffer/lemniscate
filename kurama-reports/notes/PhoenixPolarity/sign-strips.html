@@ -1,0 +1,76 @@
+<div style="background:#0e1726;color:#d8eae5;padding:9px 18px;font:600 13px/1.4 system-ui,sans-serif;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;border-bottom:1px solid #243852"><span><a href="../../../phoenix.html" style="color:#f4c465;text-decoration:none">← Flight of the Phoenix</a> &nbsp;·&nbsp; <a href="../../../kurama-reports.html" style="color:#7de2e8;text-decoration:none">Kurama’s Reports</a> &nbsp;·&nbsp; <a href="../../index.html" style="color:#d8eae5;text-decoration:none">Searchable Archive</a></span><a href="../../reader/013b38be3e7c.html" style="color:#d8eae5;text-decoration:none">Read proof report ↗</a></div>
+<div id="phoenix-sign-strips">
+  <style>
+    #phoenix-sign-strips{--sky:var(--viz-series-1,light-dark(#166a77,#77cddb));--earth:var(--viz-series-2,light-dark(#aa4a23,#ffb68d));--seam:var(--viz-series-3,light-dark(#67469c,#d6c2ff));--ink:var(--foreground,CanvasText);font-family:system-ui,sans-serif;color:var(--ink);line-height:1.5;max-width:850px;margin:auto;color-scheme:light dark}
+    #phoenix-sign-strips .phrow{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center}
+    #phoenix-sign-strips .phkey{display:inline-block;width:11px;height:11px;margin-right:6px}
+    #phoenix-sign-strips .phaxis{display:flex;justify-content:space-between;font-size:12px;margin:3px 0 10px}
+    #phoenix-sign-strips .phmap{position:relative}
+    #phoenix-sign-strips .phmap svg{display:block;width:100%;height:202px}
+    #phoenix-sign-strips .phmark{position:absolute;left:0;right:0;pointer-events:none;outline:1.5px solid var(--ink);background:var(--background,Canvas);height:calc(100% / 54);opacity:.85}
+    #phoenix-sign-strips .phbands{background:linear-gradient(to right,var(--sky) 0 var(--a),var(--seam) var(--a) var(--b),var(--earth) var(--b) var(--c),var(--seam) var(--c) var(--d),var(--sky) var(--d) 100%)}
+    #phoenix-sign-strips .phstrips{margin-top:10px;height:24px;display:block;width:100%}
+    #phoenix-sign-strips .phctrl{display:grid;gap:4px;margin:12px 0}
+    #phoenix-sign-strips .phdetails{font-size:13px;font-variant-numeric:tabular-nums}
+    #phoenix-sign-strips .phheads{display:grid;grid-template-columns:42px 1fr;gap:8px}
+    #phoenix-sign-strips .phcenters{display:flex;flex-direction:column;justify-content:space-between;font-size:12px;text-align:right}
+  </style>
+  <h3 style="margin:0 0 12px">Phoenix · Two moving zero crossings</h3>
+  <div class="phrow text-small" style="margin-bottom:10px">
+    <span><i class="phkey" style="background:var(--sky)"></i>+ Positive</span>
+    <span><i class="phkey" style="background:var(--earth)"></i>− Negative</span>
+    <span><i class="phkey" style="background:var(--seam)"></i>± Both signs</span>
+  </div>
+  <div class="phheads">
+    <div class="phcenters"><span>18</span><span>t</span><span>4.5</span></div>
+    <div class="phmap">
+      <svg viewBox="0 0 1600 54" preserveAspectRatio="none" role="img" aria-label="Digamma sign across 54 center intervals and 1,600 offsets. The negative region moves left as the center increases." shape-rendering="crispEdges"></svg>
+      <div class="phmark"></div>
+    </div>
+    <span></span><div class="phaxis"><span>−25</span><span>Offset x</span><span>+25</span></div>
+  </div>
+  <div class="phctrl">
+    <label class="form-label" for="phoenix-pick">Center interval <output id="phoenix-center" class="tabular-nums"></output></label>
+    <input class="form-range" type="range" id="phoenix-pick" min="0" max="53" step="1" value="33">
+  </div>
+  <div class="phdetails" aria-live="polite">
+    <div class="phbands phstrips" aria-hidden="true"></div>
+    <div class="phaxis"><span>−25</span><span>0</span><span>+25</span></div>
+    <div data-west></div><div data-east></div>
+  </div>
+</div>
+<script>
+(()=>{
+  const root=document.getElementById("phoenix-sign-strips");
+  const get=s=>root.querySelector(s), slider=get("input"), plot=get("svg");
+  const cuts=i=>{const c=148+8*i; return [-206-c,-197-c,197-c,206-c]};
+  const row=i=>[-800,...cuts(i),800];
+  for(let i=0;i<54;i++){
+    const r=row(i);
+    ["sky","seam","earth","seam","sky"].forEach((key,k)=>{
+      const mark=document.createElementNS("http://www.w3.org/2000/svg","rect");
+      for(const [a,b] of Object.entries({x:r[k]+800,y:53-i,width:r[k+1]-r[k],height:1,fill:"var(--"+key+")"}))mark.setAttribute(a,b);
+      plot.append(mark);
+    });
+  }
+  const n=x=>String(x/32).replace("-","−");
+  function show(i){
+    slider.value=i;
+    const c=148+8*i, r=cuts(i);
+    get("output").textContent="["+n(c-4)+", "+n(c+4)+"]  ·  "+(i+1)+" / 54";
+    get(".phmark").style.top=(100*(53-i)/54)+"%";
+    r.forEach((v,k)=>get(".phbands").style.setProperty("--"+"abcd"[k],(v+800)/16+"%"));
+    const span=(j,k)=>"["+n(r[j])+", "+n(r[k])+"]";
+    get("[data-west]").textContent="−t*   ·   9 offset cells   "+span(0,1);
+    get("[data-east]").textContent="+t*   ·   9 offset cells   "+span(2,3);
+  }
+  function restore(s){
+    const i=s?.modelContent?.centerCell;
+    show(Number.isInteger(i)&&i>=0&&i<54?i:33);
+  }
+  slider.addEventListener("input",()=>show(Number(slider.value)));
+  slider.addEventListener("change",()=>window.openai?.setWidgetState?.({modelContent:{centerCell:Number(slider.value)},privateContent:null})?.catch(()=>{}));
+  window.addEventListener("openai:set_globals",e=>{if(e.detail?.globals?.widgetState)restore(e.detail.globals.widgetState)});
+  restore(window.openai?.widgetState);
+})();
+</script>

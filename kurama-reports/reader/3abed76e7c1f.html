@@ -1,0 +1,37 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The four primitive norm counts · Kurama</title><link rel="stylesheet" href="../reader/style.css">
+</head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <a href="../../kurama-reports.html" style="font-size:13px;opacity:.85">← Portal</a> <a href="../../phoenix.html" style="font-size:13px;opacity:.85">Phoenix</a>
+<a href="../README.md">Shelf notes ↗</a></div></header><main><article><small>archive/Astra_Kurama9thTail_HeegnerMultiLanternBase4816GeodeAndFPSKLattice_v423/NORM.md</small><nav><a href="../index.html">All reports</a><a href="../archive/Astra_Kurama9thTail_HeegnerMultiLanternBase4816GeodeAndFPSKLattice_v423/NORM.md">Markdown</a><a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_HeegnerMultiLanternBase4816GeodeAndFPSKLattice_v423/NORM.md">Original in research</a></nav><h1 id="the-four-primitive-norm-counts" data-line="1">The four primitive norm counts</h1>
+<p data-line="3">The key step for Kurama v423 is a two-dimensional reconstruction. For
+(k\in{1,2,3,7}), (x&gt;1) and (\gcd(x,2k)=1), take the finite set
+[
+C_k(x)={(a,b)\in\mathbb N_{&gt;0}^2:a^2+kb^2=x,\ \gcd(a,b)=1,\ k=1\Rightarrow a&lt;b}.
+]
+Only the Gaussian form identifies a swap of the axes.</p>
+<ul data-line="10">
+<li><code>norm_exists_iff</code> in <code>NormSpectrum423.lean</code> under namespace <code>Kurama423</code> proves that the set is nonempty exactly when every prime dividing (x) admits a root of (t^2+k) modulo that prime.</li>
+<li><code>NormInventory423.lean</code> proves <code>norm_inventory</code> for every nonempty such set, including arbitrary repeated prime powers. The exact count is (2|C_k(x)|=2^{\omega(x)}).</li>
+<li><code>NormFull423.lean</code> identifies (C_1(x)) with the existing <code>fullCells N x</code> on rail 1 modulo 12, and proves that simultaneous primitive forms for 1 and 3 on a unit modulo 6 force this rail.</li>
+<li><code>NormUnit423.lean</code> proves <code>active_of_cells</code>. On every family from the two through four lanterns, mere nonemptiness of each primitive cell set implies all size and unit conditions. Simultaneous forms for 1 and 3 exclude even norms by comparison modulo 4. Primitivity on the first form then excludes factors 3 and 7 because minus one has no square root modulo either prime.</li>
+</ul>
+<h2 id="why-the-root-produces-an-actual-cell" data-line="15">Why the root produces an actual cell</h2>
+<p data-line="17">The production lemma <code>slope_shear_step</code> lifts local roots through the entire factorization. Given a root (t) modulo (x), start with the basis ((t,1),(-x,0)) of the lattice (a\equiv tb\pmod x).
+Its determinant is (x). Norms and the weighted inner product of any two lattice vectors are multiples of (x).</p>
+<p data-line="20">Write the first norm as (xm). Subtract a nearest integral multiple of the first vector from the second so that the new inner product (xs) satisfies (4s^2\le m^2).
+If the new second norm is (xn), the determinant gives
+[
+mn=s^2+k.
+]
+Whenever (m&gt;1), this forces (0&lt;n&lt;m). For (m\ge4) use (k\le7), for (m=3) use integrality of (s), and for (m=2) use that a norm with (k=3,7) cannot be twice an odd number modulo 4.
+Exchange the vectors, negating one to retain the determinant. This is the descent in <code>NormReduction423.lean</code>.</p>
+<p data-line="28">At (m=1) write (u-tv=xj), (t^2+k=xh). Dividing the norm by (x) gives (ju+(tj+vh)v=1), certifying primitivity. Absolute values and the possible Gaussian axis swap retain a hand (s=\pm1) with (u\equiv stv\pmod x). The unit hypotheses exclude vanishing coordinates.</p>
+<h2 id="why-the-counts-use-distinct-primes" data-line="30">Why the counts use distinct primes</h2>
+<p data-line="32">Fix one slope (t). Each oriented cell ((s,a,b)) records the subset of prime divisors of (x) for which (a\equiv stb\pmod p). If two records agree, their signed cross difference vanishes modulo each prime. The norm identity makes the product of the cross difference and companion cross sum divisible by (x). The sum is coprime to (x), so the difference vanishes modulo all of (x). The strict <code>round_sum_strict</code> bound excludes opposite global hands and <code>norm_direction</code> recovers identical coordinates.</p>
+<p data-line="34">Conversely, <code>split_whole_towers</code> gives coprime factors (x=mn) for any subset of the support. An integral linear combination of (m,n) equal to one joins (+t) on (m) and (-t) on (n). The lattice descent constructs its primitive cell. The exclusive <code>hand_split</code> test recovers the requested subset exactly. This proves the bijection with the powerset.</p>
+<p data-line="36">The resulting product counts on simultaneous carriers are exact. A strictly positive shell sum at all growing stages remains a separate requirement.</p>
+<nav><a href="../index.html">All reports</a><a href="../archive/Astra_Kurama9thTail_HeegnerMultiLanternBase4816GeodeAndFPSKLattice_v423/NORM.md">Markdown</a><a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_HeegnerMultiLanternBase4816GeodeAndFPSKLattice_v423/NORM.md">Original in research</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

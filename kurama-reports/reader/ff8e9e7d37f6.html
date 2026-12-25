@@ -1,0 +1,395 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kurama v410 declarations · Kurama</title><link rel="stylesheet" href="../reader/style.css">
+</head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <a href="../../kurama-reports.html" style="font-size:13px;opacity:.85">← Portal</a> <a href="../../phoenix.html" style="font-size:13px;opacity:.85">Phoenix</a>
+<a href="../README.md">Shelf notes ↗</a></div></header><main><article><small>archive/Astra_Kurama9thTail_ContinuanceStoppingAndKeyCover_v410/SIGNATURES.md</small><nav><a href="../index.html">All reports</a><a href="../archive/Astra_Kurama9thTail_ContinuanceStoppingAndKeyCover_v410/SIGNATURES.md">Markdown</a><a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_ContinuanceStoppingAndKeyCover_v410/SIGNATURES.md">Original in research</a></nav><h1 id="kurama-v410-declarations" data-line="1">Kurama v410 declarations</h1>
+<p data-line="3">Lean 4.36.0-rc1 signatures in source order within each module.</p>
+<pre><code data-line="5" class="language-lean">@Kurama410.arm_shell_cap : ∀ {N W w g c : ℕ} {R : ℕ → Prop} [DecidablePred R] (S : Finset (ℕ × ℕ)) (tag : ℕ × ℕ → ℕ)
+  (L H : ℕ → ℕ),
+  6 ∣ W →
+    w ^ 2 ≤ 2 * N + 4 →
+      0 &lt; g →
+        Kurama410.armStride R g →
+          (∀ p ∈ S,
+              p.1 ^ 2 - p.2 ^ 2 ∈ Finset.Ioc (L (tag p)) (H (tag p)) ∧
+                (p.1 ^ 2 - p.2 ^ 2).Coprime W ∧ (R (p.1 - p.2) ∨ R (p.1 + p.2))) →
+            (∀ p ∈ S,
+                N ^ 2 ≤ L (tag p) ∧
+                  H (tag p) ≤ N ^ 2 + 2 * N ∧
+                    H (tag p) ≤ L (tag p) + 4 * w + 4 ∧ H (tag p) ≤ L (tag p) + g ^ 2 ∧ H (tag p) ≤ L (tag p) + 4 * c) →
+              S.card ≤ (Finset.image (fun p =&gt; (tag p, p.1)) S).card + (min c (2 * N).sqrt + (g - 1)) / g
+@Kurama410.strict_shell_cap : ∀ {N W w g : ℕ} (S : Finset (ℕ × ℕ)) (tag : ℕ × ℕ → ℕ) (L H : ℕ → ℕ),
+  6 ∣ W →
+    w ^ 2 ≤ 2 * N + 4 →
+      0 &lt; g →
+        (∀ p ∈ S,
+            p.1 ^ 2 - p.2 ^ 2 ∈ Finset.Ioc (L (tag p)) (H (tag p)) ∧
+              (p.1 ^ 2 - p.2 ^ 2).Coprime W ∧ ((p.1 - p.2) % g = 1 ∨ (p.1 + p.2) % g = 1)) →
+          (∀ p ∈ S,
+              N ^ 2 ≤ L (tag p) ∧
+                H (tag p) ≤ N ^ 2 + 2 * N ∧ H (tag p) ≤ L (tag p) + 4 * w + 4 ∧ H (tag p) ≤ L (tag p) + g ^ 2) →
+            S.card ≤ (Finset.image (fun p =&gt; (tag p, p.1)) S).card + ((2 * N).sqrt + (g - 1)) / g
+@Kurama410.cyclic_mark_iff : ∀ {W M y : ℕ},
+  30 ∣ W →
+    (M ^ 2 - y ^ 2).Coprime W →
+      (Kurama407.cyclic120 (M - y) (M + y) ↔
+        (M - y) % 120 = 1 ∨ (M + y) % 120 = 1 ∨ (M ^ 2 - y ^ 2) ^ 2 % 120 = 49 ∧ Kurama407.q120 (M - y) (M + y))
+@Kurama410.cyclic_mark_cover : ∀ {W M y : ℕ},
+  30 ∣ W → (M ^ 2 - y ^ 2).Coprime W → Kurama407.cyclic120 (M - y) (M + y) → Kurama407.q120 (M - y) (M + y)
+@Kurama410.q120_shell_offset : ∀ {N W w : ℕ} (S : Finset (ℕ × ℕ)) (tag : ℕ × ℕ → ℕ) (L H : ℕ → ℕ),
+  6 ∣ W →
+    w ^ 2 ≤ 2 * N + 4 →
+      (∀ p ∈ S,
+          p.1 ^ 2 - p.2 ^ 2 ∈ Finset.Ioc (L (tag p)) (H (tag p)) ∧
+            (p.1 ^ 2 - p.2 ^ 2).Coprime W ∧ Kurama407.q120 (p.1 - p.2) (p.1 + p.2)) →
+        (∀ p ∈ S,
+            N ^ 2 ≤ L (tag p) ∧
+              H (tag p) ≤ N ^ 2 + 2 * N ∧ H (tag p) ≤ L (tag p) + 4 * w + 4 ∧ H (tag p) ≤ L (tag p) + 192) →
+          S.card ≤ (Finset.image (fun p =&gt; (tag p, p.1)) S).card + (min 48 (2 * N).sqrt + 47) / 48
+Kurama410.five_offset_le_one : ∀ (s : ℕ), (min 48 s + 47) / 48 ≤ 1
+Kurama410.five_offset_le_ceil : ∀ (s : ℕ), (min 48 s + 47) / 48 ≤ (s + 119) / 120
+@Kurama410.cyclic_shell_offset : ∀ {N W w : ℕ} (S : Finset (ℕ × ℕ)) (tag : ℕ × ℕ → ℕ) (L H : ℕ → ℕ),
+  30 ∣ W →
+    w ^ 2 ≤ 2 * N + 4 →
+      (∀ p ∈ S,
+          p.1 ^ 2 - p.2 ^ 2 ∈ Finset.Ioc (L (tag p)) (H (tag p)) ∧
+            (p.1 ^ 2 - p.2 ^ 2).Coprime W ∧ Kurama407.cyclic120 (p.1 - p.2) (p.1 + p.2)) →
+        (∀ p ∈ S,
+            N ^ 2 ≤ L (tag p) ∧
+              H (tag p) ≤ N ^ 2 + 2 * N ∧ H (tag p) ≤ L (tag p) + 4 * w + 4 ∧ H (tag p) ≤ L (tag p) + 192) →
+          S.card ≤ (Finset.image (fun p =&gt; (tag p, p.1)) S).card + (min 48 (2 * N).sqrt + 47) / 48
+@Kurama410.q120_shell_cap : ∀ {N W w : ℕ} (S : Finset (ℕ × ℕ)) (tag : ℕ × ℕ → ℕ) (L H : ℕ → ℕ),
+  6 ∣ W →
+    w ^ 2 ≤ 2 * N + 4 →
+      (∀ p ∈ S,
+          p.1 ^ 2 - p.2 ^ 2 ∈ Finset.Ioc (L (tag p)) (H (tag p)) ∧
+            (p.1 ^ 2 - p.2 ^ 2).Coprime W ∧ Kurama407.q120 (p.1 - p.2) (p.1 + p.2)) →
+        (∀ p ∈ S,
+            N ^ 2 ≤ L (tag p) ∧
+              H (tag p) ≤ N ^ 2 + 2 * N ∧ H (tag p) ≤ L (tag p) + 4 * w + 4 ∧ H (tag p) ≤ L (tag p) + 192) →
+          S.card ≤ (Finset.image (fun p =&gt; (tag p, p.1)) S).card + 1
+@Kurama410.q120_shell_ceil : ∀ {N W w : ℕ} (S : Finset (ℕ × ℕ)) (tag : ℕ × ℕ → ℕ) (L H : ℕ → ℕ),
+  6 ∣ W →
+    w ^ 2 ≤ 2 * N + 4 →
+      (∀ p ∈ S,
+          p.1 ^ 2 - p.2 ^ 2 ∈ Finset.Ioc (L (tag p)) (H (tag p)) ∧
+            (p.1 ^ 2 - p.2 ^ 2).Coprime W ∧ Kurama407.q120 (p.1 - p.2) (p.1 + p.2)) →
+        (∀ p ∈ S,
+            N ^ 2 ≤ L (tag p) ∧
+              H (tag p) ≤ N ^ 2 + 2 * N ∧ H (tag p) ≤ L (tag p) + 4 * w + 4 ∧ H (tag p) ≤ L (tag p) + 192) →
+          S.card ≤ (Finset.image (fun p =&gt; (tag p, p.1)) S).card + ((2 * N).sqrt + 119) / 120
+@Kurama410.cyclic_shell_cap : ∀ {N W w : ℕ} (S : Finset (ℕ × ℕ)) (tag : ℕ × ℕ → ℕ) (L H : ℕ → ℕ),
+  30 ∣ W →
+    w ^ 2 ≤ 2 * N + 4 →
+      (∀ p ∈ S,
+          p.1 ^ 2 - p.2 ^ 2 ∈ Finset.Ioc (L (tag p)) (H (tag p)) ∧
+            (p.1 ^ 2 - p.2 ^ 2).Coprime W ∧ Kurama407.cyclic120 (p.1 - p.2) (p.1 + p.2)) →
+        (∀ p ∈ S,
+            N ^ 2 ≤ L (tag p) ∧
+              H (tag p) ≤ N ^ 2 + 2 * N ∧ H (tag p) ≤ L (tag p) + 4 * w + 4 ∧ H (tag p) ≤ L (tag p) + 192) →
+          S.card ≤ (Finset.image (fun p =&gt; (tag p, p.1)) S).card + 1
+@Kurama410.cyclic_shell_ceil : ∀ {N W w : ℕ} (S : Finset (ℕ × ℕ)) (tag : ℕ × ℕ → ℕ) (L H : ℕ → ℕ),
+  30 ∣ W →
+    w ^ 2 ≤ 2 * N + 4 →
+      (∀ p ∈ S,
+          p.1 ^ 2 - p.2 ^ 2 ∈ Finset.Ioc (L (tag p)) (H (tag p)) ∧
+            (p.1 ^ 2 - p.2 ^ 2).Coprime W ∧ Kurama407.cyclic120 (p.1 - p.2) (p.1 + p.2)) →
+        (∀ p ∈ S,
+            N ^ 2 ≤ L (tag p) ∧
+              H (tag p) ≤ N ^ 2 + 2 * N ∧ H (tag p) ≤ L (tag p) + 4 * w + 4 ∧ H (tag p) ≤ L (tag p) + 192) →
+          S.card ≤ (Finset.image (fun p =&gt; (tag p, p.1)) S).card + ((2 * N).sqrt + 119) / 120
+@Kurama410.gaussian_cyclic_prism : ∀ {I : Finset ℕ} {F T B V z W w : ℕ → ℕ} {a b m : ℕ},
+  (∀ i ∈ I, 5 ≤ z i ∧ i.sqrt ≤ z i ∧ Kurama407.headValid i (z i)) →
+    (∀ i ∈ I, F i = Kurama407.refinedSupply Kurama407.cycleRead i (z i)) →
+      ∀ (S U : ℕ → Finset (ℕ × ℕ)) (tag : ℕ → ℕ × ℕ → ℕ) (L H : ℕ → ℕ → ℕ),
+        (∀ i ∈ I, 30 ∣ W i) →
+          (∀ i ∈ I, w i ^ 2 ≤ 2 * i + 4) →
+            (∀ i ∈ I,
+                ∀ p ∈ S i,
+                  p.1 ^ 2 - p.2 ^ 2 ∈ Finset.Ioc (L i (tag i p)) (H i (tag i p)) ∧
+                    (p.1 ^ 2 - p.2 ^ 2).Coprime (W i) ∧ Kurama407.cyclic120 (p.1 - p.2) (p.1 + p.2)) →
+              (∀ i ∈ I,
+                  ∀ p ∈ S i,
+                    i ^ 2 ≤ L i (tag i p) ∧
+                      H i (tag i p) ≤ i ^ 2 + 2 * i ∧
+                        H i (tag i p) ≤ L i (tag i p) + 4 * w i + 4 ∧ H i (tag i p) ≤ L i (tag i p) + 192) →
+                (∀ i ∈ I,
+                    Kurama409.prismPairs Kurama407.cyclic120 i (z i) ⊆
+                      Finset.image (fun p =&gt; (p.1 - p.2, p.1 + p.2)) (S i)) →
+                  (∀ i ∈ I, Finset.image (fun p =&gt; (tag i p, p.1)) (S i) ⊆ U i) →
+                    (∀ i ∈ I, (U i).card + 1 ≤ B i ∨ (U i).card + ((2 * i).sqrt + 119) / 120 ≤ B i) →
+                      (∀ i ∈ I, m ≤ F i) →
+                        (∀ i ∈ I, F i = T i + B i) →
+                          (∀ i ∈ I, b * B i = a * T i + V i) →
+                            2 * Kurama407.dotOn I F B &lt; Kurama407.dotOn I F F →
+                              (4 * (Kurama407.dotOn I F F - m ^ 2) * Kurama409.gramCap I T fun i =&gt; V i ^ 2) &lt;
+                                  b ^ 2 * (m ^ 2 * (Kurama407.dotOn I F F - 2 * Kurama407.dotOn I F B) ^ 2) →
+                                ∀ i ∈ I, ExactFlickerTheorem.Research.FirstWave.ShellPrime i
+Kurama410.armStride : (ℕ → Prop) → ℕ → Prop
+Kurama410.fiveArm : ℕ → Prop
+Kurama410.fiveArmDec : (d : ℕ) → Decidable (Kurama410.fiveArm d)
+Kurama410.residue_stride : ∀ (g r : ℕ), Kurama410.armStride (fun a =&gt; a % g = r) g
+Kurama410.five_stride : Kurama410.armStride Kurama410.fiveArm 48
+@Kurama410.collision_range : ∀ {M d e L H c W : ℕ},
+  6 ∣ W →
+    M ^ 2 - d ^ 2 ∈ Finset.Ioc L H →
+      M ^ 2 - e ^ 2 ∈ Finset.Ioc L H →
+        (M ^ 2 - d ^ 2).Coprime W → (M ^ 2 - e ^ 2).Coprime W → d &lt; e → H ≤ L + 4 * c → e ≤ c
+@Kurama410.arm_exclusion : ∀ {M d e L H g : ℕ} {R : ℕ → Prop},
+  Kurama410.armStride R g →
+    M ^ 2 - d ^ 2 ∈ Finset.Ioc L H → M ^ 2 - e ^ 2 ∈ Finset.Ioc L H → d &lt; e → H ≤ L + g ^ 2 → ¬(R (M + d) ∧ R (M + e))
+Kurama410.armLeft : ℕ → ℕ → (ℕ → Prop) → ℕ × ℕ → Prop
+Kurama410.armLeftDec : (N c : ℕ) →
+  (R : ℕ → Prop) → [DecidablePred R] → (p : ℕ × ℕ) → Decidable (Kurama410.armLeft N c R p)
+@Kurama410.arm_left_cap : ∀ {g c : ℕ} {R : ℕ → Prop} {N : ℕ} [inst : DecidablePred R] (S : Finset (ℕ × ℕ)),
+  0 &lt; g →
+    Kurama410.armStride R g →
+      (∀ p ∈ S, p.1 ^ 2 - p.2 ^ 2 ∈ Finset.Ioc (N ^ 2) (N ^ 2 + 2 * N)) →
+        (Finset.filter (Kurama410.armLeft N c R) S).card ≤ (min c (2 * N).sqrt + (g - 1)) / g
+Kurama410.cubeColumns : ℕ → ℕ → Finset ℕ
+@Kurama410.cube_owner : ∀ {N z d u : ℕ} {R : Kurama407.pairRead} [inst : DecidableRel R],
+  (d, u) ∈ Kurama408.ownerEnvelope R False N z z.sqrt →
+    5 ≤ z.sqrt →
+      N * N + 2 * N &lt; (z + 1) ^ 3 →
+        Kurama409.uniqueCut N z (d * u) →
+          ¬Nat.Prime d →
+            ¬Nat.Prime u →
+              u.minFac ∈ Kurama410.cubeColumns N z ∧ Kurama409.firstOdd N (u.minFac ^ 3) * u.minFac ^ 3 = d * u
+@Kurama410.cube_owner_cap : ∀ {N z : ℕ} {R : Kurama407.pairRead} [inst : DecidableRel R] (S : Finset (ℕ × ℕ)),
+  5 ≤ z.sqrt →
+    N * N + 2 * N &lt; (z + 1) ^ 3 →
+      (∀ x ∈ S,
+          x ∈ Kurama408.ownerEnvelope R False N z z.sqrt ∧
+            Kurama409.uniqueCut N z (Kurama485.addr x) ∧ ¬Nat.Prime x.1 ∧ ¬Nat.Prime x.2) →
+        S.card ≤ (Kurama410.cubeColumns N z).card
+@Kurama410.arm_separate : ∀ {W L H M d e c : ℕ} {R : ℕ → Prop},
+  Kurama410.armStride R (2 * c) →
+    6 ∣ W →
+      M ^ 2 - d ^ 2 ∈ Finset.Ioc L H →
+        M ^ 2 - e ^ 2 ∈ Finset.Ioc L H →
+          (M ^ 2 - d ^ 2).Coprime W →
+            (M ^ 2 - e ^ 2).Coprime W → R (M - d) ∨ R (M + d) → R (M - e) ∨ R (M + e) → H ≤ L + 4 * c → d &lt; e → False
+@Kurama410.arm_exact_keys : ∀ {W c : ℕ} {R : ℕ → Prop} (S : Finset (ℕ × ℕ)) (tag : ℕ × ℕ → ℕ) (lo hi : ℕ → ℕ),
+  Kurama410.armStride R (2 * c) →
+    6 ∣ W →
+      (∀ p ∈ S,
+          p.1 ^ 2 - p.2 ^ 2 ∈ Finset.Ioc (lo (tag p)) (hi (tag p)) ∧
+            (p.1 ^ 2 - p.2 ^ 2).Coprime W ∧ (R (p.1 - p.2) ∨ R (p.1 + p.2)) ∧ hi (tag p) ≤ lo (tag p) + 4 * c) →
+        (Finset.image (fun p =&gt; (tag p, p.1)) S).card = S.card
+@Kurama410.gaussian_cover_prism : ∀ {I : Finset ℕ} {F T B V z : ℕ → ℕ} {a b m : ℕ} {R : Kurama407.pairRead}
+  [inst : DecidableRel R] {G : ℕ → Prop} [inst_1 : DecidablePred G],
+  Kurama407.protects G R →
+    (∀ i ∈ I, 5 ≤ z i ∧ i.sqrt ≤ z i ∧ Kurama407.headValid i (z i)) →
+      (∀ i ∈ I, F i = Kurama407.refinedSupply G i (z i)) →
+        (∀ i ∈ I, (Kurama409.prismPairs R i (z i)).card ≤ B i) →
+          (∀ i ∈ I, m ≤ F i) →
+            (∀ i ∈ I, F i = T i + B i) →
+              (∀ i ∈ I, b * B i = a * T i + V i) →
+                2 * Kurama407.dotOn I F B &lt; Kurama407.dotOn I F F →
+                  (4 * (Kurama407.dotOn I F F - m ^ 2) * Kurama409.gramCap I T fun i =&gt; V i ^ 2) &lt;
+                      b ^ 2 * (m ^ 2 * (Kurama407.dotOn I F F - 2 * Kurama407.dotOn I F B) ^ 2) →
+                    ∀ i ∈ I, ExactFlickerTheorem.Research.FirstWave.ShellPrime i
+@Kurama410.gaussian_clipped_prism : ∀ {I : Finset ℕ} {F T B V z : ℕ → ℕ} {a b m : ℕ} {R : Kurama407.pairRead}
+  [inst : DecidableRel R] {G : ℕ → Prop} [inst_1 : DecidablePred G],
+  Kurama407.protects G R →
+    (∀ i ∈ I, 5 ≤ z i ∧ i.sqrt ≤ z i ∧ Kurama407.headValid i (z i)) →
+      (∀ i ∈ I, F i = Kurama407.refinedSupply G i (z i)) →
+        ∀ (S U : ℕ → Finset (ℕ × ℕ)) (tag : ℕ → ℕ × ℕ → ℕ) (L H : ℕ → ℕ → ℕ) {W w : ℕ → ℕ},
+          (∀ i ∈ I, 6 ∣ W i) →
+            (∀ i ∈ I, w i ^ 2 ≤ 2 * i + 4) →
+              (∀ i ∈ I,
+                  ∀ p ∈ S i,
+                    p.1 ^ 2 - p.2 ^ 2 ∈ Finset.Ioc (L i (tag i p)) (H i (tag i p)) ∧
+                      (p.1 ^ 2 - p.2 ^ 2).Coprime (W i) ∧ Kurama407.accepts24 (p.1 - p.2) (p.1 + p.2)) →
+                (∀ i ∈ I,
+                    ∀ p ∈ S i,
+                      i ^ 2 ≤ L i (tag i p) ∧
+                        H i (tag i p) ≤ i ^ 2 + 2 * i ∧
+                          H i (tag i p) ≤ L i (tag i p) + 4 * w i + 4 ∧ H i (tag i p) ≤ L i (tag i p) + 576) →
+                  (∀ i ∈ I, Kurama409.prismPairs R i (z i) ⊆ Finset.image (fun p =&gt; (p.1 - p.2, p.1 + p.2)) (S i)) →
+                    (∀ i ∈ I, Finset.image (fun p =&gt; (tag i p, p.1)) (S i) ⊆ U i) →
+                      (∀ i ∈ I, B i = (U i).card + ((2 * i).sqrt + 23) / 24) →
+                        (∀ i ∈ I, m ≤ F i) →
+                          (∀ i ∈ I, F i = T i + B i) →
+                            (∀ i ∈ I, b * B i = a * T i + V i) →
+                              2 * Kurama407.dotOn I F B &lt; Kurama407.dotOn I F F →
+                                (4 * (Kurama407.dotOn I F F - m ^ 2) * Kurama409.gramCap I T fun i =&gt; V i ^ 2) &lt;
+                                    b ^ 2 * (m ^ 2 * (Kurama407.dotOn I F F - 2 * Kurama407.dotOn I F B) ^ 2) →
+                                  ∀ i ∈ I, ExactFlickerTheorem.Research.FirstWave.ShellPrime i
+@Kurama410.gaussian_cap_mono : ∀ {I : Finset ℕ} {T V D E : ℕ → ℕ},
+  (∀ i ∈ I, T i ≤ D i) →
+    (∀ i ∈ I, V i ≤ E i) → (Kurama409.gramCap I T fun i =&gt; V i ^ 2) ≤ Kurama409.gramCap I D fun i =&gt; E i ^ 2
+@Kurama410.gaussian_bracket_prism : ∀ {I : Finset ℕ} {F B Y z : ℕ → ℕ} {a b m : ℕ} {R : Kurama407.pairRead}
+  [inst : DecidableRel R] {G : ℕ → Prop} [inst_1 : DecidablePred G] {L : ℕ → ℕ},
+  Kurama407.protects G R →
+    (∀ i ∈ I, 5 ≤ z i ∧ i.sqrt ≤ z i ∧ Kurama407.headValid i (z i)) →
+      (∀ i ∈ I, F i = Kurama407.refinedSupply G i (z i)) →
+        (∀ i ∈ I, Y i = (Kurama409.prismPairs R i (z i)).card) →
+          (∀ i ∈ I, L i ≤ Y i ∧ Y i ≤ B i ∧ B i ≤ F i) →
+            (∀ i ∈ I, m ≤ F i) →
+              (∀ i ∈ I, a * F i ≤ (a + b) * L i) →
+                2 * Kurama407.dotOn I F B &lt; Kurama407.dotOn I F F →
+                  (4 * (Kurama407.dotOn I F F - m ^ 2) *
+                        Kurama409.gramCap I (fun i =&gt; F i - L i) fun i =&gt; ((a + b) * B i - a * F i) ^ 2) &lt;
+                      b ^ 2 * (m ^ 2 * (Kurama407.dotOn I F F - 2 * Kurama407.dotOn I F B) ^ 2) →
+                    ∀ i ∈ I, ExactFlickerTheorem.Research.FirstWave.ShellPrime i
+@Kurama410.mid_prefix_anti : ∀ {S : Finset (ℕ × ℕ)} {tag : ℕ × ℕ → ℕ} {b a : ℕ},
+  a ≤ b →
+    Kurama410.midKeys S tag
+        (ExactFlickerTheorem.PrimePulseGenerator.FactorialPrimorialGeneratorSource.primorialUpTo b) ⊆
+      Kurama410.midKeys S tag
+        (ExactFlickerTheorem.PrimePulseGenerator.FactorialPrimorialGeneratorSource.primorialUpTo a)
+@Kurama410.mid_quota : ∀ {S : Finset (ℕ × ℕ)} {tag : ℕ × ℕ → ℕ} {b a F E : ℕ},
+  a ≤ b →
+    (2 *
+          ((Kurama410.midKeys S tag
+                (ExactFlickerTheorem.PrimePulseGenerator.FactorialPrimorialGeneratorSource.primorialUpTo b)).card +
+            E) &lt;
+        F ↔
+      2 *
+          ((Kurama410.midKeys S tag
+                (ExactFlickerTheorem.PrimePulseGenerator.FactorialPrimorialGeneratorSource.primorialUpTo a)).card +
+            E) &lt;
+        F +
+          2 *
+            (Kurama410.midKeys S tag
+                  (ExactFlickerTheorem.PrimePulseGenerator.FactorialPrimorialGeneratorSource.primorialUpTo a) \
+                Kurama410.midKeys S tag
+                  (ExactFlickerTheorem.PrimePulseGenerator.FactorialPrimorialGeneratorSource.primorialUpTo b)).card)
+@Kurama410.mid_stop_iff : ∀ {S : Finset (ℕ × ℕ)} {tag : ℕ × ℕ → ℕ} {b a F E : ℕ},
+  a ≤ b →
+    (2 *
+          ((Kurama410.midKeys S tag
+                (ExactFlickerTheorem.PrimePulseGenerator.FactorialPrimorialGeneratorSource.primorialUpTo b)).card +
+            E) &lt;
+        F ↔
+      ∃ t ∈ Finset.Icc a b,
+        ∀ k ∈ Finset.Icc a b,
+          2 *
+                ((Kurama410.midKeys S tag
+                      (ExactFlickerTheorem.PrimePulseGenerator.FactorialPrimorialGeneratorSource.primorialUpTo
+                        k)).card +
+                  E) &lt;
+              F ↔
+            t ≤ k)
+@Kurama410.stopping_prism : ∀ {S : Finset (ℕ × ℕ)} {tag : ℕ × ℕ → ℕ} {b N z c W : ℕ} {R : Kurama407.pairRead}
+  [inst : DecidableRel R] {G : ℕ → Prop} [inst_1 : DecidablePred G] {arm : ℕ → Prop},
+  Kurama407.protects G R →
+    5 ≤ z →
+      N.sqrt ≤ z →
+        Kurama407.headValid N z →
+          b ≤ N.sqrt →
+            ∀ (lo hi : ℕ → ℕ),
+              Kurama410.armStride arm (2 * c) →
+                6 ∣ W →
+                  (∀ p ∈ S,
+                      Kurama410.midAddress p ∈ Finset.Ioc (lo (tag p)) (hi (tag p)) ∧
+                        (Kurama410.midAddress p).Coprime W ∧
+                          (arm (p.1 - p.2) ∨ arm (p.1 + p.2)) ∧ hi (tag p) ≤ lo (tag p) + 4 * c) →
+                    Kurama409.prismPairs R N z ⊆ Finset.image (fun p =&gt; (p.1 - p.2, p.1 + p.2)) S →
+                      2 *
+                            (Kurama410.midKeys (Kurama410.midPrune N z S) tag
+                                (ExactFlickerTheorem.PrimePulseGenerator.FactorialPrimorialGeneratorSource.primorialUpTo
+                                  b)).card &lt;
+                          Kurama407.refinedSupply G N z →
+                        ExactFlickerTheorem.Research.FirstWave.ShellPrime N
+Kurama410.midLost : Finset (ℕ × ℕ) → (ℕ × ℕ → ℕ) → ℕ → ℕ → Finset (ℕ × ℕ)
+Kurama410.mid_live_step : ∀ (S : Finset (ℕ × ℕ)) (W q : ℕ),
+  Kurama410.midLive S (W * q) = {p ∈ Kurama410.midLive S W | (Kurama410.midAddress p).Coprime q}
+Kurama410.mid_step_addresses : ∀ (S : Finset (ℕ × ℕ)) (W q : ℕ),
+  Finset.image Kurama410.midAddress (Kurama410.midLive S (W * q)) =
+    ExactFlickerTheorem.FlickerWaveform.NumberLine_ObstructionDensity_Bisection.roughCosetSlice q
+      (Finset.image Kurama410.midAddress (Kurama410.midLive S W))
+Kurama410.mid_step : ∀ (S : Finset (ℕ × ℕ)) (tag : ℕ × ℕ → ℕ) (W q : ℕ),
+  (Kurama410.midLost S tag W q).card + (Kurama410.midKeys S tag (W * q)).card = (Kurama410.midKeys S tag W).card
+@Kurama410.mid_last : ∀ {S : Finset (ℕ × ℕ)} {tag : ℕ × ℕ → ℕ} {W q : ℕ} {k : ℕ × ℕ},
+  k ∈ Kurama410.midLost S tag W q ↔
+    k ∈ Kurama410.midKeys S tag W ∧
+      ∀ p ∈ Kurama410.midLive S W, Kurama410.midKey tag p = k → ¬(Kurama410.midAddress p).Coprime q
+Kurama410.mid_live_prefix : ∀ (S : Finset (ℕ × ℕ)) (b : ℕ),
+  Kurama410.midLive S (ExactFlickerTheorem.PrimePulseGenerator.FactorialPrimorialGeneratorSource.primorialUpTo b) =
+    {p ∈ S | ExactFlickerTheorem.Research.CubicRSCTrapezoidGrammar.isZRough b (Kurama410.midAddress p)}
+@Kurama410.mid_power_cap : ∀ {S : Finset (ℕ × ℕ)} {tag : ℕ × ℕ → ℕ} {C : Finset ℕ} {lo hi : ℕ → ℕ} {z : ℕ},
+  (∀ p ∈ S, tag p ∈ C ∧ Kurama410.midAddress p ∈ Finset.Ioc (lo (tag p)) (hi (tag p)) ∧ z &lt; p.1 - p.2) →
+    (Kurama410.midKeys S tag
+            (ExactFlickerTheorem.PrimePulseGenerator.FactorialPrimorialGeneratorSource.primorialUpTo z.sqrt)).card +
+        (Kurama410.midLost S tag 1
+            (ExactFlickerTheorem.PrimePulseGenerator.FactorialPrimorialGeneratorSource.primorialUpTo z.sqrt)).card ≤
+      Kurama410.midCap C lo hi z
+Kurama410.midPrune : ℕ → ℕ → Finset (ℕ × ℕ) → Finset (ℕ × ℕ)
+Kurama410.mid_prune_subset : ∀ (N z W : ℕ) (S : Finset (ℕ × ℕ)) (tag : ℕ × ℕ → ℕ),
+  Kurama410.midKeys (Kurama410.midPrune N z S) tag W ⊆ Kurama410.midKeys S tag W
+@Kurama410.mid_prism_live : ∀ {S : Finset (ℕ × ℕ)} {N z b : ℕ} {R : Kurama407.pairRead} [inst : DecidableRel R],
+  5 ≤ z →
+    N.sqrt ≤ z →
+      b ≤ N.sqrt →
+        ∀ {p : ℕ × ℕ},
+          p ∈ S →
+            (p.1 - p.2, p.1 + p.2) ∈ Kurama409.prismPairs R N z →
+              p ∈
+                Kurama410.midLive (Kurama410.midPrune N z S)
+                  (ExactFlickerTheorem.PrimePulseGenerator.FactorialPrimorialGeneratorSource.primorialUpTo b)
+@Kurama410.mid_prism_prefix : ∀ {S : Finset (ℕ × ℕ)} {N z : ℕ} {R : Kurama407.pairRead} [inst : DecidableRel R],
+  5 ≤ z →
+    N.sqrt ≤ z →
+      z ≤ N →
+        Kurama409.prismPairs R N z ⊆ Finset.image (fun p =&gt; (p.1 - p.2, p.1 + p.2)) S →
+          Kurama409.prismPairs R N z ⊆
+            Finset.image (fun p =&gt; (p.1 - p.2, p.1 + p.2))
+              (Kurama410.midLive (Kurama410.midPrune N z S)
+                (ExactFlickerTheorem.PrimePulseGenerator.FactorialPrimorialGeneratorSource.primorialUpTo z.sqrt))
+Kurama410.midAddress : ℕ × ℕ → ℕ
+Kurama410.midKey : (ℕ × ℕ → ℕ) → ℕ × ℕ → ℕ × ℕ
+Kurama410.midLive : Finset (ℕ × ℕ) → ℕ → Finset (ℕ × ℕ)
+Kurama410.midKeys : Finset (ℕ × ℕ) → (ℕ × ℕ → ℕ) → ℕ → Finset (ℕ × ℕ)
+Kurama410.midUpper : ℕ → ℕ → ℕ
+Kurama410.midInterval : ℕ → ℕ → ℕ → Finset ℕ
+Kurama410.midCap : Finset ℕ → (ℕ → ℕ) → (ℕ → ℕ) → ℕ → ℕ
+@Kurama410.mid_interval_pair : ∀ {z d u L H M : ℕ},
+  d * u ∈ Finset.Ioc L H → z &lt; d → d ≤ u → d + u = 2 * M → M ∈ Kurama410.midInterval L H z
+@Kurama410.mid_interval_mark : ∀ {z L H M y : ℕ},
+  M ^ 2 - y ^ 2 ∈ Finset.Ioc L H → z &lt; M - y → M ∈ Kurama410.midInterval L H z
+@Kurama410.mid_cap : ∀ {z : ℕ} {S : Finset (ℕ × ℕ)} {tag : ℕ × ℕ → ℕ} {C : Finset ℕ} {W : ℕ} {lo hi : ℕ → ℕ},
+  (∀ p ∈ Kurama410.midLive S W,
+      tag p ∈ C ∧ Kurama410.midAddress p ∈ Finset.Ioc (lo (tag p)) (hi (tag p)) ∧ z &lt; p.1 - p.2) →
+    (Kurama410.midKeys S tag W).card ≤ Kurama410.midCap C lo hi z
+Kurama410.mid_clip_addresses : ∀ (S : Finset (ℕ × ℕ)) (W : ℕ),
+  Finset.image Kurama410.midAddress (Kurama410.midLive S W) =
+    ExactFlickerTheorem.FlickerWaveform.NumberLine_ObstructionDensity_Bisection.roughCosetSlice W
+      (Finset.image Kurama410.midAddress S)
+@Kurama410.mid_cross : ∀ {z d u a c : ℕ},
+  ExactFlickerTheorem.Research.CubicRSCTrapezoidGrammar.isZRough z.sqrt d →
+    ExactFlickerTheorem.Research.CubicRSCTrapezoidGrammar.isZRough z.sqrt u →
+      1 &lt; a → a ∣ d → 1 &lt; c → c ∣ u → 1 &lt; d → 1 &lt; u → z &lt; a * c
+@Kurama410.mid_triple : ∀ {N z d u a b e : ℕ} {R : Kurama407.pairRead} [inst : DecidableRel R],
+  (d, u) ∈ Kurama408.ownerEnvelope R False N z 5 →
+    Kurama409.uniqueCut N z (d * u) → a * b = d → b * e = u → z &lt; b * b → z &lt; a * e → b ^ 3 ∣ d * u
+@Kurama410.mid_split : ∀ {N z d u a b c e : ℕ} {R : Kurama407.pairRead} [inst : DecidableRel R],
+  (d, u) ∈ Kurama408.ownerEnvelope R False N z z.sqrt →
+    5 ≤ z.sqrt →
+      Kurama409.uniqueCut N z (d * u) → 1 &lt; a → a ≤ b → a * b = d → 1 &lt; c → c ≤ e → c * e = u → c = b ∧ c ^ 3 ∣ d * u
+@Kurama410.mid_rank : ∀ {N z d u : ℕ} {R : Kurama407.pairRead} [inst : DecidableRel R],
+  (d, u) ∈ Kurama408.ownerEnvelope R False N z z.sqrt →
+    5 ≤ z.sqrt →
+      Kurama409.uniqueCut N z (d * u) →
+        Nat.Prime d ∨ Nat.Prime u ∨ ∃ p, Nat.Prime p ∧ z.sqrt &lt; p ∧ p ∣ d ∧ p ∣ u ∧ p ^ 3 ∣ d * u
+@Kurama410.mid_coprime_prime : ∀ {N z d u : ℕ} {R : Kurama407.pairRead} [inst : DecidableRel R],
+  (d, u) ∈ Kurama408.ownerEnvelope R False N z z.sqrt →
+    5 ≤ z.sqrt → Kurama409.uniqueCut N z (d * u) → d.Coprime u → Nat.Prime d ∨ Nat.Prime u
+Kurama410.rowWindow : ℕ → ℕ → ℕ → (keep : ℕ → ℕ → Prop) → [DecidableRel keep] → Finset ℕ
+@Kurama410.row_interval : ∀ {L H d M : ℕ},
+  0 &lt; d → d ≤ 2 * M → (d * (2 * M - d) ∈ Finset.Ioc L H ↔ M ∈ Finset.Ioc ((d + L / d) / 2) ((d + H / d) / 2))
+@Kurama410.row_of_mark : ∀ {L H M y : ℕ} {keep : ℕ → ℕ → Prop} [inst : DecidableRel keep],
+  y &lt; M → M ^ 2 - y ^ 2 ∈ Finset.Ioc L H → keep (M - y) (M + y) → M ∈ Kurama410.rowWindow L H (M - y) keep
+@Kurama410.mid_slice_cap : ∀ {S J : Finset (ℕ × ℕ)} {tag : ℕ × ℕ → ℕ} {W : ℕ} {lo hi : ℕ → ℕ} {keep : ℕ → ℕ → Prop}
+  [inst : DecidableRel keep],
+  (∀ p ∈ Kurama410.midLive S W,
+      (tag p, p.1 - p.2) ∈ J ∧
+        p.2 &lt; p.1 ∧ Kurama410.midAddress p ∈ Finset.Ioc (lo (tag p)) (hi (tag p)) ∧ keep (p.1 - p.2) (p.1 + p.2)) →
+    (Kurama410.midKeys S tag W).card ≤ ∑ k ∈ J, (Kurama410.rowWindow (lo k.1) (hi k.1) k.2 keep).card
+</code></pre>
+<nav><a href="../index.html">All reports</a><a href="../archive/Astra_Kurama9thTail_ContinuanceStoppingAndKeyCover_v410/SIGNATURES.md">Markdown</a><a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_ContinuanceStoppingAndKeyCover_v410/SIGNATURES.md">Original in research</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

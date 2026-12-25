@@ -1,0 +1,205 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kurama v438 · The coefficients and the two square teeth · Kurama</title><link rel="stylesheet" href="../reader/style.css">
+</head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <a href="../../kurama-reports.html" style="font-size:13px;opacity:.85">← Portal</a> <a href="../../phoenix.html" style="font-size:13px;opacity:.85">Phoenix</a>
+<a href="../README.md">Shelf notes ↗</a></div></header><main><article><small>archive/Sol_Kurama_NinthTailGoalClosure_v438/PairTail/PhaseCut/README.md</small><nav><a href="../index.html">All reports</a><a href="../archive/Sol_Kurama_NinthTailGoalClosure_v438/PairTail/PhaseCut/README.md">Markdown</a><a href="../../ExactFlickerTheorem/research/Sol_Kurama_NinthTailGoalClosure_v438/PairTail/PhaseCut/README.md">Original in research</a></nav><h1 id="kurama-v438--the-coefficients-and-the-two-square-teeth" data-line="1">Kurama v438 · The coefficients and the two square teeth</h1>
+<p data-line="3">The Ouroboros, Kirara, Kurama and the Tanuki Librarian · 23 December 2026</p>
+<h2 id="what-changed" data-line="5">What changed</h2>
+<p data-line="7">We can now evaluate the <strong>same</strong> signed quintic variation using two extra short-divisor coordinates per marked divisor, plus a difference of square and cube counts. The earlier polynomial needed four extra coordinates. The new test can even replace the signed correction by an upper bound using only square crossings at the center and a pooled bound across the whole window. Both passed the recorded 484-window stress test. The sufficient inequality for every center is still the outstanding step.</p>
+<p data-line="9">This supplement leaves the v438 submission, PairTail and MovingBand unchanged. All theorem names below are in <code>Kurama438.PairTail.PhaseCut</code> unless qualified. These direct divisor tests imply prime existence at a prescribed center when their hypotheses hold. They do not imply the stronger original <code>Kurama438.UniformAllFourRailTail 2310</code>. No conic debt is subtracted a second time. No prefix run was made.</p>
+<h2 id="the-count-behind-297" data-line="11">The count behind 297</h2>
+<p data-line="13">Let m = τ(x)/2 on a physical address of the frozen screen. The interval (i²,(i+1)²) has no squares. Thus m is one plus the number of proper short divisors d ≤ i, with d &gt; 1. The original weight is</p>
+<pre data-line="15"><code>K₅(m) = (2−m) (4−m)² (8−m)² / 441.
+</code></pre>
+<p data-line="17">After marking one such d, put t = m−2. There are t other proper short divisors. The subtraction 1−K₅ splits over t+1 marked choices. The quotient is polynomial, even before inspecting the spectrum.</p>
+<pre data-line="19"><code>441 (1−K₅(t+2)) = (t+1) P(t)
+P(t) = (21 + t(t−9))² + t(t−9)²
+     = 441 − 297t + 105t² − 17t³ + t⁴.
+</code></pre>
+<p data-line="23">Jesse's factorial reading checks out. With W = P₄# = 2·3·5·7,</p>
+<pre data-line="25"><code>441 = 2W + 3·7,    105 = W/2 = 9²+4!,
+297 = 3(W/2−3!) = 21²−12²,    17 = 2·9−1.
+</code></pre>
+<p data-line="28">The shift explains these numbers. Take any two squared roots a+1 and b+1, put e = ab and q = a+b−1. The coefficients in order of increasing t are</p>
+<pre data-line="30"><code>e²,  −q(2e−q),  q²+2(a−1)(b−1),  −(2q−1),  1.
+</code></pre>
+<p data-line="32">At a = 3, b = 7 we have e = 21 and q = 9. For adjacent dyadic roots, a = 2^j−1, b = 2a+1, the magnitude of the linear coefficient is 3a²(4a−1). In particular 17 comes from the two root offsets. It is the seventh prime.</p>
+<p data-line="34"><strong>Arbitrary length.</strong> In PowerRootRecurrence438, start E = P = 1. Adding a squared root b+1 updates both using the old E,</p>
+<pre data-line="36"><code>P_new(t) = (b−1−t)² P(t) + (2b−1−t) E,
+E_new = b² E.
+</code></pre>
+<p data-line="39">The theorem <code>all_roots</code> proves (1+t)P(t) = E + t ∏(b−1−t)² for every finite list over the rationals. Adding root 16 gives (14−t)²P(t)+(29−t)441 with denominator 99,225. This is an algebraic extension. Changing the screen would require a new species analysis.</p>
+<h2 id="the-shorter-route-through-the-signed-sum" data-line="41">The shorter route through the signed sum</h2>
+<p data-line="43">Throughout the window keep Z fixed, keep every address in conicScreen i Z and keep the cutoff d ≤ i. Multiples shared by divisors d₁,…,dₖ are counted at the <strong>LCM</strong>. Ordered tuples allow repetition. A plain product of divisors would lose valid rows. The exact ordinary-moment evaluation is in DivisorTupleColumns438 and RationalPhasePulse438. Their formulas require no primality label on a shell address.</p>
+<p data-line="45">The simpler cubic C(m) = (2−m)(4−m)(8−m)/21 has a different sign at m = 6. It cannot by itself certify a prime. Put Q(i) = 21 ∑ C(m), called <code>quick</code> in Lean. Each marked d costs 21−9t+t² in Q. This uses only the zeroth, first and second moments over other short divisors. In particular the quadratic term still includes its diagonal. The frozen fifth screen confines m to {1,2,3,4,6,8}.</p>
+<pre data-line="47"><code>441 F₀(i) = 21 Q(i) + R(i)
+R(i) = 80 H₃(i) − 400 H₆(i),     Hₘ = count with τ(x)/2 = m.
+</code></pre>
+<p data-line="50">Here F₀ is the sum of K₅ before multiplication by k. <code>quick_repair</code> and <code>phase_repair</code> prove this row and window reduction. H here counts divisor half-values, with no conic multiplicity convention.</p>
+<p data-line="52">The exact square test is p² ∣ x and p³ ∤ x, for Z &lt; p ≤ i prime. Such a p is unique when present. Indeed two exact exponents of 2 would force 9 ∣ τ(x), excluded by the spectrum. The total number of prime factors with multiplicity is at most four, so 3 ∣ τ(x) is equivalent to one exact exponent of two. For each selected row the correction is 400−160(m−1). This equals 80 at m = 3 and −400 at m = 6. Theorems <code>square_one</code>, <code>square_iff</code>, <code>patch_read</code> and <code>reduced_read</code> implement it as two subtractions of unweighted lattice counts at p² and p³, plus one further divisor coordinate. <code>reduced_phase</code> proves exact equality through the centered fold.</p>
+<h2 id="window-and-next-symbolic-statement" data-line="54">Window and next symbolic statement</h2>
+<p data-line="56">Set r = floor((5N−12)/29), T = N−r, R₀ = N+r+1, Z = fifthHead(T+floor(5T/12)), k = floor(log₂(T)/5). The operator ΔG means ∑_{i=T}^{R₀−1} G(i) − (2r+1)G(N). In MovingBand units V = k ΔF₀. No absolute values are inserted inside Δ.</p>
+<p data-line="58">ProcessionSupply438 reads the square handoff, fLog and pLog and the reciprocal gLog brackets at 2T. With f = flog(2T)+plog(2T) and D the bit length of (2T²)^f, the variable lower budget from SandwichTransport438 is</p>
+<pre data-line="60"><code>B = 2 f T²/(3D) − (T+2) − 64 R₀²/(2646(Z−5)).
+</code></pre>
+<p data-line="62">The theorem <code>sandwich</code> proves B ≤ ∑ F₀ for every N ≥ 1395, using aggregate prime supply and a pooled count of marked rows. It does not presume a positive central shell. This lowers the applicable onset for the <strong>variable test</strong> from the earlier fixed T²/20 test at 2³¹. The floor kB/T² is about 0.05374 at 1395, 0.05099 at 3000 and 0.06397 at 2³¹. It exceeded 1/20 at all 484 sampled roots. No uniform improvement of the fixed constant or minimal onset is asserted. The exact test below cancels k, which is positive here.</p>
+<p data-line="64">The following is sufficient, with the implication proved by <code>reduced_gate</code>. The quantified hypothesis remains to be proved.</p>
+<pre data-line="66"><code>∀ N : ℕ, 1395 ≤ N →
+  MovingBand.accumulated (reduced (MovingBand.common (MovingBand.start N)))
+    N (MovingBand.radius N) &lt; 441 * budget N
+</code></pre>
+<p data-line="70">A stronger sufficient version, <code>crossing_gate</code>, uses only Q and raw square crossings. For any positive integer L with L³ ≤ N put</p>
+<pre data-line="72"><code>X = ∑_{Z&lt;p≤N prime} (floor((N²+2N)/p²)−floor(N²/p²))
+E = 80 R₀²/(6(Z−5)) + 400(2r+1) min(X,4N/L).
+</code></pre>
+<p data-line="75">Then ΔR ≤ E. The next bound in this version is 21 ΔQ + E &lt; 441 B. The sign of the center matters. Only the window side can charge 80 per marked address. The reflected center must allow 400. The cruder choice 4N/L alone fails all the finite tests. At scale L the two bounds are both available, so the analytic cost can only decrease by retaining X.</p>
+<h2 id="uniform-progress-on-the-central-band" data-line="77">Uniform progress on the central band</h2>
+<p data-line="79">TwoAxisCentralBand438 applies the production axis arm on both d and the screened cofactor x/d. It preserves the same address through the injection. For every positive j with 4^j ≤ Z, j·16^j ≤ B₀ and B₀(1+j·16^j) ≤ N, under the fifth-head hypothesis, <code>band_axis</code> gives</p>
+<pre data-line="81"><code>j² ∑_{B₀&lt;d≤2B₀} price(Z,d,N) ≤ 6N.
+</code></pre>
+<p data-line="83">For every N ≥ 2³¹, Z ≤ B₀, B₀³ ≤ N² and j = floor(k/3), <code>moving_band</code> proves</p>
+<pre data-line="85"><code>j ∑_{B₀&lt;d≤2B₀} columnDrift(N,d) ≤ 24 T².
+</code></pre>
+<p data-line="87">This is a one-sided bound on one moving band. The number of possible octaves grows with the ruler. Adding those upper bounds loses the scale gain. They do not control the whole signed sum or its absolute value. The N = 3000 diagnostic has k = 2 and lies below this theorem's onset.</p>
+<h2 id="replay-at-n--3000" data-line="89">Replay at N = 3000</h2>
+<p data-line="91">Here T = 2484, r = 516, Z = 26, k = 2. The following independent count reconstruction uses the same 1,033 roots. The delta column subtracts 1,033 copies of the center.</p>
+<table data-line="93">
+<thead>
+<tr>
+<th style="text-align:right">Half-count m</th>
+<th style="text-align:right">Center</th>
+<th style="text-align:right">Window</th>
+<th style="text-align:right">Delta</th>
+</tr>
+</thead>
+<tbody data-line="95">
+<tr>
+<td style="text-align:right">1</td>
+<td style="text-align:right">340</td>
+<td style="text-align:right">386,979</td>
+<td style="text-align:right">35,759</td>
+</tr>
+<tr data-line="96">
+<td style="text-align:right">2</td>
+<td style="text-align:right">531</td>
+<td style="text-align:right">496,917</td>
+<td style="text-align:right">−51,606</td>
+</tr>
+<tr data-line="97">
+<td style="text-align:right">3</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">6,500</td>
+<td style="text-align:right">1,335</td>
+</tr>
+<tr data-line="98">
+<td style="text-align:right">4</td>
+<td style="text-align:right">102</td>
+<td style="text-align:right">119,705</td>
+<td style="text-align:right">14,339</td>
+</tr>
+<tr data-line="99">
+<td style="text-align:right">6</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1,643</td>
+<td style="text-align:right">610</td>
+</tr>
+<tr data-line="100">
+<td style="text-align:right">8</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">2,178</td>
+<td style="text-align:right">112</td>
+</tr>
+</tbody>
+</table>
+<pre data-line="102"><code>441 V = 2(441·35,759 − 25·1,335 − 64·610)
+      = 2(21·754,024 − 137,200)
+      = 31,394,608.
+V = 4,484,944/63.
+</code></pre>
+<p data-line="107">The center repair vanishes because 80·5 = 400·1. At the window level it equals 80·1,335 − 400·610 = −137,200. Thus 441 is structural and the numerator depends on the actual signed changes in the three surviving classes. The raw count X is 51. The choice L = 14 gives E = 1,822,383,160/63 versus 22,807,571,560/63 with the older bound alone. The available 441 B is 284,067,498,398/4095. The maximum fraction used by the square-crossing test across the sample was 91,648,599,640/142,033,749,199 at this center.</p>
+<h3 id="which-columns-moved" data-line="109">Which columns moved</h3>
+<p data-line="111">The first two numerical columns are in 441 V units. Each allocates the same total subtraction, once equally across proper short divisors and once fully to the least prime owner. They are alternative accounts. The last column gives the separate unweighted linear variation, in V units, on the same screen.</p>
+<table data-line="113">
+<thead>
+<tr>
+<th>Change</th>
+<th style="text-align:right">Equal shares</th>
+<th style="text-align:right">First owner</th>
+<th style="text-align:right">Linear</th>
+</tr>
+</thead>
+<tbody data-line="115">
+<tr>
+<td>Background through 4!</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr data-line="116">
+<td>Additional screen through Z</td>
+<td style="text-align:right">484,218</td>
+<td style="text-align:right">484,218</td>
+<td style="text-align:right">1,098</td>
+</tr>
+<tr data-line="117">
+<td>(26,54]</td>
+<td style="text-align:right">4,736,546</td>
+<td style="text-align:right">−1,082,694</td>
+<td style="text-align:right">−378</td>
+</tr>
+<tr data-line="118">
+<td>(54,208]</td>
+<td style="text-align:right">13,938,550</td>
+<td style="text-align:right">15,372,512</td>
+<td style="text-align:right">−3,070</td>
+</tr>
+<tr data-line="119">
+<td>(208,1500]</td>
+<td style="text-align:right">10,666,854</td>
+<td style="text-align:right">12,065,924</td>
+<td style="text-align:right">16,430</td>
+</tr>
+<tr data-line="120">
+<td>(1500,3000]</td>
+<td style="text-align:right">6,085,938</td>
+<td style="text-align:right">8,139,978</td>
+<td style="text-align:right">6,030</td>
+</tr>
+<tr data-line="121">
+<td>(3000,3516]</td>
+<td style="text-align:right">−4,517,498</td>
+<td style="text-align:right">−3,585,330</td>
+<td style="text-align:right">−14,842</td>
+</tr>
+<tr data-line="122">
+<td>Total</td>
+<td style="text-align:right">31,394,608</td>
+<td style="text-align:right">31,394,608</td>
+<td style="text-align:right">5,268</td>
+</tr>
+</tbody>
+</table>
+<p data-line="124">The largest positive equal-share band is (54,208]. The same band leads in first-owner units. The full terminal credit 4,517,498 removes 12.58% of 35,912,106. The proved pair rebate from 4,065 prime pairs removes 3,585,330, or 9.98%. The latter is contained in the former.</p>
+<h3 id="gamorial-and-rational-phase-findings" data-line="126">Gamorial and rational phase findings</h3>
+<p data-line="128">The exact period factorization is Γ(h)·∏_{p≤h}p = h!. A complete rectangular turn has zero residue error. A centered shell window includes holes at the squares and clipped endpoints. At the peak 5! divides 2N, yet the variation with the 5! mask is +4. The small-prime increments for p = 5,7,11,13,17,19,23 are +4,+884,−1392,+198,+626,+4120,−3342. Their total is +1098. Even though the coarse part is zero here, the full screen is active. The theorem <code>low_budget</code> bounds the coarse part alone by T²/(512c) for c &gt; 0, c² ≤ 128k and N ≥ 2³¹.</p>
+<p data-line="130">For a = x mod d the rational Hilbert-90 pair is ((d²−a²)/(d²+a²),−2da/(d²+a²)). After the affine lift (u,v) = (k−1+kX,kY), <code>h90_read</code> recovers a/d as −v/(1+u). The two quadratic endpoint residues give the exact count via <code>chirp</code>. The raw phase failed the additive-character check h(1)² = h(2) on every one of the 566 tested moduli. No Fourier cancellation is inferred from this coordinate change. The actual screen recursion uses <code>pulse_step</code> and LCM intersections. The recursion describes an identity. It is not a large-scale enumeration algorithm.</p>
+<h2 id="evidence-and-controls" data-line="132">Evidence and controls</h2>
+<p data-line="134">The fixed comparison is N = 2792 through 3275 inclusive, selected from the sealed MovingBand receipt. Every score uses its own window and center. In 484 paired tests the quintic, the cubic with the exact patch and the version with the minimum of the two correction bounds cleared all physical windows. The coarse correction alone cleared none. Removing primes everywhere, removing them at the center only, retaining only even depths with weight 2 and retaining those depths with weight 1 yielded zero false clears. All three whole-window controls had live square patches on 484 windows. The raw weight 2 uses twice the price bound. The supply hypothesis stays in every control. The paired half-mass comparison had a peak rise/mass of 2,242,472/24,341,441 for the quintic and 46,084/123,099 for the linear score. The linear absolute rise was smaller in 191 windows.</p>
+<p data-line="136">Full LCM reconstruction was checked separately for all 484 live short columns at N = 3000, using 4,688 distinct cached moduli for the original jet. The other roots were evaluated by physical rows. No empirical result quantifies over later stages.</p>
+<h2 id="verification-and-restart" data-line="138">Verification and restart</h2>
+<p data-line="140">Lean 4.36.0 verified 15 modules with warnings as errors. Each passed leanchecker. All 182 named public declarations, including 117 public theorems, received an axiom report. The live Hall Monitor checked three isolated arithmetic statements. Their calibrations concern the wheel clip and the signed repair. They do not certify the unproved global bound. The initial clip calibration entered smaller-is-better values, which the validator rejected. The accepted version uses reciprocal positive bounds 4 and 16/3. The first-owner replay now groups disjoint (address, cost) sets after the original counter syntax triggered the flat lookup audit.</p>
+<p data-line="142">From this directory, with the sealed parent builds available, run</p>
+<pre data-line="144"><code>bash .work/recheck.sh
+python3 -B probe_phase_cut_438.py &gt; .work/replay1.out
+python3 -B probe_phase_cut_438.py &gt; .work/replay2.out
+cmp receipt_phase_438.json .work/replay1.out
+bash .work/audit.sh
+sha256sum -c SHA256SUMS
+</code></pre>
+<p data-line="151">The two final runs took 9.000 and 8.156 seconds. The probe uses the precomputed prime bank. VERIFY.log records the incremental build and both NFF audits. The first ten modules were checked together. Five further modules were checked incrementally against the same compiled parents. The full rebuild script includes all fifteen.</p>
+<p data-line="153">Resume with the signed second-order sum in <code>crossing_gate</code> or the exact <code>reduced_gate</code>. Preserve the signs across bands and the two opposite square charges. Treating the background as flat, dropping the center sign or substituting a product for a shared LCM changes the problem.</p>
+<nav><a href="../index.html">All reports</a><a href="../archive/Sol_Kurama_NinthTailGoalClosure_v438/PairTail/PhaseCut/README.md">Markdown</a><a href="../../ExactFlickerTheorem/research/Sol_Kurama_NinthTailGoalClosure_v438/PairTail/PhaseCut/README.md">Original in research</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

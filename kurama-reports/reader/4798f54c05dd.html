@@ -1,0 +1,191 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phoenix P3a · A scale for the seam · Kurama</title><link rel="stylesheet" href="../reader/style.css">
+</head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <a href="../../kurama-reports.html" style="font-size:13px;opacity:.85">← Portal</a> <a href="../../phoenix.html" style="font-size:13px;opacity:.85">Phoenix</a>
+<a href="../README.md">Shelf notes ↗</a></div></header><main><article><small>notes/PhoenixP3/README.md</small><nav><a href="../index.html">All reports</a><a href="../notes/PhoenixP3/README.md">Markdown</a></nav><h1 id="phoenix-p3a--a-scale-for-the-seam" data-line="1">Phoenix P3a · A scale for the seam</h1>
+<p data-line="3">Jesse and Kurama · 24 December 2026 · Local analytic research</p>
+<p data-line="5"><strong><a href="../notes/PhoenixP3/strip.html">Explore the bisection map</a></strong> · <a href="6decde230586.html">Prior pilot</a> · <a href="../../FrontierMCP/rooms/phoenix/p3/CONTRACT.md">Contract</a> · <a href="../../FrontierMCP/rooms/phoenix/p3/lean/ScaleSeam.lean">Lean proofs</a> · <a href="../../FrontierMCP/rooms/phoenix/p3/lab/receipt.json">Primary receipt</a></p>
+<p data-line="7">We followed the two wings toward the seam. Their difference necessarily fades as the gap closes. The question is how fast. Dividing the odd component by the offset <strong>inside the polynomial recurrence</strong> keeps the derivative visible even on an interval touching zero.</p>
+<p data-line="9">The new test covered the full open offset range 0 &lt; δ &lt; ½ across the prospectively chosen heights <strong>7006.375 ≤ t ≤ 7006.875</strong>. On that band the computer-assisted lower bound for the root mean square of the two screened magnitudes was <strong>0.0100250828 δ</strong>. An archived band around 7005, which defeated a fixed signed prediction, also passed. The number is a lower bound for a screened function on its recorded box. The strict test says nothing about the absence of zeros on the line itself.</p>
+<h2 id="1--the-quantity-that-travels" data-line="11">1 · The quantity that travels</h2>
+<p data-line="13">Take s± = ½ ± δ + it. With V the promoted primorial, define</p>
+<pre data-line="15"><code>F(s) = ζ(s) ∏_{p | V}(1−p^(−s))
+E = (F₊+F₋)/2      D = (F₊−F₋)/2      O = D/δ
+J² = (|F₊|²+|F₋|²)/2 = |E|²+δ²|O|².
+</code></pre>
+<p data-line="19">O extends to F′ on the seam. J is the physical root mean square (RMS). A zeta zero at one point in the open strip forces a reflected zero at the other by the <a href="../../FrontierMCP/rooms/phoenix/crescent/CrescentGuard.lean#L80">previous Lean argument</a>. Thus J &gt; 0 excludes both. On each closed leaf let h &gt; 0 be its upper offset. Compute lower bounds e and o for |E| and |O| after enclosing both error terms. Then</p>
+<pre data-line="21"><code>c² ≤ e²/h² + o²   ⇒   J² ≥ δ² c²    whenever 0 ≤ δ ≤ h.
+</code></pre>
+<p data-line="23">This is <code>scale_floor</code>. The strict <code>scale_gate</code> also requires δ &gt; 0 and c &gt; 0. At a simple zero, O can remain nonzero while J falls linearly. A double zero can defeat this rule. Requiring a positive linear coefficient for all heights arbitrarily close to the seam would introduce a simplicity requirement at every seam zero. For a universal approach the order of vanishing must be allowed to change.</p>
+<h3 id="the-polynomial-fold" data-line="25">The polynomial fold</h3>
+<p data-line="27">Let z = i(t−t₀) and y = δ². For coefficients in descending evaluation order, start the two registers at zero and update simultaneously.</p>
+<pre data-line="29"><code>E′ = aⱼ + z E + y O
+O′ = E + z O
+</code></pre>
+<p data-line="32">This computes both points exactly for a polynomial. At y = 0 it evaluates the polynomial and its derivative. Lean checks both claims for arbitrary coefficient lists. No division by an interval touching zero occurs. Multiplication by a new factor represented by A ± δ B sends</p>
+<pre data-line="34"><code>(E,O) ↦ (EA + δ² OB, EB + OA).
+</code></pre>
+<p data-line="36">The determinant A²−δ²B² is exactly the product of the two factor values. <code>factor_recovery</code> recovers both original coordinates when this determinant is nonzero. This describes a promotion without losing the odd component. It provides invertibility, with no automatic lower bound on the determinant.</p>
+<h2 id="2--using-the-ouroboros-scales" data-line="38">2 · Using the Ouroboros scales</h2>
+<p data-line="40">Each height cell has width 1/8. Set N to the floor of its left edge and T to the ceiling of its right edge. Here T = N+1. Use N ≥ 16. Read the largest factorial F₀ = f! and primorial W ≤ N. Promote to V = qW with q the next prime. The <a href="../../ExactFlickerTheorem/Goldbach/Research/LemniscateOuroboros/OuroborosScaleInvariantProcession.lean#L89">kernel scale theorem</a> keeps both rungs and the reciprocal bracket</p>
+<pre data-line="42"><code>1/(f+1)! = 1+gLogQ(f+1) &lt; 1/N ≤ 1+gLogQ(f) = 1/f!.
+</code></pre>
+<p data-line="44">The dyadic reading of T supplies its bit length b, so 2^(b−1) ≤ T &lt; 2^b. Use m = 2b integrations, Taylor degree n = 8b and A = T+m+2. Round 4A up separately to the next multiple of W and of f!, allowing equality. Use the earlier endpoint X. X is even. The full odd Euler product is retained, so no expansion of a complete wheel of length V is needed. The implementation budget X ≤ 200000 applies only to this experiment.</p>
+<table data-line="46">
+<thead>
+<tr>
+<th>Height at left edge</th>
+<th>W → V</th>
+<th style="text-align:right">f!</th>
+<th style="text-align:right">X from W</th>
+<th style="text-align:right">X from f!</th>
+<th style="text-align:right">X</th>
+</tr>
+</thead>
+<tbody data-line="48">
+<tr>
+<td>2309.875</td>
+<td>210 → 2310</td>
+<td style="text-align:right">720</td>
+<td style="text-align:right">9450</td>
+<td style="text-align:right">9360</td>
+<td style="text-align:right">9360</td>
+</tr>
+<tr data-line="49">
+<td>2310</td>
+<td>2310 → 30030</td>
+<td style="text-align:right">720</td>
+<td style="text-align:right">11550</td>
+<td style="text-align:right">9360</td>
+<td style="text-align:right">9360</td>
+</tr>
+<tr data-line="50">
+<td>5039.875</td>
+<td>2310 → 30030</td>
+<td style="text-align:right">720</td>
+<td style="text-align:right">20790</td>
+<td style="text-align:right">20880</td>
+<td style="text-align:right">20790</td>
+</tr>
+<tr data-line="51">
+<td>5040</td>
+<td>2310 → 30030</td>
+<td style="text-align:right">5040</td>
+<td style="text-align:right">20790</td>
+<td style="text-align:right">25200</td>
+<td style="text-align:right">20790</td>
+</tr>
+<tr data-line="52">
+<td>All six cells near 7005–7007</td>
+<td>2310 → 30030</td>
+<td style="text-align:right">5040</td>
+<td style="text-align:right">30030</td>
+<td style="text-align:right">30240</td>
+<td style="text-align:right">30030</td>
+</tr>
+</tbody>
+</table>
+<p data-line="54">The factorial ruler kept X fixed across a primorial jump. The primorial did the same across a factorial jump. These are observed choices from the rule. There is no assertion of global optimality.</p>
+<h2 id="3--why-the-truncation-errors-shrink" data-line="56">3 · Why the truncation errors shrink</h2>
+<p data-line="58"><a href="../../FrontierMCP/rooms/phoenix/p3/lab/ruler.py">Scale and series code</a> · <a href="../../FrontierMCP/rooms/phoenix/p3/lab/test_strip.py">Fold and bisection code</a></p>
+<p data-line="60">For the derivation start from the <a href="https://dlmf.nist.gov/25.2.E2">odd Dirichlet series</a> and the <a href="6decde230586.html">P2 partial summation formula</a>. Use the same zero-mean periodic primitives Uⱼ of the odd counting discrepancy U₀ on the circle of circumference two. Its supremum is ½. A mean-zero primitive at any point is its average difference from all other points. Integrating on the shorter arc bounds that difference by the previous supremum times circular distance. The average distance is ½. Hence ‖Uⱼ‖∞ ≤ 2^(−j−1).</p>
+<p data-line="62">Let G be the product of the odd Euler factors in V, ρ = ½, and (s)ⱼ the rising factorial. The finite predictor and its exact analytic remainder are</p>
+<pre data-line="64"><code>P(s) = G(s) [∑_{odd x≤X} x^(−s) − ρ X^(1−s)/(1−s)
+                    − ∑_{j=1}^m (s)ⱼ Uⱼ(0) X^(−s−j)]
+F(s)−P(s) = G(s) (s)_{m+1} ∫_X^∞ Uₘ(y)y^(−s−m−1) dy.
+</code></pre>
+<p data-line="68">The convergent integral continues the identity to Re s &gt; −m away from the pole. In the closed ¼-neighborhood of the cell, Re s ≥ −¼, |s+j| ≤ A for 0 ≤ j ≤ m and |G| ≤ V. Each odd p satisfies 1+√p ≤ p. A conservative uniform absolute value price I and derivative price 4I follow by integration and Cauchy on radius ¼.</p>
+<pre data-line="70"><code>I = A^(m+1) V X / [2^(m+1) X^m (m−¼)] ≤ A V X / 8^m.
+</code></pre>
+<p data-line="72">We used X^(1/4) ≤ X and X ≥ 4A. The half-difference divided by δ is the horizontal average of the derivative. The derivative price therefore applies for every positive δ and extends to zero. Dividing a fixed value error by the smallest δ would destroy this property.</p>
+<p data-line="74">On the unit circle about ½ + it₀ the finite expression has absolute value at most M = 2 X² V. Indeed the prefix costs at most X√X/2, the endpoint costs at most X√X/2 there, and the corrections are bounded by a geometric series with ratio at most ¼ times √X. The circle is separated from 1. Every offset in the full cell has radius at most √65/16 &lt; r = 33/64. Taylor's value and derivative truncation prices are</p>
+<pre data-line="76"><code>P_tail = M r^(n+1)/(1−r)
+G_tail = M (n+1) r^n/(1−r)².
+</code></pre>
+<p data-line="79">We charged I + P_tail to each real component of E, and 4I + G_tail to each component of O. The <a href="../../FrontierMCP/rooms/phoenix/p3/lean/ScaleSeam.lean#L112">Lean rate proof</a> establishes the algebraic step</p>
+<pre data-line="81"><code>T² (4I + G_tail) ≤ 2502.
+</code></pre>
+<p data-line="83">Here 2502 = 4·18 + 2430. From 4A ≤ X &lt; 4A+T, A ≤ 2T, X ≤ 9T, V ≤ T², and 8b+1 ≤ 3T, one has I ≤ 18/T². Also r⁸ ≤ 1/128 and (1−r)⁻² ≤ 5, giving G_tail ≤ 2·9²·3·5/T². V ≤ T² follows from W &lt; T and q ≤ W+1, since a prime divisor of W+1 lies beyond W's prime list. The theorem takes the ruler hypotheses and analytic prices explicitly. <strong>The decay applies to truncation errors.</strong> It does not bound rounding error at fixed precision, interval dependency, or the true signal from below.</p>
+<h2 id="4--what-the-frozen-calculation-found" data-line="85">4 · What the frozen calculation found</h2>
+<p data-line="87"><a href="../../FrontierMCP/rooms/phoenix/p3/lab/freeze.json">Freeze</a> · <a href="../../FrontierMCP/rooms/phoenix/p3/lab/selection.json">Selection</a> · <a href="../../FrontierMCP/rooms/phoenix/p3/lab/receipt.json">Controls and every leaf</a></p>
+<p data-line="89">The four prospective eighths follow the first unused block rule in the local register. No independent reader selected them. Outside coverage is unknown. The two transition pairs and P2 regressions were recorded separately. Each cell starts at δ ∈ [0,½]. Bisect the wider axis, preferring height on ties, until c &gt; 0 or depth 14. The deepest leaf needed 13 cuts.</p>
+<table data-line="91">
+<thead>
+<tr>
+<th>Group</th>
+<th>Height span</th>
+<th style="text-align:right">Leaves</th>
+<th style="text-align:right">Minimum c</th>
+<th style="text-align:right">Positive raw folded RMS</th>
+<th style="text-align:right">Positive separate-wing RMS</th>
+</tr>
+</thead>
+<tbody data-line="93">
+<tr>
+<td>Prospective</td>
+<td>7006.375–7006.875</td>
+<td style="text-align:right">39</td>
+<td style="text-align:right">0.0100250828</td>
+<td style="text-align:right">37</td>
+<td style="text-align:right">18</td>
+</tr>
+<tr data-line="94">
+<td>Primorial transition</td>
+<td>2309.875–2310.125</td>
+<td style="text-align:right">22</td>
+<td style="text-align:right">0.3145219412</td>
+<td style="text-align:right">20</td>
+<td style="text-align:right">15</td>
+</tr>
+<tr data-line="95">
+<td>Factorial transition</td>
+<td>5039.875–5040.125</td>
+<td style="text-align:right">31</td>
+<td style="text-align:right">0.0076862790</td>
+<td style="text-align:right">31</td>
+<td style="text-align:right">18</td>
+</tr>
+<tr data-line="96">
+<td>Prior windows extended</td>
+<td>7005–7005.125 and 7006.125–7006.25</td>
+<td style="text-align:right">40</td>
+<td style="text-align:right">0.0058030381</td>
+<td style="text-align:right">37</td>
+<td style="text-align:right">11</td>
+</tr>
+</tbody>
+</table>
+<p data-line="98">All <strong>132/132</strong> leaves gave a positive coefficient. A fixed h = ½ used with the divided difference also cleared 132. The local h improved 54 individual bounds and raised the weakest factorial-transition coefficient from 0.0067254942 to 0.0076862790. The minimum over the prospective band was unchanged. Separate-wing division was undefined on the 14 leaves touching the seam and succeeded on 59 of the other 118. The comparison uses the same partition chosen by the scaled rule. A different bisection for another method could change its result.</p>
+<p data-line="100">At the center of each cell an alternating eta sum and derivative checked both coefficients independently. The control with a symmetric off-line root pair was denied clearance. A simple model seam zero retained slope one. The double-zero model gave zero slope, as required. Arb arithmetic used 256 bits on the main run, with exact rational input and integer output rounded outward at 10⁻¹⁰. Arithmetic checks and full covers are separately flagged.</p>
+<h2 id="5--the-duplicate-shadow-at-7" data-line="102">5 · The duplicate shadow at 7!</h2>
+<p data-line="104">The <a href="https://dlmf.nist.gov/25.2.E3">alternating eta representation</a> gives η(s) = (1−2^(1−s)) ζ(s) by continuation. The first <a href="../../FrontierMCP/rooms/phoenix/p3/review/cover.py">secondary check</a> multiplied η by <strong>all</strong> the Euler factors, including 1−2^(−s). It independently reconstructed the main leaves and checked their rational inequalities and coverage. Its own <a href="../../FrontierMCP/rooms/phoenix/p3/review/receipt.json">initial enclosures</a> left four cells partially unresolved.</p>
+<p data-line="106">For any real p &gt; 1 and natural j, let t = 2πj/log p, s = it, w = 1+it. Then</p>
+<pre data-line="108"><code>1−p^(−s) = 0                 1−p^(1−w) = 0
+1−p^(1−s) = 1−p              1−p^(−w) = 1−1/p.
+</code></pre>
+<p data-line="111">The new <code>endpoint_resonance</code> proves the shared vanishing and the two complementary nonvanishings. At p = 2, j = 556, the height is <strong>5039.9844777118395…</strong>. Each wing loses one multiplier exactly at the outer edge δ = ½. Continuity rules out any strictly positive uniform c there for that auxiliary product. This is a boundary zero forced by our auxiliary factors. It supplies no evidence of a zeta zero. The proximity to 7! was observed in this test.</p>
+<p data-line="113">The <a href="../../FrontierMCP/rooms/phoenix/p3/complement/edge.py">recentered comparison</a> changed the enclosure method on leaves away from the seam. It expanded both wings about local centers and bounded the nonconstant terms by their absolute radii. Under this same strategy the double multiplier cleared 9 of 10 cells and left exactly the predicted edge leaf unresolved. Retaining only the odd Euler factors alongside η cleared <strong>10 of 10 cells</strong>. These two products have different numerical magnitudes. Their coverage can be compared directly. The <a href="../../FrontierMCP/rooms/phoenix/p3/complement/receipt.json">secondary receipt</a> preserves both outcomes.</p>
+<p data-line="115">For reproducibility the second series starts its alternating tail at B = 2(T+m′+2)+1 with m′ = 2b+1. Applying the forward difference I−shift m′ times gives the 2^(−m′) alternating remainder. As in <a href="6decde230586.html">P2</a>, the unit-cube derivative bound gives the following price throughout the ¼-neighborhood, with A′ = T+m′+2 and L an integer upper bound on B^(1/4).</p>
+<pre data-line="117"><code>V (A′/(2B))^m′ L (1+B/(m′−2)).
+</code></pre>
+<p data-line="119">The derivative price is four times this. Taylor radius 51/100 and degree 8b+4 use the circle majorant V (B+m′)(1+⌊√(B+m′)⌋). With all factors, (1+√2)(1+√3)(1+√5) &lt; 30 and each further factor is bounded by p. With odd factors only this bound still holds. Division of jets at the center is valid because 1−2^(−s) is nonzero there and is an exact factor of the finite predictor. No division by the vanishing boundary factor is used in a tail bound.</p>
+<h2 id="6--verification-and-the-next-question" data-line="121">6 · Verification and the next question</h2>
+<p data-line="123"><a href="../../FrontierMCP/rooms/phoenix/p3/lean/VERIFY.log">Lean verification</a> · <a href="../../FrontierMCP/rooms/phoenix/p3/lean/AXIOMS.log">Axioms</a> · <a href="../../FrontierMCP/rooms/phoenix/p3/lean/monitor.json">Librarian scale check</a> · <a href="../../FrontierMCP/rooms/phoenix/p3/SHA256SUMS">Replay manifest</a></p>
+<p data-line="125">Fifteen theorems passed Lean 4.36.0, warnings as errors, leanchecker and the standard axiom audit. The Librarian tested <code>scale_floor</code> for vacuity. The estimates from integration, analytic continuation, Taylor truncation and the finite numerical enclosures remain outside the Lean proof. The primary and both secondary programs reproduced byte for byte and passed the EFT research audit. All use python-flint 0.9.0, so the separate calculations share the same interval library. The offline map was tested with a simulated DOM.</p>
+<p data-line="127"><strong>Next question for Jesse.</strong> Suppose two lamps go dark together at a crossing. When we double their distance from it, one pair becomes twice as bright, another four times and another eight times. Which mark on the Ouroboros ruler could tell us the order of that first surviving signal before we look at its brightness?</p>
+<p data-line="129">A mathematical follow-up is to estimate successive divided differences and permit a local order j with J ≥ c δʲ. Test a double seam zero and nearby off-line pairs before applying this to fresh data. A finite schedule still needs a proof of coverage and a margin for future heights.</p>
+<h3 id="replay" data-line="131">Replay</h3>
+<p data-line="133">From <code>FrontierMCP/rooms/phoenix/p3</code> using the pinned P2 environment and local dependency builds, run these checks. The two analytic Lean clients remain separate from the production tree.</p>
+<pre data-line="135"><code>sha256sum --quiet -c SHA256SUMS
+(cd lean &amp;&amp; bash check_lean.sh)
+(cd lab &amp;&amp; ../../p2/.venv/bin/python -B test_strip.py freeze | cmp - freeze.json)
+(cd lab &amp;&amp; ../../p2/.venv/bin/python -B test_strip.py select | cmp - selection.json)
+(cd lab &amp;&amp; ../../p2/.venv/bin/python -B test_strip.py price | cmp - receipt.json)
+(cd review &amp;&amp; ../../p2/.venv/bin/python -B cover.py | cmp - receipt.json)
+(cd complement &amp;&amp; ../../p2/.venv/bin/python -B edge.py | cmp - receipt.json)
+</code></pre>
+<nav><a href="../index.html">All reports</a><a href="../notes/PhoenixP3/README.md">Markdown</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

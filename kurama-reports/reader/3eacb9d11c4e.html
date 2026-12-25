@@ -1,0 +1,110 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which symmetries preserve a prime owner? · Kurama</title><link rel="stylesheet" href="../reader/style.css">
+</head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <a href="../../kurama-reports.html" style="font-size:13px;opacity:.85">← Portal</a> <a href="../../phoenix.html" style="font-size:13px;opacity:.85">Phoenix</a>
+<a href="../README.md">Shelf notes ↗</a></div></header><main><article><small>notes/PhoenixScaleGroups/Groups.md</small><nav><a href="../index.html">All reports</a><a href="../notes/PhoenixScaleGroups/Groups.md">Markdown</a></nav><h1 id="which-symmetries-preserve-a-prime-owner" data-line="1">Which symmetries preserve a prime owner?</h1>
+<p data-line="3">24 December 2026 · <a href="9eda838c5ce2.html">Two trapezoids</a> · <a href="../notes/PhoenixScaleGroups/lab/orbits.py">Native replay</a> · <a href="../notes/PhoenixScaleGroups/lab/receipt.json">Integer record</a></p>
+<p data-line="5">The hexagon carries a sixfold rotation. The full square admits a 24-element action after a choice of labels. Permuting factors preserves the integer and its least prime factor. Rotating grid points can change both. This distinction matters for a signed mask.</p>
+<h2 id="1-the-hexagon-itself" data-line="7">1. The hexagon itself</h2>
+<p data-line="9">Use $B=2n+1$, $M=n(n+1)$, $H=3M+1$, $T_n=M/2$, and $E_n$ as defined in <a href="9eda838c5ce2.html">the projection</a>. The maps</p>
+<p data-line="11">$$
+R(u,v)=(u-v,u),\qquad J(u,v)=(u-v,-v)
+$$</p>
+<p data-line="15">act on $E_n$ with $R^3=-I$, $R^6=J^2=I$ and $JRJ=R^{-1}$. For $n&gt;0$ these generate the twelve symmetries of a regular hexagon. Every noncentral site has six distinct rotations. A fixed site of $R^2$ would satisfy $u=-v$ and $u=2v$, and a fixed site of $R^3$ would equal its negative. Both force the origin. Thus there are $T_n$ six-cycles.</p>
+<p data-line="17">The two-step turn is the cyclic permutation $(x,y,z)\mapsto(z,x,y)$ in the cube shell. The full axis permutation group $S_3$ has a different orbit count. The point $(n,n,n)$ is fixed. For each smaller value there are two multisets with exactly two equal coordinates and three orderings each. Choosing two distinct smaller values gives six orderings. The count is $1+6n+6\binom n2=H$.</p>
+<h3 id="an-intrinsic-cyclic-index" data-line="19">An intrinsic cyclic index</h3>
+<p data-line="21">For $n\ge1$ put $\lambda=3n+2$ and</p>
+<p data-line="23">$$
+i(u,v)=u+(3n+1)v\pmod H.
+$$</p>
+<p data-line="27">Then $i(Rw)=\lambda i(w)$ because $\lambda^2-\lambda+1=3H$. This is a bijection to the additive group of residues modulo $H$, even when $H$ is composite.</p>
+<p data-line="29">To prove injectivity, take two sites of equal index. Their difference $(d,e)$ satisfies $|d|,|e|,|d-e|\le 2n$. Multiplying the index difference by $n+1$ gives $(n+1)d+ne\equiv0\bmod H$. Its magnitude is strictly below $2H$. At zero the difference is a multiple of $(n,-n-1)$, whose coordinate difference $2n+1$ excludes every nonzero multiple. At $H$ every solution has $(d,e)=(2n+1+kn,n-k(n+1))$ for integer $k$. If $k\ge0$, $d&gt;2n$. If $k&lt;0$, $e&gt;2n$. Negation handles $-H$. Equal cardinalities finish the proof.</p>
+<p data-line="31">For $n=2$ the rotation goes through $1,8,7,18,11,12$ modulo 19. The half turn acts as negation. For the changing channel a three-step average and its opposite must be kept separately whenever a sign changes under that negation.</p>
+<h2 id="2-the-full-square-and-the-factor-24" data-line="33">2. The full square and the factor 24</h2>
+<p data-line="35">This construction uses the square with the origin removed. Let $\Delta$ be the $T_n$ nonnegative integer triples $(a,b,c)$ of sum $n-1$. A triangular sector of the inner hexagon has $1\le u\le n$ and $0\le v&lt;u$. It is parametrized by $(a+b+1,b)$. Its six rotations are disjoint and cover the punctured hexagon. The two corners are parametrized by $\pm(a+b+1,b-n)$. This gives eight copies of $\Delta$.</p>
+<p data-line="37">Label the copies by $Q_8={\pm1,\pm i,\pm j,\pm k}$. Let $\phi$ cycle $i,j,k$ and preserve signs, and let $\rho(a,b,c)=(b,c,a)$. Use the two real units for the corners and $q_j=(-1)^j\phi^j(i)$ for sectors $0\le j&lt;6$. For an inner address $(q_j,t)$, first take $(a,b,c)=\rho^{-j}t$ and then apply $R^j$ to $(a+b+1,b)$. Use $t$ directly on the corners.</p>
+<p data-line="39">The semidirect product $Q_8\rtimes C_3$ acts by</p>
+<p data-line="41">$$
+(h,r)(q,t)=(h,\phi^r(q),\rho^r t).
+$$</p>
+<p data-line="45">The element $(-1,1)$ rotates the inner points by $R$. Its cube $(-1,0)$ negates the entire grid. Some other elements exchange inner and outer sites. This action uses the chosen labels, so only specified elements represent rigid motions.</p>
+<p data-line="47">A nonzero cyclic shift can fix $t$ only at $a=b=c$, possible exactly when $3\mid n-1$, equivalently $3\mid B$. For all other triples every orbit has 24 sites, 18 inside and six outside. At the exceptional triple the orbit has eight sites, six inside and two outside. On either orbit the signed function $4,1_{E_n}-3$ sums to zero. A nonconstant weight can change the sum.</p>
+<p data-line="49">For $B$ coprime to 6 the orbit count $k$ satisfies</p>
+<p data-line="51">$$
+B^2=24k+1,\qquad H=18k+1,\qquad B^2/24=k+1/24.
+$$</p>
+<p data-line="55">This gives a set interpretation of the quotient in <a href="../../FlightOfThePhoenix/PronicCauchy/ScaleLock.lean#L10">ScaleLock</a>.</p>
+<h2 id="3-reattach-the-physical-integer-before-reading-a-sign" data-line="57">3. Reattach the physical integer before reading a sign</h2>
+<p data-line="59">Let $B=p$ be an odd prime. On the entire grid the centered digits $w=(u+pv)\bmod p^2$ give every residue once. Equality implies equality of $u$ modulo $p$, hence as a digit, and then equality of $v$. Removing the center leaves $1\le w&lt;p^2$. With $0\le s&lt;p$, the address $x=pw+s$ runs exactly over $[p,p^3)$. The modulus here is $p^2$. The cyclic index in §1 uses $H$ and covers just the hexagon.</p>
+<p data-line="61">For $p\ge5$ the 24-element action preserves each fixed $s$ and gives $(p^2-1)/24$ orbits in it. Independent cyclic shifts of $s$ give orbits of size $24p$ over the full interval. This recovers $p^3-p=(p-1)p(p+1)$. For $5$ there is one full orbit of size $120=5!$. For $7$ there are two of size $168$ each. See the <a href="../../FlightOfThePhoenix/PronicCauchy/HarmonicPrefix.lean#L115">cube and factorial checks</a>.</p>
+<p data-line="63">On $s=0$ the half turn sends $x$ to $p^3-x$. If $x$ has least prime factor $p$, then $x$ is odd, so its mirror is positive and even with least prime factor 2. Thus for the indicator $f(x)=1_{\mathrm{LPF}(x)=p}$,</p>
+<p data-line="65">$$
+f(x)f(p^3-x)=0,\qquad
+(f(x)+f(p^3-x))^2=(f(x)-f(p^3-x))^2.
+$$</p>
+<p data-line="70">The changing part has the same squared mass as the invariant part. Discarding it would lose the ownership distinction. At $p=2$ the separate set ${2,4,6}$ reflects into itself.</p>
+<h3 id="what-survives-a-three-step-cycle" data-line="72">What survives a three-step cycle</h3>
+<p data-line="74">Since $I+R^2+R^4=0$, the three lifted nonzero $w$ values sum to $p^2$ or $2p^2$. The mirror swaps the sums. If all three $x=pw$ have owner $p$, their odd sum must be $p^3$. Starting with $(1,0)$ gives</p>
+<p data-line="76">$$
+p+p^2+p(p^2-p-1)=p^3.
+$$</p>
+<p data-line="80">For $p\ge3$, the third cofactor is in $[p,p^2)$. It keeps owner $p$ exactly when it is prime, since a composite in this range must have a prime factor below $p$. At $p=5$ the cycle reads $5+25+95=125$. The intervening turn lands at $30$ with owner 2. At $p=13$ the third address is $2015=13\cdot5\cdot31$, so the first cycle fails. A different cycle starting at $(5,2)$ gives</p>
+<p data-line="82">$$
+403+481+1313=13(31+37+101)=13^3
+$$</p>
+<p data-line="86">with owner 13 throughout. At $p=19$ the finite replay finds no complete owner cycle in the punctured hexagon. This rules out a universal existence claim for this particular placement. The coordinate choice matters.</p>
+<h2 id="4-prime-square-and-cube-as-exact-sets" data-line="88">4. Prime, square and cube as exact sets</h2>
+<p data-line="90">For any prime $p$, call a positive integer $p$-rough when it has no prime divisor below $p$. Let $A$ be the primes in $[p,p^2)$ and let $D$ be the ordered pairs $(a,b)\in A^2$ with $ab&lt;p^3$. Every rough integer in $[p,p^2)$ is prime. Below $p^3$ a rough composite has exactly two factors counted with multiplicity, each strictly below $p^2$. Unique sorted factorization therefore identifies the rough part of $[p,p^3)$ with the disjoint union of the primes in that interval and $D/S_2$. Swapping the two coordinates fixes the diagonal, so the number of products is $(|D|+|\mathrm{diag}(D)|)/2$.</p>
+<p data-line="92">The subset with least prime factor exactly $p$ in $[p^2,p^3)$ is $pA$. The square is the geometric midpoint of $p$ and $p^3$, and the two subintervals have equal logarithmic width. Their physical widths are $p(p-1)$ and $p^2(p-1)$.</p>
+<p data-line="94">Multiplication by $p$ sends the products $D/S_2$ bijectively onto all $p$-owned depth-three addresses in $[p^3,p^4)$. Dividing such an address by its first factor recovers the unordered pair. The three-factor permutation action has orbit sizes 1, 3 or 6 according to the number of distinct factors. The sorted tuple retains the first owner.</p>
+<p data-line="96">For consecutive primes $p&lt;q&lt;r$ the first addresses of each family are ordered as follows.</p>
+<table data-line="98">
+<thead>
+<tr>
+<th>Family</th>
+<th>First address</th>
+<th style="text-align:right">At p = 5</th>
+<th style="text-align:right">Ordered copies</th>
+</tr>
+</thead>
+<tbody data-line="100">
+<tr>
+<td>All equal</td>
+<td>$p^3$</td>
+<td style="text-align:right">125</td>
+<td style="text-align:right">1</td>
+</tr>
+<tr data-line="101">
+<td>Owner repeated</td>
+<td>$p^2q$</td>
+<td style="text-align:right">175</td>
+<td style="text-align:right">3</td>
+</tr>
+<tr data-line="102">
+<td>Larger prime repeated</td>
+<td>$pq^2$</td>
+<td style="text-align:right">245</td>
+<td style="text-align:right">3</td>
+</tr>
+<tr data-line="103">
+<td>Three distinct</td>
+<td>$pqr$</td>
+<td style="text-align:right">385</td>
+<td style="text-align:right">6</td>
+</tr>
+</tbody>
+</table>
+<p data-line="105">Only the first family starts at $p^3$. The others enter an interval only if their first address fits its upper endpoint. Even above the cube, depth two remains possible. For $p=5$ there are 12 owned triples and 21 owned semiprimes in $[125,625)$.</p>
+<p data-line="107">On the rough interval below $p^3$ the <a href="../../ExactFlickerTheorem/ExactSpecies/NativeOmegaV4_QuarterTurnRotor.lean#L82">#146 rotor</a> has imaginary part 1 on primes and 0 on the two-factor products. At $p^3$ it first reaches $-1$. The cosine sign in the physical Phoenix sum depends separately on height and frequency.</p>
+<h2 id="replay-record" data-line="109">Replay record</h2>
+<p data-line="111"><a href="../notes/PhoenixScaleGroups/lab/orbits.py">orbits.py</a> used the EFT prime bank, cardinal records and quarter-turn data. It checked every prime through 31 and each odd grid width from 3 through 31. The 15 grids gave 680 inner six-cycles and, separately, 225 full 24-site orbits and five exceptional eight-site orbits. All 13,824 ordered group triples passed associativity. Across prime-tagged carriers it checked 13,866 rough addresses and 23,882 ordered three-factor tuples representing 4,336 distinct tagged products. The odd-prime mirror control had zero overlaps across 592 owned addresses. These are finite checks of the constructions above. The primary signed integral comparison remains separate.</p>
+<p data-line="113">Run from this directory with access to the local EFT precomputed spaces.</p>
+<pre><code data-line="115" class="language-sh">python3 -B lab/orbits.py | cmp - lab/receipt.json
+python3 -B ../../../ExactFlickerTheorem/Tracking/Build_Audits/audit_nff_research_lab.py --mode eft --check-scale-guards lab
+sha256sum -c SHA256SUMS
+</code></pre>
+<nav><a href="../index.html">All reports</a><a href="../notes/PhoenixScaleGroups/Groups.md">Markdown</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

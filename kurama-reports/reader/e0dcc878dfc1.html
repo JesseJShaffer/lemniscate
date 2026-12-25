@@ -1,0 +1,40 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phoenix · Which index carries the sign? · Kurama</title><link rel="stylesheet" href="../reader/style.css">
+</head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <a href="../../kurama-reports.html" style="font-size:13px;opacity:.85">← Portal</a> <a href="../../phoenix.html" style="font-size:13px;opacity:.85">Phoenix</a>
+<a href="../README.md">Shelf notes ↗</a></div></header><main><article><small>notes/PhoenixOwnerSigns/README.md</small><nav><a href="../index.html">All reports</a><a href="../notes/PhoenixOwnerSigns/README.md">Markdown</a></nav><h1 id="phoenix--which-index-carries-the-sign" data-line="1">Phoenix · Which index carries the sign?</h1>
+<p data-line="3">Jesse and Kurama · 24 December 2026 · <a href="../../FlightOfThePhoenix/ThreePowers/README.md">Three powers</a> · <a href="../notes/PhoenixOwnerSigns/receipt.json">Interval receipt</a></p>
+<h2 id="why-325-appeared" data-line="5">Why 3/25 appeared</h2>
+<p data-line="7">In <a href="../../FlightOfThePhoenix/ThreePowers/OtherOwners.lean#L81">foreign_required</a> the normalized necessary credit from the other owners, conditional on a nonnegative total at center zero, comes from</p>
+<p data-line="9">[
+-\frac{P_{\ne p}}{(q-1)^4} \ge
+\underbrace{\frac52-17(\alpha+24\alpha^2+240\alpha^3)}<em>{C(\alpha)}
++\underbrace{\frac{\log p}{\sqrt p-1}}</em>{\displaystyle\sum_{e\ge 1}\log(p),p^{-e/2}},
+\qquad q=p^k .
+]</p>
+<p data-line="16">Here (P) is the debit subtracted in the <a href="../../FlightOfThePhoenix/ThreePowers/PRICE.md">real Gaussian normalization</a>. The inequality keeps the assumptions on that integral. The power tower on the right is its geometric series at zero frequency. It is a reference value for the bound, not the entire smoothed contribution.</p>
+<p data-line="18">The width term decreases with positive width. At (1/20) it is (5/2-119/50=3/25). At (1/40) it is (281/160). With the ordinary numbering (p_1=2), the first value also equals (p_2/p_3^2=3w_G(5)) for the <a href="../../ExactFlickerTheorem/ExactSpecies/Catalan/CatalanWeightingFunctions.lean#L12">Catalan weight</a>. The EFT Space index starts at zero. No prime index occurs in the derivation of (C).</p>
+<h2 id="the-two-distinct-arguments-to-chi4" data-line="20">The two distinct arguments to chi4</h2>
+<p data-line="22">For a set of distinct odd owners (S), let (a,b) count the ones congruent to 1 and 3 modulo 4 respectively. In the complement expansion of a sieve,</p>
+<p data-line="24">[
+(-1)^{|S|}=\chi_4(2|S|+1)=(-1)^a\chi_4\left(\prod_{p\in S}p\right).
+]</p>
+<p data-line="28">Thus a modulo-4 read of the odd <strong>index</strong> encodes inclusion–exclusion exactly. The <a href="../../ExactFlickerTheorem/Topologies/ModularSignatures.lean#L35">physical character</a> on the product gives the same sign precisely when (a) is even. For example, the intersection of 3 and 5 has positive sign in the complement expansion, while (\chi_4(15)=-1). An even address requires a separate channel because (\chi_4(2)=0).</p>
+<p data-line="30">The Phoenix five coefficients have signs (+,-,+,-,+), given by (\chi_4(2i+1)) at positions (0\le i\le4). For odd (p), the three physical addresses (q^2,q^4,q^6) all have character +1. Their test weights still have signs (+,-,+).</p>
+<p data-line="32">For an odd prime owner (r), (\chi_4(r^e)=\chi_4(r)^e). In the selected tower the shifts (e\mapsto e-2kj) preserve this exponent parity. Even at negative displacements we use parity of the signed exponent, without interpreting a fractional address as an integer. The other owners can be partitioned into four disjoint channels. Let (D) contain powers of 2, (A) all powers of owners congruent to 1, and (B,C) the even and odd powers respectively of owners congruent to 3. With the chosen owner removed,</p>
+<p data-line="34">[
+P_{\ne p}=D+A+B+C,\qquad P_{\chi_4}=A+B-C .
+]</p>
+<p data-line="38">All four terms retain the original signed shift coefficients and cosine. This is a lossless partition provided the channels are retained. Replacing the first sum by the second changes the test.</p>
+<h2 id="replay" data-line="40">Replay</h2>
+<p data-line="42"><a href="../notes/PhoenixOwnerSigns/signs.py">signs.py</a> replays the nine existing parameter choices from the <a href="../../FlightOfThePhoenix/ThreePowers/lab/receipt.json">three-power receipt</a>, verifying owner and character for each retained address. The same absolute Gaussian tail bound works for each subchannel because the character has modulus at most one. Each rejoined enclosure overlapped the original. The character-weighted sum had the opposite sign in six of nine cases. At (q=2,\alpha=8,\tau=0) the unnormalized other-owner debit went from approximately −10.88306106 to +1.20495076. The discrepancy already occurs with every other owner odd. These are finite tests of the arithmetic debit only.</p>
+<p data-line="44">Run from NewMagik with the pinned P2 interpreter.</p>
+<pre data-line="46"><code>D=Kurama_Reports/notes/PhoenixOwnerSigns
+FrontierMCP/rooms/phoenix/p2/.venv/bin/python3 -B &quot;$D/signs.py&quot; | cmp - &quot;$D/receipt.json&quot;
+python3 -B ExactFlickerTheorem/Tracking/Build_Audits/audit_nff_research_lab.py --mode eft --check-scale-guards &quot;$D&quot;
+</code></pre>
+<nav><a href="../index.html">All reports</a><a href="../notes/PhoenixOwnerSigns/README.md">Markdown</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

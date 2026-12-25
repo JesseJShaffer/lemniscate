@@ -1,0 +1,41 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Step 4 | Direct RH, Oriel and the five-pole bound · Kurama</title><link rel="stylesheet" href="../reader/style.css">
+</head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <a href="../../kurama-reports.html" style="font-size:13px;opacity:.85">← Portal</a> <a href="../../phoenix.html" style="font-size:13px;opacity:.85">Phoenix</a>
+<a href="../README.md">Shelf notes ↗</a></div></header><main><article><small>archive/EFT_Step4_Projected_Budget/Step4.md</small><nav><a href="../index.html">All reports</a><a href="../archive/EFT_Step4_Projected_Budget/Step4.md">Markdown</a><a href="../../ExactFlickerTheorem/research/EFT_Step4_Projected_Budget/Step4.md">Original in research</a></nav><h1 id="step-4--direct-rh-oriel-and-the-five-pole-bound" data-line="1">Step 4 | Direct RH, Oriel and the five-pole bound</h1>
+<p data-line="2">Research handoff • EFT v4.09.1-slim • 2026-12-23</p>
+<h2 id="decision" data-line="4">Decision</h2>
+<p data-line="5">Preserve the Oriel data for diagnostics. Do not claim a smaller two-sided error from a pointwise split alone. Test a symmetry-preserving projection of the two-sided remainder. The analytic estimates below remain obligations.</p>
+<h2 id="reproducibility" data-line="7">Reproducibility</h2>
+<p data-line="8">Python 3 with mpmath 1.3.0. Run in a scratch copy.</p>
+<pre data-line="10"><code>python3 test.py 35 &gt; run35.txt
+mv samples.csv low.csv
+python3 test.py 50 &gt; run50.txt
+python3 compare.py
+</code></pre>
+<p data-line="15">The CSV stores 15 significant digits. At both internal precisions the displayed measurements agree within 1e-13 times max(1, absolute value), excluding recombination roundoff. No directed rounding or interval enclosure. The two roots and intervening stationary point are numerical. The sample at a root means a horizontal displacement from its ordinate. Use the project environment to check the uncompiled algebra draft with lake env lean /absolute/path/ProjectedBudget.lean. It has no analytic axioms or zeta imports and cannot supply the analytic hypotheses.</p>
+<h2 id="test-a--oriel" data-line="17">Test A | Oriel</h2>
+<p data-line="18">With s=1/2+d+it use the 33-term paired head H=sum[n^(-s)+chi(s)n^(s-1)], where chi(s)=pi^(s-1/2) Gamma((1-s)/2)/Gamma(s/2). The measured residual R=zeta-H includes every omitted correction. It is not the production Psi0+Psi1 remainder. The five anchors are 4,27,125,343,1024. The weights use odd prime powers in [1/34,1/2) in the reciprocal coordinate, zero elsewhere. This explicit trial selector substitutes for the unresolved v424 E6 predicate. The weight is chi4(p)/(p-chi4(p)) times (anchor-n)/(anchor+n). Multiply both terms in a pair by the same real weight. U=sum w_n H_n, V=sum (1-w_n) H_n. The identity U+V=H preserves R. Triangle inequality gives |U|+|V| &gt;= |H|. All 75 rows gave strict increases by factors 1.68346 to 11.20377. These factors measure head bounds only. No conclusion follows for different estimators based on signed covariance or independently bounded tails.</p>
+<h2 id="test-b--a-projection-which-vanishes-at-the-center" data-line="20">Test B | A projection which vanishes at the center</h2>
+<p data-line="21">Freeze theta(t) at the real height throughout the horizontal displacement. Write P(F)=Im(exp(i theta(t)) F). With the standard Hardy convention, exp(i theta(t)) zeta(1/2+it) is real. At the center chi=exp(-2i theta), so each rotated paired summand is real too. Thus P(R(0))=0, also for real weights applied identically to both arms. The functional equation gives no automatic cancellation for arbitrary added correction terms. Require P(correction(0))=0 or bound the center offset separately.</p>
+<p data-line="23">For fixed t,N, suppose |d P(R)/dd| &lt;= B on [0,d0]. Then |P(R(d))| &lt;= B d. If |P(H)'(0)| &gt;= m and |P(H)''| &lt;= 2K on that interval, Taylor gives
+|zeta| &gt;= |P(zeta)| &gt;= d (m - K d - B).
+The same proof works with corrected H and R if the center condition holds. Use the derivative of the actual chosen head for m. A five-point stencil requires a certified derivative error. The numerical Hardy slopes in the CSV are derivatives of the full function and are not substitutes for m. The kernel's original constants cannot be imported without this check. A positive fixed error fails whenever m d &lt;= err and K &gt;= 0.</p>
+<p data-line="27">Numerical example, first Lehmer ordinate, d=0.001. |R|=0.06972943, |P(R)|=1.65872e-7, |P(zeta)|=0.000413116. At d=1e-6 the latter two become 1.66452e-10 and 4.14556e-7. Maximum observed |P(R)|/d is 0.000166452 across the grid. This is a sampled ratio, not an upper bound on derivatives. Each unweighted projection repeats for five anchors, giving 15 distinct points.</p>
+<h2 id="test-c--necessary-fallback" data-line="29">Test C | Necessary fallback</h2>
+<p data-line="30">At the center P(zeta)' in d equals -Z'(t), by differentiating real Hardy Z in t. Rolle's theorem between two real zeros forces a stationary height. A uniform positive lower bound on this projected slope over all t is therefore impossible. At t near 7005.081855096608 the sampled real component stays above 0.00396 in magnitude. For a height interval with |Z(t)| &gt;= L and |partial_d Re(exp(i theta) zeta)| &lt;= D, use L-Dd&gt;0. Establish this separately, for example by an interval center certificate and a derivative enclosure. The example does not exclude multiple zeros; where both tests fail, retain an unresolved box.</p>
+<h2 id="next-acceptance-test" data-line="32">Next acceptance test</h2>
+<p data-line="33">Use outward-rounded bounds on a closed height interval around each root and around the intervening stationary point. Account for any saddle index change. Prove the corrected center identities, enclose B,m,K or L,D with no gaps, and connect the resulting lower bound to the actual magnitude. No all-height coverage, GRH or ERH extension follows from these samples.</p>
+<p data-line="35">Sources</p>
+<ul data-line="36">
+<li>EFT five-pole hypothesis, lines 465 onward: https://drive.google.com/file/d/1c1q_557we4RmSmxxmcvtcB2emHtntcYg/view?usp=drivesdk</li>
+<li>Chiral identity: https://drive.google.com/file/d/1-5o7bkFdjxSZ77FKrqVHYjJpNoUNnx2S/view?usp=drivesdk</li>
+<li>Rational Crescent: https://drive.google.com/file/d/1Burk2etbL6ilgDutYlB9JzdfZWFuNSwE/view?usp=drivesdk</li>
+<li>https://mathworld.wolfram.com/LehmersPhenomenon.html</li>
+<li>https://mpmath.org/doc/current/functions/zeta.html</li>
+</ul>
+<nav><a href="../index.html">All reports</a><a href="../archive/EFT_Step4_Projected_Budget/Step4.md">Markdown</a><a href="../../ExactFlickerTheorem/research/EFT_Step4_Projected_Budget/Step4.md">Original in research</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

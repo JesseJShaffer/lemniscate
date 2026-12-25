@@ -1,0 +1,85 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The two trapezoids that count both gaps · Kurama</title><link rel="stylesheet" href="../reader/style.css">
+</head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <a href="../../kurama-reports.html" style="font-size:13px;opacity:.85">← Portal</a> <a href="../../phoenix.html" style="font-size:13px;opacity:.85">Phoenix</a>
+<a href="../README.md">Shelf notes ↗</a></div></header><main><article><small>notes/PhoenixScaleGroups/README.md</small><nav><a href="../index.html">All reports</a><a href="../notes/PhoenixScaleGroups/README.md">Markdown</a></nav><h1 id="the-two-trapezoids-that-count-both-gaps" data-line="1">The two trapezoids that count both gaps</h1>
+<p data-line="3">24 December 2026 · Jesse’s cube question · <a href="3eacb9d11c4e.html">Group actions and prime ownership</a> · <a href="../notes/PhoenixScaleGroups/lab/orbits.py">Integer test</a> · <a href="../notes/PhoenixScaleGroups/lab/receipt.json">Receipt</a> · <a href="0c349638f6b2.html">Phoenix restart</a></p>
+<p data-line="5"><strong>Add the two trapezoids to get the cube gap. Subtract them to get the square gap.</strong> Both readings use the same points. A reflection gives the exact condition under which the subtraction still works for unequal weights.</p>
+<p data-line="7">For example, growing a cube of 8 sites to one of 27 adds 19 sites. Viewed along the body diagonal, those sites form these rows. Dots are the two triangular corners outside the hexagon. The vertical coordinate is $v$.</p>
+<pre><code data-line="9" class="language-text"> v       square grid        row
+ 2       ·  ·  A  A  A       3
+ 1       ·  t  A  A  A       4
+ 0       t  t  A  A  A       5   middle row goes upstairs
+-1       D  D  t  t  ·       4
+-2       D  D  t  ·  ·       3
+</code></pre>
+<p data-line="18">The upper trapezoid has $9+3=12$ points. The lower has $4+3=7$. Their sum is $19=3^3-2^3$ and their difference is $5=3^2-2^2$. The three visible faces belong to <strong>one cube</strong>. In the oblique view those faces are three rhombi. The two trapezoids are a second partition of the same hexagon.</p>
+<h2 id="1-a-reversible-projection" data-line="20">1. A reversible projection</h2>
+<p data-line="22">Fix an integer $n\ge0$. Write $B=2n+1$, $M=n(n+1)$, $T_n=M/2$ and $H=(n+1)^3-n^3$. All intervals below contain integer points. Define</p>
+<p data-line="24">$$
+C_n={(x,y,z)\in[0,n]^3:\max(x,y,z)=n},\qquad
+E_n={(u,v)\in[-n,n]^2: |u-v|\le n}.
+$$</p>
+<p data-line="29">Map $(x,y,z)$ to $(u,v)=(x-z,y-z)$. The inverse sets $z=n-\max(0,u,v)$ and returns $(z+u,z+v,z)$. The spread of $0,u,v$ is at most $n$, so the three outputs are nonnegative and at least one equals $n$. This proves a bijection, including points on common edges. With basis vectors at 120 degrees the hexagon is regular. The enclosing coordinate square then appears as a rhombus.</p>
+<p data-line="31">Assign each point to the first coordinate reaching $n$. Face one has $(n+1)^2$ points. Face two requires $x&lt;n$ and has $n(n+1)$. Face three requires $x,y&lt;n$ and has $n^2$. Thus</p>
+<p data-line="33">$$
+|E_n|=Q_+(n+1,n)=(n+1)^2+M+n^2=3M+1=6T_n+1.
+$$</p>
+<p data-line="37">The two missing corners each have $T_n$ points. Add the center to those corners to realize $Q_-(n+1,n)=M+1$. The two sets cover the square, sharing just the center. Their sizes therefore add to $B^2+1$ and differ by $2M$. See <a href="../../ExactFlickerTheorem/Operations/KiraraQuadraticsOrigamiTowerAndSimplicialFoldCore.lean#L53">Jesse’s quadratic pair in #174</a> and <a href="../../ExactFlickerTheorem/Goldbach/Research/CubicRSC/OperationalBlockSums.lean#L46">the cube step</a>.</p>
+<h2 id="2-one-row-survives-the-reflection" data-line="39">2. One row survives the reflection</h2>
+<p data-line="41">Each horizontal row contains $B-|v|$ points. Allocate the middle row once, to $v\ge0$. The two counts are</p>
+<p data-line="43">$$
+U=\sum_{k=n+1}^{2n+1} k=(n+1)^2+T_n,\qquad
+L=\sum_{k=n+1}^{2n} k=n^2+T_n.
+$$</p>
+<p data-line="48">In the upper part the nonnegative $u$ form a square of side $n+1$. In the lower part the negative $u$ form a square of side $n$. The mixed signs give one triangle in each part. Consequently</p>
+<p data-line="50">$$
+\boxed{U+L=H,\qquad U-L=B,\qquad 4H-3B^2=1.}
+$$</p>
+<p data-line="54">The last identity gives $1=(4-3B)U+(4+3B)L$. The trapezoid counts are always coprime, as are the two gaps.</p>
+<p data-line="56">The reflection $J(u,v)=(u-v,-v)$ permutes $|u|,|v|,|u-v|$, squares to the identity and fixes exactly the middle row. For a weight $f$ taking values in any additive abelian group, write $\sigma=+1$ upstairs and $-1$ downstairs. Pairing each noncentral point with its reflection proves</p>
+<p data-line="58">$$
+\sum_{w\in E_n}\sigma(w)f(w)
+=\sum_{u=-n}^n f(u,0)
++\sum_{w=(u,v)\in E_n,\ v&gt;0}\big(f(w)-f(Jw)\big).
+$$</p>
+<p data-line="64">This is a signed mask with a visible remainder. Every reflection-invariant weight, including a function of $u^2-uv+v^2$, leaves only the middle row. For an owner or phase weight the second sum must be kept until its cancellation is proved.</p>
+<h2 id="3-the-existing-trapezoid-fold-and-the-sum-of-squares" data-line="66">3. The existing trapezoid fold and the sum of squares</h2>
+<p data-line="68"><a href="../../ExactFlickerTheorem/Operations/KiraraQuadraticsOrigamiTowerAndSimplicialFoldCore.lean#L320">Jesse’s fold in #174</a> gives $\mathcal T(a,b)=2\sum_{k=a}^{b-1}k+(b-a)=b^2-a^2$. Applying it on both sides of the step gives</p>
+<p data-line="70">$$
+H=\mathcal T(n,B)-n=\mathcal T(n+1,B)+(n+1),\qquad
+2H-1=\mathcal T(n,B)+\mathcal T(n+1,B).
+$$</p>
+<p data-line="75">At $n=2$, the two folds read $21-2=19$ and $16+3=19$. A whole cube uses another pair of endpoints. For $m\ge1$ the stack of shells satisfies</p>
+<p data-line="77">$$
+\sum_{n=0}^{m-1}|E_n|
+=3\sum_{k=1}^m k^2-3T_m+m
+=m^3
+=\mathcal T(T_{m-1},T_m).
+$$</p>
+<p data-line="84">The middle equality follows by writing the $k$th layer as $3k^2-3k+1$. The last one follows from $T_m-T_{m-1}=m$ and $T_m+T_{m-1}=m^2$. For $m=5$ the fold is $15^2-10^2=125$. The kernel already has the <a href="../../ExactFlickerTheorem/Goldbach/Research/CubicRSC/OperationalBlockSums.lean#L91">prime cube chart</a>, the <a href="../../ExactFlickerTheorem/Goldbach/Research/ShiftedGammaPrimeRails/OperationalPowerLadderTShell.lean#L375">square pyramid</a> and the <a href="../../ExactFlickerTheorem/Goldbach/Research/ShiftedGammaPrimeRails/OperationalPowerLadderTShell.lean#L395">cube sum</a>.</p>
+<h2 id="4-the-same-cut-in-every-dimension" data-line="86">4. The same cut in every dimension</h2>
+<p data-line="88">Let $S_k$ consist of length-$k$ words on $0,\ldots,n$ containing $n$ at least once. Its size is $D_k=(n+1)^k-n^k$. First occurrence of $n$ gives the disjoint face counts $n^j(n+1)^{k-1-j}$ for $j=0,\ldots,k-1$.</p>
+<p data-line="90">For any $r,s\ge1$, take a pair in $S_{r+1}\times S_{s+1}$ written $((w,a),(b,z))$ with lengths $r$ and $s$ for $w$ and $z$. Split it by two tests.</p>
+<ol data-line="92">
+<li>If $a=n$, keep $(w,b,z)$. Its last $s+1$ letters contain $n$.</li>
+<li>If $a&lt;n$ and $z$ contains no $n$, then $b=n$ and $w$ contains $n$. Keep $(w,a,z)$. Its last $s+1$ letters contain no $n$.</li>
+<li>The other pairs have $a&lt;n$, $b$ arbitrary, $w\in S_r$ and $z\in S_s$. These form a full $n$ by $n+1$ rectangle for each pair of shorter shells.</li>
+</ol>
+<p data-line="96">The first two maps are reversible by the suffix test, and together they cover $S_{r+s+1}$ exactly. Hence</p>
+<p data-line="98">$$
+\boxed{D_{r+1}D_{s+1}=D_{r+s+1}+M D_rD_s.}
+$$</p>
+<p data-line="102">At $r=s=1$ the removed rectangle is $[-n,-1]\times[0,n]$ in square coordinates. Encode the left word by $u=w$ if $a=n$ and $u=a-n$ otherwise. Encode the right word by $v=b$ if $z=n$ and $v=z-n$ otherwise. Leave the triangle $v-u&gt;n$ in place. Move the rest of the rectangle by $(n+1,-n)$ to the opposite missing corner. This realizes the same $M$ sites as two triangles.</p>
+<p data-line="104">At every odd order the formula becomes $D_{2k+1}=D_{k+1}^2-MD_k^2$. In particular</p>
+<p data-line="106">$$
+D_3=B^2-M,\qquad D_4=B(H-M),\qquad D_5=H^2-MB^2.
+$$</p>
+<p data-line="110">At $n=2$ these give $19,65,211$. The index $n$ here measures cube side growth. A prime $p=2n+1$ has its own address interval $[p,p^3)$, treated <a href="3eacb9d11c4e.html">separately with physical ownership</a>.</p>
+<h2 id="evidence" data-line="112">Evidence</h2>
+<p data-line="114">These are mathematical derivations with an independent finite replay. The linked Lean declarations supply the underlying identities. This report adds no new Lean certification. The replay tested every $n=1,\ldots,15$ for the projections, reflection, two weighted masks, counts and folds, plus all 18 combinations of $n=1,2$ and $1\le r,s\le3$ for the reversible higher-dimensional cut. At $n=0$ the shell consists of the origin. The <a href="../notes/PhoenixScaleGroups/AUDIT.log">audit</a> passed and two runs produced identical JSON. The signed physical comparison in the <a href="12e1c1581b89.html">previous camp</a> is unchanged.</p>
+<nav><a href="../index.html">All reports</a><a href="../notes/PhoenixScaleGroups/README.md">Markdown</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

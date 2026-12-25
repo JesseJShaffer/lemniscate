@@ -1,0 +1,52 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Camp with Kirara · Can the central eight units pay for the dark strip? · Kurama</title><link rel="stylesheet" href="../reader/style.css">
+</head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <a href="../../kurama-reports.html" style="font-size:13px;opacity:.85">← Portal</a> <a href="../../phoenix.html" style="font-size:13px;opacity:.85">Phoenix</a>
+<a href="../README.md">Shelf notes ↗</a></div></header><main><article><small>notes/PhoenixTowerCamp/README.md</small><nav><a href="../index.html">All reports</a><a href="../notes/PhoenixTowerCamp/README.md">Markdown</a></nav><h1 id="camp-with-kirara--can-the-central-eight-units-pay-for-the-dark-strip" data-line="1">Camp with Kirara · Can the central eight units pay for the dark strip?</h1>
+<p data-line="3">24 December 2026 · Phoenix · Paused for Kirara · <a href="0c349638f6b2.html">Restart</a> · <a href="5c2d1bf57c9b.html">Full audit</a> · <a href="../notes/PhoenixTowerMask/lab/receipt.json">Exact replay</a></p>
+<h2 id="one-question-for-kirara" data-line="5">One question for Kirara</h2>
+<p data-line="7"><strong>At width ½, can you prove that the reflected light from offsets 0 through 8 exceeds the signed cost of all sixteen prime powers by at least 1/40 for every center from 18 through 121?</strong> A sufficient lower bound or an obstruction to a proposed estimate would both help. Use the same center on both sides.</p>
+<p data-line="9">Use the order-eight three-lantern test at $q=2$. Put $h=\log 4$ and let</p>
+<p data-line="11">$$
+K(x)=\operatorname{sinc}^8(x/4),\quad
+w(v)=\Re\psi(1/4+iv/2)-\log\pi,\quad
+b(v)=(5-4\cos(hv))w(v).
+$$</p>
+<p data-line="17">Here $\operatorname{sinc}(y)=\sin(y)/y$ with value one at zero. The <strong>proposed sufficient test</strong> is</p>
+<p data-line="19">$$
+\forall t\in[18,121],\quad
+\frac1{2\pi}\int_0^8 K(x)\big[b(t+x)+b(t-x)\big],dx
+-W_{\rm prime}(1/2,t)\ \ge\ \frac1{40}.
+$$</p>
+<p data-line="25">Take $B$ to be the eightfold convolution of the density $2,1_{[-1/4,1/4]}$ and $G_t(y)=B(y)\cos(ty)$. The <a href="../../FlightOfThePhoenix/TowerMask/OwnerBank.lean#L16">signed prime sum</a> is</p>
+<p data-line="27">$$
+\sum_{n=p^k\in S}\frac{2\log p}{\sqrt n}
+\big[5G_t(\log n)-2G_t(\log n+h)-2G_t(\log n-h)\big],
+$$</p>
+<p data-line="32">with $S={2,3,4,5,7,8,9,11,13,16,17,19,23,25,27,29}$. Retain the signs, owners and depths. In particular the down tap at 4 has frequency zero. The up tap vanishes at this width. It returns at larger widths.</p>
+<h2 id="why-this-would-suffice" data-line="34">Why this would suffice</h2>
+<p data-line="36">This is a paper deduction for review. The inequality above is a new target. Neither it nor the localization below has been packaged as a Lean theorem.</p>
+<ol data-line="38">
+<li>Pair $x$ with $-x$ in the full integral. The factor stays $1/(2\pi)$ because the paired integral uses the half-line. On $0\le x\le8$ both heights are at least 10, so both wings are positive before multiplication by the nonnegative kernel.</li>
+<li>Set $a=62899/10000$. By <a href="../../FlightOfThePhoenix/CatalanRail/MonotoneRail.lean#L76">monotonicity</a> and the positive endpoint at $a$, only the near wing $t-x$ can be negative for $x\ge0$, and only when $t-a&lt;x&lt;t+a$. This strip lies entirely above 8. Every other discarded term is nonnegative.</li>
+<li>From <a href="../../FlightOfThePhoenix/TowerMask/MovingHeight.lean">cheap_wing</a> and the linear bound at zero, $b(v)\ge-9|w(0)|\ge-63$. Throughout the strip, $K(x)\le(4/(t-a))^8$. Its possible debit, already normalized, is bounded by</li>
+</ol>
+<p data-line="42">$$
+D(t)\le\frac{2a\cdot63}{2\pi}\left(\frac4{t-a}\right)^8
+\le 21a\left(\frac4{18-a}\right)^8 &lt; \frac1{40}.
+$$</p>
+<p data-line="47">The last step uses $\pi&gt;3$ and <a href="../notes/PhoenixTowerCamp/strip.txt">exact rational arithmetic</a>. The debit estimate continues to hold for every $t\ge18$. A proof of the proposed test would therefore give strict positivity throughout the stated interval. A shortfall in this sufficient test alone would leave the full integral undecided.</p>
+<p data-line="49">The choices of 8 and 121 are deliberate working cuts. Eight leaves positive heights on both sides while keeping the comparison finite. The endpoint 121 is a shared reference with Burner 8. Its zero-location theorem supplies no inequality for this operator.</p>
+<h2 id="what-to-resume" data-line="51">What to resume</h2>
+<ul data-line="53">
+<li><a href="../../FlightOfThePhoenix/TowerMask/README.md">Verified package</a> and <a href="../../FlightOfThePhoenix/TowerMask/VERIFIED.log">final run</a> cover nine modules and 102 public theorems, including 23 repaired from Kirara's sample. Original downloads and sealed proofs are unchanged. At camp we checked the saved manifests and reproduced the exact receipt byte for byte.</li>
+<li><a href="../../FlightOfThePhoenix/TowerMask/SupportRange.lean#L85">above_roof</a> proves strict positivity for every $0&lt;L\le U$ when $|t|&gt;T(U)$. The paper estimate $T(1/2)&gt;10^{162}$ refers to this sufficient threshold only. No coverage from 121 to that threshold is inferred.</li>
+<li>For growing widths retain <a href="../../FlightOfThePhoenix/TowerMask/WidthTail.lean#L97">signed_step</a>. Reprice the old rows as well as adding new powers. The carrier uses generated prime owners, FTDM depth, and canonical RSC reconstruction.</li>
+<li>The distinct $[9/2,18]$ calculation at width ½ remains conditional on <a href="../../FlightOfThePhoenix/TowerMask/BernsteinWindow.lean#L74">Inputs</a>. At radius 128 the floor is 112,673,607 trillionths if the signed sixth derivative is bounded by 32 and the 324 Bernstein controls from 271 shared nodes meet their floors. Include the boundary terms. Keep this comparison separate from the proposed cut at 8.</li>
+</ul>
+<p data-line="58"><strong>Restart order.</strong> Review Kirara's response first. The first local proof would isolate the near-wing debit using the physical integral in MovingHeight. Then compare the paired core and the signed prime sum, retaining the actual multiplier through reflection. No promotion or global positivity claim accompanies this checkpoint.</p>
+<nav><a href="../index.html">All reports</a><a href="../notes/PhoenixTowerCamp/README.md">Markdown</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

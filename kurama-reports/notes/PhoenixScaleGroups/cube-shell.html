@@ -1,0 +1,154 @@
+<div style="background:#0e1726;color:#d8eae5;padding:9px 18px;font:600 13px/1.4 system-ui,sans-serif;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;border-bottom:1px solid #243852"><span><a href="../../../phoenix.html" style="color:#f4c465;text-decoration:none">← Flight of the Phoenix</a> &nbsp;·&nbsp; <a href="../../../kurama-reports.html" style="color:#7de2e8;text-decoration:none">Kurama’s Reports</a> &nbsp;·&nbsp; <a href="../../index.html" style="color:#d8eae5;text-decoration:none">Searchable Archive</a></span><a href="../../reader/9eda838c5ce2.html" style="color:#d8eae5;text-decoration:none">Read proof report ↗</a></div>
+<div id="phoenix-hex-fold">
+  <div class="viz-controls">
+    <label class="form-label">Grid side
+      <select class="form-select" data-side>
+        <option value="5">5</option><option value="7">7</option><option value="13">13</option>
+      </select>
+    </label>
+    <label class="form-label">Partition
+      <select class="form-select" data-split>
+        <option value="rows">Two trapezoids</option><option value="faces">Three faces</option>
+        <option value="turns">Six turns</option>
+      </select>
+    </label>
+  </div>
+  <svg role="img" data-grid style="width:100%;display:block"></svg>
+  <div aria-live="polite" class="tabular-nums">
+    <div class="viz-row" data-key></div>
+    <div class="text-small" style="margin-top:.5em" data-note></div>
+  </div>
+  <div data-buttons hidden>
+    <div class="viz-row" style="margin-top:.75em">
+      <button type="button" data-next class="btn">Next turn</button>
+      <button type="button" data-other class="btn" aria-pressed="false">Second orbit</button>
+    </div>
+  </div>
+</div>
+<script>
+(()=>{
+  const root=document.getElementById("phoenix-hex-fold");
+  const get=k=>root.querySelector("[data-"+k+"]");
+  const grid=get("grid"),side=get("side"),split=get("split");
+  const colors=[1,2,3].map(i=>"var(--viz-series-"+i+")");
+  const ink="var(--foreground)";
+  const mix=(c,f)=>"color-mix(in srgb,"+c+" "+f+"%, transparent)";
+  const turns={
+    5:[[5,5],[30,2],[25,5],[120,2],[95,5],[100,2]],
+    7:[[7,7],[56,2],[49,7],[336,2],[287,7],[294,2]],
+    13:[[13,13],[182,2],[169,13],[2184,2],[2015,5],[2028,2]]
+  };
+  let step=0,alternate=false;
+  function draw(){
+    const p=Number(side.value), n=(p-1)/2, mode=split.value;
+    const width=Math.max(1,root.clientWidth), unit=Math.min(width/(3*n+1.35),156/(n*.8660254+.46));
+    const height=Math.ceil((n*Math.sqrt(3)+1.12)*unit);
+    grid.setAttribute("height",height);
+    grid.setAttribute("viewBox","0 0 "+width+" "+height);
+    const xy=([u,v])=>[width/2+(u-v/2)*unit,height/2-v*Math.sqrt(3)/2*unit];
+    const h=[[n,0],[n,n],[0,n],[-n,0],[-n,-n],[0,-n]];
+    const data=[],counts=[0,0,0],legend=get("key");
+    function add(tag,attrs){
+      let el=document.createElementNS("http://www.w3.org/2000/svg",tag);
+      for (const [k,val] of Object.entries(attrs)) el.setAttribute(k,val);
+      grid.appendChild(el);
+      return el;
+    }
+    function poly(vertices,color,opacity=12){
+      add("polygon",{points:vertices.map(xy).join(" "),fill:mix(color,opacity)});
+    }
+    function legendItem(symbol,label,c){
+      const span=document.createElement("span"),icon=document.createElement("span");
+      icon.textContent=symbol+" ";
+      icon.style.color=c;
+      icon.setAttribute("aria-hidden","true");
+      span.append(icon,document.createTextNode(label));
+      legend.appendChild(span);
+    }
+    grid.replaceChildren();
+    legend.replaceChildren();
+    get("buttons").hidden=mode!=="turns";
+    get("other").hidden=p!==13;
+    get("other").setAttribute("aria-pressed",String(alternate));
+    const tip=alternate&&p===13;
+    let [a,b]=tip?[5,2]:[1,0];
+    const path=[];
+    for(let k=0;k<6;k++){path.push([a,b]);[a,b]=[a-b,a];}
+    if(mode==="rows"){
+      poly(h.slice(0,4),colors[0]);
+      poly([h[3],h[4],h[5],h[0]],colors[1]);
+    }else if(mode==="faces"){
+      for(let k=0;k<3;k++) poly([[0,0],h[(2*k+5)%6],h[2*k],h[2*k+1]],colors[k]);
+    }else{
+      poly(h,ink,4);
+      add("polygon",{points:path.map(xy).join(" "),fill:"none",stroke:mix(ink,45),"stroke-width":1.5});
+    }
+    for(let v=n;v>=-n;v--)for(let u=-n;u<=n;u++){
+      const [x,y]=xy([u,v]),inside=Math.abs(u-v)<=n;
+      if(!inside){
+        add("circle",{cx:x,cy:y,r:unit*.095,fill:"none",stroke:mix(ink,45),"stroke-width":1.35});
+        continue;
+      }
+      let idx=v>=0?0:1,shape=(u>=0)!==(v>=0)?"diamond":"dot",r=unit*.163;
+      if(mode==="faces"){
+        const z=n-Math.max(0,u,v);
+        idx=z+u===n?0:z+v===n?1:2;
+        shape=["dot","diamond","square"][idx];
+      }
+      counts[idx]++;
+      let fill=colors[idx];
+      if(mode==="turns"){
+        const k=path.findIndex(([i,j])=>i===u&&j===v);
+        shape="dot";fill=mix(ink,17);r*=.64;
+        if(k>=0){
+          const number=p*((u+p*v+p*p)%(p*p));
+          const owner=tip?(k%2?2:13):turns[p][k][1];
+          data[k]=[number,owner];
+          fill=colors[owner===p?0:1];shape=owner===p?"dot":"diamond";
+          r=unit*.2;
+          if(k===step)add("circle",{cx:x,cy:y,r:unit*.35,fill:"none",stroke:ink,"stroke-width":2});
+        }
+      }
+      if(shape==="dot") add("circle",{cx:x,cy:y,r,fill});
+      else{
+        r*=shape==="diamond"?.89:.85;
+        add("rect",{x:x-r,y:y-r,width:2*r,height:2*r,fill,transform:"rotate("+(shape==="diamond"?45:0)+" "+x+" "+y+")"});
+      }
+    }
+    let msg;
+    if(mode==="turns"){
+      legendItem("●","Owner "+p,colors[0]);legendItem("◆","Other owner",colors[1]);
+      msg="Turn "+(step+1)+" of 6  ·  Address "+data[step][0]+"  ·  Least prime "+data[step][1];
+    }else{
+      const labels=mode==="rows"?["Top incl. middle","Bottom"]:["First face","Second face","Third face"];
+      labels.forEach((label,i)=>legendItem((mode==="rows"?["●","●"]:["●","◆","■"])[i],label+"  "+counts[i],colors[i]));
+      const t=n*(n+1)/2;
+      msg="Shell "+(6*t+1)+"  ·  Hollow corners "+t+" and "+t;
+      if(mode==="rows") msg+="  ·  Diamonds in each triangle "+t;
+    }
+    get("note").textContent=msg;
+    grid.setAttribute("aria-label",split.selectedOptions[0].textContent+" on a tilted "+p+" by "+p+" grid. "+legend.innerText+". "+msg);
+  }
+  function save(){
+    draw();
+    window.openai?.setWidgetState?.({modelContent:{side:Number(side.value),partition:split.value,step,alternate},privateContent:null})?.catch(()=>{});
+  }
+  function restore(state){
+    const s=state?.modelContent||{};
+    side.value=String([5,7,13].includes(s.side)?s.side:5);
+    split.value=["rows","faces","turns"].includes(s.partition)?s.partition:"rows";
+    step=Number.isInteger(s.step)&&s.step>=0&&s.step<6?s.step:0;
+    alternate=s.alternate===true&&side.value==="13";
+    draw();
+  }
+  side.onchange=()=>{step=0;alternate=false;save();};
+  split.onchange=()=>{step=0;save();};
+  get("next").onclick=()=>{step=(step+1)%6;save();};
+  get("other").onclick=()=>{step=0;alternate=!alternate;save();};
+  window.addEventListener("openai:set_globals",e=>{
+    if(e.detail?.globals&&"widgetState" in e.detail.globals) restore(e.detail.globals.widgetState);
+  });
+  new ResizeObserver(draw).observe(root);
+  restore(window.openai?.widgetState);
+})();
+</script>

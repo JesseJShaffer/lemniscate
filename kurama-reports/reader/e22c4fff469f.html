@@ -1,0 +1,44 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phoenix Step 9B.2 · Signed turnover in nested waves · Kurama</title><link rel="stylesheet" href="../reader/style.css">
+</head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <a href="../../kurama-reports.html" style="font-size:13px;opacity:.85">← Portal</a> <a href="../../phoenix.html" style="font-size:13px;opacity:.85">Phoenix</a>
+<a href="../README.md">Shelf notes ↗</a></div></header><main><article><small>archive/EFT_Step9B2_Nested_Flicker/README.md</small><nav><a href="../index.html">All reports</a><a href="../archive/EFT_Step9B2_Nested_Flicker/README.md">Markdown</a><a href="../../ExactFlickerTheorem/research/EFT_Step9B2_Nested_Flicker/README.md">Original in research</a></nav><h1 id="phoenix-step-9b2--signed-turnover-in-nested-waves" data-line="1">Phoenix Step 9B.2 · Signed turnover in nested waves</h1>
+<p data-line="3">Sources supplied by the Director</p>
+<ul data-line="5">
+<li>Volume 01, Acts XXXVIII and XL, wave-index strikes, reflection and clipped recurrence. Acts LXIII–LXIV, LPF/GPF and downward peeling.</li>
+<li>Volume 02, Acts LXXXIX, XCII–XCIII and XCIX, all-shift bound, residual floor, midpoint decoder and Phoenix collar conditions.</li>
+<li>ExactExtract(8).md and the Step 9B.1 resolver for the canonical Fine-14 normalization.</li>
+</ul>
+<p data-line="9">This is a proposed weighted extension and a finite Python verification. The historical Lean audit claims in the chronicles were not rerun.</p>
+<h2 id="why-the-recurrence-uses-two-strides" data-line="11">Why the recurrence uses two strides</h2>
+<p data-line="13">Let D=pB with p an odd prime outside B and j a nonnegative wave index. An edge at stride d joins n to n+d. It carries both Fine-14 labels, both χ₄ signs and both rational weights. Keep physical endpoints until after subtraction. For n in [jD,(j+1)D), require n+D ≤ U.</p>
+<ol data-line="15">
+<li>Tile this interval with the p old waves at indices pj+a. Keep gcd(n,B)=1. Each edge already has stride D here, so it reaches p old waves ahead.</li>
+<li>Delete precisely n=pm with m in [jB,(j+1)B), gcd(m,B)=1 and pm+D ≤ U. These are adjacent B-edges (m,m+B) multiplied by p at both ends. Recompute species after incrementing the exponent of p, even when the source already contains p. Multiply the two weights by χ₄(p)/p² and the two signs by χ₄(p).</li>
+<li>Aggregate by ordered label pair. Every surviving row contributes (1,χ₄(n),χ₄(n+D),w(n),w(n+D)).</li>
+</ol>
+<p data-line="19">Proof. The tiling is disjoint by Euclidean division. Among its B-units precisely the multiples of p fail to be D-units. Dividing such an edge by p gives the unique deleted B-edge, since p is coprime to B. Conversely each deleted B-edge lifts to exactly one such multiple. Multiplicativity gives the stated weights. Therefore parent minus lifted strikes equals the child coefficient by coefficient, also for clipped final waves. Aggregating first by label alone can lose the information required to relabel pm.</p>
+<p data-line="21">The test recomputes the tiled long edges from the Step 9B.1 integer ledger at each level. It does not assume that adjacent aggregate matrices alone determine long edges. The D values 30, 210, 2310 and 30030 are all 2 modulo 4, so signs reverse but magnitudes change. UNIT is included. The strike histogram counts divisibility, including p itself when present. It is not a composite-only count.</p>
+<h2 id="independent-count-recovery" data-line="23">Independent count recovery</h2>
+<p data-line="25">For each D, label pair and endpoint (0 source, 1 destination), group its physical integer x by N² &lt; x ≤ N²+2N. Use N=floor(sqrt(x−1)). For N≥33 these are subsets of U(6) with no repeated endpoint inside a cell. Let Cplus and Cminus be the two nonnegative sums of 1/x² on signs +1 and −1. Put M=N(N+1). The nearest integers to M²(Cplus+Cminus) and M²(Cplus−Cminus) recover count and signed imbalance respectively.</p>
+<p data-line="27">For the finite check we independently bound error for any subset of either sign in each shell. Sum positive errors M²/x²−1 and magnitudes of negative errors separately over the entire eligible sign population. Either total bounds its respective side for any subset. The script checks both against (2N+3)(N+6)²/(12N³)&lt;1/4. Thus either combined error is strictly below 1/2. Rounding uses exact rationals. N=245 is clipped at 60060. Endpoints with N&lt;33 remain in the turnover ledger but are outside this decoder check.</p>
+<p data-line="29">Example: D=30, N=34, destination P_B to P_B has 6 entries, imbalance 0. Keeping only the difference loses the direct count decoder. The two endpoints use their own shell indices, so their counts in a single shell need not match.</p>
+<h2 id="replay-and-outputs" data-line="31">Replay and outputs</h2>
+<p data-line="33">Use Python 3.12 with assertions enabled, in a fresh folder. The resolver regenerates local CSVs including positions.csv.</p>
+<pre data-line="35"><code>python resolve.py --U 60060 &gt; baseline.log
+python nested.py &gt; results.txt
+</code></pre>
+<p data-line="38">The extended cutoff gives two complete 30030 waves. The base resolver's W=30 admission flag is ignored. Each edge uses its own modulus. The four levels count distinct stride-specific observations, not disjoint integers.</p>
+<ul data-line="40">
+<li>edges.csv stores all physical endpoints, signs, species and rational weights. The destination is in the same slot one wave later.</li>
+<li>turnover.csv gives per-wave ordered species cells. Missing cells are zero. delta0 and delta1 are sign sums, not weighted masses.</li>
+<li>decoder.csv gives nonempty shell cells with the two masses and recovered integers. Keep fractions as text or exact rationals.</li>
+<li>results.txt gives strike histograms and the largest rounding error, displayed as a decimal only after all exact checks.</li>
+</ul>
+<h2 id="boundary-for-phoenix" data-line="45">Boundary for Phoenix</h2>
+<p data-line="47">Volume 02 Act LXXXIX concerns a whole signed wave. The same bound cannot simply be applied to each species subset or the horizontally differentiated zeta kernel. Act XCII identifies a residual term even when the common signed slope cancels. For the next Abel test retain n and both signs through transport, then measure the remaining phase-dependent differences against the existing B and D budgets. This package proves no new analytic clearance.</p>
+<nav><a href="../index.html">All reports</a><a href="../archive/EFT_Step9B2_Nested_Flicker/README.md">Markdown</a><a href="../../ExactFlickerTheorem/research/EFT_Step9B2_Nested_Flicker/README.md">Original in research</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

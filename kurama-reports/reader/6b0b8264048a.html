@@ -1,0 +1,101 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Above the fifth head · Kurama</title><link rel="stylesheet" href="../reader/style.css">
+</head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <a href="../../kurama-reports.html" style="font-size:13px;opacity:.85">← Portal</a> <a href="../../phoenix.html" style="font-size:13px;opacity:.85">Phoenix</a>
+<a href="../README.md">Shelf notes ↗</a></div></header><main><article><small>archive/Astra_Kurama9thTail_AboveVPrismCatalanRuyiAndFLogPLogSandwich_v420/ABOVE.md</small><nav><a href="../index.html">All reports</a><a href="../archive/Astra_Kurama9thTail_AboveVPrismCatalanRuyiAndFLogPLogSandwich_v420/ABOVE.md">Markdown</a><a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_AboveVPrismCatalanRuyiAndFLogPLogSandwich_v420/ABOVE.md">Original in research</a></nav><h1 id="above-the-fifth-head" data-line="1">Above the fifth head</h1>
+<h2 id="what-the-bound-counts" data-line="3">What the bound counts</h2>
+<p data-line="5">Take <code>U = N² + 2N</code> and <code>v = ⌊U^{1/5}⌋</code>. The shell excludes both squares.
+For a screen c, <code>aboveBox N c</code> counts placements (p,q,y) with</p>
+<ul data-line="8">
+<li>prime keys v &lt; p ≤ q ≤ N, q ≤ y, p³ ≤ U and pq² ≤ U,</li>
+<li>physical address x = pqy in the shell and a unit modulo 12,</li>
+<li>p, q and y on the two rails allowed by x,</li>
+<li>no prime ≤ c dividing y.</li>
+</ul>
+<p data-line="13">The exact quotient window is <code>⌊N²/(pq)⌋ &lt; y ≤ ⌊U/(pq)⌋</code>.
+<code>aboveNorm</code> also tests every prime divisor of y against the chart of x.</p>
+<p data-line="16">The v418 bijection <code>chord_prism_bij</code> picks the first two distinct prime sources
+of a four-cell host. The third source still divides y, so p &lt; q &lt; y. Any
+repetition of any of the three sources stays in y. Thus the section satisfies
+the stronger limits p³ &lt; U and (v+1)q² &lt; U, and maps into every rung c ≤ v.
+<code>prism_above</code> and <code>above_cover</code> give</p>
+<pre data-line="22"><code>h₄ ≤ |aboveNorm N c| ≤ |aboveBox N c|.
+</code></pre>
+<p data-line="24">A host can have several placements. Only the chosen section is bijective.
+The bound has no measured C₃ term. For N ≥ 2, <code>above_gate</code> still requires</p>
+<pre data-line="27"><code>32 |aboveNorm N c| + 7 fifthCubes N &lt; 7 h₁.
+</code></pre>
+<p data-line="29">The upper bound alone supplies neither this strict inequality nor a
+lower estimate on h₁.</p>
+<h2 id="why-both-signs-matter" data-line="32">Why both signs matter</h2>
+<p data-line="34">Let k = railShift x. The shifts on rails 1, 5, 7, 11 are 1, 1, 3, −3.
+<code>above_primitive_iff</code> and <code>primitive_parent_iff</code> replace the extra prime
+divisor test exactly by</p>
+<pre data-line="38"><code>∃ a,b ∈ ℤ,   |a² + k b²| = y,   gcd(|a|,|b|) = 1.
+</code></pre>
+<p data-line="40">Start with the primitive cell at x. Apply <code>pivot_choice</code> and
+<code>exchange_norm</code> twice. If a common prime divided both quotient coordinates
+it would also divide the product coordinates. No coprimality between y and
+pq enters this argument. Conversely, b is invertible modulo y, so a/b gives
+a slope root modulo every prime divisor of y. The parent rail test follows.
+<code>quotient_rays</code> and <code>quotient_rays_disjoint</code> separate the two split lines at
+primes above 3. <code>quotient_inert</code> excludes incompatible primes at any height.</p>
+<table data-line="48">
+<thead>
+<tr>
+<th style="text-align:right">N</th>
+<th style="text-align:right">(p,q,y)</th>
+<th style="text-align:right">x</th>
+<th style="text-align:right">v</th>
+<th>Quotient on the reflected parent chart</th>
+</tr>
+</thead>
+<tbody data-line="50">
+<tr>
+<td style="text-align:right">72</td>
+<td style="text-align:right">(11,13,37)</td>
+<td style="text-align:right">5291</td>
+<td style="text-align:right">5</td>
+<td>7² − 3·2² = 37</td>
+</tr>
+<tr data-line="51">
+<td style="text-align:right">150</td>
+<td style="text-align:right">(13,37,47)</td>
+<td style="text-align:right">22607</td>
+<td style="text-align:right">7</td>
+<td>1² − 3·4² = −47</td>
+</tr>
+<tr data-line="52">
+<td style="text-align:right">265</td>
+<td style="text-align:right">(11,13,493)</td>
+<td style="text-align:right">70499</td>
+<td style="text-align:right">9</td>
+<td>rejected since 493 = 17·29</td>
+</tr>
+</tbody>
+</table>
+<p data-line="54">All three products lie on rail 11. In the third row y = 22² + 3² passes
+its own Gaussian test. Both quotient primes are on rail 5, which is
+incompatible with the reflected parent. Testing the chart of y would
+give an erroneous acceptance.</p>
+<h2 id="exact-replay-limits" data-line="59">Exact replay limits</h2>
+<ul data-line="61">
+<li><code>above_factorial_filter</code> uses the v419 parent slots at k! for every k ≥ 4.
+The implementation can read the support without constructing k!.</li>
+<li><code>above_root</code> gives ⌊√y⌋ &lt; pq because (pq)³ ≥ (v+1)⁶ &gt; U.
+Hence ⌊√y⌋³ ≤ x. When a prime r &gt; ⌊√y⌋ divides y, y/r is below r
+and at most ⌊√y⌋. Its factors together with the accepted keys determine
+the last rail by the parent return law. <code>above_local_read</code> proves the
+equivalence for any cutoff at least ⌊√y⌋. <code>above_cube_read</code> takes the
+common shell cutoff ⌊∛U⌋. <code>above_address_read</code> permits this check at x
+directly, including repeated keys.</li>
+<li><code>above_first_three</code> proves the fixed storage width used by <code>prism420.cpp</code>.
+Three distinct earlier primes in (v,p) would all divide y, forcing
+y ≥ (v+1)³. This contradicts pq ≥ (v+1)² and x &lt; (v+1)⁵.
+Thus a first key can never be the fourth such source even at c = 0.</li>
+</ul>
+<nav><a href="../index.html">All reports</a><a href="../archive/Astra_Kurama9thTail_AboveVPrismCatalanRuyiAndFLogPLogSandwich_v420/ABOVE.md">Markdown</a><a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_AboveVPrismCatalanRuyiAndFLogPLogSandwich_v420/ABOVE.md">Original in research</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

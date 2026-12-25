@@ -1,0 +1,31 @@
+{
+  "id": "phoenix-p0-clipped-timing-v1",
+  "kind": "contract",
+  "mission_id": "MSN-PROPOSED-PHOENIX-P0-CLIPPED-TIMING",
+  "author": "Kurama",
+  "title": "Draft P0 · Every crossing has an address",
+  "details": {
+    "carrier": "Integers in (L,H] coprime to W with at least one kth-power divisor, W >= 2, 0 <= L <= H, k >= 2, q prime outside W.",
+    "coordinates": [
+      "physical x and its sorted prime tuple",
+      "W, q, wave and slot, interval endpoints and quotient remainders",
+      "least first strike when present, greatest factor, parent, exponent of q",
+      "species, orientation, branch and its exact weight"
+    ],
+    "requirements": [
+      "Use the same half-open clip on each branch after taking floor quotients.",
+      "Clear denominators only with a stated positive scale. Prove both inclusions and disjointness before summing.",
+      "Retain the complete new threshold term. Do not infer a zero exclusion or prime survival."
+    ],
+    "proposed_statement": "D_k(W,I) is the disjoint union of D_k(qW,I), q D_k(W,I/q) and q^k F_k(qW,I/q^k), where F_k is the k-free subset of units. Sum weights after mapping to the physical address.",
+    "first_witness": {
+      "point": "W=2310, q=13, k=2, I=(0,30030], x=169.",
+      "admissibility_check": "169 is a unit modulo 2310, and 13^2 divides it. Its parent 13 is squarefree and stripping 13^2 leaves 1 coprime to 30030. Only the third branch applies."
+    },
+    "closure": "Verified all-clip disjoint-set identity plus weighted pullback, including repeated exponents and empty clips. A finite replay is a regression only."
+  },
+  "artifact_refs": [
+    "Kurama_Reports/notes/Frontier/RESEARCH.md",
+    "Kurama_Reports/archive/Sol_Kurama_PhoenixDialogueReview_9B22/TIMING.md"
+  ]
+}

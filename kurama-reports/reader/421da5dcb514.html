@@ -1,0 +1,135 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kurama v402 · The two ends of the staff · Kurama</title><link rel="stylesheet" href="../reader/style.css">
+</head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <a href="../../kurama-reports.html" style="font-size:13px;opacity:.85">← Portal</a> <a href="../../phoenix.html" style="font-size:13px;opacity:.85">Phoenix</a>
+<a href="../README.md">Shelf notes ↗</a></div></header><main><article><small>archive/Astra_Kurama9thTail_WeightedFactorialCrossing_v402/README.md</small><nav><a href="../index.html">All reports</a><a href="../archive/Astra_Kurama9thTail_WeightedFactorialCrossing_v402/README.md">Markdown</a><a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_WeightedFactorialCrossing_v402/README.md">Original in research</a></nav><h1 id="kurama-v402--the-two-ends-of-the-staff" data-line="1">Kurama v402 · The two ends of the staff</h1>
+<p data-line="3"><strong>20 December 2026 · Legendre remains OPEN.</strong> The new result is an unconditional error bound and an exact recovery rule. The last theorem consumes one unproved, uniform lower bound. The direct dependency chain uses the production SetSymbolic, Half-Light and Six-Clock bridges.</p>
+<p data-line="5">A host is a physical address in a fitting promoted two-wave packet, screened through $s=\lfloor\sqrt N\rfloor$, with a full conic representation and the required lantern. The same address can belong to two packets. Throughout this room $A$ counts those appearances and $P$ counts the prime appearances. All scores keep the original multiplicities. A positive $P$ gives a prime in the open square shell.</p>
+<h2 id="what-survived-the-test" data-line="7">What survived the test</h2>
+<p data-line="9">A second crossing puts an address into the two-mark population. Its third crossing takes it out again, sometimes several factorial steps later. The balance can therefore be read at just the two ends of any interval of steps. This works with any rational weight fixed on the address before subtraction. If $T_i$ is the weight of hosts with exactly two visible marks at rung $i$, the step identity is</p>
+<p data-line="11">$$
+\operatorname{drain}<em>i(w)=3D</em>{1,i}(w)+T_{i+1}(w)-T_i(w).
+$$</p>
+<p data-line="15">A host that jumps straight from one to three marks pays zero on that step. A host that had two marks and gains its third returns its earlier debit.</p>
+<p data-line="17">There is a second way to read the same movement using only positive summands. Write</p>
+<p data-line="19">$$
+c_i=\min(i!,\lfloor N/2\rfloor),\quad
+g_i(x)=\gcd!\left(x,\prod_{p\le c_i}p\right),\quad
+d(x)=\max\big({1}\cup{d : d\mid x,\ N/2&lt;d\le N}\big).
+$$</p>
+<p data-line="25">Here and below $p$ ranges over primes. The bank is the existing <code>prefixBank (c_i - 1)</code> and the late direction is <code>flexDen</code>. Build the sum</p>
+<p data-line="27">$$
+V_i=\sum_{\text{host appearances }x}\frac{1}{d(x)^2 g_i(x)^4},
+\qquad H=\operatorname{flog}(\lfloor N/2\rfloor)+1.
+$$</p>
+<p data-line="32"><strong>For every $N\ge30,\ W&gt;0,\ 3W\le2N$, and every promotion parameter $q$</strong>, the following statements hold in Lean.</p>
+<ol data-line="34">
+<li><code>rung_antitone</code> proves $V_i$ decreases weakly. For $i\le j$, <code>interval_price</code> bounds the absolute difference between $V_i-V_j$ and the sum of first crossings weighted by $1/d^2$ on $[i,j)$ by $A/(N+1)^2$. The length of the interval contributes no multiplier.</li>
+<li><code>unit_round</code> recovers exactly the <strong>integer number of first crossings with $d=1$</strong> in that interval by rounding $V_i-V_j$ to the nearest integer. The late divisor is always read, including on intermediate rungs.</li>
+<li><code>end_gap</code> and <code>halo_error</code> give
+$$
+0\le V_H-P\le \varepsilon=\frac{4A}{(N+1)^2}
+&lt;\frac{6}{N+1}&lt;\frac12 .
+$$
+Hence <code>end_test</code> proves $V_H&gt;\varepsilon\iff P&gt;0$, and <code>end_half</code> proves the identical test at $1/2$. No division by $A$ is needed, including when $A=0$.</li>
+</ol>
+<p data-line="43">The exponents arise from two different minimum sizes. Any visible prime on a root-screened host exceeds $\sqrt N$, so $g_i&gt;1$ forces $g_i^2\ge N+1$. Any nontrivial late direction has $2d\ge N+1$. At the terminal cutoff every composite has at least one of these two features. Each contributes at most $4/(N+1)^2$. The FiveVen prefix <code>prefixBank 4 = (30,8,7)</code> bounds the root carrier by $30R\le16N+210$, and the packet overlap bound gives $A\le2R$. Together these imply $2A&lt;3(N+1)$ starting at the required $N=30$.</p>
+<p data-line="45"><strong>The remaining difficulty is existence.</strong> At the last cut, the prefix and the late direction jointly inspect the full divisor range through $N$. A terminal weight of one on a host already identifies a prime. The small error bounds the mass left by composites. It supplies no positive lower bound for the total mass. Reducing the threshold by adding further powers would still require that lower bound.</p>
+<h2 id="exact-lean-boundary" data-line="47">Exact Lean boundary</h2>
+<p data-line="49">The final declaration in <a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_WeightedFactorialCrossing_v402/StaffRelay.lean">StaffRelay.lean</a> is</p>
+<pre><code data-line="51" class="language-lean">theorem weighted_staff_relay
+    (h : ∀ n N : ℕ, 1 ≤ n → 30 ≤ N → plog (2 * N / 3) = n + 1 →
+      let W := genPrimorial n
+      let q := genPrimeAt (n + 1)
+      haloError N W q &lt; rungMass N W q (markHorizon N)) :
+    ∀ N : ℕ, 1 ≤ N → ShellPrime N
+</code></pre>
+<p data-line="60">Only <code>h</code> remains. The proof uses the existing finite base below 30, the generated stage bracket, Half-Light and alignment inside the shell. It proves sufficiency for Legendre. A prime outside the promoted pool could still satisfy Legendre.</p>
+<h2 id="which-route-buys-what" data-line="62">Which route buys what</h2>
+<table data-line="64">
+<thead>
+<tr>
+<th>Route</th>
+<th>All-stage conclusion</th>
+</tr>
+</thead>
+<tbody data-line="66">
+<tr>
+<td>Original <code>symbolic_relay</code>, A1</td>
+<td>Its residual is $3P-H_2-3S$. All two-mark and spill losses remain.</td>
+</tr>
+<tr data-line="67">
+<td><code>survivor_without_loss</code>, A2</td>
+<td>The residual is exactly $3P$. This has the tightest count identity.</td>
+</tr>
+<tr data-line="68">
+<td><code>half_light_test</code>, B</td>
+<td>$P\le L&lt;P+1/2$. The pooled test needs only $L&gt;1/2$.</td>
+</tr>
+<tr data-line="69">
+<td>Inverse quadratic with the repeat refund</td>
+<td>The corrected value lies strictly between $3P-1/2$ and $3P+3/2$. Only repeated two-mark rows require the unit refund.</td>
+</tr>
+<tr data-line="70">
+<td>Cube prefix before the quadratic</td>
+<td>With $z=\lfloor\sqrt[3]{N^2}\rfloor$, $z\le c\le N/2$ and $k\ge0$, weight $1/(d,g_c^{2(k+1)})$ leaves $3L$ unchanged on clear hosts and loses at most $A/(N+1)^{k+1}$ to two marks. Here $g_c$ uses primes through $c$.</td>
+</tr>
+<tr data-line="71">
+<td>Moving positive sum</td>
+<td>The all-stage comparison is $V_H&gt;\varepsilon$. Its explicit error vanishes and the terminal sum involves no signed subtraction.</td>
+</tr>
+</tbody>
+</table>
+<p data-line="73"><code>staff_tests</code> and <code>crossing_test</code> tie the lossless and corrected routes to the same yes/no decision. A2 has zero count error. The positive sum has the smallest displayed vanishing threshold among these tests. Neither comparison proves uniform positivity.</p>
+<p data-line="75">For any shorter prefix $1\le c\le\lfloor N/2\rfloor$, <code>haloRead</code> subtracts first crossings <strong>only</strong> when the prefix part is still one. <code>suffix_price</code> skips all completed low steps. <code>halo_gap</code> gives the same $\varepsilon$ error. At the full prefix <code>halo_full</code> removes the subtraction entirely. Omitting the suffix at the cube head fails all three controls already at $N=30$.</p>
+<h2 id="file-guide" data-line="77">File guide</h2>
+<table data-line="79">
+<thead>
+<tr>
+<th>Files</th>
+<th>Main declarations</th>
+</tr>
+</thead>
+<tbody data-line="81">
+<tr>
+<td><a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_WeightedFactorialCrossing_v402/WeightedCrossing.lean">WeightedCrossing</a>, <a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_WeightedFactorialCrossing_v402/ClockBalance.lean">ClockBalance</a></td>
+<td><code>drain_step</code>, <code>drain_prefix</code>, <code>first_balance</code>, <code>weighted_balance</code>, <code>clock_account</code>, <code>contact_keys</code>, <code>pooled_ceiling</code></td>
+</tr>
+<tr data-line="82">
+<td><a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_WeightedFactorialCrossing_v402/TwoDistinct.lean">TwoDistinct</a>, <a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_WeightedFactorialCrossing_v402/TwoPenalty.lean">TwoPenalty</a>, <a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_WeightedFactorialCrossing_v402/TwoRefund.lean">TwoRefund</a></td>
+<td><code>two_squarefree_iff</code>, <code>two_repeat_iff</code>, <code>late_twos_half</code>, <code>late_twos_decay</code>, <code>two_refund_test</code> and the three masked controls</td>
+</tr>
+<tr data-line="83">
+<td><a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_WeightedFactorialCrossing_v402/PrefixDamping.lean">PrefixDamping</a>, <a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_WeightedFactorialCrossing_v402/QuadraticReturn.lean">QuadraticReturn</a></td>
+<td><code>bank_height</code>, <code>five_prefix_pool</code>, <code>quadratic_gap</code>, <code>quadratic_nearest</code>, <code>quadratic_control</code></td>
+</tr>
+<tr data-line="84">
+<td><a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_WeightedFactorialCrossing_v402/PositiveHost.lean">PositiveHost</a>, <a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_WeightedFactorialCrossing_v402/HalfRecovery.lean">HalfRecovery</a></td>
+<td><code>halo_exact</code>, <code>halo_full</code>, <code>kept_small</code>, <code>halo_gap</code>, <code>halo_zero_masks</code>, <code>halo_nearest</code></td>
+</tr>
+<tr data-line="85">
+<td><a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_WeightedFactorialCrossing_v402/MovingPrefix.lean">MovingPrefix</a>, <a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_WeightedFactorialCrossing_v402/UnitRungs.lean">UnitRungs</a>, <a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_WeightedFactorialCrossing_v402/StaffRelay.lean">StaffRelay</a></td>
+<td>Interval estimates, integer recovery and the conditional all-stage theorem</td>
+</tr>
+<tr data-line="86">
+<td><a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_WeightedFactorialCrossing_v402/TruncatedWitness.lean">TruncatedWitness</a>, <a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_WeightedFactorialCrossing_v402/RepeatWitness.lean">RepeatWitness</a>, <a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_WeightedFactorialCrossing_v402/NegativeStepCell.lean">NegativeStepCell</a>, <a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_WeightedFactorialCrossing_v402/NegativeStep.lean">NegativeStep</a></td>
+<td>Independent Lean obstructions at 30, 34 and 273. No witness is an assumption of the relay.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="feasibility-and-return-challenge" data-line="88">Feasibility and return challenge</h2>
+<p data-line="90">The entire first active band $30\ldots44$ has $W=6,q=5$. All 15 passed. The least value of $V_H-\varepsilon$ was $15044547140706255/1374484219477369$ at 36. The <a href="70a392767b84.html">measurements</a> separate the 580-shell comparison, 578-shell clock test and 573-shell moving-prefix test. These are finite results.</p>
+<p data-line="92"><strong>Kirara and the Tanuki Village</strong> — Can you bound the number of first crossings among hosts with no late direction, on the same packet, strictly below their initial count? In symbols, with <code>unitGate</code> and <code>freshUnits</code> from <code>UnitRungs.lean</code>, prove
+$$
+\sum_{i&lt;H}\operatorname{wCross}(N,W,q,\operatorname{unitGate}(N),i,1)
+&lt;\operatorname{freshUnits}(N,W,q,0).
+$$
+<a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_WeightedFactorialCrossing_v402/StaffRelay.lean">unit_staff_test</a> proves this comparison equivalent to the single premise at the active stage. Here the unit condition refers to $d(x)=1$, and $\operatorname{freshUnits}(0)$ counts these appearances before any short mark is seen. Look for an independent restriction on simultaneous first marks. A different partition of the same light cannot force it. For a Twin or Goldbach port, count a pair only once at the first failed arm, keep shared hits on that pair, and establish its own minimum visible divisor and overlap bound before importing any threshold.</p>
+<h2 id="reproduction" data-line="99">Reproduction</h2>
+<p data-line="101">Run <code>./verify.sh</code> from this directory for strict compilation, separate kernel replay of each module, the declaration audit and NFF. Run <code>./replay.sh</code> for three exact replays of each Python lab with hash checks. Then run <code>sha256sum -c SHA256SUMS</code>. Only local <code>.work/</code> products are disposable. <code>VERIFY.log</code> records both runs, plus input fingerprints. <code>AXIOMS.log</code> contains the complete declaration audit.</p>
+<p data-line="103">The shared production objects identify Lean <strong>4.36.0-rc1</strong>. <code>env.sh</code> selects that binary explicitly, as in v401. The repository pin reads 4.36.0 stable. An exploratory invocation of the checker with two module names exited 139. The verification gate runs one process for each module and checks the replay line as well as the exit status. This receipt covers the cache-compatible rc1 build. No shared build, toolchain change, Crystal write or Git operation is required.</p>
+<nav><a href="../index.html">All reports</a><a href="../archive/Astra_Kurama9thTail_WeightedFactorialCrossing_v402/README.md">Markdown</a><a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_WeightedFactorialCrossing_v402/README.md">Original in research</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

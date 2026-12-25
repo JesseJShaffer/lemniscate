@@ -1,0 +1,55 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kurama v434. Unit-8 charges, Catalan tails, and the upper-neck cap · Kurama</title><link rel="stylesheet" href="../reader/style.css">
+</head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <a href="../../kurama-reports.html" style="font-size:13px;opacity:.85">← Portal</a> <a href="../../phoenix.html" style="font-size:13px;opacity:.85">Phoenix</a>
+<a href="../README.md">Shelf notes ↗</a></div></header><main><article><small>archive/Sol_Kurama_LegendreUnit8CatalanTailAndNeckCap_v434/README.md</small><nav><a href="../index.html">All reports</a><a href="../archive/Sol_Kurama_LegendreUnit8CatalanTailAndNeckCap_v434/README.md">Markdown</a><a href="../../ExactFlickerTheorem/research/Sol_Kurama_LegendreUnit8CatalanTailAndNeckCap_v434/README.md">Original in research</a></nav><h1 id="kurama-v434-unit-8-charges-catalan-tails-and-the-upper-neck-cap" data-line="1">Kurama v434. Unit-8 charges, Catalan tails, and the upper-neck cap</h1>
+<p data-line="3">Shelf #10 revision 2. <a href="4524b4e33af0.html">Carrier contract</a> · <a href="../../ExactFlickerTheorem/research/Sol_Kurama_LegendreUnit8CatalanTailAndNeckCap_v434/VERIFY.log">Verification</a> · <a href="../../ExactFlickerTheorem/research/Sol_Kurama_LegendreUnit8CatalanTailAndNeckCap_v434/receipt_434.json">Exact replay</a></p>
+<h2 id="kernel-results" data-line="5">Kernel results</h2>
+<p data-line="7"><a href="../../ExactFlickerTheorem/research/Sol_Kurama_LegendreUnit8CatalanTailAndNeckCap_v434/Unit8OrielFloorAndRepeatedZoneC434.lean">Unit8OrielFloorAndRepeatedZoneC434.lean</a> proves the integer rail-subset equivalence for OrielRailFloor, the unsplit sufficient condition and the positive-part identity. If (v=\mathrm{fifthHead}(N)), it proves
+[
+|\mathrm{repeatedZoneCFour}(N)|
+\le \left\lfloor\frac{2N}{v}\right\rfloor+
+\left\lfloor\frac{N}{v+1}\right\rfloor .
+]
+Every row in this set has structure (p^2qr) with three distinct primes beyond (v). The shell roof gives (p(v+1)\le N). That caps the number of square progressions before summing their individual clipping costs. Lean verifies both native witnesses, (12103) at (N=110) and (36179) at (N=190).</p>
+<p data-line="15"><a href="../../ExactFlickerTheorem/research/Sol_Kurama_LegendreUnit8CatalanTailAndNeckCap_v434/ShiftedWaveCatalanQuarticTailAndNeckDiscrepancy434.lean">ShiftedWaveCatalanQuarticTailAndNeckDiscrepancy434.lean</a> proves the exact reciprocal-square mirror identity and both signed slot moments for every generated primorial from (11#) onward. On every positive wave, the corresponding quartic envelope is (3\varphi(W)W^2/(tW)^4). A kernel-checked second-prefix certificate gives strict single-prime clearance at (11#) for <strong>every</strong> (t\ge1). For generated (W), Lean also proves strict clearance when (t^2&gt;12\varphi(W)) and supplies a second-prefix criterion for the earlier shifts. Every full primorial wave inside a Legendre shell with (N\ge33) and (4\varphi(W)\le W) reaches the proved strict bound.</p>
+<p data-line="17">On the upper neck, the least integer in the quotient window is (L=\lfloor N^2/d\rfloor+1). Its first mod-24 partner is (G=L+(25-L\bmod24)\bmod24). Lean proves the exact filter for (G) using the shell roof and the mod-7 set ({1,2,4}) under (12d&gt;N). It certifies (N=263,d=193,G=361=19^2) as a structural hit excluded from prime-partner strikes.</p>
+<h2 id="complementary-divisor-bound-for-the-full-shifted-ladder" data-line="19">Complementary-divisor bound for the full shifted ladder</h2>
+<p data-line="21">The following pure rational argument gives strict clearance on all squarefree rulers (W=2V) containing 5. Lean checks the alternating midpoint identity, the sign envelopes for an odd block, and the positive third-difference numerator. Transport through the divisor expansion and the uniform coefficient bound below remain to be combined in Lean.</p>
+<p data-line="23">Normalize a wave sum by (((t+1)W)^2), and put (F_t(y)=(t+1)^2/(t+y)^2). For odd (m) set
+[
+B_m(t)=\sum_{j=0}^{m-1}(-1)^j F_t!\left(\frac{2j+1}{2m}\right),\qquad
+E_m(t)=B_m(t)-\frac{F_t(0)+F_t(1)}2.
+]
+Expand the unit indicator over divisors of the odd part (V). For a divisor (d) the change (r=ds) gives the odd block with (m=V/d). The endpoint terms sum to zero because (\sum_{d\mid V}\mu(d)\chi_4(d)=\prod_{p\mid V}(1-\chi_4(p))=0). Up to a common sign, the normalized wave is therefore
+[
+\sum_{m\mid V}\mu(m)\chi_4(m),E_m(t).
+]
+Here squarefreeness supplies the common sign when replacing (d) by (V/m).</p>
+<p data-line="34">For (h=1/(2m)), (E_m=-\tfrac12\sum_{j&lt;m}(-1)^j\Delta_h^2 F_t(2jh)). The reciprocal second differences are nonnegative and decrease along this grid. After rescaling to unit step, the third difference has numerator (24a^3+108a^2+132a+36) over (a^2(a+1)^2(a+2)^2(a+3)^2). The alternating sum is between zero and its first term. Consequently
+[
+0\le -E_m(t)\le \frac{3(t+1)^2}{4m^2t^4}.
+]
+For (t\ge2) the coefficient is at most (27/64). Summing (1/m^2) over the eligible block sizes costs at most (1+\sum_{m\ge3}1/(m(m-1))\le3/2), giving (81/128&lt;1).</p>
+<p data-line="40">At (t=1), the exact finite table for odd squarefree (m\le31) gives upper budgets (929/1000) and (84/1000) for the two signs of (\mu(m)\chi_4(m)). For the odd tail (m\ge33), telescope (3/(m^2-1)=\frac32(1/(m-1)-1/(m+1))). Its budget is at most (3/64). Since each (E_m\le0), the two signed populations oppose each other, so the bound is their larger one-sided budget, at most (7807/8000&lt;1). The receipt includes the finite table.</p>
+<h2 id="replay-scope" data-line="42">Replay scope</h2>
+<ul data-line="44">
+<li>Native positive-part gate cleared 1,973/1,973 roots. Deleted-prime and both parity controls cleared 0, with 176,230 live even-multiplicity composite rows.</li>
+<li>The unsplit gate cleared 1,966/1,973 roots, including all four sampled roots at or above 5,000. The sample contained 185 repeated zone −C four-cell rows. The simplex number (727146/10^6) serves as a reference for the finite charge ratio, whose uniform square-shell error remains unproved.</li>
+<li>For (11#) and (13#) the exact outward enclosures cleared all 50 positive shifts per ruler. The Wave-0 enclosures were strictly positive.</li>
+<li>The upper-neck sample at (N=343,\ldots,2000) and the landmarks gave 1,114 structural candidates, of which 55 were inert prime squares, and 399 actual prime partners. The largest sample ratio of filtered candidates to Heegner shell primes was (2/3) at (N=895).</li>
+</ul>
+<h2 id="next-symbolic-lean-obligation" data-line="49">Next symbolic Lean obligation</h2>
+<p data-line="51">For every natural (N\ge33), find (T\subseteq{1,5,7,11}) such that
+[
+8\sum_{r\in T}\left(H_{4,\le N,r}+6H_{8,r}\right)
++\mathrm{fifthCubes}(N)
+&lt;
+\sum_{r\in T} S_r ,
+]
+where (H_{4,\le N,r}) includes the repeated zone −C rows and (S_r) is the complete singleton supply on the same physical rail.</p>
+<nav><a href="../index.html">All reports</a><a href="../archive/Sol_Kurama_LegendreUnit8CatalanTailAndNeckCap_v434/README.md">Markdown</a><a href="../../ExactFlickerTheorem/research/Sol_Kurama_LegendreUnit8CatalanTailAndNeckCap_v434/README.md">Original in research</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

@@ -1,0 +1,132 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Target A · dyadic contacts · Kurama</title><link rel="stylesheet" href="../reader/style.css">
+</head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <a href="../../kurama-reports.html" style="font-size:13px;opacity:.85">← Portal</a> <a href="../../phoenix.html" style="font-size:13px;opacity:.85">Phoenix</a>
+<a href="../README.md">Shelf notes ↗</a></div></header><main><article><small>archive/Astra_Kurama9thTail_PostV396/Axis.md</small><nav><a href="../index.html">All reports</a><a href="../archive/Astra_Kurama9thTail_PostV396/Axis.md">Markdown</a><a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_PostV396/Axis.md">Original in research</a></nav><h1 id="target-a--dyadic-contacts" data-line="1">Target A · dyadic contacts</h1>
+<p data-line="3">The divisor saving is real on its domain. At the four tested ends, even the stronger intermediate rectangle estimate loses to the elementary clipped row error. The dyadic constant lemma alone leaves an input missing.</p>
+<h2 id="symbolic-boundary" data-line="5">Symbolic boundary</h2>
+<p data-line="7">Take any even generated primorial W, dual board with N² ≤ L = Wt − 1 &lt; U = W(t+2) − 1 &lt; (N+1)², N ≥ 16, v = ⌊√N⌋ covering all generating primes. Put P = ⌊N/2⌋, T = 2P. Every late contact has x = pu, P &lt; p ≤ N, N &lt; u ≤ 2N+1. Clearing every prime through v on both p and u certifies p prime and x on the screened board. The HalfRotor single-hit property gives the exact contact count H. Write δ for the actual p &gt; T contribution, at most one since for odd N only u = N+2 can be odd.</p>
+<p data-line="9">For <strong>every</strong> squarefree K supported through v, retain both unit tests modulo K on (p,u), allowing p to range over all integers in (P,T]. Denote this count by T_K. On each pair expand the two finite unit products. With d,e running independently over divisors of K and signs μ(d), μ(e) alternating by subset size,</p>
+<pre data-line="11"><code>H ≤ δ + T_K = δ + Σ μ(d)μ(e) X_de
+  ≤ δ + 2W · ∏_{q prime | K}(1−1/q) · Σ_{P&lt;p≤T, gcd(p,K)=1} 1/p + Σ ε_de .
+</code></pre>
+<p data-line="14">Here X_de is axisCells L U P T d e, the number of pairs with d dividing p and e dividing u. Its axisDC term is Σ 2W/(des) over S = ⌊P/d⌋+1 ≤ s ≤ ⌊T/d⌋. There are r = ⌊T/d⌋−⌊P/d⌋ rows. The first inequality becomes equality with all primes through v retained. Tiny K measures a relaxation cost. Any prime-deleted control leaves the contacts unchanged because every pu in this enumeration has both factors greater than one.</p>
+<p data-line="16">For all d,e define B as the greatest integer satisfying 8 e B⁷ d² U ≤ P³. The exact error bound ε_de is r(1−1/(Te)) when B &lt; 2. When B ≥ 2 take the smaller of that bound and 37S/B. Indeed, each row discrepancy is the difference of two endpoint fractional parts on denominator dse ≤ Te. For nonempty rows, the argument of <code>axis_uniform_div_d</code> through <code>axis_rectangle</code> and <code>rectangle_uniform</code> gives 37S/B ≤ 74P/(Bd), retaining S before its final relaxation. Empty rows contribute zero. The new Lean proofs in <a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_PostV396/AxisRefinement.lean">AxisRefinement.lean</a> certify the 37S/B branch and 37S &lt; 38P/d under the stated positive spacing and square conditions. The fractional-part fallback and signed expansion here are paper deductions.</p>
+<p data-line="18">Since r ≤ S and B⁷ ≤ N/(64ed²), any improvement by 37S/B over the elementary error requires <strong>N ≥ 64·38⁷ ed² = 7,322,597,285,888 ed²</strong>. This necessary condition applies to that particular comparison only. The full-bank sum of individual absolute errors loses sign cancellation. A uniform estimate of the signed aggregate and a separate supply comparison are still needed.</p>
+<h2 id="paired-checks" data-line="20">Paired checks</h2>
+<p data-line="22">Run <code>PYTHONDONTWRITEBYTECODE=1 python3 -B axis_probe.py</code> in this directory. The probe walks down from scanEnd to the last fresh dual block at each stage. These are four targeted samples. K uses the largest primorial through v with 8·2⁷ K² U ≤ P³, retaining 2 as a parity floor where needed. Cells have their own eligibility test including e. OFF retains the p test alone, ON retains both arms. Both exclude the endpoint peel, zero on these samples.</p>
+<table data-line="24">
+<thead>
+<tr>
+<th>n</th>
+<th style="text-align:right">W</th>
+<th style="text-align:right">t</th>
+<th style="text-align:right">N</th>
+<th style="text-align:right">v</th>
+<th style="text-align:right">K</th>
+<th style="text-align:right">max B</th>
+<th style="text-align:right">Eligible cells</th>
+<th style="text-align:right">OFF</th>
+<th style="text-align:right">ON</th>
+<th style="text-align:right">H</th>
+</tr>
+</thead>
+<tbody data-line="26">
+<tr>
+<td>3</td>
+<td style="text-align:right">210</td>
+<td style="text-align:right">57173</td>
+<td style="text-align:right">3465</td>
+<td style="text-align:right">58</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">0/4</td>
+<td style="text-align:right">137</td>
+<td style="text-align:right">69</td>
+<td style="text-align:right">5</td>
+</tr>
+<tr data-line="27">
+<td>4</td>
+<td style="text-align:right">2310</td>
+<td style="text-align:right">878378</td>
+<td style="text-align:right">45045</td>
+<td style="text-align:right">212</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">3/4</td>
+<td style="text-align:right">1572</td>
+<td style="text-align:right">757</td>
+<td style="text-align:right">23</td>
+</tr>
+<tr data-line="28">
+<td>5</td>
+<td style="text-align:right">30030</td>
+<td style="text-align:right">19527008</td>
+<td style="text-align:right">765765</td>
+<td style="text-align:right">875</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">14/16</td>
+<td style="text-align:right">13944</td>
+<td style="text-align:right">4647</td>
+<td style="text-align:right">241</td>
+</tr>
+<tr data-line="29">
+<td>6</td>
+<td style="text-align:right">510510</td>
+<td style="text-align:right">414661748</td>
+<td style="text-align:right">14549535</td>
+<td style="text-align:right">3814</td>
+<td style="text-align:right">30</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">53/64</td>
+<td style="text-align:right">187895</td>
+<td style="text-align:right">50333</td>
+<td style="text-align:right">2705</td>
+</tr>
+</tbody>
+</table>
+<table data-line="31">
+<thead>
+<tr>
+<th>n</th>
+<th style="text-align:right">Σ 74P/B</th>
+<th style="text-align:right">Σ 74P/(Bd)</th>
+<th style="text-align:right">Σ 37S/B</th>
+</tr>
+</thead>
+<tbody data-line="33">
+<tr>
+<td>3</td>
+<td style="text-align:right">inapplicable</td>
+<td style="text-align:right">inapplicable</td>
+<td style="text-align:right">inapplicable</td>
+</tr>
+<tr data-line="34">
+<td>4</td>
+<td style="text-align:right">2499942</td>
+<td style="text-align:right">2083285</td>
+<td style="text-align:right">1041698</td>
+</tr>
+<tr data-line="35">
+<td>5</td>
+<td style="text-align:right">538332092/3</td>
+<td style="text-align:right">92083121</td>
+<td style="text-align:right">92083491/2</td>
+</tr>
+<tr data-line="36">
+<td>6</td>
+<td style="text-align:right">170113151528/15</td>
+<td style="text-align:right">198913954081/60</td>
+<td style="text-align:right">99457006289/60</td>
+</tr>
+</tbody>
+</table>
+<p data-line="38">Only eligible cells enter this second table. It measures error allowances. The script independently recomputes each contact count by endpoint floors and encloses DC by summing ⌊Q/s⌋/Q with width at most 2Wr/(deQ), Q = 2^(3 bit_length(U)). Any contact disagreement, support off-by-one, failed enclosure inequality, or missing aggregate strict improvement on an eligible stage aborts the replay.</p>
+<h2 id="compiled-scope" data-line="40">Compiled scope</h2>
+<p data-line="42">Under Goldbach/Research/LegendreContactSweep see <code>AxisCells.lean</code> line 32, <code>ReciprocalAxisDivisorSavingAndSevenTurnCrestBridge.lean</code> line 43 and <code>RectangleCarry.lean</code> line 47. In <code>DyadicAxisBilinearHBoundAndOddNPeelBridge.lean</code> line 279, the quantified variable is a dyadic index n ≥ 12. The theorem proves 800/D_n &lt; 1200 and 1320 &lt; 800/D_n² for D_n = dyadicHarmonicDiff n. Its type contains no H, W, a, or board. Using it to conclude H &lt; 1200 W/a² requires a separate contact-to-coefficient estimate with positive scale and endpoint accounting. Likewise line 303 checks seven numerical inequalities without quantifying a shell or instantiating its g_z. These distinctions matter for any survival proof.</p>
+<nav><a href="../index.html">All reports</a><a href="../archive/Astra_Kurama9thTail_PostV396/Axis.md">Markdown</a><a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_PostV396/Axis.md">Original in research</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

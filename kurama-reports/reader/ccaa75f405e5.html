@@ -1,0 +1,34 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Step 6 | Trapezoid, yTrim and zero targeting · Kurama</title><link rel="stylesheet" href="../reader/style.css">
+</head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <a href="../../kurama-reports.html" style="font-size:13px;opacity:.85">← Portal</a> <a href="../../phoenix.html" style="font-size:13px;opacity:.85">Phoenix</a>
+<a href="../README.md">Shelf notes ↗</a></div></header><main><article><small>archive/EFT_Step6_yTrim/README.md</small><nav><a href="../index.html">All reports</a><a href="../archive/EFT_Step6_yTrim/README.md">Markdown</a><a href="../../ExactFlickerTheorem/research/EFT_Step6_yTrim/README.md">Original in research</a></nav><h1 id="step-6--trapezoid-ytrim-and-zero-targeting" data-line="1">Step 6 | Trapezoid, yTrim and zero targeting</h1>
+<p data-line="2">EFT v4.09.1-slim • research handoff • 23 December 2026</p>
+<h2 id="corrected-interpretation" data-line="4">Corrected interpretation</h2>
+<p data-line="5">yTrim removes selected contributions, including interior classes. A two-edge trim is one special case. The smooth extension below is a proposed model. It does not replace the kernel's combinatorial cofactor guards or define E6.</p>
+<p data-line="7">Let h(x)=x(x-1)/2. On naturals it sums the integers in [0,x). The #174 trapezoid extends polynomially to T(a,b)=2(h(b)-h(a))+b-a=b²-a². For a≤b this agrees with the natural-number fold. T(x-y,x)=y(2x-y). T(0,x)=x². Shift BOTH endpoints by h(x), preserving width x. The extra area is 2xh(x), giving T(h(x),h(x)+x)=x³. Equivalently x³=3 sum_{k&lt;x} k²+3h(x)+x for integer x≥0. Setting the lower endpoint to zero on the unshifted fold gives a square. The difference of shifted endpoint squares gives the cube. For d≥1 the same shift by (x^d-x)/2 realizes x^(d+1).</p>
+<h2 id="target-without-leaking-a-class" data-line="9">Target without leaking a class</h2>
+<p data-line="10">For n≥1 the RSC theorem gives w=ω=k+j0+ell and W=Ω=k+2B+3ell. The squared distance D=(w-a)²+(W-b)² singles out (a,b) by D=0. For n≤N both counts lie in 0..K, K=floor(log2 N). For a target a in that range the polynomial
+L_a(x) = product over 0≤j≤K, j≠a of ((x-j)/(a-j))²
+is smooth, equals 1 at a and 0 at every other grid point. Multiply L_a(w)L_b(W) to retain the class, sum over disjoint classes for a union, subtract from 1 for removal. This extrapolation need not stay in [0,1] at real inputs. If a bounded smooth weight is needed use sin(pi*(x-a))²/(pi*(x-a))² with removable value 1 at a. Neither real extension changes the integer tests. Use M<em>c for additive terms, 1+M</em>(c-1) for factors of a product. Handle disabled powers explicitly if 0^0 might arise. Infinite Euler products require multiplicativity of coefficients, not merely a Boolean selector.</p>
+<h2 id="three-exact-analytic-connections" data-line="14">Three exact analytic connections</h2>
+<p data-line="15">Start at Re(s)&gt;1. With |u|,|v|≤1 the paired series sum u^ω(n) v^Ω(n) n^(-s) has prime factor 1+u v p^(-s)/(1-v p^(-s)). At u=v=1 recover zeta. Keep the zero-exponent term 1.</p>
+<ol data-line="16">
+<li>Select w=W, then sign by (-1)^w. Each prime factor is 1-p^(-s). This is the Möbius reciprocal 1/zeta(s).</li>
+<li>Select w=1. Weight by log(n)/W to obtain von Mangoldt. At n=1 explicitly return zero. This gives -zeta'/zeta. The logarithm here is the natural logarithm. fLog and pLog partition ranges; they cannot replace this weight without a conversion proof.</li>
+<li>A direct zero channel uses w=W without signs. The result is zeta(s)/zeta(2s). Its continuation has exactly the zeta zeros in 1/2&lt;Re(s)&lt;1 because the denominator is finite and nonzero. This is the k=2 specialization of the existing allK strip theorem. For a Dirichlet twist the denominator is L(2s,chi²). The denominator condition holds in that same open region. This speaks to Dirichlet GRH, not arbitrary number fields.</li>
+</ol>
+<h2 id="next-lean-obligation" data-line="20">Next Lean obligation</h2>
+<p data-line="21">Prove the pointwise equivalence (w=W) iff isKPowerFree 2 n for positive n, then rewrite the masked Dirichlet series in the existing allK theorem's convergence clause. The RSC difference equals 2B+2ell-j0. Each j0 source contributes at least one to B, so equality forces B=ell=0. These are precisely the exponent-1-only integers, including UNIT. Continue using the already defined ratio. Do not assign the raw series a strip value by convergence without proof. Keep Oriel signed contributions with their complement. A proper subset may introduce zeros or remove them. A global exclusion still requires a uniform nonvanishing argument for the continued ratio.</p>
+<h2 id="checks" data-line="23">Checks</h2>
+<p data-line="24">Run python3 check.py using Python 3 and mpmath 1.3.0. Integer and rational assertions are exact. Testing the product of prime bases over all prime-power divisors avoids rounded logarithms. The numerical example uses the first three terms of the squarefree series. Its approximate zero is a truncation artifact. Output in results.txt. TrimFold.lean is a standalone uncompiled algebra draft, not an installed theorem. No Lean runtime was available. No Drive edits.</p>
+<h2 id="sources" data-line="26">Sources</h2>
+<p data-line="27"><a href="https://drive.google.com/file/d/1qEKFwgmP0x4jYKMdaEUQHkARqPuloDr5/view?usp=drivesdk">Kernel #174</a> — jesse_trapezoid_factor_fold, origamiH_two_mul_and_mur_fold.
+<a href="https://drive.google.com/file/d/11nHnU5ZbamtCXkn-wzyQyACCzfWlQFTw/view?usp=drivesdk">RSC</a> — indexedRSC5_omega_and_bigOmega_conservation.
+<a href="https://drive.google.com/file/d/1HaMbmcw5W39S_Gc5bg-ABNAIsGCW9JpZ/view?usp=drivesdk">AllK</a> — allK_absorber_strip_holomorphy_and_zero_isolation.
+<a href="https://dlmf.nist.gov/27.4">NIST DLMF 27.4</a> — multiplicative Euler products.</p>
+<nav><a href="../index.html">All reports</a><a href="../archive/EFT_Step6_yTrim/README.md">Markdown</a><a href="../../ExactFlickerTheorem/research/EFT_Step6_yTrim/README.md">Original in research</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Phoenix • The shifted interval</title>
+<style>
+:root{--paper:#f6f3eb;--ink:#102d2c;--muted:#50645f;--line:#cfd6ce;--green:#006756;--dark:#102f30;--mint:#90efc6;--gold:#fbc879}
+*{box-sizing:border-box}body{background:var(--paper);color:var(--ink);margin:0;font:16px/1.55 system-ui,sans-serif}main{max-width:1140px;margin:auto;padding:32px 30px 54px}header,section,.row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header,.eyebrow{font:600 12px/1.6 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.12em;color:var(--green)}header{border-bottom:1px solid var(--line);padding-bottom:14px}
+h1,h2{font:normal clamp(32px,4.2vw,56px)/1.06 Georgia,serif;letter-spacing:-.03em;margin:32px 0 14px}h2{font-size:30px;margin:8px 0 14px}p{margin:6px 0 14px;color:var(--muted)}.intro{max-width:850px;font-size:17px;margin-bottom:24px}
+.frame,.pair{display:grid;grid-template-columns:285px 1fr;gap:0;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#fffdf8}.panel{padding:24px;min-width:0}.scope{background:var(--dark);color:white;min-width:0;padding:22px 26px}.scope .eyebrow,.scope strong{color:var(--mint)}.scope p{color:#bbd2ca;font-size:14px}.scope .status{color:var(--gold);font-weight:600}.scope output{color:white}#plot{width:100%;display:block;margin:8px 0}
+label,.small{font-size:14px}label{display:block;margin:8px 0}output,strong,.num{font-family:ui-monospace,monospace;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}output{font-weight:600;color:var(--green)}
+select,input[type=number],button{font:inherit;background:#fffdf8;border-radius:7px;border:1px solid #adbbb5;padding:6px;color:var(--ink)}select{width:100%}input[type=number]{max-width:100%;width:108px}input[type=range]{width:100%;accent-color:var(--green);margin:6px 0 7px}button{cursor:pointer;font-size:13px;padding:5px 8px}button:hover,button[aria-pressed=true]{background:#d4efe4;border-color:var(--green)}.buttons{display:flex;gap:6px;flex-wrap:wrap}.rule{border-top:1px solid var(--line);margin:20px 0}.pair{grid-template-columns:1fr 1fr;margin-top:18px}.pair .panel+.panel{border-left:1px solid var(--line)}.box{background:#eaf0e9;padding:12px;border-radius:8px;margin:14px 0}.box output{display:block}
+section{margin:22px 0 4px}a{color:var(--green)}.note{font-size:14px;margin:20px 0 4px}.measure{font-size:clamp(16px,2.2vw,24px)}.tick{font:15px ui-monospace,monospace;fill:#cfe6de}summary{cursor:pointer;font-size:14px}details .num{font-size:13px}
+@media(max-width:780px){main{padding:18px 12px}.frame,.pair{grid-template-columns:minmax(0,1fr)}.panel,.scope{padding:18px}.pair .panel+.panel{border-left:none;border-top:1px solid var(--line)}.tick{font-size:21px}.intro{font-size:16px}.row{gap:6px}}
+</style></head>
+<body>
+<div style="background:#0e1726;color:#d8eae5;padding:7px 18px;font:600 12.5px/1.4 system-ui,sans-serif;display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid #243852"><span><a href="../../../phoenix.html" style="color:#f4c465;text-decoration:none">← Flight of the Phoenix</a> &nbsp;·&nbsp; <a href="../../../kurama-reports.html" style="color:#7de2e8;text-decoration:none">Kurama’s Reports</a></span><a href="../../../index.html" style="color:#d8eae5;text-decoration:none">lemniscate.shaffer.one</a></div><main><header><span>Flight of the Phoenix &nbsp; / &nbsp; 14</span><span>Pronic cells · local research</span></header>
+<h1>The moving interval</h1>
+<p class="intro">Keep the center t₀ between 4½ and 18. Slide the offset cell [a, b] across the integral. The weight is evaluated at y = t₀ + x, so its largest error allowance occurs where this shifted interval comes closest to zero.</p>
+<div class="frame">
+<div class="panel"><div class="eyebrow">01 &nbsp; Physical cell</div>
+<label>Odd base B = 2m + 1<select id="base"><option value="5">5 · six terms</option><option value="7" selected>7 · twelve terms</option><option value="11">11 · thirty terms</option><option value="13">13 · forty-two terms</option></select></label>
+<div class="rule"></div>
+<label><span class="row"><span>Left offset a</span><output id="ao"></output></span><input type="range" id="a" min="-512" max="512" value="-24"></label>
+<label><span class="row"><span>Right offset b</span><output id="bo"></output></span><input type="range" id="b" min="-512" max="512" value="-16"></label>
+<div class="buttons" id="presets"><button data-a="-512" data-b="-104">Left cell</button><button data-a="-24" data-b="-16">Cross zero</button><button data-a="0" data-b="512">Right half</button></div>
+<p class="note">Every step is ¼. The full integral uses offsets from −128 to 128 and a separate allowance for both tails.</p></div>
+<div class="scope"><div class="row"><span class="eyebrow">Relative height H<sub>B</sub>(y) / H<sub>B</sub>(0)</span><span class="status" id="state"></span></div>
+<svg id="plot" viewBox="0 0 680 260" role="img" aria-label="Relative height allowance and shifted interval"></svg>
+<div class="row"><div><span class="small">Shifted range</span><br><output class="measure" id="range"></output></div><div><span class="small">Distance δ</span><br><output class="measure" id="delta"></output></div><div><span class="small">Cap reduction</span><br><strong class="measure" id="saving"></strong></div></div>
+<p id="reason" aria-live="polite"></p>
+<details><summary>Exact pointwise allowance</summary><div id="cap" class="num"></div></details></div></div>
+<div class="pair"><div class="panel"><div class="eyebrow">02 &nbsp; Denominator test</div><h2>Which heights qualify?</h2>
+<p>Set 2|y| = u/v. Reduce first, then strip out every 2 and 3 from the denominator. The rough part must divide 5B.</p>
+<div class="row"><label>u<br><input id="u" type="number" value="1" min="0" max="999999"></label><label>v<br><input id="v" type="number" value="11" min="1" max="999999"></label><button id="copy">Use cell δ</button></div>
+<div class="box"><output id="result"></output><div class="small" id="division"></div></div>
+<p class="small">At rational heights, 35H<sub>B</sub>(y) is a rational square. The square class of H<sub>B</sub>(y) is 35, including when the cutoff-three test fails.</p>
+<details><summary>Reduced fraction and square root</summary><div id="frac" class="num"></div></details></div>
+<div class="panel"><div class="eyebrow">03 &nbsp; Primorial waves</div><h2>Neighboring squares</h2>
+<p>Choose the wheel W. The squares of W − 1 and W + 1 occupy slot 1 in consecutive waves of width 4W.</p>
+<div class="buttons" id="wheels"><button>6</button><button>30</button><button>210</button><button>2310</button></div>
+<div class="box"><output id="cofactor"></output><div class="num small" id="waves"></div></div>
+<p class="small" id="relation"></p></div></div>
+<section><span class="eyebrow">What Lean proved</span><a href="../../reader/b9860f7a0dd3.html">Read the proof report ↗</a></section>
+<p class="small">For B = 7, the absolute error in the integrated archimedean estimate is below 45,011 / 10¹² throughout [4½, 18]. The signed comparison with the prime terms is still conditional. The graph uses rounded display coordinates. All fractions and divisibility tests use integers.</p>
+</main>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+function gcd(x,y){while(y) [x,y]=[y,x%y];return x}
+function frac(x,y){const g=gcd(x,y);return [x/g,y/g]}
+function fmt([x,y]){return y===1n?String(x):x+' / '+y}
+function height(B,u,v){
+  const [n,d]=frac(1152n*v*v,25n*B**2n*(B**4n*v*v+u*u));
+  return {H:frac(n*n,35n*d*d),root:[n,d]};
+}
+function cell(l,r){const lo=18+l,hi=72+r;return [lo,hi,Math.max(0,lo,-hi)]}
+const put=(id,v)=>el(id).textContent=v;
+function draw(B,lo,hi,d) {
+  const extent=Math.max(24,Math.ceil(Math.max(-lo,hi)/16)*4);
+  const X=y=>340+300*y/extent, Y=y=>205-166*(B**4/(B**4+4*y*y))**2;
+  let path='';
+  for(let i=-300;i<=300;i++){const y=i*extent/300;path+=(i===-300?'M':'L')+X(y)+' '+Y(y)}
+  const nearest=lo>0?lo:hi<0?hi:0;
+  let s='<rect x="'+X(lo)+'" y="24" width="'+(X(hi)-X(lo))+'" height="181" fill="#204e48"/>';
+  for(const h of [39,122,205])s+='<path stroke="#43635f" stroke-dasharray="3 4" d="M40 '+h+' H640"/>';
+  for(const y of [-extent,-extent/2,0,extent/2,extent])s+='<text class="tick" text-anchor="middle" x="'+X(y)+'" y="235">'+y+'</text>';
+  s+='<path stroke="#b8d3c9" stroke-dasharray="3 4" d="M340 18 V212"/><path d="'+path+'" fill="none" stroke="#90efc6" stroke-width="3"/>';
+  s+='<path d="M'+X(lo)+' '+Y(d)+' H'+X(hi)+'" stroke="#fbc879" stroke-width="3"/><circle cx="'+X(nearest)+'" cy="'+Y(d)+'" r="6" fill="#fbc879" stroke="#102f30" stroke-width="2"/>';
+  el('plot').innerHTML=s;
+}
+let delta=0;
+function grid(){
+  const b=BigInt(el('base').value),u=el('u').value,v=el('v').value;
+  if(!/^\d{1,6}$/.test(u)||!/^\d{1,6}$/.test(v)||BigInt(v)===0n){
+    put('result','Enter natural numbers up to 999999 with v ≥ 1.');put('division','');put('frac','');return;
+  }
+  const [p,q]=frac(BigInt(u),BigInt(v));let tail=q;
+  for(const f of [2n,3n])while(tail%f===0n)tail/=f;
+  const {H,root}=height(b,p,q);
+  put('result',tail+((5n*b)%tail===0n?' divides ':' does not divide ')+5n*b);
+  put('division','2|y| = '+fmt([p,q])+'   ·   '+q+' = '+(q/tail)+' × '+tail+' (smooth × rough)');
+  put('frac','H = '+fmt(H)+'  ·  √(35H) = '+fmt(root));
+}
+function refresh(source) {
+  if(+el('a').value>+el('b').value){const dest=source==='a'?'b':'a';el(dest).value=el(source).value}
+  const l=+el('a').value,r=+el('b').value,B=BigInt(el('base').value);
+  const [low,high,d]=cell(l,r);delta=d;
+  put('ao',l/4);put('bo',r/4);put('range','['+low/4+', '+high/4+']');put('delta',d/4);
+  const [p,q]=height(B,BigInt(d),2n).H,[p0,q0]=height(B,0n,1n).H;
+  const save=10000n*(q*p0-p*q0)/(q*p0);
+  put('saving',save/100n+'.'+String(save%100n).padStart(2,'0')+'%');
+  put('state',!d?'Contains zero':low>0?'Positive heights':'Negative heights');
+  put('reason',!d?'The shaded interval reaches the peak. A smaller endpoint allowance would miss y = 0.':
+    'The gold line gives the largest pointwise allowance on the shaded interval. Multiply it by the kernel mass of this offset cell before summing.');
+  put('cap','H('+d/4+') = '+fmt([p,q]));
+  draw(Number(B),low/4,high/4,d/4);grid();
+}
+function wheel(w){
+  const a=w/6,j=(w-2)/4;
+  for(const e of el('wheels').children)e.setAttribute('aria-pressed',+e.textContent===w);
+  put('cofactor','W / 6 = '+a+'     ·     4W = '+4*w);
+  put('waves',(w-1)+'² = '+4*w+' × '+j+' + 1   ·   '+(w+1)+'² = '+4*w+' × '+(j+1)+' + 1');
+  put('relation',w===210?'Here W / 6 = 5 × 7, the same squarefree representative found in the reciprocal bound.':w===2310?'The cofactor gains the next prime, 11. Both neighbors are units on the wheel.':'The step between the two square addresses is exactly 4W.');
+}
+for(const id of ['a','b','base'])el(id).oninput=()=>refresh(id);
+for(const id of ['u','v'])el(id).oninput=grid;
+for(const btn of el('presets').children)btn.onclick=()=>{el('a').value=btn.dataset.a;el('b').value=btn.dataset.b;refresh()};
+for(const btn of el('wheels').children)btn.onclick=()=>wheel(+btn.textContent);
+el('copy').onclick=()=>{const [p,q]=frac(BigInt(delta),2n);el('u').value=String(p);el('v').value=String(q);grid()};
+wheel(210);refresh();
+</script></body></html>

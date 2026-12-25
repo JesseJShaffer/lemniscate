@@ -1,0 +1,129 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three prime powers and a moving Gaussian · Kurama</title><link rel="stylesheet" href="../reader/style.css">
+</head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <a href="../../kurama-reports.html" style="font-size:13px;opacity:.85">← Portal</a> <a href="../../phoenix.html" style="font-size:13px;opacity:.85">Phoenix</a>
+<a href="../README.md">Shelf notes ↗</a></div></header><main><article><small>notes/PhoenixClouds/THREE_POWERS.md</small><nav><a href="../index.html">All reports</a><a href="../notes/PhoenixClouds/THREE_POWERS.md">Markdown</a></nav><h1 id="three-prime-powers-and-a-moving-gaussian" data-line="1">Three prime powers and a moving Gaussian</h1>
+<p data-line="3"><a href="8e6540726152.html">Back to camp review</a> · <a href="edc4e0bc40af.html">Numerical checks</a> · 24 December 2026</p>
+<p data-line="5"><strong>A paper reduction for the global question.</strong> This argument gives a family of tests and a proof of what they can detect. The required sign on the prime side is unproved. There is no new Lean verification.</p>
+<h2 id="the-variable-we-can-move" data-line="7">The variable we can move</h2>
+<p data-line="9">The <a href="../../ExactFlickerTheorem/RiemannHypothesis/Research/GuinandWeilExplicitFormulaBridge.lean#L283">kernel Gaussian</a> has width parameter (\alpha&gt;0), frequency center (\tau), shifts (x_j) and complex weights. Kirara's cloud test uses an unmodulated even Gaussian at (\tau=0). The existing <a href="../../ExactFlickerTheorem/RiemannHypothesis/Research/GuinandWeilExplicitFormulaBridge.lean#L637">two-shift criterion</a> ranges over (\alpha,\tau,\Delta) and both coefficients for a <strong>finite</strong> set of centered zeros. The <a href="../../ExactFlickerTheorem/RiemannHypothesis/Research/GuinandWeilHorizontalCapDecayBridge.lean#L710">prime-log identity</a> uses an indexed sum with multiplicities and single-source coefficients. Passing between the two requires accounting for the whole sum.</p>
+<p data-line="11">We can put the pole cancellation into the weights before evaluating at any height. Take <strong>any</strong> prime power (q=p^k,\ k\ge1), and let (h=2\log q).</p>
+<table data-line="13">
+<thead>
+<tr>
+<th style="text-align:right">Physical address</th>
+<th style="text-align:right">Logarithmic position</th>
+<th style="text-align:right">Coefficient</th>
+</tr>
+</thead>
+<tbody data-line="15">
+<tr>
+<td style="text-align:right">(q^2)</td>
+<td style="text-align:right">(h)</td>
+<td style="text-align:right">(q)</td>
+</tr>
+<tr data-line="16">
+<td style="text-align:right">(q^4)</td>
+<td style="text-align:right">(2h)</td>
+<td style="text-align:right">(-(q^2+1))</td>
+</tr>
+<tr data-line="17">
+<td style="text-align:right">(q^6)</td>
+<td style="text-align:right">(3h)</td>
+<td style="text-align:right">(q)</td>
+</tr>
+</tbody>
+</table>
+<p data-line="19">All three are on one <a href="../../ExactFlickerTheorem/RiemannHypothesis/SingleSourceFlickerAndGaussBurau.lean#L401">single-source Flicker</a> family and have even depth. Use (N_{\rm cut}&gt;q^6) for the kernel's half-open index range. These signed coefficients define a <strong>test vector</strong>. They do not replace the smooth prefix coefficients in the camp calculation.</p>
+<p data-line="21">In Kirara’s Origami coordinate (Y=e^{hz}), (u=Y+Y^{-1}-2), the center-stripped polynomial is</p>
+<p data-line="23">[
+B_q(z)=2q\cosh(hz)-(q^2+1)=q u-(q-1)^2,\qquad
+Y B_q(z)=(qY-1)(Y-q).
+]</p>
+<p data-line="28">The whole transform has factor (Y^2 B_q(z)). At the two pole coordinates (z=\pm1/2), (Y=q^{\pm1}), so both poles are removed. For any (|\Re z|=\beta&lt;1/2), the reverse triangle inequality gives an explicit <strong>interior lower bound</strong>,</p>
+<p data-line="30">[
+\boxed{|B_q(z)|\ \ge\ (q-q^{2\beta})(q-q^{-2\beta})&gt;0.}
+]</p>
+<p data-line="34">Indeed (|Y|+|Y|^{-1}=q^{2\beta}+q^{-2\beta}). On the central line the bound is ((q-1)^2). This is a bound on a single multiplier. It cannot lower-bound a sum with different phases.</p>
+<p data-line="36">The <a href="../../ExactFlickerTheorem/RiemannHypothesis/Research/GuinandWeilExplicitFormulaBridge.lean#L38">exponential quadratic form</a> multiplies the transform by its opposite with conjugated <strong>coefficients</strong>. Since the coefficients are real and (B_q(-z)=B_q(z)), the product is exactly <strong>(B_q(z)^2)</strong>. Replacing it by (|B_q(z)|^2) at complex (z) would remove essential information.</p>
+<h2 id="a-sign-change-caused-solely-by-the-center" data-line="38">A sign change caused solely by the center</h2>
+<p data-line="40">Use a synthetic quartet (z=\pm\beta\pm i\gamma), where (0&lt;\beta&lt;1/2), (\gamma=2\pi/h) and (\alpha=\beta/h). At each point (B_q(z)^2) is real and positive. In the kernel
+[
+K_{\alpha,\tau}(z)=\frac{\pi}{\alpha}
+e^{(z-i\tau)^2/(2\alpha)}B_q(z)^2
+]
+the phase for (z=\beta+i\gamma) is (\beta(\gamma-\tau)/\alpha). At (\tau=0) every phase is a multiple of (2\pi). At (\tau=\pi/h) every phase is an odd multiple of (\pi). Hence the same four points give a positive sum and a negative sum with only the center changed.</p>
+<p data-line="47">The <a href="../notes/PhoenixClouds/lab/review.py#L87">direct nine-term check</a> agreed with the folded expression on (q=2,3,25,7) in both positions. This is a deliberately constructed control for loss of sensitivity. The quartet is not a claim about the locations of any zeta zeros. It tests this vector and width, without excluding other useful tests at center zero.</p>
+<h2 id="a-precise-all-height-question" data-line="49">A precise all-height question</h2>
+<p data-line="51">Use the actual nontrivial zeta zeros (z_\rho=\rho-\tfrac12) with their full multiplicities. For one fixed choice of (q) as above put</p>
+<p data-line="53">[
+\mathcal W_q(\alpha,\tau)=\sum_{\rho} \Re K_{\alpha,\tau}(z_\rho).
+]</p>
+<p data-line="57"><strong>Paper claim.</strong> All such zeros lie on the line if and only if (\mathcal W_q(\alpha,\tau)\ge0) for every (\tau\in\mathbb R,\alpha&gt;0). Even an arbitrary positive sequence of widths tending to zero suffices if the center can move at each width. This is a sign criterion, with no numerical lower constant assumed.</p>
+<p data-line="59"><em>Forward.</em> On the line (z=i\gamma), the exponential is a positive real Gaussian and (B_q(i\gamma)^2\ge(q-1)^4). The <a href="../../ExactFlickerTheorem/RiemannHypothesis/Research/GuinandWeilStripBoundsAndZeroCountBridge.lean#L760">unit-height zero count</a> ensures absolute convergence, also off the line, since (B_q) is bounded in the strip.</p>
+<p data-line="61"><em>Reverse.</em> Suppose some (z=\beta+i\gamma) has (\beta\ne0). For a real center (v), score each class ((|\beta|,\gamma)) by
+[
+E_{|\beta|,\gamma}(v)=\beta^2-(\gamma-v)^2 .
+]
+Some class has positive score in an open interval about its ordinate. On any bounded subinterval only finitely many classes can compete for that positive maximum, because (|\beta|\le1/2) and the zero count is locally finite. Distinct parabolas differ by an affine function with at most one zero. Pick an interior (\tau_<em>) avoiding those ties. The winning class ((b,\gamma_</em>)) has (b&gt;0) and a strictly positive gap to all others, uniformly in some small neighborhood of (\tau_*).</p>
+<p data-line="67">For (z_<em>=b+i\gamma_</em>), choose (\tau_\alpha) within (\pi\alpha/b) of (\tau_<em>) so that
+[
+\arg B_q(z_</em>)^2+b(\gamma_*-\tau_\alpha)/\alpha
+\equiv\pi\pmod{2\pi}.
+]
+This is possible by the full phase turn on that interval. The multiplier is nonzero. The opposite real part at the same ordinate contributes the complex conjugate, with the same negative real sign. All copies of the winning class therefore add negatively.</p>
+<p data-line="74">Divide the remaining sum by ((\pi/\alpha)\exp(E_<em>(\tau_\alpha)/(2\alpha))), with (E_</em>) the winning parabola. The finitely many nearby classes vanish exponentially relative to it. Outside a fixed large ordinate range (E-E_<em>\le-\gamma^2/4) uniformly for centers in the neighborhood. For (0&lt;\alpha\le1), each normalized modulus there is at most (\sup|B_q|^2 e^{-\gamma^2/8}). The logarithmic layer count makes this summable including multiplicities. Dominated convergence sends the entire relative remainder to zero. The normalized limit is (-m_</em>|B_q(z_*)|^2&lt;0), contradicting positivity. This uses the actual full zero multiset and gives no numerical choice of a detecting center in advance.</p>
+<h2 id="the-inequality-on-the-other-side" data-line="76">The inequality on the other side</h2>
+<p data-line="78">For the <a href="https://mathworld.wolfram.com/WeilsExplicitFormula.html">even Guinand–Weil normalization</a>, average the two centers (\tau,-\tau). Symmetry of the zero multiset leaves the same real sum. Write
+(a(t)=\Re\psi(1/4+it/2)-\log\pi),
+(c_0=(q^2+1)^2+2q^2,\ c_{\pm1}=-2q(q^2+1),\ c_{\pm2}=q^2).
+These five coefficients are the exact square of the centered Laurent polynomial. Fourier inversion of each Gaussian term yields</p>
+<p data-line="83">[
+\begin{aligned}
+\mathcal W_q(\alpha,\tau)
+&amp;=\frac{1}{2\alpha}\int_{\mathbb R}
+e^{-(t-\tau)^2/(2\alpha)}B_q(it)^2a(t),dt\
+&amp;\quad -2\sqrt{\frac{\pi}{2\alpha}}
+\sum_{n\ge2}\frac{\Lambda(n)}{\sqrt n}
+\sum_{j=-2}^2 c_j e^{-\alpha(\log n-jh)^2/2}
+\cos!\big(\tau(\log n-jh)\big).
+\end{aligned}
+]</p>
+<p data-line="95">The pole term vanishes algebraically. Every prime power in the explicit formula stays in the sum, including powers from other primes. The three source addresses only specify the test. A future Lean transfer must match the signed kernel and the analytic enumeration, with multiplicities and convergence, to this particular explicit formula.</p>
+<table data-line="97">
+<thead>
+<tr>
+<th style="text-align:right">(q=2,\ \alpha=8)</th>
+<th style="text-align:right">Archimedean term</th>
+<th style="text-align:right">Prime term</th>
+<th style="text-align:right">Arch minus prime</th>
+</tr>
+</thead>
+<tbody data-line="99">
+<tr>
+<td style="text-align:right">(\tau=0)</td>
+<td style="text-align:right">−16.026281108</td>
+<td style="text-align:right">−16.026293699</td>
+<td style="text-align:right">0.00001259117</td>
+</tr>
+<tr data-line="100">
+<td style="text-align:right">(\tau=14)</td>
+<td style="text-align:right">11.387601881</td>
+<td style="text-align:right">8.669704204</td>
+<td style="text-align:right">2.717897678</td>
+</tr>
+<tr data-line="101">
+<td style="text-align:right">(\tau=21)</td>
+<td style="text-align:right">17.510755474</td>
+<td style="text-align:right">−16.789515965</td>
+<td style="text-align:right">34.300271439</td>
+</tr>
+</tbody>
+</table>
+<p data-line="103">The <a href="../notes/PhoenixClouds/lab/receipt.json">interval receipt</a> bounds each of these three values on the archimedean and prime sides. The first row is especially instructive. Both pieces are negative and close together. A scalar estimate that discarded the prime term's sign would fail there.</p>
+<p data-line="105"><strong>Remaining task on this route.</strong> Bound the entire displayed difference from below by zero for all centers on a sequence (\alpha\downarrow0). The prime weights spread over larger log distances as (\alpha) decreases. The cost of their tail cannot stay frozen at the numerical cutoff. The reduction identifies the strength of the required inequality. It does not supply it.</p>
+<nav><a href="../index.html">All reports</a><a href="../notes/PhoenixClouds/THREE_POWERS.md">Markdown</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

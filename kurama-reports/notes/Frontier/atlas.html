@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Frontier Atlas · NewMagik</title>
+<style>
+:root{--ink:#142f38;--sea:#00695e;--rust:#9a431e;--sand:#f7f4ec;--hair:#d4dbd5}
+*{box-sizing:border-box}body{margin:0;background:#e5e9e6;color:var(--ink);font:16px/1.48 'Liberation Sans',sans-serif}a{color:inherit;text-underline-offset:4px}
+header{background:var(--ink);color:white}header>div,nav,main{max-width:1200px;margin:auto}header>div{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 22px}
+header strong{font:24px Georgia,serif}header a{color:#d8eae5;font-size:15px}nav{display:flex;gap:5px;flex-wrap:wrap;padding:12px 0}nav a,button{cursor:pointer;font:600 14px system-ui;border-radius:5px;background:#fff9;border:1px solid #bdc8c4;padding:9px 13px;text-decoration:none;color:inherit}nav a[aria-current],nav a:hover,button:hover{background:var(--sea);color:white}
+section{background:var(--sand);padding:28px 36px 18px;border-top:5px solid var(--sea);margin-bottom:12px;box-shadow:0 2px 6px #112e3820}
+.kicker,.top,.n,h4{font:700 12px/1.4 'Liberation Mono',monospace;letter-spacing:1.2px;text-transform:uppercase}
+.top,footer,.controls{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.top{color:var(--sea)}
+h1{letter-spacing:-1px;font:normal clamp(31px,4vw,47px)/1.15 'Liberation Serif',serif;margin:11px 0 7px}
+.lead{font-size:18px;max-width:900px;min-height:52px;margin:0 0 14px}
+.grid,.heads{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px}
+.heads{margin:17px 0 6px}.heads span{padding-left:1px;color:#49646a;font-weight:600}
+.grid{position:relative;isolation:isolate;--gap:30px}.grid svg{position:absolute;width:var(--gap);height:var(--gap);pointer-events:none;overflow:visible}
+article{position:relative;background:#fffefa;border:1px solid #d8d8cb;border-top:3px solid var(--tone);padding:13px 16px;display:flex;flex-direction:column;outline-offset:3px;cursor:pointer;transition:opacity .14s}
+article:focus-visible,article.active{outline:2px solid var(--tone)}article.dim{opacity:.38} article svg{z-index:2}
+.n{color:var(--tone);font-size:11px;display:flex;justify-content:space-between}h3{font:700 21px/1.14 'Liberation Serif',serif;margin:6px 0}
+article p{margin:0 0 12px;font-size:15px}article small{font:600 12px/1.45 'Liberation Sans',sans-serif;color:var(--tone);margin-top:auto}
+aside{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin:21px 0 13px;border-top:1px solid #9aaea9;padding-top:13px}
+aside div{font-size:15px}h4{margin:0 0 3px;color:var(--sea)}aside div+div h4{color:var(--rust)}
+footer{border-top:1px solid #c9d1cb;padding-top:12px;font-size:14px;color:#425962}footer a{margin-left:14px}
+.controls{padding:0 0 24px;font-size:14px}.controls span{flex:1;text-align:center}
+@media screen and (max-width:900px){nav,.controls{padding:10px}section{padding:17px}article{padding:11px}.grid,.heads{gap:20px;--gap:20px}}
+@media screen and (max-width:735px){.grid,aside{grid-template-columns:1fr;gap:10px}.heads,svg{display:none}.lead{font-size:16px}.controls span{font-size:12px}nav a{padding:7px 8px;font-size:13px}header>div{flex-wrap:wrap}footer a{margin:0 12px 0 0}}
+@page{size:12in 8.5in;margin:0}
+@media print{html,body{background:white;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+header,nav,.controls,footer div{display:none}section,section[hidden]{display:block;break-after:page;height:8.48in;box-shadow:none;margin:0;padding:33px 40px 22px}section:last-child{break-after:auto}article.dim{opacity:1}article{transition:none}article.active{outline:none}article{min-height:164px}h1{font-size:43px}aside{margin-top:24px}.grid{gap:30px}footer{margin-top:20px}}
+</style>
+<header><div><strong>The Frontier Atlas</strong><div><a href="../../../kurama-reports.html">← lemniscate.shaffer.one</a> &nbsp; · &nbsp; <a href="../../index.html">Full search shelf</a> &nbsp; · &nbsp; <a href="../../../phoenix.html">Flight of the Phoenix</a> &nbsp; · &nbsp; <a href="Frontier_Atlas.pdf">Print edition</a></div></div></header>
+<nav aria-label="Choose a map"></nav><main></main>
+<div class="controls" style="max-width:1200px;margin:auto"><button id="prev">← Back</button><span id="info" aria-live="polite">Select a card to follow its connections. Use ← and → to move between maps.</span><button id="next">Next →</button></div>
+<script type="application/json" id="routes">[
+  {
+    "key": "overview",
+    "short": "Expedition",
+    "title": "One library, two expeditions",
+    "lead": "Start with the same integer address. Phoenix asks where a complex sum can vanish. Kurama asks what survives between two squares.",
+    "cols": [
+      "Starting record",
+      "New work",
+      "Evidence to bring back"
+    ],
+    "lanes": [
+      "Phoenix",
+      "Kurama"
+    ],
+    "refs": [
+      "README.md",
+      "RESEARCH.md"
+    ],
+    "edges": [
+      "01",
+      "12",
+      "34",
+      "45",
+      "14"
+    ],
+    "cards": [
+      [
+        "Saito’s question",
+        "Choose a direction from the incoming arithmetic before inspecting the analytic answer.",
+        "9B.22  /  last local experiment"
+      ],
+      [
+        "Flight of the Phoenix",
+        "Track the child whose exponent just changed. Keep the full complex phase and price the omitted signal.",
+        "P0–P2  /  first priority"
+      ],
+      [
+        "A prediction that can fail",
+        "Freeze the sign and test an unused box. Save the weakest leaf and its cost, even if it misses.",
+        "One box  ≠  every height"
+      ],
+      [
+        "NewtonSteps v451",
+        "Preserve the direct target for N ≥ 1395. Keep the extra four-rail cost in its own calculation.",
+        "Kurama  /  paused"
+      ],
+      [
+        "Shared wheel arithmetic",
+        "Send back an exact clipped identity. Keep first owner, exponent, physical address and endpoint signs.",
+        "K0  /  exchange point"
+      ],
+      [
+        "The Ninth Tail",
+        "Prove a bound for the signed count on the actual window. Test its implication for paid105 in Lean.",
+        "K1–K2  /  separate obligation"
+      ]
+    ],
+    "go": "Build a read-only restart for both paths. Begin the clipped identity on paper.",
+    "stop": "If a proposed transfer only controls a smooth average, keep it on the Phoenix side.",
+    "pages": {
+      "README.md": "../../reader/0fea8e7a3537.html",
+      "RESEARCH.md": "../../reader/f07e4e08f1a2.html"
+    }
+  },
+  {
+    "key": "system",
+    "short": "Server",
+    "title": "A local desk beside the Librarian",
+    "lead": "The host can talk to both MCP servers. Each owns its own records. Disconnecting one must leave the local notebook usable.",
+    "cols": [
+      "Client request",
+      "Responsibility",
+      "Source of truth"
+    ],
+    "lanes": [
+      "Local",
+      "Shared"
+    ],
+    "refs": [
+      "BUILD.md",
+      "CHECKS.md"
+    ],
+    "edges": [
+      "01",
+      "12",
+      "34",
+      "45"
+    ],
+    "cards": [
+      [
+        "Select one track",
+        "Every request names Phoenix or Kurama. A project ID travels with each piece of evidence.",
+        "Host  →  local stdio"
+      ],
+      [
+        "Frontier MCP",
+        "Return a small context, append drafts and compare revisions. Keep analytic and discrete imports separate.",
+        "Proposed  /  local process"
+      ],
+      [
+        "Local notebook",
+        "Store events, immutable artifacts, source pins and dated snapshots. Restore from an independent backup.",
+        "Writable  /  Frontier only"
+      ],
+      [
+        "Request a live check",
+        "The host fetches a live record or passes a pinned excerpt. Show whether it came from cache or live readback.",
+        "Explicit handoff"
+      ],
+      [
+        "Tanuki Librarian",
+        "Reuse the 17 existing tools, including premise packs, the Hall Monitor and mission readback.",
+        "Existing  /  MCP v2.8"
+      ],
+      [
+        "Crystal Caverns",
+        "Read pinned masters plus staged mission records. A release needs a real linked mission and an acknowledgement.",
+        "v442  /  10 of 10 matched"
+      ]
+    ],
+    "go": "Test the same restart with and without the Librarian. Compare source hashes.",
+    "stop": "If pins drift, keep drafting locally. Never publish automatically on reconnect.",
+    "pages": {
+      "BUILD.md": "../../reader/4dbb7d7bb2df.html",
+      "CHECKS.md": "../../reader/1010ba61b2af.html"
+    }
+  },
+  {
+    "key": "build",
+    "short": "Build order",
+    "title": "From first read to safe release",
+    "lead": "Each stage ends with a demonstration. Start with a useful reader before adding a writer, a release adapter or a worker.",
+    "cols": [
+      "First",
+      "Then",
+      "Ready when"
+    ],
+    "lanes": [
+      "Local tools",
+      "Team handoff"
+    ],
+    "refs": [
+      "BUILD.md",
+      "CHECKS.md"
+    ],
+    "edges": [
+      "01",
+      "12",
+      "34",
+      "45"
+    ],
+    "cards": [
+      [
+        "M0 · Fixtures",
+        "Capture the v451 restart, a Phoenix draft, the excluded 28 witness and an unavailable-provider case.",
+        "Dated records  /  no writes"
+      ],
+      [
+        "M1 · Read",
+        "Ship health, resume and trace. Request one goal with essential hypotheses intact under a byte budget.",
+        "First usable release"
+      ],
+      [
+        "M2 · Restart",
+        "Append once, interrupt a write, retry it, then restore both tracks into an empty directory.",
+        "Pass  /  no lost or duplicate event"
+      ],
+      [
+        "M3 · Freeze",
+        "Record the statement, witness, method and controls before opening the held-out data. Amend by revision.",
+        "Independent review visible"
+      ],
+      [
+        "M4 · Export",
+        "Prepare a package, verify its link and read back its acknowledgement. Simulate a timeout after acceptance.",
+        "Release remains explicit"
+      ],
+      [
+        "M5 · Optional runner",
+        "Only approved jobs with isolated output, resource limits and cancellation. A session supplies the reasoning.",
+        "No general shell tool"
+      ]
+    ],
+    "go": "Launch the two MCP registrations independently. Keep the original registration unchanged.",
+    "stop": "Without process isolation, postpone M5. All other stages remain useful.",
+    "pages": {
+      "BUILD.md": "../../reader/4dbb7d7bb2df.html",
+      "CHECKS.md": "../../reader/1010ba61b2af.html"
+    }
+  },
+  {
+    "key": "arithmetic",
+    "short": "Arithmetic",
+    "title": "Follow the exponent across the wheel",
+    "lead": "The unit population changes when the next prime q joins W. The third branch records a power that first appears on the removal step.",
+    "cols": [
+      "Membership",
+      "Exact split",
+      "Witness and check"
+    ],
+    "lanes": [
+      "One preserved",
+      "Two removed"
+    ],
+    "refs": [
+      "RESEARCH.md",
+      "phoenix-draft.json"
+    ],
+    "edges": [
+      "01",
+      "12",
+      "03",
+      "04",
+      "45"
+    ],
+    "cards": [
+      [
+        "Eligible addresses",
+        "Dₖ collects W-units in (L,H] carrying a prime kth power. Count each physical address once.",
+        "k ≥ 2    ·    q prime outside W"
+      ],
+      [
+        "01 · Survives",
+        "If q does not divide x, the same address keeps its kth power on qW. Its geometric position stays fixed.",
+        "Dₖ(qW,I)"
+      ],
+      [
+        "Reassemble the set",
+        "Prove both inclusions and pairwise disjointness. Evaluate the child weight before collapsing counts.",
+        "Three branches  /  one address"
+      ],
+      [
+        "02 · Parent already deep",
+        "If x = qv and the parent already carries a kth power, pull the clip back by one factor of q.",
+        "q Dₖ(W,I/q)"
+      ],
+      [
+        "03 · Threshold crossed",
+        "If v was k-free, x acquired its kth copy of q. Strip exactly k copies. The residue must be a qW-unit.",
+        "qᵏ Fₖ(qW,I/qᵏ)"
+      ],
+      [
+        "The 169 test",
+        "At 2310 → 30030, 13² was already in the old interval. It is one of 35 new threshold events.",
+        "Old address  /  new exponent"
+      ]
+    ],
+    "go": "Carry the proof from set equality to arbitrary child weights, then to complex phase.",
+    "stop": "An entering-interval shortcut misses 169. A parent-only shortcut loses the third branch.",
+    "pages": {
+      "RESEARCH.md": "../../reader/f07e4e08f1a2.html",
+      "phoenix-draft.json": "phoenix-draft.json"
+    }
+  },
+  {
+    "key": "phoenix",
+    "short": "Phoenix",
+    "title": "Predict before seeing the answer",
+    "lead": "The folded Crescent locates the seam. The experiment asks whether one arithmetic projection can stay positive through an unseen box.",
+    "cols": [
+      "Freeze",
+      "Compare",
+      "Decide"
+    ],
+    "lanes": [
+      "Prediction",
+      "Error price"
+    ],
+    "refs": [
+      "RESEARCH.md",
+      "CHECKS.md"
+    ],
+    "edges": [
+      "01",
+      "12",
+      "34",
+      "45",
+      "52"
+    ],
+    "cards": [
+      [
+        "Choose the inputs",
+        "Lock the incoming primorial, height schedule, subdivision limit and selection rule. Reserve a new box.",
+        "7005 rectangle  /  training only"
+      ],
+      [
+        "Read both wings",
+        "Take the complex half-sum and half-difference. Choose the strongest certified real coordinate at the midpoint.",
+        "Four real components"
+      ],
+      [
+        "Positive throughout?",
+        "Every leaf needs a lower projection larger than its error. Keep the direction fixed across subdivisions.",
+        "Local result only"
+      ],
+      [
+        "Screen the function",
+        "Multiply ζ by the finite Euler factors of W. They preserve the zeros in the strip. Include the density correction.",
+        "F_W  /  exact target"
+      ],
+      [
+        "Extract the signed mean",
+        "Integrate the discrepancy B to K. Subtract the mean of K before the next integration to J.",
+        "Keep  s μ_W X^(−s−1)"
+      ],
+      [
+        "Price independently",
+        "Compare three residual bounds at identical endpoints. Compare with the ungrouped prefix at the same cost.",
+        "No ζ lookup inside prediction"
+      ]
+    ],
+    "go": "If this helps, seek a propagation inequality for each new strip. Keep χ and channel labels.",
+    "stop": "A missed leaf means no clearance. A zero-free box cannot certify every height.",
+    "pages": {
+      "RESEARCH.md": "../../reader/f07e4e08f1a2.html",
+      "CHECKS.md": "../../reader/1010ba61b2af.html"
+    }
+  },
+  {
+    "key": "kurama",
+    "short": "Ninth Tail",
+    "title": "Four endpoints and the missing squares",
+    "lead": "The same wheel has a discrete readout. Keep its jumps, interior square exclusions and the multiplied center before taking any magnitude.",
+    "cols": [
+      "Window",
+      "Signed comparison",
+      "Destination"
+    ],
+    "lanes": [
+      "Proof",
+      "Regression"
+    ],
+    "refs": [
+      "RESEARCH.md",
+      "CHECKS.md"
+    ],
+    "edges": [
+      "01",
+      "12",
+      "34",
+      "45",
+      "41"
+    ],
+    "cards": [
+      [
+        "Fix the cut",
+        "For T = N − r and R = N + r, freeze c over all m shells. Take the outer endpoints T² and R² + 2R.",
+        "r = floor((5N − 12)/29)"
+      ],
+      [
+        "Subtract the center",
+        "Keep the difference at N² and N² + 2N multiplied by m. Restore (m−1)ρ and subtract the eligible square count S.",
+        "B span − m B center + correction"
+      ],
+      [
+        "Send to second_iff",
+        "Price later marks, reserve and column credit on the same carrier. Seek positive paid105 for every N ≥ 1395.",
+        "Direct gate105 only"
+      ],
+      [
+        "1395 · first center",
+        "The four-endpoint calculation gives −726. The window contains 67 eligible interior squares.",
+        "Drop the debit  →  −659"
+      ],
+      [
+        "1396 · next center",
+        "The calculation gives +1806. Skipping the same 67 still gives the correct adjacent change of +2532.",
+        "Drop the debit  →  +1873"
+      ],
+      [
+        "2310 · third center",
+        "The calculation gives +10189 with 101 square exclusions. Check levels as well as changes.",
+        "3 of 3 matched  /  finite"
+      ]
+    ],
+    "go": "Transfer a signed inequality on these addresses. Keep the cube and outer cuts distinct.",
+    "stop": "The weighted route assumes L ≥ 2³⁴ with L = floor(log₂ T). These tests do not reach it.",
+    "pages": {
+      "RESEARCH.md": "../../reader/f07e4e08f1a2.html",
+      "CHECKS.md": "../../reader/1010ba61b2af.html"
+    }
+  },
+  {
+    "key": "proof",
+    "short": "Evidence",
+    "title": "What earns a place in the library?",
+    "lead": "A correct experiment, a checked implication and a full theorem answer different questions. Save each one with its exact scope.",
+    "cols": [
+      "Admissibility",
+      "Evidence",
+      "Handoff"
+    ],
+    "lanes": [
+      "Success",
+      "Correction"
+    ],
+    "refs": [
+      "CHECKS.md",
+      "BUILD.md"
+    ],
+    "edges": [
+      "01",
+      "12",
+      "34",
+      "45",
+      "03",
+      "14",
+      "25"
+    ],
+    "cards": [
+      [
+        "Lock the object",
+        "Name the set, coordinates, quantifiers and exclusions. Check a first witness against the proposed statement.",
+        "Record the original claim"
+      ],
+      [
+        "Verify the implication",
+        "Run the finite controls or the exact Lean checks. Preserve every missing premise and the proof direction.",
+        "Independent review recorded"
+      ],
+      [
+        "Prepare a release",
+        "Attach evidence digests, revision, live anchors and the next inequality. Read back any approved publication.",
+        "Receipt before acknowledgement"
+      ],
+      [
+        "Witness outside the set",
+        "Treat it as an excluded control. A genuine counterexample requires admissibility against the exact contract.",
+        "The v425 witness 28"
+      ],
+      [
+        "Estimate fails",
+        "Save the first failed inequality and all costs. Distinguish a false sign, insufficient precision and lost coverage.",
+        "No editing the frozen trial"
+      ],
+      [
+        "Correct and resume",
+        "Link the erratum to the prior evidence. Carry forward surviving claims and specify what changed.",
+        "Next session starts by hash"
+      ]
+    ],
+    "go": "Promote only the verified scope through the existing team process. Keep local research moving.",
+    "stop": "An inaccessible tool, a stale snapshot or an unverified input cannot count as a pass.",
+    "pages": {
+      "CHECKS.md": "../../reader/1010ba61b2af.html",
+      "BUILD.md": "../../reader/4dbb7d7bb2df.html"
+    }
+  }
+]</script>
+<script>
+const routes=JSON.parse(document.querySelector('#routes').textContent),main=document.querySelector('main'),nav=document.querySelector('nav'),info=document.querySelector('#info'),hint=info.textContent;
+const pad=n=>String(n+1).padStart(2,'0'),esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;');
+let cur=0;
+routes.forEach((r,i)=>{
+ const a=document.createElement('a');a.href='#'+r.key;a.textContent=pad(i)+' '+r.short;nav.append(a);
+ const s=document.createElement('section');s.id='plate-'+i;main.append(s);
+ const cards=r.cards.map(([title,body,memo],j)=>'<article role="button" aria-pressed="false" tabindex="0" style="--tone:var(--'+(j<3?'sea':'rust')+')"><div class="n"><span>'+pad(j)+'</span>'+esc(r.lanes[+(j>2)])+'</div><h3>'+esc(title)+'</h3><p>'+esc(body)+'</p><small>'+esc(memo)+'</small></article>').join('');
+ const links=r.refs.map(t=>'<a href="'+r.pages[t]+'">'+({'BUILD.md':'Server plan','RESEARCH.md':'Math notes','CHECKS.md':'Tests','README.md':'Route guide','phoenix-draft.json':'P0 contract'})[t]+' ↗</a>').join('');
+ s.innerHTML='<div class="top"><span>NewMagik &nbsp; / &nbsp; The Frontier Atlas</span><span>Map '+pad(i)+' of 07 &nbsp; · &nbsp; '+r.short+'</span></div><h1>'+esc(r.title)+'</h1><p class="lead">'+esc(r.lead)+'</p><div class="heads kicker">'+r.cols.map(c=>'<span>'+esc(c)+'</span>').join('')+'</div><div class="grid">'+cards+'</div><aside><div><h4>Go forward</h4>'+esc(r.go)+'</div><div><h4>Watch for</h4>'+esc(r.stop)+'</div></aside><footer><span>Kurama &nbsp; / &nbsp; 24 Dec 2026 &nbsp; · &nbsp; Research plan &nbsp; / &nbsp; '+pad(i)+'</span><div>'+links+'</div></footer>';
+ const nodes=[...s.querySelectorAll('article')];nodes.forEach((card,j)=>{
+ card.onclick=()=>{const off=card.classList.contains('active');const peers=r.edges.filter(e=>e.includes(String(j))).map(e=>Number(e.replace(String(j),'')));
+ nodes.forEach((q,k)=>{const on=!off&&j===k;q.classList.toggle('active',on);q.classList.toggle('dim',!off&&!on&&!peers.includes(k));q.setAttribute('aria-pressed',String(on))});
+ info.textContent=off?hint:r.cards[j][0]+' · Connected to '+peers.map(pad).join(', ');draw(i)};
+ card.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();card.click()}};});
+});
+function draw(i){
+ const s=main.children[i],g=s.querySelector('.grid'),nodes=[...s.querySelectorAll('article')];
+ for(const e of g.querySelectorAll('svg'))e.remove();
+ for(const e of routes[i].edges){
+  const j=+e[0],k=+e[1],a=nodes[j],b=nodes[k],dx=k%3-j%3,dy=Math.floor(k/3)-Math.floor(j/3);
+  const pos=v=>v>0?'100%':v<0?'calc(0% - var(--gap))':'calc(50% - var(--gap)/2)';
+  const style='left:'+pos(dx)+';top:'+pos(dy);
+  const ang=Math.atan2(dy,dx)*180/Math.PI,len=dx&&dy?18:13;
+  const color=a.classList.contains('active')||b.classList.contains('active')?'#00695e':'#617e7a';
+  a.insertAdjacentHTML('beforeend','<svg viewBox="0 0 30 30" aria-hidden="true" style="'+style+'"><g transform="translate(15 15) rotate('+ang+')"><path d="M-'+len+' 0H'+(len-4)+'" stroke="'+color+'" stroke-width="1.8"/><path transform="translate('+len+' 0)" d="M0 0L-7 -4V4Z" fill="'+color+'"/></g></svg>');
+ }
+}
+function show(){cur=Math.max(0,routes.findIndex(r=>r.key===location.hash.substring(1)));
+ [...main.children].forEach((s,j)=>{s.hidden=cur!==j;const a=nav.children[j];if(j===cur)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ const active=main.children[cur].querySelector('article.active');if(active)active.click();info.textContent=hint;draw(cur);window.scrollTo(0,0)}
+function step(dir){location.hash=routes[(cur+dir+routes.length)%routes.length].key}
+document.querySelector('#prev').onclick=()=>step(-1);document.querySelector('#next').onclick=()=>step(1);
+addEventListener('hashchange',show);addEventListener('resize',()=>draw(cur));addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+addEventListener('beforeprint',()=>{for(const s of main.children)s.hidden=false;routes.forEach((_,i)=>draw(i))});addEventListener('afterprint',show);show();
+</script></html>

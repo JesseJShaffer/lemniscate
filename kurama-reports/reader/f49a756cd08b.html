@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phoenix 9B.20 | Complex Timing Burau and the four turns · Kurama</title><link rel="stylesheet" href="../reader/style.css">
+</head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <a href="../../kurama-reports.html" style="font-size:13px;opacity:.85">← Portal</a> <a href="../../phoenix.html" style="font-size:13px;opacity:.85">Phoenix</a>
+<a href="../README.md">Shelf notes ↗</a></div></header><main><article><small>archive/EFT_Step9B20_Complex_Burau/README.md</small><nav><a href="../index.html">All reports</a><a href="../archive/EFT_Step9B20_Complex_Burau/README.md">Markdown</a><a href="../../ExactFlickerTheorem/research/EFT_Step9B20_Complex_Burau/README.md">Original in research</a></nav><h1 id="phoenix-9b20--complex-timing-burau-and-the-four-turns" data-line="1">Phoenix 9B.20 | Complex Timing Burau and the four turns</h1>
+<h2 id="result-and-scope" data-line="3">Result and scope</h2>
+<p data-line="5">On 7005 ≤ t ≤ 7005.125, 0 ≤ δ ≤ 0.1, put s± = 1/2 ± δ + it. Write E=(F+ + F−)/2, O=(F+ − F−)/(2δ) using F' at δ=0. The real functional is J(F)=Re((1−2i)(10E+O))/33. This is the two-component test from 9B.18 applied to a different signal.</p>
+<p data-line="7">Let ρ_W=φ(W)/W and C_W(s)=Σ_{1≤n≤W,(n,W)=1} n^(−s) − ρ_W W^(1−s)/(1−s). Put P_q=1−q^(−s). For a new prime q the exact identity is
+C_{qW}=P_q C_W + A_{W,q},
+A_{W,q}=Σ_{W&lt;n≤qW,(n,W)=1} n^(−s) − ρ_W ∫_W^{qW} x^(−s) dx.
+The deleted old units are q times the units through W. A therefore counts the old units before deletion in the new tiles. Equivalently integrate s(s+1)x^(−s−2) against the periodic K_W of 9B.19 over [W,qW], where K_W(x)=Σ_{1≤r≤x,(r,W)=1}(x−r)−ρ_W x²/2. Its value and slope vanish at both endpoints.</p>
+<p data-line="12">Define H=C_30030−P_13 P_11 P_7 P_5 C_6. Then
+H=A_{2310,13}+P_13 A_{210,11}+P_13 P_11 A_{30,7}+P_13 P_11 P_7 A_{6,5}.
+The endpoint calculation in combined.py includes every dilated continuum. It gives J(−iH)&gt;0.896 and J(−H)&gt;0.192 throughout the box, conditional on interval arithmetic. Consequently every nonnegative linear combination of these two projections with coefficients summing to one has margin &gt;0.192. H+ and H− cannot both vanish for δ&gt;0. At δ=0 a double zero is excluded, a simple zero is allowed.</p>
+<p data-line="16">Individual arm lower bounds from turns.csv are 0.511 (−i), 0.411 (−1), 0.070 (−i), 1/151 (+1), in increasing W. At δ=0.1 the unturned first arm changes sign between the two t endpoints. For the final arm |E|&lt;0.752 and |O|&lt;5.574. The directions were chosen after evaluating all four. The gain comes from summing signed coefficients before bounding. The invariant crossing alone leaves the sum unchanged.</p>
+<h2 id="geometry-timing-and-ownership" data-line="18">Geometry, timing and ownership</h2>
+<p data-line="20">For n=dc=Wt+r retain the physical owner d, cofactor c, timing t=floor(n/W) (distinct from analytic height), and sign tags f,g. Extend the timed inversion to v=(fd,gc,t) and V=W² v/||v||². Then ||V||⁴ fg n=W⁴ V₁V₂, and inversion twice recovers v. Rotation of the first two coordinates gives ++ → −+ → −− → +− → ++. The half turn negates both. Timing stays fixed in this extension. Keep the owner label when exchanging axes. The factor swap has diagonal d=c, whereas the planar half turn fixes only the origin. Assign the !0 origin separately. The centered OMC complement E₀−x acts by negation on x−E₀/2. A grid seam identification alone does not imply a quarter rotation.</p>
+<p data-line="22">For complex mirror lanes L,R write the quaternion L+Rj. Left multiplication by i gives (iL,iR), right multiplication gives (iL,−iR). Their squares both negate the signal. Use the left action for a common projection. Right multiplication is a relative-phase diagnostic. The Gaussian crossing B_τ(a,b,c)=(a+b,−τb,τb+c) commutes with a common turn. Use τ=1 for q≡1 and i for q≡3 modulo four. The three Taylor lanes are left mirror, negative continuum, right mirror. This is our application of the kernel crossing. B_τ preserves a+b+c and B_τ⁴ is identity for these choices. Hermitian energy changes in the sampled single crossings. For algebraic Q=Σz², ΔQ at τ=i is 2b(a−b+ic).</p>
+<p data-line="24">Newton dilation n→m²n multiplies the Mellin sum by m^(−2s) for pushed weights, and sends the integrated discrepancy to m²K(x/m²). The arithmetic rotor i^Ω acquires (−1)^Ω(m), while χ₄ survives odd squares and vanishes at even multiples. Keep these three phase rules separate. For a multiplier P the paired transfer is (E,O)→(E_P E+δ² O_P O, O_P E+E_P O). This is why rotated arm minima cannot be added.</p>
+<h2 id="octonion-check" data-line="26">Octonion check</h2>
+<p data-line="28">Use (a,b)(c,d)=(ac−conj(d)b, da+b conj(c)). The associator of 1+ae₁,1+be₂,1+ce₄ is 2abc e₇. For each merged run of positive gaps g, encode every nonadjacent pair j&lt;k by (g_j,1,g_k). Summing those e₇ coefficients recovers precisely the nonadjacent cross terms in (Σg)². This is an encoding of the scalar expansion. It supplies no extra independent lower bound. Nodes include pinned endpoints 0 and 30030. For the direct 6→30030 merge, 100098 + 68000 + 36528 = 204626. Sequential mergers already include these interactions. For signed gaps retain the unsigned ledger separately. See also Adventure Log volume 1, Acts XXII–XXIV.</p>
+<h2 id="reproduction-and-error-budget" data-line="30">Reproduction and error budget</h2>
+<p data-line="32">Python 3 with mpmath 1.3.0, assertions enabled. Run inside this directory.</p>
+<pre data-line="34"><code>python3 spine.py
+for d in 32 48; do
+  for w in 6 30 210 2310; do python3 phase.py $d $w; done
+  python3 combined.py $d 2310
+done
+python3 audit.py
+python3 joint_check.py
+</code></pre>
+<p data-line="42">The argument 2310 names the last incoming wheel. The joint output covers the whole chain. make_combined.py regenerates combined.py from phase.py. The audit scripts also work directly on the stored CSV enclosures. Printed decimal diagnostics are secondary to rational comparisons.</p>
+<p data-line="44">Expand to degree 20 around c=1/2+7005.0625i. The primitive x^(1−s)/(1−s) uses series division. In H the continuum density below 6 cancels since Σ_{d|5005} μ(d)/(3d)=ρ_30030. The remaining signed measure is supported on [1,U], U=30030, with variation ≤2U by counting the atoms and the masses of the primitives. For single arms take U=qW. With R=1/8 ≥ |s±−c| and log U&lt;11, the omitted E tail is at most
+2U (11R)^21 / 21! / (1−11R/22) &lt; 2e−12.
+Integrating the derivative along the horizontal segment bounds the O tail by
+2U·11 (11R)^20 / 20! / (1−11R/21) &lt; 2e−10.</p>
+<p data-line="49">Set x=8(t−7005), y=100δ². Expand (i(2x−1)/16 ± δ)^k and separate even and divided odd parts. In degree 20 the Bernstein control of ((2x−1)/16)^h at i is the coefficient of z^h in (1+z)^i(1−z)^(20−i) divided by 16^h binom(20,h). For y^l use binom(j,l)/binom(10,l). Convexity gives bounds over the entire rectangle from 231 controls per signal. Both precisions use the same backend. Rational audits check exported endpoints and margins, not the transcendental library itself. BurauTurns.lean is an uncompiled algebra draft. No kernel edits.</p>
+<h2 id="open-obligation" data-line="51">Open obligation</h2>
+<p data-line="53">For zeta one still needs to control the transported seed and the analytic remainder in the same frame. For example, write P=ΠP_q, T=ζ−C_30030. The center check (python3 diagnostic.py, numerical only) gives J(−iζ) ≈ −0.028553. Thus the positive −i direction for H appears to reverse for ζ. The useful direction to test on the full box is J(i(P C_6+T)) &gt; J(−iH), using paired controls at the same coordinates. A coarse sufficient lower bound on the left is 1.241, from joint_turns.csv. Prefer subtracting matched controls first, since the actual margin may be small. Extending a strictly positive paired test to all required heights and offsets would also need a coverage argument. The finite H calculation alone gives neither statement. Character twists and number fields require separate estimates.</p>
+<h2 id="source-references-for-v4094" data-line="55">Source references for v4.09.4</h2>
+<ul data-line="57">
+<li><a href="https://drive.google.com/file/d/1m8ILp_vzu9_DaSOk2n7G-xjaWUAg7dYC/view?usp=drivesdk">SignedFTDMGaussBurauBridge.lean</a></li>
+<li><a href="https://drive.google.com/file/d/1M5m5jRe2cLQ62EoHlNJsDoXIWrBYrktp/view?usp=drivesdk">BurauGapRepresentation.lean</a></li>
+<li><a href="https://drive.google.com/file/d/1nVwmDlKrNIwV9g-jTDEgcXkw4XaqPBPT/view?usp=drivesdk">NativeOmegaV4_QuarterTurnRotor.lean</a></li>
+<li><a href="https://drive.google.com/file/d/1TObQZxeUKR78P4zKjpd5UHsOlRaR9Fv_/view?usp=drivesdk">CoupledFTDMFPSKQAMClockAndOctonionBurauCore.lean</a></li>
+<li><a href="https://drive.google.com/file/d/14s23CtWgNGVeWcie_DsOBPV94Mw8UEk0/view?usp=drivesdk">SignedOMC5iBER_Arithmetic.lean</a></li>
+<li><a href="https://drive.google.com/file/d/1MhD1tfYl6wkJdWVHKJlsoH4P3GK002Nr/view?usp=drivesdk">Lemniscate timing source</a></li>
+<li><a href="https://docs.google.com/document/d/1nczbD8JgCaddmWA_W1WCFS9kVsbAMDkJ/edit?usp=drivesdk&amp;ouid=117156588016014647230&amp;rtpof=true&amp;sd=true">Saito v34 report</a></li>
+</ul>
+<nav><a href="../index.html">All reports</a><a href="../archive/EFT_Step9B20_Complex_Burau/README.md">Markdown</a><a href="../../ExactFlickerTheorem/research/EFT_Step9B20_Complex_Burau/README.md">Original in research</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

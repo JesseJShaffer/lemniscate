@@ -1,0 +1,142 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saito v9 · All-depth Geode, signed cofactor transport and the Goldbach density frontier · Kurama</title><link rel="stylesheet" href="../reader/style.css">
+</head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <a href="../../kurama-reports.html" style="font-size:13px;opacity:.85">← Portal</a> <a href="../../phoenix.html" style="font-size:13px;opacity:.85">Phoenix</a>
+<a href="../README.md">Shelf notes ↗</a></div></header><main><article><small>archive/Saito_v9_Hardened_Kurama_Geode_Research/SAITO_V9_REPORT.md</small><nav><a href="../index.html">All reports</a><a href="../archive/Saito_v9_Hardened_Kurama_Geode_Research/SAITO_V9_REPORT.md">Markdown</a><a href="../../ExactFlickerTheorem/research/Saito_v9_Hardened_Kurama_Geode_Research/SAITO_V9_REPORT.md">Original in research</a></nav><h1 id="saito-v9--all-depth-geode-signed-cofactor-transport-and-the-goldbach-density-frontier" data-line="1">Saito v9 · All-depth Geode, signed cofactor transport and the Goldbach density frontier</h1>
+<p data-line="3">The all-depth Geode formula holds for the project's proper-source rank. It admits a stronger version which can remove several high intersection moments simultaneously. On the signed GAP-L1 tail, phase-resolved cofactor counts are the first tested input that certifies positive movement on all three million-scale comparisons at cutoff 307. On Goldbach, the single-target represented lower bound reaches 8.3123% on the wide blocks, and the six-consecutive-midpoint guarantee reaches 11.5929%. These results have different quantifiers and proof status.</p>
+<h2 id="the-all-depth-geode" data-line="5">The all-depth Geode</h2>
+<p data-line="7">On a finite head-clear window let r(x) count distinct primes p at the exact address x with p dividing x and p²≤x. Let Qᵣ count rank-r addresses, Mₖ be the sum of C(r(x),k) over the window, and K=Q₀. On integers at least two, K is the prime count. For a roughness floor u the upper bound B&lt;u^(d+1) gives rank at most d. On any smaller physical support one may use a sharper rank bound.</p>
+<p data-line="9">For 1≤m&lt;d, choose m marked sources first in the binomial expansion at each rank. This gives
+[
+\sum_k(-1)^k \binom rk\binom km=(-1)^m{\bf1}_{r=m}.
+]
+Subtracting this transform from the standard rank-zero identity multiplied by C(d,m) proves the proposed Geode exactly. The coefficient at M_d vanishes. An even residual face has coefficient +1, including when that face is empty. At the cubic horizon a sorted rough semiprime has exactly one proper source, so the physical d=2 identity is K=M₀−M₁.</p>
+<p data-line="15">There is a useful extension when moments are expensive and several low-rank faces can be priced together. For 1≤h&lt;d,
+[
+\binom d{h+1}K=
+\sum_{k=0}^{d-h}(-1)^k\left[\binom{d-k}{h+1}+k\binom{d-k}h\right] M_k+
+\sum_{r=2}^{h+1}(r-1)\binom{d-r}{h+1-r}Q_r.
+]
+The last h moments disappear. Every displayed residual rank has a strictly positive coefficient. The proof evaluates the binomial transform of the bracket at a single rank r; it equals (1−r)C(d−r,h+1−r). It then sums over physical addresses. The same proof works for any weights placed on those addresses, although an unsigned face lower bound on a negative-signed address contributes in the opposite direction.</p>
+<p data-line="23">At d=4, two faces give <strong>2K=2M₀−2M₁+M₂+Q₂+Q₃</strong>. At d=9, three faces remove M₇,M₈,M₉, leaving 21Q₂+12Q₃+3Q₄. The last term still refers to an exact-rank set. At these deeper heads it cannot simply be given the repeated-triprime classifier of the fourth-root theorem.</p>
+<p data-line="25">At N=1,000,000, both claims about the wheel can be made precise. The depth-nine head indeed fits in 13#=30,030. A width of 2,000,000 holds 66 periods when their origin is free, and 65 whole tiles aligned to the FTDM origin, plus 21,019 and 27,031 end positions. Primorial onset also improves the <strong>rank</strong> here: the product of the nine smallest eligible distinct primes, 17 through 47, is 20,475,850,236,047, larger than the top of the shell. Thus the same head supports d=8 as a rank cap. With h=3 this gives
+[
+70K=70M_0-70M_1+55M_2-35M_3+17M_4-5M_5+15Q_2+10Q_3+3Q_4.
+]
+An even cheaper unsigned check comes from h=d−2 for d≥3:
+[
+dK=d(M_0-M_1)+2M_2+\sum_{r=2}^{d-1}(r-1)(d-r)Q_r .
+]
+This prices the cost of stopping at the pairwise moment exactly. Dropping the nonnegative sum gives a lower bound using three moments. The feasibility of pricing the retained signed terms on unseen shells is the central question. The two consecutive million-scale shells show exactly where the required information first appears. Both have 383,617 head-clear slots. The physical prime counts are 72,413 and 72,116. For both shells there is also an explicit nonnegative integer population with <strong>zero</strong> primes and exactly the same M₀,M₁,M₂ as the physical shell. Thus even perfect singleton and pair totals cannot force one prime on either of these carriers in the abstract rank model. Adding the measured M₃ already gives positive floors of 20,125 and 19,943 by the third-order inclusion–exclusion lower bound. For the first shell the retained five intersection orders and three exact faces can be checked directly: the alternating polynomial through M₅ contributes 3,404,121, and the three residual face terms contribute 1,084,965, 490,310 and 89,514, respectively. Together they give 5,068,910 = 70 × 72,413. There is an exact, stronger cubic test. On integer ranks, (-(r-1)(r-3)(r-4)/12\le{\bf1}_{r=0}). Its expansion gives
+[
+6K\ \ge\ F_N:=6M_0-6M_1+5M_2-3M_3 .
+]
+The rounded prime floors are <strong>56,402</strong> and <strong>56,178</strong>. Explicit integer populations with these same four moments attain those floors. They are therefore the best possible integer guarantees from those moment values alone. In particular these two windows identify the first sufficient order of aggregate information. A concrete route to the requested GAP-L1 inequality is to prove, uniformly on an eligible choice of head, (F_N\ge\eta N/\log N) for a fixed (\eta&gt;0). Every counted prime exceeds (N^2), so this would give (\vartheta(N^2+2N)-\vartheta(N^2)\ge(\eta/3)N). Under the supplied fixed-weight extraction identity, every fixed (0&lt;\delta&lt;\eta/3) would then work eventually. Uniform positivity of this signed combination of actual physical moments is an open supplier. Full proofs, histograms and pronic/chiral splits are in geode/GEODE.md.</p>
+<p data-line="39">To evaluate the proposed supplier on the original Flicker phase, take (L=N^2,\ U=N^2+2N,\ H=\prod_{q&lt;u}q) over primes, with (2\le u\le N). The largest eligible proper source is (N), and each eligible prime (p\le N) satisfies (p^2&lt;x) everywhere on the shell. For any (k) the exact simultaneous-strike count is
+[
+M_k=\sum_{\substack{P\subseteq{p\text{ prime}:u\le p\le N}\ |P|=k}}
+\sum_{e\mid H}\mu(e)
+\left(\left\lfloor\frac{U}{e\prod_{p\in P}p}\right\rfloor-
+\left\lfloor\frac{L}{e\prod_{p\in P}p}\right\rfloor\right).
+]
+Each inner difference counts a physical strike on the open-left window. Inclusion–exclusion by the installed head removes earlier owners. Summing these counts with their signed cubic coefficients preserves the common quotient remainders. At (N=10^6), for example, the measured first three totals allow (M_3&lt;336,027) to certify a prime. The actual value is 223,223. The uniform problem allows the head to grow with (N); the wheel (13#) is the concrete million-scale instance.</p>
+<h2 id="gap-l1--what-made-the-three-tail-ratchets-pass" data-line="48">GAP-L1 · What made the three tail ratchets pass</h2>
+<p data-line="50">For each source and target, recover every physical incidence j a b in the shell with j&gt;2310 and prime owner candidate a&gt;2310, retain the strict reciprocal and square clips, and collect every signed occurrence of the same b before optimizing. At each cutoff the unresolved bank contains the eligible zero-weight positions as well. A cofactor label is shared across all owners and both shells. The two receivers are the native B₆ and the period-six positive-drift family at λ=37/66. Both unit and directed dyadic bit prices were checked.</p>
+<table data-line="52">
+<thead>
+<tr>
+<th style="text-align:right">Target from 1,000,000</th>
+<th style="text-align:right">Free lower</th>
+<th style="text-align:right">Exact band lower</th>
+<th style="text-align:right">Exact mod-12 lower</th>
+<th style="text-align:right">Quotient-phase interval</th>
+<th style="text-align:right">Actual interval</th>
+</tr>
+</thead>
+<tbody data-line="54">
+<tr>
+<td style="text-align:right">1,000,001</td>
+<td style="text-align:right">−30,070</td>
+<td style="text-align:right">11,854</td>
+<td style="text-align:right">11,981</td>
+<td style="text-align:right"><strong>[30,066, 41,199]</strong></td>
+<td style="text-align:right">[35,669, 35,682]</td>
+</tr>
+<tr data-line="55">
+<td style="text-align:right">1,000,455</td>
+<td style="text-align:right">−46,598</td>
+<td style="text-align:right">−5,917</td>
+<td style="text-align:right">−5,609</td>
+<td style="text-align:right"><strong>[13,907, 24,475]</strong></td>
+<td style="text-align:right">[18,837, 18,850]</td>
+</tr>
+<tr data-line="56">
+<td style="text-align:right">1,002,160</td>
+<td style="text-align:right">−54,762</td>
+<td style="text-align:right">−12,220</td>
+<td style="text-align:right">−12,159</td>
+<td style="text-align:right"><strong>[6,967, 18,034]</strong></td>
+<td style="text-align:right">[12,565, 12,577]</td>
+</tr>
+</tbody>
+</table>
+<p data-line="58">These are changes in the priced tail slack at C=307, in bits. Exact band and rail cardinalities suffice for the first comparison. Independent Chebyshev band brackets alone leave all three free lower endpoints unchanged. In the last phase test each cofactor is indexed by its first candidate owner incidence on each shell and the two physical quotient phases. Its price still includes every owner occurrence. Counts per phase cell come from the old sorted product bank at this cutoff. The exact optimization keeps multiple feasible assignments inside these cells. At C=211 only the adjacent native B₆ comparison passes the phase-only test.</p>
+<p data-line="60">The sharp cardinality criterion is simple. For a group of negative, zero and positive prices let N₋ and N₀ count the first two. An exact prime total M leaves the free lower price unchanged precisely for N₋≤M≤N₋+N₀. Either inequality can force a gain. Exact Species multiplicity and Catalan presentations also reconstruct the full target at C=97 via sorted pairs and at C=11 via degree-four ordered products with prime-power corrections. These evaluations consume the physical product placements. A uniform signed gain from a smaller information supply still requires an estimate for the discrepancy on the joint floor-quotient cells. The target is given explicitly in tail/TAIL9.md.</p>
+<p data-line="62">Doubling the next primorial cancels the interior wheel discrepancy on a fully aligned tile. The reciprocal windows must still retain both slivers. At N=1,000,000 and the 210→4,620 handoff, prime incidences in those slivers grow from 445,262 to 701,318 out of 720,256. At N=6,000,000 and 2,310→60,060, they grow from 3,348,977 to all 3,481,516. At that same scale on the physical integer axis only 13,880 fall in the finer slivers. Transporting the coverage claim between these two axes would charge incidences incorrectly.</p>
+<h2 id="gap-g1--density-and-exact-first-owner-frames" data-line="64">GAP-G1 · Density and exact first-owner frames</h2>
+<table data-line="66">
+<thead>
+<tr>
+<th>Event</th>
+<th style="text-align:right">Narrow block (X,1.0005X]</th>
+<th style="text-align:right">Wide block (X,7X/6]</th>
+</tr>
+</thead>
+<tbody data-line="68">
+<tr>
+<td>Single midpoint represented</td>
+<td style="text-align:right">8.0689%</td>
+<td style="text-align:right"><strong>8.3123%</strong></td>
+</tr>
+<tr data-line="69">
+<td>Single midpoint rich</td>
+<td style="text-align:right">3.3263%</td>
+<td style="text-align:right">2.9222%</td>
+</tr>
+<tr data-line="70">
+<td>At least one of five represented</td>
+<td style="text-align:right">10.9131%</td>
+<td style="text-align:right">11.1964%</td>
+</tr>
+<tr data-line="71">
+<td>At least one of five rich</td>
+<td style="text-align:right">5.0232%</td>
+<td style="text-align:right">4.4894%</td>
+</tr>
+<tr data-line="72">
+<td>At least one of six represented</td>
+<td style="text-align:right">11.3014%</td>
+<td style="text-align:right"><strong>11.5929%</strong></td>
+</tr>
+<tr data-line="73">
+<td>At least one of six rich</td>
+<td style="text-align:right">5.2323%</td>
+<td style="text-align:right">4.6852%</td>
+</tr>
+</tbody>
+</table>
+<p data-line="75">Each percentage is a strict asymptotic lower bound under the established project factorial-bank and upper-sieve inputs. Representation requires an actual pinned prime pair with sum 2M. Richness requires J_M² V_M≥0.7M in the notation of density/DENSITY.md. Consecutive percentages count starting midpoints whose tuple contains a successful member. The richer event has a conservative, position-independent cutoff in the model. There is no numerical X₀ in this result.</p>
+<p data-line="77">The first-moment improvement uses the same exact all-prime CRT type factor Z in both the progression supply and the local two-form capacity. Keeping it on both sides gives a one-threshold variational formula. The optimized wide-block model admits a synthetic feasible population at 8.3168%, very near the 8.3123% guarantee. The corresponding rich enclosure is 2.9222%–2.9234%. These upper endpoints delimit deductions from the specified single-pin information. The exact Jordan factors also reduce the certified factorial-bank error from 0.000210354182816 to 0.0002057565675.</p>
+<p data-line="79">On the six actual 19# frames the exact three-way Pven partition is 5,507,069 raw incidences = 4,113,695 earlier-owner + 478,631 true-owner/composite-cofactor + 914,743 true-owner/prime-cofactor incidences. Every middle cofactor factors uniquely in the owner's cubic savings bank. The ordered species counts are 470,336 with three distinct prime factors, 7,572 with the two smallest equal and 723 with the two largest equal. Both cube and four-factor counts vanish by the physical bounds. Across the five E→E+2 joins, 834, 0, 308, 308 and 0 old middle rows belong to the new middle group on the same lower prime. All such continued obstructions have acquired a different owner.</p>
+<h2 id="gap-r2--fixed-support-charts-and-the-cubic-window" data-line="81">GAP-R2 · Fixed-support charts and the cubic window</h2>
+<p data-line="83">All 63 physical QAM forms were regenerated on seven conductors, with total support L=6,9,12 and 15,31,63 shifts. In every one of the 42 neighboring comparisons oversampling increases the bare contraction radius and improves the optimized even endpoint. The conditional real-versus-nonreal dichotomy covers the entire open upper real half in 62 charts. The one coarse exception at D=5923, L=6 has threshold approximately 0.604; the 31- and 63-shift charts recover the band. Finer sampling shortens the support needed by the extreme spline comparison, but the leading real-pair/all-inert coefficient remains tied. To separate it arithmetically requires a signed prime-power estimate on the moving support edge. Each chart's exact hypotheses are in qam/QAM.md.</p>
+<p data-line="85">On the cubic rough window the LPF/GPF product carrier has degree at most two, and every active prime factor is below D⁴. At D=163 a complete census places T/C in [−0.00137774622442,−0.00137774492484]. At each of the remaining six conductors the full oriented ratio is covered by a prefix plus an explicit analytic remainder. All seven satisfy |T/C|≤0.25482174385930 at the inspected conductors. The intervals for the larger conductors contain both signs.</p>
+<p data-line="87">If the <strong>full-carrier orientation T≥−C/2 holds eventually</strong> as D grows, the harmonic mass of split primes in the shorter active bank D²&lt;p≤D⁴ has liminf at least H*, where 0.036671025&lt;H*&lt;0.036671228. The earlier D⁸ inference had the larger numerical threshold 0.07558 on its longer window. The shorter argument removes triple contamination and locates the mass below D⁴. Simultaneous pricing of split factors on the two arms gives the new constant. The explicit scalar equation, its directed enclosure and what is sharp in the relaxed measure problem are in cubic/CUBIC_THRESHOLD.md.</p>
+<h2 id="replay-and-status" data-line="89">Replay and status</h2>
+<p data-line="91">Run <code>python3 -B verify_v9.py</code> from the extracted package, with Python 3, a C++17 compiler and GMP development libraries available. It checks signed prices and physical coordinates, original-phase partitions, three-way ownership, four-layer monotonicity and evidence classifications and independently rebuilds the seven receipts. SHA256SUMS.txt fixes the inputs. The companion log records the clean archive replay.</p>
+<p data-line="93">The new Geode proofs are algebraic. The stated finite shell and frame results are reproducible. The density implications use the inherited asymptotic inputs in SOURCE_AND_CLAIM_LEDGER.md. The gap to an all-index conclusion is the control of the signed physical placements at growing scale. No new Lean build was run for v9.</p>
+<nav><a href="../index.html">All reports</a><a href="../archive/Saito_v9_Hardened_Kurama_Geode_Research/SAITO_V9_REPORT.md">Markdown</a><a href="../../ExactFlickerTheorem/research/Saito_v9_Hardened_Kurama_Geode_Research/SAITO_V9_REPORT.md">Original in research</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

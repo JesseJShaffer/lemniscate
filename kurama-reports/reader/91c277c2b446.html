@@ -1,0 +1,37 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phoenix 9B.5 · Crescent #085 and Kirara’s Origami · Kurama</title><link rel="stylesheet" href="../reader/style.css">
+</head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <a href="../../kurama-reports.html" style="font-size:13px;opacity:.85">← Portal</a> <a href="../../phoenix.html" style="font-size:13px;opacity:.85">Phoenix</a>
+<a href="../README.md">Shelf notes ↗</a></div></header><main><article><small>archive/EFT_Step9B5_Crescent_Origami/README.md</small><nav><a href="../index.html">All reports</a><a href="../archive/EFT_Step9B5_Crescent_Origami/README.md">Markdown</a><a href="../../ExactFlickerTheorem/research/EFT_Step9B5_Crescent_Origami/README.md">Original in research</a></nav><h1 id="phoenix-9b5--crescent-085-and-kiraras-origami" data-line="1">Phoenix 9B.5 · Crescent #085 and Kirara’s Origami</h1>
+<h2 id="source-findings" data-line="3">Source findings</h2>
+<ul data-line="5">
+<li><a href="https://drive.google.com/file/d/1aSWU9u-EhrVYqmQ6eSGR9j7hvHgR78JD/view">ComplexReciprocalRules #085</a> supplies the critical strip circle geometry.</li>
+<li><a href="https://drive.google.com/file/d/1Vx9uqu2Dp3ZmD1Zz3Er0zg4-J-A_Nwyd/view">Crescent085PencilBeltramiHNFAndFLogBooleBridge</a> supplies outer_inner_defect085_and_height_invariant_ratio and circleDefect085_k_dilation_and_two_radius_recovery. The dilation rule changes s as well as the radius. It does not transfer a ζ exclusion from t to kt. The Boole panel lemma requires sixth-derivative data and is not used here.</li>
+<li><a href="https://drive.google.com/file/d/1ozVawZka7iZGjKrdqE3BhX50nK-uKeQ_/view">Kirara #174</a> supplies origamiHField, origamiCrease, lens8_origamiCrease_and_orientedCut_identities and jesse_trapezoid_factor_fold. The latter telescopes square differences. The weighted variance identity is algebraic. Signed weights alone do not guarantee a positive variance.</li>
+<li><a href="https://drive.google.com/file/d/14J9WO1VPbd_0pQKTRx-rWQQXJ64jdQG0/view">Origami convexity</a> supplies origami_schur_determinant_ineq for rational crease sums. It needs an independent identification of the relevant moments before applying it to a complex derivative.</li>
+<li>Adventure Chronicle Volume 02 Acts LXXIV–LXXV describe the height clock and fixed C=4 multi-octave result. The 1/2 bound there concerns a different contraction. This replay does not use it as a bound on ζ.</li>
+</ul>
+<h2 id="new-application" data-line="11">New application</h2>
+<p data-line="13">Use s=1/2+δ+it and u=1−1/s. Set D=1−|u|² and I=|u−1/2|²−1/4. The kernel gives D+2I=1/|s|² and D/(D+2I)=2δ. On the Step 9B.4 collar define x=5D/(D+2I)=10δ in (0,1]. Evaluate by 10δ to avoid cancellation near the cusp. Normalizing does not remove t from the analytic function.</p>
+<p data-line="15">The native H_k(z)=(z^k−z)/2 gives twice the zero-anchored crease 2D_k(0,x)=x^k for k≥2. The numerical implementation uses these monomials directly. The new part is their use in signed Taylor enclosures and a Bernstein basis test. The experiment does not isolate a gain from the coordinate change or the crease identity alone.</p>
+<p data-line="17">Let X+iY=exp(iθ(t)) ζ(s), with θ fixed horizontally. Y(0,t)=0 by the functional equation. On each original height interval test X and Y/δ, the latter continuously extended at zero. For order m=2,3,4 use</p>
+<pre data-line="19"><code>F(x) = c0 + c1 x + Σ_{j=2}^m 2 c_j D_j(0,x).
+</code></pre>
+<p data-line="21">Here c_j for X is X^(j)(0)/(j! 10^j), with horizontal derivatives. For Y/δ it is Y^(j+1)(0)/((j+1)! 10^j). At j=m take the derivative enclosure over the entire collar. This follows by Taylor's theorem for X and by applying Taylor through degree m to Y before dividing the remainder by δ. The last coefficient may vary with the evaluation point. Uniform interval bounds suffice.</p>
+<p data-line="23">Compute b_i=Σ_{j≤i} binom(i,j)c_j/binom(m,j). The polynomial equals Σ b_i binom(m,i) x^i (1−x)^(m−i), a convex combination. If every b_i is strictly positive, or every one strictly negative, zero is excluded. If both individual tests fail, try X+bY/δ with b=±2^k, −4≤k≤4. One common b must work on the whole box. A simultaneous zero forces that combination to vanish. This does not assume the two components are independent.</p>
+<p data-line="25">The inherited analytic majorant and baseline tests are in baseline.md. For j≤5, fold.py encloses the rotated jth derivative divided by j! using binomial coefficients and the degree-32 Cauchy tail divided by j!. Its geometric tail condition is asserted for every evaluation. The comparison uses the original height grid unchanged.</p>
+<h2 id="results-and-limits" data-line="27">Results and limits</h2>
+<p data-line="29">Both precision runs cover 14≤t≤1001 and 7004≤t≤7006 with 0&lt;δ≤0.1. Of 9533 height intervals the original method handled 6695 without a horizontal split. Standalone fold tests handle 7952, missing 224 of the original unsplit successes. Retaining those successes and using the new tests on split intervals gives 8176 unsplit intervals. Of the 1481 newly unsplit intervals, 1347 use degree two, 117 use degree three alone, 16 use degree four and one uses the mixed cubic. For 1357 intervals keep the original subdivision. The resulting leaf count drops from 16511 to 12784. This is a reduction in the stored partition, not a benchmark of running time or an extension in height.</p>
+<p data-line="31">For t in [224163/32,896653/128], the mixed cubic with b=1/16 replaces 11 leaves. The interval test reports an absolute lower margin exceeding 0.00635 for the combined scalar. This is not a lower bound of that size for |ζ|. Test margins in the CSVs are display floats. Labels X, Y and M denote real, divided imaginary and mixed tests. An unresolved fold keeps the baseline proof.</p>
+<h2 id="replay" data-line="33">Replay</h2>
+<p data-line="35">Python 3.12 with python-flint==0.9.0, assertions enabled. The two boxes CSV files are the original Step 9B.4 inputs. Run windows.py at each precision only to regenerate those inputs.</p>
+<pre data-line="37"><code>python fold.py 192
+python fold.py 224
+python audit.py
+</code></pre>
+<p data-line="41">The audit verifies normalized coordinates in exact rationals at three horizontal positions at both endpoints of each height interval, exact adjacency, and equality of accepted partitions and branch choices. Both runs use the same library. PhoenixCrescentFold.lean is an uncompiled draft of the normalization, crease and scalar lemmas. No Lean toolchain was available. The derivative bounds, Bernstein conversion in general degree and the interval results are not formalized in Lean. No kernel edits were made. The missing global obligation is a uniform means of covering the fresh tails of arbitrarily high bands.</p>
+<nav><a href="../index.html">All reports</a><a href="../archive/EFT_Step9B5_Crescent_Origami/README.md">Markdown</a><a href="../../ExactFlickerTheorem/research/EFT_Step9B5_Crescent_Origami/README.md">Original in research</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

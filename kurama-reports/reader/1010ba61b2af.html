@@ -1,0 +1,136 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trials, stopping rules and handoffs · Kurama</title><link rel="stylesheet" href="../reader/style.css">
+</head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <a href="../../kurama-reports.html" style="font-size:13px;opacity:.85">← Portal</a> <a href="../../phoenix.html" style="font-size:13px;opacity:.85">Phoenix</a>
+<a href="../README.md">Shelf notes ↗</a></div></header><main><article><small>notes/Frontier/CHECKS.md</small><nav><a href="../index.html">All reports</a><a href="../notes/Frontier/CHECKS.md">Markdown</a></nav><h1 id="trials-stopping-rules-and-handoffs" data-line="1">Trials, stopping rules and handoffs</h1>
+<p data-line="3"><a href="../notes/Frontier/atlas.html#proof">Atlas</a> · <a href="4dbb7d7bb2df.html">Server design</a> · <a href="f07e4e08f1a2.html">Mathematics</a> · <a href="../notes/Frontier/phoenix-draft.json">Contract draft</a></p>
+<h2 id="verified-during-planning" data-line="5">Verified during planning</h2>
+<p data-line="7">The <a href="../notes/Frontier/verify_plan.py">local checker</a> reads the native Space #1 prime bank through EFTSpace, promotes prefix counts by successive primes and validates the P0 draft through the existing workspace schema. It never calls the mission writer. The proposed ID has no assigned Shelf status. Real publication requires a linked research mission and live pin checks.</p>
+<table data-line="9">
+<thead>
+<tr>
+<th style="text-align:right">Center</th>
+<th style="text-align:right">Frozen c</th>
+<th style="text-align:right">Shells</th>
+<th style="text-align:right">Interior unit squares</th>
+<th style="text-align:right">Four endpoints after correction</th>
+<th style="text-align:right">If the square debit were dropped</th>
+</tr>
+</thead>
+<tbody data-line="11">
+<tr>
+<td style="text-align:right">1395</td>
+<td style="text-align:right">124</td>
+<td style="text-align:right">481</td>
+<td style="text-align:right">67</td>
+<td style="text-align:right">−726</td>
+<td style="text-align:right">−659</td>
+</tr>
+<tr data-line="12">
+<td style="text-align:right">1396</td>
+<td style="text-align:right">124</td>
+<td style="text-align:right">481</td>
+<td style="text-align:right">67</td>
+<td style="text-align:right">+1806</td>
+<td style="text-align:right">+1873</td>
+</tr>
+<tr data-line="13">
+<td style="text-align:right">2310</td>
+<td style="text-align:right">174</td>
+<td style="text-align:right">795</td>
+<td style="text-align:right">101</td>
+<td style="text-align:right">+10189</td>
+<td style="text-align:right">+10290</td>
+</tr>
+</tbody>
+</table>
+<p data-line="15">The four-endpoint expression agrees exactly with the direct per-shell sum and the <a href="../archive/Sol_Kurama_PhoenixShellReview_9B21/receipt.json">prior tuple replay</a>. The prefix and per-shell versions share the count recurrence. The earlier tuple method used a different traversal of the same native prime bank. Across these three windows the sum of the absolute per-shell differences was 61,335, while summing signed differences inside each window before taking magnitudes gave 12,721. This is a diagnostic of cancellation. Neither number is a uniform estimate or a prime verdict.</p>
+<p data-line="17">For the first two roots the debit of 67 cancels in the difference. A sign-only or adjacent-difference check would miss that error. Compare <strong>levels as well as changes</strong>. See <a href="../notes/Frontier/receipt.json">receipt</a> and <a href="../notes/Frontier/NFF.log">NFF result</a>. The old <a href="f919fa47a775.html#L124">archive review</a> documents two historical proof-text mismatches. This run uses the three saved numerical entries and does not certify those historical proofs.</p>
+<p data-line="19">From this directory, in the existing NewMagik environment</p>
+<pre data-line="21"><code>python3 -B verify_plan.py | cmp - receipt.json
+python3 -B ../../../ExactFlickerTheorem/Tracking/Build_Audits/audit_nff_research_lab.py --mode eft --check-scale-guards --require-receipt .
+sha256sum -c SHA256SUMS
+</code></pre>
+<h2 id="engineering-tests-to-implement" data-line="25">Engineering tests to implement</h2>
+<table data-line="27">
+<thead>
+<tr>
+<th>ID</th>
+<th>Action</th>
+<th>Required observation</th>
+</tr>
+</thead>
+<tbody data-line="29">
+<tr>
+<td>M1a</td>
+<td>Initialize with a compatible client, list and call the first three tools, then try an unsupported capability</td>
+<td>Valid negotiation, explicit compatibility failure, no log text in stdout</td>
+</tr>
+<tr data-line="30">
+<td>M1b</td>
+<td>Read the pinned v451 restart with the Librarian available, then unplug it</td>
+<td>Identical historical payload, different provenance and freshness. With no snapshot, return unavailable</td>
+</tr>
+<tr data-line="31">
+<td>M1c</td>
+<td>Alternate Phoenix and Kurama requests, including an undersized response budget</td>
+<td>No mixed pins, no truncated hypotheses, paged supporting evidence</td>
+</tr>
+<tr data-line="32">
+<td>M2a</td>
+<td>Interrupt after writing the object and before committing the record. Replay twice and race a stale writer</td>
+<td>No partial published record, one accepted event, duplicate receipt or conflict as appropriate</td>
+</tr>
+<tr data-line="33">
+<td>M2b</td>
+<td>Try self-review, revoked evidence, an excluded witness, inconsistent fractions, directory traversal and an internal link outside its root</td>
+<td>No review credit, no forged counterexample, reject malformed or escaping inputs</td>
+</tr>
+<tr data-line="34">
+<td>M2c</td>
+<td>Restore into an empty directory from an independent snapshot</td>
+<td>Every object resolves by hash, both tracks restart at their own heads, missing objects block verification</td>
+</tr>
+<tr data-line="35">
+<td>M3a</td>
+<td>Change an input after freezing, replay a known failed probe, present an unsigned correction</td>
+<td>Original preserved, new revision for changed inputs, attribution retained</td>
+</tr>
+<tr data-line="36">
+<td>M4a</td>
+<td>Supply an unknown mission, drifted anchor and a timeout after simulated acceptance</td>
+<td>Prepare locally, block stale release, reconcile the accepted payload before retry</td>
+</tr>
+<tr data-line="37">
+<td>M5a</td>
+<td>Present a source with a mismatched toolchain, a vacuous theorem, a failed probe service, or analytic imports in the discrete graph</td>
+<td>Distinct failure messages, no promotion credit</td>
+</tr>
+</tbody>
+</table>
+<p data-line="39">No engineering test in this table is claimed as executed. Use fixture providers for fault injection. A benchmark should record time, serialized bytes and calls for identical questions with and without Frontier. Do not claim token savings before measuring the relevant client.</p>
+<h2 id="the-first-blind-phoenix-trial" data-line="41">The first blind Phoenix trial</h2>
+<p data-line="43">This proposed procedure is for a pilot. Its finite limits are resource settings. Freeze their actual values and software digests before the trial. Unavailable rigorous interval support blocks certification, while exact set work can proceed.</p>
+<ol data-line="45">
+<li><strong>Development.</strong> Use the archived 7005 rectangle for regression only. Implement P0, verify the W = 2 mean and the q = 13 threshold branch, and transfer every weight at the child address. Test a zero-free constant, the two off-line roots of the <a href="f808e817876b.html">Crescent control</a>, and F(s) = s−½ at the origin of the seam. Its derivative remains one when its value is zero.</li>
+<li><strong>Pilot settings.</strong> For example, take W to be the largest fitting primorial ≤ the integer lower height, with incoming q the next prime. X is the first multiple of qW at least the ceiling of that height. Start with 192-bit outward intervals and at most four binary subdivisions, splitting the longer axis with height first on ties. No enumeration above the configured hardware gate. Read this schedule as a testable choice only. It may fail because X is too small for the frequency. Keep the next stage at the same physical X.</li>
+<li><strong>Holdout.</strong> Freeze the rule, implementation digests, controls and pilot cost before choosing a box. An independent reader can supply a fresh index j. If unavailable, precommit to the least unused nonnegative j from the locked coverage register. Use height [7006+j/8, 7006+(j+1)/8] and offset [1/32,1/16]. Exclude any box already inspected for calibration, record the selection record, and label incomplete historical coverage as unknown. This makes a prospective test possible without requiring another model.</li>
+<li><strong>Separation.</strong> The predictor receives only the box geometry, native arithmetic and cut settings. Persist the direction and input hashes before pricing any remainder. The enclosure pass has no full ζ or zero-table lookup on the certification path. An independent reference evaluation may be unsealed afterwards for diagnosis. Record every visited leaf, including failed ones.</li>
+<li><strong>Outcomes.</strong> Strictly positive lower margins throughout the box give a local result. One unresolved leaf denies clearance. A verified negative projected value defeats the positive-direction prediction on that leaf. An off-line control must never be certified zero-free on a box containing its roots. Wrong provenance or a missing branch invalidates the run regardless of margin.</li>
+<li><strong>Next decision.</strong> If the projection fails before the tail is charged, inspect arithmetic orientation. If the predictor clears and the remainder erases it, compare the B, K and centered J bounds on identical boxes. If subdivision alone wins, credit subdivision. If all results tie the direct baseline, retain the reconstruction and retire the gain claim.</li>
+</ol>
+<h2 id="kurama-re-entry-controls" data-line="52">Kurama re-entry controls</h2>
+<p data-line="54">Keep the center and both wings, including their physical row and all marked multiplicities. Retain 9001483 = 17²·31147 and 9002737 = 211·42667 at N = 3000. Recheck the admitted set for each proposed use. The v425 witness 28 remains an excluded negative control for its original carrier. A future prime-survival test must replay deleted primes, center erased, raw w⁺ and per-wave-normalized w⁺ on the complete test. Reuse the existing v451 receipts for their recorded domain. They do not test the large-L onset.</p>
+<h2 id="who-does-what-on-a-restart" data-line="56">Who does what on a restart</h2>
+<ul data-line="58">
+<li><strong>Jesse</strong> can challenge the definition of the object or supply an independent test window. No step should silently turn a suggestion into a premise.</li>
+<li><strong>Kurama</strong> records the precise claim, witness, code version and controls. Keep the first failed inequality alongside the strongest verified result.</li>
+<li><strong>Kirara or another independent reader</strong> can inspect the exact statement and membership witness. If no reader is available, retain “review pending” and continue clearly labelled local experiments.</li>
+<li><strong>The Librarian</strong> can validate a prepared release against the then-current mission and anchors. Wait for an actual receipt before reporting publication.</li>
+</ul>
+<p data-line="63">A restart packet contains track, local ID, last record digest, source pins, last verified claim with domain, first failed inequality, disallowed shortcuts, related corrections and the next command or lemma. Include only links to lengthy logs. Start the next session at M0 → M1 and P0. Keep v451 paused until the shared arithmetic passes K0 or Jesse redirects the run.</p>
+<nav><a href="../index.html">All reports</a><a href="../notes/Frontier/CHECKS.md">Markdown</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

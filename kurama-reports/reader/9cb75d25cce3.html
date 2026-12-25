@@ -1,0 +1,53 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Address transfer v408.5 declarations · Kurama</title><link rel="stylesheet" href="../reader/style.css">
+</head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <a href="../../kurama-reports.html" style="font-size:13px;opacity:.85">← Portal</a> <a href="../../phoenix.html" style="font-size:13px;opacity:.85">Phoenix</a>
+<a href="../README.md">Shelf notes ↗</a></div></header><main><article><small>archive/Astra_Kurama9thTail_AddressTransfer_v408_5/SIGNATURES.md</small><nav><a href="../index.html">All reports</a><a href="../archive/Astra_Kurama9thTail_AddressTransfer_v408_5/SIGNATURES.md">Markdown</a><a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_AddressTransfer_v408_5/SIGNATURES.md">Original in research</a></nav><h1 id="address-transfer-v4085-declarations" data-line="1">Address transfer v408.5 declarations</h1>
+<p data-line="3">Lean 4.36.0-rc1 signatures in source order within each module.</p>
+<pre><code data-line="5" class="language-lean">Kurama485.addr : ℕ × ℕ → ℕ
+Kurama485.projected : (R : Kurama407.pairRead) → [DecidableRel R] → ℕ → ℕ → ℕ → Finset ℕ
+Kurama485.broad : ℕ → ℕ → ℕ → Finset (ℕ × ℕ)
+Kurama485.singleCover : (R : Kurama407.pairRead) → [DecidableRel R] → ℕ → ℕ → ℕ → Finset ℕ
+@Kurama485.pair_bounds : ∀ {N z b : ℕ} (R : Kurama407.pairRead) [inst : DecidableRel R],
+  5 ≤ z →
+    ∀ {t : ℕ × ℕ}, t ∈ Kurama408.ownerEnvelope R False N z b → 1 &lt; t.1 ∧ t.1 &lt; t.2 ∧ Kurama485.addr t ≤ N * N + 2 * N
+@Kurama485.transfer : ∀ {z b : ℕ} (R : Kurama407.pairRead) [inst : DecidableRel R],
+  b ≤ z →
+    ∀ (N : ℕ),
+      Finset.filter (ExactFlickerTheorem.Research.CubicRSCTrapezoidGrammar.isZRough z) (Kurama485.projected R N z b) =
+        Kurama485.projected R N z z
+@Kurama485.transfer_in_clip : ∀ {z b : ℕ} (R : Kurama407.pairRead) [inst : DecidableRel R],
+  b ≤ z →
+    ∀ (N : ℕ) (clip : ℕ → Prop) [inst_1 : DecidablePred clip],
+      Finset.filter (ExactFlickerTheorem.Research.CubicRSCTrapezoidGrammar.isZRough z)
+          (Finset.filter clip (Kurama485.projected R N z b)) =
+        Finset.filter clip (Kurama485.projected R N z z)
+@Kurama485.terminal_card : ∀ {N z : ℕ} (R : Kurama407.pairRead) [inst : DecidableRel R],
+  5 ≤ z → N * N + 2 * N &lt; (z + 1) ^ 3 → (Kurama485.projected R N z z).card = (Kurama407.refinedTail R N z).card
+@Kurama485.keep_single : ∀ {N z b : ℕ} (R : Kurama407.pairRead) [inst : DecidableRel R],
+  b ≤ z → 5 ≤ z → N * N + 2 * N &lt; (z + 1) ^ 3 → Kurama485.projected R N z z ⊆ Kurama485.singleCover R N z b
+@Kurama485.single_gate : ∀ {N z b : ℕ} (R : Kurama407.pairRead) [inst : DecidableRel R] {G : ℕ → Prop}
+  [inst_1 : DecidablePred G],
+  Kurama407.protects G R →
+    b ≤ z →
+      5 ≤ z →
+        Kurama407.headValid N z →
+          2 * (Kurama485.singleCover R N z b).card &lt; Kurama407.refinedSupply G N z →
+            ExactFlickerTheorem.Research.FirstWave.ShellPrime N
+@Kurama485.single_hit_pair : ∀ {z x : ℕ} {t : ℕ × ℕ},
+  1 &lt; t.1 →
+    t.1 &lt; t.2 →
+      x &lt; (z + 1) ^ 3 →
+        ExactFlickerTheorem.Research.CubicRSCTrapezoidGrammar.isZRough z x →
+          t.1 * t.2 = x → t = (x.minFac, ExactFlickerTheorem.LimitsAndBounds.GPFownershipRules.gpfOf x)
+@Kurama485.single_hit_card : ∀ {N z x : ℕ} {T : Finset (ℕ × ℕ)},
+  (∀ t ∈ T, 1 &lt; t.1 ∧ t.1 &lt; t.2 ∧ t.1 * t.2 ≤ N * N + 2 * N) →
+    N * N + 2 * N &lt; (z + 1) ^ 3 →
+      ExactFlickerTheorem.Research.CubicRSCTrapezoidGrammar.isZRough z x →
+        x ∈ Finset.image (fun t =&gt; t.1 * t.2) T → {t ∈ T | t.1 * t.2 = x}.card = 1
+</code></pre>
+<nav><a href="../index.html">All reports</a><a href="../archive/Astra_Kurama9thTail_AddressTransfer_v408_5/SIGNATURES.md">Markdown</a><a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_AddressTransfer_v408_5/SIGNATURES.md">Original in research</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

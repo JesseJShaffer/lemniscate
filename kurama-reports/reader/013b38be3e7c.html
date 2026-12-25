@@ -1,0 +1,202 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where the monochromatic lens works · Kurama</title><link rel="stylesheet" href="../reader/style.css">
+</head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <a href="../../kurama-reports.html" style="font-size:13px;opacity:.85">← Portal</a> <a href="../../phoenix.html" style="font-size:13px;opacity:.85">Phoenix</a>
+<a href="../README.md">Shelf notes ↗</a></div></header><main><article><small>notes/PhoenixPolarity/README.md</small><nav><a href="../index.html">All reports</a><a href="../notes/PhoenixPolarity/README.md">Markdown</a></nav><h1 id="where-the-monochromatic-lens-works" data-line="1">Where the monochromatic lens works</h1>
+<p data-line="3">24 December 2026 · Jesse’s polarity condition · <a href="../notes/PhoenixPolarity/sign-strips.html">Move the two strips</a> · <a href="9eda838c5ce2.html">The two trapezoids</a> · <a href="../../FlightOfThePhoenix/Polarity/README.md">Lean</a> · <a href="../notes/PhoenixPolarity/lab/polarity.py">Replay</a> · <a href="../notes/PhoenixPolarity/lab/receipt.json">Receipt</a></p>
+<p data-line="5"><strong>The exterior has a known sign.</strong> For the eightfold box spline of width $1/2$ with $q=2$ and center $t\in[9/2,18]$, both physical tails beyond offset 25 add nonnegative mass. The same holds for the twelve-term model. Lean proves this without sample data. It lets a lower-bound calculation use 1,600 offsets per node instead of 8,192 at the same step. Dropping positive mass gives up some margin. A comparison of the margins appears below.</p>
+<p data-line="7"><strong>What remains conditional.</strong> The end-to-end Lean theorem <a href="../../FlightOfThePhoenix/Polarity/Regularity.lean#L88">window_transfer</a> takes a sixth-derivative bound and a list of sample inequalities. Below we give the paper estimates and outward integer replay. Neither input has a complete Lean proof yet.</p>
+<h2 id="1-two-trapezoids-and-the-phase-test" data-line="9">1. Two trapezoids and the phase test</h2>
+<p data-line="11">In axial coordinates write $H_n={(u,v)\in\mathbb Z^2:\max(|u|,|v|,|u-v|)\le n}$. The reflection $J(u,v)=(u-v,-v)$ fixes the row $v=0$. The turn $(u,v)\mapsto(u-v,u)$ has sixth power the identity. Let $U,L$ now denote <strong>weighted</strong> sums on $v\ge0$ and $v&lt;0$, respectively. Let $M$ denote the weight of the middle row.</p>
+<p data-line="13"><a href="../../FlightOfThePhoenix/Polarity/WingMask.lean">WingMask</a> gives an exact test for real weights, valid also over ordered fields.</p>
+<p data-line="15">$$
+|U-L|\le |U+L|\quad\Longleftrightarrow\quad UL\ge0.
+$$</p>
+<p data-line="19">For strict dominance we need $UL&gt;0$. If a wing vanishes we have equality. Thus checking the two totals suffices even if individual cells have mixed signs. The names square and cube refer to the <strong>uniform</strong> case. For constant nonzero weight the quotient is $(2n+1)/(3n(n+1)+1)$.</p>
+<p data-line="21">For a same-sign array, negate the whole array if necessary. If $w(x)\ge w(Jx)\ge0$ on $v&gt;0$, the difference is $M$ plus a sum of nonnegative differences. Hence $|M|\le|U-L|$. More generally it suffices that the sum of the upper wing weights dominates the sum of the lower ones after orienting the sign. The ordering is an independent condition.</p>
+<p data-line="23"><strong>Physical control.</strong> On the 19 points of $H_2$ use the physical offset $x=v$ at center $t=13$. For each point assign $w(u,v)=K(v)(5-4\cos((13+v)\log4))w_{\rm arch}(13+v)/(2\pi)$. This is a test on a discrete grid with repeated row values. It does not identify the grid sum with an integral. All 19 weights are positive. The <a href="../notes/PhoenixPolarity/lab/receipt.json">receipt</a> encloses the totals, with outward rounding here.</p>
+<table data-line="25">
+<thead>
+<tr>
+<th>Quantity</th>
+<th style="text-align:right">Lower</th>
+<th style="text-align:right">Upper</th>
+</tr>
+</thead>
+<tbody data-line="27">
+<tr>
+<td>$U$</td>
+<td style="text-align:right">3.998730635</td>
+<td style="text-align:right">3.998730804</td>
+</tr>
+<tr data-line="28">
+<td>$L$</td>
+<td style="text-align:right">4.441811739</td>
+<td style="text-align:right">4.441811838</td>
+</tr>
+<tr data-line="29">
+<td>$U-L$</td>
+<td style="text-align:right">−0.443081202</td>
+<td style="text-align:right">−0.443080935</td>
+</tr>
+<tr data-line="30">
+<td>$M$</td>
+<td style="text-align:right">1.326710153</td>
+<td style="text-align:right">1.326710224</td>
+</tr>
+</tbody>
+</table>
+<p data-line="32">The $v=1$ weight is about 0.189 and its reflected partner at $v=-1$ is about 0.701. Thus even the direction of $U-L$ can reverse. For this control the uniform physical correction per point is less than $7/10^9$ by the pronic bound at $B=7$, $K\le1$ and $9/(2\pi)&lt;3/2$.</p>
+<p data-line="34">For the phase version, write $z_i=(x_i,y_i)$ with $x_i^2+y_i^2=1$. The proof prices the loss exactly.</p>
+<p data-line="36">$$
+2\left[\left(\sum_i w_i\right)^2-\left|\sum_i w_i z_i\right|^2\right]
+=\sum_{i,j} w_iw_j|z_i-z_j|^2 .
+$$</p>
+<p data-line="41">For same-sign weights, equality holds precisely when the phases agree on <strong>nonzero support</strong>. The unmodulated sum can vanish only when every weight is zero. A nontrivial character can still sum to zero on a uniformly weighted six-cycle. This distinction matters when reading a silent channel.</p>
+<h2 id="2-the-two-crossing-strips" data-line="43">2. The two crossing strips</h2>
+<p data-line="45">Write $y=t+x$, $K(x)=\operatorname{sinc}(x/4)^8$, $w_{\rm arch}(y)=\operatorname{Re}\psi(1/4+iy/2)-\ln\pi$. The sign of the archimedean integrand follows the sign of $w_{\rm arch}$ at <strong>$|y|$</strong>, allowing zeros of $K$. The positive root lies strictly between 6.2898 and 6.2899. Both positive and negative spectral arguments occur. Testing $t$ alone would miss one or both crossings.</p>
+<p data-line="47">Use the center numerator $c=148+8i$ for $0\le i&lt;54$ and the integer offset $-800\le j&lt;800$. The Cartesian rectangle and its image are</p>
+<p data-line="49">$$
+32t\in[c-4,c+4],\quad 32x\in[j,j+1],\quad
+32y\in[c+j-4,c+j+5].
+$$</p>
+<p data-line="54">Since $201&lt;32t^*&lt;202$, the exact crossing set is the disjoint union</p>
+<p data-line="56">$$
+J_c=[-206-c,-198-c]<em>{\mathbb Z}\ \sqcup\ [197-c,205-c]</em>{\mathbb Z}.
+$$</p>
+<p data-line="60"><a href="../../FlightOfThePhoenix/Polarity/SignStrips.lean">SignStrips</a> proves this set has size 18 and lies inside the offset domain for the entire run. Membership is equivalent to a strictly negative product of the two endpoint <strong>digamma weights</strong>. Outside the strips the weighted integrand has a single weak sign on the entire rectangle.</p>
+<table data-line="62">
+<thead>
+<tr>
+<th>Sign of the digamma weight</th>
+<th style="text-align:right">Per center interval</th>
+<th style="text-align:right">All 54</th>
+</tr>
+</thead>
+<tbody data-line="64">
+<tr>
+<td>Positive</td>
+<td style="text-align:right">1,188</td>
+<td style="text-align:right">64,152</td>
+</tr>
+<tr data-line="65">
+<td>Negative</td>
+<td style="text-align:right">394</td>
+<td style="text-align:right">21,276</td>
+</tr>
+<tr data-line="66">
+<td>Both</td>
+<td style="text-align:right">18</td>
+<td style="text-align:right">972</td>
+</tr>
+<tr data-line="67">
+<td>Total</td>
+<td style="text-align:right">1,600</td>
+<td style="text-align:right">86,400</td>
+</tr>
+</tbody>
+</table>
+<p data-line="69">There are 85,428 fixed-sign rectangles, exactly 98.875%. The closed rectangles share boundaries. The counts refer to sign classification, not mass, and do not price the variation inside a fixed-sign cell. The visual and independent integer classification agree at every position.</p>
+<p data-line="71">The prime rotor has a different role. In this carrier $\operatorname{Im}(i^\Omega)$ is negative precisely at 8 and 27. At $t=8$ the physical prime rows at 8 and 27 have opposite signs. At $t=5$ the four prime rows 2, 3, 5 and 7 have signs $-,-,-,+$. All signs here are before subtracting the prime cost. The rotor labels the species. The three shifted cosine terms determine the physical sign. Removing the 5 row at 5 or the 8 row at 10 fails the original allowance on the shortened comparison.</p>
+<h2 id="3-one-sided-tail-removal" data-line="73">3. One-sided tail removal</h2>
+<p data-line="75">For $R\ge |t|+7$, $|x|\ge R$ implies $|t+x|\ge7$. <a href="../../FlightOfThePhoenix/Polarity/PositiveTails.lean">PositiveTails</a> uses the first rail alone to show that the true weight at 7 exceeds its value at 6.2899 by more than $1/1000$. The uniform model error is below $1/1000$. Thus the twelve-term model is positive throughout the discarded region as well. This gives two unconditional conclusions.</p>
+<p data-line="77">$$
+A_{3,25}(t)\le A_{3,128}(t),\qquad
+A_{3,R}(t)-36705/10^{12}&lt;W_{\rm arch}(t).
+$$</p>
+<p data-line="82">Here $A$ is the original finite model integral. The second inequality uses the previously proved paired interior bound with $H_3(0)+H_3(9/2)$, half-kernel mass $151/50$ and angular factor at most 9. It charges the modeling discrepancy once. The omitted physical tails contribute a favorable sign. The bound of 36,705 trillionths is one-sided. The older 45,011 trillionths controlled an absolute error at radius 128.</p>
+<h2 id="4-from-six-signed-samples-to-a-continuous-comparison" data-line="84">4. From six signed samples to a continuous comparison</h2>
+<p data-line="86">Keep the exact carrier and notation of <a href="12e1c1581b89.html">the previous six-node calculation</a>. The test used here is</p>
+<p data-line="88">$$
+D_{25}(t)=A_{3,25}(t)-C(t)+(\mathrm{packets}(t)-\mathrm{penalty}(t))/720
+-P((t/18)^2).
+$$</p>
+<p data-line="93">The retained ten contribute $C$. The other six addresses split into ${11,13}$ at 12 and ${17,19,23,29}$ at 18. The signed sixth-order correction stays inside the test. <a href="../../FlightOfThePhoenix/Polarity/Regularity.lean">Regularity</a> proves $D_{25}$ has six continuous derivatives, including through the removable sinc singularity. The integral is differentiable in its parameter, even though the full shifted model varies with that parameter.</p>
+<p data-line="95">For a cell with numerator $c$, define $f(u)=10^9D_{25}((c+u)/32)$, $|u|\le4$. The two remaining Lean inputs are</p>
+<ol data-line="97">
+<li>$\sup_{t\in[9/2,18]}|D_{25}^{(6)}(t)|\le32$.</li>
+<li>In each cell there is a $b\in[-727,-593]$ with $|f(v)-b|\le10$ at $v=\pm1,\pm3,\pm4$.</li>
+</ol>
+<p data-line="100">The first gives $|f^{(6)}|\le30$. The degree-five Taylor error about zero is at most $|u|^6/24$. For the Taylor polynomial minus $b$, call it $p$, each pair of nodes supplies both the even and odd components via</p>
+<p data-line="102">$$
+L_v(u)=\frac{p(v)+p(-v)}2+\frac{u}{v}\frac{p(v)-p(-v)}2.
+$$</p>
+<p data-line="106">The two components share an error allowance because $|a+b|/2+|a-b|/2=\max(|a|,|b|)$ for real $a,b$. Interpolation in $s=u^2$ gives the exact identity</p>
+<p data-line="108">$$
+p(u)=\frac{(s-9)(s-16)}{120}L_1(u)
++\frac{(s-1)(16-s)}{56}L_3(u)
++\frac{(s-1)(s-9)}{105}L_4(u).
+$$</p>
+<p data-line="114">The three factors have absolute bounds $6/5,9/8,1$. <a href="../../FlightOfThePhoenix/Polarity/FoldedWindow.lean">FoldedWindow</a> proves $|p(u)|\le299$ and $|f(u)-b|\le470$. It also proves the 54 closed cells cover $[9/2,18]$. The conclusion under the two inputs is</p>
+<p data-line="116">$$
+-1197/10^9\le D_{25}(t)\le-123/10^9.
+$$</p>
+<p data-line="120">The negative quantity is the signed difference from the comparison polynomial. The physical lower bound remains positive after paying that difference.</p>
+<h2 id="5-how-the-replay-prices-the-inputs" data-line="122">5. How the replay prices the inputs</h2>
+<p data-line="124">These calculations use the <a href="12e1c1581b89.html">existing derivative and midpoint arguments</a> with the following changes. The finite arithmetic uses outward integer intervals and rational constants. The analysis that licenses the arithmetic still needs a kernel proof.</p>
+<p data-line="126"><strong>Sixth derivative.</strong> Keep the bulk bound $18(5300173/3306744)$, extending the nonnegative majorant beyond the shortened interval. For the endpoint terms from six integrations by parts use</p>
+<p data-line="128">$$
+2\sum_{j=0}^5 U_j(25),54(5-j)!2^{5-j}&lt;0.242047,\qquad
+U_j(a)=4^8\sum_{k=0}^j\binom jk2^{j-k}(8)_k a^{-8-k},
+$$</p>
+<p data-line="133">where $(8)_k$ is the rising product. Retain the original bounds for the ten signed rows, two moving packets and degree-74 polynomial. The joint upper bound is below 31.668. Omitting the endpoint terms would underprice the shortened integral.</p>
+<p data-line="135"><strong>Finite midpoint rule.</strong> Take step $1/32$ on $[-25,25]$. Use the same contour of height $1/4$. On a vertical edge $z=\pm25+iy$, the sine is close to its zero at $\pm2\pi$. For $|y|\le1/4$,</p>
+<p data-line="137">$$
+|\sin(z/4)|\le (1/28+1/16)e^{1/16}\le(1/28+1/16)16/15&lt;1/8.
+$$</p>
+<p data-line="141">This follows by integrating cosine along the segment from the nearest stated zero, using $3.1415&lt;\pi&lt;3.1416$. Since $|z/4|\ge25/4$, $|K(z)|\le50^{-8}$. With the bound 44 on the scaled model including the angular factor, the vertical cost is $22/50^8$. Retain the bound 88 on the long sides. Accounting for both horizontal edges and the 96-bit table rounding gives an upper bound of</p>
+<p data-line="143">$$
+22/50^8+4\cdot25\cdot88\cdot3^{48}/(8^{48}-3^{48})
++50(44e_K+2e_V)&lt;3/10^{12}.
+$$</p>
+<p data-line="148">The two rounding deviations $e_K,e_V$ are measured from the full outward enclosures. The 271 nodes use only 800 kernel values and 1,376 shifted model values. Each pair of adjacent cells shares an endpoint. The computed enclosure across nodes, scaled by $10^{15}$, is $[-726714255,-593873418]$. The largest deviation from the selected integer bias, in the original units, is at most $9175344/10^{15}&lt;10^{-8}$.</p>
+<h2 id="6-costs-and-next-proof" data-line="150">6. Costs and next proof</h2>
+<table data-line="152">
+<thead>
+<tr>
+<th>Route</th>
+<th style="text-align:right">Offsets per node</th>
+<th style="text-align:right">Comparison charge in trillionths</th>
+<th style="text-align:right">One-sided interior charge</th>
+<th style="text-align:right">Resulting floor in trillionths</th>
+</tr>
+</thead>
+<tbody data-line="154">
+<tr>
+<td>Original allowance with the new tail theorem</td>
+<td style="text-align:right">8,192</td>
+<td style="text-align:right">10,000,000</td>
+<td style="text-align:right">36,705</td>
+<td style="text-align:right">102,682,242</td>
+</tr>
+<tr data-line="155">
+<td>Radius 25, Lean implication given both inputs</td>
+<td style="text-align:right">1,600</td>
+<td style="text-align:right">1,197,000</td>
+<td style="text-align:right">36,705</td>
+<td style="text-align:right">111,485,242</td>
+</tr>
+<tr data-line="156">
+<td>Radius 25, tighter Bernstein estimate on paper</td>
+<td style="text-align:right">1,600</td>
+<td style="text-align:right">736,712</td>
+<td style="text-align:right">36,705</td>
+<td style="text-align:right">111,945,530</td>
+</tr>
+<tr data-line="157">
+<td>Radius 128, previous paper comparison with the new tail theorem</td>
+<td style="text-align:right">8,192</td>
+<td style="text-align:right">11,057</td>
+<td style="text-align:right">36,705</td>
+<td style="text-align:right">112,671,185</td>
+</tr>
+</tbody>
+</table>
+<p data-line="159">Every row starts at 112,718,947 trillionths. The Bernstein estimate uses the sixfold Rolle argument in the earlier derivation. The shorter route cuts the offset count by 80.46875% and sacrifices some positive mass. No row assumes that a constant sign alone controls the integral's magnitude.</p>
+<p data-line="161"><strong>Next proof.</strong> Start at <a href="../../FlightOfThePhoenix/Polarity/Regularity.lean#L88">window_transfer</a>. For the integral derivative, transfer derivatives from the shifted model to the kernel and keep the six endpoint terms. For the nodes, prove the finite contour inequality before validating the two shared dyadic tables. The receipt gives all cell biases and outward values. No Riemann zero data enter the test. This fixed window gives no inference to all heights or all spline widths.</p>
+<p data-line="163"><a href="../../FlightOfThePhoenix/Polarity/CHECK.log">Lean checks</a> · <a href="../notes/PhoenixPolarity/AUDIT.log">Arithmetic audit</a> · <a href="../../FlightOfThePhoenix/Polarity/README.md">Replay commands</a> · <a href="0c349638f6b2.html">Restart</a></p>
+<nav><a href="../index.html">All reports</a><a href="../notes/PhoenixPolarity/README.md">Markdown</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

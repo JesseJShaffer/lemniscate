@@ -1,0 +1,64 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kurama v435 · Phase 0 · 23 December 2026 · Kurama</title><link rel="stylesheet" href="../reader/style.css">
+</head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <a href="../../kurama-reports.html" style="font-size:13px;opacity:.85">← Portal</a> <a href="../../phoenix.html" style="font-size:13px;opacity:.85">Phoenix</a>
+<a href="../README.md">Shelf notes ↗</a></div></header><main><article><small>archive/Sol_Kurama_LegendreAllShiftCatalanAndLobeNegBandCap_v435/CONTRACT.md</small><nav><a href="../index.html">All reports</a><a href="../archive/Sol_Kurama_LegendreAllShiftCatalanAndLobeNegBandCap_v435/CONTRACT.md">Markdown</a><a href="../../ExactFlickerTheorem/research/Sol_Kurama_LegendreAllShiftCatalanAndLobeNegBandCap_v435/CONTRACT.md">Original in research</a></nav><h1 id="kurama-v435--phase-0--23-december-2026" data-line="1">Kurama v435 · Phase 0 · 23 December 2026</h1>
+<p data-line="3">Shelf #10 MSN-KURAMA-V435-LEGENDRE-ALLSHIFT-CATALAN-AND-LOBENEG-DISCREPANCY revision 1, SHA3-256 5a900fbad76640ced704776a2afaf5a4f072148a5fa763e14dd460a444753b03.
+SHA256SUMS_v434.txt 10/10 OK. 14/14 ANCHOR_FRESH by MCP and eft_dag.py. GS-05 TURN0_PREFLIGHT_PASS. Stable Lean 4.36.0.
+The Ouroboros, Kirara, Kurama and the Tanuki Librarian.</p>
+<h2 id="s1--signed-complementary-divisor-transport" data-line="7">S1 · signed complementary divisor transport</h2>
+<p data-line="8">Use v430 allCatalanWave on unitResidueFinset W with physical address x=tW+r.
+Use Sol v434 ShiftedWaveCatalanQuarticTailAndNeckDiscrepancy434.odd_midpoint_error
+and reciprocal_third_difference. For W=2V squarefree, 5∣V, t≥1 define
+F(j) = ((t+1)2m)^2/(2mt+j)^2 and E(m,t) = ∑_{j&lt;m} (-1)^j F(2j+1) − (F(0)+F(2m))/2.
+Write c(m)=μ(m)χ₄(m). The complement change d=V/m contributes c(V)c(m).
+The common sign is (-1)^t c(V), including μ(V) (already −1 at V=5).
+At t=1 exact sign table on odd squarefree m≤31, with loss 5/2−∑_{j&lt;m}(-1)^j16m²/(2m+2j+1)²:
++1 = {1,3,7,11,19,21,23,31}, budget 929/1000.
+−1 = {5,13,15,17,29}, budget 84/1000. Zero = {9,25,27}.
+At p odd the cleared third-difference numerator is symmetric about −3/2, hence a polynomial factor 2a+3 generally fails (test p=3 at −3/2). Prove the positive rational mirror factor with the residual midpoint denominator explicit for odd p. Use the polynomial factor for p=2 and 4.
+Proposed Lean targets, up to binder conventions:</p>
+<pre data-line="20"><code>complementary (V t : ℕ) (hs : Squarefree (2*V)) (h5 : 5 ∣ V) (ht : 1 ≤ t) :
+  (((t+1)*(2*V) : ℕ) : ℚ)^2 * allCatalanWave (2*V) t =
+    (-1 : ℚ)^t * coeff V * ∑ m ∈ V.divisors, coeff m * error m t
+all_shift (V t : ℕ) (hs : Squarefree (2*V)) (h5 : 5 ∣ V) (ht : 1 ≤ t) :
+  |(((t+1)*(2*V) : ℕ) : ℚ)^2 * allCatalanWave (2*V) t| ≤
+    if t = 1 then 7807/8000 else 81/128
+primorial_clearance {n t : ℕ} (hn : 2 ≤ n) (ht : 1 ≤ t) :
+  |allCatalanWave (genPrimorial n) t| &lt; 1 / (((t+1)*genPrimorial n : ℕ) : ℚ)^2
+inverse_power_pos {a : ℚ} (ha : 0 &lt; a) {p : ℕ} (hp : 2 ≤ p) :
+  0 &lt; 1/a^p - 3/(a+1)^p + 3/(a+2)^p - 1/(a+3)^p
+</code></pre>
+<h2 id="s2--disjoint-occupied-bands" data-line="31">S2 · disjoint occupied bands</h2>
+<p data-line="32">Use KuramaOrielLateOwnerCrop/OrielCropMoments.OrielRailFloor, Sol v434
+Unit8OrielFloorAndRepeatedZoneC434.unitEightCharge and repeated_zone_c_card_bound.
+Host is a physical fifthScreen address, original conic parent, rail x%12,
+least owner and greatest g=gpfOf x, u=x/g and remainder 0 retained.
+Give −C (g³≤N²) priority, since N=110,x=12103,g=19 otherwise also belongs to B.
+On its complement use A (N&lt;2g), B (2g≤N&lt;12g), C (12g≤N).
+Keep every actual four-cell host, including potential repetitions above the cube cut.
+W5 OuroborosHornedTorusQuadrantsAndPvenGvenFunnelV2Bridge gives uniqueness for
+u≡1 mod 4 and the odd reverse matching. Preserve the other rails separately.
+W1 OrielSimplexRationalEnclosureAndBilinearH4Bridge bounds the simplex coefficient.
+Proposed statements:</p>
+<pre data-line="44"><code>conservation (N : ℕ) : (boundedFour N).card =
+  (bandA N).card + (bandB N).card + (bandC N).card + (repeatedZoneCFour N).card
+rail_conservation (N r : ℕ) : unitEightCharge N r =
+  core N r + (railSites r (repeatedZoneCFour N)).card
+band_gate (h : ∀ N : ℕ, 33 ≤ N → ∃ T ⊆ mod12UnitRailsFinset,
+  discrepancy N T + 8 * repeatBudget N T + fifthCubes N &lt;
+    (1 - 37411 / 50000 : ℚ) * supply N T) : OrielRailFloor
+</code></pre>
+<p data-line="52">Core counts A+B+C+6H8, discrepancy = 8 core − certifiedSimplexCeiling × supply.
+Use one global repeated-zone budget capped by the actual chosen-rail count where needed.</p>
+<h2 id="s3--replay" data-line="55">S3 · replay</h2>
+<p data-line="56">Same native Sol v434 carriers and controls for N=33..2000,2310,5000,19180,30030,100003.
+Keep actual per-band numerators over a shared positive singleton denominator, both
+7271/10000 and 37411/50000 as aggregate comparisons. Compare refunds and all three controls.
+Audit shifts 1..50 for 5#,7#,11#,13#,17# by exact directed integers, paired with
+the complementary expansion and inverse powers 2,3,4. No inference from sampling to a uniform floor.</p>
+<nav><a href="../index.html">All reports</a><a href="../archive/Sol_Kurama_LegendreAllShiftCatalanAndLobeNegBandCap_v435/CONTRACT.md">Markdown</a><a href="../../ExactFlickerTheorem/research/Sol_Kurama_LegendreAllShiftCatalanAndLobeNegBandCap_v435/CONTRACT.md">Original in research</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

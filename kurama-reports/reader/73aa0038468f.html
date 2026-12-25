@@ -1,0 +1,307 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Astral Moon coupling on common unit lanes · Kurama</title><link rel="stylesheet" href="../reader/style.css">
+</head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <a href="../../kurama-reports.html" style="font-size:13px;opacity:.85">← Portal</a> <a href="../../phoenix.html" style="font-size:13px;opacity:.85">Phoenix</a>
+<a href="../README.md">Shelf notes ↗</a></div></header><main><article><small>archive/Astra_Kurama9thTail_AstralMoon_v397/Joint.md</small><nav><a href="../index.html">All reports</a><a href="../archive/Astra_Kurama9thTail_AstralMoon_v397/Joint.md">Markdown</a><a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_AstralMoon_v397/Joint.md">Original in research</a></nav><h1 id="astral-moon-coupling-on-common-unit-lanes" data-line="1">Astral Moon coupling on common unit lanes</h1>
+<h2 id="scope" data-line="3">Scope</h2>
+<p data-line="5">This is an exact finite diagnostic and an algebraic decomposition valid at every admissible scale. The missing theorem is a uniform bound on the signed error below. The period estimate by itself overshoots the physical score on all 16 tested starts.</p>
+<p data-line="7">Run <code>PYTHONDONTWRITEBYTECODE=1 python3 -B joint_probe.py</code> beside <code>moon_probe.py</code>. The scripts share the generated stage bank, the two-wave sheet, the primality-independent late contact price, and an independent all-divisor deletion control. The 16 starts match the selected blocks in <code>moon.json</code>, including the first, <code>4W+1</code> and last fresh starts at each stage 3–6. The moment and cofactor sweeps are exhaustive on stage 3.</p>
+<h2 id="exact-main-term-at-arbitrary-scale" data-line="9">Exact main term at arbitrary scale</h2>
+<p data-line="11">Use (L=tW,\ U=(t+2)W-1,\ N=\lfloor\sqrt L\rfloor) on a fresh block with (N^2&lt;L\le U&lt;(N+1)^2). Set (z=\lfloor N/2\rfloor,\ v=\lfloor\sqrt N\rfloor,\ b=\lfloor\sqrt v\rfloor). The last stage prime satisfies (p_n\le v) by the stage argument in <code>AstralMoon.generated_screen</code>. Take (c=\max(b,p_n)). The unit-lane restriction on the late pool then requires clearance through (c). The fixed-price variant below raises the late cutoff to (c_0) and uses (c=\max(c_0,p_n)). The script charges the full nonunit bill (B_\perp) separately, even when (b&lt;p_n).</p>
+<p data-line="13">For each fixed admissible quartic or sextic (Q) the following center uses no prime labels on the late integer axis. The probe uses the optimizing polynomial at each degree. For the sextic it independently evaluates the four products of three adjacent pairs with respective omitted ranks 1, 3, 5, 7. It takes the first minimum in that order and checks against the price through degree six, including the zeroth moment. The equality holds simultaneously for all choices.</p>
+<ul data-line="15">
+<li><strong>Early.</strong> Extend the cubic on the screen to the indicator of ranks 0 and 2 on a complete period. These agree on the shell by <code>pulse_read_eq</code> and the rank-three bound. The residue counts modulo (q^3) for no hit, a single hit including a cube, and an exact double hit are (q^3-q^2,q^2-q+1,q-1). Distinct prime powers give independent complete-period coordinates. The first density is
+[
+f=([y^0]+[y^2])\prod_{q\le v}(1-1/q)
+\prod_{v&lt;q\le z}\frac{q^3-q^2+(q^2-q+1)y+(q-1)y^2}{q^3}.
+]</li>
+<li><strong>Late.</strong> Here (q) runs over primes and (p) over <strong>all integers</strong> in ((z,N]). For (x=pu), every (q\mid p) in ((c,v]) is forced into the rank once. Let (D_p={c&lt;q\le v:q\mid p}). On a complete cofactor period use
+[
+G_p(y)=\prod_{q\le c}(1-1/q), y^{|D_p|}
+\prod_{c&lt;q\le v,\ q\nmid p}\frac{q-1+y}{q},\qquad
+g=\sum_{\substack{z&lt;p\le N\q\nmid p\ \forall q\le c}}
+\frac{1}{p}\sum_{j=0}^7 Q(j)[y^j]G_p(y).
+]
+The late extension is zero above rank seven, exact within the pool by <code>eighth_rank</code>. Rank here counts distinct hits in the screened head. Counting a forced hit twice when (q\mid u) too would corrupt the shared price. The code divides out the forced linear factors by exact coefficient recurrence and checks each remainder.</li>
+</ul>
+<p data-line="29">Each physical placement uses the #163 shear (L=Q_W W+R_W), (L\bmod(qW)=R_W+W(Q_W\bmod q)) for the screen. The late contact sweep transposes integer (p) and the clipped quotient interval directly. Neither full-period formula asserts uniformity of the actual clipped interval.</p>
+<h2 id="directed-rounding-and-the-joint-error" data-line="31">Directed rounding and the joint error</h2>
+<p data-line="33">Let (R=2^{4\operatorname{bitlength}(N)+16}). The code rounds the early recurrence down and each late (1/p) and final quotient up. With (f_-,g_+) the rounded densities, the complete-period main term lies in
+[
+[M,M+2W(\pi(v)+3(\pi(z)-\pi(v))+1+(N-z)\max_{0\le j\le7} Q(j))/R],
+\qquad M=2W(f_--g_+)-B_\perp .
+]
+The early recurrence is an (\ell^1) contraction on three nonnegative coefficients, losing at most three integer units per step. The late expectation per axis is bounded by the largest of the eight prices. A direct complete-period check at (N=16) enumerates 257,250 residues for the first term and checks both possible small cuts for the second.</p>
+<p data-line="40">Partition unit slots by their projection modulo a generated divisor (D\mid W). For a packet (C), write (s_C=2W|C|/\varphi(W)). Sum the actual early credits (A_C) and late prices (B_C) across the same slots in both waves. Put
+[
+X_C=s_C f_- - A_C,\qquad Y_C=B_C-s_C g_+ .
+]
+Then the all-stage identity and the two certified lower estimates are
+[
+F^*-B_j=M-\sum_C(X_C+Y_C)
+\ \ge\ M-\sum_C(X_C+Y_C)<em>+
+\ \ge\ M-\sum_C((X_C)</em>++(Y_C)_+).
+]
+Here (j\in{4,6,\mathrm{fixed}}), and both the main term and the packet errors use the selected polynomial. These are respectively the exact score, EFT-ON and EFT-OFF. Merging packets can only raise either floor by subadditivity of positive part. A positive result requires a bound on the actual clipping loss. Coarsening until every packet has positive error can make the floor equal the full score, so equality in a finite replay gives no independent uniform estimate.</p>
+<h2 id="findings" data-line="52">Findings</h2>
+<p data-line="54">Physical lower bounds below are floored to thousandths. The JSON contains rational pairs. For each of the three prices, ON strictly improves OFF in all 41 partitions, both tests are positive, and neither passes after deletion on any partition. Across three price rules and two modes this gives 0 false positives in 246 deleted tests. The deletion control keeps the original centers and prices, recomputing both losses after every independently unstruck address is removed. No prime contributes a late contact.</p>
+<h3 id="quartic-price" data-line="56">Quartic price</h3>
+<table data-line="58">
+<thead>
+<tr>
+<th style="text-align:right">W</th>
+<th style="text-align:right">t</th>
+<th style="text-align:right">D</th>
+<th style="text-align:right">OFF</th>
+<th style="text-align:right">ON</th>
+<th style="text-align:right">Exact</th>
+<th style="text-align:right">Deleted ON</th>
+</tr>
+</thead>
+<tbody data-line="60">
+<tr>
+<td style="text-align:right">210</td>
+<td style="text-align:right">22153</td>
+<td style="text-align:right">210</td>
+<td style="text-align:right">4.298</td>
+<td style="text-align:right">9.790</td>
+<td style="text-align:right">15</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr data-line="61">
+<td style="text-align:right">210</td>
+<td style="text-align:right">22153</td>
+<td style="text-align:right">30</td>
+<td style="text-align:right">12.804</td>
+<td style="text-align:right">15</td>
+<td style="text-align:right">15</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr data-line="62">
+<td style="text-align:right">2310</td>
+<td style="text-align:right">878378</td>
+<td style="text-align:right">2310</td>
+<td style="text-align:right">80.827</td>
+<td style="text-align:right">112.120</td>
+<td style="text-align:right">221</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr data-line="63">
+<td style="text-align:right">30030</td>
+<td style="text-align:right">19527008</td>
+<td style="text-align:right">30030</td>
+<td style="text-align:right">672.580</td>
+<td style="text-align:right">981.747</td>
+<td style="text-align:right">2187</td>
+<td style="text-align:right">−3</td>
+</tr>
+<tr data-line="64">
+<td style="text-align:right">510510</td>
+<td style="text-align:right">414661748</td>
+<td style="text-align:right">510510</td>
+<td style="text-align:right">8667.449</td>
+<td style="text-align:right">12363.004</td>
+<td style="text-align:right">30640.4</td>
+<td style="text-align:right">−115.6</td>
+</tr>
+<tr data-line="65">
+<td style="text-align:right">510510</td>
+<td style="text-align:right">414661748</td>
+<td style="text-align:right">30030</td>
+<td style="text-align:right">27308.539</td>
+<td style="text-align:right">29261.139</td>
+<td style="text-align:right">30640.4</td>
+<td style="text-align:right">−115.6</td>
+</tr>
+<tr data-line="66">
+<td style="text-align:right">510510</td>
+<td style="text-align:right">414661748</td>
+<td style="text-align:right">30</td>
+<td style="text-align:right">30336.286</td>
+<td style="text-align:right">30640.400</td>
+<td style="text-align:right">30640.4</td>
+<td style="text-align:right">−115.6</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sextic-price" data-line="68">Sextic price</h3>
+<table data-line="70">
+<thead>
+<tr>
+<th style="text-align:right">W</th>
+<th style="text-align:right">t</th>
+<th style="text-align:right">D</th>
+<th style="text-align:right">OFF</th>
+<th style="text-align:right">ON</th>
+<th style="text-align:right">Exact</th>
+<th style="text-align:right">Deleted ON</th>
+</tr>
+</thead>
+<tbody data-line="72">
+<tr>
+<td style="text-align:right">210</td>
+<td style="text-align:right">22153</td>
+<td style="text-align:right">210</td>
+<td style="text-align:right">4.303</td>
+<td style="text-align:right">9.792</td>
+<td style="text-align:right">15</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr data-line="73">
+<td style="text-align:right">210</td>
+<td style="text-align:right">22153</td>
+<td style="text-align:right">30</td>
+<td style="text-align:right">12.807</td>
+<td style="text-align:right">15</td>
+<td style="text-align:right">15</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr data-line="74">
+<td style="text-align:right">2310</td>
+<td style="text-align:right">878378</td>
+<td style="text-align:right">2310</td>
+<td style="text-align:right">81.684</td>
+<td style="text-align:right">112.487</td>
+<td style="text-align:right">221</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr data-line="75">
+<td style="text-align:right">30030</td>
+<td style="text-align:right">19527008</td>
+<td style="text-align:right">30030</td>
+<td style="text-align:right">689.670</td>
+<td style="text-align:right">989.810</td>
+<td style="text-align:right">2190</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr data-line="76">
+<td style="text-align:right">510510</td>
+<td style="text-align:right">414661748</td>
+<td style="text-align:right">510510</td>
+<td style="text-align:right">8897.539</td>
+<td style="text-align:right">12509.815</td>
+<td style="text-align:right">30756</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr data-line="77">
+<td style="text-align:right">510510</td>
+<td style="text-align:right">414661748</td>
+<td style="text-align:right">30030</td>
+<td style="text-align:right">27463.872</td>
+<td style="text-align:right">29387.844</td>
+<td style="text-align:right">30756</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr data-line="78">
+<td style="text-align:right">510510</td>
+<td style="text-align:right">414661748</td>
+<td style="text-align:right">30</td>
+<td style="text-align:right">30480.320</td>
+<td style="text-align:right">30756</td>
+<td style="text-align:right">30756</td>
+<td style="text-align:right">0</td>
+</tr>
+</tbody>
+</table>
+<p data-line="80">All 16 sextic contact prices equal the exact rank-zero bill on these blocks. The sextic ON lower bound rises on 27 partitions, ties on 11, and falls on three. The drops are at (W=210) on (t=16861,D=210) and (t=52314,D\in{30,210}). All three have equal exact physical prices at both degrees. The sextic omits rank 3, which is absent among paid contacts on those two boards but present in the complete-period model. This changes the center and hence clipping loss.</p>
+<p data-line="82">The monotonicity of the exact prices gives a safe repair. If (L_j) denotes the ON lower estimate of degree (j), then
+[
+F^*-B_6 \ge \max{L_6,\ L_4+B_4-B_6}.
+]
+The same algebra holds after deletion because the contact moments are unchanged. This guarantees retention of the quartic floor even where the selected sextic center loses a small amount.</p>
+<h3 id="fixed-sextic-on-the-stronger-address-screen" data-line="88">Fixed sextic on the stronger address screen</h3>
+<p data-line="90">Put (c_0=\lfloor(2N+1)^{1/4}\rfloor) and screen the <strong>entire late address</strong> (x=pu) through (c_0). The early term is unchanged. On the admissible boards (b\le c_0\le v). Every rank-zero contact passes. Both (p\le N) and
+[
+u\le\left\lfloor\frac{N^2+2N}{\lfloor N/2\rfloor+1}\right\rfloor\le 2N+1 &lt; (c_0+1)^4
+]
+have at most three factors counted with multiplicity, since all their factors exceed (c_0). The number of distinct screened sources in (pu) is at most six even with shared factors. Thus (Q_1Q_3Q_5), with roots 1 through 6, charges exactly (H) on the physical board. All nonunit contacts have positive rank, so their fixed-price bill is zero. The code evaluates the polynomial at physical contacts without truncation and checks both assertions.</p>
+<p data-line="96">At rank seven this polynomial returns 1. That rank occurs in <strong>13 of the 16 complete-period models</strong>. For this price only, the late extension in (g) sums up to six, with zero assigned above the proved physical horizon. The late mean then retains exactly the rank-zero coefficient. Algebraically this tests clearance through (v) on the late axis and the cofactor. The script still runs over every integer axis and applies the same rank recurrence. The mean is a diagnostic quantity and supplies no independent estimate of late-axis prime distribution.</p>
+<p data-line="98">The stronger screen removed 3,413 contacts across the 16 selected blocks. On the final stage-six block (c_0=73) it removed 979, leaving the rank histogram ((2705,5001,2400,605,376,17,18,0)). All 16 fixed-price centers still exceed the actual surplus.</p>
+<table data-line="100">
+<thead>
+<tr>
+<th style="text-align:right">W</th>
+<th style="text-align:right">t</th>
+<th style="text-align:right">D</th>
+<th style="text-align:right">OFF</th>
+<th style="text-align:right">ON</th>
+<th style="text-align:right">Exact</th>
+<th style="text-align:right">Deleted ON</th>
+</tr>
+</thead>
+<tbody data-line="102">
+<tr>
+<td style="text-align:right">210</td>
+<td style="text-align:right">22153</td>
+<td style="text-align:right">210</td>
+<td style="text-align:right">4.304</td>
+<td style="text-align:right">9.792</td>
+<td style="text-align:right">15</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr data-line="103">
+<td style="text-align:right">210</td>
+<td style="text-align:right">22153</td>
+<td style="text-align:right">30</td>
+<td style="text-align:right">12.807</td>
+<td style="text-align:right">15</td>
+<td style="text-align:right">15</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr data-line="104">
+<td style="text-align:right">2310</td>
+<td style="text-align:right">878378</td>
+<td style="text-align:right">2310</td>
+<td style="text-align:right">81.706</td>
+<td style="text-align:right">112.496</td>
+<td style="text-align:right">221</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr data-line="105">
+<td style="text-align:right">30030</td>
+<td style="text-align:right">19527008</td>
+<td style="text-align:right">30030</td>
+<td style="text-align:right">689.819</td>
+<td style="text-align:right">989.863</td>
+<td style="text-align:right">2190</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr data-line="106">
+<td style="text-align:right">510510</td>
+<td style="text-align:right">414661748</td>
+<td style="text-align:right">510510</td>
+<td style="text-align:right">8900.050</td>
+<td style="text-align:right">12510.606</td>
+<td style="text-align:right">30756</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr data-line="107">
+<td style="text-align:right">510510</td>
+<td style="text-align:right">414661748</td>
+<td style="text-align:right">30030</td>
+<td style="text-align:right">27465.497</td>
+<td style="text-align:right">29388.236</td>
+<td style="text-align:right">30756</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr data-line="108">
+<td style="text-align:right">510510</td>
+<td style="text-align:right">414661748</td>
+<td style="text-align:right">30</td>
+<td style="text-align:right">30482.906</td>
+<td style="text-align:right">30756</td>
+<td style="text-align:right">30756</td>
+<td style="text-align:right">0</td>
+</tr>
+</tbody>
+</table>
+<p data-line="110"><strong>Why the fixed floor cannot fall.</strong> On the same physical unit packet, its bill (B'<em>C=H_C) is at most either previous bill (B_C). Likewise the rank-zero contribution is identical in the complete-period extensions and all other terms of the previous extensions are nonnegative. Thus (g'</em>+\le g_+), including the common upward rounding per axis and at the final division. Put (a_C=s_C(g_+-g'<em>+)\ge0). The main term increases by at least (\sum_C a_C), and (Y'<em>C\le Y_C+a_C). Since ((u+a)</em>+\le u</em>++a) for (a\ge0), either clipping loss increases by at most (\sum_C a_C). This also holds with the deletion control. The fixed ON floor rose on 24 partitions and tied on 17 against the optimized sextic. Against the quartic it rose on 30 and tied on 11.</p>
+<p data-line="112">For this fixed price (A_C-H_C) already equals the physical prime count in packet (C). The code never uses that count to select a center or to cap an estimate. Nonetheless reading all packet errors computes the answer implicitly. Proving survival still requires an independent bound on the errors.</p>
+<h3 id="axis-check" data-line="114">Axis check</h3>
+<p data-line="116">The <code>axis_first_row</code> audit uses the unweighted (d=e=1) rectangle on ((L-1,U]) with (P=z,T=2z), leaving the final singleton separate when (N) is odd. Seven of the 16 blocks admit a spacing parameter (h\ge2) with (8h^7 U\le z^3). At the last stage-six sample (h=5), the proved allowance is (269166416/5) for that single unscreened rectangle. This exceeds even the full board width. Applying this unsigned error to weighted ranks would require a decomposition and new spacing checks for every resulting rectangle.</p>
+<p data-line="118">The exact outstanding condition is (\sum_C(X_C+Y_C)&lt;M) for every fresh start. It is equivalent to positive surplus. A sufficient stronger condition replaces each summand by its positive part. The observed packet gains do not settle either condition uniformly.</p>
+<nav><a href="../index.html">All reports</a><a href="../archive/Astra_Kurama9thTail_AstralMoon_v397/Joint.md">Markdown</a><a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_AstralMoon_v397/Joint.md">Original in research</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

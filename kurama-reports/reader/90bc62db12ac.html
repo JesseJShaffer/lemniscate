@@ -1,0 +1,78 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kurama v400 · The Dragon’s Staff · Kurama</title><link rel="stylesheet" href="../reader/style.css">
+</head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <a href="../../kurama-reports.html" style="font-size:13px;opacity:.85">← Portal</a> <a href="../../phoenix.html" style="font-size:13px;opacity:.85">Phoenix</a>
+<a href="../README.md">Shelf notes ↗</a></div></header><main><article><small>archive/Astra_Kurama9thTail_DragonStaffWaveRingBalance_v400/README.md</small><nav><a href="../index.html">All reports</a><a href="../archive/Astra_Kurama9thTail_DragonStaffWaveRingBalance_v400/README.md">Markdown</a><a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_DragonStaffWaveRingBalance_v400/README.md">Original in research</a></nav><h1 id="kurama-v400--the-dragons-staff" data-line="1">Kurama v400 · The Dragon’s Staff</h1>
+<p data-line="3"><strong>Research checkpoint, 20 December 2026. Legendre remains open.</strong> The strongest new result is an exact, uniform rounding law on every clipped carrier. It leaves a sign problem. The packet selector and the average give two different sufficient tests for that sign.</p>
+<h2 id="what-the-rings-measure" data-line="5">What the rings measure</h2>
+<p data-line="7">Take any integer (N\ge16), any set of physical addresses (B\subseteq (N^2,N^2+2N]), and write (s=\lfloor\sqrt N\rfloor), (h=\lfloor\sqrt[3]{N^2}\rfloor). Use the v399 chord test at head (h), with its cube tip removed. On rail 1 require a positive minimum of the primitive populations of (a^2+b^2) and (c^2+3d^2). Keep the original parent on rails 5, 7, 11. Count each surviving <strong>address</strong> once.</p>
+<ul data-line="9">
+<li>(F) counts this supply. (C) counts its compatible directions with the relaxed screen through (s). Each ray has (x=du), (N/2&lt;d\le N&lt;u), and (d\equiv1) or (u\equiv1\pmod{12}). The integer axes can be scanned without a prime list above the head. Every occupied direction is prime and each charged address has a unique direction.</li>
+<li>(J) counts the rays that clear (h). The spill (D=C-J) has total prime multiplicity three. For (P=|B\cap\mathbb P|), Lean proves (F=P+J) and (F-C=P-D). Every factorization of an address in the <strong>supply</strong> obeys the rail test, hence (2M=d+u) implies (M\not\equiv2\pmod3). Only the chosen direction is tested on a spill.</li>
+<li>Write (A) for the prime directions in the half-band, (V) for vacant directions and (B_2) for doubles. Then (C+V=A+B_2), so maximizing (V-B_2) minimizes (C) at fixed (N). The supply can change with the packet.</li>
+</ul>
+<p data-line="13"><a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_DragonStaffWaveRingBalance_v400/StaffBase.lean">StaffBase</a> · <a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_DragonStaffWaveRingBalance_v400/LanternCells.lean">LanternCells</a> · <a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_DragonStaffWaveRingBalance_v400/LanternBalance.lean">LanternBalance</a> · <a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_DragonStaffWaveRingBalance_v400/LanternMiddle.lean">LanternMiddle</a> · <a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_DragonStaffWaveRingBalance_v400/StaffBalance.lean">StaffBalance</a> · <a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_DragonStaffWaveRingBalance_v400/RingLedger.lean">RingLedger</a></p>
+<h2 id="the-inverse-direction-test" data-line="15">The inverse-direction test</h2>
+<p data-line="17">Use the largest integer divisor (d\in(N/2,N]) if present, otherwise put (d=1). At exponent (a/b=2) the weight is (w(x)=1/d). Apply it on <strong>both</strong> sets before subtraction. With (\mathcal L=\sum_F w-\sum_C w),</p>
+<p data-line="19">[
+0\le P-\mathcal L=\sum_D 1/d\le\frac{2D}{N+1}
+\le\frac{N}{N+1}&lt;1 .
+]</p>
+<p data-line="24"><a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_DragonStaffWaveRingBalance_v400/StaffFlex.lean">StaffFlex</a> bounds twice the number of spills by (N) using odd positions in the earlier rung. <a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_DragonStaffWaveRingBalance_v400/StaffRecovery.lean">StaffRecovery</a> proves the interval in <code>flex_recovery</code> and the exact sign equivalence in <code>flex_positive_iff</code>. Thus (\lceil\mathcal L\rceil=P). This recovers counts even on empty clips. It supplies <strong>no independent proof</strong> that (\mathcal L&gt;0). Checking for a half-band divisor still costs work. All prime-deleted scores are nonpositive and the parity-ghost scores vanish by <code>flex_controls</code>.</p>
+<h3 id="earlier-returns-and-the-analytic-error" data-line="26">Earlier returns and the analytic error</h3>
+<p data-line="28">For (s&lt;a\le c\le2s+1) prime, allow (a=c), put (u=ac) and retain (N&lt;u\le 2N+1). The last odd multiplier under the upper endpoint is
+[
+d_N(u)=2\left\lfloor\frac{N^2+2N+u}{2u}\right\rfloor-1.
+]
+Require coprimality to 6 on this multiplier and the same two-sided rail test. Map to physical addresses and deduplicate. <a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_DragonStaffWaveRingBalance_v400/StaffInverse.lean">StaffInverse</a> proves <code>spill_exact</code> as equality <strong>after intersection with the relaxed debit</strong>. Using the cofactor alone loses (455=13\cdot35) at (N=21).</p>
+<p data-line="34"><a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_DragonStaffWaveRingBalance_v400/StaffGrid.lean">StaffGrid</a> proves seven of 24 residue <strong>cells</strong> survive. At (N=420), three of four pairs survive. A uniform 7/24 population bound is false. If each accepted cell holds at most ((m+E)/24) of the (m) candidates, <code>seven_bound</code> gives at most (7(m+E)/24). The following unconditional bound needs no equidistribution. For (k=\lfloor\log_2(s+1)\rfloor),
+[
+D\le 1+s/k+2s^2/k^2,\qquad
+P-\mathcal L\le\frac{2(1+s/k+2s^2/k^2)}{N+1}.
+]
+The integer inequality is <code>lantern_error</code>, using the central binomial bound with the (2s+1) endpoint included. Its rates are (O(N/\log^2 N)) and (O(1/\log^2 N)), respectively. These rate statements are consequences on paper. A bound for the error alone cannot give a prime floor.</p>
+<p data-line="41"><a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_DragonStaffWaveRingBalance_v400/StaffSpill.lean">StaffSpill</a> · <a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_DragonStaffWaveRingBalance_v400/LanternBinomial.lean">LanternBinomial</a> · <a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_DragonStaffWaveRingBalance_v400/StaffGeode.lean">StaffGeode</a></p>
+<h2 id="where-the-doubles-go" data-line="43">Where the doubles go</h2>
+<p data-line="45"><a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_DragonStaffWaveRingBalance_v400/RingSpace.lean">RingSpace</a> proves at most one hit when every pair has separation below (2d). A double misses ((N^2+2(N-d),N^2+2d]). <a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_DragonStaffWaveRingBalance_v400/StaffPackets.lean">StaffPackets</a> splits the entire shell at (N^2+N+1), or the first (2\lfloor H/2\rfloor) of its (H) complete aligned waves into equal halves. Each half is free of doubles. Each <strong>full-head</strong> double in the covered union bridges the two halves and supplies twin primes (u,u+2&gt;N). No claim on omitted fringes follows from the aligned split. At the relaxed screen (N=21,d=13) admits (35,37).</p>
+<p data-line="47">For a double on (d), a hit on a lower direction (e\not\equiv1\pmod{12}) has cofactor (u+k), with (2&lt;k\le N), (k\equiv2\pmod6), and
+[
+(d-e)N^2-2e(N-d)&lt;de k&lt;(d-e)N^2+2Nd .
+]
+<a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_DragonStaffWaveRingBalance_v400/RingCross.lean">RingCross</a> proves at most one such displacement. For (e=d-2) and (N\ge30), <a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_DragonStaffWaveRingBalance_v400/RingNeighbor.lean">RingNeighbor</a> forces (k=8), (u\equiv5\pmod{12}) and (4d^2&lt;N^2+(N+8)d). From (N\ge48), (3d\ge2N) excludes that neighbor. Both adjacent prime directions can still be occupied elsewhere, as at (N=620) with (311\cdot1237,313\cdot1229,313\cdot1231,317\cdot1213).</p>
+<p data-line="53"><strong>No extra credit.</strong> <a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_DragonStaffWaveRingBalance_v400/RingFloor.lean">RingFloor</a> proves that every vacancy obtained from an empty cross window for a realized double is already detected by equality of the two floors (\lfloor(L-e)/(12e)\rfloor) and (\lfloor(U-e)/(12e)\rfloor) on the full shell. The floor test also works on narrower clips.</p>
+<h2 id="choosing-a-packet" data-line="55">Choosing a packet</h2>
+<p data-line="57"><a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_DragonStaffWaveRingBalance_v400/StaffClock.lean">StaffClock</a> proves each slot is struck exactly once per complete (q)-wave cycle for the next prime (q). Wave totals can vary. The stride-12 anchor at a unit (r) has prefix products (1,r,13,r+12\pmod{24}) repeating. A late ring follows the clipped hyperbola and has 0, 1 or 2 hits in the shell. Neither periodic feature proves that every cycle fits or that the late hits must compensate a bad phase.</p>
+<p data-line="59"><a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_DragonStaffWaveRingBalance_v400/StaffSelector.lean">StaffSelector</a> uses the generated stage (3W\le 2N&lt;3qW). On each fitting adjacent pair take the (W)-unit board and remove multiples of (q). Minimize, in order,</p>
+<ol data-line="61">
+<li>Count of addresses with <strong>any integer</strong> half-band divisor passing the two-sided rail test.</li>
+<li>Next-prime strikes on the board.</li>
+<li>Distance of the doubled packet midpoint from (2N^2+2N+1), using the half-open packet coordinates.</li>
+<li>Start index.</li>
+</ol>
+<p data-line="66">No conic, factor labels or late-prime list enter this choice. <a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_DragonStaffWaveRingBalance_v400/StaffGuarantee.lean">StaffGuarantee</a> bounds the selected excess cost over a competitor by the competitor’s cover loss minus the selected cover loss. At (N=130,W=30) the selected start 567 costs one contact and start 564 costs zero. The proxy need not maximize actual vacancies.</p>
+<p data-line="68"><a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_DragonStaffWaveRingBalance_v400/StaffAverage.lean">StaffAverage</a> proves the separate pooled criterion. Sum supply and supported charges over the <strong>same</strong> starts. If the net sum is strictly positive, a winning start exists. Overlaps get exactly the same multiplicities on both sides. This is an existence argument, with no addition of overlapping prime counts.</p>
+<p data-line="70"><strong>Timing correction.</strong> <code>first_seven_bound</code> gives (J_h,J_h^\square\ge7h+1) for generated stages (n\ge3). Here (h) denotes block length in waves. Its live interval ends at start index (7h). For a fitting block (N^2&lt;tW) and ((t+h)W\le(N+1)^2), Lean proves (hW\le2N) and (Nh&lt;2t). Already at (N\ge14) this gives (t&gt;7h). The first dark examples compare <strong>addresses</strong> (15\cdot6=90=2.5\cdot6^2) and (360\cdot30=10800=12\cdot30^2). They give no asymptotic bound on the start index. The 30-ruler can go dark well before this relay promotes at (N=315).</p>
+<h2 id="exact-if-gate" data-line="72">Exact IF gate</h2>
+<p data-line="74">The following is the statement in <a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_DragonStaffWaveRingBalance_v400/BalancedPacketRelay.lean">BalancedPacketRelay.lean</a>. The remaining obligation is the argument <code>h</code>. The receiver handles the small shells and stage assignment.</p>
+<pre><code data-line="76" class="language-lean">theorem selected_relay
+    (h : ∀ n N : ℕ, 1 ≤ n → 30 ≤ N →
+      3 * genPrimorial n ≤ 2*N → 2*N &lt; 3 * genPrimorial (n+1) →
+      let B := selectBalancedPacket N (genPrimorial n) (genPrimeAt (n+1))
+      (supportedRays N B).card &lt; (lanternSupply N B).card) :
+    ∀ N : ℕ, 1 ≤ N → ShellPrime N
+</code></pre>
+<p data-line="85">Here <code>supportedRays</code> requires a positive two-chart count on the relaxed debit. Its surplus over matched contacts is a subset of the spill, so its use only improves the unweighted floor. Its two controls are proved in <code>supported_controls</code>. The unrestricted existential <code>BalancedPacketRelay</code> allows choosing a singleton after finding a prime. It would be circular to present that choice as an independent bound.</p>
+<h3 id="one-return-challenge-for-tachikoma--v4000" data-line="87">One return challenge for Tachikoma · v4.00.0</h3>
+<p data-line="89"><strong>Prove the strict sum inequality of <code>pooled_promoted_prime</code> on the generated stage band above.</strong> For each promoted pair, separate each half’s directions whose cofactor floor already forces vacancy. On the remaining directions, bound the supported charges jointly against the primitive chord supply, keeping the endpoint waves at weight one and interior waves at weight two. The target is a total gap of at least one for every shell. Show the same comparison yields no positive certificate after prime deletion or parity reweighting. This would bypass individual ranking and feed the stage split in <code>selected_relay</code> with a pooled witness. No assumed prime inventory, curvature gain, or uniform cell distribution is available.</p>
+<h2 id="reproduction" data-line="91">Reproduction</h2>
+<p data-line="93">See <a href="19c1532384c2.html">Measurements</a> and <a href="cded491839cf.html">the inherited clips</a> for test domains and failures. Run these commands from this directory with the v399 private objects and shared read-only dependencies available.</p>
+<pre><code data-line="95" class="language-bash">bash replay.sh
+bash verify.sh
+sha256sum -c SHA256SUMS
+</code></pre>
+<p data-line="101">The replay compares four runs of each of six scripts. Execute Python with assertions enabled. False-positive fields record successful assertion gates on retained tests. Rejected comparisons have separate counters. All ratios are integral pairs or exact counts. Undefined ratios are excluded or null. <a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_DragonStaffWaveRingBalance_v400/env.sh">env.sh</a> uses the installed v4.36.0-rc1 toolchain. The Lean build writes to private <code>.work/</code> only. The <a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_DragonStaffWaveRingBalance_v400/VERIFIED.log">verification log</a> includes declaration, kernel replay, axiom, Python, and shelf checks. <a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_DragonStaffWaveRingBalance_v400/REPLAYS.log">REPLAYS.log</a> records the four-run hashes.</p>
+<nav><a href="../index.html">All reports</a><a href="../archive/Astra_Kurama9thTail_DragonStaffWaveRingBalance_v400/README.md">Markdown</a><a href="../../ExactFlickerTheorem/research/Astra_Kurama9thTail_DragonStaffWaveRingBalance_v400/README.md">Original in research</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>
