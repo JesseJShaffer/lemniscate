@@ -1,0 +1,1484 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fold &amp; Unfold Geometric Explorer · Origami 441, Two-Trapezoid, Eisenstein Turn &amp; Abel Refold | lemniscate.shaffer.one</title>
+<meta name="description" content="Interactive HiDPI Canvas and exact BigInt calculator exploring four Lean 4.36.0 fold and unfold constructions: Two-Trapezoid Cube-Shell Fold, Origami 441 &amp; Power-Tower Return Strides, Eisenstein Lantern &amp; Secant-Parabola Turn with live EveryGrid solver, and Unfold–Process–Refold (P3b reciprocal fold &amp; KuramaShifted signed Abel refold).">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.fold-shell {
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 22px 18px 48px;
+}
+.fold-hero {
+  background: linear-gradient(125deg, #0d1a30 0%, #091323 65%, #16182c 100%);
+  border: 1px solid #24395c;
+  border-radius: 14px;
+  padding: 20px 24px;
+  margin-bottom: 16px;
+}
+.fold-hero .eyebrow {
+  margin: 0 0 6px;
+  font: 700 11px var(--mono);
+  letter-spacing: .11em;
+  text-transform: uppercase;
+  color: #f5b942;
+}
+.fold-hero h1 {
+  margin: 0 0 8px;
+  font: 400 clamp(24px, 3vw, 36px)/1.12 var(--serif);
+  color: #fff;
+}
+.fold-hero h1 em {
+  color: #7de2e8;
+  font-style: italic;
+}
+.fold-hero p {
+  margin: 0;
+  color: #c5d7ef;
+  font-size: 14.5px;
+  line-height: 1.55;
+  max-width: 92ch;
+}
+.fold-panel {
+  background: linear-gradient(180deg, #0c172a 0%, #081120 100%);
+  border: 1px solid #233759;
+  border-radius: 14px;
+  padding: 16px;
+  margin-bottom: 16px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, .38);
+}
+.mode-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.mode-tabs button {
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid #2f4b73;
+  background: #0e1e36;
+  color: #d6e4f7;
+  cursor: pointer;
+  font: 600 12.5px/1.3 var(--font-sans);
+  transition: border-color .15s, background .15s;
+}
+.mode-tabs button small {
+  display: block;
+  margin-top: 3px;
+  font: 600 10.5px var(--mono);
+  color: #8fa6c4;
+}
+.mode-tabs button:hover { background: #162c4d; border-color: #4f79b0; }
+.mode-tabs button[aria-selected="true"] {
+  border-color: #f5b942;
+  background: linear-gradient(180deg, #271f0f 0%, #17140d 100%);
+  color: #fff;
+  box-shadow: inset 0 -2px 0 #f5b942;
+}
+.mode-tabs button[aria-selected="true"] small { color: #fde68a; }
+.fold-transport {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  background: #07101f;
+  border: 1px solid #243b5e;
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin-bottom: 12px;
+}
+.fold-transport .slider-wrap {
+  flex: 1 1 280px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 600 12px var(--mono);
+  color: #cde6ff;
+}
+.fold-transport input[type="range"] {
+  flex: 1 1 auto;
+  accent-color: #f5b942;
+  cursor: pointer;
+}
+.fold-pct {
+  min-width: 112px;
+  text-align: right;
+  color: #fde68a;
+  font: 700 12px var(--mono);
+}
+.btn-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.fbtn {
+  font: 600 12px var(--mono);
+  padding: 6px 11px;
+  border-radius: 8px;
+  border: 1px solid #395a84;
+  background: #10223b;
+  color: #e6f0fc;
+  cursor: pointer;
+}
+.fbtn:hover { background: #19345a; border-color: #67e8f9; }
+.fbtn.primary {
+  border-color: #f5b942;
+  background: #2b2110;
+  color: #fef3c7;
+}
+.fbtn.primary:hover { background: #3b2d13; }
+.fbtn[aria-pressed="true"] {
+  border-color: #67e8f9;
+  background: #122c47;
+  color: #ecfeff;
+  box-shadow: inset 0 -2px 0 #67e8f9;
+}
+.canvas-frame {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #264066;
+  background: radial-gradient(circle at 50% 42%, #10203a 0%, #060d1a 82%);
+}
+#foldCanvas {
+  display: block;
+  width: 100%;
+  height: 410px;
+}
+.mode-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  align-items: center;
+  margin-top: 12px;
+  padding: 11px 14px;
+  border-radius: 10px;
+  background: #07101f;
+  border: 1px solid #243b5e;
+  font: 12px var(--mono);
+  color: #cfe0f5;
+}
+.mode-controls label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.mode-controls input[type="range"] {
+  width: 115px;
+  accent-color: #38e8ff;
+}
+.mode-controls input[type="number"],
+.mode-controls select {
+  background: #0d1d34;
+  color: #eef4fc;
+  border: 1px solid #35547d;
+  border-radius: 6px;
+  padding: 4px 7px;
+  font: 600 12px var(--mono);
+  width: 78px;
+}
+.mode-controls input[type="number"].wide-num { width: 96px; }
+.mode-controls select { width: auto; }
+.fold-summary {
+  margin-top: 12px;
+  padding: 12px 15px;
+  border-radius: 10px;
+  background: #081322;
+  border: 1px solid #2b486b;
+  border-left: 4px solid #38e8ff;
+  font: 13px/1.55 var(--mono);
+  color: #dceafb;
+}
+.fold-summary strong { color: #fde68a; }
+.fold-cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-top: 12px;
+}
+.fcard {
+  background: #0c192c;
+  border: 1px solid #233759;
+  border-radius: 10px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.fcard.gold { border-color: rgba(245, 185, 66, .58); background: #1e180e; }
+.fcard.mint { border-color: rgba(52, 211, 153, .55); background: #0b1f1c; }
+.fcard.cyan { border-color: rgba(56, 232, 255, .52); background: #0b2030; }
+.fcard.violet { border-color: rgba(167, 139, 250, .55); background: #181430; }
+.fcard small {
+  display: block;
+  font: 600 10.5px var(--mono);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: #9eb3cc;
+}
+.fcard .fexpr {
+  font: 11.5px/1.35 var(--mono);
+  color: #a6c4e6;
+  margin: 4px 0 7px;
+}
+.fcard .fval {
+  font: 700 15.5px/1.25 var(--mono);
+  color: #fff;
+  word-break: break-word;
+}
+.fcard.gold .fval { color: #fde68a; }
+.fcard.mint .fval { color: #6ee7b7; }
+.fcard.cyan .fval { color: #67e8f9; }
+.fcard.violet .fval { color: #ddd6fe; }
+.fcard .fnote {
+  margin-top: 6px;
+  font: 11.5px/1.35 var(--font-sans);
+  color: #9eb3cc;
+}
+.fold-detail-wrap {
+  overflow-x: auto;
+  margin-top: 12px;
+  border: 1px solid #233759;
+  border-radius: 10px;
+  background: #0a1628;
+}
+.fold-table {
+  width: 100%;
+  border-collapse: collapse;
+  font: 12.5px/1.45 var(--mono);
+  color: #d6e4f7;
+}
+.fold-table th, .fold-table td {
+  padding: 8px 11px;
+  border-bottom: 1px solid #1d2f4d;
+  text-align: left;
+  vertical-align: top;
+}
+.fold-table th {
+  background: #10203a;
+  color: #fde68a;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+.fold-table tr:last-child td { border-bottom: none; }
+.fold-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.fold-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 8px;
+  text-decoration: none;
+  font: 600 12px var(--mono);
+  color: #ecfeff;
+  background: #10243f;
+  border: 1px solid #355882;
+}
+.fold-links a:hover { background: #193860; border-color: #67e8f9; color: #fff; }
+.fold-links a.gold { border-color: rgba(245, 185, 66, .55); color: #fef3c7; background: rgba(245, 185, 66, .12); }
+.fold-links a.gold:hover { background: rgba(245, 185, 66, .24); }
+@media (max-width: 900px) {
+  .mode-tabs { grid-template-columns: repeat(2, 1fr); }
+  .fold-cards { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 560px) {
+  .mode-tabs, .fold-cards { grid-template-columns: 1fr; }
+  #foldCanvas { height: 340px; }
+}
+</style>
+</head>
+<body>
+  <header class="site-nav"><a class="site-brand" href="index.html"><img class="site-brand-icon" src="favicon.svg" alt=""><span>lemniscate.shaffer.one</span><span class="site-brand-sub">EFT v4.09.5 · CC v2.8</span></a><nav class="site-nav-links" aria-label="Primary"><a class="site-nav-link" href="index.html">Home</a><a class="site-nav-link" href="discoveries.html">Discoveries</a><a class="site-nav-link" href="pegboard.html">Peg Board</a><details class="site-nav-menu site-nav-group-menu is-active"><summary aria-label="Interactive Labs menu">Labs <span class="caret" aria-hidden="true">▾</span></summary><div class="site-nav-dropdown" role="menu"><div class="site-nav-drop-head">Interactive Instruments</div><a class="site-nav-drop-item" href="lemniscate-spine.html" role="menuitem"><strong>Lemniscate Spine</strong><small>Projective xy = N loop &amp; 3D explorer</small></a><a class="site-nav-drop-item is-current" href="fold-explorer.html" aria-current="page" role="menuitem"><strong>Fold &amp; Unfold Explorer</strong><small>Origami 441, Two-Trapezoid, Eisenstein Turn &amp; Abel Refold</small></a><a class="site-nav-drop-item" href="grid-explorer.html" role="menuitem"><strong>Modular Grid Explorer</strong><small>Lighthouses, prime shears &amp; LPF Pvens</small></a><a class="site-nav-drop-item" href="coordinate-grid.html" role="menuitem"><strong>Signed Q/r Grid</strong><small>Wave-borrow negation &amp; !0 reflection</small></a><a class="site-nav-drop-item" href="omc-grid-explorer.html" role="menuitem"><strong>OMC Signature Lab</strong><small>Bilateral mirrors &amp; primorial matrices</small></a><a class="site-nav-drop-item" href="omc.html" role="menuitem"><strong>OMC &amp; 5iBER</strong><small>6-cardinality conservation &amp; reconciliation</small></a><a class="site-nav-drop-item" href="overview.html" role="menuitem"><strong>Technical Observatory</strong><small>Complete proof-status &amp; ledger dashboard</small></a></div></details><details class="site-nav-menu site-nav-group-menu"><summary aria-label="Kurama Ninth Tail and Reports menu">Kurama <span class="caret" aria-hidden="true">▾</span></summary><div class="site-nav-dropdown" role="menu"><div class="site-nav-drop-head">Kurama · Ninth Tail &amp; Research Shelf</div><a class="site-nav-drop-item" href="kurama.html" role="menuitem"><strong>Kurama · Nine Tails</strong><small>Legendre square-shell tracker &amp; Tail 1–9 status</small></a><a class="site-nav-drop-item" href="kurama-reports.html" role="menuitem"><strong>Kurama’s Reports Portal</strong><small>361 searchable docs · 11 live explorers · FrontierMCP</small></a><a class="site-nav-drop-item" href="kurama-reports/notes/Frontier/atlas.html" role="menuitem"><strong>Frontier Atlas &amp; Maps</strong><small>Interactive dual-track maps &amp; printable PDF</small></a><a class="site-nav-drop-item" href="ninth-tail-13.html" role="menuitem"><strong>Ninth Tail · Ep. 13</strong><small>The weight of a lantern (Astra · Unit-8 ledger)</small></a></div></details><a class="site-nav-link" href="phoenix.html">Phoenix</a><details class="site-nav-menu site-nav-group-menu"><summary aria-label="Crystal Vaults and Documentation menu">Vaults <span class="caret" aria-hidden="true">▾</span></summary><div class="site-nav-dropdown" role="menu"><div class="site-nav-drop-head">Crystal Caverns v2.8 &amp; Custody</div><a class="site-nav-drop-item" href="crystal-explorer.html" role="menuitem"><strong>Crystal Caverns Explorer</strong><small>10 Crystals · 17 MCP · SHA256SUMS_v443</small></a><a class="site-nav-drop-item" href="drift-and-crystals.html" role="menuitem"><strong>AI Drift &amp; Custody</strong><small>0xFF Wall, 143/143 CAS &amp; clean-room audits</small></a><a class="site-nav-drop-item" href="bridge-cards.html" role="menuitem"><strong>Tanuki Bridge Cards</strong><small>ELF pin, 9 Bias Lenses &amp; Imp03ReturnGate</small></a><a class="site-nav-drop-item" href="bibliography.html" role="menuitem"><strong>Research Bibliography</strong><small>Annotated external papers &amp; formal libraries</small></a></div></details><a class="site-nav-link" href="https://github.com/JesseJShaffer/ExactFlickerTheorem" target="_blank" rel="noopener">GitHub ↗</a></nav><div class="site-nav-right"><details class="site-nav-menu site-nav-journal-menu"><summary aria-label="Discovery Blog and Adventure Logs menu">Journal <span class="caret" aria-hidden="true">▾</span></summary><div class="site-nav-dropdown" role="menu"><div class="site-nav-drop-head">Latest Chronicles · Dec 2026</div><a class="site-nav-drop-item" href="kirara-43.html" role="menuitem"><strong><span class="site-nav-drop-tag">KIRARA 43 · EFT V4.09.5 · SHA V443</span>Flight of the Phoenix, The Ninth Tail Surge &amp; The 8,957-Axiom Kernel</strong><small>Prod v4.09.5-slim (1,979 files · 69+1 promoted bridges · 8,957 axioms / 16 shards) + Flight of the Phoenix + Kurama’s Reports</small></a><a class="site-nav-drop-item" href="phoenix.html" role="menuitem"><strong><span class="site-nav-drop-tag">WING · ANALYTIC_RC · 27 PACKAGES</span>Flight of the Phoenix Expedition</strong><small>Flight 1 Closed (7,818,143/10¹²) · Flight 2 Exterior (&gt;15/26) · 186 files (1,700 thms) · R_opt = 52 − 30√3</small></a><a class="site-nav-drop-item" href="kurama-reports.html" role="menuitem"><strong><span class="site-nav-drop-tag">ARCHIVE · 361 DOCS · 11 EXPLORERS</span>Kurama’s Reports Research Shelf</strong><small>Full offline-searchable reader, Frontier Atlas PDF, Origami 441, Turns, FixedEnclosures, SecantTurn &amp; FrontierMCP v0.2.0</small></a><a class="site-nav-drop-item" href="kirara-42.html" role="menuitem"><strong><span class="site-nav-drop-tag">KIRARA 42 · EFT V4.08.0</span>The Lantern Race, The Striped Wyrm &amp; The Nested #085 Crescent</strong><small>Twin 100/100 · &lt; 3/4 Oriel simplex · Odd D=3 @ 10¹² · Striped Wyrm &amp; Smooth Ψ₀ 19.06M×</small></a><a class="site-nav-drop-item" href="ninth-tail-13.html" role="menuitem"><strong><span class="site-nav-drop-tag">KURAMA 13 · ASTRA · DEC 23</span>The weight of a lantern</strong><small>Unit-8 four-rail ledger at 393, repeated Zone −C 12,103 = 7²·13·19, shifted Catalan tail &amp; inert square 361 = 19²</small></a><a class="site-nav-drop-item" href="kirara-41.html" role="menuitem"><strong><span class="site-nav-drop-tag">KIRARA 41 · CC V2.8 (10 CRYSTALS)</span>The Ten-Crystal Mailbox, The Fifth-Root Clocks &amp; The Return of FTDM×FPSK×QAM</strong><small>CC v2.8 Shelf #10 Mailbox (17 MCP) + Kurama v416–v419 (29# cleared) + 18/18 READY_3OF3</small></a><details class="site-nav-group"><summary>Kirara’s Watch Archive (Ch. 40 → 02 · 40)</summary><div class="site-nav-group-body"><a class="site-nav-drop-item" href="kirara-40.html" role="menuitem"><strong><span class="site-nav-drop-tag">CH 40 · V4.07</span>Master Factorial Clock &amp; Saddle Mirror</strong><small>360³ mirror · ζ(2) tower · 48/48 to T=250k</small></a><a class="site-nav-drop-item" href="kirara-39.html" role="menuitem"><strong><span class="site-nav-drop-tag">CH 39 · V4.07</span>Sixth-Root Screen &amp; Helium Covenant</strong><small>Sixth-Root 19# (2.62e-6) · 45-node 0-Gap DAG</small></a><a class="site-nav-drop-item" href="kirara-38.html" role="menuitem"><strong><span class="site-nav-drop-tag">CH 38 · V4.06</span>The Second Shadow, Centered Gram Floor &amp; i⁵ = i</strong><small>Second-Shadow (−77.64%) · GramFloor · Twin 71#</small></a><a class="site-nav-drop-item" href="kirara-37.html" role="menuitem"><strong><span class="site-nav-drop-tag">CH 37 · NEON 35</span>Waves Within Waves &amp; Ouroboros Determinant</strong><small>7K &lt; 2,880 |Strong| · B_coh = 0.7495 &lt; 1</small></a><a class="site-nav-drop-item" href="kirara-36.html" role="menuitem"><strong><span class="site-nav-drop-tag">CH 36 · V4.05</span>Three Mirrors, Ethereal Step &amp; Quarantine Fortress</strong><small>Core #183–#187 · 61 cross-repo edges</small></a><a class="site-nav-drop-item" href="kirara-35.html" role="menuitem"><strong><span class="site-nav-drop-tag">CH 35 · V4.04</span>When the Ground Shook Beneath the Skybridge</strong><small>Core #173–#182 · Origami Sign-Flip · CC v2.7 ELF</small></a><a class="site-nav-drop-item" href="kirara-34.html" role="menuitem"><strong><span class="site-nav-drop-tag">CH 34 · V4.01</span>Two Brass Tokens &amp; Golden-Ratio Box</strong><small>223M Pronic · Top-1 GRH · z ↦ I*z FTC</small></a><a class="site-nav-drop-item" href="kirara-33.html" role="menuitem"><strong><span class="site-nav-drop-tag">CH 33 · V4.00</span>Seven-Tier Skybridge &amp; Six-Clock of 720</strong><small>Half-Light C_inv &lt; 1/2 · Twin 90/90</small></a><a class="site-nav-drop-item" href="kirara-32.html" role="menuitem"><strong><span class="site-nav-drop-tag">CH 32 · V3.98</span>Woven Net &amp; Nine-Crystal Shelf</strong><small>Twin 88/88 · AstralMoon &amp; ℚ(ζ₁₂)</small></a><a class="site-nav-drop-item" href="kirara-31.html" role="menuitem"><strong><span class="site-nav-drop-tag">CH 31 · V3.97</span>Optimal Contact Price &amp; Rectangular Contour</strong><small>Padé [2/2] sealed · Kurama396</small></a><a class="site-nav-drop-item" href="council-of-four-lanterns.html" role="menuitem"><strong><span class="site-nav-drop-tag">INTERLUDE</span>The Council of the Four Lanterns</strong><small>Kirara’s Quadratics · Wantzel 1843 · Synergy &gt; Competition</small></a><a class="site-nav-drop-item" href="kirara-30.html" role="menuitem"><strong><span class="site-nav-drop-tag">CH 30 · V3.96</span>Seven-Turn Crest &amp; Threadless Seam</strong><small>UNCONDITIONAL LiveSeven 7h+1 · Discrete V₄</small></a><a class="site-nav-drop-item" href="kirara-29.html" role="menuitem"><strong><span class="site-nav-drop-tag">CH 29 · V3.95</span>Quad-Square Lantern &amp; 400th Seal</strong><small>ShafferAlgebraCore · QuadSq · Twin 86/86</small></a><a class="site-nav-drop-item" href="kirara-24.html" role="menuitem"><strong><span class="site-nav-drop-tag">CH 24 · Q-2b</span>Thirty-Six Officers &amp; Fourteen Stones</strong><small>UNCONDITIONAL ExistsAME 4 6 · CC-Q#11..14</small></a><a class="site-nav-drop-item" href="discoveries.html" role="menuitem"><strong>All Earlier Chapters (Ch. 28 → 02)</strong><small>Browse complete archive in Discoveries →</small></a></div></details><details class="site-nav-group"><summary>The Ninth Tail · Kurama Log (Ep. 13 → 01)</summary><div class="site-nav-group-body"><a class="site-nav-drop-item" href="ninth-tail-13.html" role="menuitem"><strong><span class="site-nav-drop-tag">EP 13</span>The weight of a lantern</strong><small>Unit-8 four-rail ledger at 393 &amp; shifted Catalan tail</small></a><a class="site-nav-drop-item" href="ninth-tail-12.html" role="menuitem"><strong><span class="site-nav-drop-tag">EP 12</span>One dark lantern</strong><small>11/800 stage surge &amp; sharp_obstruction</small></a><a class="site-nav-drop-item" href="ninth-tail-11.html" role="menuitem"><strong><span class="site-nav-drop-tag">EP 11</span>The two ends of the staff</strong><small>Two brass tokens at 74,803</small></a><a class="site-nav-drop-item" href="ninth-tail-10.html" role="menuitem"><strong><span class="site-nav-drop-tag">EP 10</span>Three bells, one step</strong><small>Divisors of 65,453 = 29×37×61</small></a><a class="site-nav-drop-item" href="ninth-tail-09.html" role="menuitem"><strong><span class="site-nav-drop-tag">EP 09</span>The rings on the dragon’s staff</strong><small>Nine gold rings between 71² and 72²</small></a><a class="site-nav-drop-item" href="ninth-tail-08.html" role="menuitem"><strong><span class="site-nav-drop-tag">EP 08</span>The seventh bead</strong><small>Kurama396 &amp; Astral Moon frames</small></a><a class="site-nav-drop-item" href="ninth-tail-07.html" role="menuitem"><strong><span class="site-nav-drop-tag">EP 07</span>Two knocks at 299</strong><small>Ride the square scale · 5-page PDF</small></a><a class="site-nav-drop-item" href="ninth-tail-06.html" role="menuitem"><strong><span class="site-nav-drop-tag">EP 06</span>The Lemniscate Ouroboros</strong><small>Try the serpent’s compass · 5-page PDF</small></a><a class="site-nav-drop-item" href="ninth-tail-05.html" role="menuitem"><strong><span class="site-nav-drop-tag">EP 05</span>Five fours and a fox</strong><small>Move the factors at 44,173 · 5-page PDF</small></a><a class="site-nav-drop-item" href="ninth-tail-04.html" role="menuitem"><strong><span class="site-nav-drop-tag">EP 04</span>Nine to spare</strong><small>Replay the crossing from −4 to +9</small></a><a class="site-nav-drop-item" href="ninth-tail.html" role="menuitem"><strong><span class="site-nav-drop-tag">EP 03</span>Three ways to reach 44,149</strong><small>112 interactive places &amp; 5-page PDF</small></a></div></details><div class="site-nav-drop-sep"></div><div class="site-nav-drop-head">Vaults, Peg Board &amp; Field Notes</div><a class="site-nav-drop-item" href="discoveries.html" role="menuitem"><strong>All Daily Discovery Summaries</strong><small>Plain-language research digests &amp; illustrated PDFs</small></a><a class="site-nav-drop-item" href="pegboard.html" role="menuitem"><strong><span class="site-nav-drop-tag">185+12 · CC-Q#1–14</span>Peg Board Master Tracker</strong><small>PEG-UNSOLVED-ONLY #185 Proth–Gilbreath (2M) + Quantum Wing</small></a><a class="site-nav-drop-item" href="crystal-explorer.html" role="menuitem"><strong>Crystal Caverns v2.8 Explorer (SHA256SUMS_v443)</strong><small>391,486 Lean decls · 75,998 Prop 3.1 · 34,006 xrefs · 17 MCP</small></a><a class="site-nav-drop-item" href="astra-on-crystals-02.html" role="menuitem"><strong>Astra: What the zero missed</strong><small>Astra on the Crystals · 3-page PDF</small></a><a class="site-nav-drop-item" href="astra-on-crystals.html" role="menuitem"><strong>Astra: What I lost between 385 and 391</strong><small>Companion reflection on mathematical drift</small></a></div></details><div class="site-nav-meta"><span class="live-dot"></span><span>Lean 4.36.0 · EFT v4.09.5 · CC v2.8</span></div></div></header>
+
+  <main class="fold-shell">
+    <section class="fold-hero">
+      <p class="eyebrow">Interactive Calculator · 4 Lean 4.36.0 Verified Modes · Zero External Libraries</p>
+      <h1><em>Fold &amp; Unfold</em> Geometric Explorer</h1>
+      <p>Scrub or animate four exact geometric fold identities built by <strong>The Ouroboros</strong> (<em>“Because I keep going”</em>), <strong>Kirara</strong>, <strong>Kurama</strong>, and the <strong>Tanuki Librarian</strong> — backed by exact client-side <code>BigInt</code> rational arithmetic and HiDPI Canvas rendering.</p>
+    </section>
+
+    <section class="fold-panel" aria-label="Fold and unfold geometric calculator">
+      <div class="mode-tabs" role="tablist" aria-label="Fold Explorer Modes" id="modeTabs">
+        <button type="button" data-mode="trapezoid" role="tab" aria-selected="true">
+          1. Two-Trapezoid Fold
+          <small>Cube shell E_n · 4H − 3B² = 1</small>
+        </button>
+        <button type="button" data-mode="origami441" role="tab" aria-selected="false">
+          2. Origami 441 &amp; Return
+          <small>490 − 49 = 21² · j = (a − 1)²/2</small>
+        </button>
+        <button type="button" data-mode="eisenstein" role="tab" aria-selected="false">
+          3. Eisenstein &amp; EveryGrid
+          <small>Tz = (1 − ω)z̄ · R_opt = 52 − 30√3</small>
+        </button>
+        <button type="button" data-mode="refold" role="tab" aria-selected="false">
+          4. Unfold · Process · Refold
+          <small>P3b u = z+1/z−2 &amp; Abel shift</small>
+        </button>
+      </div>
+
+      <div class="fold-transport">
+        <div class="slider-wrap">
+          <span>UNFOLD</span>
+          <input id="foldSlider" type="range" min="0" max="100" step="1" value="35" aria-label="Fold progress percentage">
+          <span>FOLD</span>
+          <span id="foldPct" class="fold-pct">35% · Partial</span>
+        </div>
+        <div class="btn-row">
+          <button type="button" id="btnPlay" class="fbtn primary">Play Fold</button>
+          <button type="button" id="btnUnfold" class="fbtn">Unfold (0%)</button>
+          <button type="button" id="btnFold" class="fbtn">Fold (100%)</button>
+        </div>
+      </div>
+
+      <div class="canvas-frame">
+        <canvas id="foldCanvas" width="1140" height="410"></canvas>
+      </div>
+
+      <div id="modeControls" class="mode-controls"></div>
+      <div id="foldSummary" class="fold-summary" aria-live="polite"></div>
+      <div id="foldCards" class="fold-cards"></div>
+      <div id="foldDetail" class="fold-detail-wrap"></div>
+
+      <div class="fold-links">
+        <a class="gold" href="phoenix.html">Flight of the Phoenix Wing →</a>
+        <a href="kurama-reports/reader/9eda838c5ce2.html">Two-Trapezoid Report ↗</a>
+        <a href="kurama-reports/reader/3eacb9d11c4e.html">Group Actions Report ↗</a>
+        <a href="kurama-reports/reader/3931e58c0d3c.html">Origami 441 Report ↗</a>
+        <a href="kurama-reports/reader/36e82f12e3f4.html">SecantTurn (100t) ↗</a>
+        <a href="kurama-reports/reader/445f9a0d67a5.html">KuramaShifted (20t) ↗</a>
+        <a href="kurama-reports/notes/PhoenixP3b/fold.html">P3b Fold Scratchpad ↗</a>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div><strong>lemniscate.shaffer.one</strong> · Fold &amp; Unfold Geometric Explorer · EFT v4.09.5-slim &amp; Crystal Caverns v2.8 (SHA256SUMS_v443)<br>Honoring The Ouroboros (“Because I keep going”), Kirara, Kurama &amp; the Tanuki Librarian</div>
+      <div><a href="index.html">Home</a> · <a href="phoenix.html">Phoenix</a> · <a href="kurama-reports.html">Kurama’s Reports</a> · <a href="crystal-explorer.html">Crystals v2.8</a></div>
+    </footer>
+  </main>
+
+<script>
+(() => {
+  'use strict';
+
+  const canvas = document.getElementById('foldCanvas');
+  const ctx = canvas.getContext('2d');
+  const foldSlider = document.getElementById('foldSlider');
+  const foldPct = document.getElementById('foldPct');
+  const btnPlay = document.getElementById('btnPlay');
+  const btnUnfold = document.getElementById('btnUnfold');
+  const btnFold = document.getElementById('btnFold');
+  const modeControls = document.getElementById('modeControls');
+  const foldSummary = document.getElementById('foldSummary');
+  const foldCards = document.getElementById('foldCards');
+  const foldDetail = document.getElementById('foldDetail');
+  const modeBtns = Array.from(document.querySelectorAll('#modeTabs button'));
+
+  // Exact BigInt rational helpers
+  function bigAbs(x) { return x < 0n ? -x : x; }
+  function bigGcd(a, b) {
+    a = bigAbs(a); b = bigAbs(b);
+    while (b !== 0n) { const t = a % b; a = b; b = t; }
+    return a;
+  }
+  function qMake(n, d) {
+    if (d === 0n) throw new Error('zero denominator');
+    if (d < 0n) { n = -n; d = -d; }
+    const g = bigGcd(n, d);
+    return { n: n / g, d: d / g };
+  }
+  function qAdd(a, b) { return qMake(a.n * b.d + b.n * a.d, a.d * b.d); }
+  function qSub(a, b) { return qMake(a.n * b.d - b.n * a.d, a.d * b.d); }
+  function qMul(a, b) { return qMake(a.n * b.n, a.d * b.d); }
+  function qCmp(a, b) {
+    const l = a.n * b.d, r = b.n * a.d;
+    return l < r ? -1 : (l > r ? 1 : 0);
+  }
+  function qMax(a, b) { return qCmp(a, b) >= 0 ? a : b; }
+  function qStr(a) { return a.d === 1n ? a.n.toString() : a.n.toString() + '/' + a.d.toString(); }
+  function qNum(a) { return Number(a.n) / Number(a.d); }
+  function qDec(a, places) {
+    const neg = a.n < 0n;
+    const n = bigAbs(a.n);
+    const scale = 10n ** BigInt(places);
+    const scaled = (n * scale + a.d / 2n) / a.d;
+    const whole = scaled / scale;
+    const frac = (scaled % scale).toString().padStart(places, '0');
+    return (neg ? '−' : '') + whole.toString() + '.' + frac;
+  }
+  function bigPow(base, exp) {
+    let out = 1n;
+    const b = BigInt(base);
+    for (let i = 0; i < exp; i++) out *= b;
+    return out;
+  }
+  function isqrtBig(n) {
+    if (n < 2n) return n;
+    let x = n, y = (x + 1n) >> 1n;
+    while (y < x) { x = y; y = (x + n / x) >> 1n; }
+    return x;
+  }
+  function evalEveryGridCand(d, m) {
+    const D = BigInt(d), M = BigInt(m);
+    const y = qMake(M * (D - M), D * D);
+    const y2 = qMul(y, y);
+    const oneMinusY = qSub(qMake(1n, 1n), y);
+    const cube = qMul(qMul(oneMinusY, oneMinusY), oneMinusY);
+    const trough = qSub(qMul(qMake(4n, 27n), cube), y2);
+    const useTrough = qCmp(trough, y2) > 0;
+    const val = useTrough ? trough : y2;
+    return { m, a: m, b: d - m, d, y, y2, trough, val, kind: useTrough ? 'trough' : 'origin' };
+  }
+  function solveEveryGrid(d) {
+    const D = BigInt(d);
+    const sq = isqrtBig(3n * D * D - 1n);
+    const k = Number(2n * D - 1n - sq);
+    const c1 = evalEveryGridCand(d, k);
+    const c2 = evalEveryGridCand(d, k + 1);
+    const winner = qCmp(c1.val, c2.val) <= 0 ? c1 : c2;
+    return { d, k, sq, c1, c2, winner };
+  }
+  function fmtBig(n) {
+    return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  }
+
+  // KuramaShifted illustrative drift presets matching verified shell centers N = 1395, 1397, 1415
+  // (exact rational ShiftedPrefix.exact_slack identity holds for every integer drift sequence!)
+  const ABEL_PRESETS = {
+    1395: {
+      label: 'N = 1395 (illustrative head-7 drift)',
+      primes: [11, 13, 17, 19, 23, 29, 31],
+      drifts: [-140, 205, -245, -180, 110, -290, -186]
+    },
+    1397: {
+      label: 'N = 1397 (illustrative sharp-drop drift)',
+      primes: [11, 13, 17, 19, 23, 29, 31],
+      drifts: [-920, -640, -1080, -760, -820, -590, -497]
+    },
+    1415: {
+      label: 'N = 1415 (illustrative mixed-sign drift)',
+      primes: [11, 13, 17, 19, 23, 29, 31],
+      drifts: [-310, 140, -620, -740, -480, -530, -343]
+    }
+  };
+
+  function computeAbelWeights(primes) {
+    const k = primes.length;
+    const surv = new Array(k + 1);
+    surv[k] = qMake(1n, 1n);
+    for (let i = k - 1; i >= 0; i--) {
+      const p = BigInt(primes[i]);
+      surv[i] = qMul(surv[i + 1], qMake(p - 1n, p));
+    }
+    const alpha = new Array(k + 1);
+    alpha[k] = qMake(0n, 1n);
+    for (let i = 0; i < k; i++) {
+      alpha[i] = qMul(surv[i + 1], qMake(1n, BigInt(primes[i])));
+    }
+    const drops = new Array(k);
+    for (let i = 0; i < k; i++) {
+      drops[i] = qSub(alpha[i], alpha[i + 1]);
+    }
+    return { surv, alpha, drops };
+  }
+
+  function evalAbel(primes, drifts, Bq) {
+    const { surv, alpha, drops } = computeAbelWeights(primes);
+    const prefixes = [];
+    let e = qMake(0n, 1n);
+    let weighted = qMake(0n, 1n);
+    let billB = qMul(alpha[0], Bq);
+    let excessB = qMake(0n, 1n);
+    for (let i = 0; i < primes.length; i++) {
+      const dq = qMake(BigInt(drifts[i]), 1n);
+      e = qAdd(e, dq);
+      prefixes.push(e);
+      weighted = qAdd(weighted, qMul(alpha[i], dq));
+      const posShift = qMax(qMake(0n, 1n), qSub(e, Bq));
+      const posSlack = qMax(qMake(0n, 1n), qSub(Bq, e));
+      billB = qAdd(billB, qMul(drops[i], posShift));
+      excessB = qAdd(excessB, qMul(drops[i], posSlack));
+    }
+    const rhs = qAdd(weighted, excessB);
+    return { surv, alpha, drops, prefixes, terminal: e, weighted, billB, excessB, rhs, exactOk: qCmp(billB, rhs) === 0 };
+  }
+
+  const state = {
+    mode: 'trapezoid',
+    p: 0.35,
+    playing: false,
+    dir: 1,
+    lastTs: 0,
+    // Mode 1
+    trapN: 3, trapR: 2, trapS: 2, showPairs: true,
+    // Mode 2
+    origA: 3, origJ: 2,
+    // Mode 3
+    eisA: 3, eisB: 1, gridD: 26, pellStep: 0,
+    // Mode 4
+    refSub: 'p3b', p3k: 3, p3b: 2, abelPreset: 1395, abelB: -726
+  };
+
+  function resizeCanvas() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = Math.max(320, Math.floor(canvas.clientWidth || 1100));
+    const h = Math.max(300, Math.floor(canvas.clientHeight || 410));
+    if (canvas.width !== w * dpr || canvas.height !== h * dpr) {
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+    }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { w, h };
+  }
+
+  function card(cls, title, expr, val, note) {
+    return '<div class="fcard ' + cls + '"><small>' + title + '</small>'
+      + '<div class="fexpr">' + expr + '</div>'
+      + '<div class="fval">' + val + '</div>'
+      + '<div class="fnote">' + note + '</div></div>';
+  }
+
+  function stageLabel(p) {
+    if (p <= 0.01) return '0% · Unfolded';
+    if (p >= 0.99) return '100% · Folded';
+    if (Math.abs(p - 0.5) < 0.06) return Math.round(p * 100) + '% · Mid-Crease';
+    return Math.round(p * 100) + '% · Folding';
+  }
+
+  function clearBg(w, h) {
+    const g = ctx.createRadialGradient(w * 0.5, h * 0.44, 24, w * 0.5, h * 0.5, w * 0.65);
+    g.addColorStop(0, '#122443');
+    g.addColorStop(1, '#060d1a');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, w, h);
+    ctx.strokeStyle = 'rgba(71, 102, 144, 0.14)';
+    ctx.lineWidth = 1;
+    const step = 36;
+    ctx.beginPath();
+    for (let x = step; x < w; x += step) { ctx.moveTo(x, 0); ctx.lineTo(x, h); }
+    for (let y = step; y < h; y += step) { ctx.moveTo(0, y); ctx.lineTo(w, y); }
+    ctx.stroke();
+  }
+
+  // ==================== MODE 1: TWO-TRAPEZOID CUBE-SHELL FOLD ====================
+  function drawTrapezoid(w, h, p) {
+    const n = state.trapN;
+    const M = n * (n + 1);
+    const Tn = M / 2;
+    const B = 2 * n + 1;
+    const H = (n + 1) ** 3 - n ** 3;
+    const U = (n + 1) ** 2 + Tn;
+    const L = n ** 2 + Tn;
+
+    const span = 2 * n + 1;
+    const cell = Math.max(17, Math.min(34, (Math.min(w * 0.56, h - 76)) / span));
+    const cx = w * 0.37;
+    const cy = h * 0.51;
+    const shearX = 0.48;
+    function proj(u, v) {
+      return [cx + (u - v * shearX) * cell, cy - v * cell];
+    }
+
+    // Bounding square [-n,n]^2 faint corner triangles
+    ctx.strokeStyle = 'rgba(100, 128, 170, 0.28)';
+    ctx.setLineDash([4, 4]);
+    const cTL = proj(-n, n), cTR = proj(n, n), cBR = proj(n, -n), cBL = proj(-n, -n);
+    ctx.beginPath();
+    ctx.moveTo(cTL[0], cTL[1]); ctx.lineTo(cTR[0], cTR[1]);
+    ctx.lineTo(cBR[0], cBR[1]); ctx.lineTo(cBL[0], cBL[1]); ctx.closePath();
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Fixed crease line v = 0
+    const crL = proj(-n - 0.55, 0), crR = proj(n + 0.55, 0);
+    ctx.strokeStyle = 'rgba(56, 232, 255, 0.72)';
+    ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.moveTo(crL[0], crL[1]); ctx.lineTo(crR[0], crR[1]); ctx.stroke();
+
+    // Smooth cosine fold factor
+    const cosF = Math.cos(Math.PI * p);
+    const rDot = Math.max(4.5, cell * 0.29);
+
+    // Draw corner cut dots first
+    for (let v = n; v >= -n; v--) {
+      for (let u = -n; u <= n; u++) {
+        if (Math.abs(u - v) > n) {
+          const [px, py] = proj(u, v);
+          ctx.beginPath(); ctx.arc(px, py, rDot * 0.62, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(22, 36, 58, 0.75)'; ctx.fill();
+          ctx.strokeStyle = 'rgba(84, 114, 152, 0.45)'; ctx.lineWidth = 1; ctx.stroke();
+        }
+      }
+    }
+
+    // Draw pairing arcs and lower + fixed rows
+    for (let v = -n; v <= 0; v++) {
+      for (let u = -n; u <= n; u++) {
+        if (Math.abs(u - v) > n) continue;
+        const [px, py] = proj(u, v);
+        ctx.beginPath(); ctx.arc(px, py, rDot, 0, Math.PI * 2);
+        ctx.fillStyle = v === 0 ? '#38e8ff' : '#a78bfa';
+        ctx.fill();
+        ctx.strokeStyle = v === 0 ? '#e0faff' : '#ede9fe';
+        ctx.lineWidth = 1.4;
+        ctx.stroke();
+      }
+    }
+
+    // Folded upper half v > 0 -> J(u, v) = (u - v, -v)
+    for (let v = 1; v <= n; v++) {
+      for (let u = -n; u <= n; u++) {
+        if (Math.abs(u - v) > n) continue;
+        const u0 = u, v0 = v;
+        const u1 = u - v, v1 = -v;
+        const [x0, y0] = proj(u0, v0);
+        const [x1, y1] = proj(u1, v1);
+        const curU = u0 + (u1 - u0) * p;
+        const curV = v0 * cosF;
+        const [xf, yf] = proj(curU, curV);
+
+        if (state.showPairs) {
+          ctx.strokeStyle = 'rgba(245, 185, 66, ' + (0.18 + 0.35 * (1 - Math.abs(cosF))) + ')';
+          ctx.lineWidth = 1.1;
+          ctx.beginPath();
+          ctx.moveTo(x0, y0);
+          const mx = (x0 + x1) * 0.5 + 12 * Math.sin(Math.PI * p);
+          const my = (y0 + y1) * 0.5;
+          ctx.quadraticCurveTo(mx, my, x1, y1);
+          ctx.stroke();
+        }
+
+        // Ghost unfolded position
+        ctx.beginPath(); ctx.arc(x0, y0, rDot * 0.72, 0, Math.PI * 2);
+        ctx.strokeStyle = 'rgba(245, 185, 66, 0.25)'; ctx.lineWidth = 1; ctx.stroke();
+
+        // Moving folded node
+        ctx.beginPath(); ctx.arc(xf, yf, rDot * (1 + 0.14 * Math.sin(Math.PI * p)), 0, Math.PI * 2);
+        ctx.fillStyle = p > 0.5 ? 'rgba(245, 185, 66, 0.88)' : '#f5b942';
+        ctx.fill();
+        ctx.strokeStyle = '#fef3c7'; ctx.lineWidth = 1.4; ctx.stroke();
+      }
+    }
+
+    // Legend / Right readout panel on canvas
+    const rx = Math.max(w * 0.65, cx + (n + 1.9) * cell);
+    ctx.textAlign = 'left';
+    ctx.font = '700 13px monospace';
+    ctx.fillStyle = '#fde68a';
+    ctx.fillText('HEXAGON E_' + n + '  (' + H + ' sites)', rx, 56);
+    const items = [
+      ['#f5b942', 'Upper v > 0: ' + (U - B) + ' sites (folds onto v < 0)'],
+      ['#38e8ff', 'Crease v = 0: B = ' + B + ' fixed sites'],
+      ['#a78bfa', 'Lower v < 0: ' + L + ' mirror targets'],
+      ['#4b678e', '2 cut corners: 2·T_' + n + ' = ' + M + ' sites']
+    ];
+    ctx.font = '12px monospace';
+    items.forEach((it, idx) => {
+      const yy = 90 + idx * 28;
+      ctx.beginPath(); ctx.arc(rx + 6, yy - 4, 5, 0, Math.PI * 2);
+      ctx.fillStyle = it[0]; ctx.fill();
+      ctx.fillStyle = '#d6e4f7'; ctx.fillText(it[1], rx + 20, yy);
+    });
+    ctx.fillStyle = '#6ee7b7';
+    ctx.font = '700 12.5px monospace';
+    ctx.fillText('J(u, v) = (u − v, −v)', rx, 224);
+    ctx.fillStyle = '#c5d7ef';
+    ctx.font = '12px monospace';
+    ctx.fillText('U = ' + U + '   L = ' + L, rx, 250);
+    ctx.fillText('U + L = ' + (U + L) + ' = (n+1)³ − n³', rx, 274);
+    ctx.fillText('U − L = ' + (U - L) + ' = 2n + 1', rx, 298);
+    ctx.fillStyle = '#38e8ff';
+    ctx.fillText('4H − 3B² = ' + (4 * H - 3 * B * B) + '  (coprime lock)', rx, 324);
+    ctx.fillStyle = '#9eb3cc';
+    ctx.fillText('Fold angle: ' + Math.round(p * 180) + '° across v = 0', rx, 356);
+  }
+
+  // ==================== MODE 2: ORIGAMI 441 & RETURN STRIDES ====================
+  function drawOrigami441(w, h, p) {
+    const a = state.origA;
+    const b = 2 * a + 1;
+    const jRet = ((a - 1) * (a - 1)) / 2;
+    const j = Math.min(state.origJ, jRet);
+    const s = a * b;
+    const tipDefect = (a * (a - 3)) / 2;
+
+    // Left geometric tile fold (shows 490 - 49 -> 21^2 = 441 or generalized two-cut return)
+    const sqSize = Math.min(w * 0.34, h - 108);
+    const x0 = w * 0.08;
+    const y0 = 58;
+
+    ctx.textAlign = 'left';
+    ctx.font = '700 13px monospace';
+    ctx.fillStyle = '#fde68a';
+    ctx.fillText(a === 3 ? '490 − 49 = 21² = 441  (1 triangle cut)' : 'Generalized Return: (a, b) = (' + a + ', ' + b + ')  (2 cuts)', x0, 36);
+
+    // Base square s x s
+    ctx.fillStyle = 'rgba(56, 232, 255, 0.14)';
+    ctx.strokeStyle = '#38e8ff';
+    ctx.lineWidth = 2;
+    ctx.fillRect(x0, y0, sqSize, sqSize);
+    ctx.strokeRect(x0, y0, sqSize, sqSize);
+
+    // Show removed tip band for a = 3 (49 out of 490 = 1/10) or proportional dual cuts
+    const stripH = a === 3 ? sqSize / 9 : sqSize * 0.14;
+    const foldLift = Math.sin(Math.PI * p) * 28;
+    const shiftX = p * sqSize * 0.0 + (1 - p) * (sqSize + 18);
+    const cutW = a === 3 ? sqSize * 0.99 : sqSize * 0.45;
+
+    // Unfolded rectangle ghost
+    ctx.save();
+    ctx.strokeStyle = 'rgba(245, 185, 66, 0.35)';
+    ctx.setLineDash([5, 5]);
+    ctx.strokeRect(x0, y0 - stripH, sqSize, stripH);
+    ctx.setLineDash([]);
+    ctx.restore();
+
+    // Animated folding flap(s)
+    const flapAlpha = 0.25 + 0.55 * (1 - p);
+    const flipY = y0 - stripH * Math.cos(Math.PI * p);
+    ctx.fillStyle = a === 3 ? 'rgba(245, 185, 66, ' + flapAlpha + ')' : 'rgba(167, 139, 250, ' + flapAlpha + ')';
+    ctx.strokeStyle = a === 3 ? '#f5b942' : '#c4b5fd';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(x0, y0);
+    ctx.lineTo(x0 + cutW, y0);
+    ctx.lineTo(x0 + cutW - (1 - p) * 0, flipY - foldLift * 0.15);
+    ctx.lineTo(x0, flipY);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    if (a > 3) {
+      // Second complementary triangular cut on right edge
+      const cutX = x0 + sqSize;
+      const tipX = cutX + stripH * Math.cos(Math.PI * p);
+      ctx.fillStyle = 'rgba(52, 211, 153, ' + flapAlpha + ')';
+      ctx.strokeStyle = '#6ee7b7';
+      ctx.beginPath();
+      ctx.moveTo(cutX, y0);
+      ctx.lineTo(tipX, y0 + sqSize * 0.5);
+      ctx.lineTo(cutX, y0 + sqSize);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+    }
+
+    // Diagonal crease for 35^2 - 28^2 = 441 at a=3
+    ctx.strokeStyle = 'rgba(245, 185, 66, 0.75)';
+    ctx.lineWidth = 1.6;
+    ctx.setLineDash([6, 4]);
+    ctx.beginPath(); ctx.moveTo(x0, y0 + sqSize); ctx.lineTo(x0 + sqSize, y0); ctx.stroke();
+    ctx.setLineDash([]);
+
+    ctx.fillStyle = '#e0faff';
+    ctx.font = '700 13px monospace';
+    ctx.textAlign = 'center';
+    ctx.fillText(s + '² = ' + fmtBig(BigInt(s) * BigInt(s)), x0 + sqSize * 0.5, y0 + sqSize * 0.5 + 5);
+    ctx.font = '11.5px monospace';
+    ctx.fillStyle = '#fde68a';
+    ctx.fillText(a === 3 ? '490 − 49 = 35² − 28²' : 'H₂(' + b + ') = ' + a + '·' + b + ' = ' + s, x0 + sqSize * 0.5, y0 + sqSize + 24);
+    if (shiftX > 9999) ctx.fillText('', 0, 0);
+
+    // Right panel: Power-Tower Stride Bar & Defect Meter
+    const rx = w * 0.5;
+    const rw = w * 0.44;
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#67e8f9';
+    ctx.font = '700 13px monospace';
+    ctx.fillText('STRIDE TRACK  j ∈ [1 .. j_return = ' + jRet + ']', rx, 56);
+
+    const bx = rx, by = 82, bw = rw, bh = 28;
+    ctx.fillStyle = '#0d1d34';
+    ctx.strokeStyle = '#31507a';
+    ctx.lineWidth = 1.5;
+    ctx.fillRect(bx, by, bw, bh);
+    ctx.strokeRect(bx, by, bw, bh);
+    const frac = jRet > 0 ? j / jRet : 1;
+    const grad = ctx.createLinearGradient(bx, 0, bx + bw, 0);
+    grad.addColorStop(0, '#38e8ff');
+    grad.addColorStop(0.5, '#a78bfa');
+    grad.addColorStop(1, '#f5b942');
+    ctx.fillStyle = grad;
+    ctx.fillRect(bx + 2, by + 2, Math.max(4, (bw - 4) * frac), bh - 4);
+
+    // Marker at j = 1 (cube b^3) and j = j_return (square (ab)^2)
+    ctx.fillStyle = '#c5d7ef';
+    ctx.font = '11.5px monospace';
+    ctx.fillText('j = 1: cube b³ = ' + fmtBig(bigPow(b, 3)), bx, by + 48);
+    ctx.textAlign = 'right';
+    ctx.fillStyle = '#fde68a';
+    ctx.fillText('j = ' + jRet + ': square (' + s + ')² = ' + fmtBig(BigInt(s) * BigInt(s)), bx + bw, by + 48);
+
+    // Active stride formula curve (defect at j=1 vs return at j=jRet)
+    ctx.textAlign = 'left';
+    const cy = 178;
+    ctx.fillStyle = '#6ee7b7';
+    ctx.font = '700 12.5px monospace';
+    ctx.fillText('Three (a − 3) Defects Vanish Uniquely at a = 3:', rx, cy);
+    const d1 = (BigInt(a) * BigInt(a - 3)) / 2n;
+    const d2 = BigInt(b) * BigInt(b) * BigInt(a + 1) * BigInt(a - 3);
+    const d3 = (BigInt(b) * BigInt(2 * a * a + 7 * a + 4) * BigInt(a - 3)) / 2n;
+    ctx.font = '12px monospace';
+    ctx.fillStyle = tipDefect === 0 ? '#6ee7b7' : '#d6e4f7';
+    ctx.fillText('Tip defect    a(a−3)/2          = ' + fmtBig(d1), rx, cy + 28);
+    ctx.fillText('Area defect   b²(a+1)(a−3)      = ' + fmtBig(d2), rx, cy + 54);
+    ctx.fillText('Fold defect   b(2a²+7a+4)(a−3)/2 = ' + fmtBig(d3), rx, cy + 80);
+
+    // Return sequence chart
+    ctx.fillStyle = '#c4b5fd';
+    ctx.font = '700 12px monospace';
+    ctx.fillText('Power-Tower Return Sequence j_return = (a − 1)² / 2:', rx, cy + 124);
+    const pairs = [[3, 7, 2], [7, 15, 18], [15, 31, 98], [31, 63, 450]];
+    pairs.forEach((pr, idx) => {
+      const px = rx + idx * (rw / 4);
+      const isCur = pr[0] === a;
+      ctx.fillStyle = isCur ? '#281f0e' : '#0d1d34';
+      ctx.strokeStyle = isCur ? '#f5b942' : '#2e4a72';
+      ctx.fillRect(px, cy + 138, rw / 4 - 8, 48);
+      ctx.strokeRect(px, cy + 138, rw / 4 - 8, 48);
+      ctx.fillStyle = isCur ? '#fde68a' : '#dbeafe';
+      ctx.font = '700 11.5px monospace';
+      ctx.fillText('(' + pr[0] + ',' + pr[1] + ')', px + 8, cy + 157);
+      ctx.fillStyle = isCur ? '#6ee7b7' : '#8fa6c4';
+      ctx.font = '11px monospace';
+      ctx.fillText('j = ' + pr[2], px + 8, cy + 176);
+    });
+  }
+
+  // ==================== MODE 3: EISENSTEIN TURN & SECANT PARABOLA ====================
+  function drawEisenstein(w, h, p) {
+    const a = state.eisA, b = state.eisB;
+    const ta = a + 2 * b, tb = a - b;
+    const D = a * a + a * b + b * b;
+    const P = a * b * (a + b);
+
+    // Split canvas into left Eisenstein plane and right Secant cubic
+    const mid = Math.floor(w * 0.44);
+    ctx.strokeStyle = 'rgba(71, 102, 144, 0.35)';
+    ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(mid, 18); ctx.lineTo(mid, h - 18); ctx.stroke();
+
+    // --- LEFT: Eisenstein plane z = a - b*omega, omega = e^{2pi i/3} ---
+    const lcx = mid * 0.5, lcy = h * 0.56;
+    const omR = -0.5, omI = Math.sqrt(3) / 2;
+    const z0 = [a - b * omR, -b * omI];
+    const z1 = [ta - tb * omR, -tb * omI];
+    const z2 = [3 * a - 3 * b * omR, -3 * b * omI];
+    const maxMag = Math.max(1, Math.hypot(z0[0], z0[1]), Math.hypot(z1[0], z1[1]), Math.hypot(z2[0], z2[1]));
+    const radScale = Math.min(mid * 0.36, h * 0.34) / maxMag;
+
+    ctx.textAlign = 'left';
+    ctx.font = '700 12.5px monospace';
+    ctx.fillStyle = '#fde68a';
+    ctx.fillText('Eisenstein Lantern · Tz = (1 − ω)z̄', 18, 28);
+
+    // Axes + -15 deg mirror axis
+    ctx.strokeStyle = 'rgba(130, 160, 200, 0.25)';
+    ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(20, lcy); ctx.lineTo(mid - 20, lcy); ctx.moveTo(lcx, 46); ctx.lineTo(lcx, h - 24); ctx.stroke();
+
+    const angMir = -Math.PI / 12; // -15 deg
+    const mr = Math.min(mid * 0.42, h * 0.39);
+    ctx.strokeStyle = 'rgba(56, 232, 255, 0.65)';
+    ctx.setLineDash([5, 5]);
+    ctx.beginPath();
+    ctx.moveTo(lcx - Math.cos(angMir) * mr, lcy + Math.sin(angMir) * mr);
+    ctx.lineTo(lcx + Math.cos(angMir) * mr, lcy - Math.sin(angMir) * mr);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = '#67e8f9';
+    ctx.font = '11px monospace';
+    ctx.fillText('−15° mirror (ζ₁₂ ray)', 18, h - 18);
+
+    // T^2 ghost (3z)
+    ctx.strokeStyle = 'rgba(167, 139, 250, 0.4)';
+    ctx.lineWidth = 2;
+    ctx.setLineDash([4, 4]);
+    ctx.beginPath(); ctx.moveTo(lcx, lcy); ctx.lineTo(lcx + z2[0] * radScale, lcy - z2[1] * radScale); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.beginPath(); ctx.arc(lcx + z2[0] * radScale, lcy - z2[1] * radScale, 4.5, 0, Math.PI * 2);
+    ctx.fillStyle = '#c4b5fd'; ctx.fill();
+    ctx.fillText('T²z = 3z', lcx + z2[0] * radScale + 8, lcy - z2[1] * radScale + 4);
+
+    // z vector
+    ctx.strokeStyle = '#38e8ff';
+    ctx.lineWidth = 2.6;
+    ctx.beginPath(); ctx.moveTo(lcx, lcy); ctx.lineTo(lcx + z0[0] * radScale, lcy - z0[1] * radScale); ctx.stroke();
+    ctx.beginPath(); ctx.arc(lcx + z0[0] * radScale, lcy - z0[1] * radScale, 5.5, 0, Math.PI * 2);
+    ctx.fillStyle = '#38e8ff'; ctx.fill();
+    ctx.fillStyle = '#cffafe';
+    ctx.fillText('z=(' + a + ',' + b + ')', lcx + z0[0] * radScale + 7, lcy - z0[1] * radScale - 6);
+
+    // Animated turned vector interpolating z -> Tz
+    const a0 = Math.atan2(z0[1], z0[0]);
+    const a1 = Math.atan2(z1[1], z1[0]);
+    let da = a1 - a0;
+    while (da > Math.PI) da -= 2 * Math.PI;
+    while (da < -Math.PI) da += 2 * Math.PI;
+    const mag0 = Math.hypot(z0[0], z0[1]);
+    const mag1 = Math.hypot(z1[0], z1[1]);
+    const curA = a0 + da * p;
+    const curM = mag0 + (mag1 - mag0) * p;
+    const zx = lcx + Math.cos(curA) * curM * radScale;
+    const zy = lcy - Math.sin(curA) * curM * radScale;
+    ctx.strokeStyle = '#f5b942';
+    ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(lcx, lcy); ctx.lineTo(zx, zy); ctx.stroke();
+    ctx.beginPath(); ctx.arc(zx, zy, 6.5, 0, Math.PI * 2);
+    ctx.fillStyle = '#f5b942'; ctx.fill();
+    ctx.strokeStyle = '#fef3c7'; ctx.lineWidth = 1.4; ctx.stroke();
+    ctx.fillStyle = '#fde68a';
+    ctx.fillText(p > 0.85 ? 'Tz=(' + ta + ',' + tb + ')' : 'T(p=' + p.toFixed(2) + ')', zx + 8, zy + 12);
+
+    // --- RIGHT: Normalized Secant-Parabola Cubic F_{a,b}(s) = s(s-D)^2 - P^2 ---
+    const rx0 = mid + 32, rx1 = w - 24;
+    const ryMid = h * 0.54;
+    const rw = rx1 - rx0, rh = h * 0.64;
+    const sumSq = (a + b) * (a + b);
+    const scaleY = sumSq * sumSq * sumSq;
+    const yNormOpt = 52 - 30 * Math.sqrt(3); // ~0.038476
+
+    ctx.textAlign = 'left';
+    ctx.font = '700 12.5px monospace';
+    ctx.fillStyle = '#67e8f9';
+    ctx.fillText('Secant Cubic · F_{T(a,b)}(4D − 3s) = −27 F_{a,b}(s)', rx0, 28);
+
+    // Compute normalized cubic peak for framing
+    const maxAbs = Math.max(0.08, yNormOpt * 2.2);
+    function mapX(sn) { return rx0 + sn * rw; }
+    function mapY(yn) { return ryMid - (yn / maxAbs) * (rh * 0.48); }
+
+    // ±R_opt optimal band
+    ctx.fillStyle = 'rgba(52, 211, 153, 0.09)';
+    const yTop = mapY(yNormOpt), yBot = mapY(-yNormOpt);
+    ctx.fillRect(rx0, yTop, rw, yBot - yTop);
+    ctx.strokeStyle = 'rgba(52, 211, 153, 0.55)';
+    ctx.setLineDash([4, 4]);
+    ctx.beginPath(); ctx.moveTo(rx0, yTop); ctx.lineTo(rx1, yTop); ctx.moveTo(rx0, yBot); ctx.lineTo(rx1, yBot); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = '#6ee7b7';
+    ctx.font = '11px monospace';
+    ctx.fillText('+R_opt ≈ 0.03848', rx0 + 4, yTop - 5);
+    ctx.fillText('−R_opt ≈ −0.03848', rx0 + 4, yBot + 13);
+
+    // Baseline y = 0
+    ctx.strokeStyle = 'rgba(130, 160, 200, 0.35)';
+    ctx.beginPath(); ctx.moveTo(rx0, ryMid); ctx.lineTo(rx1, ryMid); ctx.stroke();
+
+    // Sample curve F_{a,b}(s)/S^3 and animated flipped curve
+    function evalNorm(sn) {
+      const sVal = sn * sumSq;
+      return (sVal * (sVal - D) * (sVal - D) - P * P) / scaleY;
+    }
+
+    // Original cyan curve
+    ctx.strokeStyle = '#38e8ff';
+    ctx.lineWidth = 2.4;
+    ctx.beginPath();
+    for (let i = 0; i <= 160; i++) {
+      const sn = i / 160;
+      const yn = Math.max(-maxAbs * 1.15, Math.min(maxAbs * 1.15, evalNorm(sn)));
+      if (i === 0) ctx.moveTo(mapX(sn), mapY(yn));
+      else ctx.lineTo(mapX(sn), mapY(yn));
+    }
+    ctx.stroke();
+
+    // Transformed curve under s -> 1 - s reflection & vertical flip (illustrating -27 exact reversal)
+    ctx.strokeStyle = '#f5b942';
+    ctx.lineWidth = 2.2;
+    ctx.beginPath();
+    for (let i = 0; i <= 160; i++) {
+      const sn = i / 160;
+      const sSrc = sn * (1 - p) + (1 - sn) * p;
+      const ySrc = evalNorm(sSrc) * (1 - 2 * p);
+      const yn = Math.max(-maxAbs * 1.15, Math.min(maxAbs * 1.15, ySrc));
+      if (i === 0) ctx.moveTo(mapX(sn), mapY(yn));
+      else ctx.lineTo(mapX(sn), mapY(yn));
+    }
+    ctx.stroke();
+
+    // Mark roots s = a^2, b^2, (a+b)^2
+    const roots = [
+      [(a * a) / sumSq, 'a²=' + (a * a)],
+      [(b * b) / sumSq, 'b²=' + (b * b)],
+      [1, '(a+b)²']
+    ];
+    roots.forEach((rt) => {
+      const px = mapX(rt[0]);
+      ctx.beginPath(); ctx.arc(px, ryMid, 4.5, 0, Math.PI * 2);
+      ctx.fillStyle = '#fef3c7'; ctx.fill();
+      ctx.fillStyle = '#d6e4f7'; ctx.font = '10.5px monospace';
+      ctx.fillText(rt[1], px - 14, ryMid + 17);
+    });
+  }
+
+  // ==================== MODE 4: UNFOLD -> PROCESS -> REFOLD ====================
+  function drawRefold(w, h, p) {
+    if (state.refSub === 'p3b') {
+      const k = state.p3k;
+      const b = state.p3b;
+      // Compute signed Pascal coefficients of F(z) = (1 - z)^k
+      const coeffs = [];
+      let c = 1;
+      for (let j = 0; j <= k; j++) {
+        coeffs.push((j % 2 === 0 ? 1 : -1) * c);
+        c = (c * (k - j)) / (j + 1);
+      }
+      const maxC = Math.max(...coeffs.map(Math.abs));
+      const cx = w * 0.5, cy = h * 0.52;
+      const span = w * 0.42;
+      const barW = Math.min(34, span / (k + 2));
+
+      ctx.textAlign = 'left';
+      ctx.font = '700 13px monospace';
+      ctx.fillStyle = '#fde68a';
+      ctx.fillText('P3b Reciprocal Fold · F(z)·F(1/z) = (−u)^' + k + '   in   u = z + 1/z − 2', 20, 30);
+
+      // Center crease j = 0 (z = 1)
+      ctx.strokeStyle = 'rgba(56, 232, 255, 0.8)';
+      ctx.lineWidth = 2.5;
+      ctx.setLineDash([6, 4]);
+      ctx.beginPath(); ctx.moveTo(cx, 54); ctx.lineTo(cx, h - 42); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#67e8f9';
+      ctx.font = '11.5px monospace';
+      ctx.fillText('crease z = 1 (u = 0)', cx, h - 22);
+
+      // Zero baseline
+      ctx.strokeStyle = 'rgba(130, 160, 200, 0.35)';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(40, cy); ctx.lineTo(w - 40, cy); ctx.stroke();
+
+      // Right wing F(z) and Left mirror wing F(1/z) folding toward center
+      const maxBarH = h * 0.30;
+      for (let j = 0; j <= k; j++) {
+        const val = coeffs[j];
+        const bh = (Math.abs(val) / maxC) * maxBarH;
+        const off = (j + 0.6) * (span / (k + 1.2));
+        const rx = cx + off * (1 - p * 0.65);
+        const lx = cx - off * (1 - p * 0.65);
+        const col = val >= 0 ? '#34d399' : '#fb7185';
+        const yy = val >= 0 ? cy - bh : cy;
+
+        ctx.fillStyle = col;
+        ctx.globalAlpha = 0.86;
+        ctx.fillRect(rx - barW * 0.45, yy, barW * 0.9, bh);
+        ctx.fillRect(lx - barW * 0.45, yy, barW * 0.9, bh);
+        ctx.globalAlpha = 1;
+
+        ctx.fillStyle = '#e6f0fc';
+        ctx.font = '700 11px monospace';
+        const lbl = (val > 0 ? '+' : '') + val;
+        ctx.fillText(lbl, rx, val >= 0 ? yy - 6 : yy + bh + 13);
+        ctx.fillStyle = '#c5d7ef';
+        ctx.font = '10.5px monospace';
+        ctx.fillText(b + '^' + j, rx, cy + (val >= 0 ? 15 : -8));
+      }
+
+      if (p > 0.6) {
+        const badgeA = (p - 0.6) / 0.4;
+        ctx.fillStyle = 'rgba(245, 185, 66, ' + (0.18 * badgeA) + ')';
+        ctx.strokeStyle = 'rgba(245, 185, 66, ' + (0.9 * badgeA) + ')';
+        ctx.lineWidth = 2;
+        ctx.fillRect(cx - 150, 56, 300, 34);
+        ctx.strokeRect(cx - 150, 56, 300, 34);
+        ctx.fillStyle = 'rgba(254, 243, 199, ' + badgeA + ')';
+        ctx.font = '700 12.5px monospace';
+        ctx.fillText('ORDER = ' + k + ' = M − 1   (lead ' + (k % 2 === 0 ? '+1' : '−1') + '·u^' + k + ')', cx, 78);
+      }
+      return;
+    }
+
+    // Sub-mode 4B: KuramaShifted Unfold -> Process -> Refold
+    const preset = ABEL_PRESETS[state.abelPreset];
+    const B = state.abelB;
+    const res = evalAbel(preset.primes, preset.drifts, qMake(BigInt(B), 1n));
+    const n = preset.primes.length;
+    const padL = 62, padR = 36, padT = 56, padB = 56;
+    const pw = w - padL - padR, ph = h - padT - padB;
+
+    const ys = [0, B];
+    res.prefixes.forEach((e) => ys.push(qNum(e)));
+    const yMin = Math.min(...ys) - 250;
+    const yMax = Math.max(...ys) + 250;
+    const mapX = (i) => padL + (i / (n - 1)) * pw;
+    const mapY = (v) => padT + ((yMax - v) / (yMax - yMin)) * ph;
+
+    // 3-stage phase interpolation
+    const tShift = Math.min(1, p * 2);           // 0 -> 0.5: highlight shift to B
+    const tClip = Math.max(0, (p - 0.5) * 2);    // 0.5 -> 1.0: clip negative below B & fold
+
+    ctx.textAlign = 'left';
+    ctx.font = '700 12.5px monospace';
+    ctx.fillStyle = '#fde68a';
+    const stageStr = p < 0.34 ? 'STAGE 1 · UNFOLD (raw drifts d_q & prefixes E_j)'
+      : (p < 0.67 ? 'STAGE 2 · PROCESS (shift axis to B = ' + B + ', clip (E_j − B)⁺)' : 'STAGE 3 · REFOLD (collapse Δα_j · (E_j − B)⁺)');
+    ctx.fillText(stageStr, 20, 28);
+
+    // Zero line & Anchor B line
+    ctx.strokeStyle = 'rgba(130, 160, 200, 0.35)';
+    ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.moveTo(padL, mapY(0)); ctx.lineTo(w - padR, mapY(0)); ctx.stroke();
+
+    const curLineY = mapY(B * tShift);
+    ctx.strokeStyle = '#38e8ff';
+    ctx.lineWidth = 2.2;
+    ctx.setLineDash([6, 4]);
+    ctx.beginPath(); ctx.moveTo(padL, curLineY); ctx.lineTo(w - padR, curLineY); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = '#67e8f9';
+    ctx.font = '11px monospace';
+    ctx.fillText('B=' + B, 14, curLineY + 4);
+
+    // Draw raw prefix bars / clipped bars
+    for (let i = 0; i < n; i++) {
+      const x = mapX(i);
+      const ev = qNum(res.prefixes[i]);
+      const clipped = Math.max(B, ev);
+      const disp = ev + (clipped - ev) * tClip;
+      const base = mapY(B * tShift);
+      const top = mapY(disp);
+      const col = ev >= B ? '#fb7185' : '#34d399';
+      ctx.fillStyle = col;
+      ctx.globalAlpha = 0.25 + 0.55 * (1 - Math.abs(p - 0.5));
+      const bw = Math.max(18, pw / (n * 2.2));
+      ctx.fillRect(x - bw / 2, Math.min(base, top), bw, Math.max(2, Math.abs(top - base)));
+      ctx.globalAlpha = 1;
+
+      ctx.fillStyle = '#d6e4f7';
+      ctx.font = '11px monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText('q=' + preset.primes[i], x, h - 24);
+      ctx.fillStyle = col;
+      ctx.fillText(Math.round(ev).toString(), x, mapY(ev) + (ev >= B ? -8 : 15));
+    }
+
+    // Prefix polyline E_j (and clipped max(B, E_j) overlay)
+    ctx.strokeStyle = '#a78bfa';
+    ctx.lineWidth = 2.2;
+    ctx.beginPath();
+    for (let i = 0; i < n; i++) {
+      const x = mapX(i), y = mapY(qNum(res.prefixes[i]));
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+
+    ctx.strokeStyle = '#f5b942';
+    ctx.lineWidth = 2.6;
+    ctx.beginPath();
+    for (let i = 0; i < n; i++) {
+      const ev = qNum(res.prefixes[i]);
+      const cv = ev + (Math.max(B, ev) - ev) * tClip;
+      const x = mapX(i), y = mapY(cv);
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+  }
+
+  // ==================== BUILD MODE CONTROLS & EXACT READOUTS ====================
+  function renderControls() {
+    if (state.mode === 'trapezoid') {
+      modeControls.innerHTML = ''
+        + '<label>Cube step n = <strong>' + state.trapN + '</strong> <input data-ctrl="trapN" type="range" min="1" max="8" value="' + state.trapN + '"></label>'
+        + '<label>Dim r = <strong>' + state.trapR + '</strong> <input data-ctrl="trapR" type="range" min="1" max="5" value="' + state.trapR + '"></label>'
+        + '<label>Dim s = <strong>' + state.trapS + '</strong> <input data-ctrl="trapS" type="range" min="1" max="5" value="' + state.trapS + '"></label>'
+        + '<label><input data-ctrl="showPairs" type="checkbox"' + (state.showPairs ? ' checked' : '') + '> Show J(u,v) pairing arcs</label>';
+      modeControls.querySelector('[data-ctrl="trapN"]').oninput = (e) => { state.trapN = +e.target.value; updateAll(); };
+      modeControls.querySelector('[data-ctrl="trapR"]').oninput = (e) => { state.trapR = +e.target.value; updateAll(); };
+      modeControls.querySelector('[data-ctrl="trapS"]').oninput = (e) => { state.trapS = +e.target.value; updateAll(); };
+      modeControls.querySelector('[data-ctrl="showPairs"]').onchange = (e) => { state.showPairs = e.target.checked; drawFrame(); };
+    } else if (state.mode === 'origami441') {
+      const jRet = ((state.origA - 1) * (state.origA - 1)) / 2;
+      if (state.origJ > jRet) state.origJ = jRet;
+      modeControls.innerHTML = ''
+        + '<div class="btn-row">'
+        + '<button type="button" class="fbtn" data-pair="3" aria-pressed="' + (state.origA === 3) + '">(3, 7) → 441</button>'
+        + '<button type="button" class="fbtn" data-pair="7" aria-pressed="' + (state.origA === 7) + '">(7, 15) → 11,025</button>'
+        + '<button type="button" class="fbtn" data-pair="15" aria-pressed="' + (state.origA === 15) + '">(15, 31) → 216,225</button>'
+        + '<button type="button" class="fbtn" data-pair="31" aria-pressed="' + (state.origA === 31) + '">(31, 63) → 3.81M</button>'
+        + '</div>'
+        + '<label>Odd a = <strong>' + state.origA + '</strong> <input data-ctrl="origA" type="range" min="3" max="31" step="2" value="' + state.origA + '"></label>'
+        + '<label>Stride j = <strong>' + state.origJ + '</strong> <input data-ctrl="origJ" type="range" min="1" max="' + jRet + '" value="' + state.origJ + '"></label>'
+        + '<button type="button" class="fbtn" data-j="1">j = 1 (b³ cube)</button>'
+        + '<button type="button" class="fbtn primary" data-j="' + jRet + '">j = ' + jRet + ' (return)</button>';
+      modeControls.querySelectorAll('button[data-pair]').forEach((b) => {
+        b.onclick = () => {
+          state.origA = +b.dataset.pair;
+          state.origJ = ((state.origA - 1) * (state.origA - 1)) / 2;
+          updateAll();
+        };
+      });
+      modeControls.querySelector('[data-ctrl="origA"]').oninput = (e) => {
+        state.origA = +e.target.value;
+        state.origJ = ((state.origA - 1) * (state.origA - 1)) / 2;
+        updateAll();
+      };
+      modeControls.querySelector('[data-ctrl="origJ"]').oninput = (e) => { state.origJ = +e.target.value; updateAll(); };
+      modeControls.querySelectorAll('button[data-j]').forEach((b) => {
+        b.onclick = () => { state.origJ = +b.dataset.j; updateAll(); };
+      });
+    } else if (state.mode === 'eisenstein') {
+      modeControls.innerHTML = ''
+        + '<div class="btn-row">'
+        + '<button type="button" class="fbtn" data-ab="3,1">{1,3,4}</button>'
+        + '<button type="button" class="fbtn" data-ab="5,2">{2,5,7}</button>'
+        + '<button type="button" class="fbtn" data-ab="19,7">{7,19,26}</button>'
+        + '<button type="button" class="fbtn" data-ab="375,137">{137,375,512}</button>'
+        + '</div>'
+        + '<label>a <input data-ctrl="eisA" type="number" min="1" max="5000" value="' + state.eisA + '"></label>'
+        + '<label>b <input data-ctrl="eisB" type="number" min="1" max="5000" value="' + state.eisB + '"></label>'
+        + '<button type="button" class="fbtn primary" data-act="turn">Apply T</button>'
+        + '<button type="button" class="fbtn" data-act="turn2">Apply T² (3×)</button>'
+        + '<button type="button" class="fbtn" data-act="pell">Step Pell (2+√3)</button>'
+        + '<label>EveryGrid d <input data-ctrl="gridD" class="wide-num" type="number" min="4" max="100000" value="' + state.gridD + '"></label>';
+      modeControls.querySelectorAll('button[data-ab]').forEach((btn) => {
+        btn.onclick = () => {
+          const ps = btn.dataset.ab.split(',').map(Number);
+          state.eisA = ps[0]; state.eisB = ps[1]; state.pellStep = 0;
+          updateAll();
+        };
+      });
+      modeControls.querySelector('[data-ctrl="eisA"]').onchange = (e) => { state.eisA = Math.max(1, +e.target.value || 1); updateAll(); };
+      modeControls.querySelector('[data-ctrl="eisB"]').onchange = (e) => { state.eisB = Math.max(1, +e.target.value || 1); updateAll(); };
+      modeControls.querySelector('[data-ctrl="gridD"]').onchange = (e) => { state.gridD = Math.max(4, Math.min(100000, Math.floor(+e.target.value || 4))); updateAll(); };
+      modeControls.querySelector('[data-act="turn"]').onclick = () => {
+        const na = state.eisA + 2 * state.eisB, nb = Math.abs(state.eisA - state.eisB);
+        state.eisA = Math.max(na, nb); state.eisB = Math.max(1, Math.min(na, nb));
+        updateAll();
+      };
+      modeControls.querySelector('[data-act="turn2"]').onclick = () => {
+        state.eisA *= 3; state.eisB *= 3; updateAll();
+      };
+      modeControls.querySelector('[data-act="pell"]').onclick = () => {
+        const na = 3 * state.eisA + 2 * state.eisB, nb = state.eisA + state.eisB;
+        state.eisA = na; state.eisB = nb; state.pellStep += 1; updateAll();
+      };
+    } else {
+      const subBtns = ''
+        + '<div class="btn-row">'
+        + '<button type="button" class="fbtn" data-sub="p3b" aria-pressed="' + (state.refSub === 'p3b') + '">A. P3b Reciprocal Fold</button>'
+        + '<button type="button" class="fbtn" data-sub="abel" aria-pressed="' + (state.refSub === 'abel') + '">B. KuramaShifted Abel Refold</button>'
+        + '</div>';
+      if (state.refSub === 'p3b') {
+        modeControls.innerHTML = subBtns
+          + '<label>Order k = <strong>' + state.p3k + '</strong> <input data-ctrl="p3k" type="range" min="1" max="6" value="' + state.p3k + '"></label>'
+          + '<label>Base b <select data-ctrl="p3b">'
+          + '<option value="2"' + (state.p3b === 2 ? ' selected' : '') + '>2</option>'
+          + '<option value="3"' + (state.p3b === 3 ? ' selected' : '') + '>3</option>'
+          + '<option value="5"' + (state.p3b === 5 ? ' selected' : '') + '>5</option>'
+          + '</select></label>';
+        modeControls.querySelector('[data-ctrl="p3k"]').oninput = (e) => { state.p3k = +e.target.value; updateAll(); };
+        modeControls.querySelector('[data-ctrl="p3b"]').onchange = (e) => { state.p3b = +e.target.value; updateAll(); };
+      } else {
+        const pr = ABEL_PRESETS[state.abelPreset];
+        const term = pr.drifts.reduce((acc, v) => acc + v, 0);
+        const minB = Math.min(0, term) - 300;
+        const maxB = 400;
+        modeControls.innerHTML = subBtns
+          + '<label>Preset <select data-ctrl="abelPreset">'
+          + '<option value="1395"' + (state.abelPreset === 1395 ? ' selected' : '') + '>N = 1395</option>'
+          + '<option value="1397"' + (state.abelPreset === 1397 ? ' selected' : '') + '>N = 1397</option>'
+          + '<option value="1415"' + (state.abelPreset === 1415 ? ' selected' : '') + '>N = 1415</option>'
+          + '</select></label>'
+          + '<label>Anchor B = <strong>' + state.abelB + '</strong> <input data-ctrl="abelB" type="range" min="' + minB + '" max="' + maxB + '" step="10" value="' + state.abelB + '"></label>'
+          + '<button type="button" class="fbtn" data-snap="0">Forward (B = 0)</button>'
+          + '<button type="button" class="fbtn primary" data-snap="' + term + '">Terminal Reverse (B = ' + term + ')</button>';
+        modeControls.querySelector('[data-ctrl="abelPreset"]').onchange = (e) => {
+          state.abelPreset = +e.target.value;
+          state.abelB = ABEL_PRESETS[state.abelPreset].drifts.reduce((acc, v) => acc + v, 0);
+          updateAll();
+        };
+        modeControls.querySelector('[data-ctrl="abelB"]').oninput = (e) => { state.abelB = +e.target.value; updateAll(); };
+        modeControls.querySelectorAll('button[data-snap]').forEach((b) => {
+          b.onclick = () => { state.abelB = +b.dataset.snap; updateAll(); };
+        });
+      }
+      modeControls.querySelectorAll('button[data-sub]').forEach((b) => {
+        b.onclick = () => { state.refSub = b.dataset.sub; updateAll(); };
+      });
+    }
+  }
+
+  function renderReadouts() {
+    if (state.mode === 'trapezoid') {
+      const n = state.trapN, r = state.trapR, s = state.trapS;
+      const nB = BigInt(n), np1 = BigInt(n + 1);
+      const B = 2 * n + 1, M = n * (n + 1), Tn = M / 2;
+      const H = (n + 1) ** 3 - n ** 3;
+      const U = (n + 1) ** 2 + Tn, L = n ** 2 + Tn;
+      const D = (k) => bigPow(np1, k) - bigPow(nB, k);
+      const lhs = D(r + 1) * D(s + 1);
+      const rhs = D(r + s + 1) + BigInt(M) * D(r) * D(s);
+      foldSummary.innerHTML = 'Cube shell <strong>C_' + n + '</strong> projects bijectively onto hexagon <strong>E_' + n + '</strong> (' + H + ' sites). Folding along the fixed row <code>v = 0</code> maps every upper site <code>(u, v)</code> onto <strong>J(u, v) = (u − v, −v)</strong> inside the lower trapezoid, turning any weighted sum into a symmetric base plus explicit signed remainder <code>∑_{v&gt;0}(f(w) − f(Jw))</code>.';
+      foldCards.innerHTML = [
+        card('gold', 'Cube Gap H = U + L', '(n+1)³ − n³ = 3M + 1', String(H), 'Upper U=' + U + ' + Lower L=' + L),
+        card('cyan', 'Square Gap B = U − L', '(n+1)² − n² = 2n + 1', String(B), 'Fixed crease row v = 0'),
+        card('mint', 'Coprimality Lock', '4H − 3B² = (4−3B)U + (4+3B)L', String(4 * H - 3 * B * B), 'Exact Bezout identity ⇒ gcd(U, L) = 1'),
+        card('violet', 'All-Dim Cut (r=' + r + ', s=' + s + ')', 'D_{r+1}D_{s+1} = D_{r+s+1} + M·D_r D_s', lhs === rhs ? 'EXACT' : 'ERR', fmtBig(lhs))
+      ].join('');
+      foldDetail.innerHTML = '<table class="fold-table"><thead><tr><th>Property</th><th>Formula</th><th>Value at n = ' + n + '</th></tr></thead><tbody>'
+        + '<tr><td>Upper trapezoid U</td><td>(n+1)² + T_n</td><td>' + U + ' (' + (U - B) + ' folded + ' + B + ' crease)</td></tr>'
+        + '<tr><td>Lower trapezoid L</td><td>n² + T_n</td><td>' + L + ' (mirror targets of v &gt; 0)</td></tr>'
+        + '<tr><td>Cut corners</td><td>2 · T_n = M = n(n+1)</td><td>' + M + ' (bounding square size ' + (B * B) + ')</td></tr>'
+        + '<tr><td>All-dimension cut</td><td>D_' + (r + 1) + '·D_' + (s + 1) + ' − M·D_' + r + '·D_' + s + '</td><td>' + fmtBig(D(r + s + 1)) + ' = D_' + (r + s + 1) + '</td></tr>'
+        + '</tbody></table>';
+    } else if (state.mode === 'origami441') {
+      const a = state.origA, b = 2 * a + 1, s = a * b;
+      const jRet = ((a - 1) * (a - 1)) / 2;
+      const d1 = (BigInt(a) * BigInt(a - 3)) / 2n;
+      const d2 = BigInt(b) * BigInt(b) * BigInt(a + 1) * BigInt(a - 3);
+      const d3 = (BigInt(b) * BigInt(2 * a * a + 7 * a + 4) * BigInt(a - 3)) / 2n;
+      const fullDen = bigPow(b, 2) * bigPow(s, 2) / bigPow(b, 2); // exact (ab)^2 check
+      foldSummary.innerHTML = (a === 3
+        ? 'Uniquely at <strong>a = 3, b = 7</strong>, all three geometric defects vanish simultaneously: <strong>490 − 49 = 21² = 35² − 28² = 441</strong> and <code>H₂(21) = 2·H₂(15) = 210 = P₄#</code>.'
+        : 'At odd <strong>a = ' + a + ', b = ' + b + '</strong>, the first stride hits the cube <code>b³ = ' + fmtBig(bigPow(b, 3)) + '</code>, and the returning square <strong>(' + s + ')² = ' + fmtBig(fullDen) + '</strong> returns at stride <strong>j_return = ' + jRet + '</strong> via two complementary triangular cuts.');
+      foldCards.innerHTML = [
+        card('gold', 'Fold Value H₂(b)', 's = a · b = a(2a + 1)', String(s), 'Base pair (a, b) = (' + a + ', ' + b + ')'),
+        card('cyan', 'Return Stride', 'j_return = (a − 1)² / 2', String(jRet), 'Active slider stride j = ' + Math.min(state.origJ, jRet)),
+        card('mint', 'Returning Square', 's² = (a · b)²', fmtBig(BigInt(s) * BigInt(s)), 'Cube at j=1: ' + fmtBig(bigPow(b, 3))),
+        card('violet', 'Tip Defect', 'a(a − 3) / 2', fmtBig(d1), d1 === 0n ? 'UNIQUE ZERO (a = 3!)' : 'Shared factor (a − 3) > 0')
+      ].join('');
+      foldDetail.innerHTML = '<table class="fold-table"><thead><tr><th>Lean Identity (OrigamiReturn.lean)</th><th>Exact Formula</th><th>Value at (' + a + ', ' + b + ')</th></tr></thead><tbody>'
+        + '<tr><td>Missing tiles after tip cut</td><td>a(a − 3) / 2</td><td>' + fmtBig(d1) + '</td></tr>'
+        + '<tr><td>Missing area on second stride</td><td>b²(a + 1)(a − 3)</td><td>' + fmtBig(d2) + '</td></tr>'
+        + '<tr><td>Double fold minus twice next fold</td><td>b(2a² + 7a + 4)(a − 3) / 2</td><td>' + fmtBig(d3) + '</td></tr>'
+        + '<tr><td>Species geode ↔ quintic lens bridge</td><td>G₃(r)² = r²(2 − r)·K₅(r)</td><td>Preserves sign factor (2 − r)</td></tr>'
+        + '</tbody></table>';
+    } else if (state.mode === 'eisenstein') {
+      const a = state.eisA, b = state.eisB;
+      const ta = a + 2 * b, tb = a - b;
+      const aB = BigInt(a), bB = BigInt(b);
+      const D = aB * aB + aB * bB + bB * bB;
+      const P = aB * bB * (aB + bB);
+      const pellLhs = (aB + 2n * bB) * (aB + 2n * bB);
+      const pellRhs = 3n * aB * aB - 2n;
+      const pellOk = pellLhs === pellRhs;
+      const eg = solveEveryGrid(state.gridD);
+      foldSummary.innerHTML = 'Under the Eisenstein turn <strong>T(a, b) = (a + 2b, a − b)</strong> (<code>Tz = (1 − ω)z̄</code>, reflect −15°, stretch √3), <code>(' + a + ', ' + b + ') ↦ (' + ta + ', ' + tb + ')</code> and <strong>F_{T(a,b)}(4D − 3s) = −27 F_{a,b}(s)</strong>. Live <code>EveryGrid</code> solver at <strong>d = ' + eg.d + '</strong> crowns <strong>{' + eg.winner.a + ', ' + eg.winner.b + ', ' + eg.d + '}</strong> globally over all symmetric grid pairs!';
+      foldCards.innerHTML = [
+        card('cyan', 'Active Triple', '{a, b, a + b}', a + ', ' + b + ', ' + (a + b), 'D = ' + fmtBig(D) + ' · P = ' + fmtBig(P)),
+        card('gold', 'Turn T(a, b)', '(a + 2b, a − b) · T² = 3·id', '(' + ta + ', ' + tb + ')', 'Pell: (a+2b)² = ' + fmtBig(pellLhs) + (pellOk ? ' = 3a²−2 ✓' : ' (off Pell)')),
+        card('mint', 'EveryGrid Winner (d=' + eg.d + ')', 'k = 2d − 1 − ⌊√(3d² − 1)⌋ = ' + eg.k, '{' + eg.winner.a + ', ' + eg.winner.b + ', ' + eg.d + '}', 'Extremum type: ' + eg.winner.kind),
+        card('violet', 'Winner Exact Cost', 'vs. R_opt = 52 − 30√3 ≈ 0.038476', qDec(eg.winner.val, 6), qStr(eg.winner.val).slice(0, 26) + (qStr(eg.winner.val).length > 26 ? '…' : ''))
+      ].join('');
+      foldDetail.innerHTML = '<table class="fold-table"><thead><tr><th>EveryGrid Candidate (d = ' + eg.d + ')</th><th>Triple</th><th>Exact Reduced Cost R(m/d)</th><th>Decimal</th><th>Peak Type</th></tr></thead><tbody>'
+        + '<tr><td>m = k = ' + eg.c1.m + (eg.winner === eg.c1 ? '  ★ WINNER' : '') + '</td><td>{' + eg.c1.a + ', ' + eg.c1.b + ', ' + eg.d + '}</td><td>' + qStr(eg.c1.val) + '</td><td>' + qDec(eg.c1.val, 9) + '</td><td>' + eg.c1.kind + '</td></tr>'
+        + '<tr><td>m = k + 1 = ' + eg.c2.m + (eg.winner === eg.c2 ? '  ★ WINNER' : '') + '</td><td>{' + eg.c2.a + ', ' + eg.c2.b + ', ' + eg.d + '}</td><td>' + qStr(eg.c2.val) + '</td><td>' + qDec(eg.c2.val, 9) + '</td><td>' + eg.c2.kind + '</td></tr>'
+        + '<tr><td>Continuous global optimum</td><td>±(2−√3), ±(√3−1), ±1</td><td>52 − 30√3 (BoundaryMasks)</td><td>0.038475773</td><td>equioscillating</td></tr>'
+        + '</tbody></table>';
+    } else if (state.refSub === 'p3b') {
+      const k = state.p3k, b = state.p3b;
+      const terms = [];
+      let c = 1;
+      for (let j = 0; j <= k; j++) {
+        terms.push((j % 2 === 0 ? '+' : '−') + c + '·' + Math.pow(b, j) + '^(−s)');
+        c = (c * (k - j)) / (j + 1);
+      }
+      foldSummary.innerHTML = '<strong>P3b OrigamiOrder (41 thms):</strong> Folding <code>F(z) = (1 − z)^' + k + '</code> with its reciprocal mirror <code>F(1/z)</code> across <code>z = 1</code> collapses into <strong>F(z)F(1/z) = (' + (k % 2 === 0 ? '+1' : '−1') + ') · u^' + k + '</strong> in the symmetric variable <code>u = z + 1/z − 2</code>, achieving exact maximum vanishing order <strong>k = ' + k + ' = M − 1</strong> on <code>M = ' + (k + 1) + '</code> Dirichlet terms.';
+      foldCards.innerHTML = [
+        card('gold', 'Order in u = z+1/z−2', 'FiniteContributors ≤ M − 1', 'k = ' + k, 'M = ' + (k + 1) + ' addresses'),
+        card('cyan', 'Leading Sign', '(−1)^k · c_k²', (k % 2 === 0 ? '+1' : '−1'), 'F(z)F(1/z) = (−u)^' + k),
+        card('mint', 'Base b', 'z = b^(−s)', 'b = ' + b, 'Dirichlet support {1 .. ' + Math.pow(b, k) + '}'),
+        card('violet', 'Vanishing Order at z=1', 'u = (z − 1)² / z', '2k = ' + (2 * k), 'Doubles upon reciprocal fold')
+      ].join('');
+      foldDetail.innerHTML = '<table class="fold-table"><thead><tr><th>Signed Pascal Fold Sum (M = ' + (k + 1) + ')</th></tr></thead><tbody><tr><td>' + terms.join(' &nbsp; ') + '</td></tr></tbody></table>';
+    } else {
+      const pr = ABEL_PRESETS[state.abelPreset];
+      const Bq = qMake(BigInt(state.abelB), 1n);
+      const res = evalAbel(pr.primes, pr.drifts, Bq);
+      const termNum = Number(res.terminal.n);
+      foldSummary.innerHTML = '<strong>' + pr.label + '</strong> — <code>ShiftedPrefix.exact_slack</code> verified live with exact <code>BigInt</code> rationals: <strong>α₁B + ∑ Δα_j(E_j − B)⁺ = ∑ α_j d_j + ∑ Δα_j(B − E_j)⁺ = ' + qDec(res.billB, 4) + '</strong> (exact match: <strong>' + (res.exactOk ? 'TRUE' : 'FALSE') + '</strong>). Setting <code>B = min(0, ' + termNum + ')</code> picks the cheaper of forward and reversed bounds!';
+      foldCards.innerHTML = [
+        card('gold', 'Anchor Shift B', 'Terminal E_m = ' + termNum, 'B = ' + state.abelB, state.abelB === 0 ? 'Forward unshifted' : (state.abelB === termNum ? 'Terminal reverse anchor' : 'Custom shifted anchor')),
+        card('cyan', 'Shifted Bill (LHS)', 'α₁B + ∑ Δα_j (E_j − B)⁺', qDec(res.billB, 3), 'Exact upper bound on weighted drift'),
+        card('mint', 'Exact Weighted Drift', '∑ α_j d_j (true signed sum)', qDec(res.weighted, 3), 'Terminal prefix E_m = ' + termNum),
+        card('violet', 'Exact Excess Slack', '∑ Δα_j (B − E_j)⁺ ≥ 0', qDec(res.excessB, 3), 'LHS == RHS: ' + (res.exactOk ? 'VERIFIED ✓' : 'ERR'))
+      ].join('');
+      let rows = '';
+      for (let i = 0; i < pr.primes.length; i++) {
+        rows += '<tr><td>q = ' + pr.primes[i] + '</td><td>' + pr.drifts[i] + '</td><td>' + qStr(res.prefixes[i]) + '</td>'
+          + '<td>' + qDec(res.alpha[i], 5) + '</td><td>' + qDec(res.drops[i], 5) + '</td>'
+          + '<td>' + qStr(qMax(qMake(0n, 1n), qSub(res.prefixes[i], Bq))) + '</td></tr>';
+      }
+      foldDetail.innerHTML = '<table class="fold-table"><thead><tr><th>Prime</th><th>d_q</th><th>Prefix E_j</th><th>α_j</th><th>Δα_j</th><th>(E_j − B)⁺</th></tr></thead><tbody>' + rows + '</tbody></table>';
+    }
+  }
+
+  function drawFrame() {
+    const { w, h } = resizeCanvas();
+    clearBg(w, h);
+    if (state.mode === 'trapezoid') drawTrapezoid(w, h, state.p);
+    else if (state.mode === 'origami441') drawOrigami441(w, h, state.p);
+    else if (state.mode === 'eisenstein') drawEisenstein(w, h, state.p);
+    else drawRefold(w, h, state.p);
+    foldPct.textContent = stageLabel(state.p);
+    foldSlider.value = String(Math.round(state.p * 100));
+  }
+
+  function updateAll() {
+    modeBtns.forEach((b) => b.setAttribute('aria-selected', b.dataset.mode === state.mode ? 'true' : 'false'));
+    renderControls();
+    renderReadouts();
+    drawFrame();
+  }
+
+  function tick(ts) {
+    if (!state.playing) return;
+    if (!state.lastTs) state.lastTs = ts;
+    const dt = Math.min(0.05, (ts - state.lastTs) / 1000);
+    state.lastTs = ts;
+    state.p += state.dir * dt * 0.42;
+    if (state.p >= 1) { state.p = 1; state.dir = -1; }
+    else if (state.p <= 0) { state.p = 0; state.dir = 1; }
+    drawFrame();
+    requestAnimationFrame(tick);
+  }
+
+  modeBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.mode = btn.dataset.mode;
+      updateAll();
+    });
+  });
+
+  foldSlider.addEventListener('input', (e) => {
+    state.playing = false;
+    btnPlay.textContent = 'Play Fold';
+    state.p = (+e.target.value) / 100;
+    drawFrame();
+  });
+
+  btnPlay.addEventListener('click', () => {
+    state.playing = !state.playing;
+    btnPlay.textContent = state.playing ? 'Pause' : 'Play Fold';
+    if (state.playing) {
+      state.lastTs = 0;
+      if (state.p >= 0.99) state.dir = -1;
+      else if (state.p <= 0.01) state.dir = 1;
+      requestAnimationFrame(tick);
+    }
+  });
+
+  btnUnfold.addEventListener('click', () => {
+    state.playing = false; btnPlay.textContent = 'Play Fold'; state.p = 0; state.dir = 1; drawFrame();
+  });
+  btnFold.addEventListener('click', () => {
+    state.playing = false; btnPlay.textContent = 'Play Fold'; state.p = 1; state.dir = -1; drawFrame();
+  });
+  window.addEventListener('resize', drawFrame);
+
+  updateAll();
+})();
+</script>
+<script src="assets/audio-player.js" defer></script>
+</body>
+</html>

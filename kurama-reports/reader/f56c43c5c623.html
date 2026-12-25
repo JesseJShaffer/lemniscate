@@ -1,0 +1,115 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phoenix · How the six nodes turn · Kurama</title><link rel="stylesheet" href="../reader/style.css">
+</head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <a href="../../kurama-reports.html" style="font-size:13px;opacity:.85">← Portal</a> <a href="../../phoenix.html" style="font-size:13px;opacity:.85">Phoenix</a>
+<a href="../README.md">Shelf notes ↗</a></div></header><main><article><small>notes/PhoenixArchProfile/README.md</small><nav><a href="../index.html">All reports</a><a href="../notes/PhoenixArchProfile/README.md">Markdown</a></nav><h1 id="phoenix--how-the-six-nodes-turn" data-line="1">Phoenix · How the six nodes turn</h1>
+<p data-line="3">25 December 2026 · <a href="../../FlightOfThePhoenix/ArchProfile/README.md">Lean sources</a> · <a href="../notes/PhoenixArchProfile/lab/receipt.json">Exact replay</a> · <a href="bfe248b7786a.html">Where the peak comes from</a></p>
+<h2 id="the-caterpillar-comes-back-at-triple-scale" data-line="5">The caterpillar comes back at triple scale</h2>
+<p data-line="7">Take three lengths a, b and a+b. The positive Shaffer quadratic from <a href="../../ExactFlickerTheorem/Operations/KiraraQuadraticsOrigamiTowerAndSimplicialFoldCore.lean#L53">Kirara’s operations</a> is $D=a^2+ab+b^2$. Write $P=ab(a+b)$ and $C=(a-b)(a+2b)(2a+b)$. The six nodes are the three lengths with both signs. <a href="../../FlightOfThePhoenix/ArchProfile/AdditiveMask.lean">AdditiveMask</a> folds them into</p>
+<p data-line="9">$$
+F(s)=(s-a^2)(s-b^2)(s-(a+b)^2)=s(s-D)^2-P^2.
+$$</p>
+<p data-line="13">Putting $s=u^2$ gives $(u^3-Du)^2-P^2$. Its two cubic factors have opposite constant terms. The discriminant $4D^3-27P^2=C^2$ belongs to either cubic in u. For the polynomial in s the discriminant is $P^2C^2$. The gap formulas make both bounds exact.</p>
+<p data-line="15">$$
+F(s)+P^2=s(s-D)^2,\qquad
+\frac{C^2}{27}-F(s)=\frac{((a-b)^2+3((a+b)^2-s))(3s-D)^2}{27}.
+$$</p>
+<p data-line="20">On $0\le s\le(a+b)^2$ for positive a,b, the minimum occurs at both zero and D. The maximum occurs at D/3. The derivative is $(3s-D)(s-D)$. Set b = 1 to recover the complete pronic family, including the contact of the repeated nodes at a = 1. Interpolation with six distinct nodes needs a ≠ b.</p>
+<p data-line="22">The three pairwise products in Jesse’s observation come from a second triple. For a ≥ b define</p>
+<p data-line="24">$$
+T(a,b)=(a+2b,a-b),\qquad
+T^2(a,b)=(3a,3b).
+$$</p>
+<p data-line="29"><a href="../../FlightOfThePhoenix/ArchProfile/ShafferMask.lean">The exact return</a> gives $D(T)=3D$, $P(T)=C$, $C(T)=27P$. Thus each signed extremum becomes <strong>−27 times the other</strong> before the cell is rescaled.</p>
+<table data-line="31">
+<thead>
+<tr>
+<th>Pair</th>
+<th>Positive lengths</th>
+<th style="text-align:right">D</th>
+<th style="text-align:right">P</th>
+<th style="text-align:right">C</th>
+<th style="text-align:right">Minimum</th>
+<th style="text-align:right">Maximum</th>
+</tr>
+</thead>
+<tbody data-line="33">
+<tr>
+<td>(3,1)</td>
+<td>1, 3, 4</td>
+<td style="text-align:right">13</td>
+<td style="text-align:right">12</td>
+<td style="text-align:right">70</td>
+<td style="text-align:right">−144</td>
+<td style="text-align:right">4900/27</td>
+</tr>
+<tr data-line="34">
+<td>(5,2)</td>
+<td>2, 5, 7</td>
+<td style="text-align:right">39</td>
+<td style="text-align:right">70</td>
+<td style="text-align:right">324</td>
+<td style="text-align:right">−4900</td>
+<td style="text-align:right">3888</td>
+</tr>
+<tr data-line="35">
+<td>(9,3)</td>
+<td>3, 9, 12</td>
+<td style="text-align:right">117</td>
+<td style="text-align:right">324</td>
+<td style="text-align:right">1890</td>
+<td style="text-align:right">−104976</td>
+<td style="text-align:right">132300</td>
+</tr>
+</tbody>
+</table>
+<p data-line="37">At the first peak the factors are $10/3,-14/3,-35/3$. Their product is $(2\cdot5\cdot7)^2/3^3=(P_4#)^2/3^5$. Only the first instance uses exactly these three primes. The law holds without primality.</p>
+<h2 id="compare-masks-at-the-same-width" data-line="39">Compare masks at the same width</h2>
+<p data-line="41">At physical half-width δ the product bound is $\delta^6 R(a,b)$ with</p>
+<p data-line="43">$$
+R=\frac{\max(P^2,C^2/27)}{(a+b)^6}
+=\max{y^2,4(1-y)^3/27-y^2},
+\qquad y=\frac{ab}{(a+b)^2}.
+$$</p>
+<p data-line="49"><a href="../../FlightOfThePhoenix/ArchProfile/MaskChoice.lean">MaskChoice</a> proves the optimum among positive additive triples at $y=3\sqrt3-5$, attained at $a/b=1+\sqrt3$. This is the direction fixed by T up to multiplication by $\sqrt3$. The integer family $(m,1)$ for m ≥ 2 has its minimum at m = 3. The bound for (19,7) is $17689/456976$, less than $7/8$ of the original $1225/27648$. Switching nodes would require new function values and interpolation weights. The archived tables have not been moved.</p>
+<h2 id="what-gets-scaled" data-line="51">What gets scaled</h2>
+<p data-line="53">For a prime p and depth m ≥ 1, the bare amplitude is $a_m=2\log p/\sqrt{p^m}$. <a href="../../FlightOfThePhoenix/ArchProfile/UnitMass.lean">UnitMass</a> proves $a_m^2=a_1^2/p^{m-1}$. Thus in the power-of-two family the relative squared amplitudes are $1,1/2,1/4,1/8$. The signed sum after applying spline weights, shifts and phases is a different measurement.</p>
+<p data-line="55">The <a href="../../FlightOfThePhoenix/PeakMass/OwnerTwo.lean">earlier sharp endpoint</a> multiplies the entire signed prime bill from addresses 2,4,8,16 by <strong>L</strong>. Its negative contributes a credit to the margin. Multiplication by L removes the common physical spline height factor 1/L. That credit is smallest at $L_*=3\log(2)/4$ and $t=0$ on the first slab. The full margin includes all owners and the integral. Its minimum is undetermined.</p>
+<p data-line="57">On a tower width $L=j\log(q)/k$, the normalized cosine coefficient for frequency $2\log q$ is the profile at $2k/j$ divided by its central value. <a href="../../FlightOfThePhoenix/ArchProfile/TowerCosine.lean">TowerCosine</a> proves it vanishes at j = 2 and equals 120/2416 at j = k = 4. At j = 2 the normalized mean of the bare lamp equals five. The weighted field still depends on t.</p>
+<h2 id="sixth-derivatives-on-the-entire-first-width-interval" data-line="59">Sixth derivatives on the entire first width interval</h2>
+<p data-line="61"><a href="../../FlightOfThePhoenix/ArchProfile/SixthBounds.lean">SixthBounds</a> proves the following strict upper bounds for every real t. Derivatives here are with respect to height.</p>
+<table data-line="63">
+<thead>
+<tr>
+<th>Width</th>
+<th>Expression</th>
+<th style="text-align:right">Upper bound</th>
+</tr>
+</thead>
+<tbody data-line="65">
+<tr>
+<td>1/2</td>
+<td>Absolute sixth derivative of primeCost</td>
+<td style="text-align:right">889390810220 / 10¹²</td>
+</tr>
+<tr data-line="66">
+<td>$L_*$</td>
+<td>Absolute sixth derivative of price</td>
+<td style="text-align:right">1140114981529 / 10¹²</td>
+</tr>
+<tr data-line="67">
+<td>$1/2\le L\le L_*$</td>
+<td>2L times the absolute sixth derivative of price</td>
+<td style="text-align:right">1185401227441 / 10¹²</td>
+</tr>
+</tbody>
+</table>
+<p data-line="69">The up-shift is zero throughout. <a href="../../FlightOfThePhoenix/ArchProfile/SixthScale.lean">SixthScale</a> rewrites $2L,B_L(x)=B_{1/2}(|x|/(2L))$. For fixed x this increases weakly with L. Extending the nonnegative sum to the 17 possible addresses therefore covers every intermediate width, including the arrival of 31. <a href="../../FlightOfThePhoenix/ArchProfile/SixthBoxes.lean">SixthBoxes</a> reuses the stored log and square-root enclosures and adds one row. The two endpoint sums reduce by kernel computation. <a href="../notes/PhoenixArchProfile/lab/six.py">The independent rational replay</a> uses an artanh series, integer square roots and the unit-width truncated-power formula. Run <code>bash replay.sh</code> to compare it byte for byte and rerun the <a href="../notes/PhoenixArchProfile/AUDIT.log">EFT audit</a>.</p>
+<p data-line="71">At fixed width 1/2, the bound on the sixth derivative of the truncated balance is now $260/7+889390810220/10^{12}$. The comparison $4292/7$ versus $260/7+6/5$ improves the derivative coefficient by about 16. A sixth-order error term then allows a width multiplier between 1.58 and 1.59 at equal error. The archimedean bound $260/7$ has only been invoked at the fixed width.</p>
+<h2 id="what-remains" data-line="73">What remains</h2>
+<p data-line="75"><a href="../../FlightOfThePhoenix/ArchProfile/StripWidth.lean">StripWidth</a> proves for every L ≥ 1/2, |t| ≥ 18 and symmetric core radius r ≥ 0 that the central flux integral divided by $2\pi$, less 1/40, is strictly below the full archimedean integral. A lower bound on that core against the actual signed prime price is still needed. The interior also needs a coupled width comparison. Neither the prime derivative nor the negative-strip estimate alone establishes full positivity at all widths.</p>
+<nav><a href="../index.html">All reports</a><a href="../notes/PhoenixArchProfile/README.md">Markdown</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

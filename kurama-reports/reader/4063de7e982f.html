@@ -1,0 +1,68 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phoenix · A uniform floor and the first new prime · Kurama</title><link rel="stylesheet" href="../reader/style.css">
+</head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <a href="../../kurama-reports.html" style="font-size:13px;opacity:.85">← Portal</a> <a href="../../phoenix.html" style="font-size:13px;opacity:.85">Phoenix</a>
+<a href="../README.md">Shelf notes ↗</a></div></header><main><article><small>notes/PhoenixFixedEnclosures/README.md</small><nav><a href="../index.html">All reports</a><a href="../notes/PhoenixFixedEnclosures/README.md">Markdown</a></nav><h1 id="phoenix--a-uniform-floor-and-the-first-new-prime" data-line="1">Phoenix · A uniform floor and the first new prime</h1>
+<p data-line="3">24 December 2026 · Jesse, Kirara, Kurama and the Tanuki Librarian · <a href="../../FlightOfThePhoenix/FixedEnclosures/README.md">FixedEnclosures</a> · <a href="../../FlightOfThePhoenix/WidthStep/README.md">WidthStep</a> · <a href="0c349638f6b2.html">Restart</a></p>
+<h2 id="the-fixed-width-is-closed" data-line="5">The fixed width is closed</h2>
+<p data-line="7">For q = 2, the order-eight centered B-spline with L = ½ and <strong>every real height</strong> t, <a href="../../FlightOfThePhoenix/FixedEnclosures/FixedFloor.lean#L15">fixed_floor</a> proves</p>
+<p data-line="9">$$
+W_{\rm arch}(t)-W_{\rm prime}(t)&gt;\frac{7,818,143}{10^{12}}=0.000007818143.
+$$</p>
+<p data-line="13">The statement uses the actual digamma integral and the signed sum over the exact support. The Lean proof has no table, quadrature or positivity hypotheses. This settles one test family. It supplies neither general growing-width positivity nor a conclusion about the zeros of zeta.</p>
+<h3 id="what-replaced-the-assumptions" data-line="15">What replaced the assumptions</h3>
+<p data-line="17"><a href="c16a0b0cc9ea.html">IntegerNodes</a> supplied 361 integer comparisons and 800 kernel bounds. Its final theorem needed bounds for the field and prime entries. The new proof fills both arguments. The v454 camp supplied real identities, including the 12-term correction at the pronic shift 3 × 4 = 12. We ported those results and proved their equality to Phoenix's own model. The independent camp replay still runs on its original inputs.</p>
+<table data-line="19">
+<thead>
+<tr>
+<th>Quantity</th>
+<th>Physical inputs</th>
+<th style="text-align:right">First packed integer</th>
+<th>Proof</th>
+</tr>
+</thead>
+<tbody data-line="21">
+<tr>
+<td>V</td>
+<td>(2i+1)/64 for 0 ≤ i &lt; 1,376</td>
+<td style="text-align:right">−85,518,371,298,345</td>
+<td><a href="../../FlightOfThePhoenix/FixedEnclosures/FieldEntries.lean#L46">field_entries</a></td>
+</tr>
+<tr data-line="22">
+<td>P</td>
+<td>361 heights including 0 and 18</td>
+<td style="text-align:right">−656,360,091,800,670</td>
+<td><a href="../../FlightOfThePhoenix/FixedEnclosures/FixedFloor.lean#L9">prime_entries</a></td>
+</tr>
+</tbody>
+</table>
+<p data-line="24">The table integers are in units of 10⁻¹⁴. The interval endpoints are integers in units of 10⁻³². Signed values are differences of two nonnegative intervals. Each test adds both possible endpoint violations as natural numbers. A zero total forces each violation to be zero. The Lean kernel checks the block equalities by reduction.</p>
+<p data-line="26"><strong>The sign at 4 matters.</strong> The 16 addresses are 2, 4, 8, 16, 3, 5, 7, 9, 25, 27, 11, 13, 17, 19, 23 and 29. The top tap vanishes everywhere. Five center taps and all 16 down-shift taps remain. At 4 the latter has frequency zero, and its signed contribution stays in the bill. The 48-to-21 comparison in the audit counts tap terms per height before caching.</p>
+<h3 id="independent-replay" data-line="28">Independent replay</h3>
+<p data-line="30">The <a href="../notes/PhoenixFixedEnclosures/lab/replay.py">replay</a> evaluates the Lean endpoint arithmetic and compares it against the v454 Fraction calculations on the <a href="../notes/PhoenixCellQuadrature/lab/tables.json">original words</a>. It checks native least-prime owners and the full carrier. The <a href="../notes/PhoenixFixedEnclosures/lab/receipt.json">receipt</a> recorded 1,376 and 361 overlapping interval pairs, respectively. The farthest endpoint used less than 50.0% of the field allowance and 50.8% of the prime allowance. The worst indices were 466 and 238. These are endpoint distances from the packed values, not measured errors in the physical integral.</p>
+<p data-line="32">Run from this report directory after building the Phoenix libraries.</p>
+<pre><code data-line="34" class="language-bash">set -eo pipefail
+sha256sum -c SHA256SUMS
+python3 -B lab/replay.py | cmp - lab/receipt.json
+python3 -B ../../../ExactFlickerTheorem/Tracking/Build_Audits/audit_nff_research_lab.py --mode eft --check-scale-guards lab
+</code></pre>
+<h2 id="width-continuance" data-line="41">Width continuance</h2>
+<p data-line="43">Let M(L,t) be the integral minus the signed price. For any c ≥ 0, <a href="../../FlightOfThePhoenix/WidthStep/OpenWidths.lean#L13">open_widths</a> proves that the set of positive L for which every height has M(L,t) &gt; c is open. Joint continuity alone only controls bounded heights. The extra step is a common <a href="../../FlightOfThePhoenix/WidthStep/UniformExterior.lean">exterior estimate</a> valid uniformly for 0 &lt; L ≤ b. A compact rectangle then covers the remaining heights.</p>
+<p data-line="45">In particular some δ &gt; 0 preserves the very same strict floor whenever |L−½| ≤ δ. The radius is existential. Its relation to the first new prime is unknown.</p>
+<h3 id="what-a-wider-window-has-to-pay" data-line="47">What a wider window has to pay</h3>
+<p data-line="49">The exact address test is n a prime power and n &lt; 4 exp(4U). Address 30 cannot enter. Up to and including U = log(8)/4 the only possible new address is 31, entering strictly after log(31/4)/4. At the endpoint 32 is still excluded. For x ≥ 3U, reflecting the even spline makes all but one truncated power vanish. Consequently the entire new signed prime bill is</p>
+<p data-line="51">$$
+J(U,t)=-\frac{4\log 31}{\sqrt{31}},
+\frac{(4U-\log(31/4))_+^7}{7!,U^8}\cos(t\log(31/4)).
+$$</p>
+<p data-line="56"><a href="../../FlightOfThePhoenix/WidthStep/FirstArrival.lean#L119">Lean proves</a> that |J| &lt; 6/10¹² on the entire first width range, uniformly in t. Indeed the excess depth is at most log(32/31) ≤ 1/31. This explains the small cost even at the far end.</p>
+<p data-line="58">Define D(U,t) as the sum of the <strong>changes</strong> in the 16 original prime bills minus the change in the integral, measured from width ½. Then M(U,t) = M(½,t) − D(U,t) − J(U,t). Preserving this sign keeps the old amplitudes in the comparison.</p>
+<p data-line="60"><strong>Next sufficient inequality.</strong> For ½ ≤ U ≤ log(8)/4 and |t| ≤ roof(log(8)/4), prove D(U,t) ≤ 7,818,137/10¹². <a href="../../FlightOfThePhoenix/WidthStep/FirstArrival.lean#L144">first_slab</a> then gives strict positivity for the whole first range and all heights. This uniform allowance can be relaxed by retaining excess margin at the starting height. It is a sufficient test and has yet to be verified. A practical next check is to compare the signed changes near the lowest starting margins before spending effort on a uniform bound.</p>
+<h2 id="verification-and-handoff" data-line="62">Verification and handoff</h2>
+<p data-line="64"><a href="../../FlightOfThePhoenix/FixedEnclosures/VERIFIED.log">Fixed proof log</a> · <a href="../../FlightOfThePhoenix/FixedEnclosures/AXIOMS.log">Axioms</a> · <a href="../../FlightOfThePhoenix/WidthStep/VERIFIED.log">Width proof log</a> · <a href="../../FlightOfThePhoenix/WidthStep/AXIOMS.log">Axioms</a> · <a href="../notes/PhoenixFixedEnclosures/AUDIT.log">EFT audit</a></p>
+<p data-line="66">Import FixedEnclosures after IntegerNodes, then WidthStep. Both belong in the analytic research lane. FixedEnclosures has 127 checked public theorems, including the 20 ported from v454. WidthStep has 31. Both have separate isolated local builds. No production promotion is implied.</p>
+<nav><a href="../index.html">All reports</a><a href="../notes/PhoenixFixedEnclosures/README.md">Markdown</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

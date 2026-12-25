@@ -1,0 +1,109 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phoenix · Why the turn finds the best six nodes · Kurama</title><link rel="stylesheet" href="../reader/style.css">
+</head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <a href="../../kurama-reports.html" style="font-size:13px;opacity:.85">← Portal</a> <a href="../../phoenix.html" style="font-size:13px;opacity:.85">Phoenix</a>
+<a href="../README.md">Shelf notes ↗</a></div></header><main><article><small>notes/PhoenixSecantTurn/README.md</small><nav><a href="../index.html">All reports</a><a href="../notes/PhoenixSecantTurn/README.md">Markdown</a></nav><h1 id="phoenix--why-the-turn-finds-the-best-six-nodes" data-line="1">Phoenix · Why the turn finds the best six nodes</h1>
+<p data-line="3">25 December 2026 · <a href="../../FlightOfThePhoenix/SecantTurn/README.md">100 Lean theorems</a> · <a href="../notes/PhoenixSecantTurn/lab/receipt.json">Rational replay</a> · <a href="f56c43c5c623.html">Earlier mask</a></p>
+<p data-line="5"><strong>The two neighboring additive pairs suffice on every uniform symmetric grid of denominator at least five.</strong> They compete against all pairs, including pairs whose lengths do not sum to one. The first Phoenix width interval also has a separate exterior proof covering every real height with absolute value at least 18.</p>
+<h2 id="a-two-candidate-rule" data-line="7">A two-candidate rule</h2>
+<p data-line="9">Fix the cell endpoints at −1 and 1. Choose two internal positive nodes i/d and j/d, along with their negatives. To minimize the largest absolute value of their monic product, compute</p>
+<p data-line="11">$$
+k=\lfloor d(2-\sqrt3)\rfloor
+=2d-1-\lfloor\sqrt{3d^2-1}\rfloor.
+$$</p>
+<p data-line="16">For each m in {k,k+1} take the triple (m,d−m,d). Put y = m(d−m)/d². Keep the smaller of the two values</p>
+<p data-line="18">$$
+R(m/d)=\max\left{y^2,\frac{4(1-y)^3}{27}-y^2\right}.
+$$</p>
+<p data-line="22"><a href="../../FlightOfThePhoenix/SecantTurn/IntegerSlot.lean">IntegerSlot</a> proves the integer formula for d &gt; 0. <a href="../../FlightOfThePhoenix/SecantTurn/EveryGrid.lean">EveryGrid</a> proves both candidates lie strictly inside the required half for d ≥ 5 and that their costs are attained.</p>
+<p data-line="24"><strong>Why the other pairs cannot win.</strong> Put x = k/d, z = (k+1)/d and let a ≤ b be any competing positive grid nodes. Write s for the squared position. No grid value lies strictly between x and z or between their reflections about ½.</p>
+<ul data-line="26">
+<li>If a ≤ x and b ≥ 1−x, evaluate at s = (1−x(1−x))/3. Both distances to the internal squared roots are at least those for the additive x-pair. This gives its upper peak.</li>
+<li>If a ≤ x and b ≤ 1−z, both squared roots are below those of the additive z-pair. Evaluating at s = 1−z(1−z) gives at least its trough magnitude.</li>
+<li>If a ≥ z and ab ≥ z(1−z), use s = 0. Otherwise a ≤ ½ and b ≤ 1−a. The trough for (a,1−a) now suffices because a(1−a) ≥ z(1−z).</li>
+</ul>
+<p data-line="30"><a href="../../FlightOfThePhoenix/SecantTurn/GridWitness.lean">GridWitness</a> proves these three comparisons. They guarantee a witness at least as large as the cheaper candidate. No assumption on primality is involved.</p>
+<table data-line="32">
+<thead>
+<tr>
+<th style="text-align:right">Grid denominator d</th>
+<th>Selected lengths</th>
+<th style="text-align:right">Worst absolute product</th>
+</tr>
+</thead>
+<tbody data-line="34">
+<tr>
+<td style="text-align:right">4</td>
+<td>1, 3, 4</td>
+<td style="text-align:right">1225 / 27648</td>
+</tr>
+<tr data-line="35">
+<td style="text-align:right">26</td>
+<td>7, 19, 26</td>
+<td style="text-align:right">17689 / 456976</td>
+</tr>
+<tr data-line="36">
+<td style="text-align:right">32</td>
+<td>9, 23, 32</td>
+<td style="text-align:right">42849 / 1048576</td>
+</tr>
+<tr data-line="37">
+<td style="text-align:right">64</td>
+<td>17, 47, 64</td>
+<td style="text-align:right">673650675 / 17179869184</td>
+</tr>
+<tr data-line="38">
+<td style="text-align:right">512</td>
+<td>137, 375, 512</td>
+<td style="text-align:right">4692783904186609 / 121597189939003392</td>
+</tr>
+</tbody>
+</table>
+<p data-line="40">The <a href="../notes/PhoenixSecantTurn/lab/turn.py">independent replay</a> also exhausted 695,991 strictly ordered positive pairs on the nine dyadic grids from 4 to 1024. Every competitor other than the reported winner lost at one of just three rational squared positions, 0, 67/250 or 201/250. This finite check includes d = 4, which lies outside the general d ≥ 5 statement.</p>
+<p data-line="42"><strong>Grid cost matters.</strong> On an original cell of width ¼, the offsets for denominator d are multiples of 1/(8d). Denominators 32 and 64 therefore require increments of 1/256 and 1/512. The original <a href="../../FlightOfThePhoenix/CellQuadrature/SharedNodes.lean">height stride</a> is 1/32, with kernel midpoints on odd sixty-fourths. The new masks do not preserve that shift table automatically. At 72 cells, 361 shared endpoint samples versus 432 independent samples is a count. An error comparison at equal node budget also depends on cell widths, sixth derivative bounds, interpolation weights and sampling errors.</p>
+<h2 id="why-the-continuous-optimum-is-global" data-line="44">Why the continuous optimum is global</h2>
+<p data-line="46">With y = 3√3−5 and D = 1−y, the monic mask I(s) = s(s−D)²−y² has three alternating values −y², +y², −y² at 0, D/3, D. The six roots in the original coordinate are ±(2−√3), ±(√3−1) and ±1.</p>
+<p data-line="48">Subtract I from any other monic cubic in s pinned at 1. The difference has the form (s−1)(A s+B). To match or beat the three extrema its affine factor must be nonpositive, nonnegative, nonpositive at those three points. Only the zero function works. <a href="../../FlightOfThePhoenix/SecantTurn/PinnedMask.lean">PinnedMask</a> proves the sharp bound and uniqueness.</p>
+<p data-line="50">Even symmetry can also be dropped. Any real monic sextic vanishing at ±1 is (u²−1) times a monic quartic. Averaging at ±u recovers the even part above. Equality at the two nonzero interior squared extrema forces the odd part u(u²−1)(C u²+D₀) to vanish there, giving C = D₀ = 0. <a href="../../FlightOfThePhoenix/SecantTurn/BoundaryMasks.lean">BoundaryMasks</a> proves this stronger optimum, 52−30√3. The all-grid theorem uses symmetric nodes.</p>
+<h2 id="the-two-readings-of-the-turn" data-line="52">The two readings of the turn</h2>
+<p data-line="54"><a href="../../FlightOfThePhoenix/SecantTurn/SecantGeometry.lean">SecantGeometry</a> uses the kernel's <a href="../../ExactFlickerTheorem/Goldbach/SecantParabola.lean">secant product</a>. Set a = H+r, b = H−r. Under T(a,b) = (a+2b,a−b) the additive triple becomes (2r,3H−r,3H+r) up to ordering. The radius r belongs to the last two lengths. The quantities</p>
+<p data-line="56">$$
+D=a^2+ab+b^2=3H^2+r^2,\quad P=2H(H^2-r^2),\quad C=2r(9H^2-r^2)
+$$</p>
+<p data-line="60">use the original secant product and the one at triple midpoint. The chord of y = x² has signed intercept −(H²−r²). The natural-number formula requires r ≤ H. Primality of the new endpoints requires separate evidence.</p>
+<p data-line="62">The whole graph transforms pointwise by</p>
+<p data-line="64">$$
+F_{T(a,b)}(4D-3s)=-27 F_{a,b}(s),\qquad F_{a,b}(s)=s(s-D)^2-P^2.
+$$</p>
+<p data-line="68">For (3,1), the coordinate 52−3s sends 1,9,16 to 49,25,4. The exact correspondence is between the spans of the roots. Starting at zero overshoots the new largest squared node by 3b². Two turns send s to 9s.</p>
+<p data-line="70"><a href="../../FlightOfThePhoenix/SecantTurn/HalfHeight.lean">HalfHeight</a> proves that when 0 &lt; b ≤ a, the conditions 27P² = 2D³, C² = 27P², 3a² = 2D and a = (1+√3)b are equivalent. In midpoint coordinates this gives r/(√3 H) = tan(π/12). The middle squared node lands on the cubic's inflection point.</p>
+<p data-line="72"><a href="../../FlightOfThePhoenix/SecantTurn/LanternTurn.lean">LanternTurn</a> uses the <a href="../../ExactFlickerTheorem/ExactSpecies/GaussianZiEFTMirrorAndFPSKRowClockCore.lean">EFT #183 rings</a>. Encode z = a−bω with ω²+ω+1 = 0. Multiplication by 1−ω gives (a−b)−(a+2b)ω. Swapping the two encoded coefficients is the operation z ↦ −ω times its conjugate. Hence</p>
+<p data-line="74">$$
+Tz=(1-\omega)\bar z,\qquad T^2z=3z,\qquad
+1-\omega=(\zeta_{12}+\zeta_{12}^{-1})\zeta_{12}^{-1}.
+$$</p>
+<p data-line="79">In the standard embedding with ζ₁₂ at +30° this reflects across −15° and multiplies lengths by √3. The positive midpoint angle measures the magnitude. The direction 1+ζ₁₂⁻¹ belongs to the ring. Its unit normalization is unnecessary. <a href="../../FlightOfThePhoenix/SecantTurn/Fusion.lean">Fusion</a> gives both ring embeddings, ζ₁₂ = −iω, and a unique expression X+iY with X,Y Eisenstein integers.</p>
+<p data-line="81">The exact error is particularly simple. Let e = (a−b)²−3b². The turn sends e to −3e. Multiplication by the real unit 2+√3 in the coordinates (a−b)+√3 b sends the pair to (3a+2b,a+b) and preserves e. Starting at (3,1), <a href="../../FlightOfThePhoenix/SecantTurn/PellTurn.lean">PellTurn</a> proves for every n starting at zero</p>
+<p data-line="83">$$
+a_n-(1+\sqrt3)b_n=(2-\sqrt3)^{n+1},\qquad
+(a_n+2b_n)^2=3a_n^2-2.
+$$</p>
+<p data-line="88">This explains 25 = 27−2, 361 = 363−2 and 5041 = 5043−2. Iterating T alone returns to the original direction after two turns. The separate unit step produces successive approximations.</p>
+<h2 id="phoenix-exterior-closed-on-the-first-width-interval" data-line="90">Phoenix exterior closed on the first width interval</h2>
+<p data-line="92">For q = 2, spline order 8 and ½ ≤ L ≤ ¾ log 2, the <a href="../../FlightOfThePhoenix/SecantTurn/ExteriorTurn.lean">exterior theorem</a> proves</p>
+<p data-line="94">$$
+|t|\ge18\quad\Longrightarrow\quad W_{\rm arch}(L,t)-W_{\rm prime}(L,t)&gt;15/26.
+$$</p>
+<p data-line="98">This uses the original signed margin independently of the mask optimization.</p>
+<ol data-line="100">
+<li><a href="../../FlightOfThePhoenix/SecantTurn/PriceMovement.lean">PriceMovement</a> keeps the signed price at width ½. After multiplication by 2L every tap amplitude grows monotonically in magnitude. Its change costs at most the difference of unsigned amplitudes. <a href="../../FlightOfThePhoenix/SecantTurn/PriceBoxes.lean">PriceBoxes</a> bounds their total increase by 503/1000 using the same 17 possible addresses, with zero padding at 31 and no charge at 32.</li>
+<li><a href="../../FlightOfThePhoenix/SecantTurn/CoreMass.lean">CoreMass</a> bounds the full normalized cosine coefficient by 1/200. The mean lantern is at least 249/50. The scaled kernel mass retained on [−5,5] is at least 287/50. Charging omitted light at most nine times the missing mass leaves scaled lantern integral divided by 2π at least 13/3.</li>
+<li>On the positive wing the field is at least w(t−5) inside the core. The previous signed price bounds on [18,23], [23,35] and [35,∞) give (13/3)w(t−5)−primeCost(t) ≥ 17/15. The strip debit after scaling is below 26/1000. Thus the scaled margin exceeds 17/15−503/1000−26/1000 = 1813/3000 &gt; 3/5. Because 2L &lt; 26/25, the original margin exceeds 15/26. Evenness covers the other wing.</li>
+</ol>
+<p data-line="104"><strong>Remaining goal.</strong> The theorem <code>only_rectangle</code> leaves exactly ½ &lt; L ≤ ¾ log 2 and 0 ≤ t &lt; 18 for the first width interval. Preserve the signed difference on this rectangle. The previous fixed-width floor is proved, while growing-width positivity and any global conclusion about zeta remain open.</p>
+<p data-line="106">Run <code>bash replay.sh</code> here to repeat the exact finite checks and the EFT audit using the previous PhoenixArchProfile laboratory.</p>
+<nav><a href="../index.html">All reports</a><a href="../notes/PhoenixSecantTurn/README.md">Markdown</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

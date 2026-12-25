@@ -1,0 +1,116 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tail 6 · Which earlier owners cancel? · Kurama</title><link rel="stylesheet" href="../reader/style.css">
+</head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <a href="../../kurama-reports.html" style="font-size:13px;opacity:.85">← Portal</a> <a href="../../phoenix.html" style="font-size:13px;opacity:.85">Phoenix</a>
+<a href="../README.md">Shelf notes ↗</a></div></header><main><article><small>notes/KuramaEarlierAbel/README.md</small><nav><a href="../index.html">All reports</a><a href="../notes/KuramaEarlierAbel/README.md">Markdown</a></nav><h1 id="tail-6--which-earlier-owners-cancel" data-line="1">Tail 6 · Which earlier owners cancel?</h1>
+<p data-line="3">24 December 2026 · Jesse and Kurama · <a href="2b5f7e2e23e9.html">Contract</a> · <a href="10e9a942d7a5.html">Original test</a> · <a href="../notes/KuramaEarlierAbel/lab/receipt.json">New replay</a></p>
+<p data-line="5"><strong>The one-sided inequality is proved.</strong> Its saving depends on the actual signed prefixes. On the original 481-shell window, pricing only positive prefixes saves 87.00% of the separate absolute charges. An address with three or more earlier marks cannot safely be priced by stopping at pairs.</p>
+<h2 id="keep-the-earlier-set-physical" data-line="7">Keep the earlier set physical</h2>
+<p data-line="9">Take the ordered primes h &lt; q ≤ c. On shell i, let B be <a href="../../ExactFlickerTheorem/Goldbach/Research/PairedContinuation/OuroborosV409f_KuramaV450WindowCorrectionAndV451NewtonPulseBridge.lean">Kurama451.arrivals i h (q−1)</a>. These are the h-rough addresses already struck before inserting q. Each belongs to its unique least-prime owner. <a href="../notes/KuramaEarlierAbel/discrete/PhysicalPrefix.lean#L29">pulse_parent</a> proves that a q strike on such an address is equivalently a strike on its quotient by that owner. The prime condition on q matters.</p>
+<p data-line="11">$$
+P_{i,q}=q,|{x\in B:q\mid x}|-|B|,\qquad
+d_q=\sum_{i\in\mathrm{middle}(N)}P_{i,q}-\mathrm{turn}(N)P_{N,q},\qquad
+E_q=\sum_{p\le q}d_p.
+$$</p>
+<p data-line="17">The prefix runs only over the selected primes. Define the price of q and the weighted bill by</p>
+<p data-line="19">$$
+\alpha_q=\frac1q\prod_{q&lt;r\le c}\left(1-\frac1r\right),\qquad
+\mathcal A(G)=\sum_q(\alpha_q-\alpha_{\mathrm{next}(q)})G_q.
+$$</p>
+<p data-line="24">Here r is prime. The weight after the last prime is zero. For adjacent p &lt; q the <a href="../notes/KuramaEarlierAbel/discrete/EarlierPrefix.lean#L29">weight difference</a> equals the survival product after q times (q−1−p)/(pq). It is nonnegative, with equality possible for 2 and 3. <a href="../notes/KuramaEarlierAbel/discrete/EarlierPrefix.lean#L58">Summation by parts</a> keeps the terminal term. <a href="../notes/KuramaEarlierAbel/discrete/PhysicalPrefix.lean#L51">physical</a> and <a href="../notes/KuramaEarlierAbel/discrete/PhysicalPrefix.lean#L58">exact_saving</a> give</p>
+<p data-line="26">$$
+U=\sum_q\alpha_qd_q=\mathcal A(E)
+\le \mathcal A(E^+)\le \mathcal A(|E|)\le\sum_q\alpha_q|d_q|,
+\qquad
+2\mathcal A(E^+)=U+\mathcal A(|E|).
+$$</p>
+<p data-line="33">If all positive prefixes are at most u, <a href="../notes/KuramaEarlierAbel/discrete/PhysicalPrefix.lean#L79">uniform_cap</a> bounds U by the first weight times u, with value zero on the empty list. Proving a sufficiently small cap remains a separate obligation.</p>
+<h2 id="what-the-three-cues-reveal" data-line="35">What the three cues reveal</h2>
+<p data-line="37">The <a href="../notes/KuramaEarlierAbel/lab/probe.py">replay</a> uses N = 1,395, h = 7, c = 124 and every shell from 1,155 to 1,635. The 26 primes give 12,506 shell and prime comparisons. All 26 signed differences agree with the <a href="../notes/PhoenixMomentCleanup/lab/receipt.json">original receipt</a>. The displayed values are rounded from exact fractions.</p>
+<table data-line="39">
+<thead>
+<tr>
+<th>Price on the same data</th>
+<th style="text-align:right">Row units</th>
+</tr>
+</thead>
+<tbody data-line="41">
+<tr>
+<td>Sum of absolute terms</td>
+<td style="text-align:right">10,673.2292</td>
+</tr>
+<tr data-line="42">
+<td>Absolute prefixes</td>
+<td style="text-align:right">1,622.9367</td>
+</tr>
+<tr data-line="43">
+<td>Positive prefixes</td>
+<td style="text-align:right">1,387.1625</td>
+</tr>
+<tr data-line="44">
+<td>Signed total</td>
+<td style="text-align:right">1,151.3883</td>
+</tr>
+</tbody>
+</table>
+<p data-line="46">The largest prefix is 230,051 at q = 107. The final prefix is 127,221.</p>
+<p data-line="48"><strong>Waves within waves.</strong> On this head, 7! = 24 × 210. Each full 210 block contains 48 units. All 306,742 addresses agree under the 210 and 5,040 descriptions and the native least-owner check. There are 5,912 complete aligned 210 blocks, 22,966 units on the clipped edges and no complete factorial block in a shell. Treating complete and clipped pieces separately costs 1,576.7023. Restoring the signed pairing refunds 189.5397. A constant unit count does not imply constant q strikes.</p>
+<p data-line="50"><strong>Single marks and pairs.</strong> For k distinct earlier primes on one address there are k choices of a single mark, k(k−1) ordered distinct pairs and k(k−1)/2 unordered pairs. These are the local versions of the proposed multiplicities. The global wheel prime count cannot replace k. The exact union uses the alternating sum of all nonempty subsets. Each subset has a squarefree product m, so the sign is (−1) raised to ω(m)+1.</p>
+<table data-line="52">
+<thead>
+<tr>
+<th>Last intersection size included</th>
+<th style="text-align:right">Positive bill</th>
+<th style="text-align:right">Prefix above / below exact</th>
+<th style="text-align:right">Largest absolute prefix error</th>
+</tr>
+</thead>
+<tbody data-line="54">
+<tr>
+<td>1</td>
+<td style="text-align:right">6,624.7088</td>
+<td style="text-align:right">20 / 4</td>
+<td style="text-align:right">476,186</td>
+</tr>
+<tr data-line="55">
+<td>2</td>
+<td style="text-align:right">122.3482</td>
+<td style="text-align:right">0 / 23</td>
+<td style="text-align:right">142,039</td>
+</tr>
+<tr data-line="56">
+<td>3</td>
+<td style="text-align:right">1,235.8742</td>
+<td style="text-align:right">6 / 16</td>
+<td style="text-align:right">15,367</td>
+</tr>
+<tr data-line="57">
+<td>4</td>
+<td style="text-align:right">1,391.4915</td>
+<td style="text-align:right">20 / 0</td>
+<td style="text-align:right">393</td>
+</tr>
+<tr data-line="58">
+<td>5</td>
+<td style="text-align:right">1,387.1625</td>
+<td style="text-align:right">0 / 0</td>
+<td style="text-align:right">0</td>
+</tr>
+</tbody>
+</table>
+<p data-line="60">The second truncation is lower than the signed total. The subtraction of the full earlier count and the subtraction of the repeated center both matter. Inclusion-exclusion bounds on an unsigned union do not directly bound this difference.</p>
+<p data-line="62"><strong>Parity before positive parts.</strong> The <a href="../notes/KuramaEarlierAbel/discrete/Couple.lean#L44">joint identity</a> gives the exact overpayment for any two groups with running prefixes X and Y. Each weight drop multiplies</p>
+<p data-line="64">$$
+X^++Y^+-(X+Y)^+=\min(X^+,Y^-)+\min(X^-,Y^+),
+\qquad X^-=\max(0,-X).
+$$</p>
+<p data-line="69">For the odd and even subset sizes, separating their bills costs 8,115.3565. The <a href="../notes/KuramaEarlierAbel/discrete/Couple.lean#L53">refund</a> is 6,728.1940. Keeping the signs together is the most useful of the three tests on this window.</p>
+<p data-line="71">A separate <a href="../notes/KuramaSubtails/discrete/CoherentAbel.lean">CoherentAbel</a> control rebuilt the indexed stage-three rows at t = 44,713, 52,235 and 53,872 with both cuts 15 and 37. Pricing odd and even LCM supports separately cost strictly more in four of six controls. The grouped coefficient sign agreed with parity on these supports. The signed pulse also includes m times the hit count minus the whole count, which can reverse that sign. No general sign law for the Selberg coefficients is assumed.</p>
+<h2 id="verification-and-remaining-work" data-line="73">Verification and remaining work</h2>
+<p data-line="75">The three <a href="../notes/KuramaEarlierAbel/discrete/VERIFIED.log">discrete modules</a> include 22 public theorems checked under Lean 4.36.0 with warnings as errors, leanchecker and <a href="../notes/KuramaEarlierAbel/discrete/AXIOMS.log">standard axioms</a>. The <a href="../notes/KuramaEarlierAbel/HALL.json">live Hall Monitor</a> checked the adjacent weight inequality with non-vacuous binders and IMP-05 calibration. The <a href="../notes/KuramaEarlierAbel/AUDIT.log">EFT audit</a> passed. Run <code>bash replay.sh</code> from this directory.</p>
+<p data-line="77">For a symbolic bound, retain the first-owner quotient and all overlap signs until each q prefix has been formed. Bound the resulting positive prefixes on the required family of N, h and c, or give a weighted bound directly. The observed savings alone do not prove any uniform prime-existence result.</p>
+<nav><a href="../index.html">All reports</a><a href="../notes/KuramaEarlierAbel/README.md">Markdown</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

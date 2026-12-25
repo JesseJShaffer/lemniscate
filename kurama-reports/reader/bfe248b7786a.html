@@ -1,0 +1,145 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phoenix · One peak, one width, four signed rows · Kurama</title><link rel="stylesheet" href="../reader/style.css">
+</head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <a href="../../kurama-reports.html" style="font-size:13px;opacity:.85">← Portal</a> <a href="../../phoenix.html" style="font-size:13px;opacity:.85">Phoenix</a>
+<a href="../README.md">Shelf notes ↗</a></div></header><main><article><small>notes/PhoenixPeakMass/README.md</small><nav><a href="../index.html">All reports</a><a href="../notes/PhoenixPeakMass/README.md">Markdown</a></nav><h1 id="phoenix--one-peak-one-width-four-signed-rows" data-line="1">Phoenix · One peak, one width, four signed rows</h1>
+<p data-line="3">25 December 2026 · <a href="../../FlightOfThePhoenix/PeakMass/README.md">Lean package</a> · <a href="../notes/PhoenixPeakMass/lab/receipt.json">Exact replay</a> · <a href="4063de7e982f.html">Previous camp</a></p>
+<p data-line="5"><strong>The answer to Jesse’s question</strong> is that the fractions encode two operations on the same central spline value. Width rescales the peak. Dividing by the Fourier mass inverts it. Keeping the symbol until the last step makes an entire factor disappear from the height estimate.</p>
+<h2 id="count-the-numerator-before-reducing" data-line="7">Count the numerator before reducing</h2>
+<p data-line="9">Let $\rho_{2k}$ be the centered density obtained by convolving $2k$ unit-width, unit-mass boxes. The Phoenix index is $2k-2$. At positive width $L$, the physical spline equals $\rho_{2k}(x/L)/L$. For $k\ge 1$ the <a href="../../FlightOfThePhoenix/PeakMass/EvenOrder.lean">alternating sum in Lean</a> gives</p>
+<p data-line="11">$$
+\rho_{2k}(0)=\frac{\sum_{a=0}^{k-1}(-1)^a\binom{2k}{a}(k-a)^{2k-1}}{(2k-1)!}.
+$$</p>
+<p data-line="15">For eight boxes write $B=\rho_8(0)$. Of all $7!$ arrangements of seven distinct symbols, 2,416 have exactly three descents. A descent is a step from a larger symbol to a smaller one. The <a href="../notes/PhoenixPeakMass/lab/peak.py">independent enumeration</a> gives row $(1,120,1191,2416,1191,120,1)$ and checks every interior knot. Lean proves the spline formula. The permutation interpretation was checked by enumeration for orders 2, 4, 6 and 8.</p>
+<p data-line="17">$$
+B=\frac{A(7,3)}{7!}
+=\frac{4^7-8\cdot3^7+28\cdot2^7-56\cdot1^7}{7!}
+=\frac{2^4\cdot151}{2^4\cdot315}.
+$$</p>
+<p data-line="23">The denominator also reads $7!=4!,(5\cdot6\cdot7)=4!,P_4#$. The 16 cancels in the reduced fraction. The factor 2 in the half-width peak comes separately from $1/L$.</p>
+<table data-line="25">
+<thead>
+<tr>
+<th>Quantity</th>
+<th>Symbolic source</th>
+<th>Reduced form</th>
+</tr>
+</thead>
+<tbody data-line="27">
+<tr>
+<td>Unit-width peak</td>
+<td>$B$</td>
+<td>$151/315$</td>
+</tr>
+<tr data-line="28">
+<td>Inverse peak</td>
+<td>$1/B$</td>
+<td>$315/151$</td>
+</tr>
+<tr data-line="29">
+<td>Half-width peak</td>
+<td>$B/(1/2)$</td>
+<td>$302/315$</td>
+</tr>
+<tr data-line="30">
+<td>Mass normalization</td>
+<td>$4\pi/\mathrm{mass}(L)=2L/B$</td>
+<td>$(630/151)L$</td>
+</tr>
+<tr data-line="31">
+<td>Former budget coefficient</td>
+<td>$144\pi/\mathrm{mass}(1/2)=36/B$</td>
+<td>$11340/151$</td>
+</tr>
+</tbody>
+</table>
+<h2 id="why-the-common-peak-cancels" data-line="33">Why the common peak cancels</h2>
+<p data-line="35"><a href="../../FlightOfThePhoenix/PeakMass/Mass.lean#L34">Fourier inversion</a> gives $\mathrm{mass}(L)=2\pi B/L$ in angular frequency. The radius-independent estimate in <a href="../../FlightOfThePhoenix/TowerMask/SupportRange.lean">SupportRange</a> uses $1/L$. The exact pointwise maximum is $B/L$. The total absolute weight of the three taps is $5+2+2=(q+1)^2$ at $q=2$. For a common budget $S$ the <a href="../../FlightOfThePhoenix/PeakMass/PeakBudget.lean#L39">normalization identity</a> yields</p>
+<p data-line="37">$$
+\frac{4\pi}{2\pi B/L}\ 2(q+1)^2 S,\frac{B}{L}=4(q+1)^2S.
+$$</p>
+<p data-line="41">Thus $36/B$ becomes $36$. The saving is $1-B=164/315$ of this coefficient. The scalar cancellation is general. The physical height comparison here uses $q=2$ and order eight.</p>
+<h2 id="the-down-shift-and-the-height-cutoff" data-line="43">The down-shift and the height cutoff</h2>
+<p data-line="45">At $n=4$ the down-shift has zero frequency and contributes $-(B/L)\log 4$. Its scaled value is $-B\log 4=-(302/315)\log 2$. <a href="../../FlightOfThePhoenix/PeakMass/SignedAnchor.lean#L46">The whole bill</a> also has a center tap and a possible up-shift. At a general prime-power shift $q=p^a$ the analogous owner weight uses $\log p$, giving $-B\log(p^2)$ after scaling, since the address owner is $p$.</p>
+<p data-line="47">Replacing the absolute charge by the signed value saves twice its magnitude. At $0&lt;L\le U$, <a href="../../FlightOfThePhoenix/PeakMass/SignedHeight.lean#L12">Lean proves</a></p>
+<p data-line="49">$$
+\frac{4\pi,\mathrm{price}(L,t)}{\mathrm{mass}(L)}
+\le 36,\mathrm{budget}(U)-4\log 4 .
+$$</p>
+<p data-line="54">Here the budget sums $\log(\mathrm{LPF}(n))/\sqrt n$ on the physical prime-power bank at $U$. The paired estimate still contains $9|w(0)|$ and the existing digamma offset. Exponentiating the new subtraction divides the <strong>peak-based sufficient cutoff</strong> by $4^4=256$. This does not establish a cutoff of 18 or 30.</p>
+<h2 id="what-log84-records" data-line="56">What log(8)/4 records</h2>
+<p data-line="58">For $q&gt;1$, positive integer $k$ and $n&gt;0$, the outer test and the tower boundary are</p>
+<p data-line="60">$$
+n&lt;q^2e^{kL}\iff L&gt;\frac{\log(n/q^2)}{k},
+\qquad L_j=\frac{j}{k}\log q,\qquad q^2e^{kL_j}=q^{j+2}.
+$$</p>
+<p data-line="65">A prime-power test is still needed for membership. The spline itself has two support edges. The contact at $j=0$ corresponds to zero width and only positive widths are used for normalization.</p>
+<p data-line="67"><a href="../../FlightOfThePhoenix/PeakMass/PowerWidths.lean#L44">PowerWidths</a> identifies the first new address as $2^5-1=31$ and the following boundary as $2^5=32$. At $L_\star=L_3=(3/4)\log 2$ exactly 17 prime powers are in the outer carrier. The boundary row 32 enters only above $L_\star$.</p>
+<p data-line="69">For $j&gt;0$ the signed coordinate of $q^m$ at shift $s\in{-2,0,2}$ is $k(m+s)/j$. The <a href="../../FlightOfThePhoenix/PeakMass/RationalKnots.lean#L43">scaled spline value</a> is rational at every such coordinate. Logarithms, square roots and phases can remain in the full bill. The coordinate is an integer exactly when $j\mid k(m+s)$. At $L=r\log q$ this becomes $r\mid m+s$. For example the down-shift of $q^3$ at $2\log q$ is at the half-knot $1/2$.</p>
+<table data-line="71">
+<thead>
+<tr>
+<th>Address</th>
+<th style="text-align:right">Down</th>
+<th style="text-align:right">Center</th>
+<th style="text-align:right">Up</th>
+</tr>
+</thead>
+<tbody data-line="73">
+<tr>
+<td>2</td>
+<td style="text-align:right">−4/3</td>
+<td style="text-align:right">4/3</td>
+<td style="text-align:right">4</td>
+</tr>
+<tr data-line="74">
+<td>4</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">8/3</td>
+<td style="text-align:right">16/3</td>
+</tr>
+<tr data-line="75">
+<td>8</td>
+<td style="text-align:right">4/3</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">20/3</td>
+</tr>
+<tr data-line="76">
+<td>16</td>
+<td style="text-align:right">8/3</td>
+<td style="text-align:right">16/3</td>
+<td style="text-align:right">8</td>
+</tr>
+<tr data-line="77">
+<td>32, boundary only</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">20/3</td>
+<td style="text-align:right">28/3</td>
+</tr>
+</tbody>
+</table>
+<h2 id="the-whole-owner-helps" data-line="79">The whole owner helps</h2>
+<p data-line="81">Let $P_2(L,t)$ denote the sum of bills with least prime factor 2, and put $y=\log 2$. <a href="../../FlightOfThePhoenix/PeakMass/OwnerTwo.lean#L89">The bank</a> is exactly ${2,4,8,16}$ for $1/2\le L\le L_\star$. Refolding equal frequencies gives</p>
+<p data-line="83">$$
+\frac{L P_2(L,t)}{\log4}
+=\sqrt2,\rho_8(y/L)\cos(ty)
++2\rho_8(2y/L)\cos(2ty)-B .
+$$</p>
+<p data-line="89">Both positive coefficients reach their largest values at $L_\star$. The two cosines reach 1 together at $t=0$. Define</p>
+<p data-line="91">$$
+C=B-\sqrt2,\rho_8(4/3)-2\rho_8(8/3)&gt;\frac27 .
+$$</p>
+<p data-line="95">The two profile values are $61489/459270$ and $2047/1377810$. The rational comparison uses $\sqrt2&lt;17/12$. The <a href="../../FlightOfThePhoenix/PeakMass/OwnerTwo.lean#L66">sharp uniform upper bound</a> is therefore</p>
+<p data-line="97">$$
+L P_2(L,t)\le -(\log4) C,\qquad
+L_\star P_2(L_\star,0)=-(\log4) C.
+$$</p>
+<p data-line="102">In the physical difference this adds a positive contribution. The signed height saving and the owner bound both include the same tap at 4. Use them in their respective comparisons and count that tap once.</p>
+<h2 id="what-remains" data-line="104">What remains</h2>
+<p data-line="106">The <a href="../../FlightOfThePhoenix/FixedEnclosures/FixedFloor.lean#L15">fixed-width theorem</a> and the open neighborhood remain in force. The handoff reports that a single allowance for the change in the old rows overcharges at some heights. Those numerical diagnostics were not used as proof. <a href="../../FlightOfThePhoenix/PeakMass/WidthBalance.lean#L40">WidthBalance</a> keeps the full starting margin at each height and includes the signed arrival at 31. In the interior, preserve the exact owner fold when the uniform bound loses too much. A positive margin for every width through $L_\star$ still requires the coupled comparison with the integral and the other owners.</p>
+<p data-line="108"><a href="../../FlightOfThePhoenix/PeakMass/README.md">Verification logs</a> · <a href="../notes/PhoenixPeakMass/AUDIT.log">EFT audit</a> · <a href="../notes/PhoenixPeakMass/lab/receipt.json">Exact inputs and outputs</a></p>
+<nav><a href="../index.html">All reports</a><a href="../notes/PhoenixPeakMass/README.md">Markdown</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

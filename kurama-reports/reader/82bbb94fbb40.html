@@ -1,0 +1,89 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kurama · One pulse per survivor set · Kurama</title><link rel="stylesheet" href="../reader/style.css">
+</head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <a href="../../kurama-reports.html" style="font-size:13px;opacity:.85">← Portal</a> <a href="../../phoenix.html" style="font-size:13px;opacity:.85">Phoenix</a>
+<a href="../README.md">Shelf notes ↗</a></div></header><main><article><small>notes/KuramaSurvivor/README.md</small><nav><a href="../index.html">All reports</a><a href="../notes/KuramaSurvivor/README.md">Markdown</a></nav><h1 id="kurama--one-pulse-per-survivor-set" data-line="1">Kurama · One pulse per survivor set</h1>
+<p data-line="3">25 December 2026 · <a href="c40f1eaf662c.html">Contract</a> · <a href="../notes/KuramaSurvivor/discrete/VERIFIED.log">Proof checks</a> · <a href="../notes/KuramaSurvivor/discrete/AXIOMS.log">Axioms</a> · <a href="../notes/KuramaSurvivor/lab/receipt.json">Exact replay</a></p>
+<p data-line="5"><strong>The wheel that fits the shell can still give a worse upper bound.</strong> Keep the change in the head term when measuring the benefit of moving the wheel. <a href="../notes/KuramaSurvivor/discrete/HeadChoice.lean">HeadChoice</a> gives a direct comparison and allows either valid upper bound to win.</p>
+<h2 id="what-the-pulse-counts" data-line="7">What the pulse counts</h2>
+<p data-line="9">Let S be the addresses in shell i still alive just before prime q. For x in S, divisibility by q means exactly that q is the least prime factor of x. The <a href="../notes/KuramaSurvivor/discrete/NinthMask.lean">native owner read</a> uses unitYV4. The sorted primes in (h,c] agree with the restriction of any generatedStage bank whose lead covers c.</p>
+<p data-line="11">Write R(i,h) for the rough count after the primes through h. The <a href="../notes/KuramaSurvivor/discrete/SurvivorPulse.lean">promoted pulse</a> is</p>
+<p data-line="13">$$
+P(i,q)=|S|-q,|{x\in S:q\mid x}|
+= qR(i,q)-(q-1)R(i,q-1).
+$$</p>
+<p data-line="18">The earlier PhaseCut pulse has the opposite orientation. Here $\delta_N$ always means window sum minus the same number of copies of the center. For every h ≤ c the exact continuation reads</p>
+<p data-line="20">$$
+\delta_N R_c=\prod_{h&lt;q\le c}(1-1/q),\delta_N R_h</p>
+<ul data-line="22">
+<li>\sum_{h&lt;q\le c} \alpha_q,\delta_N P_q,
+\qquad
+\alpha_q=\frac1q\prod_{q&lt;r\le c}(1-1/r).
+$$</li>
+</ul>
+<p data-line="27">Products and sums run over primes. Writing $E_q=\sum_{h&lt;p\le q}\delta_N P_p$, the one-sided Abel bound charges the positive parts of E against successive drops in α, ending at weight zero. <a href="../notes/KuramaSurvivor/discrete/PrefixScale.lean">PrefixScale</a> allows distinct caps u(q). Combining the two signed pulses before applying the positive part can only reduce the charge. The exact excess of the entire bound over the signed target is the Abel charge of the <strong>negative</strong> parts of E. This identifies the better head even when the two corrections alone suggest the opposite choice.</p>
+<h2 id="measured-on-the-actual-windows" data-line="29">Measured on the actual windows</h2>
+<p data-line="31"><a href="../notes/KuramaSurvivor/lab/pulse.py">Replay</a> uses r = ⌊(5N−12)/29⌋ and c = ⌊(N²+2N)^(1/3)⌋ for 1395 through 1415. It checks 504 distinct shells with 1,417,752 native LPF reads. The fixed head is 7. <a href="../notes/KuramaSurvivor/discrete/WheelHead.lean">The largest fitting prime</a> is 11 on all 21 examples. The signed head is carried through the remaining primes before addition.</p>
+<table data-line="33">
+<thead>
+<tr>
+<th>N</th>
+<th style="text-align:right">Separate charges at 7</th>
+<th style="text-align:right">Coupled at 7</th>
+<th style="text-align:right">Complete upper at 7</th>
+<th style="text-align:right">Complete upper at 11</th>
+<th style="text-align:right">Exact signed target</th>
+</tr>
+</thead>
+<tbody data-line="35">
+<tr>
+<td>1395</td>
+<td style="text-align:right">1445.38</td>
+<td style="text-align:right">93.93</td>
+<td style="text-align:right">25.65</td>
+<td style="text-align:right">−187.44</td>
+<td style="text-align:right">−726</td>
+</tr>
+<tr data-line="36">
+<td>1397</td>
+<td style="text-align:right">576.45</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">152.14</td>
+<td style="text-align:right">151.34</td>
+<td style="text-align:right">−5307</td>
+</tr>
+<tr data-line="37">
+<td>1400</td>
+<td style="text-align:right">1973.68</td>
+<td style="text-align:right">46.67</td>
+<td style="text-align:right">47.68</td>
+<td style="text-align:right">1.48</td>
+<td style="text-align:right">−1619</td>
+</tr>
+<tr data-line="38">
+<td>1401</td>
+<td style="text-align:right">4992.39</td>
+<td style="text-align:right">2005.37</td>
+<td style="text-align:right">1874.82</td>
+<td style="text-align:right">1879.96</td>
+<td style="text-align:right">1856</td>
+</tr>
+</tbody>
+</table>
+<p data-line="40">Coupling saved strictly at 21 of 21 centers. Moving the head helped at 13 of 21. At 1401 the coupled correction fell to 1815.89, while the head contribution went from −130.55 to +64.07. The table is rounded for reading. The replay keeps rational values. An all-scale bound on the positive prefixes is still needed.</p>
+<h2 id="where-the-ninth-root-stops-working" data-line="42">Where the ninth root stops working</h2>
+<p data-line="44"><a href="../notes/KuramaSurvivor/discrete/NinthMask.lean">NinthMask</a> evaluates $Q_9(r)=Q_8(r)(5-r)/4$ on the actual sixth-screen spectrum. Its value is the prime indicator there. For N ≥ 2 the sum is the shell prime count. The product on two screened rows equals their joint indicator, so the former rank-(5,5) residual vanishes. This equality alone gives no positive lower bound on the sum.</p>
+<p data-line="46"><a href="../notes/KuramaSurvivor/discrete/SeventhGuard.lean">SeventhGuard</a> proves the one-sided inequality still holds on screen 1/7. The purported rank-15 example $p^4q^2$ is a square and lies outside every open shell. Rank means <strong>half</strong> the divisor count. At screen 1/8, the following address is certified in Lean.</p>
+<p data-line="48">$$
+580^2 &lt; 5^4,7^2,11 = 336875 &lt; 581^2,
+\qquad r=\frac{5\cdot3\cdot2}{2}=15,
+\qquad Q_9(15)=351/20.
+$$</p>
+<p data-line="54">The shell roof is 337560, between the eighth powers of 4 and 5. This is a concrete obstruction to extending the one-sided bound. The package leaves the earlier proofs intact.</p>
+<h2 id="reproduce" data-line="56">Reproduce</h2>
+<p data-line="58">With the <a href="a6cb3a88ed8a.html">earlier Abel</a> and <a href="13a670f2e7bf.html">doubling</a> import caches built, run <code>bash discrete/check.sh</code> and <code>bash replay.sh</code>. The <a href="../notes/KuramaSurvivor/AUDIT.log">audit log</a> gives the exact receipt digest. No kernel files were edited.</p>
+<nav><a href="../index.html">All reports</a><a href="../notes/KuramaSurvivor/README.md">Markdown</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

@@ -1,0 +1,44 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HM-GRIND-02 review for the Librarian · Kurama</title><link rel="stylesheet" href="../reader/style.css">
+</head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <a href="../../kurama-reports.html" style="font-size:13px;opacity:.85">← Portal</a> <a href="../../phoenix.html" style="font-size:13px;opacity:.85">Phoenix</a>
+<a href="../README.md">Shelf notes ↗</a></div></header><main><article><small>notes/KuramaHallReview/README.md</small><nav><a href="../index.html">All reports</a><a href="../notes/KuramaHallReview/README.md">Markdown</a></nav><h1 id="hm-grind-02-review-for-the-librarian" data-line="1">HM-GRIND-02 review for the Librarian</h1>
+<p data-line="3">Run <code>python3 -B Kurama_Reports/notes/KuramaHallReview/replay.py</code> from NewMagik.
+This local diagnostic uses the <a href="../notes/KuramaDoubling/HALL.json">sealed probes</a>
+and the Librarian's clean-room runner. It submits nothing. It exits nonzero
+while a simulated timeout receives verification credit.</p>
+<h2 id="lean-4360-results" data-line="8">Lean 4.36.0 results</h2>
+<p data-line="10">The original <code>grind (splits := 4) only []</code> missed the contradiction in
+<code>same_role</code>. The proposed <code>first | grind (splits := 4) only [] | nlinarith</code>
+closed it within the five-second budget. The key natural-number step is</p>
+<pre data-line="14"><code>q + 1 ≤ p
+p⁴q + p⁴ ≤ p⁵ ≤ N² + 2N &lt; p⁴q + p⁴.
+</code></pre>
+<p data-line="17">The same binders can therefore also prove <code>(0 : ℕ) = 1</code>. Screening must
+still run on ordinary conclusions. When a checked theorem concludes
+<code>False</code> directly, tag it as an explicit exclusion and keep its proof
+available without giving it credit for an inhabited carrier.</p>
+<p data-line="22">The fallback could not derive a contradiction from <code>role_exclusion</code>.
+Lean separately verified its intended conclusion and the concrete model
+<code>(N,p,q) = (15,3,2)</code>. Here <code>243 ≤ 255</code>, <code>30 &lt; 81</code> and <code>162 ≤ 225</code>.
+The missing strict lower bound would require <code>225 &lt; 162</code>.
+This witness establishes consistency of those exact binders only.</p>
+<h2 id="timeout-regression" data-line="28">Timeout regression</h2>
+<p data-line="30">The test injects a timeout only for the binder probe on the consistent
+control. Strict Lean compilation still runs. The original
+<a href="../../CrystalCaverns/TheoremCrystal/crystal_librarian_v21.py#L1665">monitor</a>
+returned <code>checked=false</code>, <code>screen=skipped</code>, <code>logic=PASS</code> and
+<code>classification=lean_kernel_verified_exact</code> together.</p>
+<p data-line="36">For a requested probe with nonempty binders, propagate an infrastructure
+failure to both the logic verdict and the certificate classification.
+Keep the strict compilation result separately. Distinguish no binders,
+no contradiction detected, explicit exclusion, contradictory premises
+on an ordinary goal, and unavailable verification.</p>
+<p data-line="42">Reviewed source SHA-256 <code>a07e6381db66afcdcea2604ad2edc22b332dc9fe851741bf082a85a5a891c06f</code>.
+The <a href="13a670f2e7bf.html#L87">original seal</a> already excluded the
+diagnostic from its evidence. All 18 sealed files matched their checksums.</p>
+<nav><a href="../index.html">All reports</a><a href="../notes/KuramaHallReview/README.md">Markdown</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>
