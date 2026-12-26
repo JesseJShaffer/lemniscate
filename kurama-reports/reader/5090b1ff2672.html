@@ -1,0 +1,130 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Jesse and Kurama · Prime clocks, power depth and wave alignment · Kurama</title><link rel="stylesheet" href="style.css"></head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:13px"><a href="../../kurama-reports.html">← Portal</a><a href="../../phoenix.html">Phoenix</a><a href="../../tanuki-village.html">Tanuki Village</a><a href="../../kiraras-adventures.html">Kirara’s Adventures</a><a href="b33563055168.html">Shelf notes ↗</a></div></div></header><main><article><small>notes/ThreeRulers/README.md</small><nav><a href="../index.html">All reports</a><a href="../../kurama-reports.html">Portal</a><a href="../../phoenix.html">Flight of the Phoenix</a></nav><h1 id="jesse-and-kurama--prime-clocks-power-depth-and-wave-alignment" data-line="1">Jesse and Kurama · Prime clocks, power depth and wave alignment</h1>
+<p data-line="3">26 December 2026 · <a href="0c349638f6b2.html">Phoenix restart</a> · <a href="ac54f66547d2.html">Wave camp</a> · <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · check.py">Exact replay</a> · <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · receipt.json">Receipt</a></p>
+<p data-line="5"><strong>Jesse’s observation.</strong> Use the primorial to carry the distinct prime clocks cheaply. Keep the factorial construction when accumulated composite contributions and the placement of nested waves matter. The LCM bridges them by carrying exactly the powers needed to synchronize the divisor clocks.</p>
+<p data-line="7"><strong>Research status.</strong> Existing Lean sources are linked below. The reconstruction proof, reflection deductions and finite replay in this note add no new Lean declarations. A change of ruler alone supplies no bound on when the next prime must appear.</p>
+<h2 id="same-cutoff-three-readings" data-line="9">Same cutoff, three readings</h2>
+<p data-line="11">For (N\ge1), put (W_N=P_{\pi(N)}#=\prod_{p\le N}p) over primes, (L_N=\operatorname{lcm}(1,\ldots,N)), (F_N=N!). Here (L_N) is an integer period. Phoenix uses (L) for a real width.</p>
+<p data-line="13">[
+\Gamma_N=\prod_{\substack{2\le c\le N\c\ \mathrm{composite}}}c,
+\qquad F_N=W_N\Gamma_N,\qquad W_N\mid L_N\mid F_N.
+]</p>
+<table data-line="18">
+<thead>
+<tr>
+<th style="text-align:right">Cutoff (N)</th>
+<th style="text-align:right">(W_N)</th>
+<th style="text-align:right">(L_N)</th>
+<th style="text-align:right">(F_N)</th>
+<th style="text-align:right">(\Gamma_N)</th>
+</tr>
+</thead>
+<tbody data-line="20">
+<tr>
+<td style="text-align:right">2</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">1</td>
+</tr>
+<tr data-line="21">
+<td style="text-align:right">3</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">1</td>
+</tr>
+<tr data-line="22">
+<td style="text-align:right">4</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">12</td>
+<td style="text-align:right">24</td>
+<td style="text-align:right">4</td>
+</tr>
+<tr data-line="23">
+<td style="text-align:right">5</td>
+<td style="text-align:right">30</td>
+<td style="text-align:right">60</td>
+<td style="text-align:right">120</td>
+<td style="text-align:right">4</td>
+</tr>
+<tr data-line="24">
+<td style="text-align:right">6</td>
+<td style="text-align:right">30</td>
+<td style="text-align:right">60</td>
+<td style="text-align:right">720</td>
+<td style="text-align:right">24</td>
+</tr>
+</tbody>
+</table>
+<p data-line="26">The first split is at (4=2^2). The two promotions (6\to24) and (6\to30) reach <strong>different cutoffs</strong>. At cutoff 4, the primorial is still 6. At cutoff 5, the factorial is already 120.</p>
+<ul data-line="28">
+<li>(W_N) decides divisibility by each prime through (N). A residue modulo 6 alone cannot distinguish (2) from (8) modulo 4. All three rulers give the same coprimality test at a common cutoff.</li>
+<li>(L_N) is the smallest common period of the tests (d\mid x) for every (1\le d\le N). Each (d) divides a common period, and (L_N) works. Its step at (n=p^e) multiplies by (p). All other steps multiply by 1.</li>
+<li>(F_N) counts every factor occurrence in the product (1\cdots N). To recover an individual wave history keep its origin, physical address, LPF, exponent, cofactor and child digits. The product alone does not encode the order of visits. The actual prime indicator has no fixed period here.</li>
+</ul>
+<p data-line="32">The <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../ExactFlickerTheorem/FlickerWaveform/EuclideanAnchorBridge.lean#L746">Lean divisibility hierarchy</a>, <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../ExactFlickerTheorem/Goldbach/Research/PairedContinuation/MultiplicativeChebyshevLogFreeEngine.lean#L293">LCM step</a> and <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../ExactFlickerTheorem/FlickerWaveform/FactorialPrimorial_Anchor_Lighthouse.lean#L26">factorial prefix replication</a> are the source hooks. The <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../ExactFlickerTheorem/research/FifteenthSpeciesFactorialPrimorialGamorialOriel_v424/FifteenthSpeciesFactorialPrimorialGamorialOrielBridge.lean#L74">v424 research classifier</a> keeps number-line species separate from the Oriel anchor. At 2 the prime, even rail and first nontrivial anchor coincide numerically.</p>
+<h2 id="reconstruct-the-factorial-from-reciprocal-bands" data-line="34">Reconstruct the factorial from reciprocal bands</h2>
+<p data-line="36">[
+\boxed{F_N=\prod_{j=1}^{N} L_{\lfloor N/j\rfloor}}
+\qquad
+\Gamma_N=\frac{L_N}{W_N}\prod_{j=2}^{N}L_{\lfloor N/j\rfloor}.
+]</p>
+<p data-line="42"><strong>Paper proof.</strong> For each (p^e\le N), one copy of (p) enters the LCM product at every index with (p^e\le\lfloor N/j\rfloor). Those indices are exactly (1\le j\le\lfloor N/p^e\rfloor). Counting the multiples of (p^e) among (1,\ldots,N) gives the same number. Summing over (e\ge1) matches the valuation of (N!) at every prime. At (N=6) the nonunit factors are (60\cdot6\cdot2=720).</p>
+<p data-line="44">Thus (\log W_N=\vartheta(N)), (\log L_N=\psi(N)) and (\log F_N=\sum_{p^e\le N}\lfloor N/p^e\rfloor\log p), with (e\ge1). In the explicit formula the <a href="https://dlmf.nist.gov/27.2">von Mangoldt weight</a> marks prime powers on the arithmetic side. The <a href="https://dlmf.nist.gov/25.10">critical strip</a> contains the nontrivial zeros. In <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/MovingFilters/FilterBank.lean#L11">Phoenix</a> preserve the actual spline taps, signs and (2\log p/\sqrt{p^e}) amplitudes. The factorial multiplicities belong to a different sum.</p>
+<h2 id="expiration-at-fixed-origin" data-line="46">Expiration at fixed origin</h2>
+<p data-line="48">Use integer positions (tW+1,\ldots,(t+h)W) with (t\ge1). Expired means no actual prime anywhere in those (h) children. At width 2 the first singles are 9–10, 15–16 and 21–22. The pair 14–15 crosses the boundary. The first double is 25–28 and the first triple is 91–96, with first owners (7,2,3,2,5,2). The triple is the first aligned width-6 expiration.</p>
+<table data-line="50">
+<thead>
+<tr>
+<th style="text-align:right">Consecutive width-6 children</th>
+<th style="text-align:right">First index (t)</th>
+<th style="text-align:right">First run inclusive</th>
+<th style="text-align:right">First aligned parent of that length</th>
+</tr>
+</thead>
+<tbody data-line="52">
+<tr>
+<td style="text-align:right">1</td>
+<td style="text-align:right">15</td>
+<td style="text-align:right">91–96</td>
+<td style="text-align:right">91–96</td>
+</tr>
+<tr data-line="53">
+<td style="text-align:right">2</td>
+<td style="text-align:right">19</td>
+<td style="text-align:right">115–126</td>
+<td style="text-align:right">529–540</td>
+</tr>
+<tr data-line="54">
+<td style="text-align:right">3</td>
+<td style="text-align:right">148</td>
+<td style="text-align:right">889–906</td>
+<td style="text-align:right">1,333–1,350</td>
+</tr>
+<tr data-line="55">
+<td style="text-align:right">4</td>
+<td style="text-align:right">222</td>
+<td style="text-align:right">1,333–1,356</td>
+<td style="text-align:right">5,353–5,376</td>
+</tr>
+<tr data-line="56">
+<td style="text-align:right">5</td>
+<td style="text-align:right">932</td>
+<td style="text-align:right">5,593–5,622</td>
+<td style="text-align:right">10,801–10,830</td>
+</tr>
+</tbody>
+</table>
+<p data-line="58">The <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../ExactFlickerTheorem/Goldbach/Research/JhObstruction/JhSix.lean#L100">Lean width-6 results</a> give the first two indices using ([tW,(t+h)W)). For even (W) and (tW&gt;2), shifting by one exchanges composite endpoints. Check square containment separately. For example, 115–126 contains (11^2).</p>
+<p data-line="60"><strong>Key example.</strong> (222=4\cdot55+2). The first four dark children straddle two width-24 parents, two children on each side. Retain (t\bmod h). For a fixed signal with a next live child, the dark run starting at (qt) satisfies (D_W(qt)=qD_{qW}(t)+r), (0\le r&lt;q). This is ordinary quotient and remainder applied to the first return. Inside a square shell use the <a href="ac54f66547d2.html">clipped version</a> with both edges and a separate all-dark state.</p>
+<h2 id="reflection-and-the-outstanding-question" data-line="62">Reflection and the outstanding question</h2>
+<p data-line="64">For (s\ge2), (M=s(s+1)), (1\le r&lt;s), reflect (M\pm r). The two strike residues coincide modulo (p^e) iff (p^e\mid 2M). They first separate at (e=1+v_p(2M)). At (M=210) the binary residues agree through modulus 4 and split modulo 8. The extra binary depth refines a strike already present at 2.</p>
+<p data-line="66">If (\gcd(r,M)&gt;1), a common divisor strikes both positions. Otherwise (r) is odd and the two positions are coprime. Extinguishing both then requires distinct prime owners outside the prime divisors of (M). Preserve every single surviving side. The center (M) and right edge (s(s+2)) are composite, though the latter can survive an intermediate filter. Keep both in intermediate counts. <a href="177b58f617c4.html">Worked examples and LPF generation</a>.</p>
+<p data-line="68"><strong>Open.</strong> Can the clock phases force one return within the actual clipped shell ((s^2,s^2+2s]) for every (s), without first reading the target primes? Regrouping the same signal gives dependent counts. To use the three rulers, identify an additional restriction on feasible strike phases before estimating an expiration time.</p>
+<h2 id="replay" data-line="70">Replay</h2>
+<p data-line="72">Run <code>python3 -B check.py</code> here and compare the output with <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · receipt.json">receipt.json</a>. The check uses the local EFT bank, generates composites LPF-first, cross-checks primes by trial division, and checks the factorial identity through 128. The numerical cutoffs are replay limits only.</p>
+<nav><a href="../index.html">All reports</a><a href="../../kurama-reports.html">Portal</a><a href="../../phoenix.html">Flight of the Phoenix</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

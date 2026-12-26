@@ -1,0 +1,102 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Phoenix P4 · The signed interpolation error at zero height · Kurama</title><link rel="stylesheet" href="style.css"></head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:13px"><a href="../../kurama-reports.html">← Portal</a><a href="../../phoenix.html">Phoenix</a><a href="../../tanuki-village.html">Tanuki Village</a><a href="../../kiraras-adventures.html">Kirara’s Adventures</a><a href="b33563055168.html">Shelf notes ↗</a></div></div></header><main><article><small>notes/PhoenixP4Check/README.md</small><nav><a href="../index.html">All reports</a><a href="../../kurama-reports.html">Portal</a><a href="../../phoenix.html">Flight of the Phoenix</a></nav><h1 id="phoenix-p4--the-signed-interpolation-error-at-zero-height" data-line="1">Phoenix P4 · The signed interpolation error at zero height</h1>
+<p data-line="3">26 December 2026 · <a href="fd5ec8d5c66c.html">Updated Village plan</a> · <a href="689d4f2af882.html">Earlier packet</a> · <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · lab/check.py">Outward arithmetic</a> · <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · lab/receipt.json">Results</a></p>
+<p data-line="5"><strong>Decision.</strong> Use the signed interpolation defect directly. On the binary (U_3\to U_4) regression, the proposed uniform sixth-derivative cap of 1,160 fails. The six-pin polynomial with its signed defect succeeds in an external calculation at <strong>(t=0) only</strong>.</p>
+<p data-line="7"><strong>Status.</strong> The transform and tail arguments below are paper deductions. Python checks the resulting bounds by outward integer arithmetic. The old trapezoid values enter only a consistency check. No new Lean theorem, independent audit or extension to all heights is claimed. The <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/SlabJets/SlabOne.lean#L26">last all-height width theorem</a> still ends at (U_3).</p>
+<h2 id="what-changed-in-the-arithmetic" data-line="9">What changed in the arithmetic</h2>
+<p data-line="11">Use (\ell=\log 2,\ A=3\ell/4,\ V=\ell,\ d=(V-A)/8=\ell/32) and (Y(L,t)=2L^8 M_2(L,t)). Denote the quintic through the six original widths ((28+v)d,\ v=\pm1,\pm3,\pm4) by (P), and put (E=Y-P). All results below use the <strong>cleared</strong> units of (Y).</p>
+<table data-line="13">
+<thead>
+<tr>
+<th>Quantity at (t=0)</th>
+<th style="text-align:right">Outward interval or conservative bound</th>
+</tr>
+</thead>
+<tbody data-line="15">
+<tr>
+<td>Effective sixth derivative from the midpoint defect</td>
+<td style="text-align:right">([461.26,461.98])</td>
+</tr>
+<tr data-line="16">
+<td>Actual sixth derivative at (28d), the midpoint</td>
+<td style="text-align:right">([1164.22353,1164.22354])</td>
+</tr>
+<tr data-line="17">
+<td>Actual sixth derivative at (30d=15\log(2)/16)</td>
+<td style="text-align:right">([-1886.68808,-1886.68799])</td>
+</tr>
+<tr data-line="18">
+<td>Minimum of the quarter controls for (P)</td>
+<td style="text-align:right">([2.968594,2.972815]\cdot10^{-8})</td>
+</tr>
+<tr data-line="19">
+<td>(E) over every width</td>
+<td style="text-align:right">([-1.189283,1.515481]\cdot10^{-8})</td>
+</tr>
+<tr data-line="20">
+<td>Lower bound from the quarter controls plus the signed error</td>
+<td style="text-align:right">(&gt;1.77\cdot10^{-8})</td>
+</tr>
+<tr data-line="21">
+<td>Lower bound from enclosing (Y) directly</td>
+<td style="text-align:right">(&gt;2.82\cdot10^{-8})</td>
+</tr>
+</tbody>
+</table>
+<p data-line="23">The <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/ArchProfile/MaskChoice.lean#L11">mask</a> at the midpoint is ((-1)(-9)(-16)=-144). Its largest absolute value elsewhere is (4900/27). The interpolation identity there is (E(28d,0)=-144,d^6Y^{(6)}(\xi,0)/6!) for some width (\xi). Dividing by the crest instead gives neither the derivative at (28d) nor the supremum. The crest multiplier is (2.6034708282\ldots\cdot10^{-11}). Multiplication by 1,160 already costs more than the minimum quarter control. The old bill divided by one midpoint defect is a ratio of different quantities.</p>
+<p data-line="25">Kirara's observation about the separate midpoint charges motivates retaining their signs. At fixed pins, any bound on the sum of those three magnitudes must pay at least its value at the midpoint. Re-fitting on (m) equal subintervals scales the sixth-order prefactor by (m^{-6}) at a common derivative bound. Repeatedly subdividing <strong>one</strong> Bernstein polynomial improves the control lower bound only. In this calculation the same six interpolation values are used throughout. Eight pieces bound the functions between them.</p>
+<h2 id="a-common-spline-formula-for-the-primes-and-the-archimedean-rail" data-line="27">A common spline formula for the primes and the archimedean rail</h2>
+<p data-line="29">For (L&gt;0) write (K_L(x)=\operatorname{sinc}^8(Lx/2)), (B_L=\mathrm{spline}\ L\ 6), and (g(x)=5-4\cos(2\ell x)). Use the <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/MovingFilters/GeneratorWing.lean#L10">normalization of the physical margin</a>, the <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/SignTransport/CommonField.lean#L16">packet integral</a>, and the <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/WidthStep/MovingCarrier.lean#L10">truncated-power spline</a>. At zero height define</p>
+<p data-line="31">[
+F_L(s)=\frac{L^8}{\pi}\int_{\mathbb R}K_L(x)g(x)\cos(sx),dx
+=\sum_{b=-2,0,2}g_b,2L^8 B_L(s-b\ell),
+\qquad (g_{-2},g_0,g_2)=(-2,5,-2).
+]</p>
+<p data-line="37">This is even and compactly supported. Write the shifted knots and coefficients as</p>
+<p data-line="39">[
+\tau=rL+b\ell,\qquad
+\beta_{rb}=2g_b(-1)^r\binom{8}{4-r},\quad -4\le r\le4,\qquad
+F_L(s)=\sum_{r,b}\beta_{rb}\frac{[s-\tau]_+^7}{7!}.
+]</p>
+<p data-line="45">The coefficients follow by setting the original binomial index to (r+4). Subtract the exact prime term (\sum_{n=p^e&lt;64} 2(\log p)/\sqrt n, F_L(\log n)) once. <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/MovingFilters/FilterBank.lean#L22">Frozen support</a> allows the bank at (V) for every (L\le V) in the interval. This calculation includes the matching tower in the sum. No extra tower term is due.</p>
+<p data-line="47">For (w=\mathrm{actualWeight}) and (\alpha_k=(4k+1)/2), <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/CatalanRail/DigammaShift.lean#L108">shift</a> at (x) and 0 and the <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/CatalanRail/MonotoneRail.lean#L25">late log estimate</a> imply</p>
+<p data-line="49">[
+w(x)-w(0)=\sum_{k\ge0}\left(\frac{2}{\alpha_k}-
+\frac{2\alpha_k}{\alpha_k^2+x^2}\right)
+=2\sum_{k\ge0}\int_0^\infty e^{-\alpha_k s}\big(1-\cos(sx)\big),ds.
+]</p>
+<p data-line="55">The shifted log difference tends to zero at fixed (x). The integrand before the cosine split is nonnegative after multiplication by (K_Lg). Tonelli applies, and the physical integral is finite by the existing weight growth and kernel decay. Thus the cleared archimedean term is exactly</p>
+<p data-line="57">[
+\mathcal A(L)=w(0)F_L(0)+2\sum_{k\ge0}
+\int_0^\infty e^{-\alpha_k s}\big(F_L(0)-F_L(s)\big),ds.
+]</p>
+<p data-line="62">For each knot (\tau\le0) expand ((s-\tau)^7/7!) at zero. For each (\tau&gt;0) translate by (\tau) and integrate the monomial. The constant cancels. Evenness and six derivatives give zero coefficients of orders 1, 3 and 5. With (m_i=\sum_{k\ge0}2/\alpha_k^{i+1}),</p>
+<p data-line="64">[
+\boxed{\mathcal A(L)=w(0)F_L(0)
+-\sum_{i\in{2,4,6,7}}m_i F_L^{(i)}(0+)
+-2\sum_{\tau&gt;0}\beta_{rb}\sum_{k\ge0}
+\frac{e^{-\alpha_k\tau}}{\alpha_k^8}.}
+]</p>
+<p data-line="71">Here (F_L^{(i)}) differentiates the <strong>frequency</strong> (s). The seventh derivative at zero is from the right. A moving knot arriving at zero can be read on either branch by continuity, because its seventh-order moment and exponential agree there. The reduction never drops a derivative of the lamp. Direct dilation would have to differentiate (g,w), including terms with oscillatory derivatives of (g).</p>
+<h2 id="a-direct-sixth-derivative-check" data-line="73">A direct sixth-derivative check</h2>
+<p data-line="75">For the <strong>width</strong> derivative at an interior width, replace (F_L(s)) in the rail formula by
+(H_L(s)=\sum\beta_{rb} r^6[s-\tau]_+). On this interval no moving archimedean knot passes through zero in the interior. Evenness gives (H'_L(0+)=0) there, checked also by the signed slope sum. Equivalently differentiate the displayed polynomial and exponential formula six times on a neighborhood where moving knots stay away from zero. The series of derivatives converges uniformly there by exponential decay. The sixth derivative of the prime term uses the same (H_L(\log n)), including every crossing. This yields</p>
+<p data-line="78">[
+Y^{(6)}(L,0)=w(0)H_L(0)
+-2\sum_{\tau&gt;0}\beta_{rb}r^6\sum_{k\ge0}e^{-\alpha_k\tau}/\alpha_k^2
+-\sum_{n=p^e&lt;64}2\frac{\log p}{\sqrt n}H_L(\log n).
+]</p>
+<p data-line="84">The receipt gives archimedean, prime price and difference in that order. At (30d) the two signed terms before subtraction are about (-14690.26) and (-12803.57). The arithmetic keeps their signs. This one interior witness rules out the proposed global cap.</p>
+<h2 id="how-to-audit-the-continuum-calculation" data-line="86">How to audit the continuum calculation</h2>
+<ol data-line="88">
+<li><strong>Arithmetic.</strong> <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · lab/check.py">check.py</a> rounds every basic interval operation outward on the grid (10^{-54}). Use integer square roots, the positive artanh series with 60 terms and geometric tail after binary range reduction, and the <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/CatalanRail/RailRational.lean#L37">existing 20-place bounds for (\pi)</a>. At (x=0) shift by 1024 and use <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/CatalanRail/DigammaShift.lean#L122">the digamma error</a> (1/(100(1024+1/4)^4)). These precision choices are replay parameters.</li>
+<li><strong>Tails.</strong> For (m_i) sum (M=32768) terms. The remainder is between (2^i/[i(4M+1)^i]) and that plus (2^{i+2}/(4M+1)^{i+1}), by integral comparison. For the exponential rail keep (K=64) terms, bounding its tail by this same upper expression for (i=7,\ M=K), before multiplying by the absolute jump. The pointwise sixth-derivative check bounds its separate tail by the first omitted term divided by (1-e^{-2\tau}).</li>
+<li><strong>Width variable.</strong> On (L=(u+v)d), integer (24\le u&lt;32), (0\le v\le1), each (\tau=(ru+32b+rv)d) has fixed sign up to boundary equality. For positive knots the exponential at (v=0) is a power of (2^{-1/64}), enclosed by six square roots starting from (1/2). Expand in (v) to degree 64. A retained term has remainder at most (2|\beta_{rb}|,|\alpha_k r d|^{65}/(65!\alpha_k^8)), since the unexpanded exponential is at most one throughout.</li>
+<li><strong>All prime crossings.</strong> For every signed affine factor (x+yv=\log n-\tau) approximate ([x+yv]_+^7) by the branch chosen at the midpoint. If using the polynomial, the missed magnitude is at most (\max(0,-x,-x-y)^7). If using zero, the analogous bound is (\max(0,x,x+y)^7). Include the row coefficient and (1/7!). The complete audit in <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · lab/receipt.json">receipt.json</a> finds 14 old and 8 newly admitted interior tap events, along with 3 at (A) and 10 at (V), counted before tower cancellation. It checks all (k=1,2,3,4) for (|\log n-b\ell|=kL).</li>
+<li><strong>Control.</strong> Sum signed polynomials, then bound on ([0,1]) by the hull of Bernstein coefficients (\sum_{i\le j}a_i\binom ji/\binom{64}i), widened by the preceding uniform errors. Enclose (Y) directly. Also enclose the six pin values, form the quintic, subtract coefficient by coefficient, and bound the defect the same way. Verify the inherited Bernstein matrix at all pins and check overlap at every seam. This is an interval calculation over whole pieces.</li>
+</ol>
+<p data-line="94">Run <code>./replay.sh</code> from this folder in the NewMagik workspace. It needs the existing EFT bank and sibling ClearedWidth and PhoenixCollarPlan receipts. The <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · sensitivity.json">sensitivity run</a> repeats the same method with 80 exponentials, 65,536 moment terms, shift 2048 and degree 76. Its checks include overlap of the interval estimates at both settings. The native EFT audit checks the lab workflow. The integral transformation, its use in the enclosure and the replay still require independent mathematical review and Lean formalization.</p>
+<nav><a href="../index.html">All reports</a><a href="../../kurama-reports.html">Portal</a><a href="../../phoenix.html">Flight of the Phoenix</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

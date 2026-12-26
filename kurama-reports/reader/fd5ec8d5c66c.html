@@ -1,0 +1,76 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Updated Tanuki Village plan · 27 December 2026 · Kurama</title><link rel="stylesheet" href="style.css"></head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:13px"><a href="../../kurama-reports.html">← Portal</a><a href="../../phoenix.html">Phoenix</a><a href="../../tanuki-village.html">Tanuki Village</a><a href="../../kiraras-adventures.html">Kirara’s Adventures</a><a href="b33563055168.html">Shelf notes ↗</a></div></div></header><main><article><small>notes/PhoenixP4Check/NextRun.md</small><nav><a href="../index.html">All reports</a><a href="../../kurama-reports.html">Portal</a><a href="../../phoenix.html">Flight of the Phoenix</a></nav><h1 id="updated-tanuki-village-plan--27-december-2026" data-line="1">Updated Tanuki Village plan · 27 December 2026</h1>
+<p data-line="3"><a href="47c858244e83.html">Zero-height derivation</a> · <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · lab/check.py">Reproducer</a> · <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · lab/receipt.json">Outward intervals</a> · <a href="144285d100a3.html">Original ten questions</a></p>
+<p data-line="5"><strong>Objective.</strong> Bound the signed error of (Y(L,t)=2L^8M_2(L,t)) on arbitrary (0&lt;A\le L\le V,\ |t|\le T). Use (A=U_3(2,4), V=U_4(2,4)) as a regression. The only new interval result in this packet is an external calculation at (t=0). The main question is whether the common spline formula can preserve enough cancellation on continuous height intervals.</p>
+<h2 id="first-review" data-line="7">First review</h2>
+<table data-line="9">
+<thead>
+<tr>
+<th>Assignment</th>
+<th>Question and deliverable</th>
+</tr>
+</thead>
+<tbody data-line="11">
+<tr>
+<td>P6 · independent reproduction</td>
+<td>Check normalization, the Fubini argument, the factor 2 on each digamma rail, knot signs, omitted tails, endpoint continuity and the definition of the physical margin. Independently enclose (Y^{(6)}(30\log(2)/32,0)) and the full zero-height width slice. Return the first disagreement or the reproduced bounds.</td>
+</tr>
+<tr data-line="12">
+<td>P1 · support</td>
+<td>Use LPF-first records ((p,e,n)), all three shifts and all four slopes. Reproduce the 14 old and 8 new interior events and both edge lists in the receipt. Track cancellations in the matching tower and every other tap, including old rows. Give a symbolic test for arbitrary width endpoints.</td>
+</tr>
+<tr data-line="13">
+<td>P2 · common operator</td>
+<td>Derive the height-dependent formula below from <code>packet_read</code> and <code>field_identity</code>. Verify it specializes to the zero-height reduction and reproduces the matching column exactly once. Return a statement with explicit hypotheses, suitable for Lean.</td>
+</tr>
+<tr data-line="14">
+<td>P3 · controls</td>
+<td>Confirm the second Bernstein subdivision of the existing quintic. Check both strategies, the hull of (Y) itself and a lower control plus the signed defect. Give width- and height-dependent enclosures including seams.</td>
+</tr>
+<tr data-line="15">
+<td>P4 · signed error</td>
+<td>Replace the uniform 1,160 target with a lower bound for (Y-P), or for (Y) directly. Keep the lamp phases and the paired (1/\alpha_k) terms intact. First prove an explicit (T_0&gt;0) on ([-T_0,T_0]), then test a transferable bound for cells centered elsewhere.</td>
+</tr>
+<tr data-line="16">
+<td>P5 · exterior</td>
+<td>Choose a symbolic strip height and core-covering radius. Return the bulk, both edges and exterior inequalities for each method. If the full-line transform replaces a truncated integral, record which radius costs disappear and which exterior comparison remains.</td>
+</tr>
+</tbody>
+</table>
+<p data-line="18">Run P6 and P1 immediately alongside P2. Compare P3 and P4 on the same physical quantity. Bring P5 into the final coverage check. Collect exact assumptions, evidence, first failures and source declarations for review before promoting a result.</p>
+<h2 id="a-candidate-formula-for-p2-and-p4" data-line="20">A candidate formula for P2 and P4</h2>
+<p data-line="22">For the binary regression use (\ell=\log 2), (S_L(s)=2L^8 B_L(s)), (g_0=5,\ g_{\pm2}=-2), and (\alpha_k=(4k+1)/2). Set</p>
+<p data-line="24">[
+G(s)=\sum_{b\in{-2,0,2}}g_b e^{-itb\ell}S_L(s-b\ell),
+\qquad F_t(s)=\operatorname{Re}\big(e^{its}G(s)\big).
+]</p>
+<p data-line="29">The <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/SignTransport/CommonField.lean#L16">cosine packet</a> suggests replacing (F_L(s)) throughout the <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/MovingFilters/CommonLamp.lean#L39">common operator</a> by (F_t(s)). The pending analytic comparison is</p>
+<p data-line="31">[
+Y(L,t)=w(0)F_t(0)+
+2\sum_{k\ge0}\left[\frac{F_t(0)}{\alpha_k}-
+\operatorname{Re}\int_0^\infty e^{-(\alpha_k-it)s}G(s),ds\right]
+-\sum_{n=p^e\ \mathrm{in\ bank}}2\frac{\log p}{\sqrt n}F_t(\log n).
+]</p>
+<p data-line="38">Use (z_k=\alpha_k-it) inside each Laplace integral. A positive knot (\tau=rL+b\ell) contributes the jump coefficient times (e^{-\alpha_k\tau}e^{itrL}/z_k^8). The lamp shift cancels in the phase because (e^{-itb\ell}e^{it\tau}=e^{itrL}). For the constant term (G(0)=F_t(0)) is real. Pair it first via</p>
+<p data-line="40">[
+\frac1{\alpha_k}-\operatorname{Re}\frac1{z_k}
+=\frac{t^2}{\alpha_k(\alpha_k^2+t^2)}.
+]</p>
+<p data-line="45">Do not import the zero-height vanishing of odd derivatives of (G) into the moving-height calculation. They may be imaginary and contribute after multiplication by (1/z_k^{i+1}). Real evenness is available for (F_t). If (q) changes, replace the lamp coefficients, shifts and bank consistently. The physical kernel stays order eight. This candidate and the tail bounds for nonzero heights require verification.</p>
+<h2 id="stop-and-change-strategy-when-needed" data-line="47">Stop and change strategy when needed</h2>
+<ul data-line="49">
+<li>If individual-height signs fail in an enclosure, distinguish inadequate bounds from a genuine nonpositive value. Recheck the same location by an independent representation.</li>
+<li>If pin controls are too low, subdivide the existing polynomial. If the <strong>interpolation error</strong> is too large, use a direct signed interval comparison or re-interpolate on smaller slabs. Only re-interpolation provides the (m^{-6}) prefactor at fixed derivative ceiling.</li>
+<li>For the spatial route choose (n=\lceil(T+a)(A+V)/(8\pi)\rceil) with (T+a&gt;0), where (a) is the negative-core half-width. Then (R_*=8n\pi/(A+V)\ge T+a). For adjacent rungs,</li>
+</ul>
+<p data-line="53">[
+\frac{(T+a)\log q}{4k}
+\le \mathrm{phaseCost}
+&lt;\frac{(T+a)\log q}{4k}+\frac{2\pi}{2j+1}.
+]</p>
+<p data-line="59">The cost stays bounded in (j) for fixed (q,k,T+a). Growing (T) changes this conclusion. Check <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/SharedFold/FixedCell.lean#L23">ContainsCore</a> and the <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/MovingFilters/PhysicalTransfer.lean#L82">exterior</a> on their stated domains.</p>
+<p data-line="61">Keep <a href="133cccabc1b9.html">direct RH, Dirichlet GRH and the selected ERH family</a> separate. The next formal target is the filtered spline identity and its zero-height specialization. The <a href="177b58f617c4.html">Legendre worksheet</a> remains parked. Its midpoint thresholds are sufficient uniqueness conditions. The integral equal to (\log 2) alone provides no short-shell asymptotic theorem.</p>
+<nav><a href="../index.html">All reports</a><a href="../../kurama-reports.html">Portal</a><a href="../../phoenix.html">Flight of the Phoenix</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>
