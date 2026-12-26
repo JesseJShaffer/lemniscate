@@ -1,20 +1,16 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Where the monochromatic lens works · Kurama</title><link rel="stylesheet" href="../reader/style.css">
-</head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <a href="../../kurama-reports.html" style="font-size:13px;opacity:.85">← Portal</a> <a href="../../phoenix.html" style="font-size:13px;opacity:.85">Phoenix</a>
-<a href="../README.md">Shelf notes ↗</a></div></header><main><article><small>notes/PhoenixPolarity/README.md</small><nav><a href="../index.html">All reports</a><a href="../notes/PhoenixPolarity/README.md">Markdown</a></nav><h1 id="where-the-monochromatic-lens-works" data-line="1">Where the monochromatic lens works</h1>
-<p data-line="3">24 December 2026 · Jesse’s polarity condition · <a href="../notes/PhoenixPolarity/sign-strips.html">Move the two strips</a> · <a href="9eda838c5ce2.html">The two trapezoids</a> · <a href="../../FlightOfThePhoenix/Polarity/README.md">Lean</a> · <a href="../notes/PhoenixPolarity/lab/polarity.py">Replay</a> · <a href="../notes/PhoenixPolarity/lab/receipt.json">Receipt</a></p>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Where the monochromatic lens works · Kurama</title><link rel="stylesheet" href="style.css"></head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:13px"><a href="../../kurama-reports.html">← Portal</a><a href="../../phoenix.html">Phoenix</a><a href="b33563055168.html">Shelf notes ↗</a></div></div></header><main><article><small>notes/PhoenixPolarity/README.md</small><nav><a href="../index.html">All reports</a><a href="../../kurama-reports.html">Portal</a><a href="../../phoenix.html">Flight of the Phoenix</a></nav><h1 id="where-the-monochromatic-lens-works" data-line="1">Where the monochromatic lens works</h1>
+<p data-line="3">24 December 2026 · Jesse’s polarity condition · <a href="../notes/PhoenixPolarity/sign-strips.html">Move the two strips</a> · <a href="9eda838c5ce2.html">The two trapezoids</a> · <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/Polarity/README.md">Lean</a> · <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · lab/polarity.py">Replay</a> · <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · lab/receipt.json">Receipt</a></p>
 <p data-line="5"><strong>The exterior has a known sign.</strong> For the eightfold box spline of width $1/2$ with $q=2$ and center $t\in[9/2,18]$, both physical tails beyond offset 25 add nonnegative mass. The same holds for the twelve-term model. Lean proves this without sample data. It lets a lower-bound calculation use 1,600 offsets per node instead of 8,192 at the same step. Dropping positive mass gives up some margin. A comparison of the margins appears below.</p>
-<p data-line="7"><strong>What remains conditional.</strong> The end-to-end Lean theorem <a href="../../FlightOfThePhoenix/Polarity/Regularity.lean#L88">window_transfer</a> takes a sixth-derivative bound and a list of sample inequalities. Below we give the paper estimates and outward integer replay. Neither input has a complete Lean proof yet.</p>
+<p data-line="7"><strong>What remains conditional.</strong> The end-to-end Lean theorem <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/Polarity/Regularity.lean#L88">window_transfer</a> takes a sixth-derivative bound and a list of sample inequalities. Below we give the paper estimates and outward integer replay. Neither input has a complete Lean proof yet.</p>
 <h2 id="1-two-trapezoids-and-the-phase-test" data-line="9">1. Two trapezoids and the phase test</h2>
 <p data-line="11">In axial coordinates write $H_n={(u,v)\in\mathbb Z^2:\max(|u|,|v|,|u-v|)\le n}$. The reflection $J(u,v)=(u-v,-v)$ fixes the row $v=0$. The turn $(u,v)\mapsto(u-v,u)$ has sixth power the identity. Let $U,L$ now denote <strong>weighted</strong> sums on $v\ge0$ and $v&lt;0$, respectively. Let $M$ denote the weight of the middle row.</p>
-<p data-line="13"><a href="../../FlightOfThePhoenix/Polarity/WingMask.lean">WingMask</a> gives an exact test for real weights, valid also over ordered fields.</p>
+<p data-line="13"><a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/Polarity/WingMask.lean">WingMask</a> gives an exact test for real weights, valid also over ordered fields.</p>
 <p data-line="15">$$
 |U-L|\le |U+L|\quad\Longleftrightarrow\quad UL\ge0.
 $$</p>
 <p data-line="19">For strict dominance we need $UL&gt;0$. If a wing vanishes we have equality. Thus checking the two totals suffices even if individual cells have mixed signs. The names square and cube refer to the <strong>uniform</strong> case. For constant nonzero weight the quotient is $(2n+1)/(3n(n+1)+1)$.</p>
 <p data-line="21">For a same-sign array, negate the whole array if necessary. If $w(x)\ge w(Jx)\ge0$ on $v&gt;0$, the difference is $M$ plus a sum of nonnegative differences. Hence $|M|\le|U-L|$. More generally it suffices that the sum of the upper wing weights dominates the sum of the lower ones after orienting the sign. The ordering is an independent condition.</p>
-<p data-line="23"><strong>Physical control.</strong> On the 19 points of $H_2$ use the physical offset $x=v$ at center $t=13$. For each point assign $w(u,v)=K(v)(5-4\cos((13+v)\log4))w_{\rm arch}(13+v)/(2\pi)$. This is a test on a discrete grid with repeated row values. It does not identify the grid sum with an integral. All 19 weights are positive. The <a href="../notes/PhoenixPolarity/lab/receipt.json">receipt</a> encloses the totals, with outward rounding here.</p>
+<p data-line="23"><strong>Physical control.</strong> On the 19 points of $H_2$ use the physical offset $x=v$ at center $t=13$. For each point assign $w(u,v)=K(v)(5-4\cos((13+v)\log4))w_{\rm arch}(13+v)/(2\pi)$. This is a test on a discrete grid with repeated row values. It does not identify the grid sum with an integral. All 19 weights are positive. The <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · lab/receipt.json">receipt</a> encloses the totals, with outward rounding here.</p>
 <table data-line="25">
 <thead>
 <tr>
@@ -64,7 +60,7 @@ $$</p>
 <p data-line="56">$$
 J_c=[-206-c,-198-c]<em>{\mathbb Z}\ \sqcup\ [197-c,205-c]</em>{\mathbb Z}.
 $$</p>
-<p data-line="60"><a href="../../FlightOfThePhoenix/Polarity/SignStrips.lean">SignStrips</a> proves this set has size 18 and lies inside the offset domain for the entire run. Membership is equivalent to a strictly negative product of the two endpoint <strong>digamma weights</strong>. Outside the strips the weighted integrand has a single weak sign on the entire rectangle.</p>
+<p data-line="60"><a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/Polarity/SignStrips.lean">SignStrips</a> proves this set has size 18 and lies inside the offset domain for the entire run. Membership is equivalent to a strictly negative product of the two endpoint <strong>digamma weights</strong>. Outside the strips the weighted integrand has a single weak sign on the entire rectangle.</p>
 <table data-line="62">
 <thead>
 <tr>
@@ -99,7 +95,7 @@ $$</p>
 <p data-line="69">There are 85,428 fixed-sign rectangles, exactly 98.875%. The closed rectangles share boundaries. The counts refer to sign classification, not mass, and do not price the variation inside a fixed-sign cell. The visual and independent integer classification agree at every position.</p>
 <p data-line="71">The prime rotor has a different role. In this carrier $\operatorname{Im}(i^\Omega)$ is negative precisely at 8 and 27. At $t=8$ the physical prime rows at 8 and 27 have opposite signs. At $t=5$ the four prime rows 2, 3, 5 and 7 have signs $-,-,-,+$. All signs here are before subtracting the prime cost. The rotor labels the species. The three shifted cosine terms determine the physical sign. Removing the 5 row at 5 or the 8 row at 10 fails the original allowance on the shortened comparison.</p>
 <h2 id="3-one-sided-tail-removal" data-line="73">3. One-sided tail removal</h2>
-<p data-line="75">For $R\ge |t|+7$, $|x|\ge R$ implies $|t+x|\ge7$. <a href="../../FlightOfThePhoenix/Polarity/PositiveTails.lean">PositiveTails</a> uses the first rail alone to show that the true weight at 7 exceeds its value at 6.2899 by more than $1/1000$. The uniform model error is below $1/1000$. Thus the twelve-term model is positive throughout the discarded region as well. This gives two unconditional conclusions.</p>
+<p data-line="75">For $R\ge |t|+7$, $|x|\ge R$ implies $|t+x|\ge7$. <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/Polarity/PositiveTails.lean">PositiveTails</a> uses the first rail alone to show that the true weight at 7 exceeds its value at 6.2899 by more than $1/1000$. The uniform model error is below $1/1000$. Thus the twelve-term model is positive throughout the discarded region as well. This gives two unconditional conclusions.</p>
 <p data-line="77">$$
 A_{3,25}(t)\le A_{3,128}(t),\qquad
 A_{3,R}(t)-36705/10^{12}&lt;W_{\rm arch}(t).
@@ -111,7 +107,7 @@ $$</p>
 D_{25}(t)=A_{3,25}(t)-C(t)+(\mathrm{packets}(t)-\mathrm{penalty}(t))/720
 -P((t/18)^2).
 $$</p>
-<p data-line="93">The retained ten contribute $C$. The other six addresses split into ${11,13}$ at 12 and ${17,19,23,29}$ at 18. The signed sixth-order correction stays inside the test. <a href="../../FlightOfThePhoenix/Polarity/Regularity.lean">Regularity</a> proves $D_{25}$ has six continuous derivatives, including through the removable sinc singularity. The integral is differentiable in its parameter, even though the full shifted model varies with that parameter.</p>
+<p data-line="93">The retained ten contribute $C$. The other six addresses split into ${11,13}$ at 12 and ${17,19,23,29}$ at 18. The signed sixth-order correction stays inside the test. <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/Polarity/Regularity.lean">Regularity</a> proves $D_{25}$ has six continuous derivatives, including through the removable sinc singularity. The integral is differentiable in its parameter, even though the full shifted model varies with that parameter.</p>
 <p data-line="95">For a cell with numerator $c$, define $f(u)=10^9D_{25}((c+u)/32)$, $|u|\le4$. The two remaining Lean inputs are</p>
 <ol data-line="97">
 <li>$\sup_{t\in[9/2,18]}|D_{25}^{(6)}(t)|\le32$.</li>
@@ -127,7 +123,7 @@ p(u)=\frac{(s-9)(s-16)}{120}L_1(u)
 +\frac{(s-1)(16-s)}{56}L_3(u)
 +\frac{(s-1)(s-9)}{105}L_4(u).
 $$</p>
-<p data-line="114">The three factors have absolute bounds $6/5,9/8,1$. <a href="../../FlightOfThePhoenix/Polarity/FoldedWindow.lean">FoldedWindow</a> proves $|p(u)|\le299$ and $|f(u)-b|\le470$. It also proves the 54 closed cells cover $[9/2,18]$. The conclusion under the two inputs is</p>
+<p data-line="114">The three factors have absolute bounds $6/5,9/8,1$. <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/Polarity/FoldedWindow.lean">FoldedWindow</a> proves $|p(u)|\le299$ and $|f(u)-b|\le470$. It also proves the 54 closed cells cover $[9/2,18]$. The conclusion under the two inputs is</p>
 <p data-line="116">$$
 -1197/10^9\le D_{25}(t)\le-123/10^9.
 $$</p>
@@ -193,9 +189,9 @@ $$</p>
 </tbody>
 </table>
 <p data-line="159">Every row starts at 112,718,947 trillionths. The Bernstein estimate uses the sixfold Rolle argument in the earlier derivation. The shorter route cuts the offset count by 80.46875% and sacrifices some positive mass. No row assumes that a constant sign alone controls the integral's magnitude.</p>
-<p data-line="161"><strong>Next proof.</strong> Start at <a href="../../FlightOfThePhoenix/Polarity/Regularity.lean#L88">window_transfer</a>. For the integral derivative, transfer derivatives from the shifted model to the kernel and keep the six endpoint terms. For the nodes, prove the finite contour inequality before validating the two shared dyadic tables. The receipt gives all cell biases and outward values. No Riemann zero data enter the test. This fixed window gives no inference to all heights or all spline widths.</p>
-<p data-line="163"><a href="../../FlightOfThePhoenix/Polarity/CHECK.log">Lean checks</a> · <a href="../notes/PhoenixPolarity/AUDIT.log">Arithmetic audit</a> · <a href="../../FlightOfThePhoenix/Polarity/README.md">Replay commands</a> · <a href="0c349638f6b2.html">Restart</a></p>
-<nav><a href="../index.html">All reports</a><a href="../notes/PhoenixPolarity/README.md">Markdown</a></nav></article><script>
+<p data-line="161"><strong>Next proof.</strong> Start at <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/Polarity/Regularity.lean#L88">window_transfer</a>. For the integral derivative, transfer derivatives from the shifted model to the kernel and keep the six endpoint terms. For the nodes, prove the finite contour inequality before validating the two shared dyadic tables. The receipt gives all cell biases and outward values. No Riemann zero data enter the test. This fixed window gives no inference to all heights or all spline widths.</p>
+<p data-line="163"><a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/Polarity/CHECK.log">Lean checks</a> · <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · AUDIT.log">Arithmetic audit</a> · <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/Polarity/README.md">Replay commands</a> · <a href="0c349638f6b2.html">Restart</a></p>
+<nav><a href="../index.html">All reports</a><a href="../../kurama-reports.html">Portal</a><a href="../../phoenix.html">Flight of the Phoenix</a></nav></article><script>
 function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
 const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
 if(items.length) items[items.length-1].scrollIntoView();}

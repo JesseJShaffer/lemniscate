@@ -1,0 +1,82 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Form B · From a square residual to one possible odd partner · Kurama</title><link rel="stylesheet" href="style.css"></head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:13px"><a href="../../kurama-reports.html">← Portal</a><a href="../../phoenix.html">Phoenix</a><a href="b33563055168.html">Shelf notes ↗</a></div></div></header><main><article><small>notes/KuramaFormB/README.md</small><nav><a href="../index.html">All reports</a><a href="../../kurama-reports.html">Portal</a><a href="../../phoenix.html">Flight of the Phoenix</a></nav><h1 id="form-b--from-a-square-residual-to-one-possible-odd-partner" data-line="1">Form B · From a square residual to one possible odd partner</h1>
+<p data-line="3">25 December 2026 · Standalone calculation for Jesse · <a href="e3c57316c844.html">Shared compass</a> · <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · check.py">Integer check</a> · <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · receipt.json">Results</a></p>
+<p data-line="5">These are algebraic deductions and finite checks. No new Lean result or uniform positivity claim is attached.</p>
+<h2 id="two-distinct-uses-of-the-trim" data-line="7">Two distinct uses of the trim</h2>
+<p data-line="9">For p &gt; 0 and integers n,m ≥ 1, cancellation gives (pⁿ−yp)/pᵐ = (pⁿ⁻¹−y)/pᵐ⁻¹. The untrimmed ratio is p^(n−m), with a reciprocal for m ≥ n. Multiplying through by p^(n−1)+y is valid for y ≥ 0 even when the trimmed numerator is negative. At m = 2n−1, set A = p^(n−1). Form B reads</p>
+<pre data-line="11"><code>(A−y)/A² = 1/(A+y) − y²/[A²(A+y)].
+</code></pre>
+<p data-line="13">The first term alone is an upper bound. Its exact correction has a minus sign. Writing the whole answer as the reciprocal of an increased positive denominator requires y &lt; A.</p>
+<p data-line="15">For a triple starting at p with step d, take H = p+d. The product p(p+d)(p+2d) = H³−d²H uses base H, exponent 3 and trim d². This supplies a placement floor whenever both successive gaps are at least d. For the physical shell below use base N, exponent 2 and trim g−N.</p>
+<h2 id="the-case-that-reads-occupied-slots" data-line="17">The case that reads occupied slots</h2>
+<p data-line="19">Take N ≥ 2, U = N²+2N, c = ⌊∛U⌋ and T_c the c-rough addresses in (N²,U]. Its composites are pg with c &lt; p ≤ N &lt; g, both primes. Three factors exceed U and no square is in the shell. For a prime N &lt; g ≤ ⌊U/(c+1)⌋ write g = N+y. Multiply Form B by N² and rearrange.</p>
+<pre data-line="21"><code>N²/g = N−y + y²/g.
+</code></pre>
+<p data-line="23">The baseline N−y = 2N−g is odd. Divide y² = 2gj+r with 0 ≤ r &lt; 2g. The first odd integer strictly above N²/g is</p>
+<pre data-line="25"><code>d = N−y + 2(j+1),        dg − N² = 2g−r.
+</code></pre>
+<p data-line="27">It is also the only possible odd partner because 2g &gt; 2N. Its product fits precisely when r ≥ 2y. Equality lands on U. A zero remainder means the preceding odd step landed on the excluded lower square. Require d &gt; c. The upper bound d ≤ N follows from g ≥ N+1. This uses the same geometry as <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../ExactFlickerTheorem/Goldbach/Research/PairedContinuation/OuroborosV409_OuroborosCrescentFunnelAndLayer2SeamsBridge.lean#L132">lobeNeg_cofactor_unique</a>.</p>
+<p data-line="29">For a wheel W with prime divisors ≤ c, let B(W) count those g passing the slot and d &gt; c tests with gcd(d,W)=1. Every genuine late pair passes. Each extra hit has composite d. Therefore</p>
+<pre data-line="31"><code>π_N ≥ |T_c| − B(W).
+</code></pre>
+<p data-line="33">The same upper count can be obtained by summing prime counts in (⌊N²/d⌋, ⌊U/d⌋] over odd c &lt; d ≤ N coprime to W. The lower endpoint is at least N. This is a change of coordinates for the count. It does not by itself reduce its computational cost.</p>
+<h2 id="what-the-finite-test-says" data-line="35">What the finite test says</h2>
+<p data-line="37">The script counts T_c by removing multiples of primes through c. It uses both orientations for each upper count and checks them against one another. It uses the same native prime bank throughout. The exact late count and the previous receipt are used only for checks after forming the bounds.</p>
+<p data-line="39">The rows below are lower bounds on the prime count. A negative result means the estimate is inconclusive. The two partial corrections reject d divisible by 49 or by 77 from the mod-30 count. The joint correction uses their union with overlap at lcm(49,77)=539. Full mod 210 rejects all multiples of 7 as well as those of 2, 3 and 5.</p>
+<table data-line="41">
+<thead>
+<tr>
+<th style="text-align:right">N</th>
+<th style="text-align:right">Size of T_c</th>
+<th style="text-align:right">Mod 30</th>
+<th style="text-align:right">Exclude 49</th>
+<th style="text-align:right">Exclude 77</th>
+<th style="text-align:right">Exclude either</th>
+<th style="text-align:right">Mod 210</th>
+</tr>
+</thead>
+<tbody data-line="43">
+<tr>
+<td style="text-align:right">14,641</td>
+<td style="text-align:right">2,570</td>
+<td style="text-align:right">305</td>
+<td style="text-align:right">353</td>
+<td style="text-align:right">334</td>
+<td style="text-align:right">379</td>
+<td style="text-align:right">636</td>
+</tr>
+<tr data-line="44">
+<td style="text-align:right">65,536</td>
+<td style="text-align:right">10,031</td>
+<td style="text-align:right">−98</td>
+<td style="text-align:right">99</td>
+<td style="text-align:right">17</td>
+<td style="text-align:right">196</td>
+<td style="text-align:right">1,354</td>
+</tr>
+<tr data-line="45">
+<td style="text-align:right">100,000</td>
+<td style="text-align:right">14,581</td>
+<td style="text-align:right">−692</td>
+<td style="text-align:right">−382</td>
+<td style="text-align:right">−482</td>
+<td style="text-align:right">−198</td>
+<td style="text-align:right">1,482</td>
+</tr>
+</tbody>
+</table>
+<p data-line="47">At 65,536 there are 10,129 mod-30 candidates. The exact union removes 197+115−18 = 294. At 100,000 the same rule misses by 198. Both extra shells were diagnostic choices after the nine saved shells. They do not locate a first failure.</p>
+<h2 id="six-distinct-contributors" data-line="49">Six distinct contributors</h2>
+<p data-line="51">For a starting prime p ≥ 5, put a = 1 when p ≡ 5 mod 6 and a = 2 when p ≡ 1 mod 6. The earliest six positions allowed by those residue classes have offsets 0, 2a, 6, 6+2a, 12, 12+2a. With midpoint H = p+6+a their product is</p>
+<pre data-line="53"><code>(H²−a²)(H²−(6−a)²)(H²−(6+a)²).
+</code></pre>
+<p data-line="55">Using a = 1 in both cases is a valid common lower bound. The a = 2 row is sharper for starts congruent to 1. Composite positions such as 25 still need to be skipped in the actual prime product. All four quoted first-excluded-prime rows matched. This gate uses distinct contributors. Repeated powers retain their own <a href="5c4d8534a1c2.html">depth check</a>.</p>
+<h2 id="still-open" data-line="57">Still open</h2>
+<p data-line="59">Can a growing selection of excluded composite rows be bounded jointly with the signed remainders so that the corrected upper count is strictly below an independently bounded T_c for every shell? In particular the residual test still reads prime g values. The two formulas for the same count give no all-shell density estimate.</p>
+<p data-line="61">Reproduce from this directory with the native EFT space available.</p>
+<pre data-line="63"><code>python3 -B check.py | cmp - receipt.json
+</code></pre>
+<nav><a href="../index.html">All reports</a><a href="../../kurama-reports.html">Portal</a><a href="../../phoenix.html">Flight of the Phoenix</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

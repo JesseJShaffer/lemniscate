@@ -1,0 +1,156 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Kurama · Five late owners recover the first failed wheel · Kurama</title><link rel="stylesheet" href="style.css"></head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:13px"><a href="../../kurama-reports.html">← Portal</a><a href="../../phoenix.html">Phoenix</a><a href="b33563055168.html">Shelf notes ↗</a></div></div></header><main><article><small>notes/KuramaWheelPhase/README.md</small><nav><a href="../index.html">All reports</a><a href="../../kurama-reports.html">Portal</a><a href="../../phoenix.html">Flight of the Phoenix</a></nav><h1 id="kurama--five-late-owners-recover-the-first-failed-wheel" data-line="1">Kurama · Five late owners recover the first failed wheel</h1>
+<p data-line="3">25 December 2026 · <a href="016b16f16c4d.html">Earlier paired edges</a> · <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · discrete/VERIFIED.log">24 discrete theorems</a> · <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · discrete/AXIOMS.log">Axioms</a> · <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · lab/receipt.json">Exact replay</a> · <a href="7bec99836178.html">Phoenix companion</a></p>
+<p data-line="5"><strong>The first failure of the exact depth-one wheel through 7 occurs at N = 3867 for both tested starting heads.</strong> Changing only the first five late owners to the existing local cap recovers all three failed balances in the scan. Four do not suffice at N = 3867, h = 7. The <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · discrete/PrefixRefund.lean">prefix theorem</a> works for any eligible cut. The five-owner result is finite evidence.</p>
+<h2 id="why-quotient-grouping-needs-a-different-key" data-line="7">Why quotient grouping needs a different key</h2>
+<p data-line="9">For positive q &lt; r ≤ N write f = ⌊N²/r⌋. Then f ≥ N ≥ q and</p>
+<pre><code data-line="11">(f+1)q ≤ f(q+1) ≤ fr ≤ N².
+</code></pre>
+<p data-line="15">Thus ⌊N²/q⌋ &gt; ⌊N²/r⌋. <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · discrete/PhaseCount.lean">PhaseCount.no_merge</a> proves the proposed equal-quotient groups are singletons throughout this owner range. Equal residues modulo a wheel can still coincide. This distinction keeps the physical endpoints and their signs intact.</p>
+<h2 id="an-exact-symbolic-wheel-read" data-line="17">An exact symbolic wheel read</h2>
+<p data-line="19">Let W be the product of primes ≤ z with z ≥ 1, ρ the fraction of admissible slots, C_z(X,Y) the count of z-rough integers in (X,Y], and E(X) = C_z(0,X) − ρX. The existing WheelReturn.rough_cycle makes E periodic modulo W. <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · discrete/PhaseGate.lean">PhaseGate.read_prefix</a> proves for any rational bias b</p>
+<pre><code data-line="21">code(s) = ⌊b+E(s)⌋
+C_z(0,X) = code(X mod W) − ⌊b−ρX⌋.
+</code></pre>
+<p data-line="26">The count is integral, so translating the floor by that integer recovers it exactly. Subtract the lower endpoint read from the upper. For z=7 the replay gives W=210, ρ=48/210=8/35 and −9/7 ≤ E ≤ 53/35. At b=9/7 the 210 slots use only the three codes 0, 1, 2. The full code vector is in the receipt. These three symbols are sufficient because the second floor keeps the exact position X.</p>
+<p data-line="28"><a aria-disabled="true" title="Workspace reference (not mirrored publicly) · discrete/ShortWheel.lean">ShortWheel.read_cascade</a> proves how to increase the cutoff without constructing a larger period. At a prime q, subtract the previous count on (⌊X/q⌋,⌊Y/q⌋] from the previous count on (X,Y]. Composite cutoffs leave the count unchanged. This computes the cut bases from the small wheel. Recursive work remains. The replay caches the prefix values.</p>
+<h2 id="which-estimates-survive" data-line="30">Which estimates survive</h2>
+<p data-line="32">For 1395 ≤ N ≤ 1415, take the original 21 windows and both heads h=7,11. Let r=⌊(5N−12)/29⌋, a=N−r, b=N+r+1, m=b−a, c=⌊(N²+2N)^(1/3)⌋. Use the original window (a²,b²] minus the squares with a &lt; s ≤ b. Each late prime c &lt; q ≤ N has endpoints X_q=⌊N²/q⌋ and Y_q=⌊(N²+2N)/q⌋. The invoice retains the starting base of each suffix and the exact q+π(c)−π(q) prime weight of <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../KuramaPairedEdges/discrete/GapWeights.lean">GapWeights</a>.</p>
+<p data-line="34">Group the signed endpoint multiplicity a_s = #{Y_q ≡ s} − #{X_q ≡ s} modulo 210. <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · discrete/Pooling.lean">Pooling.grouped</a> gives an upper bound for the sum of the late counts for any d &gt; 0. For a common bias β it is</p>
+<pre><code data-line="36">ρ Σ_q (Y_q−X_q) + Σ_s [a_s ⌊d(β+E(s))⌋ + max(a_s,0)] / d.
+</code></pre>
+<p data-line="40">Only the final total is rounded down to an integer upper bound. The bias cancels since the signed multiplicities sum to zero. This deliberately lossy estimate differs from the exact three-symbol read.</p>
+<table data-line="42">
+<thead>
+<tr>
+<th>Depth-one late debit</th>
+<th style="text-align:right">Positive / 42</th>
+<th style="text-align:right">Smallest balance</th>
+</tr>
+</thead>
+<tbody data-line="44">
+<tr>
+<td>Pay the 14/5 spread separately per prime</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">−8461949/35</td>
+</tr>
+<tr data-line="45">
+<td>Pool residues with d=1</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">−38154</td>
+</tr>
+<tr data-line="46">
+<td>Pool residues with d=2</td>
+<td style="text-align:right">32</td>
+<td style="text-align:right">−9657</td>
+</tr>
+<tr data-line="47">
+<td>Pool residues with d=3</td>
+<td style="text-align:right">42</td>
+<td style="text-align:right">3</td>
+</tr>
+<tr data-line="48">
+<td>Exact three-symbol wheel</td>
+<td style="text-align:right">42</td>
+<td style="text-align:right">16994</td>
+</tr>
+<tr data-line="49">
+<td>Local cap for all late owners</td>
+<td style="text-align:right">42</td>
+<td style="text-align:right">35160</td>
+</tr>
+</tbody>
+</table>
+<p data-line="51">At N=1412 the 193 owners touch 181 residue slots, and the positive net multiplicities sum to 100. The separate price is 27802/35 against 263 exact wheel hits and 210 with the local cap. For the early-owner invoice, choosing the least depth D≥1 with ⌊b²/q^(D+1)⌋−⌊a²/q^(D+1)⌋ ≤ 1 certifies 1069 of 1071 strict prefix signs with 3263 quotient layers. Full depth certifies 1071 with 3696 layers. These counts concern the 21 original centers only.</p>
+<h2 id="the-first-failures-and-the-repair" data-line="53">The first failures and the repair</h2>
+<p data-line="55">The extended scan uses every integer N from 1395 through 4000 inclusive and the same two heads. The dynamic head is 11 throughout because 2310 ≤ 2N &lt; 30030. The quotient depth is one throughout this table.</p>
+<table data-line="57">
+<thead>
+<tr>
+<th>Late debit</th>
+<th style="text-align:right">h = 7, positive / 2606</th>
+<th style="text-align:right">h = 11, positive / 2606</th>
+<th>First failure by head</th>
+</tr>
+</thead>
+<tbody data-line="59">
+<tr>
+<td>Pooled d=3</td>
+<td style="text-align:right">1555</td>
+<td style="text-align:right">2078</td>
+<td>1518 and 1594</td>
+</tr>
+<tr data-line="60">
+<td>Exact wheel</td>
+<td style="text-align:right">2604</td>
+<td style="text-align:right">2605</td>
+<td>3867 and 3867</td>
+</tr>
+<tr data-line="61">
+<td>Local cap for the first five primes above c</td>
+<td style="text-align:right">2606</td>
+<td style="text-align:right">2606</td>
+<td>None in range</td>
+</tr>
+<tr data-line="62">
+<td>Local cap for every late prime</td>
+<td style="text-align:right">2606</td>
+<td style="text-align:right">2606</td>
+<td>None in range</td>
+</tr>
+</tbody>
+</table>
+<p data-line="64">At N=3867, c=246 and m=1333. For h=7 the unmodified score is</p>
+<pre><code data-line="66">window − invoice − m · wheel debit
+= 1043901 − 78062 − 1333 · 741 = −21914.
+</code></pre>
+<p data-line="71">The local cap replaces C_7 by the minimum of C_7 and C_q + ⌈2N/q²⌉ on the same quotient block. Because q³ exceeds N²+2N and q≤N, every q-rough cofactor here is prime and greater than q. The second term still pays for possible repetitions. The existing <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../KuramaConservation/discrete/OwnerCaps.lean">Conservation cap</a> supplies the inequality. Only the first few owners need this extra computation in the tested cases.</p>
+<table data-line="73">
+<thead>
+<tr>
+<th style="text-align:right">Last owner improved</th>
+<th style="text-align:right">Cumulative saving</th>
+<th style="text-align:right">Balance at N=3867, h=7</th>
+</tr>
+</thead>
+<tbody data-line="75">
+<tr>
+<td style="text-align:right">251</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">−15249</td>
+</tr>
+<tr data-line="76">
+<td style="text-align:right">257</td>
+<td style="text-align:right">7</td>
+<td style="text-align:right">−12583</td>
+</tr>
+<tr data-line="77">
+<td style="text-align:right">263</td>
+<td style="text-align:right">12</td>
+<td style="text-align:right">−5918</td>
+</tr>
+<tr data-line="78">
+<td style="text-align:right">269</td>
+<td style="text-align:right">15</td>
+<td style="text-align:right">−1919</td>
+</tr>
+<tr data-line="79">
+<td style="text-align:right">271</td>
+<td style="text-align:right">19</td>
+<td style="text-align:right">+3413</td>
+</tr>
+</tbody>
+</table>
+<p data-line="81">At h=11 the first owner alone clears the deficit of 2437. The five-owner score is 22890. The only other depth-one exact-wheel failure was N=3886, h=7, where 18 saved units take −14253 to +9849. Increasing early depth is another option. At N=3867 full depth restores an exact-wheel balance above 37000 at each head, but even full depth leaves the d=3 estimate negative there.</p>
+<h2 id="what-is-proved-and-what-remains" data-line="83">What is proved and what remains</h2>
+<p data-line="85">For any N ≥ 2, h ≤ c ≤ r ≤ N, depth function D and cutoff z, let refund(c,r) sum wheelCap−localCap on primes c &lt; q ≤ r. <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · discrete/PrefixRefund.lean">PrefixRefund</a> proves nonnegativity, additivity on consecutive cuts and monotonicity. The stopping rule is</p>
+<pre><code data-line="87">wheelBalance(N,D,h,c,z) + m · refund(c,r) &gt; 0
+    ⇒ there exists a prime strictly between N² and (N+1)².
+</code></pre>
+<p data-line="92">This lets the calculation stop without reading the local cap on the unused suffix. The replay computes the full local cap as a comparison. A nonpositive score is a failure of a sufficient estimate only. It does not establish a prime-free shell.</p>
+<p data-line="94"><strong>Open question.</strong> Can the shortfall per shell, −wheelBalance/m, be bounded symbolically by a guaranteed prefix refund, allowing the number of owners or the depth to vary with N? The first five were chosen after examining the failure at 3867. The scan is a test on the same range, with no claim of out-of-sample validity.</p>
+<p data-line="96"><a aria-disabled="true" title="Workspace reference (not mirrored publicly) · lab/phase.py">phase.py</a> checks the previous receipt. <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · lab/search.py">search.py</a> uses the native quotient-shear witness and independent EFT owner counts for the first failures and final window. For windows beyond the address table, the owner check uses x=p·u and LPF(u)≥p with the unit handled separately. Even hits and multiples of four have direct counts. The scan checks late cofactors against the prime bank. Run bash discrete/check.sh and bash replay.sh with the predecessor modules available. <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · AUDIT.log">Audit</a> · <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · SHA256SUMS">Checksums</a>.</p>
+<nav><a href="../index.html">All reports</a><a href="../../kurama-reports.html">Portal</a><a href="../../phoenix.html">Flight of the Phoenix</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

@@ -1,0 +1,98 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Jesse’s square-to-cube interlock · what the wheel overcounts · Kurama</title><link rel="stylesheet" href="style.css"></head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:13px"><a href="../../kurama-reports.html">← Portal</a><a href="../../phoenix.html">Phoenix</a><a href="b33563055168.html">Shelf notes ↗</a></div></div></header><main><article><small>notes/HardeningConsensus446/Interlock.md</small><nav><a href="../index.html">All reports</a><a href="../../kurama-reports.html">Portal</a><a href="../../phoenix.html">Flight of the Phoenix</a></nav><h1 id="jesses-square-to-cube-interlock--what-the-wheel-overcounts" data-line="1">Jesse’s square-to-cube interlock · what the wheel overcounts</h1>
+<p data-line="3">25 December 2026 · <a href="bbb14a129e91.html">Consensus</a> · <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · wheel3867.csv">All 741 pairs</a> · <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · WHEEL.log">Integer replay</a> · <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · regression.py">Source</a></p>
+<p data-line="5"><strong>We need an upper bound on the composites that survive the early sieve.</strong> At N = 3867 the early sieve leaves 769 addresses. The surviving composites have exactly two prime factors. Direct verification gives 342 composites and 427 primes. The proof route has to control how many composites could remain <em>without first listing the primes we want to prove exist</em>.</p>
+<h2 id="the-square-reflected-against-the-cube" data-line="7">The square reflected against the cube</h2>
+<p data-line="9">Write X = N², Y = N² + 2N = (N+1)² − 1, c = ⌊∛Y⌋. The physical shell is the integer interval (X,Y]. An address is z-rough when no prime ≤ z divides it. Any composite x in the shell that is c-rough has an owner q = LPF(x) with c &lt; q ≤ N. These inequalities force</p>
+<pre data-line="11"><code>q² ≤ N² &lt; x = q m ≤ Y &lt; q³
+                  N &lt; m &lt; q².
+</code></pre>
+<p data-line="14">If m were composite, every prime factor of m would be at least q. That would force m ≥ q². Hence m is prime, strictly larger than N, and is the GPF of x. Conversely any prime m in that quotient interval gives exactly one hit owned by q. The square q² is outside the shell. The cube q³ is beyond it.</p>
+<p data-line="16">In Jesse’s coordinates the Pven owner is q and the Gven owner is m. At the factor cutoff q, the smooth <strong>part</strong> is q and the rough <strong>part</strong> is m. Owner and part describe different operations. The first scale [q,q²) in the cofactor coordinate maps to [q²,q³) by multiplication by q. We keep only the piece over the actual shell.</p>
+<h2 id="how-17-became-the-target" data-line="18">How 17 became the target</h2>
+<p data-line="20">Let Rᵢ(c) be the c-rough addresses of shell i. The kernel <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../ExactFlickerTheorem/Goldbach/Research/PairedContinuation/OuroborosV409c_KuramaV438MovingBandQuinticAndCenteredTransportBridge.lean">moving window</a> uses radius ⌊(5N−12)/29⌋. Here it is 666. The 1,333 shells run from 3201 through 4533. Define W = Σᵢ #Rᵢ(c), M = number of shells and I = the early-owner correction called invoice. The correction bounds W − M·#R_N(c) from above via the signed prefix and suffix counts. The head h starts that comparison. The wheel cutoff z is independent.</p>
+<p data-line="22">For an upper bound B on late removals, <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../KuramaPairedEdges/discrete/ScreenTransfer.lean">ScreenTransfer</a> gives W − I − M B ≤ M·#primes in the center shell. Our <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../KuramaWheelPhase/lab/receipt.json">stored depth-one run</a> uses c = 246, h = 7, z = 7 and gives</p>
+<pre data-line="24"><code>W = 1,043,901      I = 78,062      M = 1,333
+W − I = 965,839 = 724 · 1,333 + 747.
+</code></pre>
+<p data-line="27">A debit of 724 leaves +747. A debit of 725 leaves −586. The wheel charges 741, so we need to remove at least 741 − 724 = 17 entries from its bill. The initial −21,914 is a deficit in the estimate in units of the whole window. It says nothing adverse about the existence of primes in this shell.</p>
+<h2 id="what-the-wheel-admits" data-line="29">What the wheel admits</h2>
+<p data-line="31">There are 483 primes q in (246,3867]. For each one write Xq = ⌊X/q⌋, Yq = ⌊Y/q⌋. The 7-wheel counts all pairs (q,m) with Xq &lt; m ≤ Yq and gcd(m,2·3·5·7) = 1. It does not require q to be the least factor of qm.</p>
+<p data-line="33">For q = 251 the interval is (59576,59607]. The wheel admits seven cofactors. Only 59581 belongs to this owner. In particular, 59587 = 11·5417, so the proposed hit 251·59587 = 14,956,337 was already removed by 11. The <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · wheel3867.csv">CSV</a> retains q, m, x, LPF(m), LPF(x), multiplicity, the 11 test and true ownership for every row.</p>
+<table data-line="35">
+<thead>
+<tr>
+<th style="text-align:right">Late owner q</th>
+<th style="text-align:right">7-wheel</th>
+<th style="text-align:right">Earlier local cap</th>
+<th style="text-align:right">Exact band-two count</th>
+<th style="text-align:right">Cumulative saving from band two</th>
+</tr>
+</thead>
+<tbody data-line="37">
+<tr>
+<td style="text-align:right">251</td>
+<td style="text-align:right">7</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">6</td>
+</tr>
+<tr data-line="38">
+<td style="text-align:right">257</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">9</td>
+</tr>
+<tr data-line="39">
+<td style="text-align:right">263</td>
+<td style="text-align:right">7</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">15</td>
+</tr>
+<tr data-line="40">
+<td style="text-align:right">269</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">19</td>
+</tr>
+<tr data-line="41">
+<td style="text-align:right">271</td>
+<td style="text-align:right">7</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">24</td>
+</tr>
+</tbody>
+</table>
+<p data-line="43"><strong>Four owners suffice when we use the interlock.</strong> Through 269, the old cap saves 15, leaving −1,919. Band two saves 19, leaving +3,413. Both calculations keep the same wheel on every later q. The old cap needed 271 to reach that same score.</p>
+<h2 id="where-lean-already-knows-this" data-line="45">Where Lean already knows this</h2>
+<ul data-line="47">
+<li><a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../KuramaConservation/discrete/ScaleOwner.lean">ScaleOwner.grid_depth</a> records the smooth and rough parts, the actual exponent and the Ω bound. <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../KuramaConservation/discrete/FunnelCaps.lean">FunnelCaps</a> proves the two-ended inequalities, then proves primality in <code>second_band</code> and emptiness of the repeat slice in <code>repeats_empty</code>.</li>
+<li><a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../KuramaConservation/discrete/OwnerSlices.lean">OwnerSlices.single_count</a> counts single hits. <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../KuramaConservation/discrete/LocalChange.lean">LocalChange.sandwich</a> sets <code>upperCount = lowerCount</code> when q ≤ N and band ≤ 2. This is already the exact answer in that band.</li>
+<li><a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../KuramaConservation/discrete/OwnerCaps.lean">OwnerCaps.localCap</a> takes the minimum of the wheel and the q-rough count plus ⌈2N/q²⌉ for possible repeated factors. <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../KuramaWheelPhase/discrete/PrefixRefund.lean">PrefixRefund</a> uses this general cap. At the five displayed primes the repeat allowance is one each, even though the band excludes repeats.</li>
+<li><a aria-disabled="true" title="Workspace reference (not mirrored publicly) · probe.sh">Read-only Lean test</a> lines 56–88 applies <code>sandwich</code> and checks a conditional gate with <code>upperCount</code> through an arbitrary cut r and <code>wheelCap</code> afterwards. The test uses the actual shell and invoice. It leaves the strict inequality as a hypothesis. It creates no installed declaration.</li>
+</ul>
+<h2 id="two-ways-to-count-the-savings" data-line="52">Two ways to count the savings</h2>
+<p data-line="54">Write C_z(a,b) for the count of z-rough integers in (a,b]. For z ≤ c, define B_z = Σ_{c&lt;q≤N, q prime} C_z(Xq,Yq). The exact late count is B* = Σ_q C_q(Xq,Yq). In band two these count prime cofactors because q &lt; m &lt; q².</p>
+<p data-line="56"><strong>Shift one wheel step.</strong> By <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../KuramaWheelPhase/discrete/ShortWheel.lean">ShortWheel.prime_step</a>, when the next prime after z is p ≤ c, the exact saving is</p>
+<pre data-line="58"><code>B_z − B_p = Σ_q C_z(⌊X/(pq)⌋, ⌊Y/(pq)⌋).
+</code></pre>
+<p data-line="60">For 7 → 11 this gives 73 pairs over 54 distinct physical integers. The new bill is 668 and the score is +75,395. This route uses only the small wheel at the divided endpoints. The replay also repairs the other two recorded failures, at N = 3867 with h = 11 and N = 3886 with h = 7. Holding the early invoice fixed, increasing z can only decrease the bill. This extends the finite pass result to the rest of the previously passing rows in the recorded range by inclusion. No new all-center sweep was used.</p>
+<p data-line="62"><strong>Partition by the first excluded prime.</strong> For a sharp count, label each rejected wheel pair by p = LPF(m). Because m &lt; q², a composite m must have p &lt; q. Writing m = p v gives the exact disjoint sum</p>
+<pre data-line="64"><code>B_z − B* = Σ_{c&lt;q≤N prime} Σ_{z&lt;p&lt;q prime} C_{p−1}(⌊X/(pq)⌋, ⌊Y/(pq)⌋).
+</code></pre>
+<p data-line="66">The cutoff p−1 keeps v divisible by p when p repeats, while excluding smaller owners. The integer replay checks the entire partition for each (q,p), including all 399 excess pairs at N = 3867. A given x may appear under two candidate owners. There are 614 distinct integers behind 741 pairs, with 127 integers listed twice. Such a double listing is impossible for a true hit, since a true hit has only one prime divisor ≤ N. Use pair multiplicity consistently. The 11 savings and the four-owner savings overlap and cannot simply be added.</p>
+<h2 id="a-question-for-the-ouroboros" data-line="68">A question for the Ouroboros</h2>
+<p data-line="70">Imagine each late prime q hands you the short strip of cofactors between X/q and Y/q. The seven-wheel has already crossed out every multiple of 2, 3, 5 or 7. You may slide the remaining strip through the next prime p by dividing both endpoints by p. Can the shared endpoints force enough crossings across the whole family <strong>before</strong> we check the individual cofactors?</p>
+<p data-line="72">For this shell you need 17. A scratch-paper start is q = 251, p = 11, giving (5416,5418]. Only 5417 survives the seven-wheel. For general N the target is</p>
+<pre data-line="74"><code>M · guaranteed savings &gt; M B_z + I − W.
+</code></pre>
+<p data-line="76">The research question is whether a symbolic selection of disjoint (q,p) strips and a bound on the early invoice can meet this target uniformly for N ≥ 1395. The case study gives no fixed number of owners or wheel steps that works forever.</p>
+<p data-line="78"><a aria-disabled="true" title="Workspace reference (not mirrored publicly) · WHEEL.log">Regression output</a> uses the stored W and I. <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · regression.py">regression.py</a> recomputes the late counts with the native prime bank and LPF reads, then independently tests every integer in each target shell by trial division.</p>
+<nav><a href="../index.html">All reports</a><a href="../../kurama-reports.html">Portal</a><a href="../../phoenix.html">Flight of the Phoenix</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

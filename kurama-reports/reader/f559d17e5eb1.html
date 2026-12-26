@@ -1,0 +1,118 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Kurama · Signed faces of a square shell · Kurama</title><link rel="stylesheet" href="style.css"></head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:13px"><a href="../../kurama-reports.html">← Portal</a><a href="../../phoenix.html">Phoenix</a><a href="b33563055168.html">Shelf notes ↗</a></div></div></header><main><article><small>notes/KuramaFaceGate/README.md</small><nav><a href="../index.html">All reports</a><a href="../../kurama-reports.html">Portal</a><a href="../../phoenix.html">Flight of the Phoenix</a></nav><h1 id="kurama--signed-faces-of-a-square-shell" data-line="1">Kurama · Signed faces of a square shell</h1>
+<p data-line="3">25 December 2026 · <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · discrete/VERIFIED.log">Lean checks</a> · <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · discrete/AXIOMS.log">52 theorem statements audited</a> · <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · lab/receipt.json">Finite replay</a> · <a href="62eaa65c807a.html">Fourth-root inputs</a></p>
+<p data-line="5"><strong>A single positive region suffices.</strong> At N = 3867 the coarse wheel gives a lower bound of 28 primes. The saved window test needs 45. One region contains 90 survivors and carries 107 late incidences. Its score of −17 certifies at least 17 refunds from earlier owners. Keeping the complement raises the lower bound to 45. The full eight-region split gives 61. The stronger fourth-root cutoff gives 357 before examining any repeated factors.</p>
+<h2 id="why-a-negative-face-helps" data-line="7">Why a negative face helps</h2>
+<p data-line="9">Let N ≥ 1, Y = N² + 2N and c³ ≤ Y &lt; (c+1)³. Write J = (N²,Y] and T_z for the addresses in J with no prime factor ≤ z. Let b(x) count distinct prime divisors in (c,N]. For every U ⊆ T_z define</p>
+<pre data-line="11"><code>f(U) = |U ∩ T_c| − Σ_{x ∈ U} b(x)
+r(U) = Σ_{z &lt; p ≤ c, p prime} selected(N,c,p,U).
+</code></pre>
+<p data-line="14">Here selected uses the LPF-first parents m with x = mp ∈ U and minFac(m) ≥ p. Each such row contributes the number of distinct late primes dividing m. A repeated p stays in the parent. A late divisor can contribute to several addresses, and an address can carry more than one late divisor.</p>
+<p data-line="16"><a aria-disabled="true" title="Workspace reference (not mirrored publicly) · discrete/FaceLedger.lean">FaceLedger.local_read</a> proves the following equations and bounds, writing π(U) for the number of primes in U.</p>
+<pre data-line="18"><code>f(U) + r(U) = π(U)
+max(0,−f(U)) ≤ r(U)
+π(U) − max(0,f(U)) = min(π(U),r(U))
+</code></pre>
+<p data-line="22">The third equation counts exactly what the lower bound leaves unresolved. A negative score does not mean a region is prime-free.</p>
+<p data-line="24">Let a finite tag function partition T_z into cells U_i. Write R = f(T_z), C = Σ max(0,f(U_i)) and D₋ = Σ max(0,−f(U_i)). Then</p>
+<pre data-line="26"><code>max(0,R) ≤ C = R + D₋ ≤ π(J).
+</code></pre>
+<p data-line="28"><a aria-disabled="true" title="Workspace reference (not mirrored publicly) · discrete/FaceRefine.lean">FaceRefine</a> proves that adding another tag cannot decrease C. Advancing z to w with z ≤ w ≤ c also cannot decrease C for the same tags. <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · discrete/FaceBridge.lean">FaceBridge.best_union and attain</a> prove that C is the greatest signed score of any union of these cells. Keeping precisely the positive cells attains it. These results allow empty cells. Arbitrarily fine tags may cost as much as inspecting each address.</p>
+<p data-line="30">For the moving window, M = turn N, W = Σ_{i ∈ middle N} |T_c(i)|, I = invoice N D h c and E = I − (W − M|T_c|). D is the earlier depth function. The inequalities for z ≤ c keep the invoice intact.</p>
+<pre data-line="32"><code>wheelBalance = M R − E ≤ M C − E ≤ ownerScore = M π(J) − E
+(M C − E) − wheelBalance = M D₋
+</code></pre>
+<p data-line="35">The direct gate needs C &gt; 0. The window gate uses h ≤ c, hence E ≥ 0, and M C &gt; E. The one-cut gate uses just one U ⊆ T_z. If M f(U) &lt; wheelBalance, then the complement T_z ∖ U contains a prime. These implications do not assume any empirically measured sign.</p>
+<h2 id="reading-four-faces-without-losing-orientation" data-line="37">Reading four faces without losing orientation</h2>
+<p data-line="39">For z ≥ 2 the natural order is lower minus, lower plus, upper minus, upper plus. The lower half ends at N(N+1). Minus and plus mean residues 3 and 1 modulo four. For the four signed scores a,b,c',d use the <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · discrete/FaceRegister.lean">kernel integer quaternion and even-parity signs</a>.</p>
+<pre data-line="41"><code>R = a+b+c'+d       X = a+b−c'−d
+Y' = a−b+c'−d      Z = a−b−c'+d
+4 C = 2R + max(|R+X|,|Y'+Z|) + max(|R−X|,|Y'−Z|).
+</code></pre>
+<p data-line="45">This formula comes from max(|u+v|,|u−v|) = |u|+|v|. The factor four is the size of the sign frame. Four signed linear projections recover four times each input. The stronger claim that every face exceeds e follows from BOTH R &gt; 4e and 3(X²+Y'²+Z²) &lt; (R−4e)². With e = 0 and all inputs −1 the squared test alone passes.</p>
+<p data-line="47">The octonion stores (input, output − input). Adding back the low half recovers the output. In this encoding e₄ measures the total change and e₇ measures the change in the last tilt. The separate octonion associator formula 2bdg uses a different operation. For the step from z₄ = ⌊√N⌋ to c, e₄ is exactly S₂ − n₂₁. This is a change of cutoff on the same shell. No transport across different N is assumed.</p>
+<h2 id="a-separate-contribution-at-the-fourth-root" data-line="49">A separate contribution at the fourth root</h2>
+<p data-line="51">At z₄, R = L₄ + n₂₁ and D₋ ≤ S₂ − n₂₁. The inherited <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../KuramaFourthRoot/discrete/FourthBalance.lean">fourth-root identity</a> defines L₄ as the rough count minus the two band incidence totals, S₂ as the middle-by-late pair count, and n₂₁ as the count with two distinct middle factors and one late factor.</p>
+<p data-line="53"><a aria-disabled="true" title="Workspace reference (not mirrored publicly) · discrete/RepeatGate.lean">RepeatGate</a> selects the set Δ of x ∈ T_{z₄} divisible by p²q or pq² with primes z₄ &lt; p ≤ c &lt; q ≤ N. A fourth factor would force x ≥ (z₄+1)⁴ ≥ (N+1)², beyond J. Each selected x therefore equals its three-factor product. It has exactly one distinct prime in each band and f({x}) = −1. These addresses are disjoint from n₂₁. This gives a stronger sufficient window test</p>
+<pre data-line="55"><code>E &lt; M (L₄ + n₂₁ + |Δ|).
+</code></pre>
+<p data-line="57">For a simultaneous tag split, remove Δ first and recompute the cell scores on the residual set. The result lies between the original C and the true count. Simply adding |Δ| to C can double-count a negative region. At N = 3867, z = 7 the eight scores give 61. Removing the three repeated addresses first gives 62, whereas adding all three would give 64.</p>
+<p data-line="59">The <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../ExactFlickerTheorem/research/LegendreAllNWaveExpirationAssault/VerticalPowerTail.lean">short power tail</a> requires the base power to be at most N. For every p &gt; z₄, p² &gt; N. The new proof checks that inequality and the repeated-address shapes directly. The replay implements the original tail's all-integer base range. At N = 3867 there are 835 addresses at z = 5 and zero at z = 62. Neither set includes 109²·1259. At N = 1395 the other orientation occurs at 79·157².</p>
+<h2 id="saved-windows-and-independent-controls" data-line="61">Saved windows and independent controls</h2>
+<p data-line="63">Split each half into two using index ⌊4(x−N²−1)/(2N)⌋. Within each quarter use minus then plus. At N = 3867, z = 7 the four scores are (14,10,3,1) and the eight are (2,4,12,6,−17,17,20,−16). The one-cut region consists of addresses in T₇ in the third quarter with residue 3. It has 221 addresses. Its score is 90 − 107. Thus the complement gives 28 − (−17) = 45 and the window comparison is 1333·45 − 59238 = 747. The region was selected after examining the scores.</p>
+<p data-line="65">The table gives M times each lower bound minus E, reusing the archived depth-one inputs for h = 7. A negative balance only means that this sufficient window test fails.</p>
+<table data-line="67">
+<thead>
+<tr>
+<th style="text-align:right">N</th>
+<th style="text-align:right">z</th>
+<th style="text-align:right">Original</th>
+<th style="text-align:right">Four cells</th>
+<th style="text-align:right">Eight cells</th>
+<th style="text-align:right">Eight after removing Δ</th>
+</tr>
+</thead>
+<tbody data-line="69">
+<tr>
+<td style="text-align:right">3867</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">−165878</td>
+<td style="text-align:right">−59238</td>
+<td style="text-align:right">−49907</td>
+<td style="text-align:right">−48574</td>
+</tr>
+<tr data-line="70">
+<td style="text-align:right">3867</td>
+<td style="text-align:right">7</td>
+<td style="text-align:right">−21914</td>
+<td style="text-align:right">−21914</td>
+<td style="text-align:right">22075</td>
+<td style="text-align:right">23408</td>
+</tr>
+<tr data-line="71">
+<td style="text-align:right">3867</td>
+<td style="text-align:right">62</td>
+<td style="text-align:right">416643</td>
+<td style="text-align:right">416643</td>
+<td style="text-align:right">416643</td>
+<td style="text-align:right">420642</td>
+</tr>
+<tr data-line="72">
+<td style="text-align:right">3886</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">−161543</td>
+<td style="text-align:right">−59779</td>
+<td style="text-align:right">−38355</td>
+<td style="text-align:right">−38355</td>
+</tr>
+<tr data-line="73">
+<td style="text-align:right">3886</td>
+<td style="text-align:right">7</td>
+<td style="text-align:right">−14253</td>
+<td style="text-align:right">−2202</td>
+<td style="text-align:right">5832</td>
+<td style="text-align:right">8510</td>
+</tr>
+<tr data-line="74">
+<td style="text-align:right">3886</td>
+<td style="text-align:right">62</td>
+<td style="text-align:right">428956</td>
+<td style="text-align:right">428956</td>
+<td style="text-align:right">428956</td>
+<td style="text-align:right">434312</td>
+</tr>
+</tbody>
+</table>
+<p data-line="76">The <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · lab/check.py">replay</a> uses the original owner rows, independent quotient fibers and trial factorizations of all shell addresses at N = 1395, 1412, 3867 and 3886. It verifies all 256 unions of eight cells per cutoff. At N = 1412, z = 5 the aggregate score is zero while (2,−7,3,2) certifies at least seven primes directly. The saved M, W and I from <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../KuramaWheelPhase/lab/receipt.json">KuramaWheelPhase</a> are finite inputs. The theorem checks cover the symbolic implications and the repeated witness. The numeric table is a Python regression.</p>
+<h2 id="reproduction-and-scope" data-line="78">Reproduction and scope</h2>
+<p data-line="80">Run these commands from this directory using the already built report dependencies and the EFT space.</p>
+<pre data-line="82"><code>bash discrete/check.sh
+bash replay.sh
+sha256sum --check SHA256SUMS
+</code></pre>
+<p data-line="86">This standalone report leaves the original paths in place. It has local verification only. The <a href="7c72ef056e56.html">fixed-wheel obstruction</a> still applies to its stated refund scheme. No statement here guarantees that four or eight regions suffice for every N.</p>
+<p data-line="88"><strong>Open question.</strong> Can a bounded number of regions defined by the pronic split, chirality and clipped cofactor intervals give a uniform lower bound on D₋ large enough to ensure M(R+D₋) &gt; E, or directly R+D₋ &gt; 0, without reading the shell address by address?</p>
+<nav><a href="../index.html">All reports</a><a href="../../kurama-reports.html">Portal</a><a href="../../phoenix.html">Flight of the Phoenix</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

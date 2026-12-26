@@ -1,0 +1,247 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Phoenix · Where each coefficient enters the inequality · Kurama</title><link rel="stylesheet" href="style.css"></head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:13px"><a href="../../kurama-reports.html">← Portal</a><a href="../../phoenix.html">Phoenix</a><a href="b33563055168.html">Shelf notes ↗</a></div></div></header><main><article><small>notes/PhoenixInequalities/README.md</small><nav><a href="../index.html">All reports</a><a href="../../kurama-reports.html">Portal</a><a href="../../phoenix.html">Flight of the Phoenix</a></nav><h1 id="phoenix--where-each-coefficient-enters-the-inequality" data-line="1">Phoenix · Where each coefficient enters the inequality</h1>
+<p data-line="3">25 December 2026 · <a href="d3b72bab71bf.html">Phoenix proofs</a> · <a href="2152977c1a54.html">Kurama companion</a> · <a href="0c349638f6b2.html">Restart</a></p>
+<p data-line="5"><strong>What must stay positive?</strong> Subtract the signed prime-power sum from the signed archimedean integral at the same width and height. At the upper width of the first interval, the support edge is the fifth power of 2. The loss estimate we have proved becomes too large long before that endpoint.</p>
+<h2 id="1--variables-and-the-physical-quantity" data-line="7">1 · Variables and the physical quantity</h2>
+<table data-line="9">
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Meaning</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody data-line="11">
+<tr>
+<td>q</td>
+<td>Base of the pole filter. The current physical theorem fixes q = 2.</td>
+<td>Choice</td>
+</tr>
+<tr data-line="12">
+<td>k</td>
+<td>Half the spline order. Phoenix uses k = 4, hence eight convolved centered boxes.</td>
+<td>Choice</td>
+</tr>
+<tr data-line="13">
+<td>L, U, V</td>
+<td>Positive widths. L and U can vary. V is a common upper width.</td>
+<td>Variables</td>
+</tr>
+<tr data-line="14">
+<td>t, x, v</td>
+<td>Real height, offset of integration and evaluation height v = t+x.</td>
+<td>Variables</td>
+</tr>
+<tr data-line="15">
+<td>p, e, n</td>
+<td>Prime owner, positive integer exponent and address n = pᵉ.</td>
+<td>Summation indices</td>
+</tr>
+<tr data-line="16">
+<td>h</td>
+<td>Shift log(q²) = 2 log q.</td>
+<td>Forced by the filter</td>
+</tr>
+<tr data-line="17">
+<td>w(v)</td>
+<td>Real part of ψ(¼+iv/2) minus log π, where ψ = Γ′/Γ.</td>
+<td>Archimedean weight</td>
+</tr>
+<tr data-line="18">
+<td>Λ(n)</td>
+<td>log p for n = pᵉ. The prime-power set excludes all other n.</td>
+<td>Arithmetic weight</td>
+</tr>
+</tbody>
+</table>
+<p data-line="20">All logarithms are natural. The quarter and half in w come from evaluating s/2 at s = ½+iv for the zeta gamma factor π^(−s/2)Γ(s/2). The two conjugate terms account for the doubled real part. The Fourier normalization uses angular frequency and inverse factor 1/(2π). The formulas below are the physical quantities defined in the project. The sign estimates do not require identifying them with a sum over zeta zeros.</p>
+<p data-line="22">Use sinc(y) = sin(y)/y with sinc(0) = 1. A unit-mass box on [−L/2,L/2] has transform sinc(Lx/2). Order 2k gives the power 2k, support radius kL in the other variable and polynomial degree 2k−1. The Lean spline index is order minus two. Thus <code>spline L 6</code> is order eight and <code>peak 4</code> is order six.</p>
+<pre><code data-line="24">A_q(v) = q²+1 − 2q cos(hv)            K_L(x) = sinc(Lx/2)⁸
+B_L(y) = B₈(y/L)/L                    f_L,t(y) = B_L(y) cos(ty)
+W_arch(L,t) = (1/(2π)) ∫ℝ A₂(t+x) w(t+x) K_L(x) dx
+W_prime(L,t) = ∑_{n ∈ S_L} 2Λ(n)/√n ·
+                  [5 f_L,t(log n) − 2 f_L,t(log n+h) − 2 f_L,t(log n−h)]
+margin(L,t) = W_arch(L,t) − W_prime(L,t)
+M(L,t) = 2L · margin(L,t)
+</code></pre>
+<p data-line="34">For real v the lamp is the squared modulus of q−exp(ihv). Expanding gives q²+1 = 5 and 2q = 4 at q = 2. Multiplying the cosine at log n by the lamp splits the −4 across two equal shifts via the cosine addition formula. The two sides of the explicit formula give the factor 2 in 2Λ(n)/√n. The exponent ½ in √n comes from the real part of s. At pᵉ the coefficient is 2 log(p) p^(−e/2). The divisibility density p^(1−e) measures a different event.</p>
+<p data-line="36">The scale 2L removes the common 1/L spline factor and equals one at L = ½. Multiplying by this positive scale preserves the sign. It does not normalize the total mass to one.</p>
+<p data-line="38"><a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/CatalanRail/DigammaShift.lean">Weight</a> · <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/CatalanRail/ArchimedeanMomentBracket.lean">Integral</a> · <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/TowerMask/OwnerBank.lean">Price and support</a> · <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/TowerMask/MovingHeight.lean">Margin</a></p>
+<h2 id="2--why-31-enters-and-32-stays-outside" data-line="40">2 · Why 31 enters and 32 stays outside</h2>
+<p data-line="42">The down-shifted tap reaches the largest address. Its upper support condition log(n/q²) &lt; kL gives</p>
+<pre><code data-line="44">S_L = {pᵉ &lt; q² exp(kL) | p prime, e ≥ 1}
+entryWidth(q,k,n) = log(n/q²)/k
+towerWidth(q,k,j) = (j/k) log q
+q² exp(k · towerWidth(q,k,j)) = q^(j+2)
+</code></pre>
+<p data-line="51">S_L is an enclosing set. Each individual tap still needs its own support and phase. Equality at the outer edge gives zero. At L₀ = ½ the outer edge is 4 exp(2), between 29 and 30. The 16 addresses by owner are</p>
+<pre><code data-line="53">2, 4, 8, 16    3, 9, 27    5, 25    7    11, 13, 17, 19, 23, 29
+</code></pre>
+<p data-line="57">The first new address is 31. Its threshold is log(31/4)/4. At V = towerWidth(2,4,3) = ¾ log 2 the edge is 2^(3+2) = 32. The fixed bank S_V therefore contains 17 prime powers. The initial width and the choice of the next rung are design decisions. The endpoints and counts then follow from strict support.</p>
+<p data-line="59"><a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/WidthStep/FirstArrival.lean">First arrival</a> · <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/PeakMass/PowerWidths.lean">Power widths</a></p>
+<h2 id="3--the-two-sign-questions" data-line="61">3 · The two sign questions</h2>
+<p data-line="63"><strong>The archimedean side.</strong> The positive zero a of w is bracketed by 62898/10000 and 62899/10000. These are proved rational endpoints at a chosen precision. For each t the negative set of w(t+x) is (−t−a,−t+a). Its length is 2a. The endpoints are zeros and the open exterior is positive. Since the lamp is positive and K_L ≥ 0, integrating over any measurable set containing that interval gives a lower bound on W_arch. After subtracting the prime sum the sign needs a fresh check.</p>
+<p data-line="65"><strong>The full difference.</strong> Freeze S_V and define</p>
+<pre><code data-line="67">G_V(v) = w(v) − ∑_{n ∈ S_V} (2Λ(n)/√n) cos(v log n)
+F_V(v) = A₂(v) G_V(v)                    J_L(x) = L K_L(x)
+M(L,t) = (1/π) ∫ℝ F_V(t+x) J_L(x) dx     for 0 &lt; L ≤ V
+</code></pre>
+<p data-line="73">Rows outside S_L integrate to zero at L, even if their pointwise values are nonzero. This is why the same F_V works at different widths. The factor 1/π is 2/(2π) after moving L into J_L.</p>
+<p data-line="75">The uncollapsed unit-width profile is the alternating binomial sum</p>
+<pre><code data-line="77">B₂ₖ(y) = ∑_{j=0..2k} (−1)ʲ choose(2k,j) max(0,y+k−j)^(2k−1) / (2k−1)!
+B₈(0) = (4⁷ − 8·3⁷ + 28·2⁷ − 56·1⁷)/7! = 2416/5040 = 151/315
+B₆(0) = (3⁵ − 6·2⁵ + 15·1⁵)/5! = 66/120
+</code></pre>
+<p data-line="83">The numerators count the central Eulerian rows. The exponents and factorials come from the degree, and the coefficients are binomial coefficients. Fourier evaluation at zero gives ∫J_L = 2π B₈(0) for every positive width. Hence ∫(J_U−J_L) = 0. For any constant b independent of x,</p>
+<pre><code data-line="85">π [M(U,t) − M(L,t)] = ∫ℝ [F_V(t+x)−b] [J_U(x)−J_L(x)] dx.
+</code></pre>
+<p data-line="89">The same identity holds with J_L and M(L,t) replaced by weighted sums at widths Lᵢ ≤ V, provided the real weights sum to one. The weights may have either sign.</p>
+<p data-line="91"><a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/SignTransport/MovingCore.lean">Sign sets</a> · <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/SignTransport/CommonField.lean">Full field</a> · <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/SignTransport/CoupledMasks.lean">Exact width identity</a> · <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/PeakMass/RationalKnots.lean">Spline row</a> · <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/PeakMass/CentralPeak.lean">Peak</a></p>
+<h2 id="4--why-the-width-coefficient-is-37422" data-line="93">4 · Why the width coefficient is 37,422</h2>
+<p data-line="95">The following is a proved upper estimate for motion. Let 0 &lt; L ≤ U ≤ V, and let A ≥ 0 satisfy |G_V(t+x)| ≤ A+|x| for every x.</p>
+<pre><code data-line="97">|M(U,t)−M(L,t)| ≤ 9 · 15 · (U−L) · (A+2/L) · (2/L+2/U) · B₆(0).
+</code></pre>
+<ol data-line="101">
+<li><strong>Lamp factor.</strong> From −1 ≤ cos ≤ 1, the exact range of A₂ is [(2−1)²,(2+1)²] = [1,9].</li>
+<li><strong>Kernel difference.</strong> Write a = sinc(Ux/2), d = sinc(Lx/2), m = max(|a|,|d|). The sine difference gives |Ua−Ld| ≤ U−L, hence L|a−d| ≤ 2(U−L). Split Ua⁸−Ld⁸ as (Ua−Ld)a⁷ + Ld(a⁷−d⁷). Factoring the difference of seventh powers gives the bound (1+2·7)(U−L)m⁷. This is the 15.</li>
+<li><strong>One power pays for position.</strong> Since |x|m ≤ 2/L and m ≤ 1, (A+|x|)m ≤ A+2/L. Six powers remain. Bound m⁶ by a⁶+d⁶ and integrate both. Each contributes 2π B₆(0) divided by its width. The outside 1/π cancels π.</li>
+<li><strong>Field size.</strong> The six-shift digamma bound gives |w(v)| ≤ 7+|v|. Here 7 is a safe integer. The log term lies in [0,3+|v|], the finite rail costs at most 6, and the remaining correction magnitudes are bounded by 2/25, 4/1875 and 1/1000. These bounds use the pronic shift 2·3 with 4·6+1 = 25 and squared denominator base 25². For positive n, log LPF(n) ≤ log n ≤ √n by log y ≤ y−1 at y=√n/2 and log 2 &lt; 1. Thus each of the 17 terms costs at most 2 after discarding its phase. With |t| ≤ 18 choose A = 7+18+2·17 = 59.</li>
+<li><strong>Substitution.</strong> At L = ½, 2/L = 4 and 2/U ≤ 4. Therefore</li>
+</ol>
+<pre><code data-line="107">9 · 15 · (59+4) · (4+4) · 66/5! = 37422.
+</code></pre>
+<p data-line="111">This proof uses b = 0. The main losses are replacing the signed gap by the sum of absolute magnitudes and estimating the two kernels by a sum of sixth powers. The exact equal-mass identity survives before these estimates.</p>
+<p data-line="113"><a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/SignTransport/KernelMotion.lean">Kernel difference</a> · <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/SignTransport/MassMotion.lean">Integrated bound</a> · <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/SignTransport/InnerFloor.lean">Unit cost and substitution</a> · <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/CatalanRail/ArchimedeanMomentBracket.lean">Weight growth</a></p>
+<h3 id="a-separate-reciprocal-bound" data-line="115">A separate reciprocal bound</h3>
+<p data-line="117"><a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/SignTransport/RailMotion.lean">RailMotion</a> bounds |w(v)−w(u)| by 9|v−u|. This second 9 comes from summing 8/(4i+1)² using an initial term 8 and a telescoping tail of at most 1. Subtract the exact archimedean mean obtained by holding w(t) constant inside the lamp integral. The resulting scaled archimedean remainder changes by at most</p>
+<pre><code data-line="119">9720 (1/L − 1/U) = 19440 (β_L − β_U),     β_L = 1/(2L).
+</code></pre>
+<p data-line="123">Here 9720 = 9·9·(2·15)·2². The two nines are the lamp ceiling and the weight slope. The 2 multiplying 15 comes from the integrable kernel envelope and the last square from the change of variable Lx/2. This bound concerns the <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/SignTransport/WidthControl.lean">centered archimedean part</a>. The <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/SignTransport/ScaleTransfer.lean">full comparison</a> also includes the change in unsigned prime amplitudes.</p>
+<h2 id="5--the-inherited-floor-of-7818143-trillionths" data-line="125">5 · The inherited floor of 7,818,143 trillionths</h2>
+<p data-line="127">At width ½, M(½,t) = margin(½,t). The <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/FixedEnclosures/FixedFloor.lean">fixed proof</a> now supplies the hypotheses of the <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/MomentCleanup/ExactMargin.lean">earlier calculation</a>. The floor is a downward rounding of a certified lower estimate. The location and value of the true minimum remain undetermined.</p>
+<pre><code data-line="129">C = 8/10⁶ − (4292/7) · (4900/27) / (32⁶ · 6!) − 37923/10¹²
+7818143/10¹² &lt; C &lt; 7818144/10¹²
+</code></pre>
+<table data-line="134">
+<thead>
+<tr>
+<th>Number</th>
+<th>Where it enters</th>
+</tr>
+</thead>
+<tbody data-line="136">
+<tr>
+<td>8/10⁶</td>
+<td>Chosen common lower threshold on the six Bernstein controls of each interpolating polynomial. All controls were checked. The 8 here is a certificate target.</td>
+</tr>
+<tr data-line="137">
+<td>18, 72, 32</td>
+<td>Height 18 is the chosen join with the exterior proof. Split [0,18] into 72 cells of width ¼. Physical displacement u/32 maps [−4,4] to a half-width ⅛ around the center.</td>
+</tr>
+<tr data-line="138">
+<td>6, 6!, 32⁶</td>
+<td>The six offsets ±1, ±3, ±4 determine a degree-five interpolant. The remainder uses the sixth derivative, its factorial and the sixth power of the coordinate change. Adjacent cells share one endpoint, hence 72·5+1 = 361 heights.</td>
+</tr>
+<tr data-line="139">
+<td>4900/27</td>
+<td>Set s = u². The product (s−1)(s−9)(s−16) = s(s−13)²−12² has minimum −144 and maximum (10/3)(−14/3)(−35/3) = (2·5·7)²/3³ at s = 13/3 on [0,16]. This maximum bounds the absolute value.</td>
+</tr>
+<tr data-line="140">
+<td>4292/7</td>
+<td>Sum of the archimedean model cap 260/7 and the prime cap 576.</td>
+</tr>
+<tr data-line="141">
+<td>260/7</td>
+<td>The integration radius 8π is a sinc zero at width ½ and exceeds 18+7. Its doubled length is at most 52. On the interval ∣t+x∣ ≤ 44 = 18+26, the model is bounded by 8. Multiplication by 9/(2π) costs at most 12 using π &gt; 3. The sharp sixth kernel moment is 5/84, giving 52·12·5/84.</td>
+</tr>
+<tr data-line="142">
+<td>5/84</td>
+<td>Put n = 8 boxes, each of half-width ¼. The sixth moment is [9n + 63n(n−1) + 35n(n−1)(n−2)]/(63·4⁶). The surviving partitions are 6, 4+2, 2+2+2. Their coefficients before common-denominator clearing are 1/7, 15/(5·3), 90/(6·3³).</td>
+</tr>
+<tr data-line="143">
+<td>576</td>
+<td>The older proof uses 16 addresses, total absolute tap weight 5+2+2, factor 2 in the price, raw ≤ 2 and B_L(y)y⁶ ≤ 1 at L = ½. Hence 16·9·2·2 = 576. The latest width proof uses raw ≤ 1 separately. The fixed proof still uses the older cap.</td>
+</tr>
+<tr data-line="144">
+<td>10¹²</td>
+<td>Reporting precision. Changing the scale can change the factors of the displayed numerator without changing the underlying estimate.</td>
+</tr>
+</tbody>
+</table>
+<p data-line="146"><a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/SincBoundary/InteriorGate.lean">Controls</a> · <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/MomentCleanup/SignedMoment.lean">Sixth moment</a> · <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/SincBoundary/ZeroBoundary.lean">Field bound</a> · <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/SincBoundary/DirectCap.lean">Prime cap</a> · <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/TowerMask/MaskRolle.lean">Mask</a></p>
+<h3 id="where-37923-comes-from" data-line="148">Where 37,923 comes from</h3>
+<p data-line="150">On [0,18], all omitted physical contributions outside ±8π have nonnegative sign. Only the retained model error needs to be paid. Use the pronic shift m = 3, so m(m+1) = 12, B = 2m+1 = 7 and 4·12+1 = 7². Here B denotes the odd base, not a spline.</p>
+<pre><code data-line="152">H_m(v) = 4⁶·6⁶ / [1008·5⁵ · B⁴ (B⁴+4v²)²]
+H₃(0)  = 4⁶·6⁶ / [1008·5⁵ · 7¹²]
+9 · [H₃(0)+H₃(0)] · (151/50) / (2π) &lt; 37923/10¹²
+</code></pre>
+<ul data-line="158">
+<li>The quarter shift z = (B²+2iv)/4 contributes 4⁶ through (Re z)² |z|⁴. Setting v = 0 gives the twelfth power 4+2·4.</li>
+<li>The <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/CatalanRail/LocalGamma.lean">log-gamma remainder</a> gives 1008 = 6·42·4. The three factors come from the sixth Bernoulli remainder prefactor, the bound on the sixth Bernoulli polynomial and the antiderivative used to telescope the inverse fourth power.</li>
+<li>The <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/PronicCauchy/ScaledCircle.lean">Cauchy circle</a> uses radius u times the real part. Maximizing u(1−u)⁵ gives u = 1/6 and reciprocal gain 6⁶/5⁵.</li>
+<li>The two copies of H cover the two wings. The lamp costs at most 9. The <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/PronicCells/KernelMass.lean">one-wing mass bound</a> uses the integral of (1−x²/(4²·3!)+x⁴/(4⁴·5!))⁸ on [0,8] and the remaining bound 4⁸/(7·8⁷). The chosen upper rational is 151/50. The numerator 151 in this estimate has a separate origin from the reduced Eulerian fraction 151/315.</li>
+<li><a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/MomentCleanup/ExactMargin.lean">ExactMargin.origin_price</a> checks the final rational ceiling with a lower bracket on π.</li>
+</ul>
+<h2 id="6--why-the-exterior-is-already-covered" data-line="164">6 · Why the exterior is already covered</h2>
+<p data-line="166">For ½ ≤ L ≤ V and |t| ≥ 18 the <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/SecantTurn/ExteriorTurn.lean">exterior proof</a> uses evenness to take t ≥ 18. It keeps x in [−5,5] as a positive core. Radius 5 is a choice, so the smallest evaluation height in that core is t−5.</p>
+<table data-line="168">
+<thead>
+<tr>
+<th>Comparison</th>
+<th>Provenance</th>
+</tr>
+</thead>
+<tbody data-line="170">
+<tr>
+<td>Scaled core lamp integral divided by 2π ≥ 13/3</td>
+<td><a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/SecantTurn/CoreMass.lean">CoreMass</a> uses B₈(8/3)/B₈(0) ≤ 1/200, mean lamp ≥ 5−4/200 = 249/50 and a polynomial lower bound 287/50 on the scaled kernel mass retained. Lost light costs at most nine times the missing mass. The last rational is rounded down.</td>
+</tr>
+<tr data-line="171">
+<td>(13/3)w(t−5) − W_prime(½,t) ≥ 17/15</td>
+<td>On [18,23], [23,35], [35,∞) the <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/EightWing/RailSteps.lean">weight floors</a> at 13, 18, 30 are 7/10, 1, 3/2. The <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/EightWing/PrimeCeiling.lean">signed price caps</a> are 19/10, 278/100, 5183/1000. The first difference is the smallest. The splits are proof choices.</td>
+</tr>
+<tr data-line="172">
+<td>Scaled strip loss &lt; 26/1000</td>
+<td><a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/ArchProfile/StripWidth.lean">StripWidth</a> uses edge = 62899/10000, strip length 2·edge, lamp ceiling 9, ∣w(0)∣ ≤ 7 and kernel bound [2/(L(t−edge))]⁸. With 1/(2π) the loss is below 1/40. The upper bracket 2L &lt; 26/25 yields (26/25)/40.</td>
+</tr>
+<tr data-line="173">
+<td>Scaled price movement &lt; 503/1000</td>
+<td><a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/SecantTurn/PriceBoxes.lean">PriceBoxes</a> subtracts an outward-rounded lower initial sum from an upper final sum of the scaled absolute tap amplitudes for the same 17-address bank. The signed price at ½ is retained.</td>
+</tr>
+</tbody>
+</table>
+<p data-line="175">Thus M &gt; 17/15 − 26/1000 − 503/1000 = 1813/3000 &gt; 3/5. The bound 2L ≤ (3/2) log 2 &lt; 26/25 gives margin &gt; (3/5)/(26/25) = 15/26.</p>
+<h2 id="7--what-2³⁴-buys" data-line="177">7 · What 2⁻³⁴ buys</h2>
+<p data-line="179">Put f₀ = 7818143/10¹². Combining sections 4 and 5 gives M(U,t) &gt; f₀ − 37422·(U−½) for |t| ≤ 18. Section 6 covers the exterior.</p>
+<p data-line="181">For a chosen retained floor f with 0 ≤ f &lt; f₀, a sufficient condition is</p>
+<pre><code data-line="183">0 ≤ U−½ ≤ (f₀−f)/37422,      U ≤ V.
+</code></pre>
+<p data-line="187">The <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/SignTransport/InnerFloor.lean">Lean checkpoint</a> chose f = 1/200000 = 5/10⁶. This is a convenient positive floor. The numerator left to spend in trillionths is 7818143−5000000 = 2818143. Cross multiplication gives</p>
+<pre><code data-line="189">2818143·2³³ &lt; 37422·10¹² &lt; 2818143·2³⁴.
+</code></pre>
+<p data-line="193">Hence 2⁻³⁴ is the largest single power-of-two step certified by this estimate for that target. The exponent depends on the chosen floor and the motion estimate. If only strict positivity is requested, the same inequality gives</p>
+<pre><code data-line="195">7818143·2³² &lt; 37422·10¹² &lt; 7818143·2³³.
+</code></pre>
+<p data-line="199">That is one more dyadic step in size, or the exact sufficient reach ½ + 7818143/(37422·10¹²). This is an arithmetic corollary. The named Lean theorem <code>remaining</code> uses ½+2⁻³⁴. No assertion about the actual minimum follows from the breakdown of this estimate.</p>
+<h2 id="8--prime-matched-windows-and-the-sign-of-a-single-owner" data-line="201">8 · Prime-matched windows and the sign of a single owner</h2>
+<p data-line="203">For a nonempty finite set S of primes and real cₚ &gt; 0, <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/SignTransport/OwnerMixture.lean">OwnerMixture</a> proves</p>
+<pre><code data-line="205">0 &lt; ∑ cₚ(p−1)² ≤ ∑ cₚ Aₚ(v) ≤ ∑ cₚ(p+1)².
+</code></pre>
+<p data-line="209">This uses only the cosine range. For complex v use the analytic cosine formula for Aₚ. At v = ±i/2 its cosine is cosh(log p) = (p+1/p)/2. Each term is zero there. The real-axis modulus-square expression alone would not justify that analytic substitution.</p>
+<p data-line="211">With Lₚ = (jₚ/4) log p for positive integer rungs jₚ, <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/SignTransport/DistinctWindows.lean">DistinctWindows</a> proves that the sum of cₚ Aₚ(t+x) K_{Lₚ}(x) is strictly positive for every real t,x if there are at least two distinct primes. A shared nonzero sinc zero would imply pᵃ = qᵇ for positive integers a,b and distinct primes p,q. At x = 0 each kernel is one. The windowed sum decays at infinity, so its infimum in x is zero. For a common width all sinc zeros are shared.</p>
+<p data-line="213">At a fixed t the normalized weighted mean of component scores is at most their maximum, even with different widths. This does not decide the worst height over an interval. <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/SignTransport/PhysicalOwners.lean">PhysicalOwners</a> keeps each matching tower and all other owners separate. For the matching tower define Dₚ = L times that tower’s signed contribution to the price. The telescoping step links exponents two apart because the shift is 2 log p. With y = log p/L and θ = t log p,</p>
+<pre><code data-line="215">Dₚ/(2 log p) = √p(p−1) B₈(y) cos θ + p B₈(2y) cos(2θ) − B₈(0).
+</code></pre>
+<p data-line="219">The coefficients come from the <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/SignTransport/OwnerScale.lean">surviving end terms</a> after the cancellation. At rung one y = 4, so both moving terms vanish. At rung three y = 4/3, hence 2y = 8/3. The formula in section 3 gives B₈(4/3) = 61489/459270 and B₈(8/3) = 2047/1377810. The peak over θ occurs at zero because both cosine coefficients are positive. For primes 2 and 3, √p ≤ 7/4 suffices to prove the peak negative. For p ≥ 5 the lower bound √p ≥ 2 suffices to prove the peak positive. These two square-root brackets are conservative choices. At θ = π/2 the first cosine vanishes and the second is −1. See <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/SignTransport/RungCredit.lean">RungCredit</a>.</p>
+<p data-line="221">A negative Dₚ helps because the price is subtracted. The other owners and the signed archimedean weight remain. The physical sign still requires a comparison of the signed terms.</p>
+<h2 id="9--the-outstanding-phoenix-question" data-line="223">9 · The outstanding Phoenix question</h2>
+<p data-line="225"><strong>Can the light lost on changing width exceed the starting margin at that same height?</strong> To close the first width interval we need the strict inequality below for every ½+2⁻³⁴ &lt; U ≤ ¾ log 2 and 0 ≤ t &lt; 18.</p>
+<pre><code data-line="227">∫ℝ [F_V(t+x)−b] [J_{½}(x)−J_U(x)] dx  &lt;  π M(½,t).
+</code></pre>
+<p data-line="231">This is exactly equivalent to M(U,t) &gt; 0. The sign order is important. The displayed integral measures loss. It may be negative, which helps. The right side may be much larger than π f₀. The constant b may depend on U and t and must be independent of x.</p>
+<p data-line="233">For a set interpretation, split the offsets where J_{½}−J_U is positive from those where it is negative. The two regions carry equal absolute kernel mass because the signed mass difference vanishes. What matters is how differently they sample the same signed F_V. Replacing both regions by a maximum size discards this information.</p>
+<p data-line="235">For several nodes let Z = ∑ᵢ cᵢ M(Lᵢ,t), with positive widths ≤ V and ∑ᵢ cᵢ = 1. Let R = ∫(F_V−b)(J_U−∑ᵢ cᵢ J_{Lᵢ}) with the same arguments as above. <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/SignTransport/CoupledMasks.lean">rational_gate</a> needs Z &gt; f+ε and R ≥ −πε for rational f, ε. A useful choice targets f ≥ 0, ε ≥ 0. With negative cᵢ a lower bound on Z needs upper bounds on the negatively weighted entries as well. Those node and residual inequalities across the remaining rectangle are open. A proof there would still leave all other widths and any global conclusion about zeta zeros to be addressed.</p>
+<nav><a href="../index.html">All reports</a><a href="../../kurama-reports.html">Portal</a><a href="../../phoenix.html">Flight of the Phoenix</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

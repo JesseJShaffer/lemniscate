@@ -1,0 +1,85 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Kurama · Cancel the gaps before pricing the window · Kurama</title><link rel="stylesheet" href="style.css"></head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:13px"><a href="../../kurama-reports.html">← Portal</a><a href="../../phoenix.html">Phoenix</a><a href="b33563055168.html">Shelf notes ↗</a></div></div></header><main><article><small>notes/KuramaPairedEdges/README.md</small><nav><a href="../index.html">All reports</a><a href="../../kurama-reports.html">Portal</a><a href="../../phoenix.html">Flight of the Phoenix</a></nav><h1 id="kurama--cancel-the-gaps-before-pricing-the-window" data-line="1">Kurama · Cancel the gaps before pricing the window</h1>
+<p data-line="3">25 December 2026 · <a href="d51fefdd9ae0.html">Wheel edges</a> · <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · discrete/VERIFIED.log">26 Lean theorems</a> · <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · discrete/AXIOMS.log">Axioms</a> · <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · lab/receipt.json">Exact counts</a> · <a href="5a9694890f90.html">Phoenix companion</a></p>
+<p data-line="5"><strong>The proposed weight is exact.</strong> Each prime pays its own index and one copy for every later prime through the cutoff. The resulting lower bound reached the ninth mask in every one of the 42 tested runs using only the first quotient layer and a wheel through 7. Uniform positivity remains open.</p>
+<h2 id="1--recover-the-sign-before-summation" data-line="7">1 · Recover the sign before summation</h2>
+<p data-line="9">Fix natural cutoffs h ≤ c and any signed rational values d(q). Write E(z) for their sum over primes h &lt; q ≤ z. In <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · discrete/GapWeights.lean">GapWeights.close_gaps</a>, G(E) sums E(z) for h ≤ z &lt; c when z+1 is not prime. The following identity includes both endpoints.</p>
+<pre><code data-line="11">c E(c) − G(E) = Σ_{h&lt;q≤c, q prime} (q + π(c) − π(q)) d(q).
+</code></pre>
+<p data-line="15">Indeed, a given d(q) occurs once for each skipped integer in (q,c]. Subtracting their number from c gives the displayed weight. The one_edge and four_paired theorems specialize this identity to the rate-corrected endpoints with h ≥ 1. The full pulse run also includes (π(c)−π(h)) times its starting base. Dropping that base would change the sign test.</p>
+<h2 id="2--divide-the-paired-endpoints-together" data-line="17">2 · Divide the paired endpoints together</h2>
+<p data-line="19">For a prime q, let C(X,Y,z) count positive integers in (X,Y] with all prime factors greater than z, including 1 when present. The owner is the least prime factor. Use shells (i²,(i+1)²) for integers a ≤ i &lt; b. Let H_i(q) be the number of their q-owned addresses. For any depth D ≥ 0, <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · discrete/BlockDepth.lean">BlockDepth.pooled_depth</a> gives</p>
+<pre><code data-line="21">Σ_i H_i(q) = anchor + rest
+anchor = Σ_{e=1..D} C(⌊a²/qᵉ⌋,⌊b²/qᵉ⌋,q) − #{a &lt; s ≤ b with owner q}
+rest   = C(⌊a²/q^(D+1)⌋,⌊b²/q^(D+1)⌋,q−1)
+0 ≤ rest ≤ room = ⌊b²/q^(D+1)⌋ − ⌊a²/q^(D+1)⌋.
+</code></pre>
+<p data-line="28">Each extracted layer has exact q-valuation e. The remaining cofactor can still contain q. The paired block is right-closed, so its square correction includes b². The correction is linear because s and s² have the same owner. At D ≥ ⌊log_q b²⌋ the residual vanishes. This removes the independent per-shell rounding cost. Evaluating C can still require a rough-count recursion.</p>
+<h2 id="3--from-the-paired-block-to-the-prime-gate" data-line="30">3 · From the paired block to the prime gate</h2>
+<p data-line="32">For a center N write a = N−r, b = N+r+1 and m = b−a. The owner change m H_N(q) − Σ_i H_i(q) lies between m H_N(q) − anchor − room and m H_N(q) − anchor. Use these values in the positive-weight sweep to get the lower and upper run bounds B(h,c) and U(h,c). Each suffix begins with the base at its own cut. <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · discrete/BlockPrice.lean">BlockPrice.charge_bound</a> uses, at every prefix endpoint v,</p>
+<pre><code data-line="34">min(max(0,U(h,v)), U(h,c) + max(0,−B(v,c))).
+</code></pre>
+<p data-line="38">Multiply by the successive Abel weight drops, sum and restore the survival-weighted initial base to get invoice. The cutoff-c rough center still contains composite survivors. In <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · discrete/ScreenTransfer.lean">ScreenTransfer</a> they equal the set removed between c and N. For N ≥ 2 and h ≤ c ≤ N the wheel estimate with any depth function D and cutoff z is</p>
+<pre><code data-line="40">W_z = Σ_{c&lt;q≤N, q prime} C(⌊N²/q⌋,⌊(N²+2N)/q⌋, min(z,q−1))
+wheelBalance = Σ_i #rough(i,c) − invoice − m W_z
+wheelBalance ≤ m Q₉(N)
+Q₉(N) = Q₈(N) + #exceptions(N)/50 = #primes in (N²,(N+1)²).
+</code></pre>
+<p data-line="47">Thus a positive wheelBalance proves a shell prime. Q₉ removes the rank-five exception in the Q₈ count. It does not erase the composite debit in a rough count.</p>
+<h2 id="4--replay-and-scope" data-line="49">4 · Replay and scope</h2>
+<p data-line="51"><a aria-disabled="true" title="Workspace reference (not mirrored publicly) · lab/pairs.py">The replay</a> checks the prior owner receipt, uses EFTSpace for native owners and a separate quotient recursion, and checks all four endpoints, both run directions, the carried base and the final wheel inequality. It uses N = 1395 through 1415, r = ⌊(5N−12)/29⌋, c = ⌊(N²+2N)^(1/3)⌋ and both h = 7 and the last prime whose primorial is ≤ 2N, here 11. The 1,071 prefixes include both heads. A strict sign means the whole enclosure excludes zero.</p>
+<table data-line="53">
+<thead>
+<tr>
+<th>Depth</th>
+<th style="text-align:right">Strict signs</th>
+<th style="text-align:right">Exact prefixes</th>
+<th style="text-align:right">Total interval width</th>
+</tr>
+</thead>
+<tbody data-line="55">
+<tr>
+<td>1</td>
+<td style="text-align:right">49</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">1,003,869,746</td>
+</tr>
+<tr data-line="56">
+<td>2</td>
+<td style="text-align:right">747</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">54,371,473</td>
+</tr>
+<tr data-line="57">
+<td>3</td>
+<td style="text-align:right">1,045</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">3,491,469</td>
+</tr>
+<tr data-line="58">
+<td>4</td>
+<td style="text-align:right">1,067</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">267,800</td>
+</tr>
+<tr data-line="59">
+<td>5</td>
+<td style="text-align:right">1,071</td>
+<td style="text-align:right">525</td>
+<td style="text-align:right">12,831</td>
+</tr>
+<tr data-line="60">
+<td>Full per owner</td>
+<td style="text-align:right">1,071</td>
+<td style="text-align:right">1,071</td>
+<td style="text-align:right">0</td>
+</tr>
+</tbody>
+</table>
+<p data-line="62">The prior oscillation bound decided 182 signs. At depth one the wheel gates passed 0, 37, 42 and 42 runs out of 42 for z = 3, 5, 7 and 11 respectively. At z = 7 the smallest depth-one balance was <strong>16,994</strong> at N = 1412, h = 7. That is a balance in units of the full window. The gate can pass even when many intermediate signs are unknown.</p>
+<p data-line="64"><strong>Open question.</strong> Can the rough-count blocks and the late-owner debit be bounded simultaneously so that the signed invoice plus m W_z stays below the window survivor total for every N ≥ 1395? This test still uses exact center hits, the exact starting base at each cut and explicit cofactor counts.</p>
+<p data-line="66">Run <code>bash discrete/check.sh</code> and <code>bash replay.sh</code> from this directory with the previous local packages built. <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · AUDIT.log">Replay audit</a> · <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · SHA256SUMS">Checksums</a>.</p>
+<nav><a href="../index.html">All reports</a><a href="../../kurama-reports.html">Portal</a><a href="../../phoenix.html">Flight of the Phoenix</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

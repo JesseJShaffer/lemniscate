@@ -1,0 +1,120 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Camp · Reciprocal bands, the K-orial caterpillar and physical slots · Kurama</title><link rel="stylesheet" href="style.css"></head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:13px"><a href="../../kurama-reports.html">← Portal</a><a href="../../phoenix.html">Phoenix</a><a href="b33563055168.html">Shelf notes ↗</a></div></div></header><main><article><small>notes/KuramaCompass/README.md</small><nav><a href="../index.html">All reports</a><a href="../../kurama-reports.html">Portal</a><a href="../../phoenix.html">Flight of the Phoenix</a></nav><h1 id="camp--reciprocal-bands-the-k-orial-caterpillar-and-physical-slots" data-line="1">Camp · Reciprocal bands, the K-orial caterpillar and physical slots</h1>
+<p data-line="3">25 December 2026 · Paused for Jesse · <a href="5c4d8534a1c2.html">DepthCarry</a> · <a href="../notes/KuramaTrimCarry/trim.html">Trim explorer</a> · <a href="7eec93613e55.html">Phoenix</a></p>
+<p data-line="5"><strong>Jesse's correction.</strong> The two sides of a product constrain one another. A side can itself be a bundle of contributors. Preserve the address, its least and greatest prime factors, every exponent and both endpoint remainders. A bundle gives a way to read an address. It does not create another copy of that address.</p>
+<h2 id="one-example-through-all-three-readings" data-line="7">One example through all three readings</h2>
+<p data-line="9">Take the same three distinct contributors at two different starts. The first P-3 is 2·3·5 = 30. After excluding primes through 7, the first P-3 is 11·13·17 = 2,431. These land in the square shells with N = 5 and N = 49. The same contributor count permits very different first addresses.</p>
+<p data-line="11">Now use the second triple as a whole side. At N = 130 the shell is (16,900, 17,160]. The address</p>
+<pre data-line="13"><code>17,017 = 7 · (11 · 13 · 17) = 7 · 2,431 = 130² + 117
+       = (7 · 17) · (11 · 13) = 119 · 143.
+</code></pre>
+<p data-line="16">The first view has three factors on one side, the second has two on each. Both have LPF 7, GPF 17, ω = Ω = 4 and the same offset 117. In the first view the permitted partner interval for 7 is (2,414, 2,451]. In the reverse direction the only integer partner for 2,431 is 7. The second view puts the two sides close to the square root. Its smaller side 119 is a bundle, not the first owner.</p>
+<h2 id="where-the-curves-enter" data-line="18">Where the curves enter</h2>
+<p data-line="20">Write X ≥ 1 for an integer product budget, Wᵢ for the first i primes multiplied together, and W₀ = 1. In the discrete kernel fLog(X) is the largest index f with f! ≤ X. Likewise pLog(X) is the largest i with Wᵢ ≤ X. Preserve the starting mark and the remainder within the step.</p>
+<table data-line="22">
+<thead>
+<tr>
+<th>Selection</th>
+<th>First possible product</th>
+<th>Exact test for fitting under X</th>
+</tr>
+</thead>
+<tbody data-line="24">
+<tr>
+<td>h consecutive integers after a</td>
+<td>K(a+1,h) = (a+h)! / a!</td>
+<td>a+h ≤ fLog(a! X)</td>
+</tr>
+<tr data-line="25">
+<td>h distinct primes above z, with i primes ≤ z</td>
+<td>Bₕ(z) = Wᵢ₊ₕ / Wᵢ</td>
+<td>i+h ≤ pLog(Wᵢ X)</td>
+</tr>
+<tr data-line="26">
+<td>h copies of a given prime p</td>
+<td>pʰ</td>
+<td>pʰ ≤ X</td>
+</tr>
+</tbody>
+</table>
+<p data-line="28">The factorial row follows by multiplying through by the initial factorial in <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../ExactFlickerTheorem/ExactSpecies/SevenTierSkyBridgeFiveVenAndSixClockCore.lean#L90">korialNat_split_factorial</a> and applying the <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../ExactFlickerTheorem/LimitsAndBounds/PureQScaleRulersFLogPLogAndRationalPatchCore.lean#L94">ruler comparison</a>. The prime row is <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../ExactFlickerTheorem/Goldbach/Research/FLogCurves/StageRulers.lean#L81">birth_ceiling_iff</a> for a nonempty prefix. The empty prefix uses the ordinary primorial test. At z = 7 the initial wheel is W₄ = 210. Multiplying 2,431 by 210 lands exactly on W₇ = 510,510. One address earlier the third new prime no longer fits.</p>
+<p data-line="30"><a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../KuramaTrimCarry/discrete/BirthProducts.lean#L17">BirthProducts.first_product</a> covers replacements with gaps. Consecutive primes minimize the product. The family can use other primes. For repeated primes keep the exponent vector. For a fixed bundle d test the remaining product against ⌊X/d⌋ and retain the allowable prime alphabet. A birth test alone only checks the upper budget.</p>
+<h2 id="jesses-minimum-distance-from-the-primorial" data-line="32">Jesse's minimum distance from the primorial</h2>
+<p data-line="34">Use p₁ = 2, p₂ = 3, … and let p = pᵢ₊₁ be the least contributor. For h distinct prime contributors starting at p, let X be their product. Write B(i,h) for the minimum, so B(0,h) = Wₕ. The following are paper deductions from the product comparisons.</p>
+<pre data-line="36"><code>B(i,h) = pᵢ₊₁ ··· pᵢ₊ₕ = Wᵢ₊ₕ / Wᵢ
+X ≥ B(i,h) ≥ K(p,h) ≥ pʰ.
+B(i+1,h) / B(i,h) = pᵢ₊ₕ₊₁ / pᵢ₊₁.
+</code></pre>
+<p data-line="40">The caterpillar drops its first prime and takes the next prime at the other end. The minimum ordinary log distance from the initial primorial is exactly</p>
+<pre data-line="42"><code>log(B(i,h)/Wₕ) = Σ_{j=1..h} log(pᵢ₊ⱼ / pⱼ) ≥ h log p − log Wₕ.
+</code></pre>
+<p data-line="44">The lower estimate can be negative, so retain the independent floor zero. For h ≥ 2 the power floor is strict for distinct contributors. With repetitions pʰ itself can occur. The logarithm here measures a ratio. The fLog and pLog cuts above locate steps without evaluating a real logarithm.</p>
+<p data-line="46"><strong>Pronic and difference-of-squares refinement.</strong> For a positive step d and midpoint H = p+d, the triple p, p+d, p+2d has product H(H²−d²). In particular</p>
+<pre data-line="48"><code>p(p+2) = (p+1)²−1
+K(p,3) = p(p+1)(p+2) = (p+1)³−(p+1).
+</code></pre>
+<p data-line="51">The center is p+1. The pronic factor is p(p+1). For odd distinct primes take d = 2 for the first spacing bound, giving (p+2)³−4(p+2). For prime p ≥ 5 use the <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../ExactFlickerTheorem/LegendreClosure/TwinLaneBlockageAndDualGears.lean#L72">two admissible lanes modulo six</a>. The earliest three admissible integers beginning with p are p, p+2, p+6 for p ≡ 5, and p, p+4, p+6 for p ≡ 1. They bound the prime triple from below. A composite admissible integer must be skipped.</p>
+<table data-line="53">
+<thead>
+<tr>
+<th>Test starting at 11</th>
+<th style="text-align:right">Minimum allowed by that test</th>
+</tr>
+</thead>
+<tbody data-line="55">
+<tr>
+<td>Repetition permitted</td>
+<td style="text-align:right">11³ = 1,331</td>
+</tr>
+<tr data-line="56">
+<td>Distinct integers</td>
+<td style="text-align:right">11·12·13 = 1,716</td>
+</tr>
+<tr data-line="57">
+<td>Distinct odd integers</td>
+<td style="text-align:right">11·13·15 = 2,145</td>
+</tr>
+<tr data-line="58">
+<td>Distinct integers coprime to 6</td>
+<td style="text-align:right">11·13·17 = 2,431</td>
+</tr>
+<tr data-line="59">
+<td>Distinct primes</td>
+<td style="text-align:right">11·13·17 = 2,431</td>
+</tr>
+</tbody>
+</table>
+<p data-line="61">There is an exact coincidence in this example. The additive distance 2,431−30 = 2,401 = 7⁴ puts the new birth exactly 30 positions above 49². The multiplicative displacement is 2,431/30. The fourth-power observation is specific to this example. For instance 5·7·11−30 = 355.</p>
+<h2 id="what-each-side-forces" data-line="63">What each side forces</h2>
+<p data-line="65">For x with k ≥ 2 prime factors counted with multiplicity, let p = LPF(x) and g = GPF(x). The <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../ExactFlickerTheorem/Goldbach/Research/PairedContinuation/OuroborosV409_OuroborosCrescentFunnelAndLayer2SeamsBridge.lean#L493">nested shear funnel</a> gives</p>
+<pre data-line="67"><code>p^(k−1) g ≤ x ≤ p g^(k−1),      p ≤ x^(1/k) ≤ g.
+</code></pre>
+<p data-line="69">The root marks a balance point. It need not locate every factor. A selected subproduct d of h factors has a complementary product m of k−h factors. On a fixed product, d ≤ x^(h/k) iff m ≥ x^((k−h)/k). On the shell J = (N²,U], U = N²+2N, the exact integer condition is</p>
+<pre data-line="71"><code>⌊N²/d⌋ &lt; m ≤ ⌊U/d⌋     iff     ⌊N²/m⌋ &lt; d ≤ ⌊U/m⌋.
+</code></pre>
+<p data-line="73">For N = dj+r with 0 ≤ r &lt; d, <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../KuramaTrimCarry/discrete/TrimPulse.lean#L31">TrimPulse.two_ends</a> preserves the common shift through the inner yTrim shell and both restored collars. The bare slot count is</p>
+<pre data-line="75"><code>2j + ⌊(r²+2r)/d⌋ − ⌊r²/d⌋.
+</code></pre>
+<p data-line="77">The raw envelopes are reciprocal on both sides. For a fixed product X the curve X/d has slope −1 at √X and positive curvature everywhere. On log axes log d + log m = log X. Plotting the lower coordinate in unit steps and the other on a logarithmic ruler is a choice of display. The discrete restrictions come from the two floors, the factor alphabet and ownership.</p>
+<h2 id="late-owners-and-the-outstanding-question" data-line="79">Late owners and the outstanding question</h2>
+<p data-line="81">Take N ≥ 2, c = ⌊U^(1/3)⌋ and T_c the addresses of J with no prime divisor ≤ c. A composite in T_c has exactly two factors counted with multiplicity because (c+1)³ &gt; U. Thus x = pg with primes c &lt; p ≤ N &lt; g. For a fixed g the interval for p has width 2N/g &lt; 2. Two odd p values cannot fit. This is the <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../ExactFlickerTheorem/Goldbach/Research/PairedContinuation/OuroborosV409_OuroborosCrescentFunnelAndLayer2SeamsBridge.lean#L132">existing cofactor uniqueness lemma</a>.</p>
+<p data-line="83">Read from the GPF end. For each prime N &lt; g ≤ ⌊U/(c+1)⌋ take b = ⌊U/g⌋ and p(g) the greatest odd integer ≤ b. Then b ≤ N since U &lt; (N+1)². Count a hit exactly when p(g) is prime and p(g) &gt; max(c,⌊N²/g⌋). Denote this count by L. The following is a paper deduction and a finite replay of the slot rule. No new Lean theorem is claimed.</p>
+<pre data-line="85"><code>π_N = |T_c| − L.
+</code></pre>
+<p data-line="87">This counts late <strong>first owners</strong>. Late prime divisors of addresses owned by earlier primes remain separate incidences in the sixth-root ledger. At N = 14,641 the GPF pass starts with 28,882 candidate primes g and finds 1,054 occupied slots, agreeing with the LPF read. The earlier receipt gives π_N = 1,516, hence |T_c| = 2,570. The weighted mock adds 1,516 copies on those 1,054 occupied slots, violating unit occupancy. Counting every candidate once would still be too loose.</p>
+<p data-line="89"><strong>Open question for the next discrete turn.</strong> Can the joint reciprocal restrictions bound the number of occupied late slots strictly below an independently established lower bound for |T_c|, uniformly in N, without evaluating the prime test for every candidate? The equivalent direct target is L &lt; |T_c|. An independent separation of the bounds would suffice. Local uniqueness rules out the weighted mock. It leaves open whether every surviving address could be composite.</p>
+<p data-line="91">Keep the <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../KuramaDepthCarry/discrete/DepthScore.lean#L55">sixth-root route</a> alongside this exact count. Its H₆ &gt; 0 is sufficient. The distinct marked rank counts primes up to N. Only the credit uses exponent depth. For z = ⌊U^(1/6)⌋, every product of three factors above z exceeds √U, so a three-factor bundle on this carrier must be on the larger side. No singleton stopping rule or separate per-pair error bill is needed for this checkpoint.</p>
+<h2 id="replay-and-prior-illustrations" data-line="93">Replay and prior illustrations</h2>
+<p data-line="95"><a aria-disabled="true" title="Workspace reference (not mirrored publicly) · slot_check.py">slot_check.py</a> compares GPF counts to the <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../KuramaDepthCarry/lab/receipt.json">saved LPF counts</a> on all nine shells with the same native prime bank and #013 quotient witnesses. <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · slots.json">All nine matched</a>. Run from this directory with the local EFT space available.</p>
+<pre data-line="97"><code>python3 -B slot_check.py | cmp - slots.json
+</code></pre>
+<p data-line="99">The prior illustrations are local files on Jesse's machine. They are reading aids. The linked Lean declarations above determine the hypotheses.</p>
+<ul data-line="101">
+<li><a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../../Documents/rulers.html">Ruler viewer</a> and <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../../lemniscate/github/lemniscate/flog.html">fLog, pLog and the five curves</a> show the staircase readings and the separate interpolated charts.</li>
+<li><a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../../Downloads/pven_gven_coordinate_grid_explorer.html">Pven–Gven grid</a> sorts by LPF across the cube boundary. <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../../Documents/genealogy.html">Genealogy</a> fixes GPF and displays Ω by row.</li>
+<li><a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../../lemniscate/github/lemniscate/kirara-28.html">Kirara 28</a> includes the K-orial guard examples. <a href="05135b1605e6.html">TrimCarry</a> records the two trim operations, the birth products and the earlier pair score.</li>
+</ul>
+<nav><a href="../index.html">All reports</a><a href="../../kurama-reports.html">Portal</a><a href="../../phoenix.html">Flight of the Phoenix</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

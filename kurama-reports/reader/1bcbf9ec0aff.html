@@ -1,0 +1,91 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Why the exterior proof can dispense with 7/10 · Kurama</title><link rel="stylesheet" href="style.css"></head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:13px"><a href="../../kurama-reports.html">← Portal</a><a href="../../phoenix.html">Phoenix</a><a href="b33563055168.html">Shelf notes ↗</a></div></div></header><main><article><small>notes/PhoenixWeightAudit/README.md</small><nav><a href="../index.html">All reports</a><a href="../../kurama-reports.html">Portal</a><a href="../../phoenix.html">Flight of the Phoenix</a></nav><h1 id="why-the-exterior-proof-can-dispense-with-710" data-line="1">Why the exterior proof can dispense with 7/10</h1>
+<p data-line="3">25 December 2026 · Phoenix · <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/EightWing/RailSteps.lean#L8">Existing level13</a> · <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/SecantTurn/ExteriorTurn.lean#L30">Uses in the exterior proof</a></p>
+<p data-line="5">The original Lean proof supplies the threshold $7/10$ and checks it against the rational expression $\mathrm{lowerQ}(13,10)$. The ten is a truncation count. It has no dependence on the denominator ten. The <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../PhoenixEightWing/lab/check.py#L91">independent replay</a> checks five centers. It does not select this fraction. In the exact bracket used by Lean three terms fall short and four suffice. This tests the bracket only. The underlying weight remains the same for every term count.</p>
+<h2 id="a-lower-bound-that-keeps-the-height-and-radius" data-line="7">A lower bound that keeps the height and radius</h2>
+<p data-line="9">Write $w(v)=\Re\psi(1/4+iv/2)-\log\pi$. For $0\le R\le T$, $t\ge T$ and $x\in[-R,R]$, put $v=T-R$. For any integer $N\ge6$ put</p>
+<p data-line="11">$$
+a_i=4i+1,\qquad D=a_N^2+(2v)^2,\qquad z=N+1/4+iv/2.
+$$</p>
+<p data-line="15">The <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/CatalanRail/DigammaShift.lean#L114">shift and Cauchy bound</a> and <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/CatalanRail/MonotoneRail.lean#L76">monotonicity</a> give</p>
+<p data-line="17">$$
+w(t+x)\ge w(v)\ge
+\Re\left(\log z-\frac1{2z}-\frac1{12z^2}\right)-\log\pi
+-\sum_{i=0}^{N-1}\frac{4a_i}{a_i^2+4v^2}
+-\frac{16^2}{100D^2}.
+$$</p>
+<p data-line="24">The shift moves the real part above the Cauchy threshold 6. The $16^2$ comes from $\lvert z\rvert^2=D/16$, and $1/100$ from the proved digamma error. This result is independent of the spline and prime addresses. It controls the integral on the core when its multiplier is nonnegative. The omitted negative contribution and signed prime sum still need their own estimates.</p>
+<h2 id="a-short-check-at-the-existing-endpoint" data-line="26">A short check at the existing endpoint</h2>
+<p data-line="28">With $T=18$, $R=5$, $v=13$ and $N=6$, the <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/CatalanRail/RailRational.lean#L20">real formula</a> has $D=(4N+1)^2+4v^2=1301$ and gives</p>
+<p data-line="30">$$
+w(v)\ge \tfrac12\log\frac{D}{16\pi^2}-C(v)-E(v),
+\qquad
+C(v)=\frac{2a_N}{D}+\frac{4(a_N^2-4v^2)}{3D^2}+
+\sum_{i=0}^{N-1}\frac{4a_i}{a_i^2+4v^2},
+\qquad E(v)=\frac{16^2}{100D^2}.
+$$</p>
+<p data-line="38">Here $\pi^2&lt;10$ gives $D&gt;2^3\cdot16\pi^2$, and exact arithmetic gives $C(13)+E(13)&lt;1/3$. These two convenient comparisons give $w(13)&gt;\frac32\log 2-\frac13$. The first two terms of the positive artanh series at $(2-1)/(2+1)=1/3$ give $\log 2\ge 2(1/3+1/(3\cdot 3^3))$. Consequently $w(13)&gt;19/27&gt;7/10$. The comparison with $2^3$ is a choice at this height. It gives no required relation to the third prime-power width rung.</p>
+<h2 id="width-law" data-line="40">Width law</h2>
+<p data-line="42">Keep <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/PeakMass/PowerWidths.lean#L8">towerWidth</a> symbolic. For $q&gt;1$, $k\ge1$ and positive integer $j$, $U_j=(j/k)\log q$ implies $q^2\exp(kU_j)=q^{j+2}$. Only the application to the base-two order-eight carrier fixes $q=2,k=4,j=3$. It places 32 at the zero boundary. Neither the carrier-specific prime bound nor the exterior estimate automatically transfers to a different filter.</p>
+<h2 id="recheck-in-the-existing-eightwing-environment" data-line="44">Recheck in the existing EightWing environment</h2>
+<p data-line="46">The following five statements were checked in Lean 4.36.0 through standard input with warnings fatal and only the standard axioms. The source modules are unchanged. From the NewMagik root run</p>
+<pre><code data-line="48" class="language-bash">(cd FlightOfThePhoenix/EightWing &amp;&amp; source setup.sh &amp;&amp; sed -n '/^```lean$/,/^```$/p' ../../Kurama_Reports/notes/PhoenixWeightAudit/README.md | sed '1d;$d' | lean -DwarningAsError=true --stdin)
+</code></pre>
+<pre><code data-line="52" class="language-lean">import OrigamiEightUnitWingClosure
+set_option autoImplicit false
+open Flight.CatalanRail Real
+namespace Flight.WeightAudit
+
+theorem any_shift {N : ℕ} (hN : 6 ≤ N) {T R t x : ℝ}
+    (hR : R ≤ T) (ht : T ≤ t) (hx : -R ≤ x) :
+    (firstTerms (railPoint (T-R) + (N:ℂ))).re - log π -
+      (∑ i ∈ Finset.range N, rail i (T-R)) -
+      64/(25*(denominator N (T-R))^2) ≤ actualWeight (t+x) := by
+  refine le_trans ?_ (weight_mono (s:=T-R) (t:=t+x) ?_)
+  · linarith only [(abs_le.mp (shift_bound N hN (T-R))).1]
+  · rw [abs_of_nonneg (sub_nonneg.mpr hR)]
+    exact le_trans (by linarith : T-R ≤ t+x) (le_abs_self _)
+
+theorem wing_lower {T R t x : ℝ} (hR : R ≤ T) (ht : T ≤ t) (hx : -R ≤ x) :
+    archWeightMain6 (T-R) - 64/(25*(lemniscateD6 (T-R))^2) ≤ actualWeight (t+x) := by
+  refine le_trans ?_ (weight_mono (s:=T-R) (t:=t+x) ?_)
+  · linarith only [(abs_le.mp (sharp_six (T-R))).1]
+  · rw [abs_of_nonneg (sub_nonneg.mpr hR)]
+    exact le_trans (by linarith : T-R ≤ t+x) (le_abs_self _)
+
+theorem correction_check : correction 13 + allowance 13 &lt; 1/3 := by
+  norm_num [correction,Finset.sum_range_succ,allowance,dq]
+
+theorem binary_witness :
+    7/10 &lt; (3/2)*log 2 - 1/3 ∧
+    (3/2)*log 2 - 1/3 &lt; actualWeight 13 := by
+  have hlog := artanhLowerR_le_logRatio 2 (θ:=1/3) (by norm_num) (by norm_num)
+  norm_num [artanhLowerR] at hlog
+  refine ⟨by linarith only [hlog], ?_⟩
+  have hpi : π^2 &lt; 10 := by nlinarith [Real.pi_lt_d2, Real.pi_pos]
+  have hd : (2:ℝ)^3 &lt; lemniscateD6 13 / (16*π^2) := by
+    rw [lt_div_iff₀ (by positivity)]
+    unfold lemniscateD6
+    linarith only [hpi]
+  have h := Real.log_lt_log (by positivity) hd
+  rw [Real.log_pow] at h
+  have hlow := (abs_le.mp (sharp_six 13)).1
+  unfold archWeightMain6 at hlow
+  norm_num [lemniscateD6,catalanRailSum6] at h hlow
+  linarith only [h, hlow]
+
+theorem cutoff_check : lowerQ 13 3 &lt; 7/10 ∧ 7/10 &lt; lowerQ 13 4 := by
+  norm_num [lowerQ,correction,Finset.sum_range_succ,allowance,dq,logLeft,
+    ratLogRatioBracket,artanhLowerQ,piHi]
+
+#print axioms any_shift
+#print axioms correction_check
+#print axioms wing_lower
+#print axioms binary_witness
+#print axioms cutoff_check
+end Flight.WeightAudit
+</code></pre>
+<nav><a href="../index.html">All reports</a><a href="../../kurama-reports.html">Portal</a><a href="../../phoenix.html">Flight of the Phoenix</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

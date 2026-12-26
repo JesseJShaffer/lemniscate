@@ -1,0 +1,92 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Phoenix · What the fold preserves · Kurama</title><link rel="stylesheet" href="style.css"></head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:13px"><a href="../../kurama-reports.html">← Portal</a><a href="../../phoenix.html">Phoenix</a><a href="b33563055168.html">Shelf notes ↗</a></div></div></header><main><article><small>notes/PhoenixCreaseTransport/README.md</small><nav><a href="../index.html">All reports</a><a href="../../kurama-reports.html">Portal</a><a href="../../phoenix.html">Flight of the Phoenix</a></nav><h1 id="phoenix--what-the-fold-preserves" data-line="1">Phoenix · What the fold preserves</h1>
+<p data-line="3">25 December 2026 · <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/CreaseTransport/README.md">Lean sources</a> · <a href="bf62134db4dd.html">Earlier ledger</a> · <a href="bc4fbf450fb4.html">Discrete window</a> · <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · check.py">Exact arithmetic audit</a></p>
+<p data-line="5"><strong>The fold preserves the signed observable. The estimate decides how much cancellation we keep.</strong> Two terms +5 and −4 have signed sum 1. Their separate magnitudes sum to 9. The difference 8 is twice the helpful mass 4. A reversible change of coordinates can keep both values available. It cannot make the upper bound 9 equal to 1.</p>
+<h2 id="1--unfold-compare-at-the-same-coordinate-refold" data-line="7">1 · Unfold, compare at the same coordinate, refold</h2>
+<p data-line="9">Fix q = 2 and half-order k = 4. Let V be any positive enclosing width and 0 &lt; L,U ≤ V. The common finite bank Sᵥ contains the prime powers n = pᵉ strictly below q² exp(kV). Write h = log(q²), aₙ = log(p)/√n and w(v) = Re ψ(¼ + iv/2) − log π. With t the height, x the offset and v = t+x,</p>
+<pre><code data-line="11">A(v) = q²+1 − 2q cos(hv)
+G(v) = w(v) − ∑_{n∈Sᵥ} 2 aₙ cos(v log n)
+F(v) = A(v) G(v)
+J_L(x) = L sinc(Lx/2)^(2k)
+π M(L,t) = ∫ F(t+x) J_L(x) dx
+M(L,t) = 2L [W_arch(L,t) − W_prime(L,t)].
+</code></pre>
+<p data-line="20">The <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/SignTransport/CommonField.lean">common field</a> is an exact rewriting of the physical difference. A scalar sum does not let us reconstruct each owner independently. Individual owner data stay in the bank. The field contains no terms from outside that bank. A row in the bank can integrate to zero at a narrower width, so taking pointwise magnitudes can charge inactive rows.</p>
+<p data-line="22">The change y = Lx moves an old offset x to (L/U)x. Both widths use K(y) = sinc(y/2)⁸ after the Jacobian cancels L. The handoff's coordinate u equals y/2. Define</p>
+<pre><code data-line="24">C(s) = F(t+s)+F(t−s)−2F(t)       O(s) = F(t+s)−F(t−s)
+2 F(t±s) = 2 F(t)+C(s)±O(s)
+D(y) = K(y) [C(y/L)−C(y/U)].
+</code></pre>
+<p data-line="30"><a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/CreaseTransport/WingTransport.lean">WingTransport</a> proves both recovery equations. The anchored pair is reversible. An affine addition av+b to F cancels in C. The odd channel integrates to zero by reflection, and both widths have equal mass. Thus for every real t and floor f,</p>
+<pre><code data-line="32">∫ D = 2π [M(L,t)−M(U,t)]
+M(U,t) &gt; f  ↔  ∫ D &lt; 2π [M(L,t)−f]
+∫ |D| − ∫ D = 2∫ max(0,−D).
+</code></pre>
+<p data-line="38">The last identity measures exactly what would be lost by charging the paired difference by magnitude. It does not quantify all earlier relaxations in 37422. In <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/SignTransport/MassMotion.lean">gap_growth</a> we previously took absolute values term by term. In mass_motion we again took an integral of magnitudes, with the allowed constant set to zero. The old estimate remains valid.</p>
+<h2 id="2--fixed-width-with-the-factors-visible" data-line="40">2 · Fixed width with the factors visible</h2>
+<p data-line="42">At L₀ = ½ the scale 2L₀ equals one. For 0 ≤ t ≤ 18 the original 72 cells have length ¼. Write t = (4+8i)/32 + u/32, 0 ≤ i &lt; 72 and −4 ≤ u ≤ 4. The local interpolation uses six offsets ±1, ±3, ±4. The two adjacent cells share one endpoint. The scale 32 is 4 divided by the half-cell length ⅛.</p>
+<p data-line="44"><a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/CreaseTransport/LocalMask.lean">LocalMask</a> keeps the actual degree-five Bernstein interpolant Pᵢ and proves the signed Rolle remainder at some ξ in the cell. Define</p>
+<pre><code data-line="46">Q(u) = (u²−1)(u²−3²)(u²−4²) = u²(u²−13)²−12²
+R = max |Q| on [−4,4] = [(3−1)(3+2)(2·3+1)]²/3³
+cellᵢ(u) − Pᵢ(u) = cellᵢ⁽⁶⁾(ξ) Q(u)/6!
+</code></pre>
+<p data-line="52">The 13 is 3²+3+1, the 12 is 3·4 and the crest is attained at u² = 13/3. Keeping Q(u) makes the local deduction zero at every node. The old 4900/27 is R. Six distinct zeros of the interpolation error lead to the sixth derivative, and the monic sixth power differentiates to 6!. The affine height coordinate gives the additional divisor 32⁶.</p>
+<p data-line="54">The exact integrated sixth-moment bound uses the three even partitions of six, namely 6, 4+2 and 2+2+2. For eight centered boxes of half-width ¼,</p>
+<pre><code data-line="56">μ₆ = [9·8 + 63·8·7 + 35·8·7·6] / (63·4⁶) = 5/84.
+D_arch = (2·8π) · [(2+1)²·8/(2π)] · μ₆ = 8·(2+1)²·8·μ₆.
+</code></pre>
+<p data-line="61">The three occurrences of 8 have separate origins. The box count is 2k. The inherited radius 8π puts the kernel at a zero and encloses the possible negative strip for the interior heights. The last 8 is the established upper bound on the absolute model for arguments through 44. The lamp is bounded by (q+1)² and Fourier normalization divides by 2π. Keeping those factors through multiplication removes the old round-ups 2·8π ≤ 52 and 9·8/(2π) ≤ 12. The product 8·9·8 happens to equal 576 before multiplication by μ₆. The <strong>old prime 576</strong> came independently from 16·9·2·2.</p>
+<p data-line="63">For the prime term write Bⱼ for the unit-width centered spline of order j and b(x) = 2 B₈(2x) for the half-width spline. Put Z(x) = b(|x|)|x|⁶. The new proof uses the actual <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/ArchProfile/SixthScale.lean">sixth-moment sum</a></p>
+<pre><code data-line="65">D_prime = ∑ 2 aₙ [ (q²+1) Z(log n) + q Z(log n−h) ].
+</code></pre>
+<p data-line="69">The sum includes 31 with zero weight at ½. The up-shift vanishes by support. Six differentiations give the sixth power of frequency. No numerical replacement for D_prime is needed in the transfer.</p>
+<p data-line="71"><a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/CreaseTransport/LampCharge.lean">LampCharge</a> charges the error against the lamp's actual mass. Write β₈ = B₈(0) and c = B₈(2h)/β₈. Here c equals the normalized cosine coefficient at L₀. The pronic shift m = 3 gives the odd base 2m+1 = 7 and shift m(m+1) = 12.</p>
+<pre><code data-line="73">β₈ = [4⁷−8·3⁷+28·2⁷−56·1⁷]/7!
+H = 4⁶·6⁶ / [(6·42·4)·5⁵·7¹²]
+E(t) = H·2β₈ [5−4c cos(ht)].
+</code></pre>
+<p data-line="79">The alternating binomial sum is the central Eulerian number. The quarter shift contributes 4⁶, the optimal Cauchy radius ratio 1/6 contributes 6⁶/5⁵, and the log-gamma remainder contributes 6·42·4. The odd-base exponent is 4+2·4 at zero height. See the <a href="bf62134db4dd.html">derivation</a>. H is a uniform cap on the remaining pronic model error. E(t) replaces the rounded 37923/10¹² allowance. Using the whole positive lamp mass to price the error is still conservative.</p>
+<p data-line="81"><a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/CreaseTransport/SymbolicFloor.lean">SymbolicFloor</a> proves the two nested bounds</p>
+<pre><code data-line="83">M(½,t) ≥ Pᵢ(u) − (D_arch+D_prime)|Q(u)|/(32⁶·6!) − E(t) ≥ B
+B = 8/10⁶ − (D_arch+D_prime)R/(32⁶·6!) − H·2β₈(5+4c).
+</code></pre>
+<p data-line="88">The first line uses the interior cells. The common reserve B holds at every real height by evenness and the exterior proof. The inherited 8/10⁶ is a verified choice of Bernstein control floor. The local formula keeps Pᵢ itself. The original 7818143/10¹² and the handoff's 7953146/10¹² are comparison points only. Lean checks B &gt; 7953146/10¹² independently of the transfer. The <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · receipt.json">rational replay</a> also checks the two historical reductions.</p>
+<h2 id="3--a-width-allowance-without-dyadic-rounding" data-line="90">3 · A width allowance without dyadic rounding</h2>
+<p data-line="92"><a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/CreaseTransport/RadialMoment.lean">RadialMoment</a> proves the proposed second moment. The y and u conventions differ by a factor of eight in the second moment, from the squared coordinate and Jacobian.</p>
+<pre><code data-line="94">y² K(y) = 2(1−cos y) sinc(y/2)⁶
+∫ y² K(y) dy = 4π [B₆(0)−B₆(1)] = 4π(66−26)/5! = 4π/3
+∫ u² sinc(u)⁸ du = π/6               ∫ K(y) dy = 2π β₈.
+</code></pre>
+<p data-line="100">The adjacent order-six Eulerian ordinates are 66/5! and 26/5!. For any s &gt; 0, (|y|−s)² ≥ 0 gives ∫ |y|K/π ≤ (2/3)/s + sβ₈. Optimizing s gives 2√(2β₈/3). This recovers the handoff's constant 4√(β₈/6)/(LU) per unit change in width <strong>if</strong> one can bound the slope of F between the two displaced points by a single K₀. The previous centered condition compared only to F(t). A secant between two other points is a stronger requirement. No uniform slope K₀ or quoted empirical gain is assumed here.</p>
+<p data-line="102"><a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/CreaseTransport/FieldDilation.lean">FieldDilation</a> instead uses the following quantities for any 0 &lt; L ≤ U ≤ V.</p>
+<pre><code data-line="104">Pᵥ = ∑ aₙ                 Dᵥ = ∑ 2aₙ |log n|              λ = 4 |log 4|
+Aᵥ(t) = 9(9+Dᵥ) + λ(7+|t|+2Pᵥ)
+|F(t+y/L)−F(t+y/U)| ≤ (1/L−1/U) [Aᵥ(t)|y| + (λ/U)y²]
+|M(L,t)−M(U,t)| ≤ (1/L−1/U) [Aᵥ(t)((2/3)/s + sβ₈) + (λ/U)(4/3)].
+</code></pre>
+<p data-line="111">The first 9 bounds the lamp. The second 9 is the <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/SignTransport/RailMotion.lean">rail slope</a> for w. The 7 comes from the existing bound |w(v)| ≤ 7+|v|. Differencing each cosine contributes its frequency. The lamp slope λ multiplies the magnitude of G at the narrower offset y/U, yielding the extra quadratic term. This bound still uses triangle inequalities. The separate signed identity in §1 keeps the cancellations that this uniform estimate cannot see.</p>
+<p data-line="113">Choose s = 1 for a simple sufficient rule. On the first interval L = ½, V = (3/4) log 2, ½ ≤ U ≤ V and |t| ≤ 18, we have 1/L−1/U ≤ 2²(U−½), 1/U ≤ 2. Thus <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/CreaseTransport/SymbolicReach.lean">SymbolicReach</a> sets</p>
+<pre><code data-line="115">S = 2² [ Aᵥ(18)(2/3+β₈) + 2λ(4/3) ]
+0 &lt; S,     5 S &lt; 37422
+U−½ &lt; (B−f)/S    ⟹    M(U,t) &gt; f for every real t, provided ½ ≤ U ≤ V.
+</code></pre>
+<p data-line="121">The exterior uses the previously proved scaled bound 3/5 for |t| ≥ 18. No fixed f, no truncation of B and no power-of-two step enter the implication. The comparison 5S &lt; 37422 uses coarse upper bounds on the exact sums only to measure the gain. The old coefficient was 9·[2(8−1)+1]·[7+18+2·17+4]·[4+4]·B₆(0). The 17 was the bank size, the 4s came from 2/L at the lower width, and the 15 came from bounding the variation of the scaled eighth power. The old 2⁻³⁴ was a grid selection after picking 1/200000 as a retained margin. Even the hypothetical 629.5 example in the handoff would allow 2⁻²⁸, with 2⁻²⁷ too large at the stated floor. Neither is used for the proof.</p>
+<h2 id="4--six-signed-widths-before-any-magnitude-estimate" data-line="123">4 · Six signed widths before any magnitude estimate</h2>
+<p data-line="125">Take any c,d with d ≥ 0 and c−4d &gt; 0. Put V = c+4d, U = c+du, |u| ≤ 4. On a whole interval [a,b] choose c = (a+b)/2 and d = (b−a)/8. For v in {−4,−3,−1,1,3,4}, set Lᵥ = c+dv and wᵥ(u) = ∏_{r≠v}(u−r)/(v−r). <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/CreaseTransport/WidthFold.lean">WidthFold</a> proves</p>
+<pre><code data-line="127">∑ᵥ wᵥ(u) vʲ = uʲ                 j = 0,1,2,3,4,5
+Dᵤ(x) = J_U(x) − ∑ᵥ wᵥ(u) J_{Lᵥ}(x)
+      = d⁶ Q(u) ∂_L⁶ J_L(x) at L = c+dξ, divided by 6!, for some |ξ| ≤ 4
+∫ [F(t+x)−b₀] Dᵤ(x) dx = π [M(U,t) − ∑ᵥ wᵥ(u) M(Lᵥ,t)].
+</code></pre>
+<p data-line="134">The offset ξ may depend on x. The anchor b₀ may depend on t and the width interval, and stays constant in x. The weight sum alone removes constants. Matching the other five moments requires the actual interpolation weights. The kernel is differentiated at fixed x, so the proof uses neither a derivative of the digamma field nor a derivative of an integral. The normalized remainder factor is ((b−a)/2)⁶·|Q(u)|/4⁶. This instantiates the original ±1, ±3, ±4 mask.</p>
+<p data-line="136">The <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · check.py">exact audit</a> finds two internal changes to existing down-shift taps and one arrival. The widths are log(11/4)/2, log(19/4)/3 and log(31/4)/4 respectively for 11, 19 and 31. The last one occurs before the change at 19. At V = log(8)/4 the up tap at 2, center tap at 8 and down tap at 32 meet the support boundary. The scaled price has polynomial degree at most seven in 1/(2L) on each piece. The sixth-order kernel proof works across those events without splitting. For a positive mixture of filters, each summand folds its own tower while the other towers remain in its price. A normalized positive mixture is a weighted average at a fixed height.</p>
+<p data-line="138"><strong>Outstanding question.</strong> With a = ½, b = (3/4) log 2, can we prove, for every 0 ≤ t &lt; 18 and |u| ≤ 4,</p>
+<pre><code data-line="140">∫ [F(t+x)−b₀] Dᵤ(x) dx  &gt;  −π ∑ᵥ wᵥ(u) M(Lᵥ,t) ?
+</code></pre>
+<p data-line="144">This is the exact condition for positive margin. The proved sufficient test six_gate would follow by finding an integrable Bₜ(x) bounding |(F(t+x)−b₀) ∂_L⁶ J_L(x)| for all L in the interval, with d⁶|Q(u)| ∫ Bₜ / 6! below the signed node sum times π. The signed sum needs upper bounds where weights are negative. The width identity and short extension are proved. The uniform comparison on the entire rectangle remains open.</p>
+<h2 id="reproduction" data-line="146">Reproduction</h2>
+<p data-line="148">Run <code>python3 -B check.py</code> for the independent rational checks and compare to <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · receipt.json">receipt.json</a>. <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/CreaseTransport/README.md">Lean instructions</a> · <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/CreaseTransport/AXIOMS.log">57-theorem audit</a> · <a href="bc4fbf450fb4.html">13 discrete theorems</a></p>
+<nav><a href="../index.html">All reports</a><a href="../../kurama-reports.html">Portal</a><a href="../../phoenix.html">Flight of the Phoenix</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

@@ -1,0 +1,176 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Kurama · Exponent depth in the full pair sum · Kurama</title><link rel="stylesheet" href="style.css"></head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:13px"><a href="../../kurama-reports.html">← Portal</a><a href="../../phoenix.html">Phoenix</a><a href="b33563055168.html">Shelf notes ↗</a></div></div></header><main><article><small>notes/KuramaDepthCarry/README.md</small><nav><a href="../index.html">All reports</a><a href="../../kurama-reports.html">Portal</a><a href="../../phoenix.html">Flight of the Phoenix</a></nav><h1 id="kurama--exponent-depth-in-the-full-pair-sum" data-line="1">Kurama · Exponent depth in the full pair sum</h1>
+<p data-line="3"><a aria-disabled="true" title="Workspace reference (not mirrored publicly) · discrete/VERIFIED.log">Proof log</a> · <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · discrete/AXIOMS.log">Axioms</a> · <a href="7aa95ab3888f.html">Scope</a> · <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · lab/check.py">Replay</a> · <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · lab/receipt.json">Receipt</a> · <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · AUDIT.log">Audit</a></p>
+<p data-line="5"><strong>Exponent depth improves the lower bound without increasing the distinct-prime debit. The extra credit cannot force positivity on its own.</strong> A prime-free weighted control keeps every pair, every repeated power, the total mass and every early owner count unchanged. Its late single-prime count changes.</p>
+<h2 id="what-lean-proves" data-line="7">What Lean proves</h2>
+<p data-line="9">Use the physical shell J = (N²,U], U = N²+2N, N ≥ 1 and cutoff z ≤ N. T_z contains the members of J with no prime divisor ≤ z. For x in T_z use</p>
+<pre data-line="11"><code>A_x = {p prime in (z,N] dividing x}
+r_x = |A_x|,   e_p = v_p(x),   W_x = Σ_{p in A_x} e_p w_p.
+</code></pre>
+<p data-line="14">The rank r_x is a restricted count of distinct primes. The exponent e_p comes from PrimeEX linear, square and cube channels. The parity control later uses Ω(x) over the complete address, including any prime above N.</p>
+<p data-line="16"><a aria-disabled="true" title="Workspace reference (not mirrored publicly) · discrete/ExponentMass.lean">ExponentMass</a> uses <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../KuramaShifted/discrete/OwnerDepth.lean">OwnerDepth</a>, <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../KuramaConservation/discrete/ScaleOwner.lean">ScaleOwner</a> and <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../KuramaConservation/discrete/DepthLadder.lean">DepthLadder</a>. If K &gt; 1 and each natural weight satisfies (N+1)^(2w_p) ≤ p^K, then</p>
+<pre data-line="18"><code>(N+1)^(2W_x) ≤ (∏ p^e_p)^K ≤ x^K &lt; (N+1)^(2K).
+</code></pre>
+<p data-line="20">Thus W_x ≤ K−1. The first comparison can be supplied by <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../KuramaTrimCarry/discrete/PowerTrim.lean">PowerTrim</a> at any local depth y_p satisfying p+2y_p ≤ N+1. This keeps the inner shell and both restored collars. The owner row C_{p−1}(p) decomposes exactly into Σ_{j=1..band(N,p)} C_p(p^j), with band(N,p) the largest j satisfying p^j ≤ U.</p>
+<p data-line="22">Here C_z(d) counts z-rough cofactors m satisfying N² &lt; dm ≤ U. For p,q in (z,N], p distinct from q, <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · discrete/PowerRows.lean">PowerRows</a> proves</p>
+<pre data-line="24"><code>B = Σ_p w_p Σ_{j=2..band(N,p)} Σ_{q≠p} C_z(p^j q)
+  = Σ_{x in T_z} max(0,r_x−1) Σ_{p in A_x} (e_p−1) w_p.
+</code></pre>
+<p data-line="27">The outer p is the repeated endpoint. A p³q hit contributes at both j=2 and j=3. A pure p^e contributes zero since it has no different partner. One owner debit is retained per composite. S₁ counts distinct incidences across the surviving carrier.</p>
+<p data-line="29"><a aria-disabled="true" title="Workspace reference (not mirrored publicly) · discrete/DepthScore.lean">DepthScore</a> extends the sealed <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../KuramaTrimCarry/discrete/PairBound.lean">PairBound</a> by import. With S₀ = |T_z|, S₁ = Σ r_x and π_N the prime count in J, it proves</p>
+<pre data-line="31"><code>G = (K−1)(S₀−S₁) + Σ_{p&lt;q} (w_p+w_q) C_z(pq)
+H = G + B ≥ G
+(K−1)π_N − H = Σ_{x in T_z} max(0,r_x−1)(K−1−W_x) ≥ 0.
+</code></pre>
+<p data-line="35">Consequently H &gt; 0 implies the strict first-owner inequality. The debit and the partner count use r_x throughout. At K=6, z=⌊U^(1/6)⌋ and c=⌊U^(1/3)⌋, the existing six_fit gives w_p=1 for p≤c and w_p=2 otherwise. The 5 comes from K−1. <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../KuramaTrimCarry/discrete/BirthProducts.lean">BirthProducts</a> still bounds distinct selections at shorter cutoffs. Repeated prime powers require their own capacity check before using the hybrid there.</p>
+<h2 id="finite-comparison" data-line="37">Finite comparison</h2>
+<p data-line="39">The scores G and H are in units of one fifth of a prime. A certified integer lower bound is ⌈H/5⌉. The last column counts primes exactly through <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../KuramaFourthRoot/discrete/FourthBalance.lean#L32">FourthBalance</a> at the separate cutoff ⌊√N⌋. Its linear and cross terms are also saved in the receipt.</p>
+<table data-line="41">
+<thead>
+<tr>
+<th style="text-align:right">N</th>
+<th style="text-align:right">G</th>
+<th style="text-align:right">B</th>
+<th style="text-align:right">H</th>
+<th style="text-align:right">⌈H/5⌉</th>
+<th style="text-align:right">FourthBalance</th>
+</tr>
+</thead>
+<tbody data-line="43">
+<tr>
+<td style="text-align:right">1,395</td>
+<td style="text-align:right">803</td>
+<td style="text-align:right">17</td>
+<td style="text-align:right">820</td>
+<td style="text-align:right">164</td>
+<td style="text-align:right">199</td>
+</tr>
+<tr data-line="44">
+<td style="text-align:right">3,867</td>
+<td style="text-align:right">1,658</td>
+<td style="text-align:right">21</td>
+<td style="text-align:right">1,679</td>
+<td style="text-align:right">336</td>
+<td style="text-align:right">427</td>
+</tr>
+<tr data-line="45">
+<td style="text-align:right">4,528</td>
+<td style="text-align:right">2,073</td>
+<td style="text-align:right">26</td>
+<td style="text-align:right">2,099</td>
+<td style="text-align:right">420</td>
+<td style="text-align:right">539</td>
+</tr>
+<tr data-line="46">
+<td style="text-align:right">9,317</td>
+<td style="text-align:right">3,908</td>
+<td style="text-align:right">43</td>
+<td style="text-align:right">3,951</td>
+<td style="text-align:right">791</td>
+<td style="text-align:right">1,013</td>
+</tr>
+<tr data-line="47">
+<td style="text-align:right">14,579</td>
+<td style="text-align:right">5,887</td>
+<td style="text-align:right">37</td>
+<td style="text-align:right">5,924</td>
+<td style="text-align:right">1,185</td>
+<td style="text-align:right">1,500</td>
+</tr>
+<tr data-line="48">
+<td style="text-align:right">14,640</td>
+<td style="text-align:right">6,046</td>
+<td style="text-align:right">43</td>
+<td style="text-align:right">6,089</td>
+<td style="text-align:right">1,218</td>
+<td style="text-align:right">1,534</td>
+</tr>
+<tr data-line="49">
+<td style="text-align:right">14,641</td>
+<td style="text-align:right">5,962</td>
+<td style="text-align:right">41</td>
+<td style="text-align:right">6,003</td>
+<td style="text-align:right">1,201</td>
+<td style="text-align:right">1,516</td>
+</tr>
+<tr data-line="50">
+<td style="text-align:right">14,763</td>
+<td style="text-align:right">6,115</td>
+<td style="text-align:right">36</td>
+<td style="text-align:right">6,151</td>
+<td style="text-align:right">1,231</td>
+<td style="text-align:right">1,545</td>
+</tr>
+<tr data-line="51">
+<td style="text-align:right">29,938</td>
+<td style="text-align:right">11,178</td>
+<td style="text-align:right">53</td>
+<td style="text-align:right">11,231</td>
+<td style="text-align:right">2,247</td>
+<td style="text-align:right">2,834</td>
+</tr>
+</tbody>
+</table>
+<p data-line="53">Two methods reproduce B exactly. The first reads PrimeEX in ascending prime order at each physical address. The second clips only the cofactor interval (⌊N²/p^j⌋,⌊U/p^j⌋] at j ≥ 2 and counts other distinct partners of m through the native EFT space. Both use the same prime bank. The second method visits 252 candidate cofactors at 14,641 and gives B=41. This is the cost of recovering B alone. At 4,528 the 29⁵ witness contributes zero. At 3,867 the square in 109²·1259 supplies one extra unit.</p>
+<p data-line="55">There is also a simple support restriction for plain pairs. Since pq ≤ N², a surviving cofactor must exceed 1 and therefore be at least z+1. Hence C_z(pq)=0 when (z+1)pq &gt; U. A higher product p^j q may itself be inside J, allowing cofactor 1. This observation is separate from the three Lean modules. The replay uses no divisor-by-divisor sawtooth estimate.</p>
+<h2 id="what-the-controls-falsify" data-line="57">What the controls falsify</h2>
+<p data-line="59"><a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../CrystalCaverns/TheoremCrystal/tombstones_0xff.py#L90">0xFF-03</a> flags a parity trap. It does not specify a numerical test. The following are explicit diagnostic choices for this package.</p>
+<ol data-line="61">
+<li>Split T_z by the parity of Ω(x), equivalent to applying the weights (1±(−1)^Ω)/2. Compute every term with the same weight. All nine even-Ω carriers had positive B and negative H. At N=14,641 the even carrier has B=26, H=−123 and zero primes. A nonpositive H is forced on a prime-free subcarrier by the pointwise bound. This is a consistency check.</li>
+<li>Remove all primes and double enough one-mark semiprimes on their original addresses to restore S₀. For a stronger test, distribute the removed weight only among late semiprimes x=p·g with c&lt;p≤N&lt;g and both factors prime. On every tested shell two extra copies per selected address suffice. This keeps the count of each LPF row through c, every distinct pair and every repeated-power row. Only the single-mark term changes in the formula for H. The mock is a weighted multiset constructed using the true count for falsification. It is not a physical square shell.</li>
+<li>Compare the 19 translations by 1 through 19, one disjoint translation by 2N and the actual next shell. The shifted intervals use their own exact upper root cutoffs including ⌊√upper⌋, so a newly admitted square is classified correctly. All 189 comparison intervals had H&gt;0. In the 171 nearby comparisons B was unchanged 165 times and H was unchanged 42 times. Nearly all addresses overlap at small shifts. These checks provide no independent statistical samples or proof of a special square advantage.</li>
+</ol>
+<p data-line="65">The late-only control at N=14,641 used the 1,054 available late semiprimes to absorb weight 1,516. Every one of the 99 occupied early LPF rows on T_z stayed fixed.</p>
+<table data-line="67">
+<thead>
+<tr>
+<th>Quantity</th>
+<th style="text-align:right">Physical</th>
+<th style="text-align:right">Late-only control</th>
+</tr>
+</thead>
+<tbody data-line="69">
+<tr>
+<td>S₀</td>
+<td style="text-align:right">4,792</td>
+<td style="text-align:right">4,792</td>
+</tr>
+<tr data-line="70">
+<td>S₁</td>
+<td style="text-align:right">4,944</td>
+<td style="text-align:right">6,460</td>
+</tr>
+<tr data-line="71">
+<td>Pair credit</td>
+<td style="text-align:right">6,722</td>
+<td style="text-align:right">6,722</td>
+</tr>
+<tr data-line="72">
+<td>Additional depth credit</td>
+<td style="text-align:right">41</td>
+<td style="text-align:right">41</td>
+</tr>
+<tr data-line="73">
+<td>H</td>
+<td style="text-align:right">6,003</td>
+<td style="text-align:right">−1,577</td>
+</tr>
+<tr data-line="74">
+<td>Prime weight</td>
+<td style="text-align:right">1,516</td>
+<td style="text-align:right">0</td>
+</tr>
+</tbody>
+</table>
+<p data-line="76">For every such replacement S₁ increases by π_N, so H decreases by 5π_N. Any deduction using only the preserved summaries must also hold on this prime-free weighted control. The exact signed score still distinguishes the two. A uniform argument would need a physical constraint on late single incidences relative to the other terms, such as the unit occupancy of actual cofactor slots. The test proves no such estimate and gives no counterexample to prime survival.</p>
+<h2 id="reproduce" data-line="78">Reproduce</h2>
+<p data-line="80">Run the following sequentially from this report with the compiled dependencies in <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · discrete/env.sh">env.sh</a>.</p>
+<pre data-line="82"><code>sha256sum -c SHA256SUMS
+bash discrete/check.sh
+bash replay.sh
+</code></pre>
+<p data-line="86">The three modules are standalone. The replay uses integer arithmetic throughout. No Python evaluation is an input to Lean. The existing reports and Phoenix code stay unchanged.</p>
+<nav><a href="../index.html">All reports</a><a href="../../kurama-reports.html">Portal</a><a href="../../phoenix.html">Flight of the Phoenix</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

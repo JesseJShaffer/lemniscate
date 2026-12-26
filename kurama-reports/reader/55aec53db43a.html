@@ -1,0 +1,123 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Kurama · Choose the least prime first · Kurama</title><link rel="stylesheet" href="style.css"></head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:13px"><a href="../../kurama-reports.html">← Portal</a><a href="../../phoenix.html">Phoenix</a><a href="b33563055168.html">Shelf notes ↗</a></div></div></header><main><article><small>notes/KuramaInterlock/README.md</small><nav><a href="../index.html">All reports</a><a href="../../kurama-reports.html">Portal</a><a href="../../phoenix.html">Flight of the Phoenix</a></nav><h1 id="kurama--choose-the-least-prime-first" data-line="1">Kurama · Choose the least prime first</h1>
+<p data-line="3">25 December 2026 · <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · discrete/LPFFirst.lean">LPF construction</a> · <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · lab/first.py">Generator</a> · <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · lab/check.py">Independent checks</a> · <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · lab/receipt.json">Results</a> · <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · discrete/VERIFIED.log">Lean checks</a></p>
+<p data-line="5"><strong>Every composite enters once under its least prime p.</strong> A later prime that also divides that address contributes a mark. Several marks can refer to the same address. The <a href="1bd4c1049829.html">9B.19 genealogy</a> already gave the ordered construction, and <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../ExactFlickerTheorem/Goldbach/Research/PairedContinuation/OuroborosV409f_KuramaV451SecondArrivalPulseSwitchAndPureSurgeBridge.lean">v451</a> already counted the marks. This report connects them to the late debit in the <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../KuramaPairedEdges/discrete/ScreenTransfer.lean">moving window</a>.</p>
+<h2 id="construction-order" data-line="7">Construction order</h2>
+<p data-line="9">Take N ≥ 2. Put X = N² and Y = (N+1)² − 1. For each prime p ≤ N, generate the parent set</p>
+<pre data-line="11"><code>U_p = { u : ⌊X/p⌋ &lt; u ≤ ⌊Y/p⌋ and every prime factor of u is ≥ p }.
+(p, u) ↦ x = p u          LPF(x) = p          parent(x) = u.
+</code></pre>
+<p data-line="14">In Lean the cutoff is p−1. In Python the next factor starts at p, even when p appeared in the preceding step. The generator clips both endpoints at each division. It never factors a completed x to assign a row. Distinct p give disjoint rows. Every composite in the shell has a least prime ≤ N because x &lt; (N+1)². Prime addresses stay separate.</p>
+<p data-line="16">The greatest prime labels the genealogy family. In the <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../ExactFlickerTheorem/research/EFT_Step9B19_Genealogy/genealogy.html">viewer</a>, 30 has two parents in the family of 5. The canonical path chooses p = 2 and parent 15. Parent 10 records the possible division by 3. It does not generate a second 30. The <a href="f919fa47a775.html">9B.21 review</a> distinguishes total factor depth Ω, distinct support ω and the distinct marks in a specified prime interval.</p>
+<p data-line="18">For any c ≤ N, the exact late debit is B* = Σ_{c&lt;p≤N} #U_p, summing over primes. The proof of <code>owner_score</code> uses no cube assumption. Choose c with Y &lt; (c+1)³ for the next step. If p &gt; c then u &gt; N and u &lt; p². A composite u would have two factors ≥ p, which is impossible. Thus u is prime and is the greatest factor of x. This is the square-to-cube interlock.</p>
+<h2 id="the-old-contributor-count-gives-the-exact-correction" data-line="20">The old contributor count gives the exact correction</h2>
+<p data-line="22">Take a wheel cutoff z ≤ c. A z-rough address has no prime factor ≤ z. Let B_z be the number of wheel pairs (q,m) with c &lt; q ≤ N prime, X &lt; qm ≤ Y and m z-rough. Each q counts at most once at x, regardless of its exponent. For an early p with z &lt; p ≤ c, define</p>
+<pre data-line="24"><code>D(u) = #{ prime q : c &lt; q ≤ N and q divides u }
+S_p  = Σ_{u ∈ U_p} D(u).
+</code></pre>
+<p data-line="27">The <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · discrete/GenealogyRead.lean">v451 comparison</a> proves the first equality for z ≤ c ≤ N. The <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · discrete/LPFFirst.lean">owner partition</a> proves the second under the cube condition.</p>
+<pre data-line="29"><code>B_z − B* = extra(N,z,N) − extra(N,z,c) = Σ_{z&lt;p≤c} S_p.
+</code></pre>
+<p data-line="31">Here extra(N,z,a) counts the marks after the first owner for arrivals from z through a. The subtraction uses the same z twice. Three distinct primes above c would have product ≥ (c+1)³, so there are at most two late marks per address. A genuine late owner has exactly one, since its parent is prime above N. An early owner can have zero, one or two. This explains why a double listing rules out both tickets and why a single listing remains ambiguous.</p>
+<p data-line="33">One can also count a selected row without listing the completed addresses. Write C_d(a,b) for the number of d-rough integers in (a,b]. The theorem <code>row_intervals</code> gives</p>
+<pre data-line="35"><code>S_p = Σ_{c&lt;q≤N prime} C_{p−1}(⌊X/(pq)⌋, ⌊Y/(pq)⌋).
+</code></pre>
+<p data-line="37">The p−1 again permits a repeated owner. For a selected set of early primes, the individual S_p add without overlap. If the selection is the consecutive prefix through w, the saving equals moving the wheel from z to w. Counting it a second time would overstate the saving.</p>
+<h2 id="replaying-the-741-tickets" data-line="39">Replaying the 741 tickets</h2>
+<p data-line="41">For N = 3867, X = 14,953,689 and Y = 14,961,423. Take c = ⌊∛Y⌋ = 246 and z = 7, the cutoff used in the <a href="9589eddf2bf3.html">original replay</a>. For example the p = 11 row generates u = 353 · 3853 = 1,360,109 and then x = 14,961,199. Both 353 and 3853 mark this address. Only 11 owns it.</p>
+<table data-line="43">
+<thead>
+<tr>
+<th>First owner</th>
+<th style="text-align:right">Late marks per address</th>
+<th style="text-align:right">Addresses</th>
+<th style="text-align:right">Wheel tickets</th>
+</tr>
+</thead>
+<tbody data-line="45">
+<tr>
+<td>7 &lt; p ≤ 246</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">728</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr data-line="46">
+<td>7 &lt; p ≤ 246</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">145</td>
+<td style="text-align:right">145</td>
+</tr>
+<tr data-line="47">
+<td>7 &lt; p ≤ 246</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">127</td>
+<td style="text-align:right">254</td>
+</tr>
+<tr data-line="48">
+<td>246 &lt; p ≤ 3867</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">342</td>
+<td style="text-align:right">342</td>
+</tr>
+<tr data-line="49">
+<td>All composite rows with p &gt; 7</td>
+<td style="text-align:right"></td>
+<td style="text-align:right">1,342</td>
+<td style="text-align:right">741</td>
+</tr>
+</tbody>
+</table>
+<p data-line="51">The old readings give <strong>816 − 417 = 399 = 145 + 2 · 127</strong> excess tickets. Of the 614 addresses with tickets, 342 have true late owners. There are 43 addresses with a repeated LPF among the 1,342 composite rows. The 427 primes in the shell are an independent check.</p>
+<p data-line="53">The companion proofs <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · discrete/PairSlices.lean">PairSlices</a>, <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · discrete/PairRefund.lean">PairRefund</a>, <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · discrete/SmoothReturn.lean">SmoothReturn</a>, <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · discrete/InterlockGate.lean">InterlockGate</a> and <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · discrete/ReturnStrip.lean">ReturnStrip</a> check the partner approach. If m = kr with prime r &gt; c, require k &gt; 1. Otherwise an actual prime parent above N would be lost. The cube condition gives k ≤ c and makes r unique for that m. At z = 7 this detects 254 double tickets, zero repeated-q tickets and 8 with r &gt; N. The remaining 137 false tickets have every factor of m in (7,246]. At N = 1395, the example 79 · 157² gives one late mark, despite the two copies of 157.</p>
+<p data-line="55">The p = 11 row alone has 73 marks on 54 addresses. It includes 38 double tickets, 6 with r &gt; N and 29 with a smooth cofactor. Combining this row with double listings saves 73 + 254 − 38 = 289 tickets. Combining it with all proper partners saves 262 + 29 = 291.</p>
+<h2 id="what-remains-to-prove" data-line="57">What remains to prove</h2>
+<p data-line="59">Use the <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../KuramaWheelPhase/lab/receipt.json">saved depth-one window and invoice</a>. The comparison starts at h. The window contains M = 2⌊(5N−12)/29⌋ + 1 shells, W sums their c-rough counts, and I is the signed comparison allowance called invoice. The <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../ExactFlickerTheorem/Goldbach/Research/PairedContinuation/OuroborosV409c_KuramaV438MovingBandQuinticAndCenteredTransportBridge.lean">original moving-band construction</a> supplies the radius. For h ≤ c the theorem <code>partial_rows_gate</code> says that for any set P of primes in (z,c], the following strict inequality suffices for a prime in the central shell.</p>
+<pre data-line="61"><code>M Σ_{p ∈ P} S_p &gt; M B_z + I − W.
+</code></pre>
+<p data-line="63">For N = 3867 and h = 7, W = 1,043,901, I = 78,062 and M = 1,333. The deficit is 21,914. Sixteen marks are too few and seventeen suffice. The single row p = 11 gives 73 and the balance becomes 1,333 · 73 − 21,914 = 75,395.</p>
+<table data-line="65">
+<thead>
+<tr>
+<th style="text-align:right">N</th>
+<th style="text-align:right">h</th>
+<th style="text-align:right">Starting balance</th>
+<th style="text-align:right">p = 11 only</th>
+<th style="text-align:right">All LPF rows</th>
+</tr>
+</thead>
+<tbody data-line="67">
+<tr>
+<td style="text-align:right">3867</td>
+<td style="text-align:right">7</td>
+<td style="text-align:right">−21,914</td>
+<td style="text-align:right">+75,395</td>
+<td style="text-align:right">+509,953</td>
+</tr>
+<tr data-line="68">
+<td style="text-align:right">3867</td>
+<td style="text-align:right">11</td>
+<td style="text-align:right">−2,437</td>
+<td style="text-align:right">+94,872</td>
+<td style="text-align:right">+529,430</td>
+</tr>
+<tr data-line="69">
+<td style="text-align:right">3886</td>
+<td style="text-align:right">7</td>
+<td style="text-align:right">−14,253</td>
+<td style="text-align:right">+70,104</td>
+<td style="text-align:right">+549,466</td>
+</tr>
+</tbody>
+</table>
+<p data-line="71"><strong>Open question.</strong> Can we choose early rows and prove a lower bound on their combined marks from the clipped endpoints that covers the deficit for every N ≥ 1395, without enumerating the late survivors? The identities prove how the correction enters the signed window. The numerical successes above cover three saved failing cases.</p>
+<h2 id="reproduction-and-scope" data-line="73">Reproduction and scope</h2>
+<ul data-line="75">
+<li><a aria-disabled="true" title="Workspace reference (not mirrored publicly) · lab/first.py">LPF-first generator</a> uses the native Space #1 prime bank. The <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · lab/check.py">controls</a> check the row intervals, compare all <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../HardeningConsensus446/wheel3867.csv">741 original tickets</a> and independently factor the physical shell. The <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · lab/receipt.json">receipt</a> also covers all 425 earlier roots 15 through 439 with z = 1. Of 192,950 addresses, 175,535 were generated composites and 17,415 were primes. Of the composites, 63,403 had a repeated LPF. Every ownership and late-mark check agreed.</li>
+<li>Run <code>bash replay.sh</code> here for the finite integer and rational comparison and <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · AUDIT.log">NFF audit</a>. The saved windows and invoices are inputs. The script does not recompute their full scan.</li>
+<li>Run <code>bash discrete/check.sh</code> with the compiled reports and kernel paths in <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · discrete/env.sh">env.sh</a>. All seven standalone Lean 4.36.0 modules passed warnings-as-errors, leanchecker and <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · discrete/AXIOMS.log">standard axiom checks</a> for 59 public theorems. The recursive Python generator has finite tests. Lean proves the prime-indexed parent sets and the identities on those sets.</li>
+<li>The separate shared-kernel Lake preflight with <code>--no-build --wfail</code> reported existing dependency warnings and stale targets. The checks here used installed imports. No shared-kernel rebuild, promotion or external audit was performed.</li>
+</ul>
+<nav><a href="../index.html">All reports</a><a href="../../kurama-reports.html">Portal</a><a href="../../phoenix.html">Flight of the Phoenix</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

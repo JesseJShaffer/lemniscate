@@ -1,0 +1,53 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Kurama · Fold the owners, restore the prime weights · Kurama</title><link rel="stylesheet" href="style.css"></head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:13px"><a href="../../kurama-reports.html">← Portal</a><a href="../../phoenix.html">Phoenix</a><a href="b33563055168.html">Shelf notes ↗</a></div></div></header><main><article><small>notes/KuramaWheelEdges/README.md</small><nav><a href="../index.html">All reports</a><a href="../../kurama-reports.html">Portal</a><a href="../../phoenix.html">Flight of the Phoenix</a></nav><h1 id="kurama--fold-the-owners-restore-the-prime-weights" data-line="1">Kurama · Fold the owners, restore the prime weights</h1>
+<p data-line="3">25 December 2026 · <a href="bc4fbf450fb4.html">Window convention</a> · <a href="445f9a0d67a5.html">Shifted prices</a> · <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · discrete/VERIFIED.log">Lean checks</a> · <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · lab/receipt.json">Exact replay</a> · <a href="5d1d158157e0.html">Phoenix companion</a></p>
+<p data-line="5"><strong>The survival density telescopes.</strong> The unweighted owner drift reduces to four endpoints. The actual pulse restores a correction for each skipped integer in the prime bank. The correction is necessary even on the earlier windows.</p>
+<h2 id="physical-carrier-and-orientations" data-line="7">Physical carrier and orientations</h2>
+<p data-line="9">Take natural cutoffs 1 ≤ h ≤ c. Write σ(z) for survival on the sorted primes in (1,z], W(z) for their product and ρ(q) = σ(q−1)/q for a prime q. Define</p>
+<pre><code data-line="11">R(z,X) = #{1 ≤ n ≤ X with no prime factor ≤ z} − σ(z) X
+C(z,s) = R(z,s²) − R(z,s)
+E(h,c,s) = C(h,s) − C(c,s).
+</code></pre>
+<p data-line="17">For every prime q, the LPF owner indicator is exactly the loss of the rough indicator when the cutoff increases from q−1 to q. This includes repeated q factors. Its centered count A(q,X) satisfies both identities</p>
+<pre><code data-line="19">A(q,X) = R(q−1,X) − R(q,X)
+       = R(q−1,⌊X/q⌋) − ρ(q) (X mod q).
+</code></pre>
+<p data-line="24">The cofactor may itself be divisible by q. The second equality is the bijection m ↦ mq with m rough through q−1. For every h,c, the sum of ρ over primes in (h,c] is σ(h)−σ(c). The corresponding sum of square-corrected A is exactly E. <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · discrete/SurvivalEdges.lean">SurvivalEdges</a> proves both statements.</p>
+<p data-line="26"><a aria-disabled="true" title="Workspace reference (not mirrored publicly) · discrete/WheelReturn.lean">WheelReturn</a> uses W(q)=qW(q−1). Adding W(q) keeps the remainder modulo q and shifts the quotient by W(q−1). This proves periodicity of A at W(q), starting from R(1,X)=0. Squaring an endpoint shifts its square by a multiple of the same wheel. E(h,c,·) therefore has W(c) as a period. This is a period claim, with no minimal-period assumption.</p>
+<h2 id="four-endpoints-and-the-signed-gap-correction" data-line="28">Four endpoints and the signed gap correction</h2>
+<p data-line="30">Write Rₙ = ⌊max(0,5N−12)/29⌋, a=N−Rₙ, b=N+Rₙ+1, m=2Rₙ+1. Each physical shell consists of the integers strictly between consecutive squares. The outer block (a²,b²] loses every square s² for a &lt; s ≤ b, including the terminal square. Let B(z) be the sum of rough counts across the window minus m copies of the center rough count. The removed-owner count uses the opposite orientation, center first. Thus</p>
+<pre><code data-line="32">D(z) = B(z)−B(h)
+     = m[E(h,z,N+1)−E(h,z,N)] − [E(h,z,b)−E(h,z,a)].
+</code></pre>
+<p data-line="37">At prime q the survivor drift is q B(q)−(q−1)B(q−1). Summing this identity over every integer increment would include B(z) whenever z+1 is composite, since B(z+1)=B(z) there. Write G(f) for the sum of f(z) over h ≤ z &lt; c with z+1 composite. With k the number of primes in (h,c], <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · discrete/GapFold.lean">GapFold.weighted_edges</a> proves</p>
+<pre><code data-line="39">prefix(h,c) = c B(c)−h B(h)−G(B)
+            = k B(h) + c D(c) − G(D).
+</code></pre>
+<p data-line="44">This is the prefix before the decreasing Abel weights are applied. The prefix through r and the suffix after r share the same total P. Their two clipped estimates combine pointwise as</p>
+<pre><code data-line="46">min(max(0,x), P+max(0,x−P)) = max(min(0,P),x).
+</code></pre>
+<p data-line="50">The theorem folded_bill prices this quantity with the original nonnegative Abel drops. The case P &lt; 0 can retain a negative upper bound. Evaluating the prefixes exactly is one way to use the identity.</p>
+<h2 id="a-symbolic-allowance-independent-of-the-window-length" data-line="52">A symbolic allowance independent of the window length</h2>
+<p data-line="54"><a aria-disabled="true" title="Workspace reference (not mirrored publicly) · discrete/Swing.lean">Swing</a> constructs a second route. Set S(1)=0, leave S unchanged at composites and at each prime q set</p>
+<pre><code data-line="56">S(q) = 2 S(q−1) + σ(q).
+</code></pre>
+<p data-line="60">The term σ(q) is the largest possible residue loss ρ(q)(q−1). Each of the two copies of S(q−1) controls one rough discrepancy, at the original argument or its quotient. For all natural X,Y,</p>
+<pre><code data-line="62">|R(z,X)−R(z,Y)| ≤ S(z)
+|A(q,s²)−A(q,s)| ≤ S(q−1)+σ(q)
+|E(h,z,s)| ≤ S(z)−S(h).
+</code></pre>
+<p data-line="68">Keep the center contribution Z(z)=m[E(h,z,N+1)−E(h,z,N)] exactly. The two outer endpoints cost at most T(z)=2[S(z)−S(h)]. For the actual pulse prefix the consequence is</p>
+<pre><code data-line="70">target(h,c) = k B(h) + c Z(c) − G(Z)
+allowance(h,c) = c T(c) + G(T)
+|prefix(h,c)−target(h,c)| ≤ allowance(h,c).
+</code></pre>
+<p data-line="76">For fixed h,c the allowance is independent of N. The target still contains the signed head B(h) and center. The upper forward and negative suffix bounds enter CappedAt and signed_min in <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · discrete/Swing.lean">price</a>. The allowance grows with the cutoff. Its recurrence doubles the prior allowance scale at each new prime. This leaves a substantial gap to the uniform estimate for the direct Legendre target.</p>
+<h2 id="independent-checks-and-their-limitations" data-line="78">Independent checks and their limitations</h2>
+<p data-line="80"><a aria-disabled="true" title="Workspace reference (not mirrored publicly) · lab/wheel.py">wheel.py</a> replays the native <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../KuramaSurvivor/lab/pulse.py">survivor walk</a> byte for byte before calculating the four endpoints independently by recursive quotient counts. Across centers 1395 through 1415, heads 7 and 11, and all prefixes through the integer cube cutoff, the formula matched <strong>1,071 of 1,071</strong> prefixes. The reference receipt has 1,417,752 owner reads. The gap correction was nonzero in 1,029 prefixes. The allowance was smaller than the observed absolute prefix in 183 cases. The stronger usable criterion |target| &gt; allowance certified 182 signs directly. These last counts describe this finite replay.</p>
+<p data-line="82">At N=1395 and h=7, the first prefix through q=11 has exact value −5295, target −37027/7 and allowance 416/3. At the last prime 113 the exact value is −10120 and G(D)=−60086. The symbolic allowance there is much larger than the signal. Each first and terminal entry in the receipt stores the cutoff, exact prefix, target, allowance and G(D) in that order.</p>
+<p data-line="84"><strong>Open question.</strong> Can we bound the single signed combination of the terminal and skipped-cut outer endpoint errors before taking magnitudes, keeping the two shared physical endpoints? The present oscillation proof pays each missed cut separately. A growing-cut estimate strong enough for the gate is still open.</p>
+<p data-line="86">Run <code>bash discrete/check.sh</code> with the earlier KuramaWindow dependencies built. Run <code>bash replay.sh</code> for the rational audit. <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · discrete/AXIOMS.log">Axioms</a> · <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · AUDIT.log">EFT audit</a></p>
+<nav><a href="../index.html">All reports</a><a href="../../kurama-reports.html">Portal</a><a href="../../phoenix.html">Flight of the Phoenix</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

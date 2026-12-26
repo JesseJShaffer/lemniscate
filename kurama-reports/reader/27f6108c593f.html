@@ -1,0 +1,175 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Two through five contributors · Apply the two-factor rule twice · Kurama</title><link rel="stylesheet" href="style.css"></head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:13px"><a href="../../kurama-reports.html">← Portal</a><a href="../../phoenix.html">Phoenix</a><a href="b33563055168.html">Shelf notes ↗</a></div></div></header><main><article><small>notes/KuramaReciprocalBands/RootSplits.md</small><nav><a href="../index.html">All reports</a><a href="../../kurama-reports.html">Portal</a><a href="../../phoenix.html">Flight of the Phoenix</a></nav><h1 id="two-through-five-contributors--apply-the-two-factor-rule-twice" data-line="1">Two through five contributors · Apply the two-factor rule twice</h1>
+<p data-line="3"><a href="c3c085dac812.html">Journal and restart question</a> · <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · discrete/ReciprocalBands.lean">Depth and carry proofs</a> · <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · lab/receipt.json">Witnesses</a></p>
+<p data-line="5">Take (N=a_1\cdots a_k) with primes (a_1&gt;\cdots&gt;a_k\ge p_0), where (p_0) is the first allowed prime. In these charts the number of letters counts distinct primes, each occurring once. For powers we keep each copy and allow equality when factors repeat.</p>
+<h2 id="the-rule-for-a-bundle-of-any-size" data-line="7">The rule for a bundle of any size</h2>
+<p data-line="9">Split (N=dm). The smaller side lies at or below (\sqrt N), the larger at or above it. Their product fixes the balance. They can be far apart. If (d) contains (h) copies, a second test compares the geometric means on the two sides without computing roots.</p>
+<p data-line="11">[
+d&gt;N^{h/k}\quad\Longleftrightarrow\quad d^{k-h}&gt;m^h.
+]</p>
+<p data-line="15">For (0&lt;h&lt;k), write (S_h) and (L_h) for the products of the smallest and largest (h) letters respectively. Each letter in the smallest block is below each omitted letter. Multiplying the cross-comparisons proves (S_h^{k-h}&lt;(N/S_h)^h). Reversing the blocks gives</p>
+<p data-line="17">[
+\boxed{S_h&lt;N^{h/k}&lt;L_h.}
+]</p>
+<p data-line="21">This is where the two proposed upper bounds reverse. The product omitting the <strong>smallest</strong> prime is the largest product of that size.</p>
+<p data-line="23">If consecutive allowed letters are separated by at least (g), let (K_r=\prod_{i=0}^{r-1}(p_0+ig)), with (K_0=1). Then (K_h\le S_h) and any (h)-product is at most (N/K_{k-h}). Use (g=1) for distinct integers, (g=2) for distinct odd primes, or the actual <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../KuramaTrimCarry/discrete/BirthProducts.lean#L17">first allowed primes</a> for a sharper bound. With unrestricted repeats use (p_0^r). The local bound for the (j)-th largest factor is</p>
+<p data-line="25">[
+a_j^j K_{k-j}&lt;N\quad(2\le j\le k),\qquad a_1 K_{k-1}\le N.
+]</p>
+<p data-line="29">The first inequality follows because the first (j) factors have product strictly greater than (a_j^j).</p>
+<h2 id="p-2-and-p-3" data-line="31">P-2 and P-3</h2>
+<p data-line="33">For (N=AB), (B&lt;\sqrt N&lt;A=N/B\le N/p_0).</p>
+<p data-line="35">For (N=ABC), the three complementary pairs are (AB\mid C), (AC\mid B), and (A\mid BC). Here the vertical stroke separates the sides. The first two have the larger side on the left. The last can turn either way. Inside (J=AB), reuse the first rule with (J) in place of (N).</p>
+<p data-line="37">[
+p_0\le C&lt;N^{1/3}&lt;A,\qquad BC&lt;N^{2/3}&lt;AB=N/C\le N/p_0,
+\qquad B&lt;\sqrt{N/C}.
+]</p>
+<p data-line="42">If (C=2), then (AB=N/2) exactly. The strict bound holds when (C&gt;2). Compare (B^2) with (AC) to place the middle factor relative to the cube root.</p>
+<h2 id="p-4" data-line="44">P-4</h2>
+<p data-line="46">Keep Jesse’s six labels for (N=ABCD).</p>
+<table data-line="48">
+<thead>
+<tr>
+<th>First side</th>
+<th>Second side</th>
+<th>Direction</th>
+</tr>
+</thead>
+<tbody data-line="50">
+<tr>
+<td>(E=AB)</td>
+<td>(J=CD)</td>
+<td>(E&gt;J)</td>
+</tr>
+<tr data-line="51">
+<td>(F=AC)</td>
+<td>(I=BD)</td>
+<td>(F&gt;I)</td>
+</tr>
+<tr data-line="52">
+<td>(G=AD)</td>
+<td>(H=BC)</td>
+<td>(G&gt;H) exactly when (A/B&gt;C/D)</td>
+</tr>
+</tbody>
+</table>
+<p data-line="54">Thus (EJ=FI=GH=N) and (E&gt;F&gt;\sqrt N&gt;I&gt;J). Inside each letter pair use its own square root. Also</p>
+<p data-line="56">[
+D&lt;N^{1/4}&lt;A,\qquad BCD&lt;N^{3/4}&lt;ABC=N/D\le N/p_0.
+]</p>
+<p data-line="60">Every triple satisfies the last upper bound. Its side of (N^{3/4}) depends on the omitted factor’s side of (N^{1/4}).</p>
+<h2 id="p-5" data-line="62">P-5</h2>
+<p data-line="64">Reset (A&gt;B&gt;C&gt;D&gt;E) and take (N=ABCDE). The five one-versus-four cuts and ten two-versus-three cuts give ((2^5-2)/2=15) complementary splits.</p>
+<table data-line="66">
+<thead>
+<tr>
+<th style="text-align:right">Copies</th>
+<th>Smallest block</th>
+<th>Divider</th>
+<th>Largest block</th>
+</tr>
+</thead>
+<tbody data-line="68">
+<tr>
+<td style="text-align:right">1</td>
+<td>(E)</td>
+<td>(N^{1/5})</td>
+<td>(A)</td>
+</tr>
+<tr data-line="69">
+<td style="text-align:right">2</td>
+<td>(DE)</td>
+<td>(N^{2/5})</td>
+<td>(AB)</td>
+</tr>
+<tr data-line="70">
+<td style="text-align:right">3</td>
+<td>(CDE)</td>
+<td>(N^{3/5})</td>
+<td>(ABC)</td>
+</tr>
+<tr data-line="71">
+<td style="text-align:right">4</td>
+<td>(BCDE)</td>
+<td>(N^{4/5})</td>
+<td>(ABCD)</td>
+</tr>
+</tbody>
+</table>
+<p data-line="73">Each row increases strictly from left to right. Reapply the local rule after taking the smallest remaining letter each time.</p>
+<p data-line="75">[
+E&lt;N^{1/5},\qquad D&lt;(N/E)^{1/4},\qquad
+C&lt;(N/DE)^{1/3},\qquad B&lt;\sqrt{N/CDE},\qquad A=N/BCDE.
+]</p>
+<p data-line="80">For instance, after removing (E), we have (AB\cdot CD=AC\cdot BD=AD\cdot BC=N/E). These balances use (\sqrt{N/E}). The original cut (AB\mid CDE) still uses (\sqrt N).</p>
+<p data-line="82"><strong>Which pairs can cross the square root?</strong> Without a filter, the largest pair settles whether all ten are below it.</p>
+<p data-line="84">[
+\boxed{\text{Every pair is below }\sqrt N\iff AB&lt;CDE.}
+]</p>
+<p data-line="88">The pair (BD) is below its complement (ACE), and (BE,CD,CE,DE) are smaller still. Only (AB,AC,AD,AE,BC) can be high. Two high pairs cannot be disjoint, since their product would exceed (N) before the fifth prime was even included. If (BC) is high, (AB,AC) are high and (AD,AE) are excluded. Otherwise the high pairs form an initial segment of (AB,AC,AD,AE). This gives exactly six possibilities.</p>
+<table data-line="90">
+<thead>
+<tr>
+<th>Pairs above (\sqrt N)</th>
+<th>Example ((A,B,C,D,E))</th>
+<th style="text-align:right">Product</th>
+</tr>
+</thead>
+<tbody data-line="92">
+<tr>
+<td>None</td>
+<td>(17,13,11,7,3)</td>
+<td style="text-align:right">51,051</td>
+</tr>
+<tr data-line="93">
+<td>AB</td>
+<td>(13,11,5,3,2)</td>
+<td style="text-align:right">4,290</td>
+</tr>
+<tr data-line="94">
+<td>AB, AC</td>
+<td>(11,7,5,3,2)</td>
+<td style="text-align:right">2,310</td>
+</tr>
+<tr data-line="95">
+<td>AB, AC, AD</td>
+<td>(29,7,5,3,2)</td>
+<td style="text-align:right">6,090</td>
+</tr>
+<tr data-line="96">
+<td>AB, AC, AD, AE</td>
+<td>(53,7,5,3,2)</td>
+<td style="text-align:right">11,130</td>
+</tr>
+<tr data-line="97">
+<td>AB, AC, BC</td>
+<td>(19,17,7,3,2)</td>
+<td style="text-align:right">13,566</td>
+</tr>
+</tbody>
+</table>
+<h2 id="five-after-the-sixth-root-filter" data-line="99">Five after the sixth-root filter</h2>
+<p data-line="101">Now allow repeats and write (k=\Omega(N)). For the shell in the journal choose</p>
+<p data-line="103">[
+z_6=\lfloor Y^{1/6}\rfloor=\lfloor s^{1/3}\rfloor,\qquad b=z_6+1.
+]</p>
+<p data-line="107">The <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../KuramaTrimCarry/discrete/SixthCut.lean#L22">sixth-power identity</a> uses the fact that a sixth power is a square. For a survivor every prime is at least (b), and (N\le Y&lt;b^6). For (k=5), take <strong>any</strong> divisor (d) and set (h=\Omega(d)). Its complement contains exactly (5-h) copies, so</p>
+<p data-line="109">[
+b^h\le d\le\frac{N}{b^{5-h}}&lt;b^{h+1}.
+]</p>
+<p data-line="113">This gives the exact integer band index (\lfloor\log_b d\rfloor=h). Every two-copy divisor is below (b^3), every three-copy divisor is at least (b^3). Consequently</p>
+<p data-line="115">[
+\boxed{DE\le AB&lt;\sqrt N&lt;CDE\le ABC.}
+]</p>
+<p data-line="119">The largest pair and smallest triple bracket the root. <strong>Only the first pattern survives at this depth.</strong> This includes the ordered copies of products such as (p^2q^3). The <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · discrete/ReciprocalBands.lean#L97">Lean proof</a> uses the full PrimeEX multiplicity of the physical product, including primes above the shell index. It never counts two different partitions of the same address as two hits.</p>
+<h3 id="why-the-offset-matters-at-lower-depth" data-line="121">Why the offset matters at lower depth</h3>
+<p data-line="123">For any base (b\ge2) below or equal to every prime factor, write (i(x)=\lfloor\log_b x\rfloor) and (e(x)=i(x)-\Omega(x)). For (dm=N), <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · discrete/ReciprocalBands.lean#L168">split_carry</a> proves</p>
+<p data-line="125">[
+e(N)=e(d)+e(m)+\mathbf1_{,N\ge b^{i(d)+i(m)+1}}.
+]</p>
+<p data-line="129">Every term is nonnegative. Under the sixth-root filter, <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · discrete/ReciprocalBands.lean#L195">sixth_excess</a> bounds the total by (5-k). At five it vanishes. At four a single band of movement is possible. For (318461=11\cdot13\cdot17\cdot131), (s=564) and (b=9). The single prime 131 occupies band two, since (9^2\le131&lt;9^3).</p>
+<p data-line="131">The <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · discrete/ReciprocalBands.lean#L44">general theorem</a> needs no fixed sixth root. All divisors have their exact depth label if and only if (N&lt;b^{\Omega(N)+1}), given the same lower bound on prime factors. <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · discrete/ReciprocalBands.lean#L77">trimmed_read</a> lets any admissible trim certify the whole shell ceiling for that depth.</p>
+<nav><a href="../index.html">All reports</a><a href="../../kurama-reports.html">Portal</a><a href="../../phoenix.html">Flight of the Phoenix</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

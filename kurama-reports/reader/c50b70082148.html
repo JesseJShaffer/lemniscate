@@ -1,0 +1,64 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>What a fixed wheel can certify · Kurama</title><link rel="stylesheet" href="style.css"></head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:13px"><a href="../../kurama-reports.html">← Portal</a><a href="../../phoenix.html">Phoenix</a><a href="b33563055168.html">Shelf notes ↗</a></div></div></header><main><article><small>notes/InterlockFeedback/FixedWheel.md</small><nav><a href="../index.html">All reports</a><a href="../../kurama-reports.html">Portal</a><a href="../../phoenix.html">Flight of the Phoenix</a></nav><h1 id="what-a-fixed-wheel-can-certify" data-line="1">What a fixed wheel can certify</h1>
+<p data-line="3"><strong>Review argument on paper, open for independent checking.</strong> This is separate from the Lean results. It addresses the fixed-wheel claim in the proposed routing guide. It requires no estimate for primes between consecutive squares.</p>
+<h2 id="scope" data-line="5">Scope</h2>
+<p data-line="7">Write (J_N=(N^2,(N+1)^2)\cap\mathbb N), (Y=N^2+2N), (c=\lfloor\sqrt[3]Y\rfloor). Write (T_d) for the members of the shell with no prime factor at most (d). A late mark is a distinct prime divisor in ((c,N]). On (T_z), a false mark is one whose address has LPF at most (c). Each composite of (T_c) has exactly one late mark, since its least factor is at most (N) and its parent is prime above (N). Thus (|T_c|=\pi_N+B^<em>), where (\pi_N) counts primes in this shell and (B^</em>) counts the true late marks.</p>
+<p data-line="9">Fix a wheel cutoff (z) and a finite set (P) of earlier LPF rows, independent of (N). Allow every false mark on those rows to be removed, as well as both marks at every double listing. Count each removal once. Let (F_1(N;z,P)) count the remaining false single marks.</p>
+<p data-line="11"><strong>Claim.</strong> There are arbitrarily large (N) with (F_1(N;z,P)&gt;\pi_N). On such a shell even the corrected debit (B^*+F_1) exceeds (|T_c|). This defeats the sufficient comparison using just these refunds. It leaves open additional single-mark exclusions, proper-partner refunds, moving selections, and every exact LPF count. It makes no prediction of a first failing shell or a threshold beyond which every shell fails.</p>
+<h2 id="construct-one-omitted-lpf-row" data-line="13">Construct one omitted LPF row</h2>
+<p data-line="15">Choose a prime (p&gt;\max({2,z}\cup P)), and put (W_p=\prod_{r&lt;p,\ r\text{ prime}}r). Choose an arbitrarily large multiple (m) of three with (m\ge9), (2^{4m}&gt;p), and (3/m&lt;1/(480pW_p)). The large constants here provide room in the counting argument.</p>
+<p data-line="17">Put (H=2^{6m}). Use the prime sets</p>
+<p data-line="19">[
+\mathcal R=(2^{4m},2H]\cap\mathbb P,\qquad
+\mathcal Q=(2^{4m+1},H]\cap\mathbb P.
+]</p>
+<p data-line="24">For every (H\le N&lt;2H) we have (H^2\le Y&lt;4H^2), so (2^{4m}\le c&lt;2^{4m+1}). Every member of (\mathcal Q) is late and every late prime lies in (\mathcal R).</p>
+<p data-line="26">Start at the chosen owner (p). For each (q\in\mathcal Q) take integers</p>
+<p data-line="28">[
+\frac{H^2}{pq}&lt;k\le\frac{4H^2}{pq},
+\qquad k\equiv1\pmod {W_p},\qquad
+r\nmid k\quad(r\in\mathcal R).
+]</p>
+<p data-line="34">Then (x=pqk) has first owner (p), and (q) is its only divisor in (\mathcal R) that is prime. Its exponent is one. Thus (x) cannot be a square, belongs to exactly one shell in the block and contributes one false single mark there. Recovering (q) and then (k) from (x) proves the count has no duplicates.</p>
+<h2 id="three-elementary-prime-estimates" data-line="36">Three elementary prime estimates</h2>
+<p data-line="38">For (j\ge1), all primes in ((2^j,2^{j+1}]) divide (\binom{2^{j+1}}{2^j}\le 2^{2^{j+1}}). There are at most (2^{j+1}/j) of them. Hence</p>
+<p data-line="40">[
+|\mathcal R|&lt;H/m,\qquad
+\sum_{r\in\mathcal R}\frac1r
+\le\sum_{j=4m}^{6m}\frac2j
+\le\frac12+\frac{2(m+1)}{5m}\le\frac{19}{20}.
+]</p>
+<p data-line="47">Here the first group of indices ends at (5m-1). Counting all integers up to (H) and using the same dyadic bound above (H) gives</p>
+<p data-line="49">[
+#{r\le4H^2:r\text{ prime}}
+\le H+\sum_{j=6m}^{12m+1}\frac{2^{j+1}}j
+&lt;H+\frac{8H^2}{6m}&lt;\frac{3H^2}{m}.
+]</p>
+<p data-line="55">For a lower bound take (n=2^j), (j\ge16). Multiplying the same binomial product bounds on the dyadic intervals up to (n/8), including ((1,2]), gives (\prod_{r\le n/8,\ r\text{ prime}}r\le2^{n/4}). Each power (r^a) contributes a floor difference of zero or one to the valuation of (\binom n{n/2}). Higher powers occur only for (r\le\sqrt n), with combined factor at most (n) per such prime. The middle binomial coefficient is at least the average of the row, so</p>
+<p data-line="57">[
+\frac{2^n}{n+1}\le \binom n{n/2}
+\le 2^{n/4}n^{\sqrt n}\prod_{n/8&lt;q\le n,\ q\text{ prime}}q.
+]</p>
+<p data-line="62">Since (j\sqrt n+j+1\le n/4) for (j\ge16) (each summand (j\sqrt n) and (j+1) is at most (n/8)), the last product is at least (2^{n/2}). It has at least (n/(2j)) primes and their reciprocals sum to at least (1/(2j)). Partition ((2^{5m},2^{6m}]) into the (m/3) intervals with upper exponents (5m+3,5m+6,\ldots,6m). These lie inside the range for (\mathcal Q). This gives (\sum_{q\in\mathcal Q}1/q\ge (m/3)/(12m)=1/36).</p>
+<h2 id="count-before-choosing-the-shell" data-line="64">Count before choosing the shell</h2>
+<p data-line="66">For each (q) the interval for (k) has length (\ell_q=3H^2/(pq)\ge3H/p). The class (1\bmod W_p) contributes at least (\ell_q/W_p-1) candidates. Within this class multiples of any (r\in\mathcal R) are spaced by (rW_p). Removing their union leaves at least</p>
+<p data-line="68">[
+\frac{\ell_q}{W_p}\left(1-\sum_{r\in\mathcal R}\frac1r\right)-1-|\mathcal R|
+\ge\frac{\ell_q}{20W_p}-1-H/m
+\ge\frac{\ell_q}{40W_p}.
+]</p>
+<p data-line="74">The last step uses (1+H/m\le 2H/m\le 3H/(40pW_p)). Summing the disjoint contributions gives</p>
+<p data-line="76">[
+\sum_{H\le N&lt;2H}F_1(N;z,P)
+\ge\frac{3H^2}{40pW_p}\sum_{q\in\mathcal Q}\frac1q
+\ge\frac{H^2}{480pW_p}</p>
+<blockquote data-line="80">
+<p>\frac{3H^2}{m}
+\sum_{H\le N&lt;2H}\pi_N.
+]</p>
+</blockquote>
+<p data-line="84">At least one shell in each such block fails. The blocks can start arbitrarily high. This comparison of block totals avoids assuming any shellwise prime asymptotic. The wheel and all of its individual conditional implications remain valid on their stated domains.</p>
+<nav><a href="../index.html">All reports</a><a href="../../kurama-reports.html">Portal</a><a href="../../phoenix.html">Flight of the Phoenix</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

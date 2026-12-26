@@ -1,13 +1,9 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Generalized Ouroboros Scales · v4.09.4-slim · Kurama</title><link rel="stylesheet" href="../reader/style.css">
-</head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <a href="../../kurama-reports.html" style="font-size:13px;opacity:.85">← Portal</a> <a href="../../phoenix.html" style="font-size:13px;opacity:.85">Phoenix</a>
-<a href="../README.md">Shelf notes ↗</a></div></header><main><article><small>Generalized_Ouroboros_Scales_v409.md</small><nav><a href="../index.html">All reports</a><a href="../Generalized_Ouroboros_Scales_v409.md">Markdown</a></nav><h1 id="generalized-ouroboros-scales--v4094-slim" data-line="1">Generalized Ouroboros Scales · v4.09.4-slim</h1>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Generalized Ouroboros Scales · v4.09.4-slim · Kurama</title><link rel="stylesheet" href="style.css"></head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:13px"><a href="../../kurama-reports.html">← Portal</a><a href="../../phoenix.html">Phoenix</a><a href="b33563055168.html">Shelf notes ↗</a></div></div></header><main><article><small>Generalized_Ouroboros_Scales_v409.md</small><nav><a href="../index.html">All reports</a><a href="../../kurama-reports.html">Portal</a><a href="../../phoenix.html">Flight of the Phoenix</a></nav><h1 id="generalized-ouroboros-scales--v4094-slim" data-line="1">Generalized Ouroboros Scales · v4.09.4-slim</h1>
 <p data-line="3"><strong>Phoenix research edition · 24 December 2026 · Lean 4.36.0</strong></p>
-<p data-line="5"><a href="455b117fe971.html">Camp note on the conditional margin</a> · <a href="../notes/PhoenixCamp/trace.txt">All sixteen signed terms</a> · <a href="b9860f7a0dd3.html">Latest integrated bound</a></p>
-<p data-line="7"><a href="f2d4179201e0.html#phoenix">Phoenix results</a> · <a href="f2d4179201e0.html#pronic">Pronic construction</a> · <a href="f2d4179201e0.html#coefficient">Why 64/25</a> · <a href="f2d4179201e0.html#comparison">Finite comparison</a> · <a href="f2d4179201e0.html#next-estimate">Signed corrections</a> · <a href="f2d4179201e0.html#harmonic">The 4, 5, 6 interlock</a></p>
-<p data-line="9"><strong>The pronic shift counts the terms removed before estimating the digamma remainder.</strong> Six terms put the next rail value at $25=5^2$. Twelve put it at $49=7^2$. These are the two neighbors of the first harmonic wheel containing an eligible prime, squared. The original uniform allowance scales as $(2m+1)^{-8}$. Retaining the two signed corrections and varying the Cauchy radius gives $(2m+1)^{-12}$ in <a href="f2d4179201e0.html#harmonic">§11.11</a>.</p>
-<p data-line="11">This edition revises Jesse and Kirara’s <code>generalized_ouroboros_scales_v409 (5).md</code>. Sections 1–10 preserve the earlier research map with corrections from the <a href="../../FlightOfThePhoenix/Scales/README.md">Scales review</a>. Historical experiments, proposed connections and module references there have their original scope. Section 11 distinguishes Lean results, finite replays and new calculations on paper. The analytic work uses real and complex arguments in the Phoenix project. Only its finite arithmetic and polynomial certificates use rational or integer data throughout.</p>
+<p data-line="5"><a href="455b117fe971.html">Camp note on the conditional margin</a> · <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · notes/PhoenixCamp/trace.txt">All sixteen signed terms</a> · <a href="b9860f7a0dd3.html">Latest integrated bound</a></p>
+<p data-line="7"><a href="#phoenix">Phoenix results</a> · <a href="#pronic">Pronic construction</a> · <a href="#coefficient">Why 64/25</a> · <a href="#comparison">Finite comparison</a> · <a href="#next-estimate">Signed corrections</a> · <a href="#harmonic">The 4, 5, 6 interlock</a></p>
+<p data-line="9"><strong>The pronic shift counts the terms removed before estimating the digamma remainder.</strong> Six terms put the next rail value at $25=5^2$. Twelve put it at $49=7^2$. These are the two neighbors of the first harmonic wheel containing an eligible prime, squared. The original uniform allowance scales as $(2m+1)^{-8}$. Retaining the two signed corrections and varying the Cauchy radius gives $(2m+1)^{-12}$ in <a href="#harmonic">§11.11</a>.</p>
+<p data-line="11">This edition revises Jesse and Kirara’s <code>generalized_ouroboros_scales_v409 (5).md</code>. Sections 1–10 preserve the earlier research map with corrections from the <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../FlightOfThePhoenix/Scales/README.md">Scales review</a>. Historical experiments, proposed connections and module references there have their original scope. Section 11 distinguishes Lean results, finite replays and new calculations on paper. The analytic work uses real and complex arguments in the Phoenix project. Only its finite arithmetic and polynomial certificates use rational or integer data throughout.</p>
 <h2 id="1-five-components-of-the-scale-state" data-line="13">1. Five components of the scale state</h2>
 <p data-line="15">A cutoff $R_n$ alone cannot recover the sign, cofactor multiplicity or bracket order of a visit. The five components below keep those data separate. Write $X_n$ for the factorial scale and $Y_n$ for the octonion packet.</p>
 <p data-line="17">$$
@@ -134,7 +130,7 @@ $$</p>
 \vert{}Z(s_0 + \delta)\vert{}^2 = E_Z(\delta)^2 + \vert{}\widetilde{O}_Z(\delta)\vert{}^2.
 $$</p>
 <h2 id="4-layer-3--octq-unfoldprocessrefold-tunnel" data-line="97">4. Layer 3 — <code>OctQ</code> Unfold–Process–Refold Tunnel</h2>
-<p data-line="99">The <a href="../../FlightOfThePhoenix/lean/OctonionUnfoldProcessRefoldTunnelBridge.lean">rational octonion module</a> uses the Cayley–Dickson product $(p_1,q_1)(p_2,q_2)=(p_1p_2-q_2^<em>q_1,q_2p_1+q_1p_2^</em>)$. Each encoding below states which extra coordinates must be kept for recovery.</p>
+<p data-line="99">The <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../FlightOfThePhoenix/lean/OctonionUnfoldProcessRefoldTunnelBridge.lean">rational octonion module</a> uses the Cayley–Dickson product $(p_1,q_1)(p_2,q_2)=(p_1p_2-q_2^<em>q_1,q_2p_1+q_1p_2^</em>)$. Each encoding below states which extra coordinates must be kept for recovery.</p>
 <ol data-line="101">
 <li>
 <p><strong>Norm.</strong> The identity $N(XY)=N(X)N(Y)$ holds over the rationals.</p>
@@ -159,7 +155,7 @@ $$</p>
 <p data-line="119">$$
 \mathcal{U}(\varepsilon, N, \tau) = \varepsilon\big(1 + r e_1 + b e_2 + rb,e_3 + c e_4 + rc,e_5 + bc,e_6 + \tau,rbc,e_7\big),
 $$</p>
-<p data-line="123">with exact norm $(1 + r^2)(1 + b^2)(1 + c^2) \ge 1$, associator $2 r b c, e_7$, and exact refold $\varepsilon = y_0$, $R = 1 + y_0 y_1$, $S = 1 + y_0 y_2$, $C = 1 + y_0 y_4$. When $rbc=0$, either bracket gives the same offset packet. Retain the <a href="../../FlightOfThePhoenix/lean/OrthogonalTunnel.lean#L69">independent orientation register</a> if the bracket is required.</p>
+<p data-line="123">with exact norm $(1 + r^2)(1 + b^2)(1 + c^2) \ge 1$, associator $2 r b c, e_7$, and exact refold $\varepsilon = y_0$, $R = 1 + y_0 y_1$, $S = 1 + y_0 y_2$, $C = 1 + y_0 y_4$. When $rbc=0$, either bracket gives the same offset packet. Retain the <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../FlightOfThePhoenix/lean/OrthogonalTunnel.lean#L69">independent orientation register</a> if the bracket is required.</p>
 </li>
 </ol>
 <h2 id="5-layer-4--crescent-wave-addressing-ratio-band-orientation-lock--species-pre-filtering" data-line="125">5. Layer 4 — Crescent Wave Addressing, Ratio-Band Orientation Lock &amp; Species Pre-Filtering</h2>
@@ -168,15 +164,15 @@ $$</p>
 \vert{}D_N(\sigma + it)\vert{}^2 = \sum_{\substack{1 \le a, b \le N \ \gcd(a, b) = 1}} \left(\frac{b}{a}\right)^{it} (ab)^{-\sigma} \sum_{c = 1}^{\lfloor N / \max(a,b) \rfloor} \frac{a_{ca},\overline{a_{cb}}}{c^{2\sigma}}.
 $$</p>
 <h3 id="crescent-to-wave-address-law-flightofthephoenixscalescrescentaddresslean-verified-in-lean-4360" data-line="133">Crescent-to-Wave Address Law (<code>FlightOfThePhoenix/Scales/CrescentAddress.lean</code>, Verified in Lean <code>4.36.0</code>)</h3>
-<p data-line="135">On the increasing wing $1\le a&lt;b$, set $h=b-a$ and $\theta=h/(a+b)$. For $(x,y)=(ca,cb)$ the <a href="../../FlightOfThePhoenix/Scales/WaveBirth.lean#L11">physical stride and slot</a> are $A=ch$, $j=\lfloor a/h\rfloor$ and $r=c(a\bmod h)$. Common dilation preserves $j$ and the fractional slot $r/A$.</p>
+<p data-line="135">On the increasing wing $1\le a&lt;b$, set $h=b-a$ and $\theta=h/(a+b)$. For $(x,y)=(ca,cb)$ the <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../FlightOfThePhoenix/Scales/WaveBirth.lean#L11">physical stride and slot</a> are $A=ch$, $j=\lfloor a/h\rfloor$ and $r=c(a\bmod h)$. Common dilation preserves $j$ and the fractional slot $r/A$.</p>
 <p data-line="137">$$
 \frac{1 - \theta}{2\theta} = j + \frac{r}{A}, \qquad \frac{1}{2j+3} &lt; \theta \le \frac{1}{2j+1}.
 $$</p>
 <h3 id="cube-core-first-arrival--primorial-promotion-flightofthephoenixscaleswavebirthlean-verified-in-lean-4360" data-line="141">Cube-Core First Arrival &amp; Primorial Promotion (<code>FlightOfThePhoenix/Scales/WaveBirth.lean</code>, Verified in Lean <code>4.36.0</code>)</h3>
-<p data-line="143">For the canonical decomposition $n=RS^2C^3$, the arithmetic support of $H_{PQ}$ requires $C(n)=1$. The <a href="../../FlightOfThePhoenix/Scales/WaveBirth.lean#L57">existence test</a> ranges over all adjacent-wave strides $0&lt;A\le B$ divisible by $W$ with a unit slot and endpoints in $[1,X]$.</p>
+<p data-line="143">For the canonical decomposition $n=RS^2C^3$, the arithmetic support of $H_{PQ}$ requires $C(n)=1$. The <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../FlightOfThePhoenix/Scales/WaveBirth.lean#L57">existence test</a> ranges over all adjacent-wave strides $0&lt;A\le B$ divisible by $W$ with a unit slot and endpoints in $[1,X]$.</p>
 <ul data-line="145">
 <li>
-<p>The first admissible multiplier for the two endpoint supports is $c_0=C(a)C(b)$. It divides every working multiplier. At a prescribed stride, test the actual multiplier using <a href="../../FlightOfThePhoenix/Scales/StripeTransport.lean#L31">all_stripes</a>.</p>
+<p>The first admissible multiplier for the two endpoint supports is $c_0=C(a)C(b)$. It divides every working multiplier. At a prescribed stride, test the actual multiplier using <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../FlightOfThePhoenix/Scales/StripeTransport.lean#L31">all_stripes</a>.</p>
 </li>
 <li>
 <p data-line="147">The first visit exists exactly when $W\mid(b-a)$, $(b-a)c_0\le B$ and $bc_0\le X$.</p>
@@ -194,7 +190,7 @@ $$</p>
 <p data-line="155"><strong>Orientation.</strong> For a completely multiplicative sequence $a_n$ taking values of modulus zero or one, the surviving coefficient $a_{ca}\overline{a_{cb}}=|a_c|^2a_a\overline{a_b}$ has fixed orientation at this ratio. Examples include $\chi_4$ and $i^\Omega$. For Möbius weights, restrict first to nonzero pairs. Both endpoints are then squarefree and $c$ is coprime to $ab$, so the same sign cancellation applies.</p>
 </li>
 </ul>
-<p data-line="157">The <a href="../../FlightOfThePhoenix/Scales/lab/receipt.json">prefix replay</a> counts addresses in $[1,W]$ coprime to $W$ with a repeated prime factor. The two filters remove different sets.</p>
+<p data-line="157">The <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../FlightOfThePhoenix/Scales/lab/receipt.json">prefix replay</a> counts addresses in $[1,W]$ coprime to $W$ with a repeated prime factor. The two filters remove different sets.</p>
 <table data-line="159">
 <thead>
 <tr>
@@ -294,7 +290,7 @@ $$</p>
 <p data-line="190">$$
 \mathcal{F}<em>{ij}(t) ;\xrightarrow{;\texttt{rscUnfoldQ};}; \mathbb{O}</em>{\mathbb{Q}} ;\xrightarrow{;\text{Smooth Gain} ;\times; \text{Mirror Matrix};}; (E_Z, \widetilde{O}_Z) ;\xrightarrow{;\text{Stitch B};}; \texttt{UniformSigmaSmoothPsi0Gate}.
 $$</p>
-<p data-line="194">The <a href="../../FlightOfThePhoenix/Scales/TurnoverRead.lean#L33">turnover theorem</a> recovers a visit after two known unit rotations. A lower bound on the observed signal and a uniform estimate of its error remain separate requirements.</p>
+<p data-line="194">The <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../FlightOfThePhoenix/Scales/TurnoverRead.lean#L33">turnover theorem</a> recovers a visit after two known unit rotations. A lower bound on the observed signal and a uniform estimate of its error remain separate requirements.</p>
 <h2 id="8-the-dragons-stripes--shadow--inverse-flicker-newton-scaling--shadow-energy" data-line="196">8. The Dragon's Stripes — Shadow / Inverse Flicker, Newton Scaling &amp; Shadow Energy</h2>
 <p data-line="198">Act LXXXVI uses $n=D_kG_k^k$ with $G_{k+1}(n)\mid G_k(n)$ and distinguishes the mod-12 rails $1,5$ from $7,11$. The table records proposed uses of the underlying identities.</p>
 <table data-line="200">
@@ -313,7 +309,7 @@ $$</p>
 </tr>
 <tr data-line="203">
 <td><strong>Newton Scaling (<code>x = D T²</code>) &amp; Exact RSC Role Shear</strong></td>
-<td><code>NewtonShadowStepGroupConstructors_v419</code> (<code>L446</code>) gives a distinct squarefree kernel $D$ for each address in a Legendre shell ($#{D(x) : N^2 &lt; x &lt; (N+1)^2} = 2N$, $\Omega(x) = \omega(D) + 2\Omega(T)$) and <code>newton_square_gear_step</code> (<a href="https://drive.google.com/file/d/1ETScXaHsPPTSt-UmDKl31BxEn8nL4EPI/view?usp=drivesdk">NewtonShadowBombEnergyAndFibGearBridge.lean</a> <code>L242</code>). The <a href="../../FlightOfThePhoenix/Scales/NewtonScale.lean#L74">RSC law</a> gives $(R', S', C') = (R/g,; Sm/g,; Cg)$ where $g = \gcd(m, R)$</td>
+<td><code>NewtonShadowStepGroupConstructors_v419</code> (<code>L446</code>) gives a distinct squarefree kernel $D$ for each address in a Legendre shell ($#{D(x) : N^2 &lt; x &lt; (N+1)^2} = 2N$, $\Omega(x) = \omega(D) + 2\Omega(T)$) and <code>newton_square_gear_step</code> (<a href="https://drive.google.com/file/d/1ETScXaHsPPTSt-UmDKl31BxEn8nL4EPI/view?usp=drivesdk">NewtonShadowBombEnergyAndFibGearBridge.lean</a> <code>L242</code>). The <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../FlightOfThePhoenix/Scales/NewtonScale.lean#L74">RSC law</a> gives $(R', S', C') = (R/g,; Sm/g,; Cg)$ where $g = \gcd(m, R)$</td>
 <td>Multiplying by $m^2$ preserves the Newton kernel $D$, <strong>but changes individual RSC roles whenever</strong> $g = \gcd(m, R) &gt; 1$ (e.g., $2 \cdot 2^2 = 8$ shifts the linear prime $2$ from $R$ into cube core $C$, inducing an $(e_1, e_2) \to e_4$ cross-axis shear in <code>OctQ</code>). Only when $\gcd(m, R) = 1$ does $m^2$ act purely on the $S$-axis ($e_2$).</td>
 </tr>
 <tr data-line="204">
@@ -334,13 +330,13 @@ $$</p>
 \text{Striped Wyrm } (n = D_k G_k^k,; \texttt{invFlickerZ} + \texttt{b_pulse_z} = 1) ;\xrightarrow{;\text{Newton } x = DT^2,; (R/g,, Sm/g,, Cg);}; \mathbb{O}_{\mathbb{Q}};((e_1,e_2)!\to! e_4,; e_7\text{-energy}) ;\xrightarrow{;\text{Origami } (E_Z, \widetilde{O}_Z);}; \text{Stitches A–C}.
 $$</p>
 <h2 id="9-scope-of-the-original-scale-map" data-line="215">9. Scope of the original scale map</h2>
-<p data-line="217">The <a href="../../FlightOfThePhoenix/Scales/README.md">Scales project</a> records 38 public theorems in six modules. Its <a href="../../FlightOfThePhoenix/Scales/lab/receipt.json">independent replay</a> covers 49,148 square steps and 23,220 increasing endpoint pairs. The counts describe that replay. The <a href="../../FlightOfThePhoenix/lean/KiraraOrigamiPrimeFoldAndPythagoreanMirrorBridge.lean">Origami</a> and <a href="../../FlightOfThePhoenix/lean/OctonionUnfoldProcessRefoldTunnelBridge.lean">octonion</a> modules have their own scope.</p>
+<p data-line="217">The <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../FlightOfThePhoenix/Scales/README.md">Scales project</a> records 38 public theorems in six modules. Its <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../FlightOfThePhoenix/Scales/lab/receipt.json">independent replay</a> covers 49,148 square steps and 23,220 increasing endpoint pairs. The counts describe that replay. The <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../FlightOfThePhoenix/lean/KiraraOrigamiPrimeFoldAndPythagoreanMirrorBridge.lean">Origami</a> and <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../FlightOfThePhoenix/lean/OctonionUnfoldProcessRefoldTunnelBridge.lean">octonion</a> modules have their own scope.</p>
 <ul data-line="219">
 <li>
 <p><strong>Earlier guardrails.</strong> Retain the counterexamples against (a) Step 9B.11's unrestricted all-base shell cap ($N = 58, k = 3, B = 12 \implies 253/250 &gt; 1$), (b) Step 9B.17's local blind vector $P(c+z) = z^2 - \delta^2$, (c) Step 9B.22's Arb residual smuggling inside $B$ and mask-5 <code>RC</code> overflow at $W = 510510$, (d) <code>H_PC</code>'s $p = 2$ golden-ratio zeros ($\sigma \approx 0.69424$), and (e) conflating <code>H_P</code> (<code>95</code>/<code>1,201</code> removed) with <code>H_{PQ}</code> (<code>5</code>/<code>34</code> removed) or assuming $m^2$ preserves $R, C$ when $\gcd(m, R) &gt; 1$.</p>
 </li>
 <li>
-<p data-line="221"><strong>Distinct ratios.</strong> The gap between two distinct reduced ratios is at least $1/(a_1a_2)$. Orientation within a ratio does not determine the sign of the sum over different ratios. The <a href="../../FlightOfThePhoenix/lean/IndependentFloor.lean#L30">observation bound</a> is a separate input even when the underlying form is positive semidefinite.</p>
+<p data-line="221"><strong>Distinct ratios.</strong> The gap between two distinct reduced ratios is at least $1/(a_1a_2)$. Orientation within a ratio does not determine the sign of the sum over different ratios. The <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../FlightOfThePhoenix/lean/IndependentFloor.lean#L30">observation bound</a> is a separate input even when the underlying form is positive semidefinite.</p>
 </li>
 </ul>
 <h2 id="10-phoenixclouds-phoenixangular-anchorsquare-and-crescent-bands" data-line="223">10. PhoenixClouds, PhoenixAngular, AnchorSquare and Crescent bands</h2>
@@ -414,10 +410,10 @@ $$</p>
 <h3 id="103-anchorsquare--octq-sign-safe-transport-52-verified-lean-theorems" data-line="279">10.3 AnchorSquare &amp; <code>OctQ</code> Sign-Safe Transport (52 Verified Lean Theorems)</h3>
 <ul data-line="281">
 <li>
-<p>The <a href="../../FlightOfThePhoenix/AnchorSquare/README.md">AnchorSquare project</a> contains 52 public theorems in four modules. Its <a href="../../FlightOfThePhoenix/AnchorSquare/VERIFY.md">five-center replay</a> passed two centers using unsigned bounds and five using signed Newton steps. Keep the sign alongside the energy.</p>
+<p>The <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../FlightOfThePhoenix/AnchorSquare/README.md">AnchorSquare project</a> contains 52 public theorems in four modules. Its <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../FlightOfThePhoenix/AnchorSquare/VERIFY.md">five-center replay</a> passed two centers using unsigned bounds and five using signed Newton steps. Keep the sign alongside the energy.</p>
 </li>
 <li>
-<p data-line="283"><a href="../../FlightOfThePhoenix/AnchorSquare/ThreeLanternOrigamiDragonStaffOctQBridge.lean">ThreeLanternOrigamiDragonStaffOctQBridge</a> proves the pole cancellation, the rational #085 floor, the tail cancellation and the angular square identity. The Fano product recovers $(W_{\rm arch},-W_{\rm prime}^{(p_0)},-W_{\rm prime}^{(p\ne p_0)})$ from slots $(e_6,e_5,e_3)$ on rational inputs. Its $e_7$ register records the bracket.</p>
+<p data-line="283"><a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../FlightOfThePhoenix/AnchorSquare/ThreeLanternOrigamiDragonStaffOctQBridge.lean">ThreeLanternOrigamiDragonStaffOctQBridge</a> proves the pole cancellation, the rational #085 floor, the tail cancellation and the angular square identity. The Fano product recovers $(W_{\rm arch},-W_{\rm prime}^{(p_0)},-W_{\rm prime}^{(p\ne p_0)})$ from slots $(e_6,e_5,e_3)$ on rational inputs. Its $e_7$ register records the bracket.</p>
 </li>
 </ul>
 <h3 id="104-crescent-bands-and-signed-sums" data-line="285">10.4 Crescent bands and signed sums</h3>
@@ -426,7 +422,7 @@ $$</p>
 k=Mj+\left\lfloor Mr/A\right\rfloor=\left\lfloor Ma/A\right\rfloor .
 $$</p>
 <p data-line="293">For $k&gt;0$, this puts $|\ln(n/Q)|$ in $(\ln(1+M/(k+1)),\ln(1+M/k)]$. At $k=0$ the upper endpoint is unbounded. Equal slot lengths generally give unequal log widths.</p>
-<p data-line="295"><a href="../../FlightOfThePhoenix/CrescentBands/BandRefold.lean#L62">BandRefold</a> handles any finite list of signed integer block totals. When five boxes are grouped as three and two, its $e_7$ term restores the interaction between groups. In general</p>
+<p data-line="295"><a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../FlightOfThePhoenix/CrescentBands/BandRefold.lean#L62">BandRefold</a> handles any finite list of signed integer block totals. When five boxes are grouped as three and two, its $e_7$ term restores the interaction between groups. In general</p>
 <p data-line="297">$$
 \left(\sum_\alpha G_\alpha\right)^2
 =\sum_\alpha G_\alpha^2+2\sum_{\alpha&lt;\beta}G_\alpha G_\beta .
@@ -435,7 +431,7 @@ $$</p>
 <p data-line="304">In the <a href="44625595896a.html">separate orientation replay</a> at $q=31$, the three cutoff pairs $(859,1073),(688,1341),(551,1675)$ partitioned the 211 prime powers in $[Q/2,2Q]\setminus{Q}$ into 103 positive and 108 negative cosine signs throughout $14.135\pm1/1024$. The fixed spline test below uses a different set of addresses.</p>
 <p data-line="306"><span id="phoenix"></span></p>
 <h2 id="11-phoenixrational-phoenixfactorial-phoenixcatalan-and-phoenixpronic" data-line="308">11. PhoenixRational, PhoenixFactorial, PhoenixCatalan and PhoenixPronic</h2>
-<p data-line="310"><strong>What the proof covers.</strong> A single polynomial has a positive floor throughout the moving interval. The actual digamma weight has a uniform error bound for every real height. Connecting the two still requires <a href="f2d4179201e0.html#comparison">one finite comparison</a> for this choice of spline, coefficients and normalization.</p>
+<p data-line="310"><strong>What the proof covers.</strong> A single polynomial has a positive floor throughout the moving interval. The actual digamma weight has a uniform error bound for every real height. Connecting the two still requires <a href="#comparison">one finite comparison</a> for this choice of spline, coefficients and normalization.</p>
 <table data-line="312">
 <thead>
 <tr>
@@ -448,62 +444,62 @@ $$</p>
 <tbody data-line="314">
 <tr>
 <td><a href="44625595896a.html">PhoenixBands</a></td>
-<td><a href="../../FlightOfThePhoenix/CrescentBands/BandRefold.lean">CrescentBands</a></td>
+<td><a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../FlightOfThePhoenix/CrescentBands/BandRefold.lean">CrescentBands</a></td>
 <td style="text-align:right">11</td>
 <td>Integer routing, cross terms and signed refolding</td>
 </tr>
 <tr data-line="315">
 <td><a href="601b44cd87ba.html">PhoenixRational</a></td>
-<td><a href="../../FlightOfThePhoenix/RationalCover/IntervalFloor.lean">RationalCover</a></td>
+<td><a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../FlightOfThePhoenix/RationalCover/IntervalFloor.lean">RationalCover</a></td>
 <td style="text-align:right">21</td>
 <td>Ordered-field floors for the two explicit polynomials</td>
 </tr>
 <tr data-line="316">
 <td><a href="3078457527be.html">PhoenixFactorial</a></td>
-<td><a href="../../FlightOfThePhoenix/FactorialPools/README.md">FactorialPools</a></td>
+<td><a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../FlightOfThePhoenix/FactorialPools/README.md">FactorialPools</a></td>
 <td style="text-align:right">31</td>
 <td>K-orial coefficients, real Taylor bounds, disjoint sums and fourth-moment reserve</td>
 </tr>
 <tr data-line="317">
 <td><a href="afb230997145.html">PhoenixCatalan</a></td>
-<td><a href="../../FlightOfThePhoenix/CatalanRail/README.md">CatalanRail</a></td>
+<td><a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../FlightOfThePhoenix/CatalanRail/README.md">CatalanRail</a></td>
 <td style="text-align:right">116</td>
 <td>Rail estimates, sign change, finite carrier, integral error and conditional transfer</td>
 </tr>
 <tr data-line="318">
 <td><a href="fb1d6abf3ef1.html">PhoenixPronic</a></td>
-<td><a href="../../FlightOfThePhoenix/PronicCauchy/README.md">PronicCauchy</a></td>
+<td><a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../FlightOfThePhoenix/PronicCauchy/README.md">PronicCauchy</a></td>
 <td style="text-align:right">55</td>
 <td>Harmonic prefix, paired shifts, optimized radius, signed integral estimates and conditional transfer</td>
 </tr>
 <tr data-line="319">
 <td><a href="c2b4cf34a5ea.html">PhoenixCofactors</a></td>
-<td><a href="../../FlightOfThePhoenix/ReciprocalCofactors/README.md">ReciprocalCofactors</a></td>
+<td><a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../FlightOfThePhoenix/ReciprocalCofactors/README.md">ReciprocalCofactors</a></td>
 <td style="text-align:right">37</td>
 <td>Reciprocal positions, square strides and the height-sensitive rail bound</td>
 </tr>
 <tr data-line="320">
 <td><a href="e5a27330f79b.html">PhoenixGrid</a></td>
-<td><a href="../../FlightOfThePhoenix/ReciprocalGrid/README.md">ReciprocalGrid</a></td>
+<td><a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../FlightOfThePhoenix/ReciprocalGrid/README.md">ReciprocalGrid</a></td>
 <td style="text-align:right">26</td>
 <td>K-orial coefficient, exact denominator rule, endpoint control and square form</td>
 </tr>
 <tr data-line="321">
 <td><a href="b9860f7a0dd3.html">PhoenixCells</a></td>
-<td><a href="../../FlightOfThePhoenix/PronicCells/README.md">PronicCells</a></td>
+<td><a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../FlightOfThePhoenix/PronicCells/README.md">PronicCells</a></td>
 <td style="text-align:right">38</td>
 <td>Shifted cells, half-kernel mass, integrated bounds and conditional midpoint transfer</td>
 </tr>
 </tbody>
 </table>
-<p data-line="323">The <strong>116</strong> are the public theorem checks in the ten CatalanRail modules, including seven <a href="../../FlightOfThePhoenix/CatalanRail/extract.py">locally rebuilt dependencies</a>. The <a href="../../FlightOfThePhoenix/CatalanRail/CHECK.log">Lean 4.36.0 check log</a> records warning checks and <code>leanchecker</code>. The <a href="../../FlightOfThePhoenix/CatalanRail/AXIOMS.log">axiom inventory</a> contains only standard axioms. The linked integer replays give separate numerical evidence.</p>
+<p data-line="323">The <strong>116</strong> are the public theorem checks in the ten CatalanRail modules, including seven <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../FlightOfThePhoenix/CatalanRail/extract.py">locally rebuilt dependencies</a>. The <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../FlightOfThePhoenix/CatalanRail/CHECK.log">Lean 4.36.0 check log</a> records warning checks and <code>leanchecker</code>. The <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../FlightOfThePhoenix/CatalanRail/AXIOMS.log">axiom inventory</a> contains only standard axioms. The linked integer replays give separate numerical evidence.</p>
 <h3 id="111-phoenixrational--which-sixteen-addresses-contribute" data-line="325">11.1 PhoenixRational · Which sixteen addresses contribute?</h3>
 <p data-line="327">Fix $q=2$, $h=\ln 4$, $L=1/2$ and spline order eight. Let $B$ be the convolution of eight unit-area boxes of width $L$, supported on $[-2,2]$. Use $t_0$ for the moving center, $t$ for the argument of the weight and $m$ for the pronic index. Put</p>
 <p data-line="329">$$
 G_{t_0}(x)=B(x)\cos(t_0x),\qquad
 F_{t_0}(x)=5G_{t_0}(x)-2G_{t_0}(x+h)-2G_{t_0}(x-h).
 $$</p>
-<p data-line="334">The prime sum weights each power $n=p^r$, $r\ge1$, by $2\ln p/\sqrt n$. Since $29&lt;4e^2&lt;30$, <a href="../../FlightOfThePhoenix/CatalanRail/Carrier.lean#L76">carrier_iff and row_off</a> give the exact finite support. The four sets below are disjoint.</p>
+<p data-line="334">The prime sum weights each power $n=p^r$, $r\ge1$, by $2\ln p/\sqrt n$. Since $29&lt;4e^2&lt;30$, <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../FlightOfThePhoenix/CatalanRail/Carrier.lean#L76">carrier_iff and row_off</a> give the exact finite support. The four sets below are disjoint.</p>
 <table data-line="336">
 <thead>
 <tr>
@@ -535,13 +531,13 @@ $$</p>
 </tr>
 </tbody>
 </table>
-<p data-line="343">Let $C(t_0)$ be the signed prime sum over the first ten addresses, including $4$. For the last six only the down-shift contributes. Set $f_n=\ln(n/4)$, $\alpha_n=4(\ln n)B(f_n)/\sqrt n\ge0$ and $A=W_{\rm arch}$. The <a href="../../FlightOfThePhoenix/CatalanRail/Carrier.lean#L132">signed identity</a> is</p>
+<p data-line="343">Let $C(t_0)$ be the signed prime sum over the first ten addresses, including $4$. For the last six only the down-shift contributes. Set $f_n=\ln(n/4)$, $\alpha_n=4(\ln n)B(f_n)/\sqrt n\ge0$ and $A=W_{\rm arch}$. The <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../FlightOfThePhoenix/CatalanRail/Carrier.lean#L132">signed identity</a> is</p>
 <p data-line="345">$$
 A(t_0)-W_{\rm prime}(t_0)
 =A(t_0)-C(t_0)+\sum_{b\in{12,18}}\sum_{n\in J_b}\alpha_n\cos(t_0 f_n).
 $$</p>
 <p data-line="350">The Wave-0 half-slot $4/(n-4)=1/2$ gives the first anchor $12$. The cut $4/(n-4)\ge1/3$ is exactly $n\le16$ on this wing. It separates the inner pair from the four outer addresses. The shared frequencies are $c_{12}=\ln3$ and $c_{18}=\ln(9/2)$. Both anchors are multiples of six. Neither must be a prime power.</p>
-<p data-line="352"><strong>Which cost moves?</strong> The inner pair carries about 98.39% of the residual mass. With <strong>all six</strong> centered at 12, addresses 17 and 19 contribute about 92.20% of the sixth moment. After shifting the outer pool to 18, all four outer addresses together contribute only about 2.83% of the new sixth moment. The <a href="../notes/PhoenixRational/lab/receipt.json">dyadic replay</a> bounds the reduction factor between 133.21 and 133.22.</p>
+<p data-line="352"><strong>Which cost moves?</strong> The inner pair carries about 98.39% of the residual mass. With <strong>all six</strong> centered at 12, addresses 17 and 19 contribute about 92.20% of the sixth moment. After shifting the outer pool to 18, all four outer addresses together contribute only about 2.83% of the new sixth moment. The <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · notes/PhoenixRational/lab/receipt.json">dyadic replay</a> bounds the reduction factor between 133.21 and 133.22.</p>
 <p data-line="354">For $9/2\le t_0\le18$, put $v=(t_0/18)^2\in[1/16,1]$. Each choice of pools gives one polynomial with 75 coefficients. The last column is a Lean theorem for the corresponding polynomial over the entire interval.</p>
 <table data-line="356">
 <thead>
@@ -555,18 +551,18 @@ $$</p>
 <tr>
 <td>12</td>
 <td style="text-align:right">0.000306668022</td>
-<td style="text-align:right"><a href="../../FlightOfThePhoenix/RationalCover/IntervalFloor.lean#L371">58,290,795</a> $/10^{12}$</td>
+<td style="text-align:right"><a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../FlightOfThePhoenix/RationalCover/IntervalFloor.lean#L371">58,290,795</a> $/10^{12}$</td>
 </tr>
 <tr data-line="359">
 <td>12 and 18</td>
 <td style="text-align:right">0.000335494007</td>
-<td style="text-align:right"><a href="../../FlightOfThePhoenix/RationalCover/IntervalFloor.lean#L649">112,718,947</a> $/10^{12}$</td>
+<td style="text-align:right"><a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../FlightOfThePhoenix/RationalCover/IntervalFloor.lean#L649">112,718,947</a> $/10^{12}$</td>
 </tr>
 </tbody>
 </table>
 <p data-line="361">Write $P(v)$ for the second polynomial. At 5 the second estimate retains about 99.85% of the independently evaluated gap of approximately 0.000335992871. The <a href="601b44cd87ba.html">construction</a> uses outward-rounded integer intervals and a regularized spatial integral. The polynomial theorem checks the exported coefficients.</p>
 <h3 id="112-phoenixfactorial--clear-the-taylor-denominators" data-line="363">11.2 PhoenixFactorial · Clear the Taylor denominators</h3>
-<p data-line="365">Use $P_s#$ for the first $s$ primes, $P_0#=1$, and $\Gamma_k=k!/P_{\pi(k)}#$. For $0\le j\le D$ the <a href="../../FlightOfThePhoenix/FactorialPools/ClockWeights.lean#L15">K-orial clearing rule</a> partitions the integers from $j+1$ to $D$ into primes and the remaining factors.</p>
+<p data-line="365">Use $P_s#$ for the first $s$ primes, $P_0#=1$, and $\Gamma_k=k!/P_{\pi(k)}#$. For $0\le j\le D$ the <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../FlightOfThePhoenix/FactorialPools/ClockWeights.lean#L15">K-orial clearing rule</a> partitions the integers from $j+1$ to $D$ into primes and the remaining factors.</p>
 <p data-line="367">$$
 C_{D,j}=K(j+1,D-j)=\prod_{j&lt;i\le D}i
 =\frac{D!}{j!}
@@ -579,7 +575,7 @@ $$</p>
 R_{b,j}=\sum_{n\in J_b}\alpha_n u_n^j,\qquad
 A_{b,j}=\sum_{n\in J_b}\alpha_n |u_n|^j .
 $$</p>
-<p data-line="383">The <a href="../../FlightOfThePhoenix/FactorialPools/PoolTaylor.lean">Taylor and disjoint-sum bounds</a> give, for any positive integer order $D$,</p>
+<p data-line="383">The <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../FlightOfThePhoenix/FactorialPools/PoolTaylor.lean">Taylor and disjoint-sum bounds</a> give, for any positive integer order $D$,</p>
 <p data-line="385">$$
 \begin{aligned}
 \mathcal J_D(t_0)&amp;=\sum_b\sum_{j=0}^{D-1} C_{D,j},t_0^jR_{b,j}
@@ -589,18 +585,18 @@ E_D(t_0)&amp;=|t_0|^D\sum_b A_{b,D},\
 &amp;\le E_D(t_0).
 \end{aligned}
 $$</p>
-<p data-line="395">The odd moments retain their signs. The fourth moment already present in the degree-five approximation gives $A_{b,6}\le d_b^2 R_{b,4}\le d_b^6 R_{b,0}$. In the <a href="../notes/PhoenixFactorial/lab/receipt.json">integer replay</a> the first replacement costs at most $608764710,v^3/10^{12}$ after dividing by $6!$. <a href="../../FlightOfThePhoenix/FactorialPools/FourthReserve.lean#L124">FourthReserve</a> proves</p>
+<p data-line="395">The odd moments retain their signs. The fourth moment already present in the degree-five approximation gives $A_{b,6}\le d_b^2 R_{b,4}\le d_b^6 R_{b,0}$. In the <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · notes/PhoenixFactorial/lab/receipt.json">integer replay</a> the first replacement costs at most $608764710,v^3/10^{12}$ after dividing by $6!$. <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../FlightOfThePhoenix/FactorialPools/FourthReserve.lean#L124">FourthReserve</a> proves</p>
 <p data-line="397">$$
 P(v)-\frac{608764710}{10^{12}}v^3\ \ge\ \frac{112570323}{10^{12}} .
 $$</p>
 <p data-line="401">This keeps 99.87% of the original polynomial floor. Retaining $v^3$ matters. Charging every center as if $t_0=18$ loses the positive lower estimate at 5.</p>
 <h3 id="113-promotion-or-bisection" data-line="403">11.3 Promotion or bisection?</h3>
-<p data-line="405"><a href="../../FlightOfThePhoenix/CatalanRail/PoolChoice.lean#L9">PoolChoice</a> distinguishes the following two decisions for $T&gt;0$. Both compare error allowances. Changing the anchors or order also changes the signed polynomial.</p>
+<p data-line="405"><a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../FlightOfThePhoenix/CatalanRail/PoolChoice.lean#L9">PoolChoice</a> distinguishes the following two decisions for $T&gt;0$. Both compare error allowances. Changing the anchors or order also changes the signed polynomial.</p>
 <ul data-line="407">
 <li>On the same positive <strong>radius bound</strong>, order $D+2$ beats halving the logarithmic radius at order $D$ precisely when $2^D(Td)^2&lt;(D+1)(D+2)$. Equality is a tie. At $D=6$ this reads $(Td)^2&lt;7/8$.</li>
 <li>For the <strong>actual absolute moments</strong>, promote precisely when $T^2A_{b,D+2}&lt;(D+1)(D+2)(A_{L,D}+A_{R,D})$, with the two child moments evaluated about their new anchors. A split into equal Crescent slots need not halve the log radius.</li>
 </ul>
-<p data-line="410">The <a href="../notes/PhoenixCatalan/lab/receipt.json">512-bit replay</a> uses $T=18$, $D=6$ and child frequencies $c_b\pm d_b/2$. The radius rule selects bisection twice. The measured moment allowances give different choices.</p>
+<p data-line="410">The <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · notes/PhoenixCatalan/lab/receipt.json">512-bit replay</a> uses $T=18$, $D=6$ and child frequencies $c_b\pm d_b/2$. The radius rule selects bisection twice. The measured moment allowances give different choices.</p>
 <table data-line="412">
 <thead>
 <tr>
@@ -657,7 +653,7 @@ a_{N_m}=(2m+1)^2,\qquad
 $$</p>
 <p data-line="462">For $m=2$, the six terms use $1,5,9,13,17,21$ and leave $25$ as the first unused rail value. At $m=3$, append $25,29,33,37,41,45$. The next value is $49$. This explains $D_2(0)=25^2=625$ and $D_3(0)=49^2=2401$ without fitting a constant.</p>
 <h3 id="115-one-approximation-for-every-real-height" data-line="464">11.5 One approximation for every real height</h3>
-<p data-line="466">Let $z(t)=1/4+it/2$, $z_m=z(t)+N_m=(a_{N_m}+2it)/4$ and $w(t)=\Re\psi(z(t))-\ln\pi$. The <a href="../../FlightOfThePhoenix/CatalanRail/DigammaShift.lean#L108">finite recurrence</a> gives</p>
+<p data-line="466">Let $z(t)=1/4+it/2$, $z_m=z(t)+N_m=(a_{N_m}+2it)/4$ and $w(t)=\Re\psi(z(t))-\ln\pi$. The <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../FlightOfThePhoenix/CatalanRail/DigammaShift.lean#L108">finite recurrence</a> gives</p>
 <p data-line="468">$$
 w(t)=\Re\psi(z_m)-\ln\pi-S_m(t),\qquad
 |z_m|^2=\frac{D_m(t)}{16}.
@@ -668,7 +664,7 @@ $$</p>
 \frac12\ln!\left(\frac{D}{16\pi^2}\right)
 -\frac{2a}{D}-\frac{4(a^2-4t^2)}{3D^2}-S_m(t).}
 $$</p>
-<p data-line="481">The <a href="../../FlightOfThePhoenix/CatalanRail/RailRational.lean#L14">general pronic theorem</a> uses the complex form. The <a href="../../FlightOfThePhoenix/CatalanRail/ArchimedeanMomentBracket.lean#L379">six-step theorem</a> expands the real expression. For every integer $m\ge2$ and every $t\in\mathbb R$,</p>
+<p data-line="481">The <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../FlightOfThePhoenix/CatalanRail/RailRational.lean#L14">general pronic theorem</a> uses the complex form. The <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../FlightOfThePhoenix/CatalanRail/ArchimedeanMomentBracket.lean#L379">six-step theorem</a> expands the real expression. For every integer $m\ge2$ and every $t\in\mathbb R$,</p>
 <p data-line="483">$$
 \boxed{|w(t)-\mathcal W_m(t)|\le
 \left(\frac{8}{5D_m(t)}\right)^2
@@ -682,14 +678,14 @@ $$</p>
 <p data-line="496">The square applies to the entire fraction. Its inner denominator starts at $5\cdot5^4=5^5$. The number $25$ in $64/(25D^2)$ comes from the separate coefficient calculation below.</p>
 <p data-line="498"><span id="coefficient"></span></p>
 <h3 id="116-where-the-coefficient-6425-comes-from" data-line="500">11.6 Where the coefficient $64/25$ comes from</h3>
-<p data-line="502">The finite shift is exact. The error enters when approximating the shifted digamma. The local <a href="../../FlightOfThePhoenix/CatalanRail/DigammaShift.lean#L35">derivative identity</a> and <a href="../../FlightOfThePhoenix/CatalanRail/DigammaShift.lean#L43">Cauchy bound</a> give, for $\Re z\ge6$,</p>
+<p data-line="502">The finite shift is exact. The error enters when approximating the shifted digamma. The local <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../FlightOfThePhoenix/CatalanRail/DigammaShift.lean#L35">derivative identity</a> and <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../FlightOfThePhoenix/CatalanRail/DigammaShift.lean#L43">Cauchy bound</a> give, for $\Re z\ge6$,</p>
 <p data-line="504">$$
 \psi(z)=\log z-\frac1{2z}-\frac1{12z^2}
 +\frac1{120 z^4}-\frac1{252 z^6}+R'(z),
 \qquad |R'(z)|\le\frac1{2000|z|^4}.
 $$</p>
 <p data-line="510">The factors $120$ and $252$ arise by differentiating $-1/(360z^3)$ and $1/(1260z^5)$. On the unit circle about $z$, each point $v$ satisfies $\Re v\ge5$ and $|v|\ge4|z|/5$. The Burner-7 bound for the log-Gamma remainder then permits $2000$ because $1008\cdot5\cdot(4/5)^4\ge2000$. The unit Cauchy radius transfers that bound to the derivative.</p>
-<p data-line="512">When the approximation ends at $z^{-2}$, <a href="../../FlightOfThePhoenix/CatalanRail/DigammaShift.lean#L71">digamma_bound</a> pays for all three remaining terms in absolute value. Since $|z|\ge6$,</p>
+<p data-line="512">When the approximation ends at $z^{-2}$, <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../FlightOfThePhoenix/CatalanRail/DigammaShift.lean#L71">digamma_bound</a> pays for all three remaining terms in absolute value. Since $|z|\ge6$,</p>
 <p data-line="514">$$
 \underbrace{\frac1{120}}<em>{\text{fourth power}}
 +\underbrace{\frac1{252\cdot36}}</em>{\text{sixth power}}
@@ -700,16 +696,16 @@ $$</p>
 $$</p>
 <p data-line="523">The rational upper bound $1/100$ contains deliberate slack. Writing $1/100=(6/5)/120$ is an arithmetic identity. The proof requires no independent $6/5$ sector estimate or alternating-sign assumption. The new allowance is exactly $3/10$ of $128/(15D_m(t)^2)$. That 70% reduction compares bounds on analytic truncation error. Floating-point noise plays no role.</p>
 <h3 id="117-the-signed-catalan-rail" data-line="525">11.7 The signed Catalan rail</h3>
-<p data-line="527">For $|s|\le|t|$ and <strong>any</strong> finite $n$, <a href="../../FlightOfThePhoenix/CatalanRail/MonotoneRail.lean#L40">signed_rail_gain</a> proves</p>
+<p data-line="527">For $|s|\le|t|$ and <strong>any</strong> finite $n$, <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../FlightOfThePhoenix/CatalanRail/MonotoneRail.lean#L40">signed_rail_gain</a> proves</p>
 <p data-line="529">$$
 w(t)-w(s)\ge\sum_{k&lt;n}4a_k
 \left(\frac1{a_k^2+4s^2}-\frac1{a_k^2+4t^2}\right).
 $$</p>
 <p data-line="534">Every term on the right is nonnegative. When $|s|&lt;|t|$, the first term alone is strictly positive. Thus a signed finite sum controls an entire interval, even though the approximation in §11.5 had a two-sided error.</p>
-<p data-line="536">At rational heights the rail terms are rational. <a href="../../FlightOfThePhoenix/CatalanRail/LogSqrtBSplineEnclosures.lean">The elementary brackets</a> enclose logarithms and square roots and control the centered spline. For $\theta=(b-a)/(b+a)$ with $0&lt;a\le b$, the log expansion through $K$ terms has remainder between zero and $2\theta^{2K+1}/((2K+1)(1-\theta^2))$. Combining <a href="../../FlightOfThePhoenix/CatalanRail/RailRational.lean#L54">rational enclosures</a> at the endpoints with <a href="../../FlightOfThePhoenix/CatalanRail/MonotoneRail.lean#L79">weight_box</a> covers all intervening real absolute heights. Neither $\pi$ nor the logarithms need be rational.</p>
-<p data-line="538">With 18 series terms and rational bounds on $\pi$, <a href="../../FlightOfThePhoenix/CatalanRail/MonotoneRail.lean#L115">single_crossing</a> locates the <strong>unique positive zero of the archimedean weight</strong> strictly between $6.2898$ and $6.2899$. The weight is negative below that absolute height and positive above it. This sign change concerns $w$ alone and does not identify a zeta zero.</p>
+<p data-line="536">At rational heights the rail terms are rational. <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../FlightOfThePhoenix/CatalanRail/LogSqrtBSplineEnclosures.lean">The elementary brackets</a> enclose logarithms and square roots and control the centered spline. For $\theta=(b-a)/(b+a)$ with $0&lt;a\le b$, the log expansion through $K$ terms has remainder between zero and $2\theta^{2K+1}/((2K+1)(1-\theta^2))$. Combining <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../FlightOfThePhoenix/CatalanRail/RailRational.lean#L54">rational enclosures</a> at the endpoints with <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../FlightOfThePhoenix/CatalanRail/MonotoneRail.lean#L79">weight_box</a> covers all intervening real absolute heights. Neither $\pi$ nor the logarithms need be rational.</p>
+<p data-line="538">With 18 series terms and rational bounds on $\pi$, <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../FlightOfThePhoenix/CatalanRail/MonotoneRail.lean#L115">single_crossing</a> locates the <strong>unique positive zero of the archimedean weight</strong> strictly between $6.2898$ and $6.2899$. The weight is negative below that absolute height and positive above it. This sign change concerns $w$ alone and does not identify a zeta zero.</p>
 <h3 id="118-integrated-error-and-the-next-pronic-shift" data-line="540">11.8 Integrated error and the next pronic shift</h3>
-<p data-line="542">Use $K(x)=\operatorname{sinc}(x/4)^8$ with $\operatorname{sinc}(y)=\sin(y)/y$ and value 1 at zero. For $h=\ln4$, the <a href="../../FlightOfThePhoenix/CatalanRail/MomentTails.lean#L104">shifted moment identity</a> is</p>
+<p data-line="542">Use $K(x)=\operatorname{sinc}(x/4)^8$ with $\operatorname{sinc}(y)=\sin(y)/y$ and value 1 at zero. For $h=\ln4$, the <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../FlightOfThePhoenix/CatalanRail/MomentTails.lean#L104">shifted moment identity</a> is</p>
 <p data-line="544">$$
 \begin{aligned}
 (M_0,M_c,M_s)(t_0)&amp;=
@@ -722,7 +718,7 @@ $$</p>
 A_{m,R}(t_0)=\int_{-R}^R K(x),[5-4\cos(h(t_0+x))],
 \mathcal W_m(t_0+x),\frac{dx}{2\pi}.
 $$</p>
-<p data-line="559">For $|t_0|\le T$ and $R\ge4$, <a href="../../FlightOfThePhoenix/CatalanRail/MomentTails.lean#L117">each half-tail</a> costs at most $U(T,R)$ before the normalization and angular factor. The <a href="../../FlightOfThePhoenix/CatalanRail/MomentTails.lean#L139">central mass</a> is at most $64/7$. Substitution of the uniform pointwise bound gives the following estimate on paper for every $m\ge2$.</p>
+<p data-line="559">For $|t_0|\le T$ and $R\ge4$, <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../FlightOfThePhoenix/CatalanRail/MomentTails.lean#L117">each half-tail</a> costs at most $U(T,R)$ before the normalization and angular factor. The <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../FlightOfThePhoenix/CatalanRail/MomentTails.lean#L139">central mass</a> is at most $64/7$. Substitution of the uniform pointwise bound gives the following estimate on paper for every $m\ge2$.</p>
 <p data-line="561">$$
 \begin{aligned}
 U(T,R)&amp;=4^8\left(\frac{7+T}{7R^7}+\frac1{6R^6}\right),\
@@ -730,7 +726,7 @@ U(T,R)&amp;=4^8\left(\frac{7+T}{7R^7}+\frac1{6R^6}\right),\
 \frac9{2\pi}\left(2U(T,R)+\frac{64}{7}\frac{64}{25(2m+1)^8}\right).
 \end{aligned}
 $$</p>
-<p data-line="569"><strong>Lean integrates the $m=2$ case.</strong> For $R=128$ and $|t_0|\le18$, <a href="../../FlightOfThePhoenix/CatalanRail/MomentTails.lean#L217">all_three_moments</a> bounds each moment error by $10^{-5}$ and <a href="../../FlightOfThePhoenix/CatalanRail/PhysicalIntervalComparison.lean#L22">arch_finite</a> bounds the joint error strictly below $9/10^5$. The later rows substitute new shifts into the estimate above with $\pi&gt;3$. All displayed error ceilings round outward.</p>
+<p data-line="569"><strong>Lean integrates the $m=2$ case.</strong> For $R=128$ and $|t_0|\le18$, <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../FlightOfThePhoenix/CatalanRail/MomentTails.lean#L217">all_three_moments</a> bounds each moment error by $10^{-5}$ and <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../FlightOfThePhoenix/CatalanRail/PhysicalIntervalComparison.lean#L22">arch_finite</a> bounds the joint error strictly below $9/10^5$. The later rows substitute new shifts into the estimate above with $\pi&gt;3$. All displayed error ceilings round outward.</p>
 <table data-line="571">
 <thead>
 <tr>
@@ -785,7 +781,7 @@ $$</p>
 <p data-line="578">The composite base 9 works too. At $m=3$ the exact uniform pointwise ceiling is $64/144120025$. The ratio of the two <strong>maximum allowances</strong> from $m=2$ to $m=3$ is $(7/5)^8\approx14.76$. At fixed height the ratio is $((2401+4t^2)/(625+4t^2))^2$, which tends to 1 as $|t|\to\infty$. At fixed cutoff $R$ the two spectral tails remain even when the pointwise allowance tends to zero.</p>
 <p data-line="580"><span id="comparison"></span></p>
 <h3 id="119-the-remaining-finite-comparison" data-line="582">11.9 The remaining finite comparison</h3>
-<p data-line="584">In <a href="../../FlightOfThePhoenix/CatalanRail/PhysicalIntervalComparison.lean#L48">PhysicalIntervalComparison.lean</a>, <code>finiteArch</code> is $A_{2,128}$ and <code>kept</code> is $C$. To apply <a href="../../FlightOfThePhoenix/CatalanRail/PhysicalIntervalComparison.lean#L52">transfer</a> throughout the interval, prove the following single inequality for every $9/2\le t_0\le18$.</p>
+<p data-line="584">In <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../FlightOfThePhoenix/CatalanRail/PhysicalIntervalComparison.lean#L48">PhysicalIntervalComparison.lean</a>, <code>finiteArch</code> is $A_{2,128}$ and <code>kept</code> is $C$. To apply <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../FlightOfThePhoenix/CatalanRail/PhysicalIntervalComparison.lean#L52">transfer</a> throughout the interval, prove the following single inequality for every $9/2\le t_0\le18$.</p>
 <p data-line="586">$$
 \boxed{720,P((t_0/18)^2)\le
 720\left(A_{2,128}(t_0)-C(t_0)+\frac1{100000}\right)
@@ -798,7 +794,7 @@ A(t_0)-W_{\rm prime}(t_0)&gt;
 =\frac{12718947}{10^{12}}.
 $$</p>
 <p data-line="600"><strong>What changes at $m=3$?</strong> With a projected joint allowance of $0.0000061$, the polynomial floor leaves $0.000106618947$ <strong>before</strong> the separate comparison allowance. Keeping that allowance gives a projected $0.000096618947$ <strong>after</strong> both deductions. A changed approximant requires a new comparison with the same polynomial.</p>
-<p data-line="602">The existing Lean endpoint is <a href="../../FlightOfThePhoenix/CatalanRail/PhysicalIntervalComparison.lean#L63">positivity_of_finite_comparison</a>. Its premise remains to be established. A route through the earlier spatial calculation must justify the transformation to the spectral integral with the same box normalization, $2\pi$ factor, owner coefficients, and tail charges. Uniformity over growing support and unbounded centers is a separate question.</p>
+<p data-line="602">The existing Lean endpoint is <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../FlightOfThePhoenix/CatalanRail/PhysicalIntervalComparison.lean#L63">positivity_of_finite_comparison</a>. Its premise remains to be established. A route through the earlier spatial calculation must justify the transformation to the spectral integral with the same box normalization, $2\pi$ factor, owner coefficients, and tail charges. Uniformity over growing support and unbounded centers is a separate question.</p>
 <p data-line="604"><span id="next-estimate"></span></p>
 <h3 id="1110-signed-corrections-at-fixed-radius" data-line="606">11.10 Signed corrections at fixed radius</h3>
 <p data-line="608"><strong>Original paper derivation outside the 116 checks.</strong> The derivative identity in §11.6 supplies two signed terms that the earlier estimate bounds absolutely. Keep them in the main expression. With $a=(2m+1)^2$, $y=2t$ and $D=a^2+y^2$, define</p>
@@ -827,12 +823,12 @@ $$</p>
 <h3 id="1111-the-4-5-6-interlock-and-the-moving-radius" data-line="640">11.11 The 4, 5, 6 interlock and the moving radius</h3>
 <p data-line="642"><strong>Jesse’s harmonic prefix.</strong> The lengths $n!$ and $W(n)=P_{\pi(n)}#$ agree exactly through cutoff $n=3$. Only $3!=6$ among those equal lengths contains a conditional prime strictly inside it. The eligible positions are ${1,5}$, the primes are ${2,3,5}$ and the intersection is ${5}$. At 4 the first repeated-prime square enters the extra factor $\Gamma_4=\Gamma_5=4$. The masks for $n!$ and $W(n)$ still agree on every set of addresses. They lose equality of lengths at $n=4$.</p>
 <p data-line="644">For a prime $p$, eligibility at cutoff $n$ is exactly $n&lt;p$. Thus $5$ survives at cutoffs 3 and 4 and becomes a generator at cutoff 5. Both 4 and 5 have $(\mathrm{fLog},\mathrm{pLog})=(2,1)$. The clocks advance together at 6. The next separate advances occur at 24 and 30. The identity $\ln(n!)=\ln W(n)+\ln\Gamma_n$ concerns the sizes of the products. The inverse clocks record the indices of completed steps.</p>
-<p data-line="646">For <strong>every</strong> primorial $W=W(n)$ with $n\ge2$, put $b=(W-2)/4$. Squarefreeness makes $b$ an integer, and <a href="../../FlightOfThePhoenix/PronicCauchy/HarmonicPrefix.lean#L104">paired_rails</a> gives</p>
+<p data-line="646">For <strong>every</strong> primorial $W=W(n)$ with $n\ge2$, put $b=(W-2)/4$. Squarefreeness makes $b$ an integer, and <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../FlightOfThePhoenix/PronicCauchy/HarmonicPrefix.lean#L104">paired_rails</a> gives</p>
 <p data-line="648">$$
 (W-1)^2=4bW+1,\qquad (W+1)^2=4(b+1)W+1.
 $$</p>
 <p data-line="652">At $W=6$ these are the pronic shifts 6 and 12. At $W=30$ they become 210 and 240. Primality of the neighboring addresses requires a separate check.</p>
-<p data-line="654">The cube satisfies $r^3=r!+r$ <strong>exactly when $r=5$</strong> in $\mathbb N$. <a href="../../FlightOfThePhoenix/PronicCauchy/HarmonicPrefix.lean#L127">The Lean proof</a> checks the small cases and proves that $(r-2)!&gt;r+1$ from $r=6$ onward. Thus</p>
+<p data-line="654">The cube satisfies $r^3=r!+r$ <strong>exactly when $r=5$</strong> in $\mathbb N$. <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../FlightOfThePhoenix/PronicCauchy/HarmonicPrefix.lean#L127">The Lean proof</a> checks the small cases and proves that $(r-2)!&gt;r+1$ from $r=6$ onward. Thus</p>
 <p data-line="656">$$
 \boxed{\frac{16}{125}=\frac{(2^2)^2}{5^3}
 =\frac{\Gamma_5^2}{5!+5},\qquad 5^3-5=4\cdot5\cdot6=5!.}
@@ -841,14 +837,14 @@ $$</p>
 <p data-line="663">$$
 5^5-(6-y)y^5=(y-5)^2(y^4+4y^3+15y^2+50y+125)
 $$</p>
-<p data-line="667">forces the optimum $u=1/6$ within this estimate. The exponent 5 comes from one real-part factor and four norm factors. The pronic base $r=2m+1$ varies independently. <a href="../../FlightOfThePhoenix/PronicCauchy/ScaledCircle.lean#L96">point_error</a> proves</p>
+<p data-line="667">forces the optimum $u=1/6$ within this estimate. The exponent 5 comes from one real-part factor and four norm factors. The pronic base $r=2m+1$ varies independently. <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../FlightOfThePhoenix/PronicCauchy/ScaledCircle.lean#L96">point_error</a> proves</p>
 <p data-line="669">$$
 |w(t)-\mathcal W_m^+(t)|\le\frac{C}{r^4D_m(t)^2}\le\frac C{r^{12}},
 \qquad C=\frac{4^6,6^6}{1008\cdot5^5}=\frac{1327104}{21875}.
 $$</p>
-<p data-line="674">The simpler coefficient $(r-1)^2/r^3$ strictly dominates $C/r^4$ beginning at <strong>exactly 5</strong> among positive integer bases. This follows from $4\cdot3^2&lt;C&lt;5\cdot4^2$ and <a href="../../FlightOfThePhoenix/PronicCauchy/ScaledCircle.lean#L127">first_scale</a>. Thus $16/125$ also has a role independent of the original rounding.</p>
-<p data-line="676">For $|t_0|\le18$ and $R=128$, <a href="../../FlightOfThePhoenix/PronicCauchy/PronicWindow.lean#L84">locked_windows</a> proves joint errors strictly below $0.000003264290$ for six terms and $0.000000065741$ for twelve. These include both spectral tails. The $56.69$-fold change applies to the uniform pointwise allowance.</p>
-<p data-line="678"><strong>Next proof.</strong> Establish <a href="../../FlightOfThePhoenix/PronicCauchy/PronicWindow.lean#L92">checkAt</a> with $m=3$, $R=128$, $\varepsilon=10^{-5}$ throughout $[9/2,18]$. This is §11.9 with the corrected twelve-term integral in place of the original six-term one. If proved, the physical floor exceeds $0.000102653206$. The <a href="fb1d6abf3ef1.html">full derivation and replay</a> distinguish the verified estimates from this remaining comparison.</p>
+<p data-line="674">The simpler coefficient $(r-1)^2/r^3$ strictly dominates $C/r^4$ beginning at <strong>exactly 5</strong> among positive integer bases. This follows from $4\cdot3^2&lt;C&lt;5\cdot4^2$ and <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../FlightOfThePhoenix/PronicCauchy/ScaledCircle.lean#L127">first_scale</a>. Thus $16/125$ also has a role independent of the original rounding.</p>
+<p data-line="676">For $|t_0|\le18$ and $R=128$, <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../FlightOfThePhoenix/PronicCauchy/PronicWindow.lean#L84">locked_windows</a> proves joint errors strictly below $0.000003264290$ for six terms and $0.000000065741$ for twelve. These include both spectral tails. The $56.69$-fold change applies to the uniform pointwise allowance.</p>
+<p data-line="678"><strong>Next proof.</strong> Establish <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../FlightOfThePhoenix/PronicCauchy/PronicWindow.lean#L92">checkAt</a> with $m=3$, $R=128$, $\varepsilon=10^{-5}$ throughout $[9/2,18]$. This is §11.9 with the corrected twelve-term integral in place of the original six-term one. If proved, the physical floor exceeds $0.000102653206$. The <a href="fb1d6abf3ef1.html">full derivation and replay</a> distinguish the verified estimates from this remaining comparison.</p>
 <h3 id="1112-the-common-cofactor-on-reciprocal-bands" data-line="680">11.12 The common cofactor on reciprocal bands</h3>
 <p data-line="682">Write $B=2m+1$, $\rho=B^2/24$ and $s=1/\rho$. For $B$ coprime to 6 the radius is $P(B)+1/24$, where $P(B)=(B^2-1)/24$ is the kernel’s pentagonal coordinate. On the remaining odd bases the fractional part is $3/8$.</p>
 <p data-line="684">For $W=P_n#$, $n\ge2$, let $a=W/6$ and $j=(W-2)/4$. The quotients of the two neighboring squares are exactly $aj,a(j+1)$. Their greatest common divisor is $a$. On the physical ruler the squares occupy slot 1 in consecutive waves of width $4W$. On the reciprocal ruler $s_\pm=24/(W\pm1)^2$ they give the same #085 reading</p>
@@ -856,7 +852,7 @@ $$</p>
 \frac{s_+}{s_--s_+}=j+\frac{1}{4W}.
 $$</p>
 <p data-line="690">Scaling both bases by $c$ moves the slot to $c^2$ and the stride to $4Wc^2$. The fraction survives even if promotion blocks the physical visit. For $W=6$, $c=5$, the squares $625,1225$ occupy slot 25 on stride 600. This is a unit slot on 6 and is blocked on 30.</p>
-<p data-line="692">The Cauchy constant is exactly $(4!)^6/(7!,5^4)$. For $L_m(t)=4B^2/(B^4+4t^2)$, the first omitted rational rail, <a href="../../FlightOfThePhoenix/ReciprocalCofactors/CofactorEstimate.lean#L85">the new analytic bound</a> reads</p>
+<p data-line="692">The Cauchy constant is exactly $(4!)^6/(7!,5^4)$. For $L_m(t)=4B^2/(B^4+4t^2)$, the first omitted rational rail, <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../FlightOfThePhoenix/ReciprocalCofactors/CofactorEstimate.lean#L85">the new analytic bound</a> reads</p>
 <p data-line="694">$$
 |w(t)-\mathcal W_m^+(t)|\le H(s,t)
 =\frac{s^4 L_m(t)^2}{87500}
@@ -868,17 +864,17 @@ $$</p>
 <p data-line="706">$$
 35H_B(t)=\left(\frac{1152}{25B^2(B^4+4t^2)}\right)^2.
 $$</p>
-<p data-line="710">For $B$ coprime to 6 and $2|t|=u/v$ in lowest terms, the <a href="../../FlightOfThePhoenix/ReciprocalGrid/DenominatorRule.lean#L63">exact criterion</a> is</p>
+<p data-line="710">For $B$ coprime to 6 and $2|t|=u/v$ in lowest terms, the <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../FlightOfThePhoenix/ReciprocalGrid/DenominatorRule.lean#L63">exact criterion</a> is</p>
 <p data-line="712">$$
 H_B(t)\in\mathrm{Gven}<em>{\le3}/\mathrm{Pven}</em>{&gt;3}
 \quad\Longleftrightarrow\quad \mathrm{PvenPart}_3(v)\mid 5B.
 $$</p>
-<p data-line="717">Thus at the twelve-term shift $B=7$ the rough part may be $1,5,7,35$. Every dyadic endpoint qualifies. A <a href="../../FlightOfThePhoenix/ReciprocalGrid/DenominatorRule.lean#L98">single eligible point</a> bounds the remainder throughout a spectral cell when it minimizes absolute height there. Use zero on cells containing zero. The <a href="e5a27330f79b.html">report and trial table</a> separate changes in the base from changes in the Cauchy radius. The signed comparison of §11.11 still requires the physical integral.</p>
+<p data-line="717">Thus at the twelve-term shift $B=7$ the rough part may be $1,5,7,35$. Every dyadic endpoint qualifies. A <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../FlightOfThePhoenix/ReciprocalGrid/DenominatorRule.lean#L98">single eligible point</a> bounds the remainder throughout a spectral cell when it minimizes absolute height there. Use zero on cells containing zero. The <a href="e5a27330f79b.html">report and trial table</a> separate changes in the base from changes in the Cauchy radius. The signed comparison of §11.11 still requires the physical integral.</p>
 <h3 id="1114-the-nearest-height-moves-with-the-integration-offset" data-line="719">11.14 The nearest height moves with the integration offset</h3>
-<p data-line="721">When $t_0\in[l,r]$ and $x\in[a,b]$, the closest absolute spectral height is $\delta=\max(0,l+a,-r-b)$. The <a href="../../FlightOfThePhoenix/PronicCells/ShiftedCells.lean#L70">physical cell theorem</a> applies $H_B(\delta)$ to the kernel mass of that interval. Dyadic endpoints preserve the cutoff-three grid for every base coprime to six. The <a href="../notes/PhoenixCells/explorer.html">interactive view</a> shows the transition at zero.</p>
-<p data-line="723">The order-five factorial bound gives $\int_0^R\mathrm{sinc}^8(x/4),dx&lt;151/50$ for $R\ge8$. For $t_0\in[9/2,18]$ the negative half may cross zero, while the positive half starts at height at least $9/2$. The <a href="../../FlightOfThePhoenix/PronicCells/PronicPhysicalIntervalClosure.lean#L47">two-sided estimate</a> with both tails costs less than $45011/10^{12}$ at $B=7,R=128$. The <a href="b9860f7a0dd3.html#4-the-remaining-signed-comparison">conditional floor</a> is now $102673936/10^{12}$. The physical curvature bounds and the signed midpoint comparison over a covering family of centers remain to be proved for this quadrature route.</p>
-<p data-line="725"><a href="f2d4179201e0.html#phoenix">Return to the proof inventory</a> · <a href="0c349638f6b2.html">Phoenix restart</a> · <a href="../../FlightOfThePhoenix/CatalanRail/README.md">CatalanRail reproduction instructions</a></p>
-<nav><a href="../index.html">All reports</a><a href="../Generalized_Ouroboros_Scales_v409.md">Markdown</a></nav></article><script>
+<p data-line="721">When $t_0\in[l,r]$ and $x\in[a,b]$, the closest absolute spectral height is $\delta=\max(0,l+a,-r-b)$. The <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../FlightOfThePhoenix/PronicCells/ShiftedCells.lean#L70">physical cell theorem</a> applies $H_B(\delta)$ to the kernel mass of that interval. Dyadic endpoints preserve the cutoff-three grid for every base coprime to six. The <a href="../notes/PhoenixCells/explorer.html">interactive view</a> shows the transition at zero.</p>
+<p data-line="723">The order-five factorial bound gives $\int_0^R\mathrm{sinc}^8(x/4),dx&lt;151/50$ for $R\ge8$. For $t_0\in[9/2,18]$ the negative half may cross zero, while the positive half starts at height at least $9/2$. The <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../FlightOfThePhoenix/PronicCells/PronicPhysicalIntervalClosure.lean#L47">two-sided estimate</a> with both tails costs less than $45011/10^{12}$ at $B=7,R=128$. The <a href="b9860f7a0dd3.html#4-the-remaining-signed-comparison">conditional floor</a> is now $102673936/10^{12}$. The physical curvature bounds and the signed midpoint comparison over a covering family of centers remain to be proved for this quadrature route.</p>
+<p data-line="725"><a href="#phoenix">Return to the proof inventory</a> · <a href="0c349638f6b2.html">Phoenix restart</a> · <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../FlightOfThePhoenix/CatalanRail/README.md">CatalanRail reproduction instructions</a></p>
+<nav><a href="../index.html">All reports</a><a href="../../kurama-reports.html">Portal</a><a href="../../phoenix.html">Flight of the Phoenix</a></nav></article><script>
 function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
 const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
 if(items.length) items[items.length-1].scrollIntoView();}

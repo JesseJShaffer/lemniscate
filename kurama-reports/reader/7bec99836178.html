@@ -1,0 +1,146 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Phoenix · The first width interval is proved · Kurama</title><link rel="stylesheet" href="style.css"></head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:13px"><a href="../../kurama-reports.html">← Portal</a><a href="../../phoenix.html">Phoenix</a><a href="b33563055168.html">Shelf notes ↗</a></div></div></header><main><article><small>notes/PhoenixSlabJets/README.md</small><nav><a href="../index.html">All reports</a><a href="../../kurama-reports.html">Portal</a><a href="../../phoenix.html">Flight of the Phoenix</a></nav><h1 id="phoenix--the-first-width-interval-is-proved" data-line="1">Phoenix · The first width interval is proved</h1>
+<p data-line="3">25 December 2026 · <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/SlabJets/SlabOne.lean">Lean proof</a> · <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/SlabJets/README.md">Module map and verification</a> · <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · lab/receipt.json">Exact replay</a> · <a href="5a9694890f90.html">Previous transfer</a> · <a href="0695f15a96e0.html">Kurama companion</a></p>
+<p data-line="5"><strong>For every real height t and every width ½ ≤ L ≤ (3/4) log 2, the physical margin is strictly positive.</strong> Both endpoints are included. The theorem is Flight.Jets.slab_one. It proves the sign for the generator 2, order-eight test. It leaves all larger widths and the global zero question open.</p>
+<h2 id="what-closes-the-gaps-between-samples" data-line="7">What closes the gaps between samples</h2>
+<p data-line="9">Write M(L,t) = archAt(L,t) − price(L,t) as in <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/TowerMask/MovingHeight.lean">MovingHeight</a>. Multiplying by 2L⁸ preserves its sign. For each height cell centered at m the comparison uses the following fixed integral, with the error of replacing the true weight charged separately.</p>
+<pre><code data-line="11">K(L,x) = L⁸ sinc(Lx/2)⁸
+Y(L,t) = 2 ∫_[m−R,m+R] K(L,z−t) fieldAt(z) dz − 2L⁸ price(L,t)
+</code></pre>
+<p data-line="16">This is the payoff from unfolding the two movements. The field interval stays fixed, so all width and height derivatives land on a smooth kernel. The price keeps its sign in the comparison. For a prime tap at log-distance x, <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/SlabJets/PrimeJet.lean">PrimeJet</a> proves</p>
+<pre><code data-line="18">L⁸ spline(L,6,x) = Σ_{j=0..8} (−1)^j choose(8,j) ((4−j)L−|x|)₊⁷ / 7!
+</code></pre>
+<p data-line="22">The positive-part seventh power has six continuous derivatives, including at zero. This handles interior spline knots and the arrival of 31 in one proof. The common prime-power bank contains 17 addresses strictly below 32. At 32 the outer tap is exactly zero. Across the bank 22 taps can contribute.</p>
+<p data-line="24">The signed row transform keeps the two halves of each interpolation cell. Every Bernstein coefficient must cover the errors. Positivity at the pins alone would allow a negative dip between them. <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/SlabJets/FirstJets.lean">FirstJets</a> proves tiltedTest, and <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/SlabJets/SlabOne.lean">SlabOne</a> proves controlTest. The <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/SharedFold/FirstRectangle.lean">rectangle theorem</a> applies the continuous comparison to the 72 height cells, then uses symmetry and the proved exterior for all remaining heights.</p>
+<h2 id="where-the-numbers-enter" data-line="26">Where the numbers enter</h2>
+<p data-line="28">For 0 &lt; A ≤ L ≤ V ≤ U, let F bound the absolute field on [m−R,m+R], B bound the absolute sixth derivative of price in t, and b(V) sum log(LPF n)/√n over the common bank. The <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/SlabJets/ChartJets.lean">general charts</a> use</p>
+<pre><code data-line="30">S = Σ choose(8,j) max(4−j,0)⁷ = 37520
+C(U) = max(23552, 37520 U²)
+D_w = 2(2R) F C(U) + 4 b(V) (5+2+2) S U
+D_t = 2(2R) F U⁸ (2U)⁶ (5/84) + 2 U⁸ B.
+</code></pre>
+<p data-line="37">S bounds the absolute sixth derivative of the spline layers divided by U. The two coefficients of C come from the <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/ClearedWidth/CosineJet.lean">finite cosine expansion</a> and its cancellation at zero. The factor 4 in the prime term comes from the two factors of 2 in the cleared margin and prime amplitude. The three absolute tap weights are q²+1, q, q for q=2. The factor 5/84 comes from the sixth sinc moment.</p>
+<table data-line="39">
+<thead>
+<tr>
+<th>First interval choice</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody data-line="41">
+<tr>
+<td>A = 1/2, V = U₃(2,4), U = 13/25</td>
+<td>Existing fixed width and the next tower boundary. U is a rational upper bound on V.</td>
+</tr>
+<tr data-line="42">
+<td>R = 25, F = 12</td>
+<td>Shared field on a segment of length 50. Its absolute coordinate is at most 18+25, within the proved field range.</td>
+</tr>
+<tr data-line="43">
+<td>b(V) ≤ 17, B = 6/5</td>
+<td>Common address bound and the first-slab sixth derivative theorem Spectral.first_six.</td>
+</tr>
+<tr data-line="44">
+<td>d_w = D_w/400⁶, d_t = D_t/32⁶</td>
+<td>The six pins span eight coordinate units. Width step (V−A)/8 ≤ 1/400. Height step (1/4)/8 = 1/32. D_w here uses b(V) replaced by 17.</td>
+</tr>
+<tr data-line="45">
+<td>p(d) = (4900/27)d/6!</td>
+<td>Sixth-order remainder for the mask ±1, ±3, ±4. The maximum is (2·5·7)²/3³.</td>
+</tr>
+<tr data-line="46">
+<td>g = 108/25</td>
+<td>Bound on the absolute row sums of the Bernstein transform. Each application spends one factor of g.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="exact-control-inequality" data-line="48">Exact control inequality</h2>
+<p data-line="50"><a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/SlabJets/NodeBridge.lean">NodeBridge.account</a> checks this strict inequality. The expression on the left is the smallest control of the <strong>candidate</strong> array. It need not minimize M.</p>
+<pre><code data-line="52">2619760500000 / (1050² · 10¹⁴)
+  &gt; loss + p(d_w) + g p(d_t) + g² (debit + allowance)
+
+loss      = 2(2R) U⁸ · 9 · [4⁶ 6⁶ / (1008 · 5⁵ · 7¹²)] / (2π)
+debit     = 2(2/8) · 12 · [2/(24 · 3)]⁸ + 2(10⁻¹⁰ + 50 U⁸ · 10⁻¹⁴)
+allowance = 10⁻¹⁰.
+</code></pre>
+<p data-line="61">The model loss uses the pronic shift 3·4 and the lamp ceiling 9. The proof uses π &gt; 3 to pay it rationally. The edge uses displacement ≤1/8, distance ≥24 and sine bound 1/3. The other debit terms cover quadrature and field quantization. The separate allowance covers the kernel convolution and the directed price comparison. They respectively use at most 1300 and 5000 units of 10⁻¹⁴, inside the chosen 10000 units. The <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · lab/receipt.json">receipt</a> gives the exact reserve after all these charges. More than 48% of the smallest candidate control remains. The earlier 54.80% estimate used a different accounting of the entry error. Neither percentage is a measured physical minimum.</p>
+<p data-line="63">All six widths reuse the existing 1,376 signed field values. The new words contain 6 × 800 mirrored kernel entries and 6 × 361 candidate node values. The 361 heights come from 72·5+1 shared endpoints, with nonuniform interior pins. Each axis has 11 distinct control rows because the halves share a midpoint. Their common denominator is 1050. The integer check covers 72·11² = 8,712 controls, with the smallest at cell 0, width row 6, height row 0. <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/SlabJets/DotRead.lean">DotRead</a> proves that the two packed products preserve the signed sum. Lean independently bounds the true entries and verifies every integer inequality. The Python reconstruction is an audit aid.</p>
+<h2 id="what-carries-to-the-next-rung" data-line="65">What carries to the next rung</h2>
+<p data-line="67">Let A = U_j(q,k), V = U_{j+1}(q,k), with U_j = j log(q)/k, q &gt; 1, k &gt; 0 and j ≥ 1. Then (V−A)/8 = log(q)/(8k) is constant. <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/SlabJets/Saturate.lean">Saturate</a> proves for any R &gt; 0 and integer n</p>
+<pre><code data-line="69">phaseCost = |(A+V)R/4 − 2πn| + (V−A)R/4
+(2/R) phaseCost ≥ (V−A)/2 = log(q)/(2k).
+</code></pre>
+<p data-line="74">The aligned radius 8nπ/(A+V) erases only the first term. At fixed n it eventually loses the core. The theorem core_choice supplies an aligned n with R &gt; T+a given the negative-set description. A different bound comes from the sine amplitude. With H = 2η/V, η &gt; 0 and 8η ≤ V, let F bound the complex field on the required strip. The new edge estimate uses the smaller of</p>
+<pre><code data-line="76">F (2 exp(η) / R)⁸
+F [(2 exp(η) / R) √(phaseCost² + η²)]⁸.
+</code></pre>
+<p data-line="81">This leaves the bulk F(V exp η)⁸ and the quadrature mesh to control. The width landmark formula allows arbitrary q and k. The physical kernel in these strip bounds still has order eight.</p>
+<p data-line="83"><a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/SlabJets/Active.lean">Active.active_chart</a> replaces 4·9·b(V) by the sum of 4 log(LPF n)/√n times the absolute weights of taps with |x| &lt; 4V. The proof covers zero at equality. Here are directed checks comparing the old count-only factor J = 4·9·#addresses with the new prime component. The ratio bounds use hundredths rounded down. The last column uses T=18 and a sufficient core radius of 18+63/10. These rows use adjacent tower endpoints, including U₂→U₃ in the first row.</p>
+<table data-line="85">
+<thead>
+<tr>
+<th style="text-align:right">Upper rung</th>
+<th style="text-align:right">Addresses</th>
+<th style="text-align:right">Active taps</th>
+<th style="text-align:right">J</th>
+<th style="text-align:right">J / active sum exceeds</th>
+<th style="text-align:right">Least n covering that radius</th>
+</tr>
+</thead>
+<tbody data-line="87">
+<tr>
+<td style="text-align:right">3</td>
+<td style="text-align:right">17</td>
+<td style="text-align:right">22</td>
+<td style="text-align:right">612</td>
+<td style="text-align:right">470/100</td>
+<td style="text-align:right">1</td>
+</tr>
+<tr data-line="88">
+<td style="text-align:right">4</td>
+<td style="text-align:right">26</td>
+<td style="text-align:right">37</td>
+<td style="text-align:right">936</td>
+<td style="text-align:right">436/100</td>
+<td style="text-align:right">2</td>
+</tr>
+<tr data-line="89">
+<td style="text-align:right">5</td>
+<td style="text-align:right">43</td>
+<td style="text-align:right">65</td>
+<td style="text-align:right">1548</td>
+<td style="text-align:right">427/100</td>
+<td style="text-align:right">2</td>
+</tr>
+<tr data-line="90">
+<td style="text-align:right">6</td>
+<td style="text-align:right">69</td>
+<td style="text-align:right">104</td>
+<td style="text-align:right">2484</td>
+<td style="text-align:right">462/100</td>
+<td style="text-align:right">2</td>
+</tr>
+<tr data-line="91">
+<td style="text-align:right">7</td>
+<td style="text-align:right">116</td>
+<td style="text-align:right">176</td>
+<td style="text-align:right">4176</td>
+<td style="text-align:right">513/100</td>
+<td style="text-align:right">3</td>
+</tr>
+<tr data-line="92">
+<td style="text-align:right">8</td>
+<td style="text-align:right">197</td>
+<td style="text-align:right">292</td>
+<td style="text-align:right">7092</td>
+<td style="text-align:right">601/100</td>
+<td style="text-align:right">3</td>
+</tr>
+</tbody>
+</table>
+<p data-line="94"><strong>Open question.</strong> On U₃→U₄, can we choose a core-covering radius, strip height and mesh that keep the signed control reserve positive while the address bank grows to 26? The new bounds alone do not supply that comparison or an all-height exterior on the wider interval.</p>
+<p data-line="96"><a aria-disabled="true" title="Workspace reference (not mirrored publicly) · lab/rows.py">Replay source</a> · <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · AUDIT.log">Audit</a> · <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · SHA256SUMS">Checksums</a>. Run bash replay.sh here and follow the Lean module map for the independent builds.</p>
+<nav><a href="../index.html">All reports</a><a href="../../kurama-reports.html">Portal</a><a href="../../phoenix.html">Flight of the Phoenix</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

@@ -1,0 +1,99 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Kurama journal · Can we filter AB before it reaches the shell? · Kurama</title><link rel="stylesheet" href="style.css"></head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:13px"><a href="../../kurama-reports.html">← Portal</a><a href="../../phoenix.html">Phoenix</a><a href="b33563055168.html">Shelf notes ↗</a></div></div></header><main><article><small>notes/KuramaReciprocalBands/README.md</small><nav><a href="../index.html">All reports</a><a href="../../kurama-reports.html">Portal</a><a href="../../phoenix.html">Flight of the Phoenix</a></nav><h1 id="kurama-journal--can-we-filter-ab-before-it-reaches-the-shell" data-line="1">Kurama journal · Can we filter AB before it reaches the shell?</h1>
+<p data-line="3"><strong>26 December 2026</strong> · Jesse and the Ouroboros · <a href="27f6108c593f.html">Two through five contributors</a> · <a href="ac54f66547d2.html">One live wave</a> · <a href="133cccabc1b9.html">Phoenix checkpoint</a></p>
+<p data-line="5"><strong>Resume here.</strong> Give a partial product its own name, (J=AB), and apply the square-root rule again inside (J). We can skip a second strike by a composite once an earlier prime already covers all its multiples. Even sooner, the first owner of the whole address can rule out an entire family of possible parents.</p>
+<p data-line="7">Throughout this entry, (N) is Jesse’s <strong>physical product</strong>. The shell index is (s), called (N) in many older reports. Freeze</p>
+<p data-line="9">[
+I_s=(s^2,Y]\cap\mathbb N,\qquad Y=s(s+2)=(s+1)^2-1.
+]</p>
+<p data-line="13">The set (T_z) contains the addresses in (I_s) that survive every prime clock through (z). LPF means least prime factor. The count (\omega) counts distinct primes and (\Omega) counts prime copies with repeats.</p>
+<h2 id="1--two-square-roots-two-owners" data-line="15">1 · Two square roots, two owners</h2>
+<p data-line="17">Take distinct primes (A&gt;B&gt;C) and set (J=AB,\ N=CJ). Then</p>
+<p data-line="19">[
+B&lt;\sqrt J&lt;A,\qquad C&lt;\sqrt N&lt;J,\qquad
+\operatorname{LPF}(J)=B,\quad \operatorname{LPF}(N)=C.
+]</p>
+<p data-line="24">The two roots describe the <strong>same address at different levels</strong>. The factors balance multiplicatively. For a pair (uv=N), advancing the lower index (u) by ones puts its partner at the reciprocal positions (N/u). At (u=2) this is exactly (N/2). In log coordinates the two sides are equally far from (\tfrac12\log N).</p>
+<p data-line="26"><strong>Earlier identification.</strong> On the shell (s=40), take (N=1615=5\cdot(17\cdot19)), so (J=323). Its only possible partner is 5 because (\lfloor1600/323\rfloor=4) and (\lfloor1680/323\rfloor=5).</p>
+<table data-line="28">
+<thead>
+<tr>
+<th style="text-align:right">Last clock applied</th>
+<th style="text-align:center">Does 323 pass that filter?</th>
+<th style="text-align:center">Does 1615 remain?</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody data-line="30">
+<tr>
+<td style="text-align:right">3</td>
+<td style="text-align:center">Yes</td>
+<td style="text-align:center">Yes</td>
+<td>Both sides survive</td>
+</tr>
+<tr data-line="31">
+<td style="text-align:right">5</td>
+<td style="text-align:center">Yes</td>
+<td style="text-align:center">No</td>
+<td>Owner 5 strikes the physical address</td>
+</tr>
+<tr data-line="32">
+<td style="text-align:right">17</td>
+<td style="text-align:center">No</td>
+<td style="text-align:center">No</td>
+<td>Owner 17 now strikes the inner product too</td>
+</tr>
+</tbody>
+</table>
+<p data-line="34">At 5 the shell has no live multiple of 323. At 17 every multiple of 323 is covered in every shell. The address is charged once. We retain all three primes in its history.</p>
+<p data-line="36">For <strong>any</strong> (J&gt;1), <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · discrete/BundleFilter.lean#L76">live_count</a> gives the exact test. If (\operatorname{LPF}(J)\le z), there are zero live multiples. Otherwise count only the surviving partners</p>
+<p data-line="38">[
+\left{m:\left\lfloor\frac{s^2}{J}\right\rfloor&lt;m\le
+\left\lfloor\frac YJ\right\rfloor,\quad
+\text{no prime }p\le z\text{ divides }m\right}.
+]</p>
+<p data-line="44"><a aria-disabled="true" title="Workspace reference (not mirrored publicly) · discrete/BundleFilter.lean#L21">skip_bundles</a> proves that skipping any collection of already covered composite clocks leaves exactly the same set, even when their multiples overlap.</p>
+<h2 id="2--how-to-rule-out-ab-before-generating-it" data-line="46">2 · How to rule out AB before generating it</h2>
+<p data-line="48">Choose the <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../KuramaInterlock/discrete/LPFFirst.lean#L13">first owner</a> (p) and write (N=pJ). Every prime dividing (J) is at least (p). If (J) is composite, the local square-root constraint forces</p>
+<p data-line="50">[
+p\le\operatorname{LPF}(J)\le\sqrt J
+\quad\Longrightarrow\quad
+p^3\le pJ=N\le Y.
+]</p>
+<p data-line="56"><strong>If (p^3&gt;Y), skip the entire composite-parent branch.</strong> Every possible (J&gt;1) on that row must be prime. A repeated factor permits equality in the local test, so the cutoff is strict. In general, a proper divisor (J&gt;1) with (h=\Omega(J)) forces (\operatorname{LPF}(N)^{h+1}\le N). <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · discrete/BundleFilter.lean#L13">Local root</a> · <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · discrete/BundleFilter.lean#L31">All depths</a> · <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · discrete/BundleFilter.lean#L44">Parent test</a></p>
+<p data-line="58">At (c=\lfloor Y^{1/3}\rfloor), <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · discrete/BundleFilter.lean#L52">no_inner_composite</a> applies to <strong>every</strong> surviving address. Hence the only composites left in (T_c) are two-prime products. The square shell contains no square, so their primes are distinct. At the earlier sixth-root cutoff, higher products can still be present.</p>
+<h2 id="3--when-a-higher-power-physically-enters" data-line="60">3 · When a higher power physically enters</h2>
+<p data-line="62">Choose a prime (p), an exact exponent (e\ge1), and a remaining cofactor (m). The <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · discrete/ReciprocalBands.lean#L130">owner entry theorem</a> is an equivalence. The address (p^e m) lies in the shell, has first owner (p) and has precisely (e) copies of (p) exactly when</p>
+<p data-line="64">[
+\boxed{\left\lfloor\frac{s^2}{p^e}\right\rfloor&lt;m\le
+\left\lfloor\frac{Y}{p^e}\right\rfloor,\qquad
+\text{every prime dividing }m\text{ exceeds }p.}
+]</p>
+<p data-line="70">The empty cofactor (m=1) is allowed. When peeling just one copy instead, allow another (p) in the parent.</p>
+<p data-line="72"><strong>Where yTrim enters.</strong> Write (s=p^e k+r), with (0\le r&lt;p^e). Keep any depth (r+2y\le s). The common quotient shift is</p>
+<p data-line="74">[
+H_y=\frac{2\sum_{i=r+y}^{s-y}i+2y(s+r)-(s+r)}{p^e}=k(s+r).
+]</p>
+<p data-line="78">The inner sum and both restored collars give the same integer at every trim. <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · discrete/ReciprocalBands.lean#L121">trimmed_entry</a> reads both endpoints as</p>
+<p data-line="80">[
+\left\lfloor\frac{r^2}{p^e}\right\rfloor+H_y&lt;m\le
+\left\lfloor\frac{r^2+2r}{p^e}\right\rfloor+H_y+2k.
+]</p>
+<p data-line="85">For (s=712), take (11^2\cdot13\cdot17\cdot19=508079). The exponent is two, the physical owner is 11 and the cofactor is 4199. Here (712=121\cdot5+107), so (H_y=4095). The test is (94+4095&lt;4199\le96+4095+10). Dropping the upper-end correction would discard this actual hit.</p>
+<h2 id="4--the-return-to-waves" data-line="87">4 · The return to waves</h2>
+<p data-line="89">At depth five after the sixth-root filter, <a href="27f6108c593f.html#five-after-the-sixth-root-filter">every pair lies below its complementary triple</a>. This turns the earlier <a href="09a0abb0f79d.html">Form B calculation</a> into a test for an upper <strong>bundle</strong>, including a composite triple.</p>
+<p data-line="91">Fix any odd (m&gt;s). Set (y=m-s) and divide (y^2=2mj+r), with (0\le r&lt;2m). The shell contains a product (dm) with odd (d) exactly when</p>
+<p data-line="93">[
+\boxed{r\ge2y.}\qquad
+d+m=2(s+j+1),\qquad dm-s^2=2m-r.
+]</p>
+<p data-line="98">There is at most one such odd partner because successive odd partners move the product by (2m&gt;2s). Equality (r=2y) lands on the included upper endpoint. The formula works even for (m&gt;2s). <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · discrete/ReciprocalBands.lean#L242">Existence and uniqueness</a> · <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · discrete/ReciprocalBands.lean#L262">Application to triples</a></p>
+<p data-line="100">Take (s=1030) and (m=11\cdot13\cdot17=2431), the <a href="e3c57316c844.html">earlier K-orial example</a>. Now (y=1401), (j=403), (r=3415\ge2802). The slot returns (d=437=19\cdot23), and (N=1062347=s^2+1447). This is an odd slot. Its eligibility under a given filter still requires both sides to survive. Different splits may return the very same address.</p>
+<p data-line="102"><strong>Open question for the next session.</strong> Can the incoming prime clocks cover every clipped child across both pronic halves of (I_s)? Keep the actual phases and first-owner history. Seek a bound forcing one child to survive through the last clock (s). Eliminating duplicate strikes and higher products leaves the distinct two-prime hits to control. A local slot bound alone gives no strict surplus. <a href="ac54f66547d2.html">Clipped return formula</a> · <a href="ac20ca980574.html">Gap-lab questions</a></p>
+<h2 id="verification" data-line="104">Verification</h2>
+<p data-line="106"><a aria-disabled="true" title="Workspace reference (not mirrored publicly) · discrete/VERIFIED.log">Two Lean modules</a> · <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · discrete/AXIOMS.log">Axiom inventory</a> · <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · lab/check.py">Integer replay</a> · <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · lab/receipt.json">Results</a> · <a href="47111152abb1.html">Scope and rebuild</a></p>
+<p data-line="108">Lean 4.36.0 checked 28 theorems with warnings treated as errors, kernel replay and only standard axioms. The native EFT replay checked 17,093 products and compared 27,643 predicted sets of live multiples with actual filtered sets. The <a href="27f6108c593f.html">five-factor ordering argument</a> is a paper derivation with finite witnesses. This entry leaves all-shell survival and the separate Phoenix all-width question open.</p>
+<nav><a href="../index.html">All reports</a><a href="../../kurama-reports.html">Portal</a><a href="../../phoenix.html">Flight of the Phoenix</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

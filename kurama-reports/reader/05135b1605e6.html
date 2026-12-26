@@ -1,0 +1,240 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Kurama · Higher powers, first owners and the two ends of a trim · Kurama</title><link rel="stylesheet" href="style.css"></head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:13px"><a href="../../kurama-reports.html">← Portal</a><a href="../../phoenix.html">Phoenix</a><a href="b33563055168.html">Shelf notes ↗</a></div></div></header><main><article><small>notes/KuramaTrimCarry/README.md</small><nav><a href="../index.html">All reports</a><a href="../../kurama-reports.html">Portal</a><a href="../../phoenix.html">Flight of the Phoenix</a></nav><h1 id="kurama--higher-powers-first-owners-and-the-two-ends-of-a-trim" data-line="1">Kurama · Higher powers, first owners and the two ends of a trim</h1>
+<p data-line="3">25 December 2026 · <a href="../notes/KuramaTrimCarry/trim.html">Interactive trim</a> · <a href="fe9b9e79a501.html">Scope</a> · <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · discrete/VERIFIED.log">Lean checks</a> · <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · discrete/AXIOMS.log">Axiom report</a> · <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · lab/receipt.json">Exact replay</a> · <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · AUDIT.log">NFF audit</a></p>
+<p data-line="5"><strong>At a fixed shell, promoting to the sixth-root cutoff absorbs every degree-five rank loss.</strong> A smaller alphabet can suffice. Around 11⁴, excluding through 13 already rules out six distinct marks. Excluding through 19 also clears the stronger middle/late test. Advancing the physical shell is a separate operation. Its signed change survives the fold.</p>
+<p data-line="7"><strong>The remaining question is strict positivity.</strong> We proved a sufficient test using only single and paired divisors above the cutoff. The test can be evaluated from quotient counts without first knowing the number of primes in the shell. Its sign for every N remains open.</p>
+<h2 id="1-keep-the-higher-powers-and-both-collars" data-line="9">1. Keep the higher powers and both collars</h2>
+<p data-line="11">For natural exponents n,m, integers 0 &lt; X ≤ Y and any natural depth y with X+2y ≤ Y, put</p>
+<pre data-line="13"><code>δₙ(i) = (i+1)ⁿ − iⁿ
+Iₙ(X,Y,y) = Σ[X+y,Y−y) δₙ(i)
+Rₙ(X,Y,y) = Σ[X,X+y) δₙ(i) + Σ[Y−y,Y) δₙ(i)
+Yⁿ / Xᵐ = Xⁿ / Xᵐ + (Iₙ + Rₙ) / Xᵐ.
+</code></pre>
+<p data-line="18">The first term is 1/X^(m−n) for m ≥ n and X^(n−m) otherwise. For m ≥ n the comparison with 1 reduces to comparing Iₙ+Rₙ with Xⁿ(X^(m−n)−1). Further trimming has the exact law</p>
+<pre data-line="20"><code>Iₙ(X,Y,y) = Iₙ(X,Y,y+t) + Rₙ(X+y,Y−y,t)    when X+2(y+t) ≤ Y.
+</code></pre>
+<p data-line="22"><a aria-disabled="true" title="Workspace reference (not mirrored publicly) · discrete/PowerTrim.lean">PowerTrim</a> links the general telescope to the compiled <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../ExactFlickerTheorem/Goldbach/Research/ShiftedGammaPrimeRails/OperationalPowerLadderTShell.lean#L493">EFT power ladder</a> at 2, 3 and 5, retaining the T-shell and the degree-five quadratic shoulders. All other degrees use the layer sum. The power comparison has the same value at every valid y.</p>
+<p data-line="24">For the physical interval J_N = (N²,U] with N ≥ 1 and U = N²+2N = (N+1)²−1, the square endpoint gives a useful all-degree rule. For every natural d and base p,</p>
+<pre data-line="26"><code>p^(2d) ≤ U   iff   p^d ≤ N.
+</code></pre>
+<p data-line="28">This is <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · discrete/MovingOwners.lean#L34">even_horizon</a>. In particular z = z₆ = ⌊U^(1/6)⌋ = ⌊N^(1/3)⌋, and z* = ⌊N^(1/4)⌋ is the eighth-root horizon. The separate fourth-root horizon of U is ⌊√N⌋. The cube cutoff c satisfies c³ ≤ U &lt; (c+1)³.</p>
+<h2 id="2-what-the-incoming-prime-actually-removes" data-line="30">2. What the incoming prime actually removes</h2>
+<p data-line="32">T_z contains the addresses of J_N with no prime divisor ≤ z. Each address has one first owner p = minFac(x) and parent x/p. F_p(N) counts the addresses having that first owner. Let A_x be the set of <strong>distinct</strong> prime divisors in (z,N] and r_x its size. Multiplicities stay in the parent. A prime factor greater than N contributes no mark. For z ≤ N,</p>
+<pre data-line="34"><code>|T_z| = π_N + Σ_{z&lt;p≤N} |F_p(N)|,
+</code></pre>
+<p data-line="36">where π_N counts the primes of J_N. All sums indexed by p or q here use primes. At z₆ give a middle mark z &lt; p ≤ c weight 1 and a late mark c &lt; p ≤ N weight 2. Raising the distinct divisor product to the sixth power gives a+2b &lt; 6 for a middle and b late marks. The two coefficients are 6/6 and 6/3. This rules out rank ≥ 6 and (a,b) = (2,2).</p>
+<p data-line="38">Let f(0)=1 and f(r)=−choose(r−1,5) for positive r. Write V(N,z)=Σ_{T_z} f(r_x). When z ≤ u let D(N,z,u) be the sum of f using the original ranks over all first-owner rows z &lt; p ≤ u. The surviving addresses keep their ranks. <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · discrete/FirstRefund.lean">FirstRefund</a> and <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · discrete/SixthCut.lean">SixthCut</a> prove</p>
+<pre data-line="40"><code>V(N,z*) = V(N,z₆) + D(N,z*,z₆)
+D(N,z*,z₆) = −n₆ − 6n₇
+V(N,z₆) = π_N,      Σ_{T_z₆} P₅(a,b) = 9π_N.
+</code></pre>
+<p data-line="44">Here n₆,n₇ are measured at z*. The two losses come from choose(5,5) and choose(6,5). The last identity uses the original <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../KuramaShearWindow/discrete/Transition.lean">B8 numerator</a> including its diagonal correction, which vanishes at this cutoff. For any two physical shells N and M, <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · discrete/MovingOwners.lean#L25">motion</a> proves</p>
+<pre data-line="46"><code>V(M,u) − V(N,z) = V(M,z) − V(N,z) − D(M,z,u)
+                = V(M,u) − V(N,u) − D(N,z,u).
+</code></pre>
+<p data-line="49">At N+1 = p⁴ for prime p the fourth root of N advances from p−1 to p. The only promoted row in that step is p. A row in the old shell and a row in the new shell can have different scores.</p>
+<table data-line="51">
+<thead>
+<tr>
+<th style="text-align:right">N</th>
+<th style="text-align:right">V(N,10)</th>
+<th style="text-align:right">LPF 11 addresses</th>
+<th style="text-align:right">Of these, 11² divides x</th>
+<th style="text-align:right">D(N,10,11)</th>
+<th style="text-align:right">V(N,11)</th>
+<th style="text-align:right">π_N</th>
+</tr>
+</thead>
+<tbody data-line="53">
+<tr>
+<td style="text-align:right">14,640</td>
+<td style="text-align:right">1,533</td>
+<td style="text-align:right">606</td>
+<td style="text-align:right">55</td>
+<td style="text-align:right">−1</td>
+<td style="text-align:right">1,534</td>
+<td style="text-align:right">1,534</td>
+</tr>
+<tr data-line="54">
+<td style="text-align:right">14,641</td>
+<td style="text-align:right">1,516</td>
+<td style="text-align:right">609</td>
+<td style="text-align:right">55</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">1,516</td>
+<td style="text-align:right">1,516</td>
+</tr>
+</tbody>
+</table>
+<p data-line="56">The observed change at the moving cutoff is −17. Moving first at cutoff 10 gives −17 and then a refund of zero. Promoting first at N = 14,640 gives +1 and then a movement of −18. The actual prime count changes by −18. No physical address belongs to both shells.</p>
+<p data-line="58">The independent factor replay confirms owner 11 at 214,348,937 and owner 13 at 86,822,723, 212,565,977 and 217,974,289. The latter three lie in shells 9,317, 14,579 and 14,763 respectively. They give examples on both sides of the transition where excluding through 11 still leaves rank 6. No assertion of the first such shell is needed.</p>
+<h2 id="3-a-smaller-sufficient-cutoff-from-the-prime-products" data-line="60">3. A smaller sufficient cutoff from the prime products</h2>
+<p data-line="62">For h ≥ 0 let B_h(z) be the product of the first h primes strictly above z, with B₀=1. <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · discrete/BirthProducts.lean">BirthProducts</a> compares the prime prefix with any other selection of at least h distinct primes above z. Keep the intersection. Each missing prefix prime is smaller than every replacement, and there are at least as many replacements as missing factors. So the birth product bounds the whole family, including choices with gaps. Only the selected factors have to divide the address.</p>
+<ul data-line="64">
+<li>If B₆(z) &gt; U, then r_x ≤ 5 and V(N,z) = π_N. This test concerns the corrected degree-five score f.</li>
+<li>For the full B8 numerator and the pair weights, test B₆(z), B₄(z)B₁(c) and B₂(z)B₂(c) against U. If <strong>each</strong> is strictly larger, a+2b &lt; 6. The late count b is at most two since three late factors exceed the shell. For b = 0, 1, 2 the first forbidden middle counts are 6, 4, 2. This explains all three products.</li>
+<li>Any of these comparisons B &gt; U is equivalently X² + I₂(X,N+1,y) + R₂(X,N+1,y) ≤ B. The +1 converts the open next-square boundary to the correct integer threshold.</li>
+</ul>
+<p data-line="68">At N = 14,640 and 14,641 the cutoff 13 suffices for the first test. The six factors 17·19·23·29·31·37 give 247,110,827. At cutoff 19 the three products are</p>
+<table data-line="70">
+<thead>
+<tr>
+<th>Forbidden marks (a,b)</th>
+<th>First possible product</th>
+<th style="text-align:right">Value</th>
+</tr>
+</thead>
+<tbody data-line="72">
+<tr>
+<td>(6,0)</td>
+<td>23·29·31·37·41·43</td>
+<td style="text-align:right">1,348,781,387</td>
+</tr>
+<tr data-line="73">
+<td>(4,1)</td>
+<td>23·29·31·37·599</td>
+<td style="text-align:right">458,264,351</td>
+</tr>
+<tr data-line="74">
+<td>(2,2)</td>
+<td>23·29·599·601</td>
+<td style="text-align:right">240,119,333</td>
+</tr>
+</tbody>
+</table>
+<p data-line="76">The larger shell ends at 214,388,163. These are sufficient cutoffs. A product that fits under U need not land in J_N. At N = 10⁷ the first passing cutoffs in the two tests, starting from z*, are 197 and 199 respectively, versus z₆ = 215.</p>
+<h2 id="4-signed-quotient-carries-and-pair-credits" data-line="78">4. Signed quotient carries and pair credits</h2>
+<p data-line="80">For a divisor d &gt; 0 write N = dk+r, 0 ≤ r &lt; d. In <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · discrete/TrimPulse.lean">TrimPulse</a> both quotient endpoints share the restored square shift k(N+r). Only the upper endpoint gets two extra slots per period. The bare count and subsequent head recursion are</p>
+<pre data-line="82"><code>C₀(d) = ⌊U/d⌋ − ⌊N²/d⌋ = 2k + ⌊(r²+2r)/d⌋ − ⌊r²/d⌋
+C_p(d) = C_{p−1}(d) − C_{p−1}(dp)  at each prime p
+C_u(d) = C_{u−1}(d)                 at each composite or unit u.
+</code></pre>
+<p data-line="86">C_z(d) counts z-rough <strong>cofactors</strong> in (⌊N²/d⌋,⌊U/d⌋]. For products d of distinct primes in (z,N] this also counts multiples in T_z. In particular C_z(1) = |T_z|, while |F_p| = C_{p−1}(p). Summing C_z(p) instead counts all incidences and can charge an address repeatedly.</p>
+<p data-line="88">Let S_j sum C_z(∏P) over all j-element subsets P of the prime band (z,N]. S₀ = |T_z|. Here S₂ counts all unordered distinct pairs, including pairs in the same band. In the earlier fourth-root report the symbol S₂ was restricted to cross-band pairs. <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · discrete/CarryGate.lean">CarryGate</a> proves S_j = Σ_{T_z} choose(r_x,j) and at z₆</p>
+<pre data-line="90"><code>S₀ − S₁ + S₂ − S₃ + S₄ − S₅ = π_N.
+</code></pre>
+<p data-line="92">Can we get a positive estimate using only levels 0, 1 and 2 above the head? For common exponent K &gt; 1, assign each p a natural weight w_p satisfying</p>
+<pre data-line="94"><code>(N+1)^(2w_p) ≤ p^K.
+</code></pre>
+<p data-line="96"><a aria-disabled="true" title="Workspace reference (not mirrored publicly) · discrete/PairBound.lean">PairBound</a> permits a separate power trim y_p for every p, with p+2y_p ≤ N+1, using X=p, Y=N+1, n=2w_p, m=K. Multiplying the comparisons gives (N+1)^(2W_x) ≤ x^K &lt; (N+1)^(2K) with W_x = Σ_{p∈A_x} w_p. Thus W_x ≤ K−1.</p>
+<p data-line="98">Each mark at an address appears in exactly r_x−1 pairs. Keeping the two endpoint weights gives the exact shortfall identity</p>
+<pre data-line="100"><code>G = (K−1)(S₀−S₁) + Σ_{z&lt;p&lt;q≤N} (w_p+w_q) C_z(pq)
+(K−1)π_N − G = Σ_{x∈T_z} max(0,r_x−1)(K−1−W_x) ≥ 0.
+</code></pre>
+<p data-line="103">It follows that G &gt; 0 suffices for the strict LPF inequality. The three product tests above give the same capacity proof for the 1,2 weights through the joint marks even where the individual power comparison would fail. This extension is <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · discrete/BirthProducts.lean#L114">short_lower and short_gate</a>.</p>
+<h2 id="5-what-changes-at-depth-y" data-line="105">5. What changes at depth y</h2>
+<p data-line="107">There are two independent trims. The restored power comparison keeps its value. The <strong>owner trim</strong> uses [z+1,N] and keeps all first-owner debits, inner and outer. To form a lower bound give each prime outside [z+1+y,N−y] its full endpoint weight and temporarily give the inside primes weight zero. An outside prime still receives credit for pairing with a partner inside. <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · discrete/OwnerTrim.lean">OwnerTrim</a> proves the first-owner total is unchanged and G_y is nondecreasing. <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · discrete/StepLaw.lean">StepLaw</a> gives the change</p>
+<pre data-line="109"><code>G_{y+1} − G_y = g(z+1+y) + g(N−y)
+g(p) = w_p Σ_{q≠p} C_z(pq) on prime endpoints, zero otherwise.
+</code></pre>
+<p data-line="112">The two-end formula assumes z+1+2(y+1) ≤ N. The replay credits a final singleton once when emptying the middle. Select <strong>First positive</strong> in the <a href="../notes/KuramaTrimCarry/trim.html">explorer</a> to see the exact count and the sufficient lower bound side by side. At N = 14,641 and z₆ = 24,</p>
+<pre data-line="114"><code>G₀ = 5(4,792 − 4,944) = −760
+G₂₂ = −95
+G₂₃ = −95 + 96 + 0 = 1.
+</code></pre>
+<p data-line="118">The endpoints are 47 and 14,619. Only 47 is prime. Its 96 partner incidences are counted with weight one. The remaining interval [48,14,618] still contains 2,553 first-owner debits. The outer rows account for 723, so 4,792−723−2,553 = 1,516 primes. The score of 1 establishes at least one prime by integrality. The exact count is a check, never an input to the signed quotient method.</p>
+<table data-line="120">
+<thead>
+<tr>
+<th style="text-align:right">N</th>
+<th style="text-align:right">Cutoff</th>
+<th style="text-align:right">S₀</th>
+<th style="text-align:right">S₁</th>
+<th style="text-align:right">First y with G_y &gt; 0</th>
+<th style="text-align:right">G_y</th>
+<th style="text-align:right">Full G</th>
+<th style="text-align:right">Actual π_N</th>
+</tr>
+</thead>
+<tbody data-line="122">
+<tr>
+<td style="text-align:right">3,867</td>
+<td style="text-align:right">15</td>
+<td style="text-align:right">1,484</td>
+<td style="text-align:right">1,566</td>
+<td style="text-align:right">28</td>
+<td style="text-align:right">40</td>
+<td style="text-align:right">1,658</td>
+<td style="text-align:right">427</td>
+</tr>
+<tr data-line="123">
+<td style="text-align:right">14,640</td>
+<td style="text-align:right">24</td>
+<td style="text-align:right">4,790</td>
+<td style="text-align:right">4,917</td>
+<td style="text-align:right">19</td>
+<td style="text-align:right">38</td>
+<td style="text-align:right">6,046</td>
+<td style="text-align:right">1,534</td>
+</tr>
+<tr data-line="124">
+<td style="text-align:right">14,641</td>
+<td style="text-align:right">19</td>
+<td style="text-align:right">5,007</td>
+<td style="text-align:right">5,375</td>
+<td style="text-align:right">82</td>
+<td style="text-align:right">11</td>
+<td style="text-align:right">5,700</td>
+<td style="text-align:right">1,516</td>
+</tr>
+<tr data-line="125">
+<td style="text-align:right">14,641</td>
+<td style="text-align:right">24</td>
+<td style="text-align:right">4,792</td>
+<td style="text-align:right">4,944</td>
+<td style="text-align:right">23</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">5,962</td>
+<td style="text-align:right">1,516</td>
+</tr>
+<tr data-line="126">
+<td style="text-align:right">1,000,000</td>
+<td style="text-align:right">100</td>
+<td style="text-align:right">240,636</td>
+<td style="text-align:right">260,769</td>
+<td style="text-align:right">853</td>
+<td style="text-align:right">16</td>
+<td style="text-align:right">270,537</td>
+<td style="text-align:right">72,413</td>
+</tr>
+<tr data-line="127">
+<td style="text-align:right">10,000,000</td>
+<td style="text-align:right">215</td>
+<td style="text-align:right">2,068,065</td>
+<td style="text-align:right">2,249,064</td>
+<td style="text-align:right">3,198</td>
+<td style="text-align:right">398</td>
+<td style="text-align:right">2,318,023</td>
+<td style="text-align:right">620,979</td>
+</tr>
+</tbody>
+</table>
+<p data-line="129">A smaller head can require a deeper trim. At 10⁷, crediting only low endpoints through ⌊√N⌋ gives −22,894. Even a symmetric trim of depth 3,162−215 = 2,947 is short of the first positive depth. That proposed stopping rule fails on this shell.</p>
+<h2 id="6-higher-power-tests-and-the-question-left-open" data-line="131">6. Higher power tests and the question left open</h2>
+<p data-line="133">At a fixed positive exponent budget K, the largest individual weight is</p>
+<pre data-line="135"><code>w_K(p) = max {j ≥ 0 : (N+1)^(2j) ≤ p^K}.
+</code></pre>
+<p data-line="137"><a aria-disabled="true" title="Workspace reference (not mirrored publicly) · discrete/StepLaw.lean#L15">StepLaw</a> proves this maximizes the pair score among weights satisfying the individual comparison at that K. Since p ≤ N, 2w_K(p) &lt; K. At z₆ and K=6 the optimal individual weights are exactly 1 and 2. The joint product test in section 3 is a different admissibility condition.</p>
+<p data-line="139">The replay also uses K = lcm(2,3,4,5,6) = 60. Its coarse weight is 60/m_p, where m_p is the first m in that range with p^m &gt; U. For the prime band p ≤ N the square cannot pass, and p &gt; z₆ guarantees the sixth power passes. The refined weight tests every integer j directly. For an equal comparison use G₆/5 versus G₆₀/59. Both denominators come from the strict W_x &lt; K. The refined K = 60 bound beat K = 6 on 511 shells, tied on 8 and lost on 4. The coarse K = 60 comparison won on only 14. Increasing the exponent alone gives no monotone guarantee across K.</p>
+<p data-line="141"><strong>Can the signed quotient counts, for every N ≥ 1 at z₆, be bounded from below so that</strong></p>
+<pre data-line="143"><code>Σ_{z₆&lt;p&lt;q≤N} (w₆(p)+w₆(q)) C_{z₆}(pq) &gt; 5 (S₁−S₀) ?
+</code></pre>
+<p data-line="145">This sufficient inequality would prove the LPF-first target. The full five-level sum is exact. The two-level bound leaves the explicit nonnegative shortfall of section 4. A failure of the sufficient test would leave the prime question undecided. The small alphabet through z₆ controls only the head of the sieve. The marked primes still range to N, so the cost of evaluating all pairs is a genuine limitation. On a partial trim one may skip pairs with neither endpoint exposed.</p>
+<h2 id="verification-and-scope" data-line="147">Verification and scope</h2>
+<ul data-line="149">
+<li>Lean 4.36.0 passed 90 public theorems in 10 standalone modules with warning failures enabled, leanchecker and standard axioms only. All formulas linked above are in namespace Kurama.Trim. The earlier <a href="f9602d623a94.html">ShearWindow</a> package remains unchanged. No promotion or external review is implied.</li>
+<li>The <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · lab/check.py">integer replay</a> checks 53,784 power and trim combinations. For the shell comparison it covers N = 1 through 512 and eleven selected shells at 1,395, 3,867, 9,317, 14,579, 14,640, 14,641, 14,763, 29,938, 10⁵, 10⁶ and 10⁷. All 523 full K = 6 scores and both K = 60 variants passed. The larger samples do not cover intermediate N.</li>
+<li><a aria-disabled="true" title="Workspace reference (not mirrored publicly) · lab/scales.py">LPF rows</a> read the EFT prime bank and native quotient witnesses. The separate signed evaluator recovers the pair tests at (N,z) = (3,867,15), (14,641,24) and (14,641,19) using the prime bank and quotient recursion alone. The first two replays also match the address-based first crossings and complete scores. The other large runs count endpoint incidences from addresses. Python numbers are diagnostics, with no import into Lean.</li>
+<li>The restart point is <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · discrete/BirthProducts.lean#L135">short_gate</a> for a short head, or <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · discrete/OwnerTrim.lean">sixth_gate</a> for the unconditional rank ceiling. Keep <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · discrete/CarryGate.lean">all_five</a> as the exact fallback. The prior <a href="7eec93613e55.html">Phoenix work</a> has a separate higher-order width-transfer obligation.</li>
+</ul>
+<p data-line="154">From this directory, run these commands sequentially using the compiled dependencies in <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · discrete/env.sh">env.sh</a>.</p>
+<pre data-line="156"><code>sha256sum -c SHA256SUMS
+bash discrete/check.sh
+bash replay.sh
+python3 -B explore.py
+</code></pre>
+<p data-line="161">The manifest covers the self-contained HTML, source, receipts and saved logs. The verification scripts use the existing EFT space and compiled imports. A new Lake build can change transient build lines in its output.</p>
+<nav><a href="../index.html">All reports</a><a href="../../kurama-reports.html">Portal</a><a href="../../phoenix.html">Flight of the Phoenix</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

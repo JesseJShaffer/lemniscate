@@ -1,0 +1,149 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Kurama · First owners, quotient carries and the moving window · Kurama</title><link rel="stylesheet" href="style.css"></head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:13px"><a href="../../kurama-reports.html">← Portal</a><a href="../../phoenix.html">Phoenix</a><a href="b33563055168.html">Shelf notes ↗</a></div></div></header><main><article><small>notes/KuramaShearWindow/README.md</small><nav><a href="../index.html">All reports</a><a href="../../kurama-reports.html">Portal</a><a href="../../phoenix.html">Flight of the Phoenix</a></nav><h1 id="kurama--first-owners-quotient-carries-and-the-moving-window" data-line="1">Kurama · First owners, quotient carries and the moving window</h1>
+<p data-line="3">25 December 2026 · <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · discrete/VERIFIED.log">Lean replay</a> · <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · discrete/AXIOMS.log">Axiom report</a> · <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · lab/receipt.json">Independent counts</a> · <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · AUDIT.log">NFF audit</a></p>
+<p data-line="5"><strong>The first-owner bit recovers every refund.</strong> It needs the ownership information. The remaining problem is to lower-bound the number of qualifying addresses without counting them all. The B8 mask also admits an exact loss formula that distinguishes the transition at 11⁴ from an unsampled asymptotic claim.</p>
+<h2 id="carrier-and-signs" data-line="7">Carrier and signs</h2>
+<p data-line="9">Take N ≥ 1, Y = N²+2N, J = (N²,Y] and c³ ≤ Y &lt; (c+1)³. Write T_z for the elements of J with no prime factor ≤ z. For U ⊆ T_z, f(U) counts the members of U ∩ T_c and subtracts the number of incidences with <strong>distinct</strong> late primes in (c,N]. Incidences at the same address are kept separately.</p>
+<p data-line="11"><a aria-disabled="true" title="Workspace reference (not mirrored publicly) · discrete/ShearedFaces.lean">ShearedFaces</a> proves the following for every z ≤ c and any finite binning function b.</p>
+<pre data-line="13"><code>p = minFac(x),   m = x/p,   tag(x) = (p ≤ c, b(p,m))
+Σ max(0, f(cell)) = π_N
+Σ max(0,−f(cell)) = full LPF refund.
+</code></pre>
+<p data-line="17">The bit separates T_c from T_z ∖ T_c. Within T_c the score of every subset counts its primes. On the other side the score is nonpositive. Every refinement preserving that bit is lossless. The tag does not require a primality oracle for x if divisibility through c is available. Computing that divisibility across the whole shell still has a cost.</p>
+<p data-line="19">At z₄ = ⌊√N⌋ let a,b count distinct prime divisors in (z₄,c] and (c,N]. Put B₄ = Σ b, L₄ = Σ(1−a−b), S₂ = Σ ab and n₂₁ = #{x with (a,b)=(2,1)} on T_z₄. The signed base R = |T_c|−B₄ = L₄+n₂₁ and recovered credit D₋ = S₂−n₂₁ give R+D₋ = π_N.</p>
+<table data-line="21">
+<thead>
+<tr>
+<th style="text-align:right">N</th>
+<th style="text-align:right">Eight spatial cells</th>
+<th style="text-align:right">LPF bit and parent mod 6</th>
+<th style="text-align:right">Recovered D₋</th>
+<th style="text-align:right">S₂</th>
+<th style="text-align:right">n₂₁</th>
+</tr>
+</thead>
+<tbody data-line="23">
+<tr>
+<td style="text-align:right">1395</td>
+<td style="text-align:right">159</td>
+<td style="text-align:right">199</td>
+<td style="text-align:right">40</td>
+<td style="text-align:right">56</td>
+<td style="text-align:right">16</td>
+</tr>
+<tr data-line="24">
+<td style="text-align:right">1412</td>
+<td style="text-align:right">156</td>
+<td style="text-align:right">196</td>
+<td style="text-align:right">40</td>
+<td style="text-align:right">53</td>
+<td style="text-align:right">13</td>
+</tr>
+<tr data-line="25">
+<td style="text-align:right">3867</td>
+<td style="text-align:right">357</td>
+<td style="text-align:right">427</td>
+<td style="text-align:right">70</td>
+<td style="text-align:right">97</td>
+<td style="text-align:right">27</td>
+</tr>
+<tr data-line="26">
+<td style="text-align:right">3886</td>
+<td style="text-align:right">365</td>
+<td style="text-align:right">455</td>
+<td style="text-align:right">90</td>
+<td style="text-align:right">122</td>
+<td style="text-align:right">32</td>
+</tr>
+</tbody>
+</table>
+<p data-line="28">At N=3867 the spatial cells alone recover zero. The older separate repeat cut already recovers three. The improvement over that combined route is 67. All 70 have been counted once.</p>
+<p data-line="30"><a aria-disabled="true" title="Workspace reference (not mirrored publicly) · discrete/FaceLocks.lean">FaceLocks</a> applies B7 to the four pronic/chiral scores and two four-score frames. The strict signed tests 4e &lt; re and 8e &lt; re precede the respective squared inequalities. An eight-face lock at e=0 suffices for a prime on every one of those faces. This stronger demand is optional. The same file checks the cubic false hit at x=y=−(m−1)/3 for m&gt;1 and the quartic guard there, then connects B8's two-variable read to the cofactor capture.</p>
+<h2 id="a-cross-pair-has-one-possible-odd-cofactor" data-line="32">A cross pair has one possible odd cofactor</h2>
+<p data-line="34"><a aria-disabled="true" title="Workspace reference (not mirrored publicly) · discrete/CrossCarry.lean">CrossCarry</a> works for ⌊√N⌋ ≥ 2. Take a middle prime p, a late prime q and d=pq&gt;N. Consecutive odd multiples of d differ by 2d&gt;2N. Set</p>
+<pre data-line="36"><code>k = ⌊N²/d⌋,    j = 1 if k is even and 2 otherwise,    u = k+j
+r = ((N mod d)² mod d)
+carries = ⌊2N/d⌋ + [r + (2N mod d) ≥ d].
+</code></pre>
+<p data-line="40">The pair contributes exactly once iff j ≤ carries, u &gt; z₄ and u is prime. Its address is x=du. A fourth factor above z₄ cannot fit under (N+1)². Both u=p and u=q remain allowed. Filtering by p=minFac(x) leaves the refund and removes the extra orientation in n₂₁. The carry test alone would count 405 candidates at N=3867 for just 97 qualifying pairs.</p>
+<p data-line="42">The <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../TanukiVillage/camps/legendre/v460_b8_ouroboros_transition_band_ridge_probe/replay.py#L720">B8 source</a> uses eight shifts. Our <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · lab/check.py">pair replay</a> holds the two prime bands fixed and tests δ=0,…,19 against independent trial factors on (N²+δ,Y+δ]. At 3867 the qualified counts are 97 for δ=0,1 and 95 thereafter. On the other three shells the qualified counts stay constant. These controls concern the physical pair count. They do not reproduce B8's different bulk statistic or show a general square advantage.</p>
+<h2 id="the-full-window-and-its-exact-correction" data-line="44">The full window and its exact correction</h2>
+<p data-line="46"><a aria-disabled="true" title="Workspace reference (not mirrored publicly) · discrete/SignedWindow.lean">SignedWindow</a> uses the inherited radius r=⌊max(0,5N−12)/29⌋, middle I={N−r,…,N+r}, M=2r+1. Write c_i=⌊(i²+2i)^(1/3)⌋. R_i, D_i and B_i are the base, recovered credit and late incidence bill on shell i using its own cuts. The inherited window W counts survivors at the <strong>fixed</strong> c_N.</p>
+<pre data-line="48"><code>drift(f) = Σ_{i∈I} f_i − M f_N
+offset = Σ_{i∈I} (|T_{c_i}(i)|−|T_{c_N}(i)|)
+exactBill = drift(R)+drift(B)−offset = W−M |T_{c_N}(N)|
+E = invoice−exactBill
+wheelBalance = Σ R_i + drift(B) − offset − invoice = M R_N−E
+wheelBalance + M D_N + E = Σ (R_i+D_i) − drift(R+D) = M π_N.
+</code></pre>
+<p data-line="55">On the full 1,333-shell window at N=3867, h=7, the replay obtains W=1,043,901, Σ R_i=513,361, Σ D_i=110,442, drift(R)=37,480, drift(B)=−17,759 and offset=897. The saved <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../KuramaWheelPhase/lab/receipt.json">depth-one invoice</a> is 78,062. Its exact counterpart is 18,824, leaving E=59,238. The original wheel balance 416,643 rises to 509,953 with the refund. Restoring E gives 569,191 = 1,333·427. Replacing an upper estimate with the exact signed expression accounts for E. Summation by itself cannot delete that cost from a sufficient bound.</p>
+<h2 id="a-different-cutoff-explains-the-entire-b8-degree-five-loss" data-line="57">A different cutoff explains the entire B8 degree-five loss</h2>
+<p data-line="59"><a aria-disabled="true" title="Workspace reference (not mirrored publicly) · discrete/Transition.lean">Transition</a> uses z*=⌊N^(1/4)⌋, <strong>distinct from z₄</strong>. Redefine a,b with z* as the lower endpoint of the middle band. For an address x in this shell, x&lt;(z*+1)⁸ and x&lt;(c+1)³. The distinct prime product divides x. Raising to lcm(8,3)=24 gives</p>
+<pre data-line="61"><code>(x+1)^(3a+8b) ≤ x^24,    so 3a+8b &lt; 24.
+</code></pre>
+<p data-line="63">Thus b≤2 and b=2 forces a≤2. In the B8 numerator the correction C(a,2) C(b,2) (a+b−5) can only be nonzero at (2,2), where it equals −1. Put r=a+b, G(0)=1, G(r)=−C(r−1,5) for r&gt;0. B8 uses 9G plus this correction. With n₂₂ counting the (2,2) addresses and n₆,n₇ counting ranks six and seven, Lean proves</p>
+<pre data-line="65"><code>9π_N − Σ P5_numerator = n₂₂ + 9 n₆ + 54 n₇.
+</code></pre>
+<p data-line="67">Dropping the correction recovers n₂₂/9 with no increase in degree. The remaining losses are genuine. The six original shells have n₆=n₇=0, and their mean retention is 1187758391/1188701028. All six precede the opening of the prime interval (⌊log(2N)⌋, z*]. The <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · lab/transition.py">extension</a> checks the endpoints via rational exponential bounds.</p>
+<table data-line="69">
+<thead>
+<tr>
+<th style="text-align:right">N</th>
+<th>Transition primes</th>
+<th style="text-align:right">n₂₂</th>
+<th style="text-align:right">n₆</th>
+<th style="text-align:right">n₇</th>
+<th style="text-align:right">Original loss</th>
+</tr>
+</thead>
+<tbody data-line="71">
+<tr>
+<td style="text-align:right">14,640</td>
+<td>none</td>
+<td style="text-align:right">17</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">26/9</td>
+</tr>
+<tr data-line="72">
+<td style="text-align:right">14,641</td>
+<td>11</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">4/9</td>
+</tr>
+<tr data-line="73">
+<td style="text-align:right">28,561</td>
+<td>11, 13</td>
+<td style="text-align:right">7</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">7/9</td>
+</tr>
+<tr data-line="74">
+<td style="text-align:right">29,937</td>
+<td>11, 13</td>
+<td style="text-align:right">7</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">7/9</td>
+</tr>
+<tr data-line="75">
+<td style="text-align:right">29,938</td>
+<td>13</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">6/9</td>
+</tr>
+</tbody>
+</table>
+<p data-line="77">The rank-six witness at 14,640 is 214,348,937 = 11·17·19·23·43·61. Its first owner is 11 and its cofactor is 19,486,267. When the cutoff reaches 11, such an owner no longer survives. The next shell also has different physical endpoints.</p>
+<h2 id="open-question-and-reproduction" data-line="79">Open question and reproduction</h2>
+<p data-line="81">Can an independent bound on the signed movement of R+D lie strictly below its window sum for every N in the target range? The equality at the center alone is circular as an estimate. An alternative is a uniform lower estimate on the accepted carry pairs exceeding −L₄. The fixed-wheel obstruction still applies.</p>
+<p data-line="83">Run <code>bash discrete/check.sh</code> and <code>bash replay.sh</code> from here. The Lean build needs the existing compiled kernel, report dependencies and B7/B8 import roots in <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · discrete/env.sh">env.sh</a>. Only FaceLocks imports the two sandbox modules. The finite replay reads the native EFT space and the saved invoice. Run <code>sha256sum -c SHA256SUMS</code> to verify this package.</p>
+<nav><a href="../index.html">All reports</a><a href="../../kurama-reports.html">Portal</a><a href="../../phoenix.html">Flight of the Phoenix</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

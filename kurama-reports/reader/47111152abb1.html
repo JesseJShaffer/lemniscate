@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Scope and replay · Kurama</title><link rel="stylesheet" href="style.css"></head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:13px"><a href="../../kurama-reports.html">← Portal</a><a href="../../phoenix.html">Phoenix</a><a href="b33563055168.html">Shelf notes ↗</a></div></div></header><main><article><small>notes/KuramaReciprocalBands/CONTRACT.md</small><nav><a href="../index.html">All reports</a><a href="../../kurama-reports.html">Portal</a><a href="../../phoenix.html">Flight of the Phoenix</a></nav><h1 id="scope-and-replay" data-line="1">Scope and replay</h1>
+<p data-line="3">26 December 2026 · <a href="c3c085dac812.html">Journal</a> · <a href="27f6108c593f.html">Ordering argument</a></p>
+<h2 id="what-was-checked" data-line="5">What was checked</h2>
+<ul data-line="7">
+<li><a aria-disabled="true" title="Workspace reference (not mirrored publicly) · discrete/ReciprocalBands.lean">ReciprocalBands</a> contains 20 theorems. It imports the existing PowerTrim proofs and the native PrimeEX multiplicity count. It covers arbitrary positive products satisfying the stated lower and upper bounds, the sixth-root specialization, the carry identity, exact exponent entry and the odd partner test.</li>
+<li><a aria-disabled="true" title="Workspace reference (not mirrored publicly) · discrete/BundleFilter.lean">BundleFilter</a> contains eight theorems. It uses the existing rough carrier and cofactor definitions. It proves the prime-owner test, exclusion of proper composite divisors above the cube cutoff, equality of the filtered sets when redundant clocks are skipped, and the exact surviving count for one named block.</li>
+<li>The ordering of the six possible five-prime configurations is argued in the journal supplement. The integer replay checks the witnesses and all 3,747 distinct five-prime products within the test range. The single largest-pair test and all ten comparisons agree on all of them, including 1,031 with every pair below the root.</li>
+<li>The replay generates first-owner multisets of two through five factors from primes 2 through 53, bounded by product 10,000,000. Independent native factorization and PrimeEX checks cover all 17,093 products. Physical shell tests exclude perfect squares. Of 724 depth-five survivors at the sixth-root cutoff, 701 have repeated factors and 23 have distinct factors. The replay also checks a separate depth-four counterexample.</li>
+<li>For shell indices 1 through 96 the replay compares odd slots for every odd upper side in (s, 4s+1] and every block J from 2 through 2s at the sixth-, cube- and square-root cutoffs. Identical cutoffs are counted once. Each predicted set is compared with direct prime-clock strikes. The finite counts describe this test only.</li>
+</ul>
+<h2 id="how-to-replay" data-line="13">How to replay</h2>
+<p data-line="15">Use this folder in the NewMagik workspace with the existing compiled KuramaTrimCarry dependencies, Lean 4.36.0 and the native EFT reference data. The build script uses the prebuilt kernel path in discrete/env.sh or the EFT_KERNEL_BUILD override. Run the recorded checks before rebuilding if comparing file hashes.</p>
+<pre><code data-line="17" class="language-sh">sha256sum --check SHA256SUMS
+./replay.sh
+./discrete/check.sh
+</code></pre>
+<p data-line="23">The local proof check runs Lake with warnings fatal, a separate compiler pass, leanchecker and a declaration-by-declaration axiom inventory. The native test compares its output byte for byte and runs the EFT audit. No kernel promotion, external audit or all-shell survival result is claimed.</p>
+<nav><a href="../index.html">All reports</a><a href="../../kurama-reports.html">Portal</a><a href="../../phoenix.html">Flight of the Phoenix</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

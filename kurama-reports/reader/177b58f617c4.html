@@ -1,0 +1,133 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>One live wave · Jesse&#x27;s reciprocal worksheet · Kurama</title><link rel="stylesheet" href="style.css"></head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:13px"><a href="../../kurama-reports.html">← Portal</a><a href="../../phoenix.html">Phoenix</a><a href="b33563055168.html">Shelf notes ↗</a></div></div></header><main><article><small>notes/PhoenixCollarPlan/Legendre.md</small><nav><a href="../index.html">All reports</a><a href="../../kurama-reports.html">Portal</a><a href="../../phoenix.html">Flight of the Phoenix</a></nav><h1 id="one-live-wave--jesses-reciprocal-worksheet" data-line="1">One live wave · Jesse's reciprocal worksheet</h1>
+<p data-line="3"><a href="144285d100a3.html">Village questions 1–4</a> · <a href="ac54f66547d2.html">Wave expiration notebook</a> · <a href="ac20ca980574.html">Earlier list for the gap lab</a></p>
+<p data-line="5"><strong>Park here while Phoenix runs.</strong> The goal for every shell is one live prime pulse on either of two consecutive pronic waves. A reflected pair with two prime sides would supply more than is required. A position whose mirror was filtered out is still eligible.</p>
+<h2 id="1--fix-the-shell-before-changing-rulers" data-line="7">1 · Fix the shell before changing rulers</h2>
+<p data-line="9">Use (s) as shell index and (x) as physical address. Handle (s=1) directly by 2 or 3. For (s\ge2), write</p>
+<p data-line="11">[
+Y=s(s+2),\quad M=s(s+1),\quad I_s=(s^2,Y],\quad
+c=\lfloor\sqrt[3]Y\rfloor,\quad
+T_c={x\in I_s:\operatorname{LPF}(x)&gt;c}.
+]</p>
+<p data-line="17">Both endpoints of a counting interval are integers here. The two halves are ((s^2,M]) and ((M,Y]). Use a single (c) for the shell. At (s=500), the floor from (s^2) is 62 and the floor from (Y) is 63. The <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../KuramaReciprocalBands/discrete/BundleFilter.lean#L31">bundle rule</a> counts prime factors with repeats. Three surviving factors would force (x\ge(c+1)^3&gt;Y). There are no squares in (I_s).</p>
+<p data-line="19">Consequently every surviving composite has exactly two prime factors (p\le s&lt;A), with (p&gt;c). The larger factor exceeds (s) because two factors at most (s) cannot cross (s^2). Two factors above (s) would reach ((s+1)^2). The <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../TanukiVillage/camps/legendre/v463_ouroboros_pk_reciprocal_root_sandwich/OuroborosPkReciprocalRootSandwich463.lean#L380">stepped K-orial result</a> gives further restrictions for ordered distinct contributors. Keep exponent depth when using it at earlier cuts.</p>
+<h2 id="2--three-reads-of-one-strike" data-line="21">2 · Three reads of one strike</h2>
+<p data-line="23"><strong>Start with the lower prime.</strong> Generate the <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../KuramaInterlock/discrete/LPFFirst.lean#L13">LPF-first fiber</a>. For every prime (c&lt;p\le s),</p>
+<p data-line="25">[
+I_p=\left(\left\lfloor\frac{s^2}p\right\rfloor,
+\left\lfloor\frac Yp\right\rfloor\right]\cap\mathbb P,
+\qquad F_p={pA:A\in I_p}.
+]</p>
+<p data-line="31">Before the cube-root cut keep all parent factors at least (p), including another (p). At this cut the parent must be prime. The reciprocal interval moves with (p). Its real span is (2s/p), its integer capacity is the difference of the floors, and its actual count is (|I_p|). No regular spacing of the prime partners follows from the span.</p>
+<p data-line="33"><strong>Reverse the read.</strong> For odd prime (A&gt;s), set (y=A-s) and write (y^2=2Aj+b,\ 0\le b&lt;2A). By <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../KuramaReciprocalBands/discrete/ReciprocalBands.lean#L209">odd_slot</a>, an odd lower partner must be</p>
+<p data-line="35">[
+p=2(s+j+1)-A,\qquad b\ge 2y.
+]</p>
+<p data-line="39">Keep it only if prime and (c&lt;p\le s). This is the <a href="09a0abb0f79d.html">Form B</a> carry. The forward and reverse computations must produce identical ((x,p,A)) records. They describe the same constraint, so their savings cannot be added.</p>
+<p data-line="41"><strong>Reflect at the pronic midpoint.</strong> Let (1\le r&lt;s). For (M-r=pA,\ M+r=qB), the two quotient intervals must admit their prime partners at the <strong>same</strong> radius. The phase tests are</p>
+<p data-line="43">[
+r\equiv M\pmod p,\qquad r\equiv-M\pmod q.
+]</p>
+<p data-line="47"><strong>How the three lenses in Kirara's notes overlap.</strong> For (pA=x), we have (A/x=1/p) and</p>
+<p data-line="49">[
+\log A-\tfrac12\log x=\tfrac12\log x-\log p.
+]</p>
+<p data-line="53">Exponentiating the second equality recovers the product equation. The reciprocal and log views describe one restriction. The pronic Flicker reflection links two different physical positions and brings in both phases. Use three practical tests for the team — lower-owner admissibility, partner placement and a joint physical phase. The factor midpoint (H=(A+p)/2) belongs to just one address.</p>
+<h3 id="a-useful-restriction-on-distinct-clocks" data-line="55">A useful restriction on distinct clocks</h3>
+<p data-line="57"><strong>Paper deduction.</strong> Each unordered pair of distinct late prime owners can hit both sides at most once in the shell, counting both orientations together. In fact</p>
+<p data-line="59">[
+pq\ge(c+1)^2&gt;Y^{2/3}\ge2s,
+\qquad Y^2-(2s)^3=s^2(s-2)^2.
+]</p>
+<p data-line="64">In one ordering, two solutions would have (pq\mid r-r'). Reversing the ordering gives (pq\mid r+r'). Both radii lie between 1 and (s-1), which rules out any second occurrence. Equivalently, solve the two simultaneous congruences once in a signed radius (-s&lt;r&lt;s). Its sign determines the orientation. Still check both partners and reject the center.</p>
+<p data-line="66">If (p=q), the odd prime (p) divides both sides exactly when (p\mid M) and (p\mid r). Keep a separate count for this case. The distinct-pair result limits reuse of a given pair. It leaves open how many different pairs and one-sided hits can occur together.</p>
+<h3 id="work-these-two-by-hand" data-line="68">Work these two by hand</h3>
+<ul data-line="70">
+<li>At (s=29,\ M=870,\ c=9,\ r=1), the pair is (869=11\cdot79) and (871=13\cdot67). The corresponding integer intervals are ((76,81]) and ((64,69]). The reverse reads use (50^2=2\cdot79\cdot15+130) and (38^2=2\cdot67\cdot10+104). Both pass the carry test. Here (M\equiv1\bmod11) and (M\equiv-1\bmod13).</li>
+<li>At (s=14,\ M=210,\ c=6,\ r=7), the pair is (203=7\cdot29) and (217=7\cdot31). The same clock owns both hits. Treating all hits as distinct-clock pairs would lose this row.</li>
+</ul>
+<h2 id="3--keep-the-whole-wave" data-line="73">3 · Keep the whole wave</h2>
+<p data-line="75">Tag a physical position (0) when struck by a prime through (c), (P) when prime, and (B) when a surviving semiprime. The complete disjoint partition is ({M,Y}) and ({M-r,M+r}) for (1\le r&lt;s). Here (M) is even and (Y) is composite, but (Y) can still be in (T_c). The <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · lab/receipt.json">receipt</a> retains all nine ordered cells and the right edge.</p>
+<table data-line="77">
+<thead>
+<tr>
+<th style="text-align:right">(s)</th>
+<th style="text-align:right">(c)</th>
+<th style="text-align:right">Survive</th>
+<th style="text-align:right">(P)</th>
+<th style="text-align:right">(B)</th>
+<th style="text-align:right">(PP/PB{+}BP/BB)</th>
+<th style="text-align:right">Unpaired survivors including edge</th>
+</tr>
+</thead>
+<tbody data-line="79">
+<tr>
+<td style="text-align:right">29</td>
+<td style="text-align:right">9</td>
+<td style="text-align:right">13</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">4 / 0 / 1</td>
+<td style="text-align:right">3</td>
+</tr>
+<tr data-line="80">
+<td style="text-align:right">100</td>
+<td style="text-align:right">21</td>
+<td style="text-align:right">36</td>
+<td style="text-align:right">23</td>
+<td style="text-align:right">13</td>
+<td style="text-align:right">4 / 3 / 0</td>
+<td style="text-align:right">22</td>
+</tr>
+<tr data-line="81">
+<td style="text-align:right">500</td>
+<td style="text-align:right">63</td>
+<td style="text-align:right">124</td>
+<td style="text-align:right">71</td>
+<td style="text-align:right">53</td>
+<td style="text-align:right">10 / 18 / 7</td>
+<td style="text-align:right">54</td>
+</tr>
+<tr data-line="82">
+<td style="text-align:right">1,395</td>
+<td style="text-align:right">124</td>
+<td style="text-align:right">323</td>
+<td style="text-align:right">199</td>
+<td style="text-align:right">124</td>
+<td style="text-align:right">25 / 30 / 15</td>
+<td style="text-align:right">183</td>
+</tr>
+<tr data-line="83">
+<td style="text-align:right">3,867</td>
+<td style="text-align:right">246</td>
+<td style="text-align:right">769</td>
+<td style="text-align:right">427</td>
+<td style="text-align:right">342</td>
+<td style="text-align:right">31 / 61 / 15</td>
+<td style="text-align:right">555</td>
+</tr>
+</tbody>
+</table>
+<p data-line="85">The five rows in Kirara's notes reproduce. At (s=3{,}867), the 555 remaining positions include 304 primes and 251 semiprimes. The surviving pairs contain (2\cdot31+61=123) primes. Together they recover all 427. At (s=17), origin zero and width 6, the complete children covering ([294,306)) are dark, but the clipped child contains 293. Preserve <a href="ac54f66547d2.html#L47">the first and last partial child</a> and their phase when regrouping.</p>
+<p data-line="87"><strong>An independent target for the signed estimate.</strong> Let (D) count reflected radii with both positions in (T_c) and (S=|T_c|-2D). Both are available before the last clocks. Let (D_2) count those (D) radii with two late strikes, (D_1) those with one late strike, and (S_1) the struck positions among the (S) remaining. An upper bound (U(s)) constructed without knowing the surviving primes would suffice if</p>
+<p data-line="89">[
+2D_2+D_1+S_1=\sum_{c&lt;p\le s,\ p\ {\rm prime}}|I_p|
+\ \le U(s)&lt; 2D+S.
+]</p>
+<p data-line="94">The equality is counting. The strict inequality remains open. A bound (D_2&lt;D) alone would also suffice when (D&gt;0), since one side of a fully surviving pair then stays prime. That route cannot certify a shell with (D=0). A proof that every available pair can be struck still has to account for the single sides. Test signed carries on the physical shell before taking absolute values across owners.</p>
+<h2 id="4--replace-two-midpoint-cutoffs-and-a-density-claim" data-line="96">4 · Replace two midpoint cutoffs and a density claim</h2>
+<p data-line="98">For (x=H^2-\rho^2), (H) an integer and (0\le\rho&lt;H), use</p>
+<p data-line="100">[
+H^2-Y\le\rho^2\le H^2-s^2-1.
+]</p>
+<p data-line="104">For odd products (H,\rho) have opposite parity. Two radii separated by at least (d) force (2d\rho_{\min}+d^2\le2s-1). Set (d=2) for odd products and (d=1) for unrestricted parity, and let (b_d=\lfloor(2s-1-d^2)/(2d)\rfloor). If (b_d&lt;0) or (H^2&gt;Y+b_d^2), at most one such radius is possible. Otherwise find the first admissible radius and test the next one. The constant-ratio thresholds at (x=s^2) omit the width of the shell.</p>
+<ul data-line="106">
+<li><strong>Odd products.</strong> (s=8,\ H=9,\ \rho=2,4) gives (77=7\cdot11) and (65=5\cdot13), both surviving (c=4), although (4H^2&gt;5s^2).</li>
+<li><strong>Unrestricted radii.</strong> (s=12,\ H=17,\ \rho=11,12) gives 168 and 145 although (H^2&gt;2s^2). This tests the claim about any integer radius.</li>
+<li><strong>Density.</strong> (s=80,\ c=18) gives 13 primes and 16 surviving semiprimes. The integral (\int_{1/3}^{1/2}du/(u(1-u))=\log 2) is exact. Using it as a count ratio on individual short shells requires a separate argument. The universal majority claim fails, and the finite controls imply no limit.</li>
+</ul>
+<p data-line="110"><a aria-disabled="true" title="Workspace reference (not mirrored publicly) · lab/check.py">Reproduce the LPF-first, reverse and direct marking reads</a> · <a href="689d4f2af882.html">Resume the Phoenix flight</a></p>
+<nav><a href="../index.html">All reports</a><a href="../../kurama-reports.html">Portal</a><a href="../../phoenix.html">Flight of the Phoenix</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

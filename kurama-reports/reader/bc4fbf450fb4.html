@@ -1,0 +1,30 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Kurama · Four endpoints for one prime owner · Kurama</title><link rel="stylesheet" href="style.css"></head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:13px"><a href="../../kurama-reports.html">← Portal</a><a href="../../phoenix.html">Phoenix</a><a href="b33563055168.html">Shelf notes ↗</a></div></div></header><main><article><small>notes/KuramaWindow/README.md</small><nav><a href="../index.html">All reports</a><a href="../../kurama-reports.html">Portal</a><a href="../../phoenix.html">Flight of the Phoenix</a></nav><h1 id="kurama--four-endpoints-for-one-prime-owner" data-line="1">Kurama · Four endpoints for one prime owner</h1>
+<p data-line="3">25 December 2026 · <a href="2152977c1a54.html">Earlier owner bounds</a> · <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · discrete/WindowUnion.lean">WindowUnion</a> · <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · discrete/WindowDrift.lean">WindowDrift</a> · <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · discrete/AXIOMS.log">Axiom report</a></p>
+<h2 id="which-squares-disappear" data-line="5">Which squares disappear?</h2>
+<p data-line="7">Let q be prime, a ≤ b natural numbers. A shell Iᵢ consists of integers strictly between i² and (i+1)². For <strong>any</strong> additive weight f, including signed rational weights, the exact partition is</p>
+<pre><code data-line="9">∑_{a ≤ i &lt; b} ∑_{x ∈ Iᵢ} f(x) + ∑_{a &lt; s ≤ b} f(s²) = ∑_{a² &lt; x ≤ b²} f(x).
+</code></pre>
+<p data-line="13">For the physical window a = N−R and b = N+R+1, so m = b−a = 2R+1. The right-closed block contains m squares including b². The open block contains only m−1 interior squares. Both conventions give the same shell union if used consistently. For example, at a = 3, b = 5, q = 5 the right-closed block includes 25. Subtracting just the interior square 16 would incorrectly give one repeated hit at 25.</p>
+<p data-line="15">The owner predicate means q divides x and no smaller prime divides x. For x ≥ 2 it agrees with LPF(x) = q. Filter owners into single hits (q² does not divide x) and repeated hits (q² divides x). A square hit is always repeated, and q owns s² exactly when it owns s. Thus for <strong>every</strong> N and prime q, <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · discrete/WindowUnion.lean">middle_counts</a> gives</p>
+<pre><code data-line="17">∑ᵢ #single(i,q)   = #{u ∈ (⌊a²/q⌋,⌊b²/q⌋] with no prime divisor ≤ q}
+∑ᵢ #repeated(i,q) = #{repeated q hits in (a²,b²]} − #{q owners in (a,b]}.
+</code></pre>
+<p data-line="22">The first equality uses the bijection x ↦ x/q. It includes u = 1 when applicable. It needs no square correction.</p>
+<h2 id="removing-the-main-term-before-taking-a-bound" data-line="24">Removing the main term before taking a bound</h2>
+<p data-line="26">Write Hᵢ(q) for all q hits. For any rational ρ, define the centered prefix and its square correction</p>
+<pre><code data-line="28">Aρ(z) = #{q owners in (0,z]} − ρz
+Eρ(z) = Aρ(z²) − Aρ(z).
+</code></pre>
+<p data-line="33">The interval sum is Eρ(b) − Eρ(a) + ρ(b−a)(b+a−1). Here b+a−1 = 2N. The center shell alone contributes Eρ(N+1) − Eρ(N) + 2Nρ. Hence <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · discrete/WindowDrift.lean">signed_edges</a> proves the following identity for the original exactChange from LocalChange.</p>
+<pre><code data-line="35">m #H_N(q) − ∑ᵢ #Hᵢ(q)
+    = m [Eρ(N+1) − Eρ(N)] − [Eρ(b) − Eρ(a)].
+</code></pre>
+<p data-line="40">The two copies of 2Nmρ cancel identically, even if ρ depends on q. The same ρ must be used at all four endpoints. A natural choice is the exact owner fraction on the wheel through q. The equality needs no wheel construction and makes no independence assumption. The open task is a useful upper bound on this signed expression across successive q, retaining the correlation of the endpoints.</p>
+<p data-line="42">The earlier <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../KuramaConservation/discrete/DepthLadder.lean">DepthLadder.finished</a> already removes the residual at D = band(i,q). <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../KuramaSurvivor/discrete/NinthMask.lean">NinthMask.nine_count</a> counts exactly on the sixth screen for N ≥ 2. It leaves the signed lower bound for that count open. Neither identity supplies a prime in every shell on its own.</p>
+<h2 id="replay" data-line="44">Replay</h2>
+<p data-line="46">Run <code>bash discrete/check.sh</code> from this folder with the existing KuramaConservation dependencies. The two discrete modules use no real or complex scalars. The checker verifies 13 theorems. <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · discrete/VERIFIED.log">Verification log</a></p>
+<nav><a href="../index.html">All reports</a><a href="../../kurama-reports.html">Portal</a><a href="../../phoenix.html">Flight of the Phoenix</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

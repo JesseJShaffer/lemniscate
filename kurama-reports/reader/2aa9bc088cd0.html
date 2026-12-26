@@ -1,0 +1,175 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Phoenix · Where the signed width comparison loses the margin · Kurama</title><link rel="stylesheet" href="style.css"></head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:13px"><a href="../../kurama-reports.html">← Portal</a><a href="../../phoenix.html">Phoenix</a><a href="b33563055168.html">Shelf notes ↗</a></div></div></header><main><article><small>notes/PhoenixCollarPlan/Phoenix.md</small><nav><a href="../index.html">All reports</a><a href="../../kurama-reports.html">Portal</a><a href="../../phoenix.html">Flight of the Phoenix</a></nav><h1 id="phoenix--where-the-signed-width-comparison-loses-the-margin" data-line="1">Phoenix · Where the signed width comparison loses the margin</h1>
+<p data-line="3"><a href="689d4f2af882.html">Tomorrow's sequence</a> · <a href="144285d100a3.html">Village questions</a> · <a href="133cccabc1b9.html">Source map for the three zero problems</a></p>
+<p data-line="5"><strong>The first question for the team is how to bound the interpolation error after combining the three signed pieces.</strong> A second subdivision already repairs the lowest sampled polynomial control in the binary regression. It leaves the width error unchanged.</p>
+<h2 id="1--freeze-the-set-and-move-its-contributions" data-line="7">1 · Freeze the set and move its contributions</h2>
+<p data-line="9"><a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/SlabJets/SlabOne.lean#L26">SlabOne</a> proves (M_2(L,t)&gt;0) for every real height on ([1/2,U_3(2,4)]). It supplies the sign at the shared endpoint. The numerical <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/FixedEnclosures/FixedFloor.lean#L18">fixed floor</a> belongs to (L=1/2). A step that spends a reserve at (U_3) must supply its size.</p>
+<p data-line="11">Use (0&lt;A\le L\le V,\ |t|\le T,\ R&gt;0). If (A=V) there is only one width. For a prime generator (q), the <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/PeakMass/PowerWidths.lean#L28">general width ruler</a> is</p>
+<p data-line="13">[
+U_j(q,k)=\frac jk\log q,\qquad q^2 e^{kU_j}=q^{j+2}.
+]</p>
+<p data-line="17">The physical <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/MovingFilters/FilterBank.lean#L22">bank</a> has (k=4) from the order-eight convolution. The set difference at two widths is exactly</p>
+<p data-line="19">[
+D_{A,V}={n=p^e:\ p\text{ prime},\ e\ge1,\ q^2 e^{4A}\le n&lt;q^2 e^{4V}}.
+]</p>
+<p data-line="23">At adjacent physical rungs this is the prime powers in <strong>([q^{j+2},q^{j+3}))</strong>. A row costs zero at its own entry width. The lower endpoint can contribute immediately above (A). The upper endpoint never contributes on this slab. <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/TowerMask/OwnerBank.lean#L55">Promotion</a> also moves coefficients of old rows. The fixed data are their identities, owner histories and the already established theorem up to (A).</p>
+<p data-line="25">For (q=2, j=3), the matching column receives (32=2^5), the other rows are (37,41,43,47,49=7^2,53,59,61), and (64=2^6) waits. In pin order ((-4,-3,-1,1,3,4)), the counts of active arrivals including the matching row are (0,1,3,6,7,9). The <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · lab/check.py">integer check</a> uses (n^8&lt;q^{8(j+2)+4+v}) at pin (v).</p>
+<h3 id="apply-ytrim-before-collapsing-to-the-midpoint" data-line="27">Apply yTrim before collapsing to the midpoint</h3>
+<p data-line="29">For any (0\le 2y\le V-A) the nested sets give the disjoint decomposition</p>
+<p data-line="31">[
+D_{A,V}=D_{A,A+y}\ \sqcup\ D_{A+y,V-y}\ \sqcup\ D_{V-y,V}.
+]</p>
+<p data-line="35">With (d=(V-A)/8), the three trims (y=0,d,3d) yield <strong>exactly the six existing pins</strong> as pairs (A+y,V-y). No new support convention is necessary. In the binary regression the three counts are ((0,9,0)), ((1,6,2)), ((3,3,3)). At the last trim the actual blocks are</p>
+<p data-line="37">[
+{32,37,41},\qquad {43,47,49},\qquad {53,59,61}.
+]</p>
+<p data-line="41">This equal split is a feature of the example. The symmetric widths do not force equal counts. At each pair of widths the left block can contribute at both pins, the middle block only at the right pin and the last block at neither. Remove 32 from this explicit calculation when the matching tower is folded. Keep the old field and the tower at both widths. These pin pairs and the later pairs of Bernstein controls are different linear reads.</p>
+<h2 id="2--a-general-simplification-of-the-incoming-rows" data-line="43">2 · A general simplification of the incoming rows</h2>
+<p data-line="45"><strong>Paper derivation for adjacent rungs (j\ge3), order eight.</strong> Put (x_n=\log(n/q^2)), (b_n=\log(p)/\sqrt n) for (n=p^e), and ([u]_+=\max(0,u)). Then</p>
+<p data-line="47">[
+3L\le3V\le j\log q\le x_n&lt;4V,\qquad
+\log n\ge(j+2)\log q&gt;4V.
+]</p>
+<p data-line="52">Thus only the downward shift of the <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/PeakMass/FilterScale.lean#L10">three taps</a> can contribute. Apply <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/CatalanRail/LogSqrtBSplineEnclosures.lean#L414">evenness</a> and the <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/WidthStep/MovingCarrier.lean#L10">truncated-power formula</a> at (-x_n). Every term after the first vanishes, giving</p>
+<p data-line="54">[
+L^8 B_L(x_n)=\frac{[4L-x_n]_+^7}{7!}.
+]</p>
+<p data-line="58">For arbitrary widths use this shortcut only where (3V\le x_n) and (4V\le\log n), or return to the full tap formula. An arbitrary half-order in the ruler does not change the physical spline by itself.</p>
+<p data-line="60">Remove the matching column from (D_{A,V}) to get (D'). The new rows' contribution to the <strong>cleared margin</strong> is</p>
+<p data-line="62">[
+C(L,t)=\sum_{n\in D'} a_n(t)\frac{[4L-x_n]_+^7}{7!},
+\qquad a_n(t)=4q,b_n\cos(t x_n).
+]</p>
+<p data-line="67">The sign and (4q) come from subtracting the price, its factor (2b_n), the shift coefficient (-q) and the clearing factor (2L^8). The cosine can change the sign.</p>
+<p data-line="69">At fixed (t), putting (I(L)={n\in D':x_n&lt;4L}) gives</p>
+<p data-line="71">[
+\partial_L^6 C=4^6\left(4L\sum_{I(L)}a_n(t)-\sum_{I(L)}a_n(t)x_n\right).
+]</p>
+<p data-line="75">This function is continuous and affine between entry widths. The maximum of its absolute value occurs at the endpoints or a knot (x_n/4). Two signed prefix sums suffice for that test. This reduction applies to <strong>the incoming rows alone</strong>. The old field, matching column and continuous height variable need their own justification before using any endpoint rule on the combined expression.</p>
+<h2 id="3--one-set-of-weights-for-all-three-pieces" data-line="77">3 · One set of weights for all three pieces</h2>
+<p data-line="79">For the binary operator <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/MovingFilters/ResidualField.lean#L26">bank_read</a> gives</p>
+<p data-line="81">[
+Y(L,t)=2L^8M_2(L,t)
+=\frac{L^8}{\pi}\int_{\mathbb R}\mathrm{restDensity}(V,L,t,x),dx-2L^8T_2(L,t).
+]</p>
+<p data-line="86">Here (T_2) is the entire matching signed price. <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/MovingFilters/OwnerVariation.lean#L13">OwnerVariation</a> works with (2L). Restore (L^7) at <strong>each width</strong>, including on the zero-frequency term. For the physical tower, with (\ell=\log 2), (f_L(x)=B_L(x)\cos(tx)),</p>
+<p data-line="88">[
+T_2=2\ell\left[\sqrt2,f_L(\ell)+2f_L(2\ell)-f_L(0)\right].
+]</p>
+<p data-line="92">To expose the collar, subtract the nonmatching rows by <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/MovingFilters/ResidualField.lean#L16">restDensity_eq</a> and the integral of each row. On the stated adjacent rungs this yields the candidate identity</p>
+<p data-line="94">[
+Y=\underbrace{\frac{L^8}{\pi}\int_{\mathbb R}\mathrm{restDensity}(A,L,t,x),dx}<em>{O(L,t)}
+\ \underbrace{-2L^8T_2(L,t)}</em>{Q(L,t)}
++C(L,t).
+]</p>
+<p data-line="100">The old rows in (O) still move with (L). The integrand at (A) is defined for (L&gt;A), but <code>bank_read</code> with enclosing width (A) would require (L\le A). Derive this formula by splitting the bank at (V). Adding (C) to the full-bank expression would count the arrivals twice.</p>
+<p data-line="102">For (A&lt;V), let (d=(V-A)/8,\ L_v=(A+V)/2+dv), (v\in{-4,-3,-1,1,3,4}). For each signed linear read (\mathcal D), compute (\mathcal D O+\mathcal D Q+\mathcal D C) before any absolute value. Two reads matter here.</p>
+<ul data-line="104">
+<li>The interpolation defect is (\mathcal E_L f=f(L)-\sum_v\lambda_v(L)f(L_v)) with Lagrange weights. It annihilates the first six monomials, degrees 0 through 5. A midpoint value gives a diagnostic for this error.</li>
+<li>The <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/ClearedWidth/KernelFold.lean#L10">Bernstein controls</a> of the interpolating quintic give lower bounds throughout a width interval. <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/ClearedWidth/HalfTurn.lean#L10">Halving</a> uses fixed linear combinations of those controls. The binary <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/ClearedWidth/KernelFold.lean#L77">physical test</a> asks for (\mathrm{light}_i-|\mathrm{skew}_i|-2\pi,\mathrm{bill}&gt;0) for every (i&lt;6). Equivalently each left and right control must exceed the width error. The endpoint theorem alone cannot supply those inequalities.</li>
+</ul>
+<p data-line="107">Repeated subdivision gives a second sufficient test by bounding the same polynomial on smaller intervals. A refined control test or a different error bound needs its own comparison proof. Subdividing a polynomial leaves its underlying six interpolation widths and its true defect unchanged.</p>
+<h2 id="4--signed-regression-and-the-unresolved-payment" data-line="109">4 · Signed regression and the unresolved payment</h2>
+<p data-line="111"><strong>Finite diagnostic, 26 December.</strong> <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · lab/signed.py">The replay</a> regenerates the existing <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../PhoenixMovingFilters/lab/check.py">MovingFilters</a> estimates and <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../PhoenixClearedWidth/check.py">ClearedWidth</a> rational control matrix, checking both previous receipts byte-for-byte. It evaluates the moving integral as the archimedean term minus the transformed nonmatching old rows, handles the signed binary tower separately, and uses the outer spline piece for new rows. It compares the sum to all three taps of the full bank. The six widths determine the polynomial. A seventh value at the midpoint is held out for comparison.</p>
+<p data-line="113">At (t=0) the three midpoint defects in (Y) units are approximately</p>
+<table data-line="115">
+<thead>
+<tr>
+<th style="text-align:right">Old field (O)</th>
+<th style="text-align:right">Signed tower (Q)</th>
+<th style="text-align:right">New rows (C)</th>
+<th style="text-align:right">Sum</th>
+<th style="text-align:right">Sum of magnitudes</th>
+</tr>
+</thead>
+<tbody data-line="117">
+<tr>
+<td style="text-align:right">(-8.68661,10^{-8})</td>
+<td style="text-align:right">(+2.32793,10^{-7})</td>
+<td style="text-align:right">(-1.55462,10^{-7})</td>
+<td style="text-align:right">(-9.53588,10^{-9})</td>
+<td style="text-align:right">(4.75121,10^{-7})</td>
+</tr>
+</tbody>
+</table>
+<p data-line="119">Keeping the signs reduces the observed magnitude about 49.8-fold. The following are approximate minima over the polynomial controls at each listed height, before paying for the defect.</p>
+<table data-line="121">
+<thead>
+<tr>
+<th style="text-align:right">(t)</th>
+<th style="text-align:right">Halves</th>
+<th style="text-align:right">Quarters</th>
+<th style="text-align:right">Eighths</th>
+<th style="text-align:right">Inherited width error</th>
+</tr>
+</thead>
+<tbody data-line="123">
+<tr>
+<td style="text-align:right">0</td>
+<td style="text-align:right">(-3.497,10^{-8})</td>
+<td style="text-align:right">(2.971,10^{-8})</td>
+<td style="text-align:right">(3.169,10^{-8})</td>
+<td style="text-align:right">(3.531,10^{-4})</td>
+</tr>
+<tr data-line="124">
+<td style="text-align:right">1</td>
+<td style="text-align:right">(5.699,10^{-8})</td>
+<td style="text-align:right">(7.308,10^{-8})</td>
+<td style="text-align:right">(7.911,10^{-8})</td>
+<td style="text-align:right">(3.636,10^{-4})</td>
+</tr>
+<tr data-line="125">
+<td style="text-align:right">5</td>
+<td style="text-align:right">(4.211,10^{-8})</td>
+<td style="text-align:right">(4.211,10^{-8})</td>
+<td style="text-align:right">(4.211,10^{-8})</td>
+<td style="text-align:right">(4.058,10^{-4})</td>
+</tr>
+<tr data-line="126">
+<td style="text-align:right">18</td>
+<td style="text-align:right">(0.0409821)</td>
+<td style="text-align:right">(0.0409821)</td>
+<td style="text-align:right">(0.0409821)</td>
+<td style="text-align:right">(5.428,10^{-4})</td>
+</tr>
+</tbody>
+</table>
+<p data-line="128">The <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/ClearedWidth/WidthError.lean#L13">inherited formula</a> used in that column is</p>
+<p data-line="130">[
+\frac{d^6}{6!}\max!\left((3\cdot1\cdot4)^2,\frac{[(3-1)(3+2)(2\cdot3+1)]^2}{3^3}\right)
+\cdot(2+1)^2\left(7+|t|+2\sum_{n\in\mathrm{bank}(2,V)}b_n\right)
+\cdot\max(\mathrm{high},\mathrm{low},V^2)\frac6\pi .
+]</p>
+<p data-line="136">The six-pin mask gives the maximum. <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/ClearedWidth/FieldCover.lean#L42">FieldCover</a> supplies the lamp cap, inherited archimedean envelope, raw bank and integrated shell mass 6. <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/ClearedWidth/CosineJet.lean#L75">CosineJet</a> supplies the sixth-derivative coefficients. The error is about 11,884 times the quarter minimum at zero. Even perfectly positive controls there would still require a stronger error comparison. A negative control does not exhibit a negative physical margin.</p>
+<p data-line="138"><a aria-disabled="true" title="Workspace reference (not mirrored publicly) · lab/signed.json">Full data</a> use integer fixed point with unit (10^{-32}), the earlier shifted digamma approximation and trapezoids to radius 256 at spacing (1/16). Repeating with radius 128 or spacing (1/8) changed original half controls by less than (2\cdot10^{-13}) in these four tests. Those perturbations measure sensitivity. They provide no rigorous bound on quadrature, omitted tails, interpolation, heights between samples or the sign of the physical margin.</p>
+<h2 id="5--what-form-b-can-pay" data-line="140">5 · What Form B can pay</h2>
+<p data-line="142">Writing (u=L-A) and solving <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../TanukiVillage/camps/legendre/v462_ouroboros_formb_pronic_korial_bridge/OuroborosFormBPronicKorial462.lean#L132">Form B</a> for the reciprocal gives an exact real identity</p>
+<p data-line="144">[
+\frac1L=\frac1A-\frac{u}{A^2}+\frac{u^2}{A^2 L}.
+]</p>
+<p data-line="148">The correction here is <strong>positive</strong>. The existing discrete statement uses rationals. Real widths require a real statement. By <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/PeakMass/WidthBalance.lean#L23">scaled_mass</a> the ratio of the two masses is (A/L). With (H=(A+V)/2,\ w=(V-A)/2-y), the two trimmed widths are (H-w,H+w). Their sum and signed difference use the same positive denominator,</p>
+<p data-line="150">[
+\frac A{H-w}+\frac A{H+w}=\frac{2AH}{H^2-w^2},\qquad
+\frac A{H-w}-\frac A{H+w}=\frac{2Aw}{H^2-w^2}.
+]</p>
+<p data-line="155">The six-pin residual for this mass ratio is also exact. For (W(L)=\prod_v(L-L_v)),</p>
+<p data-line="157">[
+\boxed{\mathcal E_L(A/L)=\frac{A}{L}\frac{W(L)}{\prod_v L_v}.}
+]</p>
+<p data-line="161">Multiply the error by (L). The resulting degree-at-most-six polynomial vanishes at all pins and has value (A) at zero. Since there are six positive pins, (W(0)=\prod_v L_v). On adjacent rungs, (L_v=(8j+4+v)\log(q)/(8k)). The common scale cancels and the absolute residual is bounded by ((4900/27)/\prod_v(8j+4+v)). The (j=3) midpoint gives</p>
+<p data-line="163">[
+\frac{24}{28}\frac{-1^2,3^2,4^2}{24\cdot25\cdot27\cdot29\cdot31\cdot32}=-\frac1{3775800}.
+]</p>
+<p data-line="167">Form B isolates the nonlinear part. The affine terms already disappear in the defect. To claim a gain, exhibit a smaller bound for the coupled expression or a sign comparison after multiplication by the moving field. The pure mass residual alone cannot be used as the margin error.</p>
+<h2 id="6--coverage-away-from-the-test-point" data-line="169">6 · Coverage away from the test point</h2>
+<p data-line="171">For the <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/SharedFold/SlabTransfer.lean#L88">shared strip</a>, let (a) bound the half-width of the negative region. <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/SharedFold/FixedCell.lean#L23">Core coverage</a> follows from (T+a\le R) with the appropriate negative-set hypothesis. For <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/SharedFold/RungPhase.lean#L38">aligned radii</a> choose an integer</p>
+<p data-line="173">[
+n\ge\max\left(1,\left\lceil\frac{(T+a)(A+V)}{8\pi}\right\rceil\right),\qquad
+R_*=\frac{8n\pi}{A+V}.
+]</p>
+<p data-line="178">The phase cost is (2n\pi(V-A)/(A+V)). At adjacent rungs this is (2n\pi/(2j+1)), but (2,\mathrm{phaseCost}/R_*=(V-A)/2). Fixed (n) eventually loses coverage. Check the strip, both edges and the <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/MovingFilters/PhysicalTransfer.lean#L82">exterior</a> separately. For the full-line derivative route keep sublinear field growth against the (1/x^2) derivative tail. A linear envelope would yield a divergent integral.</p>
+<p data-line="180"><strong>Open target.</strong> Produce a continuous lower bound for the control polynomial plus a one-sided bound for the coupled defect, then cover every height and every width claimed. Record separately the implication needed for each <a href="133cccabc1b9.html">zero criterion</a>.</p>
+<nav><a href="../index.html">All reports</a><a href="../../kurama-reports.html">Portal</a><a href="../../phoenix.html">Flight of the Phoenix</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

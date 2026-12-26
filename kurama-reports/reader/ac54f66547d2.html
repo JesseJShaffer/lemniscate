@@ -1,0 +1,69 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>One live wave · Kurama and the Ouroboros · Kurama</title><link rel="stylesheet" href="style.css"></head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:13px"><a href="../../kurama-reports.html">← Portal</a><a href="../../phoenix.html">Phoenix</a><a href="b33563055168.html">Shelf notes ↗</a></div></div></header><main><article><small>notes/KuramaWaveCamp/README.md</small><nav><a href="../index.html">All reports</a><a href="../../kurama-reports.html">Portal</a><a href="../../phoenix.html">Flight of the Phoenix</a></nav><h1 id="one-live-wave--kurama-and-the-ouroboros" data-line="1">One live wave · Kurama and the Ouroboros</h1>
+<p data-line="3">26 December 2026 · <a href="6ecb297924c0.html">Restart</a> · <a href="ac20ca980574.html">14 questions for the team</a> · <a href="133cccabc1b9.html">Phoenix</a></p>
+<p data-line="5"><strong>Jesse’s target is one surviving prime pulse in the whole shell.</strong> For each integer (N\ge1), freeze the physical addresses</p>
+<p data-line="7">[
+I_N=[N^2+1,(N+1)^2)\cap\mathbb Z.
+]</p>
+<p data-line="11"><a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../ExactFlickerTheorem/LimitsAndBounds/PrimeGaps/QuadraticStripCapacitatedCutAndWaveHandoffCore.lean#L596">The exact pronic split</a> uses width (N), origin 1 and indices (N,N+1). The left half ends at (N(N+1)) inclusive. The right half starts one later. Either half may supply the witness. Requiring both halves to live would strengthen the goal. A twin across a boundary imposes an additional adjacency condition.</p>
+<p data-line="13">On the shell use <a href="../notes/Spine/NestedPulse.lean#L45">prime_read</a> with cut (N), because (\lfloor\sqrt x\rfloor=N). Extend this 0/1 signal by zero off the shell. Keep it fixed when changing the ruler. For a cofactor read, <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../KuramaInterlock/discrete/LPFFirst.lean#L13">choose the LPF first</a>, generate (x=pm) from (N^2&lt;pm\le N^2+2N) with no prime below (p) dividing (m), and allow another copy of (p). Each position has one owner even when several clocks see it.</p>
+<h2 id="what-the-first-flight-contributes" data-line="15">What the first flight contributes</h2>
+<p data-line="17"><a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/lean/VisitHistory.lean#L61">Phoenix’s reversible visit</a> keeps the removed owner and its order. <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/MovingFilters/CommonLamp.lean">The shared field</a> keeps one underlying signal across changes in width. For the discrete problem, retain the shell, signal, origin, child digit and both clipped edges. This lets the return position survive a change of ruler. The signed analytic margin and the prime indicator are different functions.</p>
+<p data-line="19">There are three operations to distinguish.</p>
+<ul data-line="21">
+<li><strong>Regrouping</strong> into (Q) children per parent, including (Q=p^k), preserves the physical signal. <a href="../notes/Spine/NestedPulse.lean#L62">waves_in_waves and digit_read</a> give the full-block sum and the inverse slot digit. The nonnegative prime counts combine by addition and their live bits by OR. <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../ExactFlickerTheorem/LimitsAndBounds/PrimeGaps/WavePrefixCausalConesAndNestedSubwaves.lean#L289">The nested-wave theorem</a> covers aligned full blocks.</li>
+<li><strong>Adding a fresh prime clock</strong> changes wheel eligibility. <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../ExactFlickerTheorem/FlickerWaveform/Evolution/PnPlusOneFlickerEvolution.lean#L71">Unique struck copy</a> concerns an old unit and one complete promotion by the next prime. Clipping can remove surviving copies. If (p\mid W), then (\gcd(x,pW)=1\iff\gcd(x,W)=1). Repeated powers still change the quotient digits and the depth pulses. They do not supply another fresh prime.</li>
+<li><strong>Moving the shell</strong> changes the physical signal. Consecutive open square shells are disjoint and omit their shared square. To predict the next live wave, retain the advancing clock phases and account for the square boundary. The regrouping identity below works within a fixed shell.</li>
+</ul>
+<h2 id="a-clipped-return-formula-for-the-next-session" data-line="25">A clipped return formula for the next session</h2>
+<p data-line="27"><strong>Paper deduction with an integer replay.</strong> Choose an integer origin (o\in{0,1}), a positive width (W) and an integer factor (Q\ge1). Child (i) covers ([o+iW,o+(i+1)W)). The first and last intersecting children and their count are</p>
+<p data-line="29">[
+a=\left\lfloor\frac{N^2+1-o}{W}\right\rfloor,\qquad
+b=\left\lfloor\frac{N^2+2N-o}{W}\right\rfloor,\qquad H_W=b-a+1.
+]</p>
+<p data-line="34">Let (D_W) count the initial consecutive dark children from (a). Set (D_W=H_W) if the whole shell is dark. Use the same convention at width (QW). There are (\lambda=a\bmod Q) absent children to the left of the first included child, and (\rho=Q-1-(b\bmod Q)) absent children to the right. Both pieces have zero signal. Then</p>
+<p data-line="36">[
+\lambda+H_W+\rho=QH_{QW},\qquad
+\boxed{Q D_{QW}+j=\lambda+D_W+\rho,\mathbf 1_{D_W=H_W}},\quad 0\le j&lt;Q.
+]</p>
+<p data-line="41"><strong>Derivation.</strong> If a live child exists, its index is (a+D_W). Divide that index by (Q), then subtract the first parent index (\lfloor a/Q\rfloor). The remainder (j) locates the child inside its parent. If all children are dark the count runs to the end of the last padded parent, so (j=0). This proves the identity in both cases. Equivalently, use an explicit “no return” state. Counting only complete children changes the question.</p>
+<p data-line="43">For a first live address (x), let (r=(x-o)\bmod W). Its slot upstairs is (r+Wj). When (Q=p^k), the retained digits of (j) are exactly the successive child choices. For two successive groupings by (Q_1,Q_2), the combined live digit is (j_1+Q_1j_2). Reversing the steps recovers the same address. On a dark shell there is no witness to reconstruct.</p>
+<h2 id="the-edge-case-that-matters" data-line="45">The edge case that matters</h2>
+<p data-line="47">Take (N=17). With origin zero and (W=6), the shell runs from 290 through 323. The first two <strong>complete</strong> children, 49 and 50, are dark. The left partial child contains 293. The first complete return occurs at 51.</p>
+<table data-line="49">
+<thead>
+<tr>
+<th>Child</th>
+<th style="text-align:right">48, clipped</th>
+<th style="text-align:right">49</th>
+<th style="text-align:right">50</th>
+<th style="text-align:right">51</th>
+<th style="text-align:right">52</th>
+<th style="text-align:right">53</th>
+</tr>
+</thead>
+<tbody data-line="51">
+<tr>
+<td>Prime count</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">0</td>
+</tr>
+</tbody>
+</table>
+<p data-line="53">At width 30 the two clipped parents contain 1 and 4 primes. Here (Q=5,\lambda=3,\rho=1). For 293 the child digit is 3 and the old slot is 5. The lifted slot is (5+6\cdot3=23), giving (30\cdot9+23=293). If we deliberately blank all six children, omitting the right padding gives (\lfloor(3+6)/5\rfloor=1) dark parent. Both parents are actually dark. The corrected count is ((3+6+1)/5=2). This control guards against inventing a surviving wave.</p>
+<p data-line="55"><a aria-disabled="true" title="Workspace reference (not mirrored publicly) · check.py">Integer replay</a> · <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · receipt.json">Recorded counts</a>. The replay uses the native EFT prime bank, first-owner generation and the #010/#013 and #163 coordinates. It compares the generated survivors with a separate prime-bank range read, then compares direct parent counts with grouped child counts. The 259 shells are (N=1,\ldots,256) plus 315, 1395 and 2310. Eight choices per shell include the shifted pronic frame, successive and combined primorial widths, and repeated powers of 2 and 3. All 2,072 physical regroupings, 2,072 blank signals and 2,072 artificial last-position-only signals passed. Dropping the right correction miscounted 1,685 blank cases. The controls change the signal by design. These checks establish neither an all-shell bound nor a new Lean theorem.</p>
+<p data-line="57">Run from the workspace root with the installed EFT data.</p>
+<pre><code data-line="59" class="language-sh">python3 -B Kurama_Reports/notes/KuramaWaveCamp/check.py | diff -u Kurama_Reports/notes/KuramaWaveCamp/receipt.json -
+</code></pre>
+<h2 id="the-remaining-inequality" data-line="63">The remaining inequality</h2>
+<p data-line="65">The clipped formula gives (D_W&lt;H_W\iff D_{QW}&lt;H_{QW}). It transfers <strong>either</strong> outcome. At origin 1 and width (W=N), we have (a=N,\ b=N+1,\ H_N=2). Thus the exact target is (D_N&lt;2) for every (N\ge1). When (N) is odd the two waves even cross a parent boundary at width (2N). Keeping both parents is essential.</p>
+<p data-line="67">What constrains the initial run at the actual square phase before we have read the primes in the target shell? Seek an upper bound from the incoming phases, earlier Flicker transitions and the two edge slots, with a strict return before the available length runs out. A bound on the first expiry anywhere and a local bound at the square mark have different quantifiers.</p>
+<p data-line="69">An existing sufficient path is <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../ExactFlickerTheorem/Goldbach/Research/JhObstruction/JhM6Frontier.lean#L85">TroughPass</a> for every stage (n\ge3) at height 2. Choose one head (y\le\min(3\lfloor\sqrt W\rfloor,\mathrm{scanCut}(n,2))) per stage, then prove the strict signed inequality at every eligible new local minimum. <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../ExactFlickerTheorem/Goldbach/Research/JhObstruction/JhM6Relay.lean#L57">m6_dual_relay</a> consumes that hypothesis. A direct clipped return proof could also settle the goal. The next session should compare the team's evidence before selecting a route.</p>
+<nav><a href="../index.html">All reports</a><a href="../../kurama-reports.html">Portal</a><a href="../../phoenix.html">Flight of the Phoenix</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

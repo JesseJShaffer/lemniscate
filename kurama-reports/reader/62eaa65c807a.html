@@ -1,0 +1,154 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Kurama · LPF-first fourth-root bridge · Kurama</title><link rel="stylesheet" href="style.css"></head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:13px"><a href="../../kurama-reports.html">← Portal</a><a href="../../phoenix.html">Phoenix</a><a href="b33563055168.html">Shelf notes ↗</a></div></div></header><main><article><small>notes/KuramaFourthRoot/README.md</small><nav><a href="../index.html">All reports</a><a href="../../kurama-reports.html">Portal</a><a href="../../phoenix.html">Flight of the Phoenix</a></nav><h1 id="kurama--lpf-first-fourth-root-bridge" data-line="1">Kurama · LPF-first fourth-root bridge</h1>
+<p data-line="3">25 December 2026 · <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · discrete/AXIOMS.log">41 theorem checks</a> · <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · discrete/VERIFIED.log">Lean replay</a> · <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · lab/receipt.json">Finite controls</a> · <a href="7c72ef056e56.html">Fixed-wheel companion</a></p>
+<p data-line="5"><strong>One physical address has one first owner. It may have several middle-by-late pairs.</strong> The excess of the pair count over the false late marks is exactly the number of addresses with two distinct middle primes and one late prime. The <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · discrete/FourthRows.lean">bridge</a> proves this on every selected subset, including the empty set.</p>
+<h2 id="set-construction" data-line="7">Set construction</h2>
+<p data-line="9">Take N ≥ 1 and Y = N² + 2N. The shell J contains the integers N² &lt; x ≤ Y. Set z₄ = ⌊√N⌋, choose c by c³ ≤ Y &lt; (c+1)³, and let T_d be the subset of J with no prime factor ≤ d. Write A for the primes in (z₄,c] and B for those in (c,N]. For T ⊆ T_{z₄}, let a(x), b(x) count the distinct prime divisors in A and B.</p>
+<p data-line="11">The <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · discrete/FourthCarrier.lean">carrier proof</a> imports the original <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../KuramaInterlock/discrete/LPFFirst.lean">LPFFirst</a> and <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../ExactFlickerTheorem/Goldbach/Research/PairedContinuation/FourthRootBipartiteLegendreIdentity.lean">fourth-root identity</a> together. The two kernels use different endpoint notation. The theorem <code>same_carrier</code> identifies their finite sets exactly.</p>
+<p data-line="13">For any threshold z, prime q &gt; z and T ⊆ T_z, the map m ↦ mq takes the set</p>
+<pre data-line="15"><code>{m ∈ cofactors N q z | mq ∈ T}
+</code></pre>
+<p data-line="17">bijectively onto <code>ownerFiber T q</code>. Its inverse is x ↦ x/q. The selection happens before counting. For T = T_z the cofactor filter disappears. The kernel name <code>ownerFiber</code> denotes divisibility by q. An address can have several such contributors. Its canonical LPF row chooses p first and generates x = mp with m in <code>parents N p = cofactors N p (p−1)</code>. Using p−1 retains a second copy of p. Define S_p(T) as the sum over these parents with mp in T of the number of distinct B-primes dividing m.</p>
+<h2 id="three-counts-and-their-correction" data-line="19">Three counts and their correction</h2>
+<p data-line="21">On T write B₄(T) = Σ b(x), B*(T) = |T ∩ (T_c ∖ T_N)|, L₄(T) = |T| − Σ a(x) − Σ b(x), S₂(T) = Σ a(x)b(x). Let n₂₁(T) count addresses with (a,b) = (2,1). The <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · discrete/FourthStates.lean">six-state proof</a> uses x &lt; (z₄+1)⁴ and the singleton form of the compiled identity. It gives all the possibilities below.</p>
+<table data-line="23">
+<thead>
+<tr>
+<th>(a,b)</th>
+<th style="text-align:right">Late marks b</th>
+<th style="text-align:right">True debit</th>
+<th style="text-align:right">Early LPF marks</th>
+<th style="text-align:right">Pairs ab</th>
+<th style="text-align:right">Excess pairs</th>
+</tr>
+</thead>
+<tbody data-line="25">
+<tr>
+<td>(0,0)</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr data-line="26">
+<td>(0,1)</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr data-line="27">
+<td>(1,0)</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr data-line="28">
+<td>(1,1)</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr data-line="29">
+<td>(1,2)</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr data-line="30">
+<td>(2,1)</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">1</td>
+</tr>
+</tbody>
+</table>
+<p data-line="32">Theorems <code>fourth_identity</code>, <code>corrected_linear</code> and <code>subset_refund</code> give the three equalities for every such T.</p>
+<pre data-line="34"><code>|T ∩ primes| = L₄(T) + S₂(T)
+|T ∩ T_c| − B₄(T) = L₄(T) + n₂₁(T)
+B₄(T) − B*(T) = Σ_{p ∈ A} S_p(T) = S₂(T) − n₂₁(T)
+</code></pre>
+<p data-line="38">On the full carrier, <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · discrete/FourthBalance.lean">FourthBalance</a> identifies B₄ with the earlier <code>budget (wheelCap N.sqrt)</code>, B* with <code>budget owned</code>, and S_p with <code>rowMarks</code>. Theorems <code>refund_chain</code>, <code>prime_read</code> and <code>corrected_floor</code> specialize these equalities, giving π_N = L₄ + S₂.</p>
+<h2 id="signed-window" data-line="40">Signed window</h2>
+<p data-line="42">Use the existing <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../KuramaPairedEdges/discrete/ScreenTransfer.lean">moving-window definitions</a>. M = turn N counts the shells, W = Σ_{i ∈ middle N} |T_c(i)| uses the same c throughout, and I = invoice N D h c uses depth function D and head h. Define E = I − (W − M|T_c|). It is nonnegative for h ≤ c. Both signed equalities hold with E intact.</p>
+<pre data-line="44"><code>wheelBalance N D h c z₄ = M(L₄ + n₂₁) − E
+ownerScore N D h c     = M(L₄ + S₂)  − E
+</code></pre>
+<p data-line="47">The difference is exactly M Σ S_p. For N ≥ 2 and h ≤ c, <code>corrected_gate</code> uses E &lt; M(L₄ + n₂₁) to infer a prime. The direct criterion <code>direct_iff</code> uses 0 &lt; L₄ + S₂. The former is sufficient and the latter equivalent to prime survival. <strong>The remaining question is how to establish either strict inequality uniformly from the clipped endpoints.</strong> The identities alone leave that question open.</p>
+<h2 id="n--3867" data-line="49">N = 3867</h2>
+<p data-line="51">Here z₄ = 62 and c = 246. <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · discrete/FourthWitness.lean">FourthWitness</a> proves the membership, parent, distinct divisor sets and n₂₁ classification of both witnesses.</p>
+<table data-line="53">
+<thead>
+<tr>
+<th>Address</th>
+<th style="text-align:right">First owner</th>
+<th>Parent</th>
+<th>(a,b)</th>
+<th style="text-align:right">Pairs</th>
+<th style="text-align:right">LPF marks</th>
+</tr>
+</thead>
+<tbody data-line="55">
+<tr>
+<td>71 · 109 · 1933</td>
+<td style="text-align:right">71</td>
+<td>109 · 1933</td>
+<td>(2,1)</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">1</td>
+</tr>
+<tr data-line="56">
+<td>109² · 1259</td>
+<td style="text-align:right">109</td>
+<td>109 · 1259</td>
+<td>(1,1)</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+</tr>
+</tbody>
+</table>
+<p data-line="58">The <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · lab/check.py">finite replay</a> gives |T_{z₄}| = 1005, Σa = 263, B₄ = 412 and B* = 342. Consequently L₄ = 330, S₂ = 97, n₂₁ = 27 and 412 − 342 = 97 − 27 = 70. The shell prime count is 427. With M = 1333 and W = 1043901 from the <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../KuramaWheelPhase/lab/receipt.json">saved depth-one window</a>, the same correction contributes 93310 at each head.</p>
+<table data-line="60">
+<thead>
+<tr>
+<th>h</th>
+<th style="text-align:right">I</th>
+<th style="text-align:right">E</th>
+<th style="text-align:right">Fourth-root wheel</th>
+<th style="text-align:right">All LPF rows</th>
+</tr>
+</thead>
+<tbody data-line="62">
+<tr>
+<td>7</td>
+<td style="text-align:right">78062</td>
+<td style="text-align:right">59238</td>
+<td style="text-align:right">416643</td>
+<td style="text-align:right">509953</td>
+</tr>
+<tr data-line="63">
+<td>11</td>
+<td style="text-align:right">58585</td>
+<td style="text-align:right">39761</td>
+<td style="text-align:right">436120</td>
+<td style="text-align:right">529430</td>
+</tr>
+</tbody>
+</table>
+<p data-line="65">The test generates composites from the LPF rows and checks the complement by independent trial division. The native space covers parents through ⌊Y/2⌋ even though Y exceeds its direct lookup limit. The cofactor read checks each divisor fiber. Nine selections cover the full and empty sets, the witness pair, two individual LPF rows and all four unit rails modulo 12. A separate overlap check at z = 7 pays the 11 row and the remaining doubles once, leaving 110 false singles. The finite test takes W and I as inputs.</p>
+<h2 id="reproduction" data-line="67">Reproduction</h2>
+<p data-line="69">Run <code>bash replay.sh</code> for the integer and rational replay and <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · AUDIT.log">NFF audit</a>. Run <code>bash discrete/check.sh</code> for Lean 4.36.0 with the cached imports listed in <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · discrete/env.sh">env.sh</a>. The script builds the five local modules with warnings as errors, replays each in leanchecker and checks the public axioms. Check the archived files with <code>sha256sum -c SHA256SUMS</code> before rebuilding. Build times in the verification log can vary. No shared kernel source or Crystal master is part of the output.</p>
+<nav><a href="../index.html">All reports</a><a href="../../kurama-reports.html">Portal</a><a href="../../phoenix.html">Flight of the Phoenix</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>
