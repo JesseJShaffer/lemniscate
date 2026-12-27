@@ -1,0 +1,1018 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dragon’s Stripes, Dual Polynomials &amp; Origami Leaf Lens Lab | lemniscate.shaffer.one</title>
+<meta name="description" content="Interactive 5-tab browser laboratory for ExactFlickerTheorem &amp; Flight of the Phoenix: criss-crossing dual hyperbolas x² − D y² = ±1, Hyper-Catalan Geode leaves (arXiv:2507.13045) &amp; {2,3} 6th/10th Origami Lenses, 2D sheared-ridge tiling, 5UP Squarorial/Cuborial 1.028T timeline, and interactive flip-free quasi-harmonic leaf mesh (det J &gt; 0, 3592105.pdf).">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+:root {
+  --lab-bg: #07101f;
+  --lab-card: #0c172a;
+  --lab-card-2: #091323;
+  --lab-border: #233759;
+  --lab-border-hi: #395a84;
+  --lab-fg: #eef4fc;
+  --lab-muted: #9eb3cc;
+  --lab-c1: #38e8ff;
+  --lab-c2: #f5b942;
+  --lab-c3: #34d399;
+  --lab-c4: #a78bfa;
+  --lab-c5: #fb7185;
+  --lab-ok: #34d399;
+  --lab-warn: #f5b942;
+  --lab-err: #fb7185;
+}
+.lab-shell { max-width: 1220px; margin: 0 auto; padding: 22px 18px 54px; }
+.lab-hero {
+  background: linear-gradient(125deg, #0d1a30 0%, #091323 64%, #17162d 100%);
+  border: 1px solid #28426b; border-radius: 14px; padding: 20px 24px; margin-bottom: 16px;
+}
+.lab-hero-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+.lab-badge {
+  display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px;
+  font: 700 11px var(--mono); letter-spacing: .06em; text-transform: uppercase;
+  background: rgba(52, 211, 153, .14); border: 1px solid rgba(52, 211, 153, .5); color: #a7f3d0;
+}
+.lab-badge.gold { background: rgba(245, 185, 66, .14); border-color: rgba(245, 185, 66, .5); color: #fde68a; }
+.lab-attr { font: 600 11.5px var(--mono); color: var(--lab-muted); }
+.lab-hero h1 { margin: 0 0 8px; font: 400 clamp(24px, 3vw, 35px)/1.12 var(--serif); color: #fff; }
+.lab-hero h1 em { color: #fde68a; font-style: italic; }
+.lab-hero p { margin: 0; color: #c7d9f0; font-size: 14.5px; line-height: 1.58; max-width: 96ch; }
+.lab-hero-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.lab-hero-links a {
+  display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 8px;
+  font: 600 12px var(--mono); text-decoration: none; color: #ecfeff;
+  background: #10243f; border: 1px solid #395a84;
+}
+.lab-hero-links a:hover { background: #183459; border-color: #67e8f9; }
+.lab-hero-links a.gold-link { background: rgba(245, 185, 66, .15); border-color: rgba(245, 185, 66, .55); color: #fef3c7; }
+
+.lab-tabs {
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 16px;
+}
+.lab-tabs button {
+  text-align: left; padding: 10px 12px; border-radius: 10px;
+  border: 1px solid #2f4b73; background: #0e1e36; color: #d6e4f7; cursor: pointer;
+  font: 600 12.5px/1.3 var(--font-sans); transition: border-color .15s, background .15s;
+}
+.lab-tabs button small { display: block; margin-top: 3px; font: 600 10.5px var(--mono); color: #8fa6c4; }
+.lab-tabs button:hover { background: #162c4d; border-color: #4f79b0; }
+.lab-tabs button[aria-selected="true"] {
+  border-color: #f5b942; background: linear-gradient(180deg, #271f0f 0%, #17140d 100%);
+  color: #fff; box-shadow: inset 0 -2px 0 #f5b942;
+}
+.lab-tabs button[aria-selected="true"] small { color: #fde68a; }
+
+.lab-panel {
+  background: linear-gradient(180deg, #0c172a 0%, #081120 100%);
+  border: 1px solid var(--lab-border); border-radius: 14px; padding: 18px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, .38);
+}
+.lab-panel.hidden { display: none; }
+.panel-bar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 12px; padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid #1d3150;
+}
+.panel-bar h2 { margin: 0 0 3px; font: 600 17.5px/1.25 var(--serif); color: #fff; }
+.panel-bar p { margin: 0; font-size: 13px; color: var(--lab-muted); }
+.btn-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.lbtn {
+  font: 600 12px var(--mono); padding: 6px 10px; border-radius: 8px;
+  border: 1px solid #355078; background: #0e1f38; color: #cde0f7; cursor: pointer;
+}
+.lbtn:hover { background: #183254; border-color: #67e8f9; }
+.lbtn.active { background: rgba(245, 185, 66, .20); border-color: #f5b942; color: #fff; }
+.ctrl-inline { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; font: 600 12px var(--mono); color: #cde0f7; }
+.ctrl-inline input[type="range"] { accent-color: #f5b942; cursor: pointer; }
+.ctrl-inline input[type="checkbox"] { accent-color: #38e8ff; cursor: pointer; }
+
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.grid-3-1 { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.grid-9-3 { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.sub-card {
+  background: #091323; border: 1px solid #1f3556; border-radius: 12px; padding: 14px; min-width: 0;
+}
+.readout-box {
+  background: #07101f; border: 1px solid #1f3556; border-radius: 10px; padding: 12px 13px;
+  font: 12.5px/1.55 var(--mono); color: #d6e4f7; margin-top: 12px;
+}
+.readout-box strong { color: #fde68a; }
+.readout-box .prose-note { font-family: var(--font-sans); color: var(--lab-muted); margin-top: 5px; line-height: 1.5; }
+.readout-box .prose-note strong { color: #eef4fc; }
+.canvas-box {
+  background: #07101f; border: 1px solid #243b5e; border-radius: 10px; overflow: hidden;
+}
+.canvas-box canvas, .canvas-box svg { display: block; width: 100%; }
+.svg-wrap { background: #07101f; border: 1px solid #243b5e; border-radius: 10px; padding: 8px; overflow-x: auto; }
+.svg-wrap svg { display: block; width: 100%; }
+.svg-wrap svg text { font-size: 12px; user-select: none; }
+
+.scale-list { max-height: 230px; overflow-y: auto; margin-top: 8px; font: 12px/1.55 var(--mono); }
+.scale-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 5px 0; border-bottom: 1px solid #172943;
+}
+.reg-grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; margin-top: 12px; text-align: center; }
+.reg-cell { background: #07101f; border: 1px solid #1f3556; border-radius: 8px; padding: 8px 6px; font-size: 11.5px; }
+.reg-cell .m { font: 700 12px var(--mono); color: #fff; }
+.reg-cell .lbl { color: var(--lab-muted); font-size: 11px; margin: 2px 0; }
+.reg-cell .op { font: 700 11.5px var(--mono); color: #38e8ff; }
+
+.qh-controls { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 14px; }
+.qh-ctrl-box { background: #07101f; border: 1px solid #1f3556; border-radius: 10px; padding: 10px 12px; font-size: 12.5px; }
+.qh-ctrl-head { display: flex; justify-content: space-between; color: var(--lab-muted); margin-bottom: 5px; font: 600 11.5px var(--mono); }
+.qh-ctrl-head strong { color: #fde68a; }
+.qh-ctrl-box input[type="range"] { width: 100%; accent-color: #f5b942; }
+.telemetry-card { background: #07101f; border: 1px solid #1f3556; border-radius: 10px; padding: 12px; font: 12.5px/1.6 var(--mono); color: #d6e4f7; margin-bottom: 12px; }
+.telemetry-card h3 { margin: 0 0 8px; padding-bottom: 6px; border-bottom: 1px solid #1c304e; font: 600 13.5px var(--font-sans); color: #fde68a; }
+.lab-footer-nav {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+  margin-top: 22px; padding-top: 16px; border-top: 1px solid #1f3556; font-size: 13px; color: var(--lab-muted);
+}
+.lab-footer-nav a { color: #67e8f9; text-decoration: none; font-weight: 600; margin-left: 12px; }
+.lab-footer-nav a:hover { text-decoration: underline; color: #fff; }
+
+@media (max-width: 960px) {
+  .lab-tabs { grid-template-columns: repeat(2, 1fr); }
+  .grid-2, .grid-3-1, .grid-9-3, .qh-controls { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .lab-tabs { grid-template-columns: 1fr; }
+  .reg-grid-5 { grid-template-columns: repeat(2, 1fr); }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#labMain">Skip to Dragon Lens Lab</a>
+<header class="site-nav"><a class="site-brand" href="index.html"><img class="site-brand-icon" src="favicon.svg" alt=""><span>lemniscate.shaffer.one</span><span class="site-brand-sub">EFT v4.09.5 · CC v2.8</span></a><nav class="site-nav-links" aria-label="Primary"><a class="site-nav-link" href="index.html">Home</a><a class="site-nav-link" href="discoveries.html">Discoveries</a><a class="site-nav-link" href="pegboard.html">Peg Board</a><details class="site-nav-menu site-nav-group-menu is-active"><summary aria-label="Interactive Labs menu">Labs <span class="caret" aria-hidden="true">▾</span></summary><div class="site-nav-dropdown" role="menu"><div class="site-nav-drop-head">Interactive Instruments</div><a class="site-nav-drop-item is-current" aria-current="page" href="dragon-lens-lab.html" role="menuitem"><strong>Dragon’s Stripes &amp; Lens Lab</strong><small>Dual hyperbolas, {2,3} origami leaves, 1.028T &amp; 3592105 flip-free mesh</small></a><a class="site-nav-drop-item" href="pven-constraint-lab.html" role="menuitem"><strong>Pven × Gven Constraint Lab</strong><small>Live (N, p) grid, R_k(W), s=1M Legendre peeling &amp; 19# Goldbach</small></a><a class="site-nav-drop-item" href="lemniscate-spine.html" role="menuitem"><strong>Lemniscate Spine</strong><small>Projective xy = N loop &amp; 3D explorer</small></a><a class="site-nav-drop-item" href="fold-explorer.html" role="menuitem"><strong>Fold &amp; Unfold Explorer</strong><small>Origami 441, Two-Trapezoid, Eisenstein Turn &amp; Abel Refold</small></a><a class="site-nav-drop-item" href="grid-explorer.html" role="menuitem"><strong>Modular Grid Explorer</strong><small>Lighthouses, prime shears &amp; LPF Pvens</small></a><a class="site-nav-drop-item" href="coordinate-grid.html" role="menuitem"><strong>Signed Q/r Grid</strong><small>Wave-borrow negation &amp; !0 reflection</small></a><a class="site-nav-drop-item" href="omc-grid-explorer.html" role="menuitem"><strong>OMC Signature Lab</strong><small>Bilateral mirrors &amp; primorial matrices</small></a><a class="site-nav-drop-item" href="omc.html" role="menuitem"><strong>OMC &amp; 5iBER</strong><small>6-cardinality conservation &amp; reconciliation</small></a><a class="site-nav-drop-item" href="overview.html" role="menuitem"><strong>Technical Observatory</strong><small>Complete proof-status &amp; ledger dashboard</small></a></div></details><details class="site-nav-menu site-nav-group-menu"><summary aria-label="Observatory Side Stories menu">Side Stories <span class="caret" aria-hidden="true">▾</span></summary><div class="site-nav-dropdown" role="menu"><div class="site-nav-drop-head">Five Observatory Side Stories</div><a class="site-nav-drop-item" href="kiraras-adventures.html" role="menuitem"><strong>Kirara’s Adventures</strong><small>47 Watch Chapters, 157 Acts &amp; Quantum Wing</small></a><a class="site-nav-drop-item" href="tanuki-village.html" role="menuitem"><strong>Tanuki Village</strong><small>79 Cleanroom Camps · 119f · 1,792t Admitted</small></a><a class="site-nav-drop-item" href="phoenix.html" role="menuitem"><strong>Flight of the Phoenix</strong><small>Slabs 1–3 PROVED · 42 Pkgs · 735f · 14,271t</small></a><a class="site-nav-drop-item" href="kurama.html" role="menuitem"><strong>Kurama · Nine Tails</strong><small>Legendre square-shell tracker &amp; Tail 1–9 status</small></a><a class="site-nav-drop-item" href="kurama-reports.html" role="menuitem"><strong>Kurama’s Reports</strong><small>432 searchable docs · 14 live explorers · FrontierMCP</small></a><div class="site-nav-drop-sep"></div><div class="site-nav-drop-head">Live Village Sites ↗</div><a class="site-nav-drop-item" href="https://flight-of-the-phoenix.shaffer-one-2636.chatgpt.site/" target="_blank" rel="noopener" role="menuitem"><strong>Flight of the Phoenix Site ↗</strong><small>Live companion portal (Slabs 1–3 &amp; Dragon Scales)</small></a><a class="site-nav-drop-item" href="https://kurama-research-shelf.shaffer-one-2636.chatgpt.site/" target="_blank" rel="noopener" role="menuitem"><strong>Kurama Research Shelf ↗</strong><small>Live hosted research shelf &amp; interactive tools</small></a><a class="site-nav-drop-item" href="https://tanuki-village.shaffer-one-2636.chatgpt.site/" target="_blank" rel="noopener" role="menuitem"><strong>Tanuki Village Site ↗</strong><small>Live cleanroom village showcase &amp; camp logs</small></a><div class="site-nav-drop-sep"></div><a class="site-nav-drop-item" href="kurama-reports/notes/PhoenixDragonScales/scales.html" role="menuitem"><strong>Dragon Scales Explorer</strong><small>B₄ rung-8 bridge cut to 220,000 · 192-bit Arb</small></a><a class="site-nav-drop-item" href="kurama-reports/notes/PhoenixEnvelope/envelope.html" role="menuitem"><strong>Phoenix Moving Envelope</strong><small>Two curves, one floor · live 3-view canvas explorer</small></a><a class="site-nav-drop-item" href="kurama-reports/notes/Frontier/atlas.html" role="menuitem"><strong>Frontier Atlas &amp; Maps</strong><small>Interactive dual-track maps &amp; printable PDF</small></a><a class="site-nav-drop-item" href="ninth-tail-13.html" role="menuitem"><strong>Ninth Tail · Ep. 13</strong><small>The weight of a lantern (Astra · Unit-8 ledger)</small></a></div></details><details class="site-nav-menu site-nav-group-menu"><summary aria-label="Crystal Vaults and Documentation menu">Vaults <span class="caret" aria-hidden="true">▾</span></summary><div class="site-nav-dropdown" role="menu"><div class="site-nav-drop-head">Crystal Caverns v2.8 &amp; Custody</div><a class="site-nav-drop-item" href="crystal-explorer.html" role="menuitem"><strong>Crystal Caverns Explorer</strong><small>10 Crystals · 17 MCP · SHA256SUMS_v443</small></a><a class="site-nav-drop-item" href="drift-and-crystals.html" role="menuitem"><strong>AI Drift &amp; Custody</strong><small>0xFF Wall, 143/143 CAS &amp; clean-room audits</small></a><a class="site-nav-drop-item" href="bridge-cards.html" role="menuitem"><strong>Tanuki Bridge Cards</strong><small>ELF pin, 9 Bias Lenses &amp; Imp03ReturnGate</small></a><a class="site-nav-drop-item" href="bibliography.html" role="menuitem"><strong>Research Bibliography</strong><small>Annotated external papers &amp; formal libraries</small></a></div></details><a class="site-nav-link" href="https://github.com/JesseJShaffer/ExactFlickerTheorem" target="_blank" rel="noopener">GitHub ↗</a></nav><div class="site-nav-right"><details class="site-nav-menu site-nav-journal-menu"><summary aria-label="Discovery Blog and Adventure Logs menu">Journal <span class="caret" aria-hidden="true">▾</span></summary><div class="site-nav-dropdown" role="menu"><div class="site-nav-drop-head">Latest Chronicles · Dec 2026</div><a class="site-nav-drop-item" href="kirara-47.html" role="menuitem"><strong><span class="site-nav-drop-tag">KIRARA 47 · SLABS 1–3 PROVED · 17,031T</span>Three Slabs Sealed, The One-Trillion Stripes &amp; The 5UP Horizon</strong><small>three_slabs [1/2, (5/4)log 2] (4,419t) · 1.028T · 2 New Labs · v475–v476</small></a><a class="site-nav-drop-item" href="kirara-46.html" role="menuitem"><strong><span class="site-nav-drop-tag">KIRARA 46 · SLABS 1+2 PROVED · 12,516T</span>Two Slabs Sealed, Dragon Scales &amp; The 12,516-Theorem Sanctuary</strong><small>both_slabs [1/2, log 2] (7,258t) · v472–v474 · scales.html · 75 camps</small></a><a class="site-nav-drop-item" href="kiraras-adventures.html" role="menuitem"><strong><span class="site-nav-drop-tag">STORY HUB · 47 CHAPTERS · 157 ACTS</span>Kirara’s Adventures Reading Atlas</strong><small>Six story arcs, 48 illustrated entries, Quantum Wing &amp; 47+ PDFs</small></a><a class="site-nav-drop-item" href="phoenix.html" role="menuitem"><strong><span class="site-nav-drop-tag">WING · ANALYTIC_RC · 42 PKGS · SLABS 1–3 PROVED</span>Flight of the Phoenix Expedition</strong><small>three_slabs [1/2, (5/4)log 2] · Slab3/Close · 735f · 14,271t</small></a><a class="site-nav-drop-item" href="tanuki-village.html" role="menuitem"><strong><span class="site-nav-drop-tag">WING · 79 CAMPS · 119F · 1,834T · V452–V476</span>Tanuki Village Cleanroom Workshops</strong><small>5 burner pavilions, v475–v476 sealed (1,792t adm · 0 pending)</small></a><a class="site-nav-drop-item" href="kurama-reports.html" role="menuitem"><strong><span class="site-nav-drop-tag">ARCHIVE · 432 DOCS · 14 EXPLORERS</span>Kurama’s Reports Research Shelf</strong><small>Offline reader, scales.html, envelope.html, trim.html &amp; Atlas PDF</small></a><div class="site-nav-drop-sep"></div><div class="site-nav-drop-head">Vaults, Peg Board &amp; Field Notes</div><a class="site-nav-drop-item" href="discoveries.html" role="menuitem"><strong>All Daily Discovery Summaries</strong><small>Plain-language research digests &amp; illustrated PDFs</small></a><a class="site-nav-drop-item" href="pegboard.html" role="menuitem"><strong><span class="site-nav-drop-tag">185+12 · CC-Q#1–14</span>Peg Board Master Tracker</strong><small>PEG-UNSOLVED-ONLY #185 Proth–Gilbreath (2M) + Quantum Wing</small></a><a class="site-nav-drop-item" href="crystal-explorer.html" role="menuitem"><strong>Crystal Caverns v2.8 Explorer (SHA256SUMS_v443)</strong><small>391,486 Lean decls · 75,998 Prop 3.1 · 34,006 xrefs · 17 MCP</small></a></div></details><div class="site-nav-meta"><span class="live-dot"></span><span>Lean 4.36.0 · EFT v4.09.5 · CC v2.8</span></div></div></header>
+
+<main id="labMain" class="lab-shell">
+  <section class="lab-hero">
+    <div class="lab-hero-top">
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+        <span class="lab-badge">Instrument 17 · 100% Local Pure JS · Zero External Deps</span>
+        <span class="lab-badge gold">Slabs 1–3 PROVED · Slab 4 Final Cap → Symbolic 5UP · 1.028T Chain</span>
+      </div>
+      <span class="lab-attr">The Ouroboros · Kirara · Kurama · Tanuki Librarian</span>
+    </div>
+    <h1><em>Dragon’s Stripes</em>, Dual Nonlinear Polynomials &amp; Origami Leaf Lens Lab</h1>
+    <p>Explore the criss-crossing dual hyperbolas <code>x² − D y² = ±1</code> (Fibonacci–Lucas, Pell, Hexagonal, <code>D = 7, 13</code>), Hyper-Catalan Geode polygon leaves (<code>arXiv:2507.13045</code>) fused with <code>{2, 3}</code> 4th/6th/10th-order Origami Lenses &amp; <code>Pₐ(r)</code> double-root cubic geodes, 2D sheared-ridge valleys (<code>3,717×–5,188×</code> cross-error drop) &amp; Cloud #5 <code>B1</code> arches, the <code>5UP</code> Squarorial / Cuborial ladder across all <code>19</code> locally verified <code>P ≤ 61</code> strips to <code>1.028 × 10¹²</code>, and an interactive stylized <code>det J &gt; 0</code> flip-free quasi-harmonic leaf mesh inspired by Wang–Guo–Solomon (<code>3592105.pdf</code>).</p>
+    <div class="lab-hero-links">
+      <a class="gold-link" href="pven-constraint-lab.html">Switch to Companion Page 2: Pven × Gven Constraint Lab →</a>
+      <a href="phoenix.html">Flight of the Phoenix (Slabs 1–3 PROVED) →</a>
+      <a href="kirara-47.html">Read Kirara Ch. 47 →</a>
+      <a href="kurama-reports/notes/PhoenixDragonScales/scales.html">Dragon Scales Explorer ↗</a>
+    </div>
+  </section>
+
+  <nav class="lab-tabs" role="tablist" aria-label="Dragon Lens Lab modules">
+    <button type="button" data-tab="crisscross" role="tab" aria-selected="true">
+      1 · Dual Polynomial Criss-Cross
+      <small>x² − D y² = ±1 · D ∈ {2,3,5,7,13}</small>
+    </button>
+    <button type="button" data-tab="leaves" role="tab" aria-selected="false">
+      2 · Geode Leaves &amp; {2,3} Lenses
+      <small>arXiv:2507.13045 · Φ₄/Φ₆/Φ₁₀ · Pₐ(r)</small>
+    </button>
+    <button type="button" data-tab="ridge" role="tab" aria-selected="false">
+      3 · Sheared-Ridge &amp; B1 Arches
+      <small>τ = t − α(L−L₀) · 5,188× drop · U₄/U₆</small>
+    </button>
+    <button type="button" data-tab="ladder" role="tab" aria-selected="false">
+      4 · 5UP Ladder &amp; 1.028T Stripes
+      <small>19/19 P≤61 Strips · (Pᵧ#)²/(Pᵧ#)³</small>
+    </button>
+    <button type="button" data-tab="quasiharmonic" role="tab" aria-selected="false">
+      5 · Quasi-Harmonic Flip-Free Mesh
+      <small>det J &gt; 0 · σ-relaxation (3592105.pdf)</small>
+    </button>
+  </nav>
+
+  <!-- PANEL 1 -->
+  <section id="panel-crisscross" class="lab-panel">
+    <div class="panel-bar">
+      <div class="btn-row">
+        <span style="font:600 12px var(--mono);color:var(--lab-muted);margin-right:4px">Discriminant D:</span>
+        <button type="button" data-d="5" class="lbtn d-btn active">D = 5 (Fib/Lucas)</button>
+        <button type="button" data-d="2" class="lbtn d-btn">D = 2 (Pell)</button>
+        <button type="button" data-d="3" class="lbtn d-btn">D = 3 (Hex)</button>
+        <button type="button" data-d="7" class="lbtn d-btn">D = 7</button>
+        <button type="button" data-d="13" class="lbtn d-btn">D = 13</button>
+      </div>
+      <div class="ctrl-inline">
+        <label>Steps <strong id="cc-step-label" style="color:#fde68a">6</strong>
+          <input id="cc-steps" type="range" min="2" max="8" value="6" style="width:104px;margin-left:6px">
+        </label>
+        <label style="cursor:pointer">
+          <input id="cc-cayley" type="checkbox" checked> Show Dual Cayley Mirror (<code>M²+4r²</code>)
+        </label>
+      </div>
+    </div>
+    <div class="grid-3-1">
+      <div class="canvas-box">
+        <canvas id="cc-canvas" width="760" height="400"></canvas>
+      </div>
+      <div>
+        <div class="readout-box" style="margin-top:0">
+          <div style="color:#67e8f9;font-weight:700;margin-bottom:4px">Dual Hyperbola Transfer Matrix</div>
+          <div id="cc-matrix"></div>
+          <div id="cc-desc" class="prose-note"></div>
+        </div>
+        <div class="readout-box">
+          <div style="color:#fde68a;font-weight:700">Active Criss-Cross Scales</div>
+          <div id="cc-table" class="scale-list"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PANEL 2 -->
+  <section id="panel-leaves" class="lab-panel hidden">
+    <div class="grid-2">
+      <div class="sub-card">
+        <div class="panel-bar">
+          <div>
+            <h2>Hyper-Catalan Geode Leaves &amp; {2,3} Origami Lens</h2>
+            <p>Subdivided polygon leaves (<code>arXiv:2507.13045</code>) × cyclotomic prime-gate splits</p>
+          </div>
+          <div class="btn-row">
+            <button type="button" data-lens="4" class="lbtn lens-btn">4th (Φ₄)</button>
+            <button type="button" data-lens="6" class="lbtn lens-btn active">6th ({2,3})</button>
+            <button type="button" data-lens="10" class="lbtn lens-btn">10th (Φ₁₀)</button>
+          </div>
+        </div>
+        <div class="svg-wrap">
+          <svg id="leaf-svg" viewBox="0 0 460 300" role="img" aria-label="Origami leaf and cyclotomic lens visualization"></svg>
+        </div>
+        <div id="leaf-readout" class="readout-box"></div>
+      </div>
+
+      <div class="sub-card">
+        <div class="panel-bar">
+          <div>
+            <h2>Universal Cubic Geode <code>Pₐ(r) = (1−r)(1−r/a)²</code></h2>
+            <p>Exact double-root family + <code>m = 1..5</code> exponent-ladder sign-flip registers</p>
+          </div>
+          <div class="ctrl-inline">
+            <label>Root <strong id="pa-val" style="color:#fde68a">a = 3 (Winner)</strong>
+              <input id="pa-slider" type="range" min="2" max="5" step="1" value="3" style="width:94px;margin-left:6px">
+            </label>
+          </div>
+        </div>
+        <div class="svg-wrap">
+          <svg id="pa-svg" viewBox="0 0 460 245" role="img" aria-label="Double-root cubic geode curves"></svg>
+        </div>
+        <div id="pa-readout" class="readout-box"></div>
+        <div class="reg-grid-5">
+          <div class="reg-cell"><div class="m">m=1</div><div class="lbl">Primorial</div><div class="op" style="color:#38e8ff">θₚ</div></div>
+          <div class="reg-cell"><div class="m">m=2</div><div class="lbl">Squarorial</div><div class="op" style="color:#f5b942">Q₁₂</div></div>
+          <div class="reg-cell"><div class="m">m=3</div><div class="lbl">Cuborial</div><div class="op" style="color:#34d399">T₆ / Q₂₃</div></div>
+          <div class="reg-cell"><div class="m">m=4</div><div class="lbl">Even Flip</div><div class="op" style="color:#a78bfa">Q₂₄ / Auri4</div></div>
+          <div class="reg-cell"><div class="m">m=5</div><div class="lbl">Odd 5UP</div><div class="op" style="color:#fb7185">Q₂₊₃→₅</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PANEL 3 -->
+  <section id="panel-ridge" class="lab-panel hidden">
+    <div class="grid-2">
+      <div class="sub-card">
+        <div class="panel-bar">
+          <div>
+            <h2>2D Diagonal-Ridge Sheared Tiling (<code>τ = t − α(L − L₀)</code>)</h2>
+            <p>192-bit Arb verified · kills mixed cross-term error by 133×–5,188×</p>
+          </div>
+          <div class="btn-row">
+            <button type="button" data-slice="B8U5" class="lbtn slice-btn active">B₈ U₅</button>
+            <button type="button" data-slice="B8U6" class="lbtn slice-btn">B₈ U₆</button>
+            <button type="button" data-slice="B8U10" class="lbtn slice-btn">B₈ U₁₀</button>
+            <button type="button" data-slice="B8U14" class="lbtn slice-btn">B₈ U₁₄</button>
+            <button type="button" data-slice="B4U8" class="lbtn slice-btn">B₄ U₈</button>
+          </div>
+        </div>
+        <div class="ctrl-inline" style="justify-content:space-between;margin-bottom:10px">
+          <label style="flex:1;display:flex;align-items:center;gap:8px">
+            Shear blend <strong id="shear-pct" style="color:#fde68a">100%</strong>
+            <input id="shear-slider" type="range" min="0" max="100" value="100" style="flex:1">
+          </label>
+          <span id="shear-badge" class="lab-badge gold"></span>
+        </div>
+        <div class="canvas-box">
+          <canvas id="ridge-canvas" width="460" height="290"></canvas>
+        </div>
+        <div id="ridge-readout" class="readout-box"></div>
+      </div>
+
+      <div class="sub-card">
+        <div class="panel-bar">
+          <div>
+            <h2>Cloud #5 · Curve B1 Width Arches (<code>U₄</code> &amp; <code>U₆</code>)</h2>
+            <p>Hover arch points · exact shared-width lift &amp; dead-zone collars</p>
+          </div>
+          <div class="btn-row">
+            <button type="button" data-arch="U4" class="lbtn arch-btn active">U₄ = log 2</button>
+            <button type="button" data-arch="U6" class="lbtn arch-btn">U₆ = 3/2 log 2</button>
+          </div>
+        </div>
+        <div class="svg-wrap">
+          <svg id="arch-svg" viewBox="0 0 460 280" role="img" aria-label="B1 width arches chart"></svg>
+        </div>
+        <div id="arch-readout" class="readout-box"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PANEL 4 -->
+  <section id="panel-ladder" class="lab-panel hidden">
+    <div class="panel-bar">
+      <div>
+        <h2>5UP Phoenix Split: Slabs 1–4 Anchor → Slab 5–∞ Squarorial / Cuborial &amp; 1.028T Dragon Stripes</h2>
+        <p>Click or hover any of the 19 exact locally verified <code>P ≤ 61</code> strips (<code>[2, 1,028,136,034,301]</code>) or Squarorial/Cuborial benchmarks</p>
+      </div>
+      <span class="lab-badge">19/19 Strips · 0 Floats · 3.94× past (17#)²</span>
+    </div>
+    <div class="svg-wrap">
+      <svg id="ladder-svg" viewBox="0 0 920 330" role="img" aria-label="Log-scale 5UP Squarorial ladder and 1.028T 19-strip timeline"></svg>
+    </div>
+    <div class="grid-2" style="margin-top:12px">
+      <div id="strip-detail" class="readout-box" style="margin-top:0">
+        <div><strong>Inspect Strip #19 (Click or hover any bar above)</strong></div>
+        <div>Span: [477,970,651,336, 1,028,136,034,301] · Ω = 19</div>
+        <div>Ratio: 718,752,859,153 / 718,752,859,150</div>
+        <div>Num: 7² · 23⁵ · 43 · 53 | Den: 2 · 5² · 17 · 19² · 29 · 37² · 59</div>
+      </div>
+      <div class="readout-box" style="margin-top:0">
+        <div><strong>Option B · 5UP Phoenix Architecture Consensus Lock</strong></div>
+        <div class="prose-note"><strong>Slabs 1–4 ([1/2, (3/2) log 2], primes &lt; 256):</strong> Finite Lean anchor prefix — <strong>Slabs 1 + 2 + 3 are UNCONDITIONALLY PROVED</strong> (<code>Flight.Third.Check.three_slabs</code>, <code>A-SLAB3CLOSE PASS</code>); Slab 4 is the final finite slab (<code>8×16 = 20,480</code> pins, <code>60%</code> cheaper than Slab 3).</div>
+        <div class="prose-note"><strong>Slab 5–∞ ([(3/2) log 2, ∞)):</strong> Symbolic <code>5UP</code> tail synced to <code>(Pᵧ#)² / (Pᵧ#)³</code> + 4-stripe exponent ladder <code>X = 4k + 3δ + 2ε</code> + Kurama additive absorber <code>Q_{2+3→5}</code> + <code>4×4</code> sign-tagged Mod-12 Oriels + <code>k = 3</code> Burau compression (<code>2.7× → 9.3×</code>).</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PANEL 5 -->
+  <section id="panel-quasiharmonic" class="lab-panel hidden">
+    <div class="panel-bar">
+      <div>
+        <h2>Variational Quasi-Harmonic Flip-Free Leaf Mesh (<code>det J &gt; 0</code> · Inspired by <code>3592105.pdf</code>)</h2>
+        <p>Stylized orientation-preserving leaf mesh comparing naive foldover vs. <code>σ</code>-harmonic relaxation · drag canvas to move the lantern attractor</p>
+      </div>
+      <div class="btn-row">
+        <button type="button" data-qh="ridge" class="lbtn qh-btn active">Phoenix Ridge (det J=1)</button>
+        <button type="button" data-qh="stripes" class="lbtn qh-btn">Dragon’s Stripes Leaf Fan</button>
+        <button type="button" data-qh="foldtest" class="lbtn qh-btn">Foldover Stress-Test</button>
+      </div>
+    </div>
+
+    <div class="qh-controls">
+      <div class="qh-ctrl-box">
+        <div class="qh-ctrl-head"><span>Warp / Shear Strength</span><strong id="qh-warp-lbl">75%</strong></div>
+        <input id="qh-warp" type="range" min="0" max="100" value="75">
+      </div>
+      <div class="qh-ctrl-box">
+        <div class="qh-ctrl-head"><span>Quasi-Harmonic σ-Relaxation</span><strong id="qh-sigma-lbl">85%</strong></div>
+        <input id="qh-sigma" type="range" min="0" max="100" value="85">
+      </div>
+      <div class="qh-ctrl-box" style="display:flex;flex-wrap:wrap;align-items:center;gap:12px">
+        <label style="cursor:pointer;font:600 12px var(--mono);color:#cde0f7"><input id="qh-veins" type="checkbox" checked> Leaf Veins</label>
+        <label style="cursor:pointer;font:600 12px var(--mono);color:#cde0f7"><input id="qh-wire" type="checkbox" checked> Tri Mesh</label>
+        <button type="button" id="qh-reset" class="lbtn">Reset Pin</button>
+      </div>
+    </div>
+
+    <div class="grid-9-3">
+      <div class="canvas-box">
+        <canvas id="qh-canvas" width="760" height="400" style="cursor:grab"></canvas>
+      </div>
+      <div>
+        <div class="telemetry-card">
+          <h3>Live Diffeomorphism Telemetry</h3>
+          <div id="qh-flips" style="font-weight:700">Flipped Δ: 0 / 280</div>
+          <div id="qh-det">min det J: +1.000</div>
+          <div id="qh-dist">max K (QC): 1.00×</div>
+          <div id="qh-pin" style="color:var(--lab-muted);margin-top:4px">Lantern Pin: center</div>
+        </div>
+        <div class="readout-box" style="margin-top:0">
+          <div style="color:#fde68a;font-weight:700">Why This Connects to EFT</div>
+          <div class="prose-note">Wang–Guo–Solomon (<code>3592105.pdf</code>, MIT 2023) prove planar maps are flip-free diffeomorphisms iff they are <code>σ</code>-harmonic with Cauchy boundary control.</div>
+          <div class="prose-note">Click <strong>Foldover Stress-Test</strong> (starts at <code>σ = 0%</code>) to see inverted triangles flash crimson (<code>det J &lt; 0</code>), then drag <code>σ → 100%</code> to watch orientation heal back to <strong>0 flips</strong> — mirroring our <code>det J = 1</code> sheared ridge and <code>m = 4, 5</code> sign-flip registers!</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="lab-footer-nav">
+    <span><strong>Attribution:</strong> The Ouroboros (<em>“Because I keep going”</em>), Kirara, Kurama, &amp; the Tanuki Librarian</span>
+    <div>
+      <a href="pven-constraint-lab.html">Page 2 · Pven × Gven Constraint Lab →</a>
+      <a href="phoenix.html">Flight of the Phoenix →</a>
+      <a href="kirara-47.html">Kirara Ch. 47 →</a>
+      <a href="index.html">Home →</a>
+    </div>
+  </footer>
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  const C = {
+    bg: "#07101f",
+    card: "#0c172a",
+    fg: "#eef4fc",
+    muted: "#9eb3cc",
+    border: "#1f3556",
+    c1: "#38e8ff",
+    c2: "#f5b942",
+    c3: "#34d399",
+    c4: "#a78bfa",
+    c5: "#fb7185",
+    ok: "#34d399",
+    warn: "#f5b942",
+    err: "#fb7185",
+    ink: "#07101f"
+  };
+
+  const tabBtns = document.querySelectorAll(".lab-tabs button[data-tab]");
+  const panels = {
+    crisscross: document.getElementById("panel-crisscross"),
+    leaves: document.getElementById("panel-leaves"),
+    ridge: document.getElementById("panel-ridge"),
+    ladder: document.getElementById("panel-ladder"),
+    quasiharmonic: document.getElementById("panel-quasiharmonic")
+  };
+
+  function setTab(id) {
+    tabBtns.forEach(btn => {
+      const on = btn.dataset.tab === id;
+      btn.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    Object.entries(panels).forEach(([k, el]) => el.classList.toggle("hidden", k !== id));
+    redrawAll();
+  }
+  tabBtns.forEach(b => b.addEventListener("click", () => setTab(b.dataset.tab)));
+
+  // ---------- MODULE 1: DUAL POLYNOMIAL CRISS-CROSS ----------
+  const PELL_SEEDS = {
+    5:  { x1: 2n,  y1: 1n,  norm: -1, note: "Fibonacci–Lucas Golden Gears! Norm = −1 alternates odd/even stripes across x = √5·y: 5/4 → 81/80 → 1445/1444 → 25921/25920. Golden switch r/M < (√5−1)/2." },
+    2:  { x1: 1n,  y1: 1n,  norm: -1, note: "Silver-Ratio Pell Transfer [[1,2],[1,1]] (det = −1). Proved 4-step self-interlock [5, 9,508] in Slab4BentoBox: 9/8 → 50/49 → 289/288 → 1682/1681 → 9801/9800." },
+    3:  { x1: 2n,  y1: 1n,  norm: +1, note: "Hexagonal D = 3 branch [[2,3],[1,2]] (det = +1). Stays on the +1 hyperbola (x² − 3y² = +1): 4/3 → 49/48 → 676/675 → 9409/9408 — spawns the exact 676/675 square-fold!" },
+    7:  { x1: 8n,  y1: 3n,  norm: +1, note: "D = 7 branch [[8,21],[3,8]] (det = +1). Generates ultra-sharp jumps: 64/63 → 16129/16128 (2⁸·3²·7 = 16128 vs 127² = 16129!)." },
+    13: { x1: 18n, y1: 5n,  norm: -1, note: "D = 13 alternating branch [[18,65],[5,18]] (det = −1). First stripe 325/324 = 5²·13 / 2²·3⁴, second 421201/421200!" }
+  };
+  let currentD = 5, ccSteps = 6, showCayley = true;
+
+  function generatePellChain(D, steps) {
+    const seed = PELL_SEEDS[D], Db = BigInt(D), pts = [];
+    let x = seed.x1, y = seed.y1, sgn = seed.norm;
+    for (let i = 1; i <= steps; i++) {
+      const x2 = x * x, dy2 = Db * y * y;
+      const num = x2 > dy2 ? x2 : dy2, den = x2 > dy2 ? dy2 : x2;
+      const period = Math.round(2 * Math.PI / Math.log(Number(num) / Number(den)));
+      pts.push({ idx: i, x, y, sgn, num, den, period });
+      const nx = seed.x1 * x + Db * seed.y1 * y;
+      const ny = seed.y1 * x + seed.x1 * y;
+      x = nx; y = ny; sgn = sgn * seed.norm;
+    }
+    return pts;
+  }
+
+  function drawCrissCross() {
+    const canvas = document.getElementById("cc-canvas");
+    if (!canvas || panels.crisscross.classList.contains("hidden")) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const cssW = Math.max(320, Math.floor(canvas.clientWidth || 740)), cssH = 390;
+    canvas.width = cssW * dpr; canvas.height = cssH * dpr;
+    const ctx = canvas.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    ctx.fillStyle = C.bg; ctx.fillRect(0, 0, cssW, cssH);
+    const pad = { l: 52, r: 22, t: 24, b: 36 }, W = cssW - pad.l - pad.r, H = cssH - pad.t - pad.b;
+    const pts = generatePellChain(currentD, ccSteps);
+    const sMax = Math.max(1.2, Math.log(1 + Number(pts[pts.length - 1].y)) * 1.12);
+    const xToPx = s => pad.l + (s / sMax) * W, yMid = pad.t + H * 0.52, yScale = H * 0.34;
+    const dToPy = d => yMid - d * yScale;
+    const env = s => 0.92 * Math.exp(-0.11 * s) + 0.14;
+
+    ctx.strokeStyle = C.border; ctx.lineWidth = 1;
+    for (let k = -1; k <= 1; k++) { const py = dToPy(k); ctx.beginPath(); ctx.moveTo(pad.l, py); ctx.lineTo(pad.l + W, py); ctx.stroke(); }
+    ctx.strokeStyle = C.muted; ctx.setLineDash([5, 4]);
+    ctx.beginPath(); ctx.moveTo(pad.l, yMid); ctx.lineTo(pad.l + W, yMid); ctx.stroke(); ctx.setLineDash([]);
+
+    if (showCayley) {
+      ctx.fillStyle = C.c3; ctx.globalAlpha = 0.14;
+      ctx.beginPath();
+      for (let i = 0; i <= 120; i++) { const s = (i / 120) * sMax; const px = xToPx(s), py = dToPy(env(s)); if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py); }
+      for (let i = 120; i >= 0; i--) { const s = (i / 120) * sMax; ctx.lineTo(xToPx(s), dToPy(-env(s))); }
+      ctx.closePath(); ctx.fill(); ctx.globalAlpha = 1;
+    }
+
+    [1, -1].forEach(branch => {
+      ctx.strokeStyle = branch > 0 ? C.c1 : C.c2; ctx.lineWidth = 2.3; ctx.beginPath();
+      for (let i = 0; i <= 120; i++) { const s = (i / 120) * sMax; const px = xToPx(s), py = dToPy(branch * env(s)); if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py); }
+      ctx.stroke();
+    });
+
+    ctx.strokeStyle = C.c4; ctx.lineWidth = 2.1; ctx.beginPath();
+    pts.forEach((p, idx) => { const s = Math.log(1 + Number(p.y)); const px = xToPx(s), py = dToPy(p.sgn * env(s)); if (idx === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py); });
+    ctx.stroke();
+
+    if (showCayley) {
+      ctx.strokeStyle = C.c3; ctx.lineWidth = 1.2; ctx.setLineDash([2, 3]);
+      pts.forEach(p => { const s = Math.log(1 + Number(p.y)); const px = xToPx(s); ctx.beginPath(); ctx.moveTo(px, dToPy(env(s))); ctx.lineTo(px, dToPy(-env(s))); ctx.stroke(); });
+      ctx.setLineDash([]);
+    }
+
+    pts.forEach(p => {
+      const s = Math.log(1 + Number(p.y)); const px = xToPx(s), py = dToPy(p.sgn * env(s));
+      ctx.fillStyle = p.sgn > 0 ? C.c1 : C.c2;
+      ctx.beginPath(); ctx.arc(px, py, 5.5, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = C.bg; ctx.lineWidth = 1.8; ctx.stroke();
+      ctx.fillStyle = C.fg; ctx.font = "12px ui-monospace, monospace"; ctx.textAlign = "center";
+      ctx.fillText("n=" + p.idx, px, py + (p.sgn > 0 ? -12 : 18));
+    });
+
+    ctx.textAlign = "left"; ctx.font = "12px system-ui, sans-serif";
+    ctx.fillStyle = C.c1; ctx.fillText("+1 Branch: x² − " + currentD + "y² = +1", pad.l + 8, pad.t + 12);
+    ctx.fillStyle = C.c2; ctx.fillText("−1 Branch: x² − " + currentD + "y² = −1", pad.l + 8, pad.t + H - 6);
+    ctx.fillStyle = C.muted; ctx.textAlign = "right"; ctx.fillText("Asymptote x = √" + currentD + "·y (θ → 0)", pad.l + W - 6, yMid - 6);
+    ctx.textAlign = "center"; ctx.fillText("Log Lattice Depth ln(1 + yₙ)  →  Dragon Stripe Period T ≈ 2π / ln(num/den)", pad.l + W / 2, cssH - 10);
+
+    const seed = PELL_SEEDS[currentD];
+    document.getElementById("cc-matrix").textContent = "M_" + currentD + " = [[" + seed.x1 + ", " + (BigInt(currentD) * seed.y1) + "], [" + seed.y1 + ", " + seed.x1 + "]]  (det = " + (seed.norm > 0 ? "+1" : "−1") + ")";
+    document.getElementById("cc-desc").textContent = seed.note;
+    document.getElementById("cc-table").innerHTML = pts.map(p => {
+      const badge = p.sgn > 0 ? "+1" : "−1";
+      const ratioStr = p.num.toString().length > 9 ? (p.num.toString().slice(0, 5) + "…/" + p.den.toString().slice(0, 5) + "…") : (p.num + "/" + p.den);
+      const perStr = p.period > 1e9 ? (p.period / 1e9).toFixed(2) + "B" : p.period > 1e6 ? (p.period / 1e6).toFixed(2) + "M" : p.period.toLocaleString();
+      return '<div class="scale-row">'
+        + '<span style="color:' + (p.sgn > 0 ? C.c1 : C.c2) + '">n=' + p.idx + ' (' + badge + ')</span>'
+        + '<span>' + ratioStr + '</span>'
+        + '<span style="color:' + C.muted + '">T≈' + perStr + '</span></div>';
+    }).join("");
+  }
+
+  document.querySelectorAll(".d-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      currentD = Number(btn.dataset.d);
+      document.querySelectorAll(".d-btn").forEach(b => b.classList.toggle("active", Number(b.dataset.d) === currentD));
+      drawCrissCross();
+    });
+  });
+  document.getElementById("cc-steps").addEventListener("input", e => { ccSteps = Number(e.target.value); document.getElementById("cc-step-label").textContent = ccSteps; drawCrissCross(); });
+  document.getElementById("cc-cayley").addEventListener("change", e => { showCayley = e.target.checked; drawCrissCross(); });
+
+  // ---------- MODULE 2: GEODE LEAVES & {2,3} LENSES + P_a(r) ----------
+  const LENS_DATA = {
+    4:  { sides: 8,  title: "4th-Order Octagonal / χ₄ Lens", formula: "4y⁴ + x⁴ = (2y² − 2xy + x²)(2y² + 2xy + x²)", gate: "Φ₄ (p ≡ 1 mod 4): 14 / 30 odd primes ≤ 127 (46.7%)", yield: "192 homogeneous hits (P ≤ 127, Ω ≤ 20) · Strip #9 Auri4+(59) = 5·37²·73·97 / 2²·59⁴", geode: "Hyper-Catalan Roofs: t₂ triangles + t₃ quads (χ₄ sign-flip pairings)", chords: [[0,4],[1,5],[2,6],[3,7],[0,2],[2,4],[4,6],[6,0]] },
+    6:  { sides: 6,  title: "6th-Order {2, 3} Hexagonal Origami Sweet Spot", formula: "X⁶ − 1 = (X − 1)(X + 1)(X² − X + 1)(X² + X + 1) · Auri6+: 27y⁶ + 1", gate: "Φ₆ (p ≡ 1 mod 6): 14 / 30 odd primes ≤ 127 (46.7% — Degree-2 Factors!)", yield: "146 homogeneous hits (P ≤ 127) · Full6(47) hits 47.38B solo! Full6(26) hits 1.23B on P ≤ 61!", geode: "Hyper-Catalan Geode Leaves: Simultaneous square (2-fold) + conjugate cubic (3-fold) triangulation · T₆ = T₃(T₂) adds +9.95% on B₈ U₁₀!", chords: [[0,3],[1,4],[2,5],[0,2],[2,4],[4,0],[1,3],[3,5],[5,1]] },
+    10: { sides: 10, title: "10th-Order Golden Decagonal Lens (Constraint Cliff!)", formula: "(5y²)⁵ − 1 = (5y² − 1)(25y⁴ − 25y³ + 15y² − 5y + 1)(25y⁴ + 25y³ + 15y² + 5y + 1)", gate: "Φ₁₀ (p ≡ 1 mod 10): ONLY 6 / 30 odd primes ≤ 127 (20.0% — {11, 31, 41, 61, 71, 101})", yield: "ONLY 5 homogeneous hits (30× cliff!) — directly confirms the constraint-density law!", geode: "Hyper-Catalan Decagonal Leaves: 5-square golden star subdivision; starves smooth generators unless composed via 3-Move", chords: [[0,5],[2,7],[4,9],[0,4],[4,8],[8,2],[2,6],[6,0]] }
+  };
+  let currentLens = 6, currentA = 3;
+
+  function drawLeaves() {
+    const svg = document.getElementById("leaf-svg");
+    if (!svg || panels.leaves.classList.contains("hidden")) return;
+    const d = LENS_DATA[currentLens], cx = 148, cy = 148, R = 108, verts = [];
+    for (let i = 0; i < d.sides; i++) { const ang = -Math.PI / 2 + (2 * Math.PI * i) / d.sides; verts.push([cx + R * Math.cos(ang), cy + R * Math.sin(ang)]); }
+    let html = '<circle cx="' + cx + '" cy="' + cy + '" r="' + (R + 12) + '" fill="none" stroke="' + C.border + '" stroke-dasharray="4 4" />';
+    for (let i = 0; i < d.sides; i++) {
+      const p1 = verts[i], p2 = verts[(i + 1) % d.sides];
+      html += '<polygon points="' + cx + ',' + cy + ' ' + p1[0].toFixed(1) + ',' + p1[1].toFixed(1) + ' ' + p2[0].toFixed(1) + ',' + p2[1].toFixed(1) + '" fill="' + (i % 2 === 0 ? C.c1 : C.c2) + '" fill-opacity="0.16" stroke="' + C.border + '" stroke-width="1" />';
+    }
+    d.chords.forEach(([a, b], idx) => {
+      const p1 = verts[a], p2 = verts[b];
+      html += '<line x1="' + p1[0].toFixed(1) + '" y1="' + p1[1].toFixed(1) + '" x2="' + p2[0].toFixed(1) + '" y2="' + p2[1].toFixed(1) + '" stroke="' + (idx < d.sides / 2 ? C.c3 : C.c4) + '" stroke-width="1.8" stroke-opacity="0.88" />';
+    });
+    html += '<polygon points="' + verts.map(v => v[0].toFixed(1) + "," + v[1].toFixed(1)).join(" ") + '" fill="none" stroke="' + C.fg + '" stroke-width="2" />';
+    verts.forEach(v => { html += '<circle cx="' + v[0].toFixed(1) + '" cy="' + v[1].toFixed(1) + '" r="4.5" fill="' + C.c2 + '" stroke="' + C.bg + '" stroke-width="1.5" />'; });
+    html += '<circle cx="' + cx + '" cy="' + cy + '" r="5" fill="' + C.c5 + '" />';
+
+    const bars = [
+      { k: "Φ₄ (4th)", pct: 46.7, hits: 192, active: currentLens === 4, col: C.c1 },
+      { k: "Φ₆ (6th)", pct: 46.7, hits: 146, active: currentLens === 6, col: C.c3 },
+      { k: "Φ₁₀ (10th)", pct: 20.0, hits: 5, active: currentLens === 10, col: C.c2 }
+    ];
+    html += '<text x="292" y="34" fill="' + C.fg + '" font-weight="600">Cyclotomic Prime Gate</text>';
+    html += '<text x="292" y="50" fill="' + C.muted + '">Odd primes p ≤ 127 &amp; hits</text>';
+    bars.forEach((b, idx) => {
+      const y = 74 + idx * 68, w = (b.pct / 55) * 145;
+      html += '<text x="292" y="' + y + '" fill="' + C.fg + '" font-weight="' + (b.active ? "700" : "400") + '">' + b.k + '</text>';
+      html += '<rect x="292" y="' + (y + 8) + '" width="148" height="16" rx="4" fill="' + C.card + '" stroke="' + C.border + '" />';
+      html += '<rect x="292" y="' + (y + 8) + '" width="' + w.toFixed(1) + '" height="16" rx="4" fill="' + b.col + '" fill-opacity="' + (b.active ? "1" : "0.45") + '" />';
+      html += '<text x="292" y="' + (y + 40) + '" fill="' + C.muted + '">' + b.pct + '% gate · ' + b.hits + ' hits</text>';
+    });
+    svg.innerHTML = html;
+    document.getElementById("leaf-readout").innerHTML = '<div><strong>' + d.title + '</strong></div>'
+      + '<div style="margin-top:4px;color:#a7f3d0">' + d.formula + '</div>'
+      + '<div class="prose-note"><strong>Prime Gate:</strong> ' + d.gate + '<br><strong>Yield:</strong> ' + d.yield + '<br><strong>Geode Leaf Bridge:</strong> ' + d.geode + '</div>';
+  }
+
+  document.querySelectorAll(".lens-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      currentLens = Number(btn.dataset.lens);
+      document.querySelectorAll(".lens-btn").forEach(b => b.classList.toggle("active", Number(b.dataset.lens) === currentLens));
+      drawLeaves();
+    });
+  });
+
+  const PA_META = {
+    2: { c2: "1", c3: "−3/2", eff: "Overshoots at r=3 (−1/4 < 0), lower prime retention" },
+    3: { c2: "8/9", c3: "−2/3", eff: "CANONICAL WINNER: 95.0% z₆ / 90.9% z₇! Exact 9S₀−9S₁+8S₂−6S₃ ≤ 9πₛ" },
+    4: { c2: "3/4", c3: "−3/8", eff: "88.7% z₆ / 84.4% z₇ — flatter semiprime dip, weaker tail kill" },
+    5: { c2: "16/25", c3: "−6/25", eff: "Softer cubic damping; higher r=2,3 leakage" }
+  };
+
+  function drawPaCubic() {
+    const svg = document.getElementById("pa-svg");
+    if (!svg || panels.leaves.classList.contains("hidden")) return;
+    const pad = { l: 42, r: 16, t: 18, b: 30 }, W = 460 - pad.l - pad.r, H = 245 - pad.t - pad.b;
+    const sx = r => pad.l + (r / 5.2) * W, sy = y => pad.t + ((1.15 - y) / 2.25) * H;
+    let html = '<line x1="' + pad.l + '" y1="' + sy(0).toFixed(1) + '" x2="' + (pad.l + W) + '" y2="' + sy(0).toFixed(1) + '" stroke="' + C.muted + '" stroke-dasharray="4 3" />';
+    for (let r = 0; r <= 5; r++) {
+      const px = sx(r);
+      html += '<line x1="' + px.toFixed(1) + '" y1="' + pad.t + '" x2="' + px.toFixed(1) + '" y2="' + (pad.t + H) + '" stroke="' + C.border + '" />';
+      html += '<text x="' + px.toFixed(1) + '" y="' + (pad.t + H + 18) + '" text-anchor="middle" fill="' + C.muted + '">r=' + r + '</text>';
+    }
+    [-1, 0, 1].forEach(yv => { html += '<text x="' + (pad.l - 8) + '" y="' + (sy(yv) + 4).toFixed(1) + '" text-anchor="end" fill="' + C.muted + '">' + yv + '</text>'; });
+    [2, 3, 4, 5].forEach(a => {
+      const pts = [];
+      for (let i = 0; i <= 120; i++) { const r = (i / 120) * 5.2; const v = Math.max(-1.1, Math.min(1.15, (1 - r) * Math.pow(1 - r / a, 2))); pts.push(sx(r).toFixed(1) + "," + sy(v).toFixed(1)); }
+      const on = a === currentA;
+      html += '<polyline points="' + pts.join(" ") + '" fill="none" stroke="' + (on ? C.c1 : C.muted) + '" stroke-width="' + (on ? 2.6 : 1.1) + '" stroke-opacity="' + (on ? 1 : 0.35) + '" />';
+    });
+    for (let r = 0; r <= 5; r++) {
+      const v = (1 - r) * Math.pow(1 - r / currentA, 2);
+      if (v >= -1.1 && v <= 1.15) {
+        const col = r === 0 ? C.ok : (v <= 0 ? C.c2 : C.warn);
+        html += '<circle cx="' + sx(r).toFixed(1) + '" cy="' + sy(v).toFixed(1) + '" r="4.8" fill="' + col + '" stroke="' + C.bg + '" stroke-width="1.5" />';
+      }
+    }
+    html += '<text x="' + sx(currentA).toFixed(1) + '" y="' + (sy(0) - 10).toFixed(1) + '" text-anchor="middle" fill="' + C.c1 + '" font-weight="600">double root r=' + currentA + '</text>';
+    svg.innerHTML = html;
+    const meta = PA_META[currentA];
+    document.getElementById("pa-val").textContent = currentA === 3 ? "a = 3 (Winner)" : "a = " + currentA;
+    document.getElementById("pa-readout").innerHTML = '<div>P_' + currentA + '(r) = 1 − r + (' + meta.c2 + ')·C(r,2) + (' + meta.c3 + ')·C(r,3)</div><div class="prose-note">' + meta.eff + '</div>';
+  }
+  document.getElementById("pa-slider").addEventListener("input", e => { currentA = Number(e.target.value); drawPaCubic(); });
+
+  // ---------- MODULE 3: SHEARED-RIDGE & B1 ARCHES ----------
+  const RIDGE_SLICES = {
+    B8U5:  { name: "B₈ U₅ @ t=0.8260", alpha: +19.30, L2MLL: +1156.0, Mtt: +4.81, detH: "−9.12e+02 (2D Saddle)", mLLs: -189.5, drop: "3,717×", curvDrop: "6.1×" },
+    B8U6:  { name: "B₈ U₆ @ t=8.0415", alpha: +13.70, L2MLL: +5401.9, Mtt: +21.79, detH: "+2.13e+04 (2D Bowl)", mLLs: +979.1, drop: "5,188×", curvDrop: "5.5×" },
+    B8U10: { name: "B₈ U₁₀ @ t=0.000", alpha: 0.00,   L2MLL: +12200.9, Mtt: +31.18, detH: "+3.80e+05 (Convex)",  mLLs: +12200.9, drop: "1.0× (aligned)", curvDrop: "1.0×" },
+    B8U14: { name: "B₈ U₁₄ @ t=3.483", alpha: +7.42,  L2MLL: +8197.0, Mtt: +34.02, detH: "−9.59e+04 (2D Saddle)", mLLs: -2819.0, drop: "168×", curvDrop: "2.9×" },
+    B4U8:  { name: "B₄ U₈ @ t=7.259",  alpha: +7.12,  L2MLL: +2417.9, Mtt: +14.24, detH: "−4.46e+04 (2D Saddle)", mLLs: -3133.2, drop: "227×", curvDrop: "0.8×" }
+  };
+  let currentSlice = "B8U5", shearBlend = 1.0;
+
+  function drawRidge() {
+    const canvas = document.getElementById("ridge-canvas");
+    if (!canvas || panels.ridge.classList.contains("hidden")) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const cssW = Math.max(300, Math.floor(canvas.clientWidth || 440)), cssH = 285;
+    canvas.width = cssW * dpr; canvas.height = cssH * dpr;
+    const ctx = canvas.getContext("2d"); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.fillStyle = C.bg; ctx.fillRect(0, 0, cssW, cssH);
+
+    const s = RIDGE_SLICES[currentSlice], cx = cssW * 0.5, cy = cssH * 0.5, sx = cssW * 0.34, sy = cssH * 0.34;
+    const visSlope = Math.max(-1.4, Math.min(1.4, s.alpha / 14)), effSlope = visSlope * (1 - shearBlend);
+    const curvFactor = s.mLLs < 0 ? -0.32 : +0.35;
+    const nx = 64, ny = 44, cw = cssW / nx, ch = cssH / ny;
+    for (let ix = 0; ix < nx; ix++) {
+      for (let iy = 0; iy < ny; iy++) {
+        const u = ((ix + 0.5) * cw - cx) / sx, v = -((iy + 0.5) * ch - cy) / sy;
+        const q = (v - effSlope * u) * (v - effSlope * u) + curvFactor * u * u;
+        ctx.fillStyle = q >= 0 ? C.c1 : C.c2; ctx.globalAlpha = Math.min(0.30, Math.abs(q) * 0.19);
+        ctx.fillRect(ix * cw, iy * ch, cw + 0.5, ch + 0.5);
+      }
+    }
+    ctx.globalAlpha = 1;
+    ctx.strokeStyle = C.border; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(16, cy); ctx.lineTo(cssW - 16, cy); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(cx, 16); ctx.lineTo(cx, cssH - 16); ctx.stroke();
+    ctx.strokeStyle = C.c3; ctx.lineWidth = 2.4;
+    ctx.beginPath(); ctx.moveTo(cx - sx * 1.1, cy + effSlope * sy * 1.1); ctx.lineTo(cx + sx * 1.1, cy - effSlope * sy * 1.1); ctx.stroke();
+    const boxU = 0.62, boxV = 0.42;
+    ctx.strokeStyle = C.fg; ctx.lineWidth = 2.2; ctx.strokeRect(cx - boxU * sx, cy - boxV * sy, 2 * boxU * sx, 2 * boxV * sy);
+    ctx.fillStyle = C.c3; ctx.beginPath(); ctx.arc(cx, cy, 5, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = C.fg; ctx.font = "12px system-ui, sans-serif"; ctx.textAlign = "left";
+    ctx.fillText(shearBlend > 0.5 ? "Sheared Frame (L, τ): valley aligns flat → cross-term → 0" : "Physical Frame (L, t): tilted valley cuts across rectangle", 12, 20);
+    ctx.fillStyle = C.muted; ctx.textAlign = "right"; ctx.fillText("t*(L) ridge slope α = " + (s.alpha >= 0 ? "+" : "") + s.alpha.toFixed(2), cssW - 12, cssH - 10);
+
+    document.getElementById("shear-badge").textContent = "Cross-Err Drop: " + s.drop;
+    document.getElementById("ridge-readout").innerHTML = '<div><strong>' + s.name + '</strong> · α = dt*/dL = ' + (s.alpha >= 0 ? "+" : "") + s.alpha.toFixed(2) + ' · det H / M² = ' + s.detH + '</div>'
+      + '<div>L² M_LL / M = ' + (s.L2MLL > 0 ? "+" : "") + s.L2MLL.toFixed(1) + ' → Ridge L² m\'\'(L) / M = ' + (s.mLLs > 0 ? "+" : "") + s.mLLs.toFixed(1) + ' (' + s.curvDrop + ' drop)</div>';
+  }
+
+  document.querySelectorAll(".slice-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      currentSlice = btn.dataset.slice;
+      document.querySelectorAll(".slice-btn").forEach(b => b.classList.toggle("active", b.dataset.slice === currentSlice));
+      drawRidge();
+    });
+  });
+  document.getElementById("shear-slider").addEventListener("input", e => { shearBlend = Number(e.target.value) / 100; document.getElementById("shear-pct").textContent = e.target.value + "%"; drawRidge(); });
+
+  const ARCH_DATA = {
+    U4: { label: "U₄ = log 2", rows: [[0.55,1.000],[0.60,1.000],[0.65,1.000],[0.70,1.000],[0.725,1.651],[0.75,3.265],[0.775,4.611],[0.80,3.255],[0.825,1.351],[0.85,1.000],[0.875,1.000],[0.90,1.635],[0.925,2.728],[0.95,3.704],[1.00,4.510],[1.05,4.901],[1.10,5.235],[1.15,6.124],[1.20,7.599],[1.25,9.794],[1.30,12.501],[1.325,14.242]], note: "Two arches: interior peak 4.61× at r = 0.775 and outer peak 14.24× at r = 1.325, separated by dead-zone collar [0.833, 0.875]." },
+    U6: { label: "U₆ = (3/2) log 2", rows: [[0.55,1.000],[0.65,1.000],[0.75,1.000],[0.80,1.350],[0.85,2.942],[0.875,4.281],[0.90,5.424],[0.925,4.112],[0.95,1.984],[0.975,1.000],[1.00,1.000],[1.05,2.215],[1.10,3.841],[1.15,5.910],[1.20,8.420],[1.25,11.350],[1.275,12.910],[1.325,10.820]], note: "Twin arches shift rightward at U₆: peaks at r = 0.900 (5.42×) and r = 1.275 (12.91×), zero-lift trough near r = 1.000." }
+  };
+  let currentArch = "U4";
+
+  function drawArch() {
+    const svg = document.getElementById("arch-svg");
+    if (!svg || panels.ridge.classList.contains("hidden")) return;
+    const d = ARCH_DATA[currentArch], pad = { l: 42, r: 16, t: 22, b: 32 }, W = 460 - pad.l - pad.r, H = 280 - pad.t - pad.b;
+    const sx = r => pad.l + ((r - 0.55) / 0.80) * W, sy = y => pad.t + ((15.5 - y) / 15.5) * H;
+    let html = "";
+    [1, 5, 10, 15].forEach(yv => {
+      const py = sy(yv);
+      html += '<line x1="' + pad.l + '" y1="' + py.toFixed(1) + '" x2="' + (pad.l + W) + '" y2="' + py.toFixed(1) + '" stroke="' + C.border + '" stroke-dasharray="' + (yv === 1 ? "4 3" : "") + '" />';
+      html += '<text x="' + (pad.l - 6) + '" y="' + (py + 4).toFixed(1) + '" text-anchor="end" fill="' + C.muted + '">' + yv + '×</text>';
+    });
+    [0.6, 0.8, 1.0, 1.2].forEach(rv => { html += '<text x="' + sx(rv).toFixed(1) + '" y="' + (pad.t + H + 20) + '" text-anchor="middle" fill="' + C.muted + '">r=' + rv.toFixed(1) + '</text>'; });
+    const poly = d.rows.map(([r, v]) => sx(r).toFixed(1) + "," + sy(v).toFixed(1)).join(" ");
+    html += '<polygon points="' + sx(d.rows[0][0]).toFixed(1) + ',' + sy(1).toFixed(1) + ' ' + poly + ' ' + sx(d.rows[d.rows.length - 1][0]).toFixed(1) + ',' + sy(1).toFixed(1) + '" fill="' + C.c1 + '" fill-opacity="0.16" />';
+    html += '<polyline points="' + poly + '" fill="none" stroke="' + C.c1 + '" stroke-width="2.4" />';
+    d.rows.forEach(([r, v]) => { html += '<circle class="arch-pt" style="cursor:pointer" data-r="' + r + '" data-v="' + v + '" cx="' + sx(r).toFixed(1) + '" cy="' + sy(v).toFixed(1) + '" r="4.3" fill="' + C.c1 + '" stroke="' + C.bg + '" stroke-width="1.3" />'; });
+    svg.innerHTML = html;
+    document.getElementById("arch-readout").textContent = d.label + ": " + d.note;
+    svg.querySelectorAll(".arch-pt").forEach(pt => {
+      pt.addEventListener("mouseenter", () => { document.getElementById("arch-readout").textContent = d.label + " · r = " + Number(pt.dataset.r).toFixed(3) + " · shared-width lift = " + Number(pt.dataset.v).toFixed(3) + "×"; });
+    });
+  }
+  document.querySelectorAll(".arch-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      currentArch = btn.dataset.arch;
+      document.querySelectorAll(".arch-btn").forEach(b => b.classList.toggle("active", b.dataset.arch === currentArch));
+      drawArch();
+    });
+  });
+
+  // ---------- MODULE 4: 5UP LADDER & 1.028T 19-STRIP TIMELINE ----------
+  const STRIPS_1T = [
+    { id: 1,  lo: 2,            hi: 54,            om: 2,  ratio: "19 / 17",                           nf: "19",                                  df: "17" },
+    { id: 2,  lo: 52,           hi: 718,           om: 4,  ratio: "123 / 122",                         nf: "3 · 41",                              df: "2 · 61" },
+    { id: 3,  lo: 701,          hi: 7676,          om: 5,  ratio: "1334 / 1333",                       nf: "2 · 23 · 29",                         df: "31 · 43" },
+    { id: 4,  lo: 6678,         hi: 59905,         om: 6,  ratio: "21199 / 21197",                     nf: "17 · 29 · 43",                        df: "11 · 41 · 47" },
+    { id: 5,  lo: 59356,        hi: 384583,        om: 8,  ratio: "2119841 / 2119811",                 nf: "23 · 37 · 47 · 53",                   df: "19 · 31 · 59 · 61" },
+    { id: 6,  lo: 368630,       hi: 2082270,       om: 9,  ratio: "2340509 / 2340503",                 nf: "17 · 37 · 61²",                       df: "11² · 23 · 29²" },
+    { id: 7,  lo: 2013284,      hi: 10034458,      om: 10, ratio: "1917413 / 1917412",                 nf: "17 · 43² · 61",                       df: "2² · 7 · 31 · 47²" },
+    { id: 8,  lo: 9620524,      hi: 42719013,      om: 11, ratio: "16658917 / 16658915",               nf: "11² · 37 · 61²",                      df: "5 · 7 · 13 · 19 · 41 · 47" },
+    { id: 9,  lo: 42079252,     hi: 151649717,     om: 13, ratio: "30827291 / 30827290",               nf: "11³ · 19 · 23 · 53",                  df: "2 · 5 · 13² · 17 · 29 · 37" },
+    { id: 10, lo: 146919409,    hi: 529483915,     om: 13, ratio: "1506865737 / 1506865723",           nf: "3 · 13 · 17 · 19 · 37 · 53 · 61",     df: "11 · 23 · 29 · 59³" },
+    { id: 11, lo: 525417531,    hi: 1720891341,    om: 14, ratio: "1429707569 / 1429707565",           nf: "29³ · 31² · 61",                      df: "5 · 11² · 13 · 17³ · 37" },
+    { id: 12, lo: 1648714776,   hi: 4930442280,    om: 15, ratio: "18842454583 / 18842454565",         nf: "41 · 47 · 53² · 59²",                 df: "5 · 11⁴ · 19² · 23 · 31" },
+    { id: 13, lo: 4822335920,   hi: 12158950435,   om: 17, ratio: "86450840025 / 86450839993",         nf: "3 · 5² · 11 · 23 · 31 · 47 · 53 · 59", df: "7² · 17 · 37² · 41 · 43²" },
+    { id: 14, lo: 12116581022,  hi: 30550527909,   om: 17, ratio: "81456006875 / 81456006863",         nf: "5⁴ · 31 · 41³ · 61",                  df: "7² · 11 · 37 · 43² · 47²" },
+    { id: 15, lo: 27781520326,  hi: 70047822116,   om: 17, ratio: "31127753867 / 31127753865",         nf: "7³ · 29³ · 61²",                      df: "3 · 5 · 13 · 17 · 19³ · 37²" },
+    { id: 16, lo: 67023633019,  hi: 144170802251,  om: 19, ratio: "10885041151985 / 10885041151661",   nf: "5 · 7 · 11² · 13 · 37 · 41 · 47² · 59", df: "17 · 19 · 29⁵ · 31 · 53" },
+    { id: 17, lo: 141461310237, hi: 304289541851,  om: 19, ratio: "132881451320497 / 132881451318623", nf: "11 · 23² · 41 · 43 · 59² · 61²",      df: "7 · 17² · 19 · 29 · 31 · 37² · 53²" },
+    { id: 18, lo: 301456576378, hi: 600999142746,  om: 20, ratio: "6603334530201 / 6603334530155",     nf: "3⁴ · 17² · 41 · 43² · 61²",           df: "5 · 11 · 29 · 37⁴ · 47²" },
+    { id: 19, lo: 477970651336, hi: 1028136034301, om: 19, ratio: "718752859153 / 718752859150",       nf: "7² · 23⁵ · 43 · 53",                  df: "2 · 5² · 17 · 19² · 29 · 37² · 59" }
+  ];
+  const BENCHMARKS = [
+    { label: "(5#)²=900",      val: 900,           y: 44, col: C.c2 },
+    { label: "(7#)²=44.1k",    val: 44100,         y: 44, col: C.c2 },
+    { label: "(11#)²=5.34M",   val: 5336100,       y: 44, col: C.c2 },
+    { label: "(13#)²=902M",    val: 901800900,     y: 44, col: C.c2 },
+    { label: "(17#)²=260.6B",  val: 260620460100,  y: 44, col: C.c2 },
+    { label: "U₈=936",         val: 936,           y: 86, col: C.c3 },
+    { label: "U₁₀=15.2k",      val: 15200,         y: 86, col: C.c3 },
+    { label: "U₁₂=607k",       val: 606719,        y: 86, col: C.c3 },
+    { label: "U₁₄=86.2M",      val: 86192249,      y: 86, col: C.c3 },
+    { label: "(11#)³=12.3B",   val: 12326391000,   y: 86, col: C.c4 },
+    { label: "1.028T PEAK!",   val: 1028136034301, y: 86, col: C.ok }
+  ];
+
+  function drawLadder() {
+    const svg = document.getElementById("ladder-svg");
+    if (!svg || panels.ladder.classList.contains("hidden")) return;
+    const pad = { l: 64, r: 28, t: 24, b: 36 }, W = 920 - pad.l - pad.r;
+    const sx = val => pad.l + (Math.log10(Math.max(1, val)) / 12.2) * W;
+    let html = "";
+    for (let d = 0; d <= 12; d += 2) {
+      const px = sx(Math.pow(10, d));
+      const lbl = d === 0 ? "1" : d === 6 ? "10⁶ (1M)" : d === 9 ? "10⁹ (1B)" : d === 12 ? "10¹² (1T)" : ("10^" + d);
+      html += '<line x1="' + px.toFixed(1) + '" y1="' + pad.t + '" x2="' + px.toFixed(1) + '" y2="296" stroke="' + C.border + '" />';
+      html += '<text x="' + px.toFixed(1) + '" y="316" text-anchor="middle" fill="' + C.muted + '">' + lbl + '</text>';
+    }
+    html += '<text x="6" y="48" fill="' + C.c2 + '" font-weight="600">Squarorial</text>';
+    html += '<text x="6" y="90" fill="' + C.c3 + '" font-weight="600">B₈ T_ext</text>';
+    html += '<text x="6" y="180" fill="' + C.c1 + '" font-weight="600">19 Strips</text>';
+    html += '<text x="6" y="196" fill="' + C.muted + '">(P ≤ 61)</text>';
+    BENCHMARKS.forEach(b => {
+      const px = sx(b.val);
+      html += '<line x1="' + px.toFixed(1) + '" y1="' + (b.y + 6) + '" x2="' + px.toFixed(1) + '" y2="296" stroke="' + b.col + '" stroke-opacity="0.28" stroke-dasharray="3 3" />';
+      html += '<circle cx="' + px.toFixed(1) + '" cy="' + b.y + '" r="5" fill="' + b.col + '" />';
+      html += '<text x="' + px.toFixed(1) + '" y="' + (b.y - 10) + '" text-anchor="middle" fill="' + b.col + '" font-weight="600">' + b.label + '</text>';
+    });
+    STRIPS_1T.forEach((st, idx) => {
+      const x1 = sx(st.lo), x2 = sx(st.hi), y = 128 + (idx % 4) * 40;
+      const col = idx === 18 ? C.ok : (idx % 2 === 0 ? C.c1 : C.c5);
+      html += '<g class="strip-bar" style="cursor:pointer" data-idx="' + idx + '"><rect x="' + x1.toFixed(1) + '" y="' + y + '" width="' + Math.max(10, x2 - x1).toFixed(1) + '" height="24" rx="5" fill="' + col + '" fill-opacity="0.86" stroke="' + C.bg + '" stroke-width="1.2" />';
+      if (x2 - x1 > 34) html += '<text x="' + ((x1 + x2) / 2).toFixed(1) + '" y="' + (y + 16) + '" text-anchor="middle" fill="' + C.ink + '" font-weight="700">#' + st.id + ' (Ω' + st.om + ')</text>';
+      html += '</g>';
+    });
+    svg.innerHTML = html;
+    svg.querySelectorAll(".strip-bar").forEach(el => {
+      const upd = () => {
+        const st = STRIPS_1T[Number(el.dataset.idx)];
+        document.getElementById("strip-detail").innerHTML = '<div><strong>Strip #' + st.id + ' (P ≤ 61 · Exact Lean between PASS)</strong></div>'
+          + '<div>Span: [' + st.lo.toLocaleString() + ', ' + st.hi.toLocaleString() + '] · Ω = ' + st.om + '</div>'
+          + '<div>Ratio: ' + st.ratio + '</div>'
+          + '<div>Num: ' + st.nf + ' | Den: ' + st.df + '</div>';
+      };
+      el.addEventListener("mouseenter", upd); el.addEventListener("click", upd);
+    });
+  }
+
+  // ---------- MODULE 5: QUASI-HARMONIC FLIP-FREE MESH (3592105.pdf) ----------
+  let qhMode = "ridge", qhWarp = 0.75, qhSigma = 0.85, qhVeins = true, qhWire = true;
+  let qhPin = { u: 0.0, v: 0.0, active: false }, qhDragging = false;
+
+  function buildQuasiHarmonicMesh() {
+    const nx = 14, ny = 10, pts = [];
+    for (let j = 0; j <= ny; j++) {
+      const row = [];
+      for (let i = 0; i <= nx; i++) {
+        const u = (i / nx) * 2 - 1, v = (j / ny) * 2 - 1;
+        let x = u, y = v;
+        if (qhMode === "ridge") {
+          const alpha = 0.58 * qhWarp;
+          const wave = 0.14 * qhWarp * Math.sin(Math.PI * u) * (1 - 0.35 * v * v);
+          x = u + 0.08 * qhWarp * Math.sin(Math.PI * v * 0.5) * (1 - u * u);
+          y = v + alpha * u * (1 - 0.12 * v * v) + wave;
+        } else if (qhMode === "stripes") {
+          const r = 0.55 + 0.45 * (u + 1) * 0.5;
+          const ang = v * (0.55 + 0.55 * qhWarp);
+          const fx = (r * Math.cos(ang) - 0.55) * 1.95;
+          const fy = r * Math.sin(ang) * 1.45 + 0.12 * Math.sin(3 * u) * (1 - v * v);
+          x = (1 - qhWarp) * u + qhWarp * fx;
+          y = (1 - qhWarp) * v + qhWarp * fy;
+        } else {
+          const dx = u - qhPin.u * 0.6, dy = v - qhPin.v * 0.6;
+          const env = Math.exp(-3.2 * (dx * dx + dy * dy));
+          const ang = 2.45 * qhWarp * env, ca = Math.cos(ang), sa = Math.sin(ang);
+          const pinch = 1 - 1.35 * qhWarp * env;
+          x = qhPin.u * 0.6 + (dx * ca - dy * sa) * pinch;
+          y = qhPin.v * 0.6 + (dx * sa + dy * ca) * pinch;
+        }
+        if (qhPin.active && qhMode !== "foldtest") {
+          const dx = u - qhPin.u, dy = v - qhPin.v;
+          const pull = 0.32 * Math.exp(-3.0 * (dx * dx + dy * dy));
+          x -= dx * pull; y -= dy * pull;
+        }
+        row.push({ u, v, x, y });
+      }
+      pts.push(row);
+    }
+    const iters = Math.round(qhSigma * 48), omega = 0.70;
+    for (let it = 0; it < iters; it++) {
+      const nextX = Array.from({ length: ny + 1 }, () => new Float64Array(nx + 1));
+      const nextY = Array.from({ length: ny + 1 }, () => new Float64Array(nx + 1));
+      for (let j = 1; j < ny; j++) {
+        for (let i = 1; i < nx; i++) {
+          const avgX = 0.25 * (pts[j][i - 1].x + pts[j][i + 1].x + pts[j - 1][i].x + pts[j + 1][i].x);
+          const avgY = 0.25 * (pts[j][i - 1].y + pts[j][i + 1].y + pts[j - 1][i].y + pts[j + 1][i].y);
+          nextX[j][i] = (1 - omega) * pts[j][i].x + omega * avgX;
+          nextY[j][i] = (1 - omega) * pts[j][i].y + omega * avgY;
+        }
+      }
+      for (let j = 1; j < ny; j++) for (let i = 1; i < nx; i++) { pts[j][i].x = nextX[j][i]; pts[j][i].y = nextY[j][i]; }
+    }
+    return { nx, ny, pts };
+  }
+
+  function triMetrics(p0, p1, p2) {
+    const du1 = p1.u - p0.u, dv1 = p1.v - p0.v, du2 = p2.u - p0.u, dv2 = p2.v - p0.v;
+    const detRef = du1 * dv2 - du2 * dv1;
+    const dx1 = p1.x - p0.x, dy1 = p1.y - p0.y, dx2 = p2.x - p0.x, dy2 = p2.y - p0.y;
+    const detJ = (dx1 * dy2 - dx2 * dy1) / detRef;
+    const j11 = (dx1 * dv2 - dx2 * dv1) / detRef, j12 = (-dx1 * du2 + dx2 * du1) / detRef;
+    const j21 = (dy1 * dv2 - dy2 * dv1) / detRef, j22 = (-dy1 * du2 + dy2 * du1) / detRef;
+    const frob2 = j11 * j11 + j12 * j12 + j21 * j21 + j22 * j22;
+    let K = Infinity;
+    if (detJ > 1e-9) { const s = Math.max(2, frob2 / detJ); K = 0.5 * (s + Math.sqrt(Math.max(0, s * s - 4))); }
+    return { detJ, K };
+  }
+
+  function drawQuasiHarmonic() {
+    const canvas = document.getElementById("qh-canvas");
+    if (!canvas || panels.quasiharmonic.classList.contains("hidden")) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const cssW = Math.max(320, Math.floor(canvas.clientWidth || 720)), cssH = 400;
+    canvas.width = cssW * dpr; canvas.height = cssH * dpr;
+    const ctx = canvas.getContext("2d"); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.fillStyle = C.bg; ctx.fillRect(0, 0, cssW, cssH);
+
+    const { nx, ny, pts } = buildQuasiHarmonicMesh();
+    const cx = cssW * 0.5, cy = cssH * 0.5, scaleX = cssW * 0.37, scaleY = cssH * 0.34;
+    const toX = x => cx + x * scaleX, toY = y => cy - y * scaleY;
+    let flipped = 0, minDet = Infinity, maxK = 1.0;
+
+    for (let j = 0; j < ny; j++) {
+      for (let i = 0; i < nx; i++) {
+        const a = pts[j][i], b = pts[j][i + 1], c = pts[j + 1][i + 1], d = pts[j + 1][i];
+        for (const [p0, p1, p2] of [[a, b, c], [a, c, d]]) {
+          const { detJ, K } = triMetrics(p0, p1, p2);
+          if (detJ < minDet) minDet = detJ;
+          if (detJ <= 0) flipped++; else if (K > maxK) maxK = K;
+          ctx.beginPath();
+          ctx.moveTo(toX(p0.x), toY(p0.y)); ctx.lineTo(toX(p1.x), toY(p1.y)); ctx.lineTo(toX(p2.x), toY(p2.y));
+          ctx.closePath();
+          if (detJ <= 0) {
+            ctx.fillStyle = C.err; ctx.globalAlpha = 0.65;
+          } else {
+            ctx.fillStyle = K > 2.2 ? C.warn : (((i + j) % 2 === 0) ? C.c1 : C.c3);
+            ctx.globalAlpha = Math.min(0.42, 0.10 + 0.10 * Math.min(K - 1, 2.5));
+          }
+          ctx.fill(); ctx.globalAlpha = 1;
+          if (qhWire) { ctx.strokeStyle = detJ <= 0 ? C.err : C.border; ctx.lineWidth = detJ <= 0 ? 1.5 : 0.85; ctx.stroke(); }
+        }
+      }
+    }
+
+    if (qhVeins) {
+      for (let j = 0; j <= ny; j += 2) {
+        ctx.beginPath();
+        for (let i = 0; i <= nx; i++) { const p = pts[j][i]; if (i === 0) ctx.moveTo(toX(p.x), toY(p.y)); else ctx.lineTo(toX(p.x), toY(p.y)); }
+        ctx.strokeStyle = j === ny / 2 ? C.c2 : C.c5; ctx.lineWidth = j === ny / 2 ? 2.4 : 1.3; ctx.globalAlpha = j === ny / 2 ? 0.92 : 0.52; ctx.stroke();
+      }
+      for (let i = 0; i <= nx; i += 2) {
+        ctx.beginPath();
+        for (let j = 0; j <= ny; j++) { const p = pts[j][i]; if (j === 0) ctx.moveTo(toX(p.x), toY(p.y)); else ctx.lineTo(toX(p.x), toY(p.y)); }
+        ctx.strokeStyle = i === nx / 2 ? C.c1 : C.muted; ctx.lineWidth = i === nx / 2 ? 2.2 : 1.0; ctx.globalAlpha = i === nx / 2 ? 0.88 : 0.35; ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    ctx.beginPath();
+    for (let i = 0; i <= nx; i++) { const p = pts[0][i]; if (i === 0) ctx.moveTo(toX(p.x), toY(p.y)); else ctx.lineTo(toX(p.x), toY(p.y)); }
+    for (let j = 1; j <= ny; j++) ctx.lineTo(toX(pts[j][nx].x), toY(pts[j][nx].y));
+    for (let i = nx - 1; i >= 0; i--) ctx.lineTo(toX(pts[ny][i].x), toY(pts[ny][i].y));
+    for (let j = ny - 1; j >= 0; j--) ctx.lineTo(toX(pts[j][0].x), toY(pts[j][0].y));
+    ctx.strokeStyle = flipped === 0 ? C.ok : C.err; ctx.lineWidth = 2.2; ctx.stroke();
+
+    if (qhPin.active || qhMode === "foldtest") {
+      const px = toX(qhPin.u * (qhMode === "foldtest" ? 0.6 : 1)), py = toY(qhPin.v * (qhMode === "foldtest" ? 0.6 : 1));
+      ctx.beginPath(); ctx.arc(px, py, 6.5, 0, Math.PI * 2);
+      ctx.fillStyle = C.c2; ctx.fill(); ctx.strokeStyle = C.fg; ctx.lineWidth = 2; ctx.stroke();
+    }
+
+    const flipsEl = document.getElementById("qh-flips");
+    flipsEl.textContent = flipped === 0 ? "Flipped Δ: 0 / 280 (INJECTIVE!)" : ("Flipped Δ: " + flipped + " / 280 (FOLDOVER!)");
+    flipsEl.style.color = flipped === 0 ? C.ok : C.err;
+    document.getElementById("qh-det").textContent = "min det J: " + (minDet >= 0 ? "+" : "") + minDet.toFixed(3);
+    document.getElementById("qh-dist").textContent = flipped > 0 ? "max K (QC): ∞ (inverted)" : ("max K (QC): " + maxK.toFixed(2) + "×");
+    document.getElementById("qh-pin").textContent = qhPin.active ? ("Lantern Pin: (" + qhPin.u.toFixed(2) + ", " + qhPin.v.toFixed(2) + ")") : "Lantern Pin: center (drag canvas)";
+  }
+
+  function updateQhPin(ev) {
+    const rect = document.getElementById("qh-canvas").getBoundingClientRect();
+    const u = Math.max(-0.85, Math.min(0.85, (ev.clientX - rect.left - rect.width * 0.5) / (rect.width * 0.37)));
+    const v = Math.max(-0.85, Math.min(0.85, -(ev.clientY - rect.top - rect.height * 0.5) / (rect.height * 0.34)));
+    qhPin = { u, v, active: true };
+    drawQuasiHarmonic();
+  }
+  const qhCanvas = document.getElementById("qh-canvas");
+  qhCanvas.addEventListener("pointerdown", ev => { qhDragging = true; updateQhPin(ev); });
+  window.addEventListener("pointermove", ev => { if (qhDragging) updateQhPin(ev); });
+  window.addEventListener("pointerup", () => { qhDragging = false; });
+
+  document.querySelectorAll(".qh-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      qhMode = btn.dataset.qh;
+      qhSigma = qhMode === "foldtest" ? 0.0 : 0.85;
+      document.getElementById("qh-sigma").value = String(Math.round(qhSigma * 100));
+      document.getElementById("qh-sigma-lbl").textContent = Math.round(qhSigma * 100) + "%";
+      document.querySelectorAll(".qh-btn").forEach(b => b.classList.toggle("active", b.dataset.qh === qhMode));
+      drawQuasiHarmonic();
+    });
+  });
+  document.getElementById("qh-warp").addEventListener("input", e => { qhWarp = Number(e.target.value) / 100; document.getElementById("qh-warp-lbl").textContent = e.target.value + "%"; drawQuasiHarmonic(); });
+  document.getElementById("qh-sigma").addEventListener("input", e => { qhSigma = Number(e.target.value) / 100; document.getElementById("qh-sigma-lbl").textContent = e.target.value + "%"; drawQuasiHarmonic(); });
+  document.getElementById("qh-veins").addEventListener("change", e => { qhVeins = e.target.checked; drawQuasiHarmonic(); });
+  document.getElementById("qh-wire").addEventListener("change", e => { qhWire = e.target.checked; drawQuasiHarmonic(); });
+  document.getElementById("qh-reset").addEventListener("click", () => { qhPin = { u: 0.0, v: 0.0, active: false }; drawQuasiHarmonic(); });
+
+  function redrawAll() {
+    drawCrissCross();
+    drawLeaves();
+    drawPaCubic();
+    drawRidge();
+    drawArch();
+    drawLadder();
+    drawQuasiHarmonic();
+  }
+  window.addEventListener("resize", redrawAll);
+  redrawAll();
+})();
+</script>
+<script src="assets/audio-player.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,869 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pven × Gven Coordinate Grid &amp; Discrete Constraint Lab | lemniscate.shaffer.one</title>
+<meta name="description" content="Interactive 4-tab pure-discrete laboratory for ExactFlickerTheorem: live exact-integer (N, p = LPF(x)) Pven × Gven shell grid with hyperbolic fringes and cell inspector, super-independent constraint-density laws R_k(W) &amp; k=1..4 admissible-tuple wheel discrepancies, Legendre s=1,000,000 W₁₇ peeling (89.94% LB), and Goldbach M=19# 15 mod-30 chiral W⁺/W⁻ lanes.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+:root {
+  --lab-bg: #07101f;
+  --lab-card: #0c172a;
+  --lab-border: #233759;
+  --lab-fg: #eef4fc;
+  --lab-muted: #9eb3cc;
+  --lab-c1: #38e8ff;
+  --lab-c2: #f5b942;
+  --lab-c3: #34d399;
+  --lab-c4: #a78bfa;
+  --lab-c5: #fb7185;
+}
+.lab-shell { max-width: 1220px; margin: 0 auto; padding: 22px 18px 54px; }
+.lab-hero {
+  background: linear-gradient(125deg, #0c1c32 0%, #091323 64%, #10202b 100%);
+  border: 1px solid #28466b; border-radius: 14px; padding: 20px 24px; margin-bottom: 16px;
+}
+.lab-hero-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+.lab-badge {
+  display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px;
+  font: 700 11px var(--mono); letter-spacing: .06em; text-transform: uppercase;
+  background: rgba(56, 232, 255, .14); border: 1px solid rgba(56, 232, 255, .5); color: #cffafe;
+}
+.lab-badge.mint { background: rgba(52, 211, 153, .14); border-color: rgba(52, 211, 153, .5); color: #a7f3d0; }
+.lab-attr { font: 600 11.5px var(--mono); color: var(--lab-muted); }
+.lab-hero h1 { margin: 0 0 8px; font: 400 clamp(24px, 3vw, 35px)/1.12 var(--serif); color: #fff; }
+.lab-hero h1 em { color: #67e8f9; font-style: italic; }
+.lab-hero p { margin: 0; color: #c7d9f0; font-size: 14.5px; line-height: 1.58; max-width: 96ch; }
+.lab-hero-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.lab-hero-links a {
+  display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 8px;
+  font: 600 12px var(--mono); text-decoration: none; color: #ecfeff;
+  background: #10243f; border: 1px solid #395a84;
+}
+.lab-hero-links a:hover { background: #183459; border-color: #67e8f9; }
+.lab-hero-links a.gold-link { background: rgba(245, 185, 66, .15); border-color: rgba(245, 185, 66, .55); color: #fef3c7; }
+
+.lab-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 16px; }
+.lab-tabs button {
+  text-align: left; padding: 10px 12px; border-radius: 10px;
+  border: 1px solid #2f4b73; background: #0e1e36; color: #d6e4f7; cursor: pointer;
+  font: 600 12.5px/1.3 var(--font-sans); transition: border-color .15s, background .15s;
+}
+.lab-tabs button small { display: block; margin-top: 3px; font: 600 10.5px var(--mono); color: #8fa6c4; }
+.lab-tabs button:hover { background: #162c4d; border-color: #4f79b0; }
+.lab-tabs button[aria-selected="true"] {
+  border-color: #38e8ff; background: linear-gradient(180deg, #102840 0%, #091727 100%);
+  color: #fff; box-shadow: inset 0 -2px 0 #38e8ff;
+}
+.lab-tabs button[aria-selected="true"] small { color: #cffafe; }
+
+.lab-panel {
+  background: linear-gradient(180deg, #0c172a 0%, #081120 100%);
+  border: 1px solid var(--lab-border); border-radius: 14px; padding: 18px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, .38);
+}
+.lab-panel.hidden { display: none; }
+.panel-bar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 12px; padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid #1d3150;
+}
+.panel-bar h2 { margin: 0 0 3px; font: 600 17.5px/1.25 var(--serif); color: #fff; }
+.panel-bar p { margin: 0; font-size: 13px; color: var(--lab-muted); }
+.btn-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.lbtn {
+  font: 600 12px var(--mono); padding: 6px 10px; border-radius: 8px;
+  border: 1px solid #355078; background: #0e1f38; color: #cde0f7; cursor: pointer;
+}
+.lbtn:hover { background: #183254; border-color: #67e8f9; }
+.lbtn.active { background: rgba(56, 232, 255, .20); border-color: #38e8ff; color: #fff; }
+
+.ctrl-grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 12px; }
+.ctrl-box { background: #07101f; border: 1px solid #1f3556; border-radius: 10px; padding: 10px 12px; }
+.ctrl-head { display: flex; justify-content: space-between; font: 600 11.5px var(--mono); color: var(--lab-muted); margin-bottom: 6px; }
+.ctrl-head strong { color: #67e8f9; }
+.ctrl-box input[type="range"] { width: 100%; accent-color: #38e8ff; }
+.ctrl-box select {
+  width: 100%; background: #0e1f38; border: 1px solid #355078; color: #eef4fc;
+  border-radius: 7px; padding: 6px 8px; font: 12px var(--mono);
+}
+.layer-strip {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px;
+  padding: 10px 12px; margin-bottom: 14px; border-radius: 10px;
+  background: #07101f; border: 1px solid #1f3556; font: 12px var(--mono); color: #cde0f7;
+}
+.layer-strip label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+.layer-strip input[type="checkbox"] { accent-color: #38e8ff; cursor: pointer; }
+.swatch { display: inline-block; width: 10px; height: 10px; border-radius: 2px; }
+
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.grid-9-3 { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.sub-card { background: #091323; border: 1px solid #1f3556; border-radius: 12px; padding: 14px; min-width: 0; }
+.canvas-box { background: #07101f; border: 1px solid #243b5e; border-radius: 10px; overflow: hidden; }
+.canvas-box canvas { display: block; width: 100%; cursor: crosshair; }
+.svg-wrap { background: #07101f; border: 1px solid #243b5e; border-radius: 10px; padding: 8px; overflow-x: auto; }
+.svg-wrap svg { display: block; width: 100%; }
+.svg-wrap svg text { font-size: 12px; user-select: none; }
+.readout-box {
+  background: #07101f; border: 1px solid #1f3556; border-radius: 10px; padding: 12px 13px;
+  font: 12.5px/1.55 var(--mono); color: #d6e4f7; margin-top: 12px;
+}
+.readout-box strong { color: #fde68a; }
+.readout-box .prose-note { font-family: var(--font-sans); color: var(--lab-muted); margin-top: 5px; line-height: 1.5; }
+.readout-box .prose-note strong { color: #eef4fc; }
+.inspector-head {
+  display: flex; justify-content: space-between; align-items: center;
+  padding-bottom: 6px; margin-bottom: 8px; border-bottom: 1px solid #1c304e;
+  font: 700 12.5px var(--font-sans); color: #fde68a;
+}
+.lab-footer-nav {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+  margin-top: 22px; padding-top: 16px; border-top: 1px solid #1f3556; font-size: 13px; color: var(--lab-muted);
+}
+.lab-footer-nav a { color: #67e8f9; text-decoration: none; font-weight: 600; margin-left: 12px; }
+.lab-footer-nav a:hover { text-decoration: underline; color: #fff; }
+
+@media (max-width: 960px) {
+  .lab-tabs, .ctrl-grid-4 { grid-template-columns: repeat(2, 1fr); }
+  .grid-2, .grid-9-3 { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .lab-tabs, .ctrl-grid-4 { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#labMain">Skip to Pven Constraint Lab</a>
+<header class="site-nav"><a class="site-brand" href="index.html"><img class="site-brand-icon" src="favicon.svg" alt=""><span>lemniscate.shaffer.one</span><span class="site-brand-sub">EFT v4.09.5 · CC v2.8</span></a><nav class="site-nav-links" aria-label="Primary"><a class="site-nav-link" href="index.html">Home</a><a class="site-nav-link" href="discoveries.html">Discoveries</a><a class="site-nav-link" href="pegboard.html">Peg Board</a><details class="site-nav-menu site-nav-group-menu is-active"><summary aria-label="Interactive Labs menu">Labs <span class="caret" aria-hidden="true">▾</span></summary><div class="site-nav-dropdown" role="menu"><div class="site-nav-drop-head">Interactive Instruments</div><a class="site-nav-drop-item" href="dragon-lens-lab.html" role="menuitem"><strong>Dragon’s Stripes &amp; Lens Lab</strong><small>Dual hyperbolas, {2,3} origami leaves, 1.028T &amp; 3592105 flip-free mesh</small></a><a class="site-nav-drop-item is-current" aria-current="page" href="pven-constraint-lab.html" role="menuitem"><strong>Pven × Gven Constraint Lab</strong><small>Live (N, p) grid, R_k(W), s=1M Legendre peeling &amp; 19# Goldbach</small></a><a class="site-nav-drop-item" href="lemniscate-spine.html" role="menuitem"><strong>Lemniscate Spine</strong><small>Projective xy = N loop &amp; 3D explorer</small></a><a class="site-nav-drop-item" href="fold-explorer.html" role="menuitem"><strong>Fold &amp; Unfold Explorer</strong><small>Origami 441, Two-Trapezoid, Eisenstein Turn &amp; Abel Refold</small></a><a class="site-nav-drop-item" href="grid-explorer.html" role="menuitem"><strong>Modular Grid Explorer</strong><small>Lighthouses, prime shears &amp; LPF Pvens</small></a><a class="site-nav-drop-item" href="coordinate-grid.html" role="menuitem"><strong>Signed Q/r Grid</strong><small>Wave-borrow negation &amp; !0 reflection</small></a><a class="site-nav-drop-item" href="omc-grid-explorer.html" role="menuitem"><strong>OMC Signature Lab</strong><small>Bilateral mirrors &amp; primorial matrices</small></a><a class="site-nav-drop-item" href="omc.html" role="menuitem"><strong>OMC &amp; 5iBER</strong><small>6-cardinality conservation &amp; reconciliation</small></a><a class="site-nav-drop-item" href="overview.html" role="menuitem"><strong>Technical Observatory</strong><small>Complete proof-status &amp; ledger dashboard</small></a></div></details><details class="site-nav-menu site-nav-group-menu"><summary aria-label="Observatory Side Stories menu">Side Stories <span class="caret" aria-hidden="true">▾</span></summary><div class="site-nav-dropdown" role="menu"><div class="site-nav-drop-head">Five Observatory Side Stories</div><a class="site-nav-drop-item" href="kiraras-adventures.html" role="menuitem"><strong>Kirara’s Adventures</strong><small>47 Watch Chapters, 157 Acts &amp; Quantum Wing</small></a><a class="site-nav-drop-item" href="tanuki-village.html" role="menuitem"><strong>Tanuki Village</strong><small>79 Cleanroom Camps · 119f · 1,792t Admitted</small></a><a class="site-nav-drop-item" href="phoenix.html" role="menuitem"><strong>Flight of the Phoenix</strong><small>Slabs 1–3 PROVED · 42 Pkgs · 735f · 14,271t</small></a><a class="site-nav-drop-item" href="kurama.html" role="menuitem"><strong>Kurama · Nine Tails</strong><small>Legendre square-shell tracker &amp; Tail 1–9 status</small></a><a class="site-nav-drop-item" href="kurama-reports.html" role="menuitem"><strong>Kurama’s Reports</strong><small>432 searchable docs · 14 live explorers · FrontierMCP</small></a><div class="site-nav-drop-sep"></div><div class="site-nav-drop-head">Live Village Sites ↗</div><a class="site-nav-drop-item" href="https://flight-of-the-phoenix.shaffer-one-2636.chatgpt.site/" target="_blank" rel="noopener" role="menuitem"><strong>Flight of the Phoenix Site ↗</strong><small>Live companion portal (Slabs 1–3 &amp; Dragon Scales)</small></a><a class="site-nav-drop-item" href="https://kurama-research-shelf.shaffer-one-2636.chatgpt.site/" target="_blank" rel="noopener" role="menuitem"><strong>Kurama Research Shelf ↗</strong><small>Live hosted research shelf &amp; interactive tools</small></a><a class="site-nav-drop-item" href="https://tanuki-village.shaffer-one-2636.chatgpt.site/" target="_blank" rel="noopener" role="menuitem"><strong>Tanuki Village Site ↗</strong><small>Live cleanroom village showcase &amp; camp logs</small></a><div class="site-nav-drop-sep"></div><a class="site-nav-drop-item" href="kurama-reports/notes/PhoenixDragonScales/scales.html" role="menuitem"><strong>Dragon Scales Explorer</strong><small>B₄ rung-8 bridge cut to 220,000 · 192-bit Arb</small></a><a class="site-nav-drop-item" href="kurama-reports/notes/PhoenixEnvelope/envelope.html" role="menuitem"><strong>Phoenix Moving Envelope</strong><small>Two curves, one floor · live 3-view canvas explorer</small></a><a class="site-nav-drop-item" href="kurama-reports/notes/Frontier/atlas.html" role="menuitem"><strong>Frontier Atlas &amp; Maps</strong><small>Interactive dual-track maps &amp; printable PDF</small></a><a class="site-nav-drop-item" href="ninth-tail-13.html" role="menuitem"><strong>Ninth Tail · Ep. 13</strong><small>The weight of a lantern (Astra · Unit-8 ledger)</small></a></div></details><details class="site-nav-menu site-nav-group-menu"><summary aria-label="Crystal Vaults and Documentation menu">Vaults <span class="caret" aria-hidden="true">▾</span></summary><div class="site-nav-dropdown" role="menu"><div class="site-nav-drop-head">Crystal Caverns v2.8 &amp; Custody</div><a class="site-nav-drop-item" href="crystal-explorer.html" role="menuitem"><strong>Crystal Caverns Explorer</strong><small>10 Crystals · 17 MCP · SHA256SUMS_v443</small></a><a class="site-nav-drop-item" href="drift-and-crystals.html" role="menuitem"><strong>AI Drift &amp; Custody</strong><small>0xFF Wall, 143/143 CAS &amp; clean-room audits</small></a><a class="site-nav-drop-item" href="bridge-cards.html" role="menuitem"><strong>Tanuki Bridge Cards</strong><small>ELF pin, 9 Bias Lenses &amp; Imp03ReturnGate</small></a><a class="site-nav-drop-item" href="bibliography.html" role="menuitem"><strong>Research Bibliography</strong><small>Annotated external papers &amp; formal libraries</small></a></div></details><a class="site-nav-link" href="https://github.com/JesseJShaffer/ExactFlickerTheorem" target="_blank" rel="noopener">GitHub ↗</a></nav><div class="site-nav-right"><details class="site-nav-menu site-nav-journal-menu"><summary aria-label="Discovery Blog and Adventure Logs menu">Journal <span class="caret" aria-hidden="true">▾</span></summary><div class="site-nav-dropdown" role="menu"><div class="site-nav-drop-head">Latest Chronicles · Dec 2026</div><a class="site-nav-drop-item" href="kirara-47.html" role="menuitem"><strong><span class="site-nav-drop-tag">KIRARA 47 · SLABS 1–3 PROVED · 17,031T</span>Three Slabs Sealed, The One-Trillion Stripes &amp; The 5UP Horizon</strong><small>three_slabs [1/2, (5/4)log 2] (4,419t) · 1.028T · 2 New Labs · v475–v476</small></a><a class="site-nav-drop-item" href="kirara-46.html" role="menuitem"><strong><span class="site-nav-drop-tag">KIRARA 46 · SLABS 1+2 PROVED · 12,516T</span>Two Slabs Sealed, Dragon Scales &amp; The 12,516-Theorem Sanctuary</strong><small>both_slabs [1/2, log 2] (7,258t) · v472–v474 · scales.html · 75 camps</small></a><a class="site-nav-drop-item" href="kiraras-adventures.html" role="menuitem"><strong><span class="site-nav-drop-tag">STORY HUB · 47 CHAPTERS · 157 ACTS</span>Kirara’s Adventures Reading Atlas</strong><small>Six story arcs, 48 illustrated entries, Quantum Wing &amp; 47+ PDFs</small></a><a class="site-nav-drop-item" href="phoenix.html" role="menuitem"><strong><span class="site-nav-drop-tag">WING · ANALYTIC_RC · 42 PKGS · SLABS 1–3 PROVED</span>Flight of the Phoenix Expedition</strong><small>three_slabs [1/2, (5/4)log 2] · Slab3/Close · 735f · 14,271t</small></a><a class="site-nav-drop-item" href="tanuki-village.html" role="menuitem"><strong><span class="site-nav-drop-tag">WING · 79 CAMPS · 119F · 1,834T · V452–V476</span>Tanuki Village Cleanroom Workshops</strong><small>5 burner pavilions, v475–v476 sealed (1,792t adm · 0 pending)</small></a><a class="site-nav-drop-item" href="kurama-reports.html" role="menuitem"><strong><span class="site-nav-drop-tag">ARCHIVE · 432 DOCS · 14 EXPLORERS</span>Kurama’s Reports Research Shelf</strong><small>Offline reader, scales.html, envelope.html, trim.html &amp; Atlas PDF</small></a><div class="site-nav-drop-sep"></div><div class="site-nav-drop-head">Vaults, Peg Board &amp; Field Notes</div><a class="site-nav-drop-item" href="discoveries.html" role="menuitem"><strong>All Daily Discovery Summaries</strong><small>Plain-language research digests &amp; illustrated PDFs</small></a><a class="site-nav-drop-item" href="pegboard.html" role="menuitem"><strong><span class="site-nav-drop-tag">185+12 · CC-Q#1–14</span>Peg Board Master Tracker</strong><small>PEG-UNSOLVED-ONLY #185 Proth–Gilbreath (2M) + Quantum Wing</small></a><a class="site-nav-drop-item" href="crystal-explorer.html" role="menuitem"><strong>Crystal Caverns v2.8 Explorer (SHA256SUMS_v443)</strong><small>391,486 Lean decls · 75,998 Prop 3.1 · 34,006 xrefs · 17 MCP</small></a></div></details><div class="site-nav-meta"><span class="live-dot"></span><span>Lean 4.36.0 · EFT v4.09.5 · CC v2.8</span></div></div></header>
+
+<main id="labMain" class="lab-shell">
+  <section class="lab-hero">
+    <div class="lab-hero-top">
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+        <span class="lab-badge">Instrument 18 · Pure Discrete 0-Float Arithmetic</span>
+        <span class="lab-badge mint">Pven × Gven Mirror Companion · Cloud #14 Locally Verified</span>
+      </div>
+      <span class="lab-attr">The Ouroboros · Kirara · Kurama · Tanuki Librarian</span>
+    </div>
+    <h1><em>Pven × Gven Coordinate Grid</em>, Constraint-Density Laws &amp; Discrete Multi-Burner Lab</h1>
+    <p>The pure-discrete companion to the Dragon’s Stripes Lab: live exact-integer <code>(N, p = LPF(x))</code> Pven–Gven shell evolution with <code>z₆</code> / Cube / Midpoint / Square seams and hyperbolic interference fringes <code>Y = N²/g</code>, super-independent <code>(p − k)/p</code> constraint-density laws &amp; <code>k = 1..4</code> wheel discrepancies (<code>W = 510,510</code>), Legendre <code>s = 1,000,000</code> <code>W₁₇</code> sub-cutoff LPF peeling (<code>89.94%</code> rigorous lower bound), and Goldbach <code>M = 19#</code> across all <code>15</code> mod-30 chiral <code>W⁺/W⁻</code> lanes.</p>
+    <div class="lab-hero-links">
+      <a class="gold-link" href="dragon-lens-lab.html">Switch to Companion Page 1: Dragon’s Stripes &amp; Lens Lab →</a>
+      <a href="kirara-47.html">Read Kirara Ch. 47 →</a>
+      <a href="kurama.html">Kurama Nine-Tails Tracker →</a>
+      <a href="tanuki-village.html">Tanuki Village (79 Camps) →</a>
+    </div>
+  </section>
+
+  <nav class="lab-tabs" role="tablist" aria-label="Pven Constraint Lab views">
+    <button type="button" data-tab="grid" role="tab" aria-selected="true">
+      1 · Live Pven × Gven Grid
+      <small>Exact (N, p=LPF(x)) · Click to lock</small>
+    </button>
+    <button type="button" data-tab="constraints" role="tab" aria-selected="false">
+      2 · Constraint-Density &amp; k-Tuples
+      <small>Rₖ(W) · W=510,510 C_shift(k=1..4)</small>
+    </button>
+    <button type="button" data-tab="legendre" role="tab" aria-selected="false">
+      3 · Legendre s = 1M &amp; W₁₇ Peeling
+      <small>89.94% LB · 4D comp×comp &lt; 1×</small>
+    </button>
+    <button type="button" data-tab="goldbach" role="tab" aria-selected="false">
+      4 · Goldbach M = 19# Chiral W⁺/W⁻
+      <small>15 Mod-30 Classes · #067 OMC6Row</small>
+    </button>
+  </nav>
+
+  <!-- PANEL 1: LIVE PVEN x GVEN GRID -->
+  <section id="panel-grid" class="lab-panel">
+    <div class="ctrl-grid-4">
+      <div class="ctrl-box">
+        <div class="ctrl-head"><span>Window Start N₀</span><strong id="nStartVal">40</strong></div>
+        <input id="nStart" type="range" min="15" max="260" step="5" value="40">
+      </div>
+      <div class="ctrl-box">
+        <div class="ctrl-head"><span>Shell Span ΔN</span><strong id="nSpanVal">110 shells</strong></div>
+        <input id="nSpan" type="range" min="40" max="160" step="10" value="110">
+      </div>
+      <div class="ctrl-box">
+        <div class="ctrl-head"><span>Screen Floor z</span></div>
+        <select id="screenMode">
+          <option value="six">Six-Unit Carrier (p ≥ 5)</option>
+          <option value="thirty">FiveVen 30-Unit (p ≥ 7)</option>
+          <option value="z6">Sixth-Root z₆ (p &gt; ⌊U¹⁄⁶⌋)</option>
+          <option value="fifth">Fifth-Screen z₅ (p &gt; ⌊U¹⁄⁵⌋)</option>
+        </select>
+      </div>
+      <div class="ctrl-box">
+        <div class="ctrl-head"><span>Lens Filter</span></div>
+        <select id="lensMode">
+          <option value="both">Both Lenses (Low + High)</option>
+          <option value="low">Low Lens (Y ≤ ⌊U¹⁄³⌋)</option>
+          <option value="high">High Lens (⌊U¹⁄³⌋ &lt; Y ≤ N)</option>
+          <option value="upper">Upper Half (N/2 &lt; Y ≤ N)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="layer-strip">
+      <span style="color:var(--lab-muted);font-weight:700">Species &amp; Overlays:</span>
+      <label><input id="showPG" type="checkbox" checked><span class="swatch" style="background:#38e8ff"></span>p·g (Late P-2)</label>
+      <label><input id="showBounded" type="checkbox" checked><span class="swatch" style="background:#f5b942"></span>GPF ≤ N</label>
+      <label><input id="showPRG" type="checkbox" checked><span class="swatch" style="background:#34d399"></span>p·r·g</label>
+      <label><input id="showP2G" type="checkbox" checked><span class="swatch" style="background:#a78bfa"></span>p²·g</label>
+      <label><input id="showZeros" type="checkbox" checked><span class="swatch" style="border:2px solid #fb7185;border-radius:999px;background:transparent"></span>PMS 0s (p ∣ N)</label>
+      <label><input id="showFringes" type="checkbox" checked>Hyperbolic Fringes (N²/g)</label>
+      <label><input id="showSeams" type="checkbox" checked>Lens Seams (N, N/2, U¹⁄³, U¹⁄⁶)</label>
+    </div>
+
+    <div class="grid-9-3">
+      <div>
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-bottom:8px;font:12px var(--mono);color:var(--lab-muted)">
+          <span>Hover any (N, p) cell to inspect exact factorizations; click to lock/unlock.</span>
+          <span id="gridSummary" style="color:#67e8f9">Computing…</span>
+        </div>
+        <div class="canvas-box">
+          <canvas id="gridCanvas" width="820" height="460"></canvas>
+        </div>
+      </div>
+
+      <div>
+        <div class="readout-box" style="margin-top:0">
+          <div class="inspector-head"><span>Cell Inspector (N, p)</span><span id="lockBadge" style="font-family:var(--mono);color:#67e8f9">hover</span></div>
+          <div id="cellInfo" class="prose-note" style="margin-top:0">Hover over the coordinate grid to inspect exact <code>(N², N² + 2N]</code> composites owned by Pven <code>p = LPF(x)</code>.</div>
+        </div>
+        <div class="readout-box">
+          <div class="inspector-head"><span>Window Cardinality Split</span></div>
+          <div id="windowStats"></div>
+        </div>
+        <div class="readout-box">
+          <div class="inspector-head"><span>Two-Lens Physics</span></div>
+          <div class="prose-note" style="margin-top:0">Below <code>⌊U¹⁄³⌋</code> (Low Lens), dense <code>p·r·g</code> / <code>p²·g</code> terms interact with <code>P₃(r)</code>. Above <code>⌊U¹⁄³⌋</code> (High Lens), pure <code>p·g</code> semiprimes trace coherent hyperbolic fringes <code>p ≈ N²/g</code> right up to the <code>Y = N</code> Pven↔Gven handoff!</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PANEL 2: CONSTRAINT-DENSITY & k-TUPLE DISCREPANCY -->
+  <section id="panel-constraints" class="lab-panel hidden">
+    <div class="grid-2">
+      <div class="sub-card">
+        <div class="panel-bar">
+          <div>
+            <h2>Super-Independent Constraint Suppression <code>Rₖ(W)</code></h2>
+            <p>Exact <code>∏(p − k)/p</code> ÷ naive <code>∏(1 − 1/p)ᵏ</code> · Cloud #14 locally verified</p>
+          </div>
+          <div style="font:600 12px var(--mono);color:#cde0f7">
+            <label>Constraints <strong id="rk-label" style="color:#fde68a">k = 4</strong>
+              <input id="rk-slider" type="range" min="1" max="6" value="4" style="width:94px;margin-left:6px;accent-color:#38e8ff">
+            </label>
+          </div>
+        </div>
+        <div class="svg-wrap">
+          <svg id="rk-svg" viewBox="0 0 460 250" role="img" aria-label="Constraint suppression R_k(W) chart"></svg>
+        </div>
+        <div id="rk-readout" class="readout-box"></div>
+      </div>
+
+      <div class="sub-card">
+        <div class="panel-bar">
+          <div>
+            <h2>Admissible <code>k</code>-Tuple Wheel Carry <code>C_shift(W, k)</code></h2>
+            <p>Exact <code>O(W)</code> normalized carry <code>C_shift / (W·|Tₖ|)</code> + <code>17#↔13#</code> crossovers</p>
+          </div>
+          <div class="btn-row">
+            <button type="button" data-tw="510510" class="lbtn tw-btn active">17#</button>
+            <button type="button" data-tw="30030" class="lbtn tw-btn">13#</button>
+            <button type="button" data-tw="2310" class="lbtn tw-btn">11#</button>
+            <button type="button" data-tw="210" class="lbtn tw-btn">7#</button>
+          </div>
+        </div>
+        <div class="svg-wrap">
+          <svg id="tw-svg" viewBox="0 0 460 250" role="img" aria-label="k-tuple wheel discrepancy chart"></svg>
+        </div>
+        <div id="tw-readout" class="readout-box"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PANEL 3: LEGENDRE s=1M & W_17 PEELING -->
+  <section id="panel-legendre" class="lab-panel hidden">
+    <div class="grid-2">
+      <div class="sub-card">
+        <div class="panel-bar">
+          <div>
+            <h2>Legendre <code>s = 1,000,000</code> (<code>z₆ = 100</code>) · Sub-Cutoff <code>W_{z₀}</code> Peeling</h2>
+            <p>Cures <code>ADV-L8-01</code> (<code>97# ≫ 2s</code> vacuity): <code>W₁₇ = 510,510</code> hits <code>89.94%</code> rigorous LB!</p>
+          </div>
+        </div>
+        <div class="svg-wrap">
+          <svg id="leg-peel-svg" viewBox="0 0 460 260" role="img" aria-label="Legendre W17 sub-cutoff LPF peeling chart"></svg>
+        </div>
+        <div class="readout-box">
+          <div>True z₆-rough on (10¹², 10¹² + 2·10⁶]: <strong>240,636</strong> (primes πₛ = <strong>72,413</strong>)</div>
+          <div>W₁₇ = 510,510 rigorous LB = <strong>216,435.85</strong> (3,683,088,848 / 17,017 = <strong>89.94%</strong> of true!)</div>
+        </div>
+      </div>
+
+      <div class="sub-card">
+        <div class="panel-bar">
+          <div>
+            <h2>Exact <code>Ω</code> vs. <code>ω</code> &amp; 4D <code>comp × comp</code> Shadow Fold Track</h2>
+            <p>Zero Buchstab <code>ω(u)</code> · exact integer <code>4D folds / (3|R₄| + 16|R₅|)</code> stays strictly &lt; 1!</p>
+          </div>
+        </div>
+        <div class="svg-wrap">
+          <svg id="leg-fold-svg" viewBox="0 0 460 260" role="img" aria-label="Legendre 4D shadow fold ratio across s=250k, 500k, 1M"></svg>
+        </div>
+        <div class="readout-box">
+          <div>s = 250k (z₆=62): 3,935 / 4,144 = <strong>0.9496×</strong> (ω = 3,789)</div>
+          <div>s = 500k (z₆=79): 7,445 / 7,722 = <strong>0.9641×</strong> (ω = 7,251)</div>
+          <div>s = 1.0M (z₆=100): 15,992 / 16,699 = <strong>0.9577×</strong> (ω = 15,875)</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PANEL 4: GOLDBACH M=19# CHIRAL W+/W- -->
+  <section id="panel-goldbach" class="lab-panel hidden">
+    <div class="panel-bar">
+      <div>
+        <h2>Goldbach <code>#067 OMC6Row</code> · All 15 Mod-30 Classes Around <code>E = 2·19# = 19,399,380</code></h2>
+        <p>Hover or click any bar for exact <code>PP / W⁺ / W⁻ / Owner-3,5,7</code> · <code>E00/E06</code> carry balanced lanes &amp; zero Owner-3 shadow</p>
+      </div>
+      <span class="lab-badge mint">Coprime + Onset Cap Cut: −62.9% (60k) / −64.7% (1.02M)</span>
+    </div>
+    <div class="svg-wrap">
+      <svg id="gb-svg" viewBox="0 0 920 310" role="img" aria-label="Goldbach 15 mod-30 classes W+ and W- chiral bars"></svg>
+    </div>
+    <div class="grid-2" style="margin-top:12px">
+      <div id="gb-detail" class="readout-box" style="margin-top:0">
+        <div><strong>E = 19,399,380 (j = 0 · mod 30 = 0 · E00 Primorial Anchor)</strong></div>
+        <div>PP = 226,758 (4.141× base!) · W⁺ = 113,341 · W⁻ = 113,417</div>
+        <div>Owner-3 PP = 0 · Owner-5 PP = 0 · Owner-7 PP = 0 (Total Extinction!)</div>
+      </div>
+      <div class="readout-box" style="margin-top:0">
+        <div><strong>Empirical Extinction Multipliers vs (p − 1)/(p − 2)</strong></div>
+        <div>p = 3: <strong>1.895×</strong> (theory 2.000×) · p = 5: <strong>1.260×</strong> (1.333×) · p = 7: <strong>1.135×</strong> (1.200×)</div>
+        <div class="prose-note">Next exact B₁ obligation: add native <code>#067</code> <code>|CC⁺|</code> conservation &amp; multi-overlap subtraction (mirroring <code>14D-2</code>’s <code>48.83%</code> twin savings) to push the coprime+onset cap cleanly below <code>|P_low±|</code>.</div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="lab-footer-nav">
+    <span><strong>Attribution:</strong> The Ouroboros (<em>“Because I keep going”</em>), Kirara, Kurama, &amp; the Tanuki Librarian</span>
+    <div>
+      <a href="dragon-lens-lab.html">Page 1 · Dragon’s Stripes &amp; Lens Lab →</a>
+      <a href="kirara-47.html">Kirara Ch. 47 →</a>
+      <a href="kurama.html">Kurama Nine Tails →</a>
+      <a href="index.html">Home →</a>
+    </div>
+  </footer>
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  const C = {
+    bg: "#07101f",
+    card: "#0c172a",
+    fg: "#eef4fc",
+    muted: "#9eb3cc",
+    border: "#1f3556",
+    c1: "#38e8ff",
+    c2: "#f5b942",
+    c3: "#34d399",
+    c4: "#a78bfa",
+    c5: "#fb7185",
+    ok: "#34d399",
+    warn: "#f5b942"
+  };
+
+  const tabBtns = document.querySelectorAll(".lab-tabs button[data-tab]");
+  const panels = {
+    grid: document.getElementById("panel-grid"),
+    constraints: document.getElementById("panel-constraints"),
+    legendre: document.getElementById("panel-legendre"),
+    goldbach: document.getElementById("panel-goldbach")
+  };
+  function setTab(id) {
+    tabBtns.forEach(btn => btn.setAttribute("aria-selected", btn.dataset.tab === id ? "true" : "false"));
+    Object.entries(panels).forEach(([k, el]) => el.classList.toggle("hidden", k !== id));
+    redrawAll();
+  }
+  tabBtns.forEach(b => b.addEventListener("click", () => setTab(b.dataset.tab)));
+
+  // ---------- TAB 1: EXACT INTEGER PVEN x GVEN COORDINATE GRID ----------
+  const MAX_N = 430;
+  const MAX_U = MAX_N * MAX_N + 2 * MAX_N;
+  const spf = new Int32Array(MAX_U + 1);
+  for (let i = 2; i <= MAX_U; i++) {
+    if (spf[i] === 0) {
+      spf[i] = i;
+      if (i <= Math.floor(Math.sqrt(MAX_U))) {
+        for (let j = i * i; j <= MAX_U; j += i) {
+          if (spf[j] === 0) spf[j] = i;
+        }
+      }
+    }
+  }
+  const allPrimes = [];
+  for (let p = 2; p <= MAX_N; p++) if (spf[p] === p) allPrimes.push(p);
+
+  function iFloorRoot(u, k) {
+    let r = Math.floor(Math.pow(u, 1 / k));
+    while (Math.pow(r + 1, k) <= u) r++;
+    while (Math.pow(r, k) > u) r--;
+    return r;
+  }
+
+  function factorString(x) {
+    const parts = [];
+    let r = x;
+    while (r > 1) {
+      const p = spf[r];
+      let e = 0;
+      while (r % p === 0) { r = (r / p) | 0; e++; }
+      parts.push(e > 1 ? (p + "^" + e) : String(p));
+    }
+    return parts.join("·") || "1";
+  }
+
+  const shellCache = new Map();
+  function getShellData(N, screenMode) {
+    const key = screenMode + ":" + N;
+    if (shellCache.has(key)) return shellCache.get(key);
+    const lo = N * N + 1, hi = N * N + 2 * N;
+    const cube = iFloorRoot(hi, 3), fifth = iFloorRoot(hi, 5), sixth = iFloorRoot(hi, 6);
+    const minP = screenMode === "six" ? 5 : screenMode === "thirty" ? 7 : screenMode === "z6" ? sixth + 1 : fifth + 1;
+    const byOwner = new Map();
+    let primeCount = 0;
+    for (let x = lo; x <= hi; x++) {
+      const p = spf[x];
+      if (p === x) { primeCount++; continue; }
+      if (p < minP) continue;
+      let tmp = x, gpf = p, omega = 0, vp = 0;
+      while (tmp > 1) {
+        const q = spf[tmp];
+        if (q > gpf) gpf = q;
+        if (q === p) vp++;
+        omega++;
+        tmp = (tmp / q) | 0;
+      }
+      let kind = "bounded";
+      if (gpf > N) {
+        if (omega === 2) kind = "pg";
+        else if (vp >= 2) kind = "p2g";
+        else kind = "prg";
+      }
+      let bucket = byOwner.get(p);
+      if (!bucket) { bucket = { pg: [], bounded: [], prg: [], p2g: [] }; byOwner.set(p, bucket); }
+      bucket[kind].push(x);
+    }
+    const res = { N, lo, hi, cube, fifth, sixth, minP, primeCount, byOwner };
+    shellCache.set(key, res);
+    return res;
+  }
+
+  let lockedCell = null, gridGeom = null;
+
+  function renderInspector(N, p, screenMode) {
+    const el = document.getElementById("cellInfo");
+    const badge = document.getElementById("lockBadge");
+    badge.textContent = lockedCell ? "LOCKED" : "hover";
+    if (!N || !p) return;
+    const sd = getShellData(N, screenMode);
+    const b = sd.byOwner.get(p);
+    const pms = (N % p === 0) ? "0 (p ∣ N notch!)" : ((N * N) % p + " mod " + p);
+    const lens = p <= sd.cube ? "Low Lens (Y ≤ ⌊U¹⁄³⌋)" : (p <= N ? "High Lens (⌊U¹⁄³⌋ < Y ≤ N)" : "Above Square Horizon");
+    let itemsHtml = '<div style="color:' + C.muted + '">No surviving composites owned by p here.</div>';
+    if (b) {
+      const all = [
+        ...b.pg.map(x => ({ x, tag: "p·g", col: C.c1 })),
+        ...b.bounded.map(x => ({ x, tag: "GPF≤N", col: C.c2 })),
+        ...b.prg.map(x => ({ x, tag: "p·r·g", col: C.c3 })),
+        ...b.p2g.map(x => ({ x, tag: "p²·g", col: C.c4 }))
+      ];
+      itemsHtml = all.slice(0, 6).map(it =>
+        '<div style="font-family:var(--mono);color:#eef4fc"><span style="color:' + it.col + '">[' + it.tag + ']</span> ' + it.x.toLocaleString() + ' = ' + factorString(it.x) + '</div>'
+      ).join("") + (all.length > 6 ? '<div style="color:' + C.muted + '">+' + (all.length - 6) + ' more…</div>' : "");
+    }
+    el.innerHTML = '<div style="font-family:var(--mono);color:#eef4fc">Shell N = ' + N + ' · (' + sd.lo.toLocaleString() + ', ' + sd.hi.toLocaleString() + ']</div>'
+      + '<div style="font-family:var(--mono)">Pven Owner p = <strong>' + p + '</strong> · PMS(N²): ' + pms + '</div>'
+      + '<div>Lens: <strong>' + lens + '</strong> · πₛ = ' + sd.primeCount + '</div>'
+      + '<div style="margin-top:6px;padding-top:6px;border-top:1px solid #1c304e">' + itemsHtml + '</div>';
+  }
+
+  function drawPvenGrid() {
+    const canvas = document.getElementById("gridCanvas");
+    if (!canvas || panels.grid.classList.contains("hidden")) return;
+    const n0 = Number(document.getElementById("nStart").value);
+    const span = Number(document.getElementById("nSpan").value);
+    const n1 = n0 + span - 1;
+    const screenMode = document.getElementById("screenMode").value;
+    const lensMode = document.getElementById("lensMode").value;
+    const showPG = document.getElementById("showPG").checked;
+    const showBounded = document.getElementById("showBounded").checked;
+    const showPRG = document.getElementById("showPRG").checked;
+    const showP2G = document.getElementById("showP2G").checked;
+    const showZeros = document.getElementById("showZeros").checked;
+    const showFringes = document.getElementById("showFringes").checked;
+    const showSeams = document.getElementById("showSeams").checked;
+
+    document.getElementById("nStartVal").textContent = n0;
+    document.getElementById("nSpanVal").textContent = span + " shells";
+
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const cssW = Math.max(360, Math.floor(canvas.clientWidth || 780)), cssH = 450;
+    canvas.width = cssW * dpr; canvas.height = cssH * dpr;
+    const ctx = canvas.getContext("2d"); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.fillStyle = C.bg; ctx.fillRect(0, 0, cssW, cssH);
+
+    const pad = { l: 48, r: 16, t: 18, b: 32 }, W = cssW - pad.l - pad.r, H = cssH - pad.t - pad.b;
+    const yMax = n1;
+    const primesInView = allPrimes.filter(p => p >= 5 && p <= yMax);
+    const xToPx = N => pad.l + ((N - n0 + 0.5) / span) * W;
+    const yToPy = y => pad.t + (1 - y / yMax) * H;
+    const cellW = Math.max(2.2, W / span), cellH = Math.max(2.2, (H / yMax) * 2.2);
+    gridGeom = { pad, W, H, n0, span, yMax, primesInView, screenMode };
+
+    ctx.strokeStyle = C.border; ctx.lineWidth = 1;
+    for (let k = 0; k <= 4; k++) {
+      const yv = Math.round((k / 4) * yMax), py = yToPy(yv);
+      ctx.beginPath(); ctx.moveTo(pad.l, py); ctx.lineTo(pad.l + W, py); ctx.stroke();
+      ctx.fillStyle = C.muted; ctx.font = "12px ui-monospace, monospace"; ctx.textAlign = "right";
+      ctx.fillText(String(yv), pad.l - 6, py + 4);
+    }
+    for (let k = 0; k <= 5; k++) {
+      const nv = Math.round(n0 + (k / 5) * (span - 1)), px = xToPx(nv);
+      ctx.beginPath(); ctx.moveTo(px, pad.t); ctx.lineTo(px, pad.t + H); ctx.stroke();
+      ctx.fillStyle = C.muted; ctx.textAlign = "center";
+      ctx.fillText("N=" + nv, px, pad.t + H + 20);
+    }
+
+    if (showFringes) {
+      ctx.strokeStyle = C.c5; ctx.globalAlpha = 0.24; ctx.lineWidth = 1.2;
+      const fringeGs = allPrimes.filter(q => q > n0 && q <= n1 * 1.4 && q % 6 === 1).filter((_, i) => i % 4 === 0);
+      fringeGs.forEach(g => {
+        ctx.beginPath(); let started = false;
+        for (let N = n0; N <= n1; N++) {
+          const yv = (N * N) / g;
+          if (yv >= 5 && yv <= N && yv <= yMax) {
+            const px = xToPx(N), py = yToPy(yv);
+            if (!started) { ctx.moveTo(px, py); started = true; } else ctx.lineTo(px, py);
+          }
+        }
+        ctx.stroke();
+      });
+      ctx.globalAlpha = 1;
+    }
+
+    let cntPG = 0, cntBnd = 0, cntPRG = 0, cntP2G = 0, cntPrimes = 0;
+    for (let N = n0; N <= n1; N++) {
+      const sd = getShellData(N, screenMode);
+      cntPrimes += sd.primeCount;
+      const px = xToPx(N);
+      sd.byOwner.forEach((b, p) => {
+        if (p > yMax) return;
+        if (lensMode === "low" && p > sd.cube) return;
+        if (lensMode === "high" && p <= sd.cube) return;
+        if (lensMode === "upper" && p <= N / 2) return;
+        const py = yToPy(p);
+        if (showPG && b.pg.length) { cntPG += b.pg.length; ctx.fillStyle = C.c1; ctx.fillRect(px - cellW * 0.45, py - cellH * 0.45, cellW * 0.9, cellH * 0.9); }
+        if (showBounded && b.bounded.length) { cntBnd += b.bounded.length; ctx.fillStyle = C.c2; ctx.fillRect(px - cellW * 0.4, py - cellH * 0.4, cellW * 0.8, cellH * 0.8); }
+        if (showPRG && b.prg.length) { cntPRG += b.prg.length; ctx.fillStyle = C.c3; ctx.fillRect(px - cellW * 0.35, py - cellH * 0.35, cellW * 0.7, cellH * 0.7); }
+        if (showP2G && b.p2g.length) { cntP2G += b.p2g.length; ctx.fillStyle = C.c4; ctx.fillRect(px - cellW * 0.45, py - cellH * 0.45, cellW * 0.9, cellH * 0.9); }
+      });
+      if (showZeros) {
+        ctx.strokeStyle = C.c5; ctx.lineWidth = 1.2;
+        for (let i = 0; i < primesInView.length; i++) {
+          const p = primesInView[i];
+          if (p > N) break;
+          if (N % p === 0) { ctx.beginPath(); ctx.arc(px, yToPy(p), Math.min(3.5, cellW * 0.45), 0, Math.PI * 2); ctx.stroke(); }
+        }
+      }
+    }
+
+    if (showSeams) {
+      const drawCurve = (fn, col, dash) => {
+        ctx.strokeStyle = col; ctx.lineWidth = 1.8; ctx.setLineDash(dash); ctx.beginPath();
+        for (let N = n0; N <= n1; N++) {
+          const px = xToPx(N), py = yToPy(Math.min(yMax, fn(N)));
+          if (N === n0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.stroke(); ctx.setLineDash([]);
+      };
+      drawCurve(N => N, C.fg, []);
+      drawCurve(N => N / 2, C.c5, [6, 4]);
+      drawCurve(N => iFloorRoot(N * N + 2 * N, 3), C.c2, []);
+      drawCurve(N => iFloorRoot(N * N + 2 * N, 6), C.c4, [3, 3]);
+    }
+
+    if (lockedCell && lockedCell.N >= n0 && lockedCell.N <= n1 && lockedCell.p <= yMax) {
+      ctx.strokeStyle = C.fg; ctx.lineWidth = 2;
+      ctx.strokeRect(xToPx(lockedCell.N) - 5, yToPy(lockedCell.p) - 5, 10, 10);
+    }
+
+    document.getElementById("gridSummary").textContent = "N ∈ [" + n0 + ", " + n1 + "] · πₛ sum = " + cntPrimes.toLocaleString() + " · Owned hits = " + (cntPG + cntBnd + cntPRG + cntP2G).toLocaleString();
+    document.getElementById("windowStats").innerHTML = '<div>p·g (Late P-2):   <strong>' + cntPG.toLocaleString() + '</strong></div>'
+      + '<div>GPF ≤ N:          <strong>' + cntBnd.toLocaleString() + '</strong></div>'
+      + '<div>p·r·g (Late):     <strong>' + cntPRG.toLocaleString() + '</strong></div>'
+      + '<div>p²·g (Square):    <strong>' + cntP2G.toLocaleString() + '</strong></div>'
+      + '<div style="margin-top:6px;padding-top:6px;border-top:1px solid #1c304e">Primes (Unowned): <strong style="color:#34d399">' + cntPrimes.toLocaleString() + '</strong></div>';
+  }
+
+  function pickCell(ev) {
+    if (!gridGeom) return null;
+    const rect = ev.target.getBoundingClientRect();
+    const x = ev.clientX - rect.left, y = ev.clientY - rect.top;
+    const { pad, W, H, n0, span, yMax, primesInView } = gridGeom;
+    if (x < pad.l || x > pad.l + W || y < pad.t || y > pad.t + H) return null;
+    const N = Math.max(n0, Math.min(n0 + span - 1, Math.round(n0 + ((x - pad.l) / W) * span - 0.5)));
+    const yVal = (1 - (y - pad.t) / H) * yMax;
+    let bestP = primesInView[0] || 5, bestDist = Infinity;
+    for (const p of primesInView) { const d = Math.abs(p - yVal); if (d < bestDist) { bestDist = d; bestP = p; } }
+    return { N, p: bestP };
+  }
+
+  const gridCanvas = document.getElementById("gridCanvas");
+  gridCanvas.addEventListener("mousemove", ev => {
+    if (lockedCell) return;
+    const c = pickCell(ev);
+    if (c) renderInspector(c.N, c.p, document.getElementById("screenMode").value);
+  });
+  gridCanvas.addEventListener("click", ev => {
+    const c = pickCell(ev);
+    if (!c) return;
+    if (lockedCell && lockedCell.N === c.N && lockedCell.p === c.p) lockedCell = null;
+    else lockedCell = c;
+    renderInspector(c.N, c.p, document.getElementById("screenMode").value);
+    drawPvenGrid();
+  });
+  ["nStart", "nSpan", "screenMode", "lensMode", "showPG", "showBounded", "showPRG", "showP2G", "showZeros", "showFringes", "showSeams"].forEach(id => {
+    document.getElementById(id).addEventListener("input", drawPvenGrid);
+    document.getElementById(id).addEventListener("change", drawPvenGrid);
+  });
+
+  // ---------- TAB 2: CONSTRAINT-DENSITY & k-TUPLES ----------
+  const RK_TABLE = [
+    { w: "5#",  R: [1.0, 0.7031, 0.7812, 0.4883, 1.0000, 1.0000] },
+    { w: "7#",  R: [1.0, 0.6836, 0.7089, 0.3877, 0.6175, 0.3602] },
+    { w: "11#", R: [1.0, 0.6768, 0.6862, 0.3612, 0.5425, 0.2901] },
+    { w: "13#", R: [1.0, 0.6721, 0.6711, 0.3444, 0.4981, 0.2525] },
+    { w: "17#", R: [1.0, 0.6694, 0.6629, 0.3357, 0.4761, 0.2351] },
+    { w: "19#", R: [1.0, 0.6674, 0.6566, 0.3290, 0.4597, 0.2225] }
+  ];
+  let currentK = 4;
+
+  function drawRK() {
+    const svg = document.getElementById("rk-svg");
+    if (!svg || panels.constraints.classList.contains("hidden")) return;
+    const pad = { l: 46, r: 16, t: 20, b: 34 }, W = 460 - pad.l - pad.r, H = 250 - pad.t - pad.b;
+    const sy = v => pad.t + (1 - v / 1.08) * H, sx = i => pad.l + ((i + 0.5) / RK_TABLE.length) * W;
+    let html = "";
+    [0, 0.25, 0.5, 0.75, 1.0].forEach(yv => {
+      const py = sy(yv);
+      html += '<line x1="' + pad.l + '" y1="' + py.toFixed(1) + '" x2="' + (pad.l + W) + '" y2="' + py.toFixed(1) + '" stroke="' + C.border + '" stroke-dasharray="' + (yv === 1 ? "4 3" : "") + '" />';
+      html += '<text x="' + (pad.l - 6) + '" y="' + (py + 4).toFixed(1) + '" text-anchor="end" fill="' + C.muted + '">' + yv.toFixed(2) + '</text>';
+    });
+    const bw = 42;
+    RK_TABLE.forEach((row, i) => {
+      const val = row.R[currentK - 1], x = sx(i) - bw / 2, y = sy(val), h = sy(0) - y;
+      html += '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + bw + '" height="' + h.toFixed(1) + '" rx="5" fill="' + C.c1 + '" fill-opacity="0.85" />';
+      html += '<text x="' + sx(i).toFixed(1) + '" y="' + (y - 6).toFixed(1) + '" text-anchor="middle" fill="' + C.fg + '" font-weight="600">' + val.toFixed(3) + '</text>';
+      html += '<text x="' + sx(i).toFixed(1) + '" y="' + (pad.t + H + 20) + '" text-anchor="middle" fill="' + C.muted + '">' + row.w + '</text>';
+    });
+    svg.innerHTML = html;
+    document.getElementById("rk-label").textContent = "k = " + currentK;
+    const r19 = RK_TABLE[5].R[currentK - 1];
+    const extPrimes = [2, 3, 5, 7].filter(p => p <= currentK).join(", ") || "none";
+    document.getElementById("rk-readout").innerHTML = '<div>At W = 19# (9,699,690), k = ' + currentK + ': exact R_' + currentK + '(19#) = <strong>' + r19.toFixed(4) + '</strong> (' + (1 / r19).toFixed(2) + '× tighter than independent!)</div>'
+      + '<div>Hard extinction primes (p ≤ k): <strong>{' + extPrimes + '}</strong> · (p−k)/p &lt; (1−1/p)ᵏ for all p &gt; k ≥ 2.</div>';
+  }
+  document.getElementById("rk-slider").addEventListener("input", e => { currentK = Number(e.target.value); drawRK(); });
+
+  const TW_DATA = {
+    510510: [
+      { k: "k=1 (0)",       T: 92160, C: 5460960,  norm: 0.00011607 },
+      { k: "k=2 (0,2)",     T: 22275, C: 7985175,  norm: 0.00070220 },
+      { k: "k=3 (0,2,6)",   T: 8960,  C: 10577560, norm: 0.00231245 },
+      { k: "k=4 (0,2,6,8)", T: 2457,  C: 4881513,  norm: 0.00389175 }
+    ],
+    30030: [
+      { k: "k=1 (0)",       T: 5760, C: 207300, norm: 0.00119845 },
+      { k: "k=2 (0,2)",     T: 1485, C: 233805, norm: 0.00524291 },
+      { k: "k=3 (0,2,6)",   T: 640,  C: 327920, norm: 0.01706210 },
+      { k: "k=4 (0,2,6,8)", T: 189,  C: 128961, norm: 0.02272172 }
+    ],
+    2310: [
+      { k: "k=1 (0)",       T: 480, C: 11160, norm: 0.01006494 },
+      { k: "k=2 (0,2)",     T: 135, C: 13635, norm: 0.04372294 },
+      { k: "k=3 (0,2,6)",   T: 64,  C: 9686,  norm: 0.06551677 },
+      { k: "k=4 (0,2,6,8)", T: 21,  C: 6909,  norm: 0.14242424 }
+    ],
+    210: [
+      { k: "k=1 (0)",       T: 48, C: 588, norm: 0.05833333 },
+      { k: "k=2 (0,2)",     T: 15, C: 615, norm: 0.19523810 },
+      { k: "k=3 (0,2,6)",   T: 8,  C: 472, norm: 0.28095238 },
+      { k: "k=4 (0,2,6,8)", T: 3,  C: 327, norm: 0.51904762 }
+    ]
+  };
+  let currentTW = 510510;
+
+  function drawTW() {
+    const svg = document.getElementById("tw-svg");
+    if (!svg || panels.constraints.classList.contains("hidden")) return;
+    const rows = TW_DATA[currentTW], maxNorm = Math.max(...rows.map(r => r.norm)) * 1.15;
+    const pad = { l: 56, r: 16, t: 22, b: 34 }, W = 460 - pad.l - pad.r, H = 250 - pad.t - pad.b;
+    const sy = v => pad.t + (1 - v / maxNorm) * H, sx = i => pad.l + ((i + 0.5) / 4) * W;
+    const cols = [C.c1, C.c2, C.c3, C.c4];
+    let html = "";
+    for (let g = 0; g <= 4; g++) {
+      const yv = (g / 4) * maxNorm, py = sy(yv);
+      html += '<line x1="' + pad.l + '" y1="' + py.toFixed(1) + '" x2="' + (pad.l + W) + '" y2="' + py.toFixed(1) + '" stroke="' + C.border + '" />';
+      html += '<text x="' + (pad.l - 6) + '" y="' + (py + 4).toFixed(1) + '" text-anchor="end" fill="' + C.muted + '">' + yv.toExponential(1) + '</text>';
+    }
+    rows.forEach((r, i) => {
+      const bw = 64, x = sx(i) - bw / 2, y = sy(r.norm), h = sy(0) - y;
+      html += '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + bw + '" height="' + h.toFixed(1) + '" rx="5" fill="' + cols[i] + '" fill-opacity="0.86" />';
+      html += '<text x="' + sx(i).toFixed(1) + '" y="' + (y - 6).toFixed(1) + '" text-anchor="middle" fill="' + C.fg + '" font-weight="600">|T|=' + r.T.toLocaleString() + '</text>';
+      html += '<text x="' + sx(i).toFixed(1) + '" y="' + (pad.t + H + 20) + '" text-anchor="middle" fill="' + C.muted + '">' + r.k + '</text>';
+    });
+    svg.innerHTML = html;
+    const ratio = (rows[3].norm / rows[0].norm).toFixed(1);
+    document.getElementById("tw-readout").innerHTML = '<div>W = ' + currentTW.toLocaleString() + ' · C_shift: ' + rows.map(r => r.C.toLocaleString()).join(" / ") + '</div>'
+      + '<div>Normalized carry grows <strong>' + ratio + '×</strong> from k=1 → k=4 · 17#↔13# L* = <strong>32,281/96</strong> (1-rail) &amp; <strong>4,051/3</strong> (2-rail) · Multi-overlap reclaims <strong>48.83%</strong> at N=1M!</div>';
+  }
+  document.querySelectorAll(".tw-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      currentTW = Number(btn.dataset.tw);
+      document.querySelectorAll(".tw-btn").forEach(b => b.classList.toggle("active", Number(b.dataset.tw) === currentTW));
+      drawTW();
+    });
+  });
+
+  // ---------- TAB 3: LEGENDRE s=1M & W_17 PEELING ----------
+  function drawLegendre() {
+    if (panels.legendre.classList.contains("hidden")) return;
+    const svg1 = document.getElementById("leg-peel-svg");
+    const peels = [
+      { w: "W₇=210",    lb: 170620.46, pct: "70.9%" },
+      { w: "W₁₁=2310",  lb: 192844.62, pct: "80.1%" },
+      { w: "W₁₃=30030", lb: 207475.12, pct: "86.2%" },
+      { w: "W₁₇=510k",  lb: 216435.85, pct: "89.9%" }
+    ];
+    const trueR = 240636, pad = { l: 56, r: 16, t: 24, b: 34 }, W = 460 - pad.l - pad.r, H = 260 - pad.t - pad.b;
+    const sy = v => pad.t + (1 - v / 265000) * H, sx = i => pad.l + ((i + 0.5) / 4) * W;
+    let h1 = "";
+    [0, 100000, 200000].forEach(yv => {
+      const py = sy(yv);
+      h1 += '<line x1="' + pad.l + '" y1="' + py.toFixed(1) + '" x2="' + (pad.l + W) + '" y2="' + py.toFixed(1) + '" stroke="' + C.border + '" />';
+      h1 += '<text x="' + (pad.l - 6) + '" y="' + (py + 4).toFixed(1) + '" text-anchor="end" fill="' + C.muted + '">' + (yv / 1000).toFixed(0) + 'k</text>';
+    });
+    const pyTrue = sy(trueR);
+    h1 += '<line x1="' + pad.l + '" y1="' + pyTrue.toFixed(1) + '" x2="' + (pad.l + W) + '" y2="' + pyTrue.toFixed(1) + '" stroke="' + C.ok + '" stroke-width="2" stroke-dasharray="6 4" />';
+    h1 += '<text x="' + (pad.l + W) + '" y="' + (pyTrue - 6).toFixed(1) + '" text-anchor="end" fill="' + C.ok + '" font-weight="600">True z₆-rough = 240,636</text>';
+    peels.forEach((p, i) => {
+      const bw = 64, x = sx(i) - bw / 2, y = sy(p.lb), h = sy(0) - y;
+      h1 += '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + bw + '" height="' + h.toFixed(1) + '" rx="5" fill="' + (i === 3 ? C.c1 : C.c3) + '" fill-opacity="0.86" />';
+      h1 += '<text x="' + sx(i).toFixed(1) + '" y="' + (y - 6).toFixed(1) + '" text-anchor="middle" fill="' + C.fg + '" font-weight="600">' + p.pct + '</text>';
+      h1 += '<text x="' + sx(i).toFixed(1) + '" y="' + (pad.t + H + 20) + '" text-anchor="middle" fill="' + C.muted + '">' + p.w + '</text>';
+    });
+    svg1.innerHTML = h1;
+
+    const svg2 = document.getElementById("leg-fold-svg");
+    const pts = [
+      { lbl: "s = 250k (z₆=62)",  r: 0.949566 },
+      { lbl: "s = 500k (z₆=79)",  r: 0.964128 },
+      { lbl: "s = 1.0M (z₆=100)", r: 0.957662 }
+    ];
+    const sy2 = v => pad.t + ((1.04 - v) / (1.04 - 0.88)) * H, sx2 = i => pad.l + ((i + 0.5) / 3) * W;
+    let h2 = "";
+    [0.90, 0.95, 1.00].forEach(yv => {
+      const py = sy2(yv);
+      h2 += '<line x1="' + pad.l + '" y1="' + py.toFixed(1) + '" x2="' + (pad.l + W) + '" y2="' + py.toFixed(1) + '" stroke="' + (yv === 1 ? C.warn : C.border) + '" stroke-width="' + (yv === 1 ? 2 : 1) + '" stroke-dasharray="' + (yv === 1 ? "5 4" : "") + '" />';
+      h2 += '<text x="' + (pad.l - 6) + '" y="' + (py + 4).toFixed(1) + '" text-anchor="end" fill="' + (yv === 1 ? C.warn : C.muted) + '">' + yv.toFixed(2) + '×</text>';
+    });
+    const poly = pts.map((p, i) => sx2(i).toFixed(1) + "," + sy2(p.r).toFixed(1)).join(" ");
+    h2 += '<polyline points="' + poly + '" fill="none" stroke="' + C.c2 + '" stroke-width="2.6" />';
+    pts.forEach((p, i) => {
+      h2 += '<circle cx="' + sx2(i).toFixed(1) + '" cy="' + sy2(p.r).toFixed(1) + '" r="6" fill="' + C.c2 + '" stroke="' + C.bg + '" stroke-width="2" />';
+      h2 += '<text x="' + sx2(i).toFixed(1) + '" y="' + (sy2(p.r) - 12).toFixed(1) + '" text-anchor="middle" fill="' + C.fg + '" font-weight="600">' + p.r.toFixed(4) + '×</text>';
+      h2 += '<text x="' + sx2(i).toFixed(1) + '" y="' + (pad.t + H + 20) + '" text-anchor="middle" fill="' + C.muted + '">' + p.lbl + '</text>';
+    });
+    h2 += '<text x="' + (pad.l + W) + '" y="' + (sy2(1.0) - 6).toFixed(1) + '" text-anchor="end" fill="' + C.warn + '" font-weight="600">1.000× (3|R₄|+16|R₅| ceiling)</text>';
+    svg2.innerHTML = h2;
+  }
+
+  // ---------- TAB 4: GOLDBACH M=19# CHIRAL W+/W- ----------
+  const GB_ROWS = [
+    { j: 0,  E: 19399380, m30: 0,  cls: "E00", pp: 226758, wp: 113341, wm: 113417, o3: 0, o5: 0, o7: 0 },
+    { j: 1,  E: 19399382, m30: 2,  cls: "E02", pp: 51979,  wp: 51978,  wm: 0,      o3: 1, o5: 0, o7: 0 },
+    { j: 2,  E: 19399384, m30: 4,  cls: "E04", pp: 52317,  wp: 0,      wm: 52317,  o3: 0, o5: 1, o7: 0 },
+    { j: 3,  E: 19399386, m30: 6,  cls: "E06", pp: 103653, wp: 51846,  wm: 51807,  o3: 0, o5: 0, o7: 1 },
+    { j: 4,  E: 19399388, m30: 8,  cls: "E08", pp: 52736,  wp: 52736,  wm: 0,      o3: 0, o5: 0, o7: 0 },
+    { j: 5,  E: 19399390, m30: 10, cls: "E10", pp: 68810,  wp: 0,      wm: 68810,  o3: 0, o5: 0, o7: 0 },
+    { j: 6,  E: 19399392, m30: 12, cls: "E00", pp: 103583, wp: 51615,  wm: 51968,  o3: 0, o5: 0, o7: 0 },
+    { j: 7,  E: 19399394, m30: 14, cls: "E02", pp: 62196,  wp: 62196,  wm: 0,      o3: 0, o5: 0, o7: 0 },
+    { j: 8,  E: 19399396, m30: 16, cls: "E04", pp: 57578,  wp: 0,      wm: 57578,  o3: 0, o5: 0, o7: 0 },
+    { j: 9,  E: 19399398, m30: 18, cls: "E06", pp: 104723, wp: 52571,  wm: 52152,  o3: 0, o5: 0, o7: 0 },
+    { j: 10, E: 19399400, m30: 20, cls: "E08", pp: 69129,  wp: 69129,  wm: 0,      o3: 0, o5: 0, o7: 0 },
+    { j: 11, E: 19399402, m30: 22, cls: "E10", pp: 57439,  wp: 0,      wm: 57439,  o3: 0, o5: 0, o7: 0 },
+    { j: 12, E: 19399404, m30: 24, cls: "E00", pp: 103093, wp: 51518,  wm: 51575,  o3: 0, o5: 0, o7: 0 },
+    { j: 13, E: 19399406, m30: 26, cls: "E02", pp: 56471,  wp: 56471,  wm: 0,      o3: 0, o5: 0, o7: 0 },
+    { j: 14, E: 19399408, m30: 28, cls: "E04", pp: 62118,  wp: 0,      wm: 62118,  o3: 0, o5: 0, o7: 0 }
+  ];
+
+  function drawGoldbach() {
+    const svg = document.getElementById("gb-svg");
+    if (!svg || panels.goldbach.classList.contains("hidden")) return;
+    const pad = { l: 58, r: 18, t: 26, b: 44 }, W = 920 - pad.l - pad.r, H = 310 - pad.t - pad.b, maxPP = 245000;
+    const sy = v => pad.t + (1 - v / maxPP) * H, sx = i => pad.l + ((i + 0.5) / GB_ROWS.length) * W;
+    let html = "";
+    [0, 50000, 100000, 150000, 200000].forEach(yv => {
+      const py = sy(yv);
+      html += '<line x1="' + pad.l + '" y1="' + py.toFixed(1) + '" x2="' + (pad.l + W) + '" y2="' + py.toFixed(1) + '" stroke="' + C.border + '" />';
+      html += '<text x="' + (pad.l - 6) + '" y="' + (py + 4).toFixed(1) + '" text-anchor="end" fill="' + C.muted + '">' + (yv / 1000).toFixed(0) + 'k</text>';
+    });
+    html += '<rect x="' + (pad.l + W - 210) + '" y="8" width="12" height="12" rx="2" fill="' + C.c1 + '" />';
+    html += '<text x="' + (pad.l + W - 193) + '" y="18" fill="' + C.fg + '">W⁺ (1+5 / 1+1)</text>';
+    html += '<rect x="' + (pad.l + W - 96) + '" y="8" width="12" height="12" rx="2" fill="' + C.c2 + '" />';
+    html += '<text x="' + (pad.l + W - 79) + '" y="18" fill="' + C.fg + '">W⁻ (5+1 / 5+5)</text>';
+    const bw = 38;
+    GB_ROWS.forEach((r, i) => {
+      const x = sx(i) - bw / 2, hWp = sy(0) - sy(r.wp), hWm = sy(0) - sy(r.wm), yWm = sy(r.wm), yWp = yWm - hWp;
+      html += '<g class="gb-bar" style="cursor:pointer" data-idx="' + i + '">';
+      if (r.wm > 0) html += '<rect x="' + x.toFixed(1) + '" y="' + yWm.toFixed(1) + '" width="' + bw + '" height="' + hWm.toFixed(1) + '" rx="3" fill="' + C.c2 + '" fill-opacity="0.88" />';
+      if (r.wp > 0) html += '<rect x="' + x.toFixed(1) + '" y="' + yWp.toFixed(1) + '" width="' + bw + '" height="' + hWp.toFixed(1) + '" rx="3" fill="' + C.c1 + '" fill-opacity="0.88" />';
+      html += '<text x="' + sx(i).toFixed(1) + '" y="' + (sy(r.pp) - 6).toFixed(1) + '" text-anchor="middle" fill="' + C.fg + '" font-weight="' + (i === 0 ? "700" : "400") + '">' + (r.pp / 1000).toFixed(0) + 'k</text>';
+      html += '<text x="' + sx(i).toFixed(1) + '" y="' + (pad.t + H + 18) + '" text-anchor="middle" fill="' + C.fg + '" font-weight="600">' + r.cls + '</text>';
+      html += '<text x="' + sx(i).toFixed(1) + '" y="' + (pad.t + H + 34) + '" text-anchor="middle" fill="' + C.muted + '">+' + r.m30 + '</text></g>';
+    });
+    svg.innerHTML = html;
+    svg.querySelectorAll(".gb-bar").forEach(el => {
+      const update = () => {
+        const r = GB_ROWS[Number(el.dataset.idx)];
+        document.getElementById("gb-detail").innerHTML = '<div><strong>E = ' + r.E.toLocaleString() + ' (j = ' + r.j + ' · mod 30 = ' + r.m30 + ' · ' + r.cls + ')</strong></div>'
+          + '<div>PP = <strong>' + r.pp.toLocaleString() + '</strong> · W⁺ = <strong>' + r.wp.toLocaleString() + '</strong> · W⁻ = <strong>' + r.wm.toLocaleString() + '</strong></div>'
+          + '<div>Owner-3 PP = ' + r.o3 + ' · Owner-5 PP = ' + r.o5 + ' · Owner-7 PP = ' + r.o7 + '</div>';
+      };
+      el.addEventListener("mouseenter", update); el.addEventListener("click", update);
+    });
+  }
+
+  function redrawAll() {
+    drawPvenGrid();
+    drawRK();
+    drawTW();
+    drawLegendre();
+    drawGoldbach();
+  }
+  window.addEventListener("resize", redrawAll);
+  redrawAll();
+})();
+</script>
+<script src="assets/audio-player.js" defer></script>
+</body>
+</html>
