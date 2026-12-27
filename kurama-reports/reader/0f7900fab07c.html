@@ -1,0 +1,155 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Kirara’s Recursive Armor Generator · Kurama</title><link rel="stylesheet" href="style.css"></head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:13px"><a href="../../kurama-reports.html">← Portal</a><a href="../../phoenix.html">Phoenix</a><a href="../../tanuki-village.html">Tanuki Village</a><a href="../../kiraras-adventures.html">Kirara’s Adventures</a><a href="b33563055168.html">Shelf notes ↗</a></div></div></header><main><article><small>notes/PhoenixBentoReview/README.md</small><nav><a href="../index.html">All reports</a><a href="../../kurama-reports.html">Portal</a><a href="../../phoenix.html">Flight of the Phoenix</a></nav><h1 id="kiraras-recursive-armor-generator" data-line="1">Kirara’s Recursive Armor Generator</h1>
+<p data-line="3">27 December 2026 · The Ouroboros, Kirara, Kurama and the Tanuki Librarian</p>
+<p data-line="5"><a aria-disabled="true" title="Workspace reference (not mirrored publicly) · armor.py">Exact steps and width map</a> · <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · review.py">Arb replay</a> · <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · receipt.json">Receipt</a> · <a href="5f21643e7db2.html">Prior scales</a></p>
+<p data-line="7"><strong>The midpoint, square fold and reciprocal step agree under an exact integer test.</strong> The next decision is which branch covers the exposed interval at tolerable cost. This note records an algebraic derivation, exact finite arithmetic and a 192-bit interval experiment. It adds no new Lean theorem.</p>
+<h2 id="1-when-to-square-the-midpoint" data-line="9">1. When to square the midpoint</h2>
+<p data-line="11">Let $0&lt;r&lt;M$. Write $S=(M+r)/(M-r)$, $A=M/(M-r)$ and $B=(M+r)/M$. Then</p>
+<p data-line="13">$$
+S=AB,\qquad Q=A/B=M^2/(M^2-r^2),\qquad S/A^2=1/Q.
+$$</p>
+<p data-line="17">The parent and children use the same prime bank provided the reduced children are supported there. A smooth midpoint suffices when both arms are smooth. For $M=26$, the children use 2 and 13 in addition to the parent's 3 and 5.</p>
+<p data-line="19">Since $1&lt;B&lt;A$, the nearest integer to $\log S/\log A$ is either 1 or 2. The choice of 2 is equivalent to $S^2&gt;A^3$, hence $(M+r)^2(M-r)&gt;M^3$. Expanding and cancelling $r&gt;0$ yields</p>
+<p data-line="21">$$
+\boxed{r^2+rM&lt;M^2}\quad\Longleftrightarrow\quad r/M&lt;(\sqrt5-1)/2.
+$$</p>
+<p data-line="25">Below this threshold the nearest quotient step returns $Q$ after inversion. Above it the step returns $B$. Equality gives a tie and cannot occur for positive integer $M,r$. In general compare $V^{2q-1}\le U^2\le V^{2q+1}$ for $U&gt;V&gt;1$. An exact power gives remainder 1 and zero frequency. A half-integer tie gives exactly twice the old period.</p>
+<p data-line="27"><strong>Stop rule.</strong> On $27/25,26/25$ the first step yields $676/675$ with reduced exponent cost 9. The next nearest step on $26/25,676/675$ uses quotient 26 and has signed exponents $(-51,78,50,-51)$ on $(2,3,5,13)$, cost 230. At a uniform $1/60$ turn tolerance a hard exclusion needs cost strictly below 30. Recombine with another branch here. A fixed finite bank admits only finitely many vectors below this budget. Weighted phase savings can remain useful when the hard exclusion is empty.</p>
+<h2 id="2-the-missing-bit-in-wave-doubling" data-line="29">2. The missing bit in wave doubling</h2>
+<p data-line="31">Use turns. Take consistent real lifts of the target phases $\beta_A,\beta_B$, with $\beta_S=\beta_A+\beta_B$ and $\beta_Q=\beta_A-\beta_B$. For the center of parent return $k$ write</p>
+<p data-line="33">$$
+t/T_S=k+\beta_S,\qquad
+d=\log Q/\log S,\qquad \eta=d(k+\beta_S)-\beta_Q.
+$$</p>
+<p data-line="38">Then the signed child offsets are exactly $(k+\eta)/2$ and $(k-\eta)/2$. For $\eta=m+\rho$ with $m$ a nearest integer, both distances to a whole turn are $|\rho|/2$ if $k+m$ is even and $(1-|\rho|)/2$ if odd. Keeping this <strong>one parity bit</strong> distinguishes the two possible lifts when inverting sum and difference modulo a turn. It supplements the signed owner coordinates and residual.</p>
+<p data-line="40">For fixed targets and parent half-width $\delta_S$, child $i$ covers the <strong>whole closed parent seam</strong> exactly when its center distance exceeds $\delta_i+\delta_S\log i/\log S$, taking $i=A$ or $B$. This follows by transporting the two endpoints linearly. Equality permits a boundary hit. For moving targets the statement applies for each fixed choice of targets, with uniform enclosures needed over every allowed choice.</p>
+<table data-line="42">
+<thead>
+<tr>
+<th>Parent return $k$</th>
+<th>$26/25$</th>
+<th>$27/26$</th>
+<th>$676/675$</th>
+</tr>
+</thead>
+<tbody data-line="44">
+<tr>
+<td>1</td>
+<td>covers</td>
+<td>covers</td>
+<td>misses</td>
+</tr>
+<tr data-line="45">
+<td>2</td>
+<td>misses</td>
+<td>misses</td>
+<td>misses</td>
+</tr>
+<tr data-line="46">
+<td>8</td>
+<td>misses</td>
+<td>misses</td>
+<td>covers</td>
+</tr>
+<tr data-line="47">
+<td>52</td>
+<td>covers</td>
+<td>covers</td>
+<td>misses</td>
+</tr>
+</tbody>
+</table>
+<p data-line="49">These are aligned, all-north sector tests at $1/60$ per prime. At return 1 the children reach 0.509618 and 0.490382 turns. The deviation from a half-turn is exactly $d/2$. The quotient records that deviation. Return 2 shows why one lineage needs other waves.</p>
+<h2 id="3-the-physical-phoenix-test" data-line="51">3. The physical Phoenix test</h2>
+<p data-line="53">At $y=9/10$ and $t=(522\pi-\arccos(9/10)/2)/\log 2$, the binary owner is fixed. The <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../PhoenixDragonScales/scales.py">Dragon Scales calculation</a> supplies the remaining supporting phases from <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/P5/P5Owner.lean#L38">P5Owner.coupled</a>. The replay checks signed prime sums before periodic reduction.</p>
+<table data-line="55">
+<thead>
+<tr>
+<th>Ratio</th>
+<th style="text-align:right">Distance in sixtieths</th>
+<th style="text-align:right">Allowed</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody data-line="57">
+<tr>
+<td>$27/25$</td>
+<td style="text-align:right">1.6574</td>
+<td style="text-align:right">5</td>
+<td>inconclusive</td>
+</tr>
+<tr data-line="58">
+<td>$26/25$</td>
+<td style="text-align:right">10.6809</td>
+<td style="text-align:right">3</td>
+<td>excludes</td>
+</tr>
+<tr data-line="59">
+<td>$27/26$</td>
+<td style="text-align:right">9.0235</td>
+<td style="text-align:right">4</td>
+<td>excludes</td>
+</tr>
+<tr data-line="60">
+<td>$676/675$</td>
+<td style="text-align:right">19.7044</td>
+<td style="text-align:right">7</td>
+<td>excludes</td>
+</tr>
+</tbody>
+</table>
+<p data-line="62">On the identical $B_4,U_8$ interval $[218000,248560]$ both covers clear the old stronger interior witness for every lantern angle and both orientation and half-turn branches. The original 13 ratios take 3,379 boxes. Adding the three generated ratios takes 2,880, a reduction of 499 boxes. This is a box-count comparison with the same subdivision rule. Neither a timing gain nor an optimal height follows. Both join the <a href="5f21643e7db2.html">prior independent tail</a>. This experiment uses the chord refund, which is at least the quadratic lower bound in the Bento for principal angles. Credits sharing an odd owner are never added together.</p>
+<h2 id="4-reuse-across-slab-3" data-line="64">4. Reuse across Slab 3</h2>
+<p data-line="66"><a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/P5Close/P6SClosed.lean#L54">The sealed theorem</a> ends at $L=\log 2$ for $B_8$. On $L\in[\log 2,5\log 2/4]$ the <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../TanukiVillage/camps/rh_grh/v473_phoenix_b4_slab32_b8_deep_and_unfactored_b2/CONTRACT.md">Village B4 calculation</a> at width $2L$ has exactly the same support horizon $4e^{4L}$. For a prime power $n$ and lamp shift $b\in{-2,0,2}$, a contact satisfies</p>
+<p data-line="68">$$
+|\log(n/2^b)|=s(2L)=(2s)L.
+$$</p>
+<p data-line="72">Thus each $B_4$ contact at index $s$ becomes a $B_8$ contact at index $2s$. Generate the native prime powers through 128 including endpoint contacts. For $B_8$ index $h=1,2,3,4$ use $e^{12L}=\max(n/2^b,2^b/n)^{12/h}$, since $12=\operatorname{lcm}(1,2,3,4)$. Compare exact rationals to $2^{12}$ and $2^{15}$. The replay compares all 36 even contacts one-to-one with v473. The receipt lists the full 40 width keys with multiplicity.</p>
+<table data-line="74">
+<thead>
+<tr>
+<th>Contacts</th>
+<th style="text-align:right">Left</th>
+<th style="text-align:right">Interior</th>
+<th style="text-align:right">Right</th>
+<th style="text-align:right">Total</th>
+</tr>
+</thead>
+<tbody data-line="76">
+<tr>
+<td>Even indices inherited from $B_4$</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">28</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">36</td>
+</tr>
+<tr data-line="77">
+<td>Additional odd indices</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">11</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">17</td>
+</tr>
+<tr data-line="78">
+<td>$B_8$ before folding</td>
+<td style="text-align:right">11</td>
+<td style="text-align:right">39</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">53</td>
+</tr>
+</tbody>
+</table>
+<p data-line="80">There are 38 distinct interior widths, with $(5,0,2)$ and $(25,0,4)$ sharing one. Keep the reflected left contact $(2,2,1)$ from $\log(2/4)&lt;0$. The closed count includes the zero-value boundary contact at 128. Neither counts nor a shared horizon transport margin positivity between kernels.</p>
+<p data-line="82">For the rail entering from the right, $\tau_8(6,-2)=2L-2\log 2=\tau_4(3,-2)$ at the matched widths. Their signed coefficients are $-112$ and $+16$ from $2g_b(-1)^i\binom{2k}{i}$. The remaining twelve positive $B_8$ knots have total absolute weight 1842 and minimum location $3\log 2/4$ across this slab. At the common endpoint check the retiring $(2,2)$ and incoming $(6,-2)$ conventions against the existing shoulder formula. The next Lean work is to establish the complete contact classification, the shared endpoint identity and the signed margin estimate. The v473 node-count comparison checks five recorded rungs 8 through 12.</p>
+<h2 id="5-archive-and-custody" data-line="84">5. Archive and custody</h2>
+<p data-line="86">The <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../PartialResearchData/ES-Calculations-Research/README_5UP_RecordGap_BurauPrefixTensor_v4.md#L118">v4 proposal</a> stores wave, offset, prime and depth. The <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../ExactFlickerTheorem/_a_NOTES/Conversations/NewtonsShadowClock.MD#L1030">moving bilateral version</a> keeps both arms and their temporal differences. The <a href="https://drive.google.com/drive/folders/1ZZwpZCHwfCdSeHXfY85jP_jmISvLKKTI">recovered Drive demo</a> includes <a href="https://drive.google.com/file/d/1dMgdrs7B9TWp4Yyje-Ir8IAgqidPp8Ob/view?usp=drivesdk">11 archived passing tests</a> and <a href="https://drive.google.com/file/d/1hRur5RLMxkDNO6Cr9lWkdIIL-OMeeUDS/view?usp=drivesdk">five recorded events</a>. The parity bit above is a proposed continuous application of that sparse bookkeeping.</p>
+<p data-line="88"><a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../Slab3BentoBox/README.md">Kirara's Bento</a> passed all eight hashes and a fresh byte-identical replay in a temporary directory. The <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../Slab3BentoBox/OmcYTrimScalesBento.lean#L397">five-scale Lean chain</a> uses rational period representatives. The <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../Slab3BentoBox/ComplexCayleyScaleTransportBento.lean#L300">real exclusion</a> uses a strict hypothesis. Keep those obligations separate. The <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../TanukiVillage/reports/v473_master/SUMMARY_V473_FULL_4BURNER.md">v473 audit</a> covers the existing Slabs 1 and 2.</p>
+<p data-line="90">From this directory run</p>
+<pre><code data-line="92" class="language-sh">sha256sum -c SHA256SUMS
+../../../FrontierMCP/rooms/phoenix/p2/.venv/bin/python3 -B review.py | cmp - receipt.json
+</code></pre>
+<p data-line="97">Receipt intervals use integer endpoints at scale $10^{40}$. Display decimals are illustrative.</p>
+<nav><a href="../index.html">All reports</a><a href="../../kurama-reports.html">Portal</a><a href="../../phoenix.html">Flight of the Phoenix</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

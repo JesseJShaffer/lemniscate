@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Scales of the Ouroboros · Phoenix field notes</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#09151b;color:#e8f2ee;font:16px/1.54 system-ui,sans-serif}
+main{max-width:980px;margin:auto;padding:40px 22px 58px}
+h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.12;margin:12px 0}
+h1{font-size:clamp(36px,6vw,56px);letter-spacing:-.03em}h2{font-size:29px}
+p{margin:12px 0 16px;max-width:77ch;color:#bdcfd0}
+header{padding-bottom:18px}section{border:1px solid #2a444b;background:#0e2028;padding:clamp(16px,3vw,30px);border-radius:18px;margin:0 0 20px}
+small,footer{color:#99b7bf}a{color:#86e1c9}strong{color:#fff}
+.kicker{font:600 12px/1.4 ui-monospace,monospace;color:#72dbc1;text-transform:uppercase;letter-spacing:.14em}
+.flex{display:flex;align-items:baseline;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}
+output{font:600 18px ui-monospace,monospace;color:#ffca83}input{accent-color:#64dfbd}
+.row{display:grid;grid-template-columns:100px minmax(0,1fr) 70px;gap:10px;align-items:center;font:15px ui-monospace,monospace;min-height:38px}
+.row small{text-align:right}.track{position:relative;height:22px;border-radius:4px;background:#07141b;overflow:hidden}
+.band,.pin{position:absolute;bottom:0;top:0;background:#235752}
+.band.first{background:#41ae96;border-radius:4px}.pin{background:#ffc37f;width:2px;z-index:2}
+.live{color:#ffca83}.row input{margin:0;width:100%;cursor:pointer}
+.accent{color:#81e6cb}.rule{height:1px;background:#28434b;margin:20px 0}
+.result{border-left:3px solid #ffca83;padding:0 14px;color:#f2debf;margin:10px 0}
+#pay .band{background:#628798}#pay .first{background:#5de4b4}#pay .pin{width:3px}
+#pay .row{grid-template-columns:100px minmax(0,1fr) 120px}
+#pay .row small{font-size:14px}label{cursor:pointer}button{background:#20433f;color:#a5f6dd;border:1px solid #427f74;padding:7px 13px;border-radius:9px;cursor:pointer}
+@media(max-width:530px){.row,#pay .row{grid-template-columns:77px minmax(0,1fr) 54px;gap:5px;font-size:13px}#pay .row{grid-template-columns:77px minmax(0,1fr) 87px}#pay .row small{font-size:11px}main{padding:24px 10px}}
+</style>
+<main>
+<header>
+<div class="kicker">Phoenix &nbsp; / &nbsp; B₄ · U₈ &nbsp; / &nbsp; 27 Dec 2026</div>
+<h1>The Scales of the Ouroboros</h1>
+<p>One prime clock can slip through a gap in another. A slower wave can cover that gap. See what changes when the clocks aim in different directions.</p>
+</header>
+<section>
+<div class="kicker">01 &nbsp; The lighthouse model</div>
+<h2>Waves within waves</h2>
+<p>Drag the gold line through the five scales. Each green stretch rules out simultaneous alignment to within 1/60 of a turn. Bright green shows the first excluded band and dark green shows later bands. The height axis is logarithmic.</p>
+<div class="flex"><output id="readout" for="height"></output><label><input id="south" type="checkbox"> Aim 5 south, others north</label></div>
+<div id="view"></div>
+<div class="row"><small>7</small><input type="range" min="0" max="10000" value="3700" id="height" aria-label="Height on a logarithmic scale"><span>5,343</span></div>
+<div class="result" id="verdict" aria-live="polite"></div>
+<small>A half-turn cancels in 5². It survives in 5³ and shifts 1001/1000 by half a period. The display uses rounded positions. The replay checks the aligned overlap using intervals.</small>
+</section>
+<section>
+<div class="kicker">02 &nbsp; A physical height · y = 9/10</div>
+<h2>Where the five tests miss</h2>
+<p>At <strong>t ≈ 2,365.566647</strong> the owner targets have moved. Each bar shows a bundle’s distance from its target in sixtieths of a turn. A bar must cross its own gold limit to exclude a simultaneous hit. The binary clock is known exactly here.</p>
+<div id="pay"></div>
+<div class="rule"></div>
+<div class="flex"><span>27/25 × 325/324 = <strong>13/12</strong></span><button id="fold" aria-pressed="true">Hide refold</button></div>
+<div id="seam" class="result"></div>
+<small>Passing the five tests leaves alignment undecided. Refolding cancels the two powers of 5 and reduces the tolerance to two units. This panel holds the physical height fixed, independently of the slider above.</small>
+</section>
+<section>
+<div class="kicker">03 &nbsp; Continuous weighted bound</div>
+<h2>Where the exterior can take over</h2>
+<p>For the stronger interior comparison the original handoff was <strong>248,560</strong>. Preserving phase losses takes it to <strong>242,100</strong> with five scales and <strong>220,000</strong> with the eight adjacent ratios from 8/7 to 15/14 included.</p>
+<p>The eight short scales alone reached the same height in 8,768 interval boxes. Together the thirteen scales needed <strong>2,886 boxes</strong>. Each box covers a continuum of heights and angles.</p>
+<small>Arb interval experiment on one order and width. <a href="README.md">Derivation</a> · <a href="receipt.json">Interval receipt</a> · <a href="replay.py">Replay</a></small>
+</section>
+<footer>The Ouroboros · Kirara · Kurama · Tanuki Librarian</footer>
+</main>
+<script>
+const $=s=>document.getElementById(s);
+const pairs=[[27,25,5,2],[78,77,5,0],[144,143,8,0],[325,324,9,2],[1001,1000,9,3]];
+const heights=x=>7*Math.exp(Math.log(5343/7)*x);
+const pos=t=>100*Math.log(t/7)/Math.log(5343/7);
+function draw(){
+  const x=+$('height').value/10000,t=heights(x);
+  $('readout').textContent='t = '+t.toFixed(3);
+  const labels=[];let html='';
+  for (const [u,v,n,fives] of pairs){
+    const name=u+'/'+v, T=2*Math.PI/Math.log(u/v), tol=n/60;
+    const shift=$('south').checked&&fives%2?0.5:0;
+    const h=t/T-shift, blocked=Math.abs(h-Math.round(h))>tol;
+    if(blocked)labels.push(name);
+    let bars='';
+    for(let k=-1;k*T<5343;k++){
+      const l=Math.max(7,(k+tol+shift)*T),r=Math.min(5343,(k+1-tol+shift)*T);
+      if(r>l)bars+='<div class="band '+(k+shift<=0.5?'first':'')+'" style="left:'+pos(l)+'%;width:'+(pos(r)-pos(l))+'%"></div>';
+    }
+    html+='<div class="row"><span>'+name+'</span><div class="track">'+bars+'<div class="pin" style="left:min(calc(100% - 2px),'+100*x+'%)"></div></div><small class="'+(blocked?'live':'')+'">'+(blocked?'blocks':'open')+'</small></div>';
+  }
+  $('view').innerHTML=html;
+  $('verdict').textContent=labels.length?'Blocking scales at this height — '+labels.join(' · '):'All five tests are open at this height.';
+}
+const sample=[['27/25',1.657439,5],['78/77',3.843084,4],['144/143',2.182578,4],['325/324',3.404889,7],['1001/1000',3.261399,6],['13/12',5.062328,2]];
+function detail(){
+  const show=$('fold').getAttribute('aria-pressed')==='true';
+  $('pay').innerHTML=sample.slice(0,show?6:5).map(([b,d,c])=>
+    '<div class="row"><span>'+b+'</span><div class="track"><div class="band '+(d>c?'first':'')+'" style="width:'+100*d/8+'%"></div><div class="pin" style="left:'+100*c/8+'%"></div></div><small>'+d.toFixed(3)+' / '+c+'</small></div>').join('');
+  $('fold').textContent=show?'Hide refold':'Show refold';
+  $('seam').textContent=show?'13/12 rules it out. The gap is 5.062 units against a limit of 2.':'All five individual gaps fit inside their limits.';
+}
+$('height').oninput=draw;$('south').onchange=draw;
+$('fold').onclick=()=>{$('fold').setAttribute('aria-pressed',$('fold').getAttribute('aria-pressed')!=='true');detail()};
+draw();detail();
+</script>
+</html>

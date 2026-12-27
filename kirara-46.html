@@ -1,0 +1,627 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two Slabs Sealed, Dragon Scales &amp; The 12,516-Theorem Sanctuary · Kirara’s Watch 46 | Exact Flicker Theorem</title>
+<meta name="description" content="Kirara’s Watch Chapter 46 — Acts CL–CLIV (v472–v474 · Dec 27, 2026): Flight of the Phoenix Slabs 1+2 UNCONDITIONALLY PROVED in Lean 4.36.0 (Flight.Close.both_slabs on [1/2, log 2] x R, 7,258t, A-P5RJ PASS), Dragon Scales explorer (#14, B4 U8 bridge cut to 220,000), v472–v473 4-burner seals (787 admitted mods / 12,516 admitted thms / 16,980 decls), 75-camp Tanuki Village (1,696t admitted), 432-doc Kurama’s Reports, and the 3 live Village Sites.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/ninth-tail.css">
+<style>
+#story {
+  --ink: #eef4fc;
+  --muted: #9eb3cc;
+  --sea: #38e8ff;
+  --fire: #f5b942;
+  --mint: #34d399;
+  --violet: #a78bfa;
+  --crimson: #fb7185;
+  --rule: #233759;
+}
+#story .mast { gap: 14px; }
+#story .leaf {
+  background: linear-gradient(180deg, #0b1628 0%, #091222 100%);
+  border: 1px solid var(--rule);
+  box-shadow: 0 18px 46px rgba(0, 0, 0, .42);
+}
+#story .running { border-bottom-color: var(--rule); color: var(--muted); }
+#story .cover { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #07101f; }
+#story .cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+#story .cover::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(96deg, rgba(6, 13, 25, .95) 0%, rgba(6, 13, 25, .76) 41%, rgba(6, 13, 25, .14) 69%, rgba(6, 13, 25, .04) 100%);
+}
+#story .cover-inner {
+  position: relative; z-index: 1; height: 100%; display: flex; flex-direction: column;
+  justify-content: flex-end; max-width: 58%; padding: clamp(18px, 3vw, 38px);
+}
+#story .cover .label {
+  color: var(--mint); font: 600 11.5px var(--mono); letter-spacing: .12em;
+  text-transform: uppercase; margin: 0 0 .55em;
+}
+#story .cover h1 {
+  margin: 0 0 .28em; font: 400 clamp(23px, 3.05vw, 40px)/1.07 var(--serif);
+  color: #fff; text-shadow: 0 4px 26px rgba(0, 0, 0, .65);
+}
+#story .cover em { color: #fde68a; font-style: italic; }
+#story .subtitle { color: #c8daf2; font: italic clamp(13.5px, 1.5vw, 16.5px)/1.45 var(--serif); margin-bottom: 1.15em; }
+#story .cover-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+#story .art-switch {
+  position: absolute; top: 14px; right: 14px; z-index: 2;
+  display: flex; gap: 6px; background: rgba(7, 16, 30, .82); padding: 5px;
+  border-radius: 10px; border: 1px solid rgba(52, 211, 154, .45); backdrop-filter: blur(6px);
+}
+#story .art-switch button {
+  border: 1px solid transparent; background: transparent; color: var(--muted);
+  font: 600 11.5px var(--mono); padding: 5px 10px; border-radius: 7px; cursor: pointer;
+}
+#story .art-switch button[aria-selected="true"] {
+  background: rgba(52, 211, 154, .20); border-color: #34d399; color: #fff;
+}
+#story .tier-strip { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 18px; }
+#story .tier-pill {
+  display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px;
+  border-radius: 999px; font: 700 11px var(--mono); letter-spacing: .05em; text-transform: uppercase;
+  border: 1px solid var(--rule);
+}
+#story .tier-pill.tier-a { background: rgba(52, 211, 154, .14); border-color: rgba(52, 211, 154, .55); color: #a7f3d0; }
+#story .tier-pill.tier-b { background: rgba(245, 185, 66, .14); border-color: rgba(245, 185, 66, .55); color: #fde68a; }
+#story .tier-pill.tier-c { background: rgba(56, 232, 255, .14); border-color: rgba(56, 232, 255, .55); color: #cffafe; }
+#story .tier-pill.tier-d { background: rgba(167, 139, 250, .15); border-color: rgba(167, 139, 250, .55); color: #ddd6fe; }
+#story .prose { font: clamp(17.5px, 1.85vw, 20px)/1.65 var(--serif); }
+.prose .sources { font-family: var(--font-sans); }
+#story .kpi-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 22px 0; }
+#story .kpi-card {
+  background: #0c192c; border: 1px solid var(--rule); border-radius: 11px;
+  padding: 14px 12px; text-align: center;
+}
+#story .kpi-card b { display: block; font: 700 clamp(15px, 1.8vw, 19.5px) var(--mono); color: var(--sea); line-height: 1.2; }
+#story .kpi-card.gold b { color: var(--fire); }
+#story .kpi-card.mint b { color: var(--mint); }
+#story .kpi-card.violet b { color: #c4b5fd; }
+#story .kpi-card small { display: block; margin-top: 5px; font: 12px/1.35 var(--font-sans); color: var(--muted); }
+#story .card-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin: 20px 0; }
+#story .site-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 18px 0; }
+#story .village-btn {
+  display: block; background: linear-gradient(135deg, #10243d, #0b182c); border: 1px solid rgba(56, 232, 255, .42);
+  border-radius: 11px; padding: 14px 15px; text-decoration: none; color: #eef4fc;
+  font: 13px/1.45 var(--font-sans); transition: border-color .15s, background .15s;
+}
+#story .village-btn:hover { border-color: #fde68a; background: #132c4a; }
+#story .village-btn strong { display: block; color: #fde68a; font: 600 15.5px var(--serif); margin-bottom: 4px; }
+#story .village-btn span { display: block; color: #67e8f9; font: 600 11px var(--mono); margin-top: 6px; word-break: break-word; }
+#story .pillar-card { background: #0c192c; border: 1px solid var(--rule); border-radius: 12px; padding: 16px; }
+#story .pillar-card .btag {
+  display: inline-block; font: 600 11px var(--mono); letter-spacing: .07em;
+  text-transform: uppercase; color: var(--sea); margin-bottom: 6px;
+}
+#story .pillar-card.b-gold { border-color: rgba(245, 185, 66, .42); }
+#story .pillar-card.b-gold .btag { color: var(--fire); }
+#story .pillar-card.b-mint { border-color: rgba(52, 211, 154, .42); }
+#story .pillar-card.b-mint .btag { color: var(--mint); }
+#story .pillar-card.b-violet { border-color: rgba(167, 139, 250, .42); }
+#story .pillar-card.b-violet .btag { color: #c4b5fd; }
+#story .pillar-card.b-crimson { border-color: rgba(253, 164, 175, .42); }
+#story .pillar-card.b-crimson .btag { color: #fda4af; }
+#story .pillar-card h3 { margin: 0 0 8px; font: 600 17.5px/1.25 var(--serif); color: #fff; }
+#story .pillar-card p { font-size: 14.5px; line-height: 1.55; margin: 0 0 8px; color: #d6e4f7; }
+#story .pillar-card .bstat { font: 12px var(--mono); color: var(--muted); border-top: 1px solid var(--rule); padding-top: 8px; margin-top: 8px; }
+#story .pillar-card .bstat a { color: #67e8f9; text-decoration: none; }
+#story .tanuki-lore {
+  background: linear-gradient(125deg, #101f36, #0a1628);
+  border: 1px solid #35587a; border-left: 4px solid #67e8f9;
+  border-radius: 12px; padding: 18px 20px; margin: 22px 0;
+}
+#story .tanuki-lore.camp-warm {
+  background: linear-gradient(125deg, #1b1829, #0c172a);
+  border-color: #6b5436; border-left-color: var(--fire);
+}
+#story .tanuki-lore.sealed-mint {
+  background: linear-gradient(125deg, #0d2626, #0a1829);
+  border-color: rgba(52, 211, 154, .55); border-left-color: var(--mint);
+}
+#story .tanuki-lore h3 { margin: 0 0 8px; color: #cffafe; font: 600 18.5px var(--serif); }
+#story .tanuki-lore.camp-warm h3 { color: #fde68a; }
+#story .tanuki-lore.sealed-mint h3 { color: #a7f3d0; }
+#story .tanuki-lore p { margin: 0 0 10px; font-size: 15.5px; line-height: 1.6; }
+#story .tanuki-lore p:last-child { margin-bottom: 0; }
+#story .eq-box {
+  background: #0a1526; border: 1px solid #2b456b; border-left: 3px solid var(--mint);
+  border-radius: 9px; padding: 11px 14px; margin: 12px 0;
+  font: 13.5px/1.55 var(--mono); color: #a7f3d0; overflow-x: auto;
+}
+#story .eq-box.gold { border-left-color: var(--fire); color: #fde68a; }
+#story .bench-lab {
+  background: linear-gradient(120deg, #0d1f3a, #0a1626);
+  border: 1px solid #4c6282; border-radius: 14px; padding: 22px; margin: 24px auto;
+}
+#story .bench-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; }
+#story .bench-head h3 { margin: 0; color: #fde68a; font: 600 18px var(--serif); }
+#story .mode-tabs { display: flex; flex-wrap: wrap; gap: 7px; }
+#story .mode-tabs button {
+  border: 1px solid #355078; background: #0c1b30; color: #cde0f7;
+  padding: 6px 11px; border-radius: 8px; font: 600 12px var(--mono); cursor: pointer;
+}
+#story .mode-tabs button[aria-selected="true"] {
+  background: rgba(52, 211, 154, .22); border-color: #34d399; color: #fff;
+}
+#story .slider-box {
+  background: #0a1526; border: 1px solid var(--rule); border-radius: 10px;
+  padding: 13px 15px; margin-bottom: 12px; font: 13px var(--font-sans); color: #d6e4f7;
+}
+#story .slider-row { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-bottom: 8px; }
+#story .slider-row:last-child { margin-bottom: 0; }
+#story .slider-row label { display: flex; gap: 7px; align-items: center; font: 12.5px var(--mono); }
+#story .pill-row { display: flex; flex-wrap: wrap; gap: 7px; }
+#story .pill-row button {
+  border: 1px solid #355078; background: #0c1b30; color: #cde0f7;
+  padding: 5px 10px; border-radius: 8px; font: 600 12px var(--mono); cursor: pointer;
+}
+#story .pill-row button[aria-pressed="true"] {
+  background: rgba(56, 232, 255, .20); border-color: #38e8ff; color: #fff;
+}
+#story .bench-summary { font: 14px/1.55 var(--font-sans); color: #d6e4f7; margin: 10px 0 12px; }
+#story .bench-viz { background: #081221; border: 1px solid #1d3250; border-radius: 10px; padding: 14px; overflow-x: auto; }
+#story .score-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 12px; }
+#story .score-card { background: #0c192c; border: 1px solid var(--rule); border-radius: 10px; padding: 11px; }
+#story .score-card small { display: block; font: 600 10.5px var(--mono); color: var(--muted); text-transform: uppercase; }
+#story .score-card b { display: block; font: 700 16px var(--mono); color: var(--sea); margin: 4px 0; }
+#story .score-card.mint b { color: var(--mint); }
+#story .score-card.gold b { color: var(--fire); }
+#story .score-card.violet b { color: #c4b5fd; }
+#story .score-card.crimson b { color: #fda4af; }
+#story .score-card span { font: 11.5px/1.35 var(--font-sans); color: #bcd0ea; }
+#story .q-table-wrap { overflow-x: auto; border: 1px solid var(--rule); border-radius: 10px; background: #0b1628; margin: 14px 0; }
+#story .q-table { width: 100%; border-collapse: collapse; font: 13px/1.45 var(--font-sans); color: #d6e4f7; }
+#story .q-table th, #story .q-table td { padding: 9px 11px; border-bottom: 1px solid #1a2d49; text-align: left; vertical-align: top; }
+#story .q-table th { background: #10203a; font: 600 11px var(--mono); text-transform: uppercase; letter-spacing: .04em; color: #dbeafe; }
+#story .q-table td a { color: #67e8f9; text-decoration: none; font-weight: 600; }
+@media (max-width: 820px) {
+  #story .kpi-strip, #story .score-grid { grid-template-columns: repeat(2, 1fr); }
+  #story .card-grid-2, #story .site-grid-3 { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  #story .kpi-strip, #story .score-grid { grid-template-columns: 1fr; }
+  #story .art-switch { position: static; margin: 12px 12px 0; justify-content: center; }
+  #story .cover { display: flex; flex-direction: column; aspect-ratio: auto; }
+  #story .cover img { position: static; height: auto; }
+  #story .cover::after { display: none; }
+  #story .cover-inner { padding: 14px; max-width: 100%; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#story">Skip to the chapter</a>
+<header class="site-nav"><a class="site-brand" href="index.html"><img class="site-brand-icon" src="favicon.svg" alt=""><span>lemniscate.shaffer.one</span><span class="site-brand-sub">EFT v4.09.5 · CC v2.8</span></a><nav class="site-nav-links" aria-label="Primary"><a class="site-nav-link" href="index.html">Home</a><a class="site-nav-link" href="discoveries.html">Discoveries</a><a class="site-nav-link" href="pegboard.html">Peg Board</a><details class="site-nav-menu site-nav-group-menu"><summary aria-label="Interactive Labs menu">Labs <span class="caret" aria-hidden="true">▾</span></summary><div class="site-nav-dropdown" role="menu"><div class="site-nav-drop-head">Interactive Instruments</div><a class="site-nav-drop-item" href="dragon-lens-lab.html" role="menuitem"><strong>Dragon’s Stripes &amp; Lens Lab</strong><small>Dual hyperbolas, {2,3} origami leaves, 1.028T &amp; 3592105 flip-free mesh</small></a><a class="site-nav-drop-item" href="pven-constraint-lab.html" role="menuitem"><strong>Pven × Gven Constraint Lab</strong><small>Live (N, p) grid, R_k(W), s=1M Legendre peeling &amp; 19# Goldbach</small></a><a class="site-nav-drop-item" href="lemniscate-spine.html" role="menuitem"><strong>Lemniscate Spine</strong><small>Projective xy = N loop &amp; 3D explorer</small></a><a class="site-nav-drop-item" href="fold-explorer.html" role="menuitem"><strong>Fold &amp; Unfold Explorer</strong><small>Origami 441, Two-Trapezoid, Eisenstein Turn &amp; Abel Refold</small></a><a class="site-nav-drop-item" href="grid-explorer.html" role="menuitem"><strong>Modular Grid Explorer</strong><small>Lighthouses, prime shears &amp; LPF Pvens</small></a><a class="site-nav-drop-item" href="coordinate-grid.html" role="menuitem"><strong>Signed Q/r Grid</strong><small>Wave-borrow negation &amp; !0 reflection</small></a><a class="site-nav-drop-item" href="omc-grid-explorer.html" role="menuitem"><strong>OMC Signature Lab</strong><small>Bilateral mirrors &amp; primorial matrices</small></a><a class="site-nav-drop-item" href="omc.html" role="menuitem"><strong>OMC &amp; 5iBER</strong><small>6-cardinality conservation &amp; reconciliation</small></a><a class="site-nav-drop-item" href="overview.html" role="menuitem"><strong>Technical Observatory</strong><small>Complete proof-status &amp; ledger dashboard</small></a></div></details><details class="site-nav-menu site-nav-group-menu"><summary aria-label="Observatory Side Stories menu">Side Stories <span class="caret" aria-hidden="true">▾</span></summary><div class="site-nav-dropdown" role="menu"><div class="site-nav-drop-head">Five Observatory Side Stories</div><a class="site-nav-drop-item" href="kiraras-adventures.html" role="menuitem"><strong>Kirara’s Adventures</strong><small>47 Watch Chapters, 157 Acts &amp; Quantum Wing</small></a><a class="site-nav-drop-item" href="tanuki-village.html" role="menuitem"><strong>Tanuki Village</strong><small>79 Cleanroom Camps · 119f · 1,792t Admitted</small></a><a class="site-nav-drop-item" href="phoenix.html" role="menuitem"><strong>Flight of the Phoenix</strong><small>Slabs 1–3 PROVED · 42 Pkgs · 735f · 14,271t</small></a><a class="site-nav-drop-item" href="kurama.html" role="menuitem"><strong>Kurama · Nine Tails</strong><small>Legendre square-shell tracker &amp; Tail 1–9 status</small></a><a class="site-nav-drop-item" href="kurama-reports.html" role="menuitem"><strong>Kurama’s Reports</strong><small>432 searchable docs · 14 live explorers · FrontierMCP</small></a><div class="site-nav-drop-sep"></div><div class="site-nav-drop-head">Live Village Sites ↗</div><a class="site-nav-drop-item" href="https://flight-of-the-phoenix.shaffer-one-2636.chatgpt.site/" target="_blank" rel="noopener" role="menuitem"><strong>Flight of the Phoenix Site ↗</strong><small>Live companion portal (Slabs 1–3 &amp; Dragon Scales)</small></a><a class="site-nav-drop-item" href="https://kurama-research-shelf.shaffer-one-2636.chatgpt.site/" target="_blank" rel="noopener" role="menuitem"><strong>Kurama Research Shelf ↗</strong><small>Live hosted research shelf &amp; interactive tools</small></a><a class="site-nav-drop-item" href="https://tanuki-village.shaffer-one-2636.chatgpt.site/" target="_blank" rel="noopener" role="menuitem"><strong>Tanuki Village Site ↗</strong><small>Live cleanroom village showcase &amp; camp logs</small></a><div class="site-nav-drop-sep"></div><a class="site-nav-drop-item" href="kurama-reports/notes/PhoenixDragonScales/scales.html" role="menuitem"><strong>Dragon Scales Explorer</strong><small>B₄ rung-8 bridge cut to 220,000 · 192-bit Arb</small></a><a class="site-nav-drop-item" href="kurama-reports/notes/PhoenixEnvelope/envelope.html" role="menuitem"><strong>Phoenix Moving Envelope</strong><small>Two curves, one floor · live 3-view canvas explorer</small></a><a class="site-nav-drop-item" href="kurama-reports/notes/Frontier/atlas.html" role="menuitem"><strong>Frontier Atlas &amp; Maps</strong><small>Interactive dual-track maps &amp; printable PDF</small></a><a class="site-nav-drop-item" href="ninth-tail-13.html" role="menuitem"><strong>Ninth Tail · Ep. 13</strong><small>The weight of a lantern (Astra · Unit-8 ledger)</small></a></div></details><details class="site-nav-menu site-nav-group-menu"><summary aria-label="Crystal Vaults and Documentation menu">Vaults <span class="caret" aria-hidden="true">▾</span></summary><div class="site-nav-dropdown" role="menu"><div class="site-nav-drop-head">Crystal Caverns v2.8 &amp; Custody</div><a class="site-nav-drop-item" href="crystal-explorer.html" role="menuitem"><strong>Crystal Caverns Explorer</strong><small>10 Crystals · 17 MCP · SHA256SUMS_v443</small></a><a class="site-nav-drop-item" href="drift-and-crystals.html" role="menuitem"><strong>AI Drift &amp; Custody</strong><small>0xFF Wall, 143/143 CAS &amp; clean-room audits</small></a><a class="site-nav-drop-item" href="bridge-cards.html" role="menuitem"><strong>Tanuki Bridge Cards</strong><small>ELF pin, 9 Bias Lenses &amp; Imp03ReturnGate</small></a><a class="site-nav-drop-item" href="bibliography.html" role="menuitem"><strong>Research Bibliography</strong><small>Annotated external papers &amp; formal libraries</small></a></div></details><a class="site-nav-link" href="https://github.com/JesseJShaffer/ExactFlickerTheorem" target="_blank" rel="noopener">GitHub ↗</a></nav><div class="site-nav-right"><details class="site-nav-menu site-nav-journal-menu is-active"><summary aria-label="Discovery Blog and Adventure Logs menu">Journal <span class="caret" aria-hidden="true">▾</span></summary><div class="site-nav-dropdown" role="menu"><div class="site-nav-drop-head">Latest Chronicles · Dec 2026</div><a class="site-nav-drop-item" href="kirara-47.html" role="menuitem"><strong><span class="site-nav-drop-tag">KIRARA 47 · SLABS 1–3 PROVED · 17,031T</span>Three Slabs Sealed, The One-Trillion Stripes &amp; The 5UP Horizon</strong><small>three_slabs [1/2, (5/4)log 2] (4,419t) · 1.028T · 2 New Labs · v475–v476</small></a><a class="site-nav-drop-item is-current" aria-current="page" href="kirara-46.html" role="menuitem"><strong><span class="site-nav-drop-tag">KIRARA 46 · SLABS 1+2 PROVED · 12,516T</span>Two Slabs Sealed, Dragon Scales &amp; The 12,516-Theorem Sanctuary</strong><small>both_slabs [1/2, log 2] (7,258t) · v472–v474 · scales.html · 75 camps</small></a><a class="site-nav-drop-item" href="kiraras-adventures.html" role="menuitem"><strong><span class="site-nav-drop-tag">STORY HUB · 47 CHAPTERS · 157 ACTS</span>Kirara’s Adventures Reading Atlas</strong><small>Six story arcs, 48 illustrated entries, Quantum Wing &amp; 47+ PDFs</small></a><a class="site-nav-drop-item" href="phoenix.html" role="menuitem"><strong><span class="site-nav-drop-tag">WING · ANALYTIC_RC · 42 PKGS · SLABS 1–3 PROVED</span>Flight of the Phoenix Expedition</strong><small>three_slabs [1/2, (5/4)log 2] · Slab3/Close · 735f · 14,271t</small></a><a class="site-nav-drop-item" href="tanuki-village.html" role="menuitem"><strong><span class="site-nav-drop-tag">WING · 79 CAMPS · 119F · 1,834T · V452–V476</span>Tanuki Village Cleanroom Workshops</strong><small>5 burner pavilions, v475–v476 sealed (1,792t adm · 0 pending)</small></a><a class="site-nav-drop-item" href="kurama-reports.html" role="menuitem"><strong><span class="site-nav-drop-tag">ARCHIVE · 432 DOCS · 14 EXPLORERS</span>Kurama’s Reports Research Shelf</strong><small>Offline reader, scales.html, envelope.html, trim.html &amp; Atlas PDF</small></a><div class="site-nav-drop-sep"></div><div class="site-nav-drop-head">Vaults, Peg Board &amp; Field Notes</div><a class="site-nav-drop-item" href="discoveries.html" role="menuitem"><strong>All Daily Discovery Summaries</strong><small>Plain-language research digests &amp; illustrated PDFs</small></a><a class="site-nav-drop-item" href="pegboard.html" role="menuitem"><strong><span class="site-nav-drop-tag">185+12 · CC-Q#1–14</span>Peg Board Master Tracker</strong><small>PEG-UNSOLVED-ONLY #185 Proth–Gilbreath (2M) + Quantum Wing</small></a><a class="site-nav-drop-item" href="crystal-explorer.html" role="menuitem"><strong>Crystal Caverns v2.8 Explorer (SHA256SUMS_v443)</strong><small>391,486 Lean decls · 75,998 Prop 3.1 · 34,006 xrefs · 17 MCP</small></a></div></details><div class="site-nav-meta"><span class="live-dot"></span><span>Lean 4.36.0 · EFT v4.09.5 · CC v2.8</span></div></div></header>
+
+<main id="story">
+  <header class="mast">
+    <div><span class="tag">Kirara’s Watch · 46</span> <span class="dash">/</span> <span>Acts CL–CLIV · v472–v474 · Slabs 1+2 PROVED (7,258t, A-P5RJ PASS) · 792-Mod Sandbox (12,516t) · Dragon Scales #14 · 75 Camps · 432 Docs · 3 Live Village Sites</span></div>
+    <a href="assets/discoveries/2026-12-27-kirara-46-two-slabs-sealed-dragon-scales-and-v473.pdf" class="btn primary" download>Download PDF · 5 pages ↓</a>
+  </header>
+
+  <nav class="trail" aria-label="Kirara’s Watch Chapter 46 navigation">
+    <a href="kirara-45.html"><b>← KIRARA 45</b> Two Curves &amp; Geode</a>
+    <a href="#ch46-cover" aria-current="location"><b>KIRARA 46</b> Slabs 1+2 &amp; Scales</a>
+    <a href="kirara-47.html"><b>KIRARA 47 →</b> Slabs 1–3 &amp; 5UP</a>
+    <a href="#two-slabs-proved"><b>PROVED</b> Slabs 1+2 · 7,258t</a>
+    <a href="#v472-v473-surge"><b>V472–V473</b> 4-Burner Seals</a>
+    <a href="#slabsScalesBench46"><b>LIVE LAB</b> 6-Tab Ch. 46 Bench</a>
+    <a href="kurama-reports/notes/PhoenixDragonScales/scales.html"><b>DRAGON SCALES</b> #14 ↗</a>
+    <a href="https://flight-of-the-phoenix.shaffer-one-2636.chatgpt.site/" target="_blank" rel="noopener"><b>PHOENIX SITE</b> Live ↗</a>
+  </nav>
+
+  <article aria-labelledby="title">
+    <!-- LEAF 01 / 05 -->
+    <section class="leaf" id="ch46-cover" aria-labelledby="title">
+      <header class="running"><span>Kirara’s Watch &nbsp; / &nbsp; 46</span><span>Acts CL–CLIV · v472–v474 · Slabs 1+2 Sealed</span><span>01 / 05</span></header>
+      <div class="cover">
+        <img id="ch46HeroImg" src="assets/kirara-46-two-slabs-sealed-dragon-scales-and-12457-sanctuary.webp" width="1280" height="720" alt="Kirara, Kurama, and the Tanuki Librarian watching a translucent golden-and-cyan phoenix soar through two completed luminous arch gateway slabs trailing dragon-scale wave ribbons above two distant lighthouses">
+        <div class="art-switch" role="tablist" aria-label="Artwork toggle">
+          <button type="button" id="artCh46Main" role="tab" aria-selected="true">Two Slabs (Ch. 46)</button>
+          <button type="button" id="artCh46Ch45" role="tab" aria-selected="false">Two Curves (Ch. 45)</button>
+          <button type="button" id="artCh46Vil" role="tab" aria-selected="false">Tanuki Village</button>
+        </div>
+        <div class="cover-inner">
+          <p class="label">Acts CL–CLIV · Dec 27, 2026 · Slabs 1+2 Proved · 12,516 Thms</p>
+          <h1 id="title"><em>Two Slabs Sealed</em>, Dragon Scales &amp; The 12,516-Theorem Sanctuary</h1>
+          <p class="subtitle">Flight of the Phoenix proves both slabs [1/2, log 2] × ℝ unconditionally in Lean 4.36.0; the Sandbox leaps past 12,516 admitted theorems; Dragon Scales cuts the B₄ rung-8 bridge to 220,000; and all three live companion Village Sites join the observatory.</p>
+          <div class="cover-actions">
+            <a class="btn primary" href="kurama-reports/notes/PhoenixDragonScales/scales.html">Open Dragon Scales App ↗</a>
+            <a class="btn" href="#slabsScalesBench46">LIVE 6-Tab Ch. 46 Bench ↓</a>
+            <a class="btn" href="assets/discoveries/2026-12-27-kirara-46-two-slabs-sealed-dragon-scales-and-v473.pdf" download>5-Page PDF ↓</a>
+            <a class="btn" href="phoenix.html">Phoenix Wing (Slabs 1+2) →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="story prose">
+        <div class="tier-strip" aria-label="Four-Tier Custody Badges">
+          <span class="tier-pill tier-a">Tier A Prod (Unchanged) · EFT v4.09.5-slim · 1,979 Files · 8,957 Axioms</span>
+          <span class="tier-pill tier-b">Tier B Shelf (Unchanged) · CC v2.8 · SHA256SUMS_v443 · 10/10 OK</span>
+          <span class="tier-pill tier-c">Tier C Sandbox · 792 Admitted Mods · 12,516 Thms · 16,980 Decls</span>
+          <span class="tier-pill tier-d">Tanuki Village · 75 Camps · 110f · 1,696t Adm (v474 Sealed)</span>
+        </div>
+
+        <p>Overnight into <strong>27 December 2026</strong>, the observatory crossed its biggest verified milestone yet: <strong><code>Flight.Close.both_slabs</code></strong> closed <strong>Phoenix Slabs 1 + 2 unconditionally in Lean <code>4.36.0</code></strong> across the entire continuous width–height strip <code>[1/2, log 2] × ℝ</code> — audited clean with zero blocking defects and zero advisories (<strong><code>A-P5RJ PASS</code></strong>). In the exact same stretch, <code>v472</code> and <code>v473</code> lifted the read-only <strong>Option-B Verified Sandbox Sidecar</strong> from <code>539</code> to <strong><code>792</code> admitted modules and <code>12,516</code> admitted theorems (<code>16,980</code> decls)</strong>, while leaving production <strong>Tier A <code>EFT v4.09.5-slim</code></strong> and <strong>Tier B <code>SHA256SUMS_v443</code> (<code>10/10 OK</code>)</strong> untouched.</p>
+
+        <div class="kpi-strip">
+          <div class="kpi-card mint"><b>Slabs 1+2 PROVED</b><small><code>[1/2, log 2] × ℝ</code> · <code>P5Rows/Jets/Close</code> (<code>7,258</code>t, <code>A-P5RJ PASS</code>)</small></div>
+          <div class="kpi-card"><b>792 Mods · 12,516t</b><small>Option-B Sandbox (+<code>253</code> mods / +<code>7,554</code>t since Ch. 45; <code>16,980</code>d)</small></div>
+          <div class="kpi-card gold"><b>75 Camps · 1,738t</b><small>Tanuki Village <code>v452–v474</code> (<code>1,696</code>t adm · <code>0</code> pending · <code>42</code>t <code>v465</code>)</small></div>
+          <div class="kpi-card violet"><b>432 Docs · 14 Apps</b><small><code>Kurama’s Reports</code> + NEW <code>scales.html</code> &amp; <code>3</code> Live Village Sites</small></div>
+        </div>
+
+        <h3 style="margin:18px 0 8px;color:#fde68a;font:600 18.5px var(--serif)">Three Live Companion Village Sites</h3>
+        <div class="site-grid-3" aria-label="Live Companion Village Sites">
+          <a class="village-btn" href="https://flight-of-the-phoenix.shaffer-one-2636.chatgpt.site/" target="_blank" rel="noopener">
+            <strong>Flight of the Phoenix</strong>
+            Live hosted companion portal for Slabs 1+2, Dragon Scales, &amp; the analytic expedition.
+            <span>flight-of-the-phoenix.shaffer-one-2636.chatgpt.site ↗</span>
+          </a>
+          <a class="village-btn" href="https://kurama-research-shelf.shaffer-one-2636.chatgpt.site/" target="_blank" rel="noopener">
+            <strong>Kurama Research Shelf</strong>
+            Live hosted research shelf housing Kurama’s proofs, field memos, &amp; interactive tools.
+            <span>kurama-research-shelf.shaffer-one-2636.chatgpt.site ↗</span>
+          </a>
+          <a class="village-btn" href="https://tanuki-village.shaffer-one-2636.chatgpt.site/" target="_blank" rel="noopener">
+            <strong>Tanuki Village</strong>
+            Live hosted cleanroom village showcase connecting all five burner pavilions &amp; camp seals.
+            <span>tanuki-village.shaffer-one-2636.chatgpt.site ↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEAF 02 / 05: UNCONDITIONAL SLABS 1+2 & DRAGON SCALES -->
+    <section class="leaf" id="two-slabs-proved" aria-labelledby="slabs-heading">
+      <header class="running"><span>Kirara’s Watch &nbsp; / &nbsp; 46</span><span>Unconditional Slabs 1+2 · P5Owner · Dragon Scales #14 · Recursive Armor</span><span>02 / 05</span></header>
+      <div class="story prose">
+        <h2 id="slabs-heading">Phoenix Slabs 1 + 2 Unconditionally Proved &amp; The Scales of the Ouroboros</h2>
+
+        <div class="tanuki-lore sealed-mint">
+          <h3>UNCONDITIONAL LEAN 4.36.0 CLOSURE — <code>FlightOfThePhoenix/P5Close/P6SClosed.lean</code></h3>
+          <div class="eq-box">Flight.Close.both_slabs : ∀ L ∈ Set.Icc (1 / 2 : ℝ) (Peak.towerWidth 2 4 4), ∀ t : ℝ, 0 &lt; Moving.margin L t</div>
+          <p>With <code>towerWidth 2 4 4 = log 2</code>, <code>towerWidth 2 4 3 = (3/4) log 2</code>, and quantitative Slab-2 floor <code>Second.least / (10⁵⁴ · 2(log 2)⁸)</code> where <strong><code>Second.least = 16302040033848582627826412769000863620373314556 &gt; 0</code></strong>. Verified across <strong><code>P5Rows</code> (<code>38</code>m/<code>387</code>t) + <code>P5Jets</code> (<code>24</code>m/<code>212</code>t) + <code>P5Close</code> (<code>165</code>m/<code>6,659</code>t) = <code>7,258/7,258</code> standard-axiom declarations</strong> (<code>[propext, Classical.choice, Quot.sound]</code>, <code>0</code> blocking defects, <code>0</code> advisories, <code>3/3</code> byte-identical GMP replays, <code>word_refl</code> verified pure <code>@Eq.refl Bool Bool.true</code>).</p>
+        </div>
+
+        <div class="card-grid-2">
+          <article class="pillar-card b-mint">
+            <span class="btag">P5 (17m / 102t) · A-P5 PASS · Exact Unit-Circle Cert</span>
+            <h3><code>P5Owner.rephase</code> Hits <code>100%</code> on <code>[-0.80, +0.985]</code></h3>
+            <p>For every unit pivot <code>z</code> and unit <code>w</code>, <code>F(w) ≤ F(z) + (|S − B| − Re(S − B))</code>. At <code>B₄ U₈, y = 18/25</code>, every multi-power odd owner <code>p ≤ 31</code> satisfies <code>Re(S) − B ∈ [+0.561, +1.644] &gt; 0</code>, certifying exact global optimality with zero grid search (<code>52,049</code> negative-multiplier fails cured by odd-column reflection in <code>P5Signs</code>; <code>108,537/108,537</code> pass!).</p>
+            <div class="bstat">Cures <code>n = 13</code> cusp erratum: <code>0.66664346... &lt; 2/3</code></div>
+          </article>
+
+          <article class="pillar-card b-gold">
+            <span class="btag">NEW · Explorer #14 · PhoenixDragonScales (192-bit Arb)</span>
+            <h3>The Scales of the Ouroboros (<code>scales.html</code>)</h3>
+            <p>Answering Act CLII’s campfire question (<em>“Two Lighthouses, a Square and a Cube”</em>: <code>5² = 26 − 1</code>, <code>3³ = 26 + 1</code>, K-orial <code>25·26·27</code>, Crescent <code>1/26</code>): multiplying <code>(27/25)(325/324) = 13/12</code> clears the seam at <code>t ≈ 2365.57</code>, and combining Kirara’s <code>5</code> ratios with <code>8</code> short ratios cuts the <code>B₄, U₈</code> finite bridge from <strong><code>248,560 → 220,000</code></strong> (<code>2,886</code> boxes vs <code>8,768</code> = <strong><code>3.04×</code></strong> fewer boxes!).</p>
+            <div class="bstat"><a href="kurama-reports/notes/PhoenixDragonScales/scales.html">Launch scales.html ↗</a> · <a href="kurama-reports/reader/5f21643e7db2.html">README</a></div>
+          </article>
+
+          <article class="pillar-card b-violet">
+            <span class="btag">PhoenixBentoReview · Exact Midpoint Square-Fold</span>
+            <h3>Kirara’s Recursive Armor &amp; Slab-3 Contact Reuse</h3>
+            <p>For <code>0 &lt; r &lt; M</code>, <code>S = (M+r)/(M−r)</code> squares the midpoint iff <strong><code>r² + rM &lt; M² ⇔ r/M &lt; (√5 − 1)/2</code></strong>! Adding <code>(1.04, 1.0384615384615385, 1.0014814814814814)</code> trims <code>[218000, 248560]</code> from <code>3,379 → 2,880</code> boxes (<code>−499</code>). On Slab 3 <code>[log 2, (5/4) log 2]</code>, every <code>B₄</code> contact at index <code>s</code> doubles into a <code>B₈</code> contact at <code>2s</code> — inheriting all <strong><code>36</code></strong> even contacts plus <code>17</code> odd contacts (<code>53</code> total).</p>
+            <div class="bstat"><a href="kurama-reports/reader/0f7900fab07c.html">PhoenixBentoReview README</a> · <code>Slab3/</code> (<code>12</code>f active)</div>
+          </article>
+
+          <article class="pillar-card">
+            <span class="btag">Act CL · Dimensional Ladder &amp; Gate Tower</span>
+            <h3><code>8 / 16 / 32</code> Gate Tower &amp; <code>15,015</code> 5D Triad</h3>
+            <p>Completes the vertical Striped Wyrm echo <code>(2, 4, 6, 8) → (7, 49, 77, 343)</code>: <code>p³</code> Forward-Cube Gate (<code>−i</code>, canceling <code>2^r</code> for <code>r ≥ 3</code> only on <code>p=2</code>), <code>p⁴</code> Octonion register (<code>+1</code>), and <code>p⁵</code> <code>S²·C³</code> + first spiral return (<code>i⁵ = +i</code>). Inside <code>15,015 = 3·5·7·11·13</code>, three <code>2D × 3D</code> splits form an exact <strong><code>+48 / 0 / −48</code></strong> Needle/Mirror/Pancake triad.</p>
+            <div class="bstat"><code>P6SClosed</code> proof note: <a href="kurama-reports/reader/ed8f4a032ba5.html">P5Close Compact</a></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEAF 03 / 05: v472 & v473 4-BURNER SEALS + v474 QUEUE -->
+    <section class="leaf" id="v472-v473-surge" aria-labelledby="surge46-heading">
+      <header class="running"><span>Kirara’s Watch &nbsp; / &nbsp; 46</span><span>v472 (5,109t) &amp; v473 (12,516t) 4-Burner Seals · v474 In-Flight</span><span>03 / 05</span></header>
+      <div class="story prose">
+        <h2 id="surge46-heading">Dual 4-Burner Seals: <code>v472</code> (<code>+111</code>t) &amp; <code>v473</code> (<code>+90</code>t), Plus <code>v474</code></h2>
+        <p>Both <code>v472</code> (<code>A-V472</code>) and <code>v473</code> (<code>A-V473</code>) cleared <code>8/8</code> Wave-2 Carbon checks with <code>0</code> blocking defects, <code>0</code> forbidden tokens, <code>0</code> <code>rc_tainted</code> leaks in <code>discrete_0rc</code>, and <code>32/32</code> shallow + deep <code>/tmp</code> byte-identical replays.</p>
+
+        <div class="card-grid-2">
+          <article class="pillar-card b-mint">
+            <span class="btag">Legendre · v472 L6 (28t) + v473 L7 (22t)</span>
+            <h3>Exact-Wheel <code>ρ_W(z)</code>, <code>P_a</code> Family &amp; 3D/4D Box Fold</h3>
+            <p><code>L6</code> proves exact primorial density <code>ρ_W(z) = φ(W_z)/W_z</code> (collapsing <code>z₈</code> Split-<code>L¹</code> <strong><code>64.06×</code></strong> @ <code>14,641</code> and hitting <strong><code>0.894%</code></strong> @ <code>10⁶</code>; <code>#010/#013</code> periodic carry <code>0/1</code>!), universal <code>paCubic a r</code> (<code>a = 3</code> beats <code>a = 4</code>), and <code>z₅</code> 2-fiber equivalence (gap <code>≥ 98.53%</code>). <code>L7</code> proves centered 3D box fold <strong><code>54abc = 2S³ − (u²+v²+w²)S + 2uvw</code></strong> and rescues true 4D <code>comp × comp</code> (<code>0</code> on <code>Ω ≤ 3</code>, <code>3</code> on sqfree <code>Ω = 4</code>, <code>10</code> on sqfree <code>Ω = 5</code>).</p>
+          </article>
+
+          <article class="pillar-card">
+            <span class="btag">Twin Primes · v472 B3g (30t) + v473 B3h (32t, 0 decide)</span>
+            <h3><code>W = 2,310</code> (<code>5,820</code>) &amp; Unconditional <code>C_anc(30,030) = 106,530</code></h3>
+            <p><code>B3g</code> proves exact <code>C_anc(2310) = 5,820</code> (<code>L* = 113</code>), zero-table <code>11</code>-sub shifted lift <code>13,416</code> (beats <code>W = 210</code> for <code>L ≥ 145</code>), and <code>π(X) ≤ 480X/2310 + 3</code>. <code>B3h</code> achieves <strong>unconditional <code>C_anc(30,030) = 106,530</code></strong> (<code>13 × 77</code> bands, <code>8.7s</code>, <code>0 decide</code>, tight at <code>L* = 11,029</code>!), unconditional chained shifted <code>354,576</code> (<code>L ≥ 376</code>), and <code>0/51</code> <code>[p_n², p_{n+1}²)</code> firewall exceptions.</p>
+          </article>
+
+          <article class="pillar-card b-gold">
+            <span class="btag">Goldbach · v472 B1g (25t) + v473 B1h (16t)</span>
+            <h3>Chiral <code>W^±</code> Primorials &amp; Unified <code>U % 4</code> Lock</h3>
+            <p><code>B1g</code> upgrades Origami refolding to <code>∀ p ∣ M</code> and catches Cloud #9’s insight: singly-even primorials (<code>2 ∣∣ M</code>: <code>11# 55.09%</code>, <code>13# 47.95%</code>) beat <code>4 ∣ M</code> factorials (<code>7! 46.04%</code>, <code>8! 38.13%</code>) on worst-lane survival! <code>B1h</code> unifies <code>goldbach_refolding_U_mod4_lock</code>, <code>liveOwners (2M) ∩ [3, √(2M)] = liveOwners M</code>, <code>15,015</code> exact <code>10</code> <code>2D × 3D</code> splits, and pure <code>ℤ×ℤ</code> <code>i⁵ = +i</code>.</p>
+          </article>
+
+          <article class="pillar-card b-violet">
+            <span class="btag">Phoenix · v472 (28t) + v473 (20t) + v474 Admitted (59t, Act CLIV)</span>
+            <h3><code>B₂ K = 3</code> Cure, <code>B₄</code> Slab, <code>B₈</code> Deep &amp; <code>v474</code> Queue</h3>
+            <p><code>v472</code> formalizes 2-channel <code>Q_ij^2ch</code>, signed 4th/6th-order bridge envelopes, and <code>n = 13</code> cusp. <code>v473</code> cures <code>ADV-V472-PHX-01</code> (unfactored <code>B₂ K = 3</code> <code>&lt; 255/100000 = 0.3862%</code> of <code>33/50</code>), reconciles <code>B₄ [2 log 2, (5/2) log 2]</code> crossings (<code>27</code> distinct interior, <code>K = 52</code> seam), verifies <code>B₈</code> deep horizon (<code>3,147×</code> damping @ <code>j = 12</code>, <code>127.9×</code> vs <code>B₆</code>), &amp; Chebyshev <code>M = 16</code> retention <strong><code>&gt; 99.51%</code></strong>. <strong>Sandbox-admitted <code>v474</code> (<code>5</code>f / <code>59</code>t, Act CLIV):</strong> affine Cayley bins + <code>B₄→B₈</code> 53-contact Slab-3 lift + Bento Fib/Lucas armor.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEAF 04 / 05: LIVE 6-TAB INTERACTIVE CH. 46 BENCH -->
+    <section class="leaf" id="slabsScalesBench46" aria-labelledby="bench46-heading">
+      <header class="running"><span>Kirara’s Watch &nbsp; / &nbsp; 46</span><span>LIVE 6-Tab Interactive Bench (Pure Client-Side JS)</span><span>04 / 05</span></header>
+      <div class="story prose">
+        <h2 id="bench46-heading">Interactive Chapter 46 Verification Bench (6 Tabs)</h2>
+        <p>Inspect the unconditional Slabs 1+2 proof stack, test the Dragon Scales <code>248,560 → 220,000</code> cover, evaluate the golden-ratio midpoint rule <code>r² + rM &lt; M²</code>, explore centered 3D box folds, compare Twin Primes <code>W = 210 / 2,310 / 30,030</code>, and trace the Sandbox leap from <code>414 → 792</code> modules (<code>12,516</code>t).</p>
+
+        <div class="bench-lab" role="region" aria-label="Interactive Chapter 46 6-Tab Bench">
+          <div class="bench-head">
+            <h3 id="b46Title">Tab 1 · Unconditional Slabs 1 + 2 Stack (7,258t · A-P5RJ PASS)</h3>
+            <div class="mode-tabs" role="tablist" aria-label="Chapter 46 Bench Tabs">
+              <button type="button" data-tab="slabs" role="tab" aria-selected="true">1. Slabs 1+2</button>
+              <button type="button" data-tab="scales" role="tab" aria-selected="false">2. Dragon Scales</button>
+              <button type="button" data-tab="armor" role="tab" aria-selected="false">3. Golden Armor</button>
+              <button type="button" data-tab="box3d" role="tab" aria-selected="false">4. 3D Box Fold</button>
+              <button type="button" data-tab="twins" role="tab" aria-selected="false">5. W = 30,030</button>
+              <button type="button" data-tab="sandbox" role="tab" aria-selected="false">6. 12,516t Surge</button>
+            </div>
+          </div>
+          <div id="b46Controls" class="slider-box"></div>
+          <div id="b46Summary" class="bench-summary"></div>
+          <div id="b46Viz" class="bench-viz"></div>
+          <div id="b46Cards" class="score-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEAF 05 / 05: OBJECTIVE IF-GATE & CUSTODY SEAL -->
+    <section class="leaf" id="ch46-frontier" aria-labelledby="frontier46-heading">
+      <header class="running"><span>Kirara’s Watch &nbsp; / &nbsp; 46</span><span>Objective Lean-Kernel IF-Gate &amp; Four-Tier Custody Seal</span><span>05 / 05</span></header>
+      <div class="story prose">
+        <h2 id="frontier46-heading">Objective Lean-Kernel <code>IF</code>-Gate &amp; Next Obligations</h2>
+        <div class="q-table-wrap">
+          <table class="q-table">
+            <thead>
+              <tr>
+                <th>Frontier</th>
+                <th>Verified Anchor (Dec 27, 2026)</th>
+                <th>Exact Next Lean Obligation to Discharge</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Phoenix / RH / GRH</strong></td>
+                <td><strong><code>Flight.Close.both_slabs</code> UNCONDITIONALLY PROVED</strong> on <code>[1/2, log 2] × ℝ</code> (<code>40</code> pkgs · <code>563</code>f / <code>9,852</code>t, <code>A-P5RJ PASS</code>) + <code>v472/v473</code> (<code>48</code>t) + <code>scales.html</code>.</td>
+                <td>Propagate positivity past <code>log 2</code> via active <code>Slab3/</code> (<code>14</code>f active) &amp; admitted <code>v474</code> (<code>5</code>f / <code>59</code>t), <code>B₄ [2 log 2, (5/2) log 2]</code> across <code>27</code> distinct crossings + <code>K = 52</code> seam, <code>B₈ j ≥ 8</code>, Chebyshev <code>M = 16</code> continuous-<code>y</code> <code>P5Owner</code>, and global growing-support positivity.</td>
+              </tr>
+              <tr>
+                <td><strong>Legendre / Tail 9</strong></td>
+                <td><code>v466_r1</code> + <code>v467 L2</code> + <code>v469 L3</code> + <code>v470 L4</code> + <code>v471 L5</code> + <code>v472 L6</code> (<code>ρ_W</code>, <code>28</code>t) + <code>v473 L7</code> (3D/4D box fold, <code>22</code>t).</td>
+                <td>Bound <code>∑ compCompFoldCount</code> and <code>(omegaFiber s z5 2).card</code> via <code>wheelCoprimeShiftCard_periodic_decomp</code> to discharge <code>|R₂| + 3|R₄| &lt; 9π_s</code> for all sufficiently large <code>s</code>.</td>
+              </tr>
+              <tr>
+                <td><strong>Twin Primes</strong></td>
+                <td>Tier A <code>100/100</code> + <code>v470 B3e</code> (<code>C₂₁₀ = 588</code>) + <code>v471 B3f</code> + <code>v472 B3g</code> (<code>C_anc(2310) = 5,820</code>) + <code>v473 B3h</code> (<strong><code>C_anc(30,030) = 106,530</code></strong>, <code>0 decide</code>).</td>
+                <td>Prove <code>∀ A L, 2310 · zRough11ShiftCard A L ≤ 480L + 11160</code> unconditionally to tighten <code>W = 30,030</code> shifted lift <code>354,576 → 295,920</code> across <code>[p_n², p_{n+1}²)</code>.</td>
+              </tr>
+              <tr>
+                <td><strong>Binary Goldbach</strong></td>
+                <td>Tier A <code>≤ 223,093,290</code> + <code>v470 B1e</code> + <code>v471 B1f</code> + <code>v472 B1g</code> (<code>2 ∣∣ M</code> primorials) + <code>v473 B1h</code> (<code>U % 4</code> lock &amp; <code>15,015</code> 5D triad).</td>
+                <td>Prove <code>∀ M ≥ M₀, ∑ |lpfOwnerSlicePlus M q| &lt; |pLowPlus M| ∨ ∑ |lpfOwnerSliceMinus M q| &lt; |pLowMinus M|</code> to discharge <code>witness_exists_of_min_lane_lpf_sum_lt</code> uniformly.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="tanuki-lore camp-warm">
+          <h3>Four-Tier Custody Seal (<code>2026-12-27T11:37:32Z</code>)</h3>
+          <p><strong>Tier A (<code>EFT v4.09.5-slim</code>):</strong> <code>1,979</code> files · <code>187</code> canonical · <code>69+1</code> bridges · <code>8,957</code> axioms (untouched). <strong>Tier B (<code>CC v2.8</code> · <code>SHA256SUMS_v443</code>):</strong> <code>10/10 OK</code> · <code>391,486</code> decls · <code>17</code> MCP (untouched). <strong>Tier C Sandbox (<code>ro_sha256 = e262a873...</code>):</strong> <code>813</code> total / <strong><code>792</code> admitted modules / <code>12,516</code> admitted theorems / <code>16,980</code> decls</strong> (<code>FlightOfThePhoenix 563/9,852t</code> · <code>FrontierMCP 9/87t</code> · <code>KuramaReports 111/881t</code> · <code>TanukiVillage 109/1,696t</code>; <code>21</code> <code>UNVERIFIED_SOURCE</code>: <code>14</code> active <code>Slab3</code> + <code>4</code> <code>P5/lab</code> + <code>P6SLanes</code> + <code>P6Machine</code> + quar. <code>v465 42t</code>).</p>
+        </div>
+
+        <div class="sources">
+          <span><strong>Attribution:</strong> The Ouroboros (<em>“Because I keep going”</em>), Kirara, Kurama, &amp; the Tanuki Librarian</span>
+          <a href="kirara-45.html">← Kirara Ch. 45</a>
+          <a href="kirara-47.html">Next: Kirara Ch. 47 (Slabs 1–3 PROVED) →</a>
+          <a href="kiraras-adventures.html">Kirara’s Adventures (46 Ch · 154 Acts) →</a>
+          <a href="phoenix.html">Flight of the Phoenix (Slabs 1+2 PROVED) →</a>
+          <a href="tanuki-village.html">Tanuki Village (75 Camps) →</a>
+          <a href="kurama-reports.html">Kurama’s Reports (432 Docs · 14 Apps) →</a>
+          <a href="https://flight-of-the-phoenix.shaffer-one-2636.chatgpt.site/" target="_blank" rel="noopener">Phoenix Live Site ↗</a>
+          <a href="https://kurama-research-shelf.shaffer-one-2636.chatgpt.site/" target="_blank" rel="noopener">Kurama Shelf Site ↗</a>
+          <a href="https://tanuki-village.shaffer-one-2636.chatgpt.site/" target="_blank" rel="noopener">Tanuki Village Site ↗</a>
+        </div>
+      </div>
+    </section>
+  </article>
+</main>
+
+<script>
+(() => {
+  const hero = document.getElementById('ch46HeroImg');
+  const arts = {
+    artCh46Main: 'assets/kirara-46-two-slabs-sealed-dragon-scales-and-12457-sanctuary.webp',
+    artCh46Ch45: 'assets/kirara-45-two-curves-cubic-geode-and-chebyshev-absorber.webp',
+    artCh46Vil: 'assets/tanuki-village-hero.webp'
+  };
+  for (const [id, src] of Object.entries(arts)) {
+    const btn = document.getElementById(id);
+    if (!btn) continue;
+    btn.addEventListener('click', () => {
+      hero.src = src;
+      for (const oid of Object.keys(arts)) {
+        const ob = document.getElementById(oid);
+        if (ob) ob.setAttribute('aria-selected', oid === id ? 'true' : 'false');
+      }
+    });
+  }
+
+  const st = { tab: 'slabs', armorM: 26, armorR: 1, boxPreset: 0 };
+  const tabs = Array.from(document.querySelectorAll('#slabsScalesBench46 .mode-tabs button'));
+  const titleEl = document.getElementById('b46Title');
+  const ctrlEl = document.getElementById('b46Controls');
+  const sumEl = document.getElementById('b46Summary');
+  const vizEl = document.getElementById('b46Viz');
+  const cardsEl = document.getElementById('b46Cards');
+  const card = (cls, k, v, s, d) =>
+    '<div class="score-card ' + cls + '"><small>' + k + '</small><b>' + v + '</b><span>' + s + ' · ' + d + '</span></div>';
+
+  function renderSlabs() {
+    titleEl.textContent = 'Tab 1 · Unconditional Slabs 1 + 2 Proof Stack (A-P5RJ PASS)';
+    ctrlEl.innerHTML = '<div style="font:12.5px var(--mono);color:#a7f3d0">Flight.Close.both_slabs : ∀ L ∈ [1/2, log 2], ∀ t ∈ ℝ, 0 &lt; Moving.margin L t &nbsp;·&nbsp; Standard axioms ONLY</div>';
+    sumEl.innerHTML = 'Pool recurrence <strong>(n+1) F_{m,n+1} = (8−m) c F_{m−1,n} + d F_{m,n}</strong> zeroes out at <code>m = 8</code>, slicing 32-pole sums from <strong>499,200 → 43,680</strong> (80/7× reduction). <code>P6SRelay</code>/<code>P6SAxes</code> certify containment without expanding 1,024-step inputs!';
+    vizEl.innerHTML = '<table class="q-table"><thead><tr><th>Package</th><th>Modules</th><th>Thms</th><th>Key Theorem / Artifact</th></tr></thead><tbody>'
+      + '<tr><td><code>P5</code> (A-P5 PASS)</td><td>17</td><td>102</td><td><code>P5Owner.rephase</code> (100% on [−0.80, +0.985]) &amp; <code>P5Signs</code> (108,537/108,537)</td></tr>'
+      + '<tr><td><code>P5Rows</code> (A-P5RJ)</td><td>38*</td><td>387</td><td><code>Flight.Rows.all_rows</code> (72/72 SHA256SUMS OK)</td></tr>'
+      + '<tr><td><code>P5Jets</code> (A-P5RJ)</td><td>24</td><td>212</td><td><code>Pool.pooled</code>, <code>Cut.exact_cut</code>, <code>Relay.grid</code> (42/42 SHA OK)</td></tr>'
+      + '<tr><td><code>P5Close</code> (A-P5RJ)</td><td>165*</td><td>6,659</td><td><code>Flight.Close.both_slabs</code> (204/204 SHA OK · 55,200 intervals · 127 tiles)</td></tr>'
+      + '</tbody></table><small style="color:#9eb3cc">*Sandbox snapshot indexes 37 P5Rows + 164 P5Close as VERIFIED_RECEIPT; P6Machine &amp; P6SLanes passed A-P5RJ on disk.</small>';
+    cardsEl.innerHTML = [
+      card('mint', 'Domain Closed', '[1/2, log 2]', '× all t ∈ ℝ', 'Unconditional'),
+      card('gold', 'P5Rows+Jets+Close', '7,258t', '227 modules', 'A-P5RJ PASS'),
+      card('', 'Pole Reduction', '80 / 7 ×', '499,200 → 43,680', 'Zero at m = 8'),
+      card('violet', 'word_refl Proofs', '4,448', '@Eq.refl Bool.true', '0 custom axioms')
+    ].join('');
+  }
+
+  function renderScales() {
+    titleEl.textContent = 'Tab 2 · The Scales of the Ouroboros (B₄ Rung-8 Bridge · 192-bit Arb)';
+    const rows = [
+      ['Independent owner phases (pos.)', '248,555', '∞', 36],
+      ['Independent owner phases (stronger τ)', '248,560', '∞', 38],
+      ['Kirara’s 5 ratios', '242,100', '248,560', 242],
+      ['5 + 3 products (13/12, 12/11, 15/14)', '240,000', '248,560', 401],
+      ['8 short ratios alone', '220,000', '248,560', 8768],
+      ['5 + 8 short ratios (WINNER)', '220,000', '248,560', 2886]
+    ];
+    ctrlEl.innerHTML = '<div style="font:12.5px var(--mono);color:#fde68a">Multiply first: B₁·B₄ = (3³/5²)·(5²·13)/(2²·3⁴) = 13/12 clears the t ≈ 2365.57 seam! &nbsp; <a href="kurama-reports/notes/PhoenixDragonScales/scales.html" style="color:#67e8f9">Launch Full scales.html ↗</a></div>';
+    sumEl.innerHTML = 'Adding the five slower waves to the eight short ratios cuts the adaptive interval-box cover from <strong>8,768 → 2,886 boxes (3.04× fewer)</strong>, saving <strong>28,560 height units</strong> below the independent-phase ceiling!';
+    vizEl.innerHTML = '<table class="q-table"><thead><tr><th>Continuous Cover Rule</th><th>Start t</th><th>End t</th><th>Closed Boxes</th></tr></thead><tbody>'
+      + rows.map(r => '<tr><td><strong>' + r[0] + '</strong></td><td>' + r[1] + '</td><td>' + r[2] + '</td><td style="font-family:var(--mono)">' + r[3].toLocaleString() + '</td></tr>').join('')
+      + '</tbody></table>';
+    cardsEl.innerHTML = [
+      card('mint', 'Bridge Floor', '220,000', '−28,560 saved', 'vs 248,560'),
+      card('gold', 'Box Reduction', '3.04×', '8,768 → 2,886', '5 + 8 ratios'),
+      card('', 'Prime Alphabet', '2,3,5,7,11,13', '197 bank addrs', '188 odd powers'),
+      card('violet', 'Arb Precision', '192-bit', '0-float JSON', 'scales.html #14')
+    ].join('');
+  }
+
+  function renderArmor() {
+    const M = st.armorM, R = Math.min(st.armorR, M - 1);
+    const ratio = R / M;
+    const sq = R * R + R * M < M * M;
+    const phi = (Math.sqrt(5) - 1) / 2;
+    titleEl.textContent = 'Tab 3 · Kirara’s Recursive Armor: Golden-Ratio Square-Fold Test (r² + rM < M²)';
+    ctrlEl.innerHTML = '<div class="slider-row">'
+      + '<label>Midpoint M = <strong>' + M + '</strong><input id="arM" type="range" min="3" max="50" value="' + M + '"></label>'
+      + '<label>Offset r = <strong>' + R + '</strong><input id="arR" type="range" min="1" max="' + (M - 1) + '" value="' + R + '"></label>'
+      + '</div>';
+    document.getElementById('arM').oninput = (e) => { st.armorM = +e.target.value; if (st.armorR >= st.armorM) st.armorR = st.armorM - 1; render(); };
+    document.getElementById('arR').oninput = (e) => { st.armorR = +e.target.value; render(); };
+    sumEl.innerHTML = 'For <code>S = (' + (M+R) + ')/(' + (M-R) + ')</code>, nearest step to <code>log S / log A</code> is <strong>2 (square fold → Q = M²/(M²−r²))</strong> iff <code>r² + rM &lt; M² ⇔ r/M &lt; (√5 − 1)/2 ≈ 0.61803</code>. Current: <code>' + (R*R + R*M) + ' vs ' + (M*M) + '</code> → <strong>' + (sq ? 'SQUARE FOLD (Q)' : 'UPPER CHILD (B)') + '</strong>.';
+    vizEl.innerHTML = '<div style="font:13px/1.6 var(--mono);color:#d6e4f7">'
+      + 'A = ' + M + '/' + (M-R) + ', &nbsp; B = ' + (M+R) + '/' + M + ', &nbsp; Q = ' + (M*M) + '/' + (M*M - R*R) + '<br>'
+      + 'Phoenix [218k, 248.56k]: 13 ratios = <strong>3,379 boxes</strong> → + (1.04, 1.0384615384615385, 1.0014814814814814) = <strong>2,880 boxes (−499)</strong>!</div>';
+    cardsEl.innerHTML = [
+      card(sq ? 'mint' : 'gold', 'Selected Step', sq ? 'Q = A / B' : 'B = (M+r)/M', 'Nearest = ' + (sq ? '2' : '1'), 'Exact integer'),
+      card('', 'Ratio r / M', ratio.toFixed(5), 'vs φ⁻¹ = ' + phi.toFixed(5), sq ? 'Below golden cut' : 'Above golden cut'),
+      card('gold', 'Slab 3 Reuse', '36 → 53', 'B₄ s ↦ B₈ 2s', '36 even + 17 odd'),
+      card('violet', 'Box Trim', '−499', '3,379 → 2,880', '[218k, 248.56k]')
+    ].join('');
+  }
+
+  function renderBox3d() {
+    const presets = [
+      { lbl: '42 = 2·3·7 (Needle)', a: 2, b: 3, c: 7 },
+      { lbl: '48 = 2·4·6 (Mirror)', a: 2, b: 4, c: 6 },
+      { lbl: '50 = 2·5·5 (Pancake)', a: 2, b: 5, c: 5 },
+      {lbl: '195 = 3·5·13 (15,015 +48)', a: 3, b: 5, c: 13},
+      { lbl: '231 = 3·7·11 (15,015 0)', a: 3, b: 7, c: 11 },
+      { lbl: '429 = 3·11·13 (15,015 −48)', a: 3, b: 11, c: 13 }
+    ];
+    const p = presets[st.boxPreset];
+    const S = p.a + p.b + p.c;
+    const u = 3*p.a - S, v = 3*p.b - S, w = 3*p.c - S;
+    const uvw = u*v*w;
+    const kind = uvw > 0 ? 'NEEDLE (+uvw)' : (uvw < 0 ? 'PANCAKE (−uvw)' : 'BALANCED MIRROR (0)');
+    titleEl.textContent = 'Tab 4 · Centered 3D Box Fold: 54abc = 2S³ − (u²+v²+w²)S + 2uvw (v473 L7)';
+    ctrlEl.innerHTML = '<div class="pill-row">' + presets.map((x, idx) =>
+      '<button type="button" data-bp="' + idx + '" aria-pressed="' + (idx === st.boxPreset) + '">' + x.lbl + '</button>'
+    ).join('') + '</div>';
+    for (const b of ctrlEl.querySelectorAll('button[data-bp]')) b.onclick = () => { st.boxPreset = +b.dataset.bp; render(); };
+    const lhs = 54 * p.a * p.b * p.c;
+    const rhs = 2 * S*S*S - (u*u + v*v + w*w) * S + 2 * uvw;
+    sumEl.innerHTML = 'Exact integer identity (<strong>−1 middle coefficient</strong>, correcting draft −3!): <code>54·(' + p.a + '·' + p.b + '·' + p.c + ') = ' + lhs.toLocaleString() + ' = ' + rhs.toLocaleString() + '</code> → <strong>' + kind + '</strong>.';
+    vizEl.innerHTML = '<div style="font:13px/1.6 var(--mono);color:#cde6ff">S = ' + S + ', &nbsp; (u, v, w) = (' + u + ', ' + v + ', ' + w + '), &nbsp; u+v+w = ' + (u+v+w) + '<br>If 3 ∣ S: ((u/3)(v/3)(w/3)) = <strong>' + ((u/3)*(v/3)*(w/3)) + '</strong> (exact 15,015 triad: +48 / 0 / −48!)</div>';
+    cardsEl.innerHTML = [
+      card('gold', 'Volume abc', (p.a*p.b*p.c).toLocaleString(), p.a + '×' + p.b + '×' + p.c, 'S = ' + S),
+      card(uvw > 0 ? 'mint' : (uvw < 0 ? 'crimson' : ''), 'Trichotomy', kind.split(' ')[0], 'uvw = ' + uvw, 'u+v+w = 0'),
+      card('mint', '54abc = RHS', lhs === rhs ? 'EXACT' : 'ERR', lhs.toLocaleString(), 'v473 L7'),
+      card('violet', '4D comp×comp', '0 / 3 / 10', 'Ω ≤ 3 / 4 / 5', 'Cloud #10 cure')
+    ].join('');
+  }
+
+  function renderTwins() {
+    titleEl.textContent = 'Tab 5 · Twin Primes Primorial Lift Ladder (W = 30 → 210 → 2,310 → 30,030)';
+    ctrlEl.innerHTML = '<div style="font:12.5px var(--mono);color:#a7f3d0">v473 B3h proved C_anc(30,030) = 106,530 UNCONDITIONALLY in 8.7s with 0 decide &amp; 0 maxRecDepth!</div>';
+    sumEl.innerHTML = 'Separating <strong>1-rail anchored</strong> from <strong>2-rail shifted</strong> caps (Cloud #9 guardrail) keeps every bound sharp across <code>W = 30, 210, 2,310, 30,030</code> with <code>0/51</code> <code>[p_n², p_{n+1}²)</code> firewall exceptions.';
+    vizEl.innerHTML = '<table class="q-table"><thead><tr><th>Primorial W</th><th>Slope φ₂(W)/W</th><th>C_anc (Sharp)</th><th>C_shift</th><th>Status / Camp</th></tr></thead><tbody>'
+      + '<tr><td><code>W₅ = 30</code></td><td><code>8 / 30</code></td><td><code>28</code></td><td><code>48</code></td><td>v469 B3d (admitted)</td></tr>'
+      + '<tr><td><code>W₇ = 210</code></td><td><code>48 / 210</code></td><td><code>318</code></td><td><code>588</code></td><td>v470 B3e + v471 B3f</td></tr>'
+      + '<tr><td><code>W₁₁ = 2,310</code></td><td><code>480 / 2,310</code></td><td><strong><code>5,820</code></strong> (L*=113)</td><td><code>11,160</code> (lift <code>13,416</code>)</td><td>v472 B3g (30t)</td></tr>'
+      + '<tr><td><code>W₁₃ = 30,030</code></td><td><code>5,760 / 30,030</code></td><td><strong><code>106,530</code></strong> (L*=11,029)</td><td><code>354,576</code> (cond. <code>295,920</code>)</td><td><strong>v473 B3h (32t, 0 decide)</strong></td></tr>'
+      + '</tbody></table>';
+    cardsEl.innerHTML = [
+      card('mint', 'C_anc(30,030)', '106,530', '13×77 bands', '0 decide · 8.7s'),
+      card('gold', 'C_anc(2,310)', '5,820', 'L* = 113', 'Unique mod 2310'),
+      card('', 'π(X) Cap', '5760X/30030+4', '∀ X ≥ 437', 'v473 B3h'),
+      card('violet', 'Firewall', '0 / 51', 'n = 10..60', '[p_n², p_{n+1}²)')
+    ].join('');
+  }
+
+  function renderSandbox() {
+    const steps = [
+      ['Ch. 44 (v461)', 414, 3637],
+      ['v466–v470', 522, 4778],
+      ['v471 (+10 P5)', 539, 4962],
+      ['v472 (5,000+!)', 554, 5109],
+      ['v473 + Slabs 1+2', 787, 12457],
+      ['v474 (Live Seal)', 792, 12516]
+    ];
+    titleEl.textContent = 'Tab 6 · Option-B Verified Sandbox Surge (414 → 792 Modules · 12,516 Theorems!)';
+    ctrlEl.innerHTML = '<div style="font:12.5px var(--mono);color:#fde68a">Built 2026-12-27T11:37:32Z · 16,980 total decls · Tier A EFT v4.09.5-slim &amp; SHA256SUMS_v443 (10/10 OK) untouched!</div>';
+    sumEl.innerHTML = 'From Chapter 45 to Chapter 46 (Acts CL–CLIV), the Sandbox added <strong>+253 admitted modules</strong> and <strong>+7,554 admitted theorems</strong> — anchored by the unconditional closure of <strong>Phoenix Slabs 1 + 2 (7,258t)</strong>!';
+    vizEl.innerHTML = steps.map(([lbl, m, t]) => {
+      const pct = Math.max(8, Math.round((t / 12800) * 100));
+      return '<div style="margin:7px 0"><div style="display:flex;justify-content:space-between;font:12px var(--mono);color:#cde6ff"><span>' + lbl + '</span><span>' + m + ' mods · ' + t.toLocaleString() + 't</span></div><div style="height:11px;background:#102037;border-radius:6px;overflow:hidden"><div style="height:100%;width:' + pct + '%;background:linear-gradient(90deg,#38e8ff,#34d399,#f5b942)"></div></div></div>';
+    }).join('');
+    cardsEl.innerHTML = [
+      card('mint', 'Admitted Mods', '792', '566 FULL + 226 RCPT', '16,980 decls'),
+      card('gold', 'Admitted Thms', '12,516', '9,705 rc + 2,811 0rc', '21 UNVERIFIED_SRC'),
+      card('', 'Phoenix Admitted', '40 pkgs', '563f · 9,852t', '14f Slab3 active'),
+      card('violet', 'Tanuki Village', '75 camps', '110f · 1,696t adm', '0 pending · 42t v465')
+    ].join('');
+  }
+
+  function render() {
+    for (const b of tabs) b.setAttribute('aria-selected', b.dataset.tab === st.tab ? 'true' : 'false');
+    if (st.tab === 'slabs') renderSlabs();
+    else if (st.tab === 'scales') renderScales();
+    else if (st.tab === 'armor') renderArmor();
+    else if (st.tab === 'box3d') renderBox3d();
+    else if (st.tab === 'twins') renderTwins();
+    else renderSandbox();
+  }
+  for (const b of tabs) b.addEventListener('click', () => { st.tab = b.dataset.tab; render(); });
+  render();
+})();
+</script>
+<script src="assets/audio-player.js" defer></script>
+</body>
+</html>
