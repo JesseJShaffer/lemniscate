@@ -1,0 +1,46 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Physical interval calculation and proof obligations · Kurama</title><link rel="stylesheet" href="style.css"></head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:13px"><a href="../../kurama-reports.html">← Portal</a><a href="../../phoenix.html">Phoenix</a><a href="../../tanuki-village.html">Tanuki Village</a><a href="../../kiraras-adventures.html">Kirara’s Adventures</a><a href="b33563055168.html">Shelf notes ↗</a></div></div></header><main><article><small>notes/PhoenixCloud4Review/Bounds.md</small><nav><a href="../index.html">All reports</a><a href="../../kurama-reports.html">Portal</a><a href="../../phoenix.html">Flight of the Phoenix</a></nav><h1 id="physical-interval-calculation-and-proof-obligations" data-line="1">Physical interval calculation and proof obligations</h1>
+<p data-line="3">The enclosure combines pencil-and-paper estimates with <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · lab/physical.py">Arb arithmetic</a>. These steps are independent of the cloud solver. They have not been checked in Lean.</p>
+<h2 id="spatial-read" data-line="5">Spatial read</h2>
+<p data-line="7">The real field is the <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/MovingFilters/GeneratorWing.lean">GeneratorWing</a> field. Set $K_L(x)=\operatorname{sinc}(Lx/2)^8$, $g_q(v)=q^2+1-2q\cos(2v\log q)$, $w(v)=\Re\psi(1/4+iv/2)-\log\pi$ on the real line. Read the integral of $g_q(v)w(v)K_L(v-t)$ divided by $2\pi$. Subtract the signed <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/MovingFilters/FilterBank.lean">FilterBank</a> price before dividing by $b=(q+1)^2 B_8(0)/L$.</p>
+<p data-line="9">For the three prime taps the frequencies are $\log n$ and $\log n\pm2\log q$, the coefficients are $q^2+1,-q,-q$, and the multiplier is $2\log(\operatorname{LPF}(n))/\sqrt n$. Generate $n=p^j$ owner-first from the native bank and verify its owner. For $e^{4L}=(u/v)^{1/d}$, support of the address is $n^d v&lt;q^{2d}u$. For absolute frequency $\log(a/b')$ with $a\ge b'$, term $i$ of the spline contributes precisely when $a^{4d}v^{4-i}&lt;(b')^{4d}u^{4-i}$. Its value is
+$(-1)^i\binom8i((4-i)L-|s|)^7/(7!L^8)$ for $i=0,1,2,3$. These integer comparisons handle zero endpoints. The component keys in the receipt are $(q,u,v,d)$.</p>
+<h2 id="sampling-error" data-line="12">Sampling error</h2>
+<p data-line="14">Continue the digamma real part by the half-sum of $\psi(1/4+iz/2)$ and $\psi(1/4-iz/2)$. At $|\Im z|\le1/4$ both arguments have real part at least $1/8$. The digamma derivative series gives the uniform bound
+$\sum_{j\ge0}(j+1/8)^{-2}\le64+8=72$ by the decreasing integral. The vertical change in either argument is at most $1/8$, giving at most 9 in the half-sum. The <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/CatalanRail/ArchimedeanMomentBracket.lean#L259">real-axis bound</a> therefore gives $|w(z)|\le16+|\Re z|$. On the strip,
+$$
+|g_q(z)|\le q^2+1+2q\sqrt q,\qquad
+|K_L(z-t)|\le e^L\min(1,(r/|\Re z-t|)^8),\qquad r=2/L.
+$$
+The kernel bounds follow from the integral of the exponential on $[-1,1]$ and the sine quotient. The integral over a horizontal line, in absolute value including $1/(2\pi)$, is at most
+$$
+C=\frac{(q^2+1+2q\sqrt q)e^L}{\pi}
+\left((16+T)\frac{8r}{7}+\frac{2r^2}{3}\right),\qquad T=121.
+$$
+The two integrals of the envelope on the positive half-line, without and with a factor $x$, are $8r/7$ and $2r^2/3$.</p>
+<p data-line="27">Periodize at mesh $1/H$. The decay $O(|v|^{-7})$ gives uniform convergence of the translate sum over a period. After division by $H$, its Fourier coefficients are the integrals against $e^{-2\pi i kHv}$. Shifting down or up a quarter-unit according to the sign of $k$ bounds each nonconstant coefficient by $C e^{-\pi H|k|/2}$. The vertical boundaries vanish by the same decay. The resulting absolutely convergent series has total nonconstant contribution at most $2C/(e^{\pi H/2}-1)$ at any offset. The constant is the desired integral.</p>
+<p data-line="29">The main run uses $H=48$ and keeps $|v-t|\le R=512$ including both endpoints. All evaluation heights lie on that mesh. The exact convolution indexing in <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · lab/physical.py">physical.py</a> uses the evenness of the kernel. The omitted mesh tails on the real axis are bounded by integrating the decreasing majorant from $R$,
+$$
+\frac{(q+1)^2r^8}{\pi}
+\left(\frac{7+T}{7 R^7}+\frac{1}{6R^6}\right).
+$$
+The auxiliary <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · lab/spot.py">point replay</a> instead uses $H=40$ with a half-mesh offset, $|v|&lt;448$, $|t|&lt;9$, $R=438$ and $T=9$. It evaluates the full nine-knot spline and enumerates addresses independently. The v468 binary evaluator takes a separate Laplace route.</p>
+<h2 id="heights-between-mesh-nodes" data-line="36">Heights between mesh nodes</h2>
+<p data-line="38">For $k\ge0$, differentiate $\frac12\int_{-1}^1 e^{iLxu/2}du$ in $x$. The absolute integral and one integration by parts give a common upper bound
+$(L/2)^k\min(1,4/(L|x|))$. In the integration by parts the two endpoint terms cost at most 2, and the integrated derivative of $u^k$ costs at most 2. Leibniz's rule for eight factors yields
+$$
+|K_L^{(n)}(x)|\le(4L)^n\min(1,(4/(L|x|))^8).
+$$
+The envelope with the linear weight is integrable, also uniformly for $t$ in the compact height range by using $|v-t|\ge |v|-T$ outside it. Thus the shift derivatives of the integral can be taken on the kernel. Every active prime frequency has size below $4L$. With $P$ the sum of absolute prime amplitudes including the spline and $d_0=4/L$,
+$$
+|f^{(n)}(t)|\le\frac{(4L)^n}{b}
+\left[P+\frac{(q+1)^2}{\pi}\left((7+T)\frac{8d_0}{7}+\frac{2d_0^2}{3}\right)\right].
+$$</p>
+<p data-line="49">On each of the 1,920 cells of width $1/16$ take $n=24$ consecutive nodes indexed $-11,\ldots,12$ relative to its left edge. Reflection supplies the negative heights. The two groups of twelve distances have products at most $12!/16^{12}$ each. Hence the interpolation error is bounded by the derivative bound divided by $16^{24}\binom{24}{12}$. The Lagrange-to-Bernstein matrix is checked on every monomial through degree 23 in exact rational arithmetic. Inflate every coefficient by the error bound. Nonnegative Bernstein weights sum to one, so the resulting polynomial interval encloses every value in the cell.</p>
+<h2 id="one-constant-weight" data-line="51">One constant weight</h2>
+<p data-line="53">Multiply each Arb interval by $10^{24}$ and floor the lower and ceil the upper endpoint. <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · lab/compare.py">compare.py</a> subdivides with outward integer halves. For each $c$ the least paired lower coefficient $c A_i^-+(1-c)B_i^-$ bounds the minimum from below. Pair the same coefficient indices before taking the minimum. At actual endpoints the corresponding upper values give affine upper lines for all weights. The maximum of their lower envelope on $[0,1]$ occurs at an endpoint or a line intersection. Evaluate those candidates with rational arithmetic. The maximizing weight of the upper problem is a trial weight for the lower problem. Its guaranteed floor and the upper maximum bracket the true optimum. The field named <code>optimum.weight</code> is this trial weight.</p>
+<p data-line="55">One height with both upper values below a cap excludes any cell whose two lower arrays lie entirely above that cap, for all weights. The same check excludes every cell after height 60. Further refinement is optional for validity. The receipt keeps the upper witnesses, the weight interval guaranteeing 95% of the upper optimum, and separate upper and lower estimates for both singles. Divide opposite endpoints for bounds on the lift. The analysis only covers the stated widths on the finite interval.</p>
+<nav><a href="../index.html">All reports</a><a href="../../kurama-reports.html">Portal</a><a href="../../phoenix.html">Flight of the Phoenix</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

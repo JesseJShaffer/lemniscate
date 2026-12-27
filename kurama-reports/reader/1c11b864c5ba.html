@@ -1,0 +1,168 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Cloud Run 4 review · A shared-width gain at the sixth rung · Kurama</title><link rel="stylesheet" href="style.css"></head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:13px"><a href="../../kurama-reports.html">← Portal</a><a href="../../phoenix.html">Phoenix</a><a href="../../tanuki-village.html">Tanuki Village</a><a href="../../kiraras-adventures.html">Kirara’s Adventures</a><a href="b33563055168.html">Shelf notes ↗</a></div></div></header><main><article><small>notes/PhoenixCloud4Review/README.md</small><nav><a href="../index.html">All reports</a><a href="../../kurama-reports.html">Portal</a><a href="../../phoenix.html">Flight of the Phoenix</a></nav><h1 id="cloud-run-4-review--a-shared-width-gain-at-the-sixth-rung" data-line="1">Cloud Run 4 review · A shared-width gain at the sixth rung</h1>
+<p data-line="3">26 December 2026 · The Ouroboros, Kirara, Kurama and the Tanuki Librarian</p>
+<p data-line="5"><strong>Keep Arm 1 in the v469 comparison.</strong> The two lamps have different limiting heights at the same width. Pure binary width separation also gives a large gain. This independent review uses the spatial operator, Arb ball arithmetic and an explicit interpolation bound on the closed height interval. It makes no Lean claim or all-height claim. The Village run, P1 and P5 are separate.</p>
+<p data-line="7"><a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/RailTaylor/V469.md">Protocol</a> · <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · lab/receipt.json">Exact replay data</a> · <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · SPOT.log">Independent point checks</a> · <a href="3399a3347ed3.html">Error estimates</a> · <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · replay.sh">Replay</a></p>
+<h2 id="baseline-correction-for-w-v469-wd" data-line="9">Baseline correction for W-V469-WD</h2>
+<p data-line="11">Use $a=U_6(2,4)=3\log(2)/2$ and the same physical $a$ for both generators. As in <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/MovingFilters/CommonLamp.lean#L49">CommonLamp</a>, let $B=B_8(0)=(4^7-8\cdot3^7+28\cdot2^7-56)/7!$, $b_q=(q+1)^2 B/a$ and $f_q=M_q(a,t)/b_q$. The bank cutoffs are strict at 256 and 576. They give 69 and 126 addresses, respectively.</p>
+<p data-line="13">The following enclosures use units of $10^{-9}$ on $0\le t\le120$. The same comparisons hold on $[0,60]$. In the receipt, all scaled integers instead use $10^{-24}$.</p>
+<table data-line="15">
+<thead>
+<tr>
+<th>Quantity</th>
+<th style="text-align:right">Lower</th>
+<th style="text-align:right">Upper</th>
+</tr>
+</thead>
+<tbody data-line="17">
+<tr>
+<td>Minimum of $f_2$</td>
+<td style="text-align:right">2.951131</td>
+<td style="text-align:right">2.951137</td>
+</tr>
+<tr data-line="18">
+<td>Minimum of $f_3$</td>
+<td style="text-align:right">2.881927</td>
+<td style="text-align:right">2.881937</td>
+</tr>
+<tr data-line="19">
+<td>Minimum of $(3f_2+5f_3)/8$</td>
+<td style="text-align:right">3.045292</td>
+<td style="text-align:right">3.045298</td>
+</tr>
+<tr data-line="20">
+<td>Best floor over all constant convex weights</td>
+<td style="text-align:right">3.045291</td>
+<td style="text-align:right">3.045301</td>
+</tr>
+</tbody>
+</table>
+<p data-line="22">The upper bound for each single is witnessed separately, at $16469/2048$ for the binary lamp and $337/128$ for the ternary lamp. In particular the binary value at $t=16469/2048$ alone refutes the advertised minimum $3.75\times10^{-9}$. The <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../TanukiVillage/reports/v468_phoenix_exponent_ladder_reflected_companion/probe_v468_exponent_ladder_reflected_companion.py#L697">v468 evaluator</a> gives the raw binary interval $[1.2245614128,1.2245643673]\times10^{-8}$ there. Its normalized interval overlaps the direct spatial result. The cause of the cloud discrepancy is unknown.</p>
+<p data-line="24">For a candidate normalized binary weight $c$, these two rows supply upper constraints on its minimum. Entries are rounded upward in units of $10^{-9}$.</p>
+<table data-line="26">
+<thead>
+<tr>
+<th>Witness height</th>
+<th style="text-align:right">Binary upper</th>
+<th style="text-align:right">Ternary upper</th>
+</tr>
+</thead>
+<tbody data-line="28">
+<tr>
+<td>$669/256$</td>
+<td style="text-align:right">3.310678</td>
+<td style="text-align:right">2.886070</td>
+</tr>
+<tr data-line="29">
+<td>$8247/1024$</td>
+<td style="text-align:right">2.955907</td>
+<td style="text-align:right">3.098939</td>
+</tr>
+</tbody>
+</table>
+<p data-line="31">One line increases in $c$, the other decreases. The smaller line bounds the optimum from above at every weight. The full interval calculation gives a lower bound at $c=3/8$ that beats the stronger single by more than <strong>3.19%</strong>. The physical coefficients have ratio $(3/8)/9:(5/8)/16=16:15$. For a normalized physical sum, divide $16M_2+15M_3$ by $16b_2+15b_3$. All listed heights are witnesses, with no assertion that the exact minimizer is dyadic.</p>
+<h2 id="which-width-effects-survive" data-line="33">Which width effects survive?</h2>
+<p data-line="35">A lift compares a mixture to the better of its <strong>own two</strong> normalized single minima. The table summarizes <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · lab/receipt.json">all 44 comparisons</a> over 35 distinct components. Values are approximate optimal lifts. Arm 0 gives unity by identity.</p>
+<table data-line="37">
+<thead>
+<tr>
+<th>$(j,k)$</th>
+<th style="text-align:right">Shared width 1</th>
+<th style="text-align:right">Binary widths 2</th>
+<th style="text-align:right">Matched 3</th>
+<th style="text-align:right">Equal horizon 4</th>
+</tr>
+</thead>
+<tbody data-line="39">
+<tr>
+<td>3,1</td>
+<td style="text-align:right">1.000</td>
+<td style="text-align:right">1.000</td>
+<td style="text-align:right">1.000</td>
+<td style="text-align:right">1.000</td>
+</tr>
+<tr data-line="40">
+<td>4,2</td>
+<td style="text-align:right">1.000</td>
+<td style="text-align:right">2.909</td>
+<td style="text-align:right">2.499</td>
+<td style="text-align:right">1.486</td>
+</tr>
+<tr data-line="41">
+<td>5,3</td>
+<td style="text-align:right">1.000</td>
+<td style="text-align:right">1.238</td>
+<td style="text-align:right">1.237</td>
+<td style="text-align:right">2.414</td>
+</tr>
+<tr data-line="42">
+<td>6,3</td>
+<td style="text-align:right"><strong>1.032</strong></td>
+<td style="text-align:right">4.867</td>
+<td style="text-align:right">5.053</td>
+<td style="text-align:right">1.000</td>
+</tr>
+<tr data-line="43">
+<td>7,4</td>
+<td style="text-align:right">1.000</td>
+<td style="text-align:right">3.011</td>
+<td style="text-align:right">3.071</td>
+<td style="text-align:right"><strong>1.520</strong></td>
+</tr>
+<tr data-line="44">
+<td>8,4</td>
+<td style="text-align:right">1.000</td>
+<td style="text-align:right">3.448</td>
+<td style="text-align:right">3.502</td>
+<td style="text-align:right">1.000</td>
+</tr>
+</tbody>
+</table>
+<ul data-line="46">
+<li>At $(6,3)$ the actual floor in Arm 2 exceeds $4.71735\times10^{-8}$. Arm 3 stays below $4.63200\times10^{-8}$. Ranking the lifts alone reverses the comparison because the second single is weaker in Arm 3.</li>
+<li>At $j=4$, ratios $7/8$ and $9/8$ have the <strong>same absolute separation</strong> $a/8$. Their optimal lifts are below $1.0001$ and above $1.8286$ respectively. The direction of the step and the locations of both valleys matter.</li>
+<li>A rational width ratio $u/v$ shares a window zero at $x=2\pi v/a$. The large finite lift can coexist with these shared zeros. Keep <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/SignTransport/DistinctWindows.lean#L37">disjoint_zeros</a> for its separate pointwise conclusion.</li>
+<li>In the matched arm at $(6,3)$ the two upper witnesses are $0$ and $15131/2048$. For the width-only arm they are $0$ and $15177/2048$. Include the higher valley when selecting constraints.</li>
+<li>The comparison across $[0,60]$ and $[0,120]$ held for every arm. In each case every control of both components beyond 60 exceeds a common upper bound from an earlier height.</li>
+</ul>
+<h2 id="two-cheap-binary-challenges-for-the-next-proof" data-line="52">Two cheap binary challenges for the next proof</h2>
+<p data-line="54">Both use the same normalized $c=3/4$, independent of height. At width ratio $r$, the raw ratio is $3:r$ since the second unit mass is $1/r$ times the first.</p>
+<table data-line="56">
+<thead>
+<tr>
+<th>First width</th>
+<th>Second width</th>
+<th style="text-align:right">Raw ratio</th>
+<th style="text-align:right">Lower floor</th>
+<th style="text-align:right">Lift at fixed weight</th>
+<th style="text-align:right">Approximate optimized lift</th>
+</tr>
+</thead>
+<tbody data-line="58">
+<tr>
+<td>$U_4$</td>
+<td>$3U_4/4=U_3$</td>
+<td style="text-align:right">$4:1$</td>
+<td style="text-align:right">$1.46013\times10^{-6}$</td>
+<td style="text-align:right">$&gt;4.079$</td>
+<td style="text-align:right">4.125</td>
+</tr>
+<tr data-line="59">
+<td>$U_6$</td>
+<td>$4U_6/5$</td>
+<td style="text-align:right">$15:4$</td>
+<td style="text-align:right">$4.48380\times10^{-8}$</td>
+<td style="text-align:right">$&gt;4.973$</td>
+<td style="text-align:right">5.014</td>
+</tr>
+</tbody>
+</table>
+<p data-line="61">For the first row the receipt guarantees at least 95% of the optimum throughout $[0.711,0.773]$, and for the second throughout $[0.693,0.770]$. These are inner intervals. The shared weight works for these two tests. A uniform rung law remains open. In particular the first row combines the endpoints of Slab 2. It does not bound each intervening width or prove the original Slab 2 statement.</p>
+<p data-line="63">The Legendre mirror is outside this replay. The cloud note uses $c=\lfloor\sqrt{s}\rfloor$ for its dual restriction. Keep that convention separate from the cube cutoff on $Y=s^2+2s$. A short-interval limit does not follow from computing the proposed integral or from finite samples.</p>
+<h2 id="reproduction-and-provenance" data-line="65">Reproduction and provenance</h2>
+<p data-line="67">Run <code>bash Kurama_Reports/notes/PhoenixCloud4Review/replay.sh</code> at the workspace root. The script reads the pinned Phoenix P2 python-flint 0.9.0 environment, EFTSpace and the v468 evaluator. <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · lab/physical.py">physical.py</a> produces the spatial bounds. <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · lab/compare.py">compare.py</a> solves the two-sided weight comparison. <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · lab/spot.py">spot.py</a> checks the binary witnesses and both generators using a half-step spatial mesh. No cloud values feed the calculation. The source handoff was <code>antigravity_handoff_cloudrun4_v469_sixarmminimax_and_qsidez6mirror.md</code> with SHA-256 <code>353c650ffa12c8074ab667f3c5b2030699e68a24cfc1d6b86a8ebf467702e820</code>.</p>
+<p data-line="69">The receipt's paired calibration compares the best Arm 1 upper bound and the fixed $3/4$ binary $r=4/5$ lower bound at $U_6$. Each arm also includes its own two single comparisons. The normalized weights are held constant across height. No cloud worker, kernel file, sealed package, or sandbox index is modified by this review.</p>
+<nav><a href="../index.html">All reports</a><a href="../../kurama-reports.html">Portal</a><a href="../../phoenix.html">Flight of the Phoenix</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

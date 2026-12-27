@@ -1,0 +1,125 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Phoenix · Two curves, one floor · Kurama</title><link rel="stylesheet" href="style.css"></head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:13px"><a href="../../kurama-reports.html">← Portal</a><a href="../../phoenix.html">Phoenix</a><a href="../../tanuki-village.html">Tanuki Village</a><a href="../../kiraras-adventures.html">Kirara’s Adventures</a><a href="b33563055168.html">Shelf notes ↗</a></div></div></header><main><article><small>notes/PhoenixEnvelope/README.md</small><nav><a href="../index.html">All reports</a><a href="../../kurama-reports.html">Portal</a><a href="../../phoenix.html">Flight of the Phoenix</a></nav><h1 id="phoenix--two-curves-one-floor" data-line="1">Phoenix · Two curves, one floor</h1>
+<p data-line="3">26 December 2026 · The Ouroboros, Kirara, Kurama and the Tanuki Librarian</p>
+<p data-line="5"><a href="../notes/PhoenixEnvelope/envelope.html">Open the offline explorer</a> · <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · comparisons.json">Numerical bounds</a> · <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · cloud.json">Cloud 5 samples</a> · <a href="3399a3347ed3.html">Spatial error estimates</a></p>
+<p data-line="7">Start with $U_6$ and $r=4/5$. Press <strong>Play</strong> to follow one height in both plots. Press <strong>Best c</strong> and alternate between the two height buttons. The coral line changes slope while passing through nearly the same point on the gold envelope. Move the target above 100% to see the admissible weights disappear. For a comparison with the same absolute width change, switch between $7/8$ and $9/8$ on $U_4$.</p>
+<h2 id="the-exact-test-for-improvement" data-line="9">The exact test for improvement</h2>
+<p data-line="11">Let $A,B$ be continuous on a nonempty compact height interval $T$. Give A one constant weight $c\in[0,1]$ across all heights. Define</p>
+<p data-line="13">$$
+\ell_t(c)=B(t)+c(A(t)-B(t)),\quad
+g(c)=\min_{t\in T}\ell_t(c),\quad m_*=\max_{0\le c\le1}g(c).
+$$</p>
+<p data-line="18">The minimum of affine functions is concave. In the margin plane the line $cx+(1-c)y=g(c)$ supports the trace from below and meets the diagonal at $(g(c),g(c))$. The trace can be open. The envelope can have corners, flat portions, or an endpoint maximum. This is convex support geometry. The argument needs no assumption that the curve closes or that a Legendre transform is smooth.</p>
+<p data-line="20">Suppose A has the stronger single floor $\mu=\min_T A\ge\min_T B$. Then</p>
+<p data-line="22">$$
+\boxed{m_*&gt;\mu \iff B(t)&gt;\mu\quad\text{for every } t\text{ with }A(t)=\mu.}
+$$</p>
+<p data-line="26">One exception caps every mixture at $\mu$. Conversely, the open set ${B&gt;\mu}$ contains every minimum of A. On its compact complement, A exceeds $\mu$ by a uniform positive amount and B is bounded. Give B a sufficiently small positive weight, keeping A's weight positive too. The mixture is then strictly above $\mu$ on both sets and has a positive gap by compactness. If the complement is empty any interior weight works. Swap the letters if B wins.</p>
+<p data-line="28">This test needs the other profile at <strong>all</strong> minimizing heights of the stronger single. Different locations of the individual minima alone do not imply improvement.</p>
+<p data-line="30">For each preset, <code>contact_check</code> in <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · build.py">build.py</a> discards a cell only when its stronger profile has a lower bound strictly above the upper bound on that profile's minimum. In the remaining cells it compares the other profile's full interval against the minimum interval. The signs agree across every candidate cell in each of these ten cases. This test makes its decision without using the optimizer's weight. The program then checks agreement with the optimized floor.</p>
+<h2 id="why-two-heights-suffice-for-an-upper-bound" data-line="32">Why two heights suffice for an upper bound</h2>
+<p data-line="34">For a proposed floor $m$, each height allows a closed interval $I_t(m)$ of weights, possibly empty. The floor is feasible exactly when all intervals have a common point. If they do not, either one is empty or two intervals are disjoint. Indeed, pairwise intersection puts the supremum of their left endpoints below or equal to every right endpoint.</p>
+<p data-line="36">For each $m&gt;m_<em>$, at most two heights therefore exclude $m$. Let $m$ decrease to $m_</em>$ and take a convergent subsequence of the height pairs in $T^2$. The maximum over $c$ of the smaller of the two lines is continuous in the pair, by uniform continuity. Hence some pair gives the exact upper bound $m_*$, allowing a repeated height. The lower bound still needs every height.</p>
+<p data-line="38">For two active lines of opposite slopes $s_i=A(t_i)-B(t_i)$, the height weights $\theta=-s_2/(s_1-s_2)$ and $1-\theta$ cancel their slopes. Their weighted average bounds $g(c)$ from above for <strong>every</strong> $c$. This is the segment in the margin plane that crosses the diagonal. The height weight $\theta$ and the physical mixture weight $c$ serve different roles.</p>
+<h2 id="readings-and-one-correction" data-line="40">Readings and one correction</h2>
+<p data-line="42">The local replay uses $T=[0,120]$, $U_j=j\log(2)/4$, $A=f_2(U_j,t)$, $B=f_2(rU_j,t)$ with $f_q=M_q/((q+1)^2 B_8(0)/L)$ and $B_8(0)=(4^7-8\cdot3^7+28\cdot2^7-56)/7!$. The shared case uses $B=f_3(U_6,t)$. See <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/MovingFilters/CommonLamp.lean#L49">CommonLamp.unitMass</a>. Lift divides by the stronger single minimum of the specific pair.</p>
+<table data-line="44">
+<thead>
+<tr>
+<th>Rung</th>
+<th>Second choice</th>
+<th style="text-align:right">Local floor, approximate</th>
+<th style="text-align:right">Local lift, approximate</th>
+</tr>
+</thead>
+<tbody data-line="46">
+<tr>
+<td>4</td>
+<td>$7/8$</td>
+<td style="text-align:right">$3.7807\cdot10^{-7}$</td>
+<td style="text-align:right">$1$</td>
+</tr>
+<tr data-line="47">
+<td>4</td>
+<td>$9/8$</td>
+<td style="text-align:right">$1.5013\cdot10^{-7}$</td>
+<td style="text-align:right">$1.8287$</td>
+</tr>
+<tr data-line="48">
+<td>4</td>
+<td>$31/40$</td>
+<td style="text-align:right">$1.4186\cdot10^{-6}$</td>
+<td style="text-align:right">$4.6103$</td>
+</tr>
+<tr data-line="49">
+<td>4</td>
+<td>$53/40$</td>
+<td style="text-align:right">$4.0076\cdot10^{-7}$</td>
+<td style="text-align:right">$14.2382$</td>
+</tr>
+<tr data-line="50">
+<td>6</td>
+<td>$4/5$</td>
+<td style="text-align:right">$4.5198\cdot10^{-8}$</td>
+<td style="text-align:right">$5.0138$</td>
+</tr>
+<tr data-line="51">
+<td>6</td>
+<td>$9/10$</td>
+<td style="text-align:right">$2.5902\cdot10^{-8}$</td>
+<td style="text-align:right">$8.3582$</td>
+</tr>
+<tr data-line="52">
+<td>6</td>
+<td>shared width</td>
+<td style="text-align:right">$3.0453\cdot10^{-9}$</td>
+<td style="text-align:right">$1.0319$</td>
+</tr>
+</tbody>
+</table>
+<p data-line="54">At $U_4$ both the $7/8$ and $9/8$ pairs have B as the stronger single. At every minimum of B, the replay puts $A-\min B$ below $-1.60\cdot10^{-8}$ in the first pair and above $2.26\cdot10^{-6}$ in the second. The change in direction matters. The larger lift also comes with a lower absolute floor here.</p>
+<p data-line="56">Eight of nine replayed binary pairs overlap the reported cloud floor at its printed precision. At $U_6,r=4/5$ the two upper points below have integer units of $10^{-24}$.</p>
+<table data-line="58">
+<thead>
+<tr>
+<th>Height</th>
+<th style="text-align:right">Upper A</th>
+<th style="text-align:right">Upper B</th>
+</tr>
+</thead>
+<tbody data-line="60">
+<tr>
+<td>$1907/256$</td>
+<td style="text-align:right">21966854158862231</td>
+<td style="text-align:right">113454502337580656</td>
+</tr>
+<tr data-line="61">
+<td>$17/32$</td>
+<td style="text-align:right">53566562207708810</td>
+<td style="text-align:right">20607882956287955</td>
+</tr>
+</tbody>
+</table>
+<p data-line="63">Give the first row weight $732415094476019/2765473942891984$ and the second the remaining weight. The two weighted column sums agree exactly. Rounding their common value upward to an integer bounds every mixture. The replay at the trial mixture weight $30948873127097567/41482109143379760$ supplies the other side.</p>
+<p data-line="65">$$
+45197568317605448\cdot10^{-24}\le m_*\le45197615823130793\cdot10^{-24}.
+$$</p>
+<p data-line="69">Both witnesses are below 12. The upper bound also applies on $[0,60]$ and excludes the cloud value $4.5209\cdot10^{-8}$ even allowing for its displayed precision. The cause is unresolved. All ten presets have single-profile lower bounds throughout $[12,120]$ above a common earlier ceiling. This justifies the shorter display range.</p>
+<h2 id="spline-spread" data-line="71">Spline spread</h2>
+<p data-line="73">The 70 width rows and 48 spline rows in the last two tabs come from Cloud Run 5. In the spline tab $L=j\log(2)/k$ and $\sigma^2=k L^2/6$. For $(j,k)=(4,2)$ and $(8,8)$ the variance is exactly $4(\log 2)^2/3$. The reported floors $8.5950\cdot10^{-5}$ and $3.4591\cdot10^{-16}$ differ by about $2.485\cdot10^{11}$. This is an empirical check against a variance-only prediction. These two orders have no local interval replay here.</p>
+<h2 id="reproduce" data-line="75">Reproduce</h2>
+<p data-line="77">From this folder, ordinary Python can check the saved upper bounds with exact rational arithmetic and redraw the offline page.</p>
+<pre><code data-line="79" class="language-sh">python3 -B check.py
+python3 -B build.py --render
+sha256sum --check SHA256SUMS
+</code></pre>
+<p data-line="85">To regenerate the spatial enclosures and the contact signs, run the following in the NewMagik workspace from this same folder.</p>
+<pre><code data-line="87" class="language-sh">(cd ../PhoenixCloud4Review &amp;&amp; sha256sum --check SHA256SUMS)
+../../../FrontierMCP/rooms/phoenix/p2/.venv/bin/python3 -B build.py
+python3 -B check.py
+</code></pre>
+<p data-line="93">The build reads the sibling replay, native EFTSpace and the SHA-pinned Cloud Run 5 handoff if present. Otherwise it uses the saved cloud extract. The rows in the width table give $j,r,t_B,\mu_B,m_*,\mathrm{lift},c$. The order rows give $j,k,\sigma,\mu,t_{\min}$. Local trace midpoints use $10^{-24}$ units on a $1/256$ display mesh plus separate dyadic witnesses. Browser arithmetic and connecting segments serve visualization only. The continuous numerical bounds use Arb with the linked analytic estimates. This work makes no Lean or all-height claim and changes no existing proof route.</p>
+<nav><a href="../index.html">All reports</a><a href="../../kurama-reports.html">Portal</a><a href="../../phoenix.html">Flight of the Phoenix</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

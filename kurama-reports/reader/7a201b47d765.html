@@ -1,0 +1,211 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Phoenix v470 · Which spline order pays for its tail? · Kurama</title><link rel="stylesheet" href="style.css"></head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:13px"><a href="../../kurama-reports.html">← Portal</a><a href="../../phoenix.html">Phoenix</a><a href="../../tanuki-village.html">Tanuki Village</a><a href="../../kiraras-adventures.html">Kirara’s Adventures</a><a href="b33563055168.html">Shelf notes ↗</a></div></div></header><main><article><small>notes/PhoenixOrder470/README.md</small><nav><a href="../index.html">All reports</a><a href="../../kurama-reports.html">Portal</a><a href="../../phoenix.html">Flight of the Phoenix</a></nav><h1 id="phoenix-v470--which-spline-order-pays-for-its-tail" data-line="1">Phoenix v470 · Which spline order pays for its tail?</h1>
+<p data-line="3">26 December 2026 · The Ouroboros, Kirara, Kurama and the Tanuki Librarian</p>
+<p data-line="5"><strong>Keep the current $B_8$ Slab 2 proof path. Test $B_4$ with per-knot damping in parallel.</strong> On six fixed binary horizons $B_4$ gives the largest normalized floor. At $K=32$ all three orders cover the omitted rail on $[0,20]$. The cheaper prefix depends on how the tail is charged. The exterior is substantially harder for $B_4$.</p>
+<p data-line="7"><a href="ad11be671812.html">Error bounds and derivations</a> · <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · receipt.json">Exact results</a> · <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · replay.sh">Replay</a> · <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · REPLAY.log">Replay log</a> · <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · SHA256SUMS">Checksums</a></p>
+<p data-line="9">This is an independent interval computation with analytic error estimates, Arb balls and checked integer arithmetic. It covers all real heights at <strong>18 fixed order–width pairs</strong>. No Lean declaration or width interval is certified by this run. The calculation leaves the existing P5 work, sealed files and Crystal untouched.</p>
+<h2 id="same-prime-horizon" data-line="11">Same prime horizon</h2>
+<p data-line="13">Let $d=2k$, $L=U_j(2,k)=j\log(2)/k$ and $h=\log 4$. Each row uses exactly the same prime powers $n=p^a&lt;4\exp(kL)=2^{j+2}$ for all three orders. The endpoint tap is zero. In particular $U_j(2,2)=2U_j(2,4)$ and $U_j(2,3)=4U_j(2,4)/3$. The order and physical width both change.</p>
+<p data-line="15">Use the <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/MovingFilters/CommonLamp.lean">CommonLamp</a> normalization extended to each centered spline. Its peak $b_d=B_d(0)$ is $4/3!$, $66/5!$ or $2416/7!$. The factor $9=(2+1)^2$ is the lamp maximum.</p>
+<p data-line="17">$$
+f_d(t)=\frac{L M_d(L,t)}{9 b_d},\qquad
+\mu_d=\min_{t\in\mathbb R} f_d(t),\qquad
+Y_d=2L^d M_d=18 b_d L^{d-1} f_d .
+$$</p>
+<p data-line="23">The table gives rounded readings. <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · interior.json">interior.json</a> holds outward intervals in units of $10^{-40}$ and the dyadic witness heights. Each relative bracket has width below $10^{-10}$. The <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · bridge.json">bridge</a> and <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · exterior.json">exterior</a> show that every minimizer lies inside $|t|&lt;20$.</p>
+<table data-line="25">
+<thead>
+<tr>
+<th style="text-align:right">$j$</th>
+<th style="text-align:right">Horizon</th>
+<th style="text-align:right">Addresses</th>
+<th style="text-align:right">$\mu_4$</th>
+<th style="text-align:right">$\mu_6$</th>
+<th style="text-align:right">$\mu_8$</th>
+<th style="text-align:right">$\mu_4/\mu_8$</th>
+<th style="text-align:right">$\mu_6/\mu_8$</th>
+</tr>
+</thead>
+<tbody data-line="27">
+<tr>
+<td style="text-align:right">3</td>
+<td style="text-align:right">32</td>
+<td style="text-align:right">17</td>
+<td style="text-align:right">1.3554103e-4</td>
+<td style="text-align:right">2.7798852e-6</td>
+<td style="text-align:right">3.5795498e-7</td>
+<td style="text-align:right">378.65</td>
+<td style="text-align:right">7.77</td>
+</tr>
+<tr data-line="28">
+<td style="text-align:right">4</td>
+<td style="text-align:right">64</td>
+<td style="text-align:right">26</td>
+<td style="text-align:right">8.5949830e-5</td>
+<td style="text-align:right">9.2606924e-7</td>
+<td style="text-align:right">2.8146979e-8</td>
+<td style="text-align:right">3,053.61</td>
+<td style="text-align:right">32.90</td>
+</tr>
+<tr data-line="29">
+<td style="text-align:right">5</td>
+<td style="text-align:right">128</td>
+<td style="text-align:right">43</td>
+<td style="text-align:right">1.6675037e-5</td>
+<td style="text-align:right">4.0797336e-7</td>
+<td style="text-align:right">1.3734438e-8</td>
+<td style="text-align:right">1,214.10</td>
+<td style="text-align:right">29.70</td>
+</tr>
+<tr data-line="30">
+<td style="text-align:right">6</td>
+<td style="text-align:right">256</td>
+<td style="text-align:right">69</td>
+<td style="text-align:right">2.4937304e-5</td>
+<td style="text-align:right">4.6112713e-7</td>
+<td style="text-align:right">2.9511337e-9</td>
+<td style="text-align:right">8,450.08</td>
+<td style="text-align:right">156.25</td>
+</tr>
+<tr data-line="31">
+<td style="text-align:right">7</td>
+<td style="text-align:right">512</td>
+<td style="text-align:right">116</td>
+<td style="text-align:right">1.3347259e-5</td>
+<td style="text-align:right">1.2978214e-8</td>
+<td style="text-align:right">2.4669975e-9</td>
+<td style="text-align:right">5,410.33</td>
+<td style="text-align:right">5.26</td>
+</tr>
+<tr data-line="32">
+<td style="text-align:right">8</td>
+<td style="text-align:right">1,024</td>
+<td style="text-align:right">197</td>
+<td style="text-align:right">6.8005511e-6</td>
+<td style="text-align:right">3.2713286e-8</td>
+<td style="text-align:right">1.8359879e-9</td>
+<td style="text-align:right">3,704.03</td>
+<td style="text-align:right">17.82</td>
+</tr>
+</tbody>
+</table>
+<p data-line="34">All 18 normalized minima agree within $5\times10^{-5}$ relative with the <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../PhoenixEnvelope/cloud.json">archived Cloud Run 5 B2 table</a>. The four highlighted large ratios reproduce. The $1,000\times$ claim holds on $j=4,\ldots,8$ only. At the independent $B_8$ check $j=6,\ t=16469/2048$, the value is about $2.95113368021018\times10^{-9}$, a relative difference of $1.05\times10^{-7}$ from the quoted cloud point. A witness height only gives an upper bound on the minimum.</p>
+<h2 id="how-high-does-the-exterior-proof-need-to-start" data-line="36">How high does the exterior proof need to start?</h2>
+<p data-line="38">Each $T$ below is a sufficient integer for $2LM_d&gt;0$ on $|t|\ge T$ using just one common cosine and one core radius. These are thresholds of a particular inequality. After the continuous bridge the exterior is covered from 20. Including the interior gives positivity from zero at these widths.</p>
+<table data-line="40">
+<thead>
+<tr>
+<th style="text-align:right">$j$</th>
+<th style="text-align:right">$T_4$</th>
+<th style="text-align:right">$T_6$</th>
+<th style="text-align:right">$T_8$</th>
+<th>Core radii for $4,6,8$</th>
+</tr>
+</thead>
+<tbody data-line="42">
+<tr>
+<td style="text-align:right">3</td>
+<td style="text-align:right">48</td>
+<td style="text-align:right">32</td>
+<td style="text-align:right">27</td>
+<td>8, 7, 7</td>
+</tr>
+<tr data-line="43">
+<td style="text-align:right">4</td>
+<td style="text-align:right">114</td>
+<td style="text-align:right">54</td>
+<td style="text-align:right">39</td>
+<td>9, 6, 6</td>
+</tr>
+<tr data-line="44">
+<td style="text-align:right">5</td>
+<td style="text-align:right">416</td>
+<td style="text-align:right">114</td>
+<td style="text-align:right">64</td>
+<td>11, 6, 5</td>
+</tr>
+<tr data-line="45">
+<td style="text-align:right">6</td>
+<td style="text-align:right">2,310</td>
+<td style="text-align:right">316</td>
+<td style="text-align:right">130</td>
+<td>16, 6, 5</td>
+</tr>
+<tr data-line="46">
+<td style="text-align:right">7</td>
+<td style="text-align:right">19,307</td>
+<td style="text-align:right">1,147</td>
+<td style="text-align:right">320</td>
+<td>27, 7, 5</td>
+</tr>
+<tr data-line="47">
+<td style="text-align:right">8</td>
+<td style="text-align:right">254,404</td>
+<td style="text-align:right">5,412</td>
+<td style="text-align:right">955</td>
+<td>50, 9, 5</td>
+</tr>
+</tbody>
+</table>
+<p data-line="49">The main improvement is to keep each odd address's three taps together and retain $y=\cos(t\log4)$ in the core and the prime sum. Each row has a concave upper bound in $y$, so one tangent leaves just two endpoint inequalities. At $j=8$ the $B_4$ threshold goes from $1,725,343,862,525,623$ with separate absolute values to $254,404$ with this bound. Both comparisons retain the exact signed binary tower and search the same radius candidates.</p>
+<p data-line="51">To exclude a deeper minimum outside the interior, the bridge sometimes runs slightly farther than the positivity threshold. For $B_4$ at $j=6,7,8$ it ends at $2,311$, $19,308$ and $254,411$. In the last case it takes 1,023,072 rotation nodes. The corresponding $B_8$ bridge takes 2,166. Those are implementation counts, including repeated endpoints, with different interpolation budgets.</p>
+<h2 id="the-prefix-comparison-that-changes-the-decision" data-line="53">The prefix comparison that changes the decision</h2>
+<p data-line="55">The <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/ContactFold/ContactCover.lean#L67">existing comparison</a> uses the cleared value $Y_8$ on a <strong>tile</strong>. To isolate the price of omitting the rail, compare the directly enclosed minimum of the signed prefix $\widetilde Y_{d,K}$ on $[0,20]$ with its one omitted-knot debit $E_{d,K}$. Both use $Y_d$ units. The test here is</p>
+<p data-line="57">$$
+\min_{0\le t\le20} \widetilde Y_{d,K}(L,t) &gt; E_{d,K}(L)
+\quad\text{at every one of the six fixed widths for that order.}
+$$</p>
+<p data-line="62">The raw budget uses the same undamped weight sum as <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/SecondSlab/OmittedKnots.lean">OmittedKnots</a>. The damped budget uses the <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../TanukiVillage/camps/rh_grh/v469_p34_phoenix_dyadic_tail_moments_and_basis/P3_1_DyadicDampedTailAndGridD54.lean#L476">v469 dyadic rule</a> at each exact width. Zero knots at the incoming endpoint are charged in full. Across a closed width interval the damping must use the least knot location over that interval.</p>
+<table data-line="64">
+<thead>
+<tr>
+<th>Order</th>
+<th style="text-align:right">Raw $E_{d,32}$</th>
+<th style="text-align:right">Smallest raw prefix/debit</th>
+<th style="text-align:right">Smallest damped prefix/debit</th>
+<th style="text-align:right">First common positive $K$, raw</th>
+<th style="text-align:right">First common positive $K$, damped</th>
+</tr>
+</thead>
+<tbody data-line="66">
+<tr>
+<td>$B_4$</td>
+<td style="text-align:right">1.547868e-4</td>
+<td style="text-align:right">6.727 × at $j=5$</td>
+<td style="text-align:right">125.88 × at $j=4$</td>
+<td style="text-align:right">18</td>
+<td style="text-align:right"><strong>8</strong></td>
+</tr>
+<tr data-line="67">
+<td>$B_6$</td>
+<td style="text-align:right">9.849971e-8</td>
+<td style="text-align:right">14.435 × at $j=7$</td>
+<td style="text-align:right">887.49 × at $j=3$</td>
+<td style="text-align:right">19</td>
+<td style="text-align:right"><strong>9</strong></td>
+</tr>
+<tr data-line="68">
+<td>$B_8$</td>
+<td style="text-align:right">7.315070e-11</td>
+<td style="text-align:right">255.184 × at $j=4$</td>
+<td style="text-align:right">4,452.05 × at $j=4$</td>
+<td style="text-align:right"><strong>15</strong></td>
+<td style="text-align:right">10</td>
+</tr>
+</tbody>
+</table>
+<p data-line="70">At $j=6$, the $8,450\times$ improvement in the normalized minimum translates to <strong>17.38</strong> raw tail charges for $B_4$ against <strong>457.22</strong> for $B_8$. The slower tail matters. With damping, the weakest cases come from knots that land exactly at zero. In particular $B_4$ at $j=4$ retains weight $16$, and $B_8$ there retains $112$.</p>
+<p data-line="72">The <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · receipt.json">receipt</a> records every rejected smaller positive $K$ with a concrete height where the prefix does not cover its charge. For instance, at $j=5$, $t=0$, $B_4$ at $K=17$ has cleared prefix about $0.00104122$ versus an undamped debit above $0.00108633$. A failed budget does not imply a negative physical margin. The comparison starts at $K=1$ and makes no monotonicity assumption on the signed prefix.</p>
+<h2 id="next-proof-work" data-line="74">Next proof work</h2>
+<ol data-line="76">
+<li>Finish $B_8$ P5 using the current <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/RailTaylor/README.md">RailTaylor</a> and <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../TanukiVillage/reports/v469_master/SUMMARY_V469_FULL_4BURNER.md#L71">Village handoff</a>. The center moments, signed prime and collar estimates, bivariate patch construction and coefficient transfer still have to satisfy the actual 127 tile inequalities.</li>
+<li>For $B_4$, test the full width interval $U_3(2,2)\to U_4(2,2)$ with a fresh cubic collar and band-minimum damping. At positive widths its cleared prime taps are piecewise cubic and $C^2$. The $B_6$ version is piecewise quintic and $C^4$. Sixth-order arguments across a crossing need a fresh split or exact collar. The height interpolation in this run keeps width fixed.</li>
+<li>Use the common cosine estimate for the outer region. At large $j$ the remaining question is how to control the signed price on the long finite bridge at lower cost. A small prefix by itself cannot answer that.</li>
+</ol>
+<h2 id="reproduce" data-line="80">Reproduce</h2>
+<p data-line="82">From the NewMagik root run <code>bash Kurama_Reports/notes/PhoenixOrder470/replay.sh</code>. It uses the existing Phoenix P2 python-flint 0.9.0 environment, EFTSpace, the <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../PhoenixCloud4Review/lab/physical.py">rational interpolation transform</a> and <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../PhoenixCloud4Review/lab/compare.py">outward subdivision</a>, plus a C++17 compiler with signed 128-bit integers. The full replay compares all five result files byte-for-byte in an isolated temporary directory and runs the native lab audit. The cloud values enter only the final comparison.</p>
+<p data-line="84"><a aria-disabled="true" title="Workspace reference (not mirrored publicly) · rail.py">Rail and interpolation</a> · <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · exterior.py">Exterior and bridge</a> · <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · rotation.cpp">Integer rotations</a> · <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · spatial.py">Independent spatial integral</a> · <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · audit.py">Cross-checks and prefix search</a> · <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · spatial.json">Spatial enclosures</a></p>
+<nav><a href="../index.html">All reports</a><a href="../../kurama-reports.html">Portal</a><a href="../../phoenix.html">Flight of the Phoenix</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

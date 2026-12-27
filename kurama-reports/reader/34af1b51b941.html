@@ -1,0 +1,267 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Archived calculations for the Phoenix restart · Kurama</title><link rel="stylesheet" href="style.css"></head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:13px"><a href="../../kurama-reports.html">← Portal</a><a href="../../phoenix.html">Phoenix</a><a href="../../tanuki-village.html">Tanuki Village</a><a href="../../kiraras-adventures.html">Kirara’s Adventures</a><a href="b33563055168.html">Shelf notes ↗</a></div></div></header><main><article><small>notes/Phoenix471Checkpoint/Calculations.md</small><nav><a href="../index.html">All reports</a><a href="../../kurama-reports.html">Portal</a><a href="../../phoenix.html">Flight of the Phoenix</a></nav><h1 id="archived-calculations-for-the-phoenix-restart" data-line="1">Archived calculations for the Phoenix restart</h1>
+<p data-line="3">26 December 2026 · Kurama · <a href="6c8041b1e571.html">Compact checkpoint</a></p>
+<p data-line="5">These are the working Python snippets behind the read-only follow-up. They are preserved here because the original probes ran in memory. They are separate from the byte-replayed v470 package and have no Lean verification or Village audit. The compact save checked parsing only. Outputs in the note are transcribed from the preceding runs.</p>
+<p data-line="7">Use a fresh process for each of the three Python blocks. Run from <code>Kurama_Reports/notes/PhoenixOrder470</code> using <code>../../../FrontierMCP/rooms/phoenix/p2/.venv/bin/python3 -B</code>. Each block imports the local <code>rail.py</code>. The archive includes the supporting reports. Computation requires the NewMagik workspace for its native EFTSpace data and pinned interpreter.</p>
+<h2 id="1-full-lantern-phase" data-line="9">1. Full lantern phase</h2>
+<p data-line="11">At fixed $\phi\in[0,\pi]$, maximize each odd owner's entire tower over one phase $\theta_p\in[0,2\pi]$. Reflection covers negative $\sin\phi$ and the larger binary first harmonic uses $\cos(\phi/2)$. In <code>rail.bank_rows</code> the three nonnegative magnitudes are $a,b,c$ for main, down and up. The real term is
+$$
+(a-(b+c)\cos\phi)\cos(m\theta_p)+(c-b)\sin\phi\sin(m\theta_p)
+$$
+for $p^m$. This preserves the sign of both channels. The assignment of independent phases to different primes bounds the physical curve from above.</p>
+<p data-line="17">For a smooth function on an interval of length $h$ the absolute error of the line joining its endpoints is bounded by $h^2\sup|f''|/8$. For a fixed owner the second derivative in $\theta_p$ costs at most $\sum_m m^2(a+b+c)$. For the outer bound fix all owner angles first. If $u$ bounds both endpoint ratios, bound the second derivative of numerator minus $u$ times denominator by <code>cap + u H</code>. Divide the debit by the positive denominator lower bound. This works even if the maximizing owner angles change at a crossing. Refine only surviving intervals.</p>
+<p data-line="19">The archived comparison uses the successful tighter tolerance for the last row of rungs. The initial loose inner tolerance for $B_2,j=8$ was stopped and that rung was rerun. The last part records the separate upper-witness threshold and a simple test at $y=3/4$.</p>
+<pre><code data-line="21" class="language-python">from rail import *
+from exterior import masses, debit,level, first_level, tangent
+from collections import defaultdict
+@cache
+def trig(f):
+    v=frac(f)*PI
+    return (v.cos(),v.sin())
+def upper_inner(rows,phi,u,eps):
+    # trig arg here and below is in units of pi
+    h=len(rows)
+    def score(z):
+        return sum(a*xs+b*ys for i,(a,b) in enumerate(rows,1) for xs,ys in [trig(i*z)])
+    def both(z): 
+        g=score(z)
+        return g.lower(),g.upper()
+    n=16
+    nodes=[(Q(2*i,n),*both(Q(2*i,n))) for i in range(n+1)]
+    low,z=max((l,x) for x,l,t in nodes)
+    slabs=[(x,t,y,s) for (x,_,t),(y,_,s) in zip(nodes,nodes[1:])]
+    for _ in range(35):
+        fee=u*(2*PI/n)**2/8
+        upper=max(max(t,s) for x,t,y,s in slabs)+fee
+        if upper-low&lt;eps: return low,upper.upper(),z
+        nexts=[]
+        for x,t,y,s in slabs:
+            if max(t,s)+fee&lt;low:continue
+            m=(x+y)/2
+            v,b=both(m)
+            if v&gt;low:low,z=v,m
+            nexts.extend([(x,t,m,b),(m,b,y,s)])
+        slabs=nexts
+        n*=2
+    raise ArithmeticError
+class Test:
+    def __init__(self,eft,j,k,tol='1e-11'):
+        self.j,self.k=j,k
+        self.L=j*LN/k
+        self.tol=R(tol)
+        self.G,self.H=masses(j,k)
+        bank=native(eft,j)
+        self.prices,self.o,self.t=bank_rows(bank,j,k)
+        self.owners=defaultdict(list)
+        for (m,p),(a,b,c) in zip([(m,p) for m,p in bank.items() if p!=2],self.o,strict=True):
+            assert m==p**(1+len(self.owners[p]))
+            self.owners[p].append((a,b+c,c-b))
+        self.cap=abs(self.t[1])/4+abs(self.t[2])+sum(b+c for a,b,c in self.o)
+        self.limits={p:sum(i*i*(a+b) for i,(a,b,c) in enumerate(xs,1)) for p,xs in self.owners.items()}
+        assert all(b&gt;=abs(c) or (b+c).contains(0) for a,b,c in (row for xs in self.owners.values() for row in xs))
+    @cache
+    def point(self,f):
+        y,s=trig(f)
+        base=self.t[0]+self.t[1]*trig(f/2)[0]+self.t[2]*y
+        lo,hi=base,base
+        detail={}
+        for p,xs in self.owners.items():
+            rows=[(a-b*y,c*s) for a,b,c in xs]
+            blind=sum((a*a+b*b).sqrt() for a,b in rows)
+            if len(xs)==1:
+                lo+=blind;hi+=blind
+            else:
+                a,b,z=upper_inner(rows,f,self.limits[p],self.tol)
+                lo+=a;hi+=b
+                detail[p]=(blind,a,b,z)
+        return lo.lower(),hi.upper(),detail
+    def measure(self,r=0,acc='1e-6',target=0):
+        gap=debit(self.L,self.k,r) if r else R(0)
+        den=self.G-self.H-gap
+        assert den&gt;0
+        @cache
+        def need(f):
+            a,b,d=self.point(f)
+            w=self.G-self.H*trig(f)[0]-gap
+            return ((a-W0*gap+target/2)/w).lower(),((b-W0*gap+target/2)/w).upper()
+        def node(x):
+            return (x,*need(x))
+        n=16
+        nodes=[node(Q(i,n)) for i in range(n+1)]
+        low,z=max((l,x) for x,l,t in nodes)
+        spans=[(x,t,y,b) for (x,_,t),(y,_,b) in zip(nodes,nodes[1:])]
+        for _ in range(35):
+            h=(PI/n)**2/8
+            # For fixed angles bound numerator-u*denominator from the endpoint maximum u
+            sl=[]
+            for x,t,y,b in spans:
+                u=max(t,b)
+                assert u&gt;0
+                cost=(self.cap+u*self.H)*h/den
+                sl.append((x,t,y,b,(u+cost).upper()))
+            upper=max(row[-1] for row in sl)
+            if upper-low&lt;R(acc):
+                return low,upper,z,need.cache_info().currsize
+            nexts=[]
+            for x,t,y,b,v in sl:
+                if v&lt;low:continue
+                m=(x+y)/2
+                l,w=need(m)
+                if l&gt;low:low,z=l,m
+                nexts.extend([(x,t,m,w),(m,w,y,b)])
+            spans=nexts
+            n*=2
+        raise ArithmeticError
+def pr(x):return x.str(12)
+
+
+from exterior import phase
+prev={(a['j'],a['k']):a['coupled'] for a in json.loads((HERE/'exterior.json').read_text())['rows']}
+for j,r,T in [(4,127,1221),(6,128,528553),(8,128,27684925953)]: prev[j,1]=dict(T=T,radius=r)
+with EFTSpace() as eft:
+ for j in [4,6,8]:
+  for k in (1,2,3,4):
+    a=Test(eft,j,k,'2e-15' if j==8 else '2e-12')
+    r=prev[j,k]['radius']
+    y0=frac(tangent(a.o,a.t,a.G,a.H)[0])
+    lo,hi,z,n=a.measure(r,acc='1e-8' if k!=1 or j&lt;8 else '2e-13')
+    tlo,thi=first_level(lo)+r,first_level(hi)+r
+    assert level(thi-r)&gt;hi
+    assert level(tlo-r-1)&lt;=lo
+    de=sum(bl-c for p,(bl,b,c,x) in a.point(Q(0))[2].items())/(a.G-a.H)
+    gap=debit(a.L,k,r)
+    yy=trig(z)[0]
+    assert tlo==thi
+    print('d,j',2*k,j,'R',r,'Tprev',prev[j,k]['T'],'Tfold',thi,'ratio',round(prev[j,k]['T']/thi,6), 'y0,yF',round(float(y0),6),round(float(yy),6), 'endpoint', round(float(de),6),'wlow',pr(lo),'whi',pr(hi),'nodes',n,flush=True)
+    if (j,k)==(8,2):
+        print('p3 A2', (a.owners[3][1][0]-a.owners[3][1][1])/a.L)
+
+    a.point.cache_clear()
+
+with EFTSpace() as eft:
+    a=Test(eft,8,2,'1e-13')
+    target=R(json.loads((HERE/'interior.json').read_text())['rows'][-3]['scaled2L'][1])/D
+    for goal in [R(0),target]:
+        low,high,z,n=a.measure(50,acc='1e-9',target=goal)
+        print('goal',goal,'required',low,high,'T',first_level(high)+50,'y',trig(z)[0])
+    y=R(3)/4
+    s=(1-y*y).sqrt()
+    val=a.t[0]+a.t[1]*((1+y)/2).sqrt()+a.t[2]*y
+    for p,xs in a.owners.items():
+        coeff=[C(A-B*y,-c*s) for A,B,c in xs]
+        z=coeff[0].conjugate()/abs(coeff[0])
+        val+=sum((u*z**r).real for r,u in enumerate(coeff,1))
+    print('required even without debit',val/(a.G-a.H*y),'versus',w(115000))
+</code></pre>
+<h2 id="2-triangle-spline" data-line="165">2. Triangle spline</h2>
+<p data-line="167">The order-two experiment replaces the linear majorant of the real weight with $|w(v)|\le6+2\sqrt{|v|}$. The gain series and its decreasing integral give $w(v)\le w(0)+4+\tfrac12\log(1+4v^2)$. Use $-6&lt;w(0)&lt;-5$ and $\log(1+x)\le\sqrt{x}$ for $x\ge0$. This avoids the divergent integral of a linear envelope against a quadratic tail. The radius term comes from integrating $2\sqrt x\min(1,(y/x)^2)$ on the positive half-line. The finite bridge was run only for $j=3,4$.</p>
+<pre><code data-line="169" class="language-python">from rail import *
+from exterior import threshold, masses, debit, level
+def check(j,prices,l,r,prefix=None):
+    L=j*LN
+    at,_=sampler(j,1,prices,prefix)
+    start=l*GRID
+    mesh=(r-l)*GRID
+    vals=MATRIX*arb_mat([[at(abs(start+i+a)) for i in range(mesh)] for a in range(-11,13)])
+    y=4/L
+    mass=(6+2*R(r+1).sqrt())*2*y+R(16)/3*y*y.sqrt()
+    deriv=L**ORDER*(9*L*mass/PI+sum(abs(am) for _,am in prices))/9
+    if prefix:
+        deriv+=frac(Q(charge(j,1,prefix)['damped'],WORD))*(L+R(2*(ORDER+1))/(4*prefix+1))**ORDER/(18*L)
+    err=R(0,(deriv/(GRID**ORDER*comb(ORDER,ORDER//2))).upper())
+    cells=[[pack(vals[a,i]+err) for a in range(ORDER)] for i in range(mesh)]
+    if l:
+        return min(m for cell in cells for m,_ in cell)
+    bracket,witness,edges=minima(cells)
+    return bound(bracket),witness
+def bridge2(j,prices,T,goal):
+    G,H=masses(j,1)
+    L=j*LN
+    count=0
+    backup=[]
+    slack=R(999)
+    def block(l,r):
+        nonlocal count,slack
+        radius=max(range(1,min(192,l-7)+1),key=lambda s:(level(l-s)*(G-H)-debit(L,1,s)*(level(l-s)-W0)).lower())
+        wt=level(l-radius)
+        assert wt&gt;0
+        fixed=wt*G-debit(L,1,radius)*(wt-W0)
+        waves=[(f,-a) for f,a in prices]+[(2*LN,-wt*H)]
+        curv=sum(abs(a)*f*f for f,a in waves)
+        for div in [1,2,4,8,16]:
+            debit2=curv/(8*div**2)
+            minlow=R(999)
+            for i in range(l*div,r*div+1):
+                val=(fixed+sum(a*(f*i/div).cos() for f,a in waves)-debit2)/9
+                count+=1
+                if not val&gt;goal:break
+                minlow=min(minlow,val.lower())
+            else:
+                slack=min(slack,minlow)
+                return
+        if r-l==1:
+            val=R(check(j,prices,l,r))/D
+            backup.append(l)
+            assert val&gt;goal,(l,val,goal)
+            slack=min(slack,val.lower())
+        else:
+            mid=(l+r)//2
+            block(l,mid)
+            block(mid,r)
+    left=20
+    while left&lt;T:
+        right=min(T,left+max(1,left//4))
+        block(left,right)
+        left=right
+    print('bridge',j,T,count,backup,slack.str(9),flush=True)
+with EFTSpace() as eft:
+ for j in [3,4,6,8]:
+    ps,o,tower=bank_rows(native(eft,j),j,1)
+    mu,h=check(j,ps,0,20)
+    floor=18*j*LN*mu
+    print('j',j,'mu',mu.str(16),'t',h,'cleared',floor.str(14),flush=True)
+    for K in range(1,8):
+        e=frac(Q(charge(j,1,K)['damped'],WORD))
+        if 100*e&lt;floor:
+            print('K',K,'debit',e.str(10),'min/E',(floor/e).str(9),flush=True)
+            break
+    p,hp=check(j,ps,0,20,K)
+    print('prefix min',p.str(13),'t',hp,'ratio',(18*j*LN*p/e).str(11),flush=True)
+    a=threshold(j,1,o,tower,ps,18*mu.upper())
+    print('core',a['coupled'],a['global_floor'],flush=True)
+    assert R(a['global_floor']['reserve2L'])/D&gt;18*mu
+    if j&lt;5:
+        bridge2(j,ps,a['global_floor']['T'],mu.upper())
+
+</code></pre>
+<h2 id="3-cloud-run-6-conventions-and-horizon-16384" data-line="250">3. Cloud Run 6 conventions and horizon 16,384</h2>
+<p data-line="252">The first comparison uses the cloud's integral-only 1% test, then both native 1% tests at the recorded fixed-width minima. The last two runs use $[0,20]$ only. The $B_6$ interpolation needed a finer grid to reach the requested bracket width. Clear the grid-dependent moment cache when changing spacing between orders.</p>
+<pre><code data-line="254" class="language-python">from rail import *
+import rail
+for row in json.loads((HERE/'interior.json').read_text())['rows']:
+    j,k=row['j'],row['k']
+    d=2*k
+    def limits(y):
+        cl=next(K for K in range(1,160) if 100*Q(9*2**d*2**(d-1),(d-1)*(4*K+1)**(d-1))&lt;=y)
+        return [cl]+[next(K for K in range(1,160) if 100*charge(j,k,K)[method]&lt;=WORD*y)
+                      for method in ['raw','damped']]
+    low,high=[limits(Q(x,D)) for x in row['cleared']]
+    assert low==high
+    print(j,d,low)
+with EFTSpace() as eft:
+    j=12
+    bank=native(eft,j)
+    for k,grid in [(2,32),(3,48)]:
+        rail.moment.cache_clear()
+        rail.GRID=grid
+        prices=bank_rows(bank,j,k)[0]
+        ans=interior(j,k,prices)
+        print(j,k,len(bank),ans['witness'],bound(ans['minimum']),bound(ans['cleared']))
+        for method in ['raw','damped']:
+            print(method,[next(m for m in range(1,200) if 100*charge(j,k,m)[method]*D&lt;=WORD*z)
+                          for z in ans['cleared']])
+</code></pre>
+<nav><a href="../index.html">All reports</a><a href="../../kurama-reports.html">Portal</a><a href="../../phoenix.html">Flight of the Phoenix</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>

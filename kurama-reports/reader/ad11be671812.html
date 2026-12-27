@@ -1,0 +1,184 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Interval bounds for the order comparison · Kurama</title><link rel="stylesheet" href="style.css"></head><body><header><div class="wrap"><a class="brand" href="../index.html">Kurama’s Searchable Shelf</a> <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:13px"><a href="../../kurama-reports.html">← Portal</a><a href="../../phoenix.html">Phoenix</a><a href="../../tanuki-village.html">Tanuki Village</a><a href="../../kiraras-adventures.html">Kirara’s Adventures</a><a href="b33563055168.html">Shelf notes ↗</a></div></div></header><main><article><small>notes/PhoenixOrder470/Bounds.md</small><nav><a href="../index.html">All reports</a><a href="../../kurama-reports.html">Portal</a><a href="../../phoenix.html">Flight of the Phoenix</a></nav><h1 id="interval-bounds-for-the-order-comparison" data-line="1">Interval bounds for the order comparison</h1>
+<p data-line="3"><a href="7a201b47d765.html">Results</a> · <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · receipt.json">Machine-readable comparison</a></p>
+<p data-line="5">The statements below specify the computations and their analytic assumptions. They are independent of the cloud quadrature. The local Lean files provide the order-eight definitions and many ingredients. The order extensions and error arguments here are mathematical derivations and executable interval checks.</p>
+<h2 id="1-operator-normalization-and-ownership" data-line="7">1. Operator, normalization and ownership</h2>
+<p data-line="9">Take $j\in{3,\ldots,8}$, $k\in{2,3,4}$, $d=2k$, $\ell=\log 2$, $L=j\ell/k$, $h=2\ell$. The even centered convolution of $d$ unit boxes on $[-1/2,1/2]$ is</p>
+<p data-line="11">$$
+B_d(x)=\frac{1}{(d-1)!}\sum_{i=0}^{k-1}(-1)^i {d\choose i}(k-i-|x|)_+^{d-1}.
+$$</p>
+<p data-line="15">This follows by integrating the box convolution recurrence or expanding the $d$ finite differences. Write $b=B_d(0)$ and $K(x)=\operatorname{sinc}(Lx/2)^d$, using $\operatorname{sinc}(u)=\sin(u)/u$ with value one at zero. Fourier inversion gives $\int_{\mathbb R}K(x)\cos(sx),dx/(2\pi)=B_d(s/L)/L$. In <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/MovingFilters/CommonLamp.lean">CommonLamp</a>, the normalization specializes to $9b/L$.</p>
+<p data-line="17">Set $w(v)=\Re\psi(1/4+iv/2)-\log\pi$, $g(v)=5-4\cos(hv)$, with $5=2^2+1$ and $4=2\cdot2$. Use $g_0=5,\ g_{\pm2}=-2$. The <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/MovingFilters/GeneratorWing.lean">physical operator</a> reads</p>
+<p data-line="19">$$
+M_d(L,t)=\frac1{2\pi}\int K(v-t)g(v)w(v),dv-P_d(L,t).
+$$</p>
+<p data-line="23">For each prime $p$ generate $n=p^a&lt;2^{j+2}$ beginning at $a=1$. The native EFTSpace owner is checked against $p$ on creation. Independent trial division checks the resulting finite set of 468 addresses counted with their horizons. With $\sigma_{nu}=\log n+u\ell$, the <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/MovingFilters/FilterBank.lean">price</a> is</p>
+<p data-line="25">$$
+L P_d(L,t)=\sum_{n=p^a}\frac{2\log p}{\sqrt n}
+\sum_{u=0,\pm2}g_u B_d(\sigma_{nu}/L)\cos(t\sigma_{nu}).
+$$</p>
+<p data-line="30">For $|\sigma|=\log(A/B)$ with $A\ge B$, include term $i$ exactly when $A^k&lt;B^k 2^{(k-i)j}$. Equality contributes zero. The outer horizon $4\exp(kL)$ comes from the downward shift. Equal absolute frequencies are combined using the rational number inside the logarithm.</p>
+<p data-line="32">The binary column is the <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/MovingFilters/OwnerVariation.lean">owner fold</a></p>
+<p data-line="34">$$
+2\ell\left[-b+\sqrt2 B_d(k/j)\cos(t\ell)+2B_d(2k/j)\cos(2t\ell)\right].
+$$</p>
+<p data-line="38">For exponent $a\ge3$ the three unscaled factors at frequency $a\ell$ have common multiplier $2^{-a/2}$ and sum $5-2/2-2\cdot2=0$. At $a=1$ the reflected shift $-\ell$ contributes. The $a=2$ frequency lacks the $n=1$ tap. The constant is from $n=4$. The code checks agreement with the full price before replacing those coefficients.</p>
+<h2 id="2-signed-rail-evaluation" data-line="40">2. Signed rail evaluation</h2>
+<p data-line="42">The real <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/SecondSlab/WeightSeries.lean">weight series</a> is</p>
+<p data-line="44">$$
+w(v)-w(0)=2\sum_{m\ge0}\left[\frac1{\alpha_m}-\Re\frac1{\alpha_m-iv}\right],
+\qquad\alpha_m=(4m+1)/2.
+$$</p>
+<p data-line="49">Each term is nonnegative and increasing in $|v|$. This proves the monotonicity used below. For the cleared archimedean integral put</p>
+<p data-line="51">$$
+F_t(s)=2L^{d-1}\sum_{u=0,\pm2}g_u B_d((s-u\ell)/L)\cos(t(s-u\ell)).
+$$</p>
+<p data-line="55">Integrating the gain series gives $w(0)F_t(0)+2\sum_m\int_0^\infty e^{-\alpha_m s}(F_t(0)-F_t(s)),ds$. Monotone convergence applies before transforming since $K g\ge0$. Within a single row the Laplace integral is absolutely convergent. For the <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/SecondSlab/MovingLaplace.lean">moving knot expansion</a> put</p>
+<p data-line="57">$$
+r=i-k,\quad \tau=rL+u\ell,\quad \beta=2g_u(-1)^i{d\choose i},\quad 0\le i\le d.
+$$</p>
+<p data-line="61">Then $F_t(s)$ is the real part of the sum of $\beta e^{it(s-u\ell)}(s-\tau)_+^{d-1}/(d-1)!$. The listed set $J$ contains all $\tau&gt;0$ and can include selected zero knots. Every unlisted knot is nonpositive. Expanding the unlisted terms as ordinary polynomials on $s\ge0$ gives coefficients of $e^{its}s^a/a!$</p>
+<p data-line="63">$$
+D_a=\sum_{(i,u)\notin J}\beta e^{-itu\ell}\frac{(-\tau)^{d-1-a}}{(d-1-a)!}.
+$$</p>
+<p data-line="67">$D_0=F_t(0)$ is real by symmetry. With $z_m=\alpha_m-it$, the cleared value is</p>
+<p data-line="69">$$
+\begin{aligned}
+Y_d={}&amp;\Re\left[D_0 w(t)-
+\sum_{a=1}^{d-1}\frac{D_a}{2^a},
+\zeta!\left(a+1,\frac14-\frac{it}{2}\right)
+-\sum_{(i,u)\in J}\beta\sum_{m\ge0}
+\frac{2e^{-\alpha_m\tau+itrL}}{z_m^d}\right]
+-2L^d P_d(L,t).
+\end{aligned}
+$$</p>
+<p data-line="80">The exponent $a+1$ comes from integrating $s^a/a!$. The coefficient $2^{-a}$ follows from $z_m=2(m+1/4-it/2)$. The positive-index moments converge absolutely. <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · rail.py">rail.py</a> evaluates the digamma and Hurwitz zeta using Arb and combines rows of equal $r$ before taking the real part.</p>
+<ul data-line="82">
+<li>The physical computation lists only strictly positive knots. It includes $m&lt;128$ of the exponential series and bounds its remainder with the actual $\exp(-\alpha_{128}\tau)$ damping. In every case the cleared radius is below $10^{-27}$.</li>
+<li>The prefix experiment retains the full regular moments and limits <strong>only</strong> the listed exponential series to $m&lt;K$. It lists the zero knot with $r&lt;0$ at a crossing, matching the branch arriving from smaller widths. The central knot remains unlisted. At equality $rL=-u\ell$ the full exponential series equals the corresponding last regular moment, so the physical answer is unchanged. The finite prefix and its error charge depend on this choice. For $d=8$ at $j=3,4$ the list agrees with all 13 entries of <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/SecondSlab/OmittedKnots.lean">OmittedKnots</a>.</li>
+</ul>
+<h3 id="omitted-terms" data-line="85">Omitted terms</h3>
+<p data-line="87">Let $C=4K+1$. The first omitted term plus the integral of the decreasing function $2^{d+1}/(4x+1)^d$ from $K$ to infinity gives</p>
+<p data-line="89">$$
+R_d(K)=\frac{2^{d+1}}{C^d}+\frac{2^{d-1}}{(d-1) C^{d-1}}.
+$$</p>
+<p data-line="93">Thus $|Y_d-\widetilde Y_{d,K}|\le R_d(K)\sum_J|\beta|e^{-\alpha_K\tau}$. The $2^{d-1}$ includes division by the stride four. At $d=8$ this is precisely <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/SecondSlab/RailTail.lean">RailTail</a>. With $D_{54}=10^{54}$ the <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/SecondSlab/OmittedKnots.lean#L52">production word</a> is $W=\lceil D_{54}R_d(K)\rceil$. The central positive half contributes $5(2^d-{d\choose k})$ and the two shifted lists together contribute $4\cdot2^d$ by reflection. Their total $S_d$ is $114,476,1954$ respectively.</p>
+<p data-line="95">$$
+E_{\rm raw}=S_d W/D_{54},\qquad
+E_{\rm damp}=\frac1{D_{54}}\sum_J\left\lceil\frac{|\beta| W}{2^{\min(200,\lfloor C\tau/(2\ell)\rfloor)}}\right\rceil .
+$$</p>
+<p data-line="100">This uses the <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../TanukiVillage/camps/rh_grh/v469_p34_phoenix_dyadic_tail_moments_and_basis/P3_1_DyadicDampedTailAndGridD54.lean#L476">v469 shift cap and outward integer rule</a>. The cap weakens a bound when active and never understates the error. Here $\tau/\ell=rj/k+u$ is rational. For variable widths replace $\tau$ by its minimum throughout a segment with a fixed list.</p>
+<h3 id="first-common-positive-prefix-length" data-line="102">First common positive prefix length</h3>
+<p data-line="104">For each order and debit, <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · audit.py">audit.py</a> tries every positive $K$ in ascending order. One dyadic height with an upper bound $\widetilde Y_{d,K}\le E$ rejects that budget. To establish a pass the script either uses $\min Y_d-E_{\rm damp}&gt;E$ or encloses the continuous prefix directly and shows $\min\widetilde Y_{d,K}&gt;E$. The additional $E_{\rm damp}$ in the first test transfers a bound from the full value to the prefix. Each direct prefix test pays just the single price $E$. All $K=32$ ratios use direct prefix minima.</p>
+<p data-line="106">The six limiting rejections for $K$ one below the first passing value are recorded here. Exact signed words and all earlier failures are under <code>orders</code> in <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · receipt.json">receipt.json</a>.</p>
+<table data-line="108">
+<thead>
+<tr>
+<th>Order</th>
+<th>Charge</th>
+<th style="text-align:right">Rejected $K$</th>
+<th style="text-align:right">$j$</th>
+<th style="text-align:right">Witness height</th>
+</tr>
+</thead>
+<tbody data-line="110">
+<tr>
+<td>4</td>
+<td>raw</td>
+<td style="text-align:right">17</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr data-line="111">
+<td>6</td>
+<td>raw</td>
+<td style="text-align:right">18</td>
+<td style="text-align:right">7</td>
+<td style="text-align:right">$535453/262144$</td>
+</tr>
+<tr data-line="112">
+<td>8</td>
+<td>raw</td>
+<td style="text-align:right">14</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">$594137/131072$</td>
+</tr>
+<tr data-line="113">
+<td>4</td>
+<td>damped</td>
+<td style="text-align:right">7</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">$55223/32768$</td>
+</tr>
+<tr data-line="114">
+<td>6</td>
+<td>damped</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">$589283/131072$</td>
+</tr>
+<tr data-line="115">
+<td>8</td>
+<td>damped</td>
+<td style="text-align:right">9</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">$594137/131072$</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-continuous-interior" data-line="117">3. Continuous interior</h2>
+<p data-line="119">Use $f=Y_d/(18b L^{d-1})$. For derivative order $a$ in $x$ the integral $\frac12\int_{-1}^1 e^{iLxu/2},du$ and one integration by parts bound the differentiated sinc by</p>
+<p data-line="121">$$
+(L/2)^a \min(1,4/(L|x|)).
+$$</p>
+<p data-line="125">The endpoint terms and integrated variation of $u^a$ each cost at most two. Leibniz yields $(kL)^n\min(1,(4/(L|x|))^d)$ for $K^{(n)}$. Differentiate the shift of the kernel, leaving the physical weight intact. The <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../../../FlightOfThePhoenix/CatalanRail/ArchimedeanMomentBracket.lean#L259">real weight bound</a> is $|w(v)|\le7+|v|$. These estimates are integrable locally uniformly in height. Let $B$ be the upper end of the height box plus one, $y=4/L$, and $P$ the sum of absolute amplitudes of the folded $LP_d$. All active frequencies have magnitude at most $kL$. Hence</p>
+<p data-line="127">$$
+|f^{(n)}|\le\frac{(kL)^n}{9b}
+\left[P+\frac{9L}{\pi}\left((7+B)\frac{dy}{d-1}+
+\frac{dy^2}{2(d-2)}\right)\right].
+$$</p>
+<p data-line="133">For the normalized prefix add $E_{\rm damp}(kL+(d+n-1)/\alpha_K)^n/(18bL^{d-1})$. This follows by differentiating each omitted term, using $|rL|\le kL$ and $(d)_a\le(d+n-1)^a$ for the rising factorial in derivatives of $z_m^{-d}$.</p>
+<p data-line="135">The stencil has 24 heights indexed $-11,\ldots,12$ around each left endpoint on a $1/32$ grid. Both halves of the product of distances on the cell are bounded by $12!/32^{12}$. The degree-23 interpolation radius is therefore the derivative bound with $n=24$ divided by $32^{24}{24\choose12}$. The <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../PhoenixCloud4Review/lab/physical.py">basis matrix</a> is checked on all monomials through degree 23 in rational arithmetic before conversion to 160-bit Arb. The run uses 192-bit Arb for the remaining operations.</p>
+<p data-line="137">Inflate every Bernstein coefficient by that interpolation radius. The basis weights are nonnegative and sum to one. Store outward integers with denominator $10^{40}$. <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · ../PhoenixCloud4Review/lab/compare.py">Subdivision</a> uses lower floors and upper ceilings on each average. Keep the smallest lower coefficient and the best upper endpoint. A cell is excluded only if its lower bound exceeds the current upper witness. This covers all of $[0,20]$, including boundaries. The even kernel, light and weight give identical bounds at negative heights.</p>
+<h2 id="4-a-shared-cosine-in-the-exterior" data-line="139">4. A shared cosine in the exterior</h2>
+<p data-line="141">Write $y=\cos(ht)$, $G=5b$, $H=4B_d(2k/j)$. The integral of the lamp times the kernel, multiplied by $L/(2\pi)$, is $G-Hy$ by reflection. On $|v-t|\le R$ and $|t|\ge T&gt;R$ we have $w(v)\ge w(T-R)=w_*$. Outside, $w(v)\ge w(0)$. The lamp is in $[1,9]$. Integrating $(2/(L|v-t|))^d$ outside the radius gives</p>
+<p data-line="143">$$
+\Delta=\frac{9\cdot2^d}{\pi(d-1)(LR)^{d-1}},\qquad
+L,\mathrm{arch}\ \ge w_*(G-Hy-\Delta)+w(0)\Delta .
+$$</p>
+<p data-line="148">For an odd prime-power address let $a,b',c\ge0$ be the magnitudes of the main, downward and upward taps in $LP_d$. Before removing any phase, the signed sum is the real part of $e^{it\log n}(a-b'e^{-iht}-ce^{iht})$. Its upper bound $N(y)$ satisfies</p>
+<p data-line="150">$$
+N(y)^2=a^2+(b'-c)^2-2a(b'+c)y+4b'c y^2,\qquad
+N''(y)=\frac{(b'-c)^2(4b'c-a^2)}{N(y)^3}.
+$$</p>
+<p data-line="155">Every row passes $b'&gt;0$ and either $c=0$ or $a^2&gt;4b'c$ by Arb. If $b'=c$, the absolute linear factor has no interior zero under the same test. Otherwise $N&gt;0$ inside the interval. Concavity extends to the endpoints by continuity. With the signed binary coefficients $c_0,c_1,c_2$ from section 1, a common upper bound is</p>
+<p data-line="157">$$
+P(y)=c_0+c_1\sqrt{(1+y)/2}+c_2y+\sum_{\rm odd} N(y).
+$$</p>
+<p data-line="161">The square root bounds $\cos(t\ell)$ from above and $c_1\ge0$. Thus $P$ is concave. <a aria-disabled="true" title="Workspace reference (not mirrored publicly) · exterior.py">exterior.py</a> uses a dyadic interior point $y_0$ and its tangent $p+sy$. Bisection chooses a useful point by targeting the maximum of $P(y)/(G-Hy)$. Correctness requires only the tangent inequality. The reserve in $2LM_d$ units is at least</p>
+<p data-line="163">$$
+2\min_{\epsilon=\pm1}
+[w_*(G-H\epsilon-\Delta)+w(0)\Delta-p-s\epsilon] .
+$$</p>
+<p data-line="168">We try integer radii $1,\ldots,128$ with $G-H&gt;2\Delta$ and verify both endpoints directly. The first integer height found by the search is sufficient. The comparison with separate phases uses the same radii, replacing the tangent by the signed constant plus the sum of absolute nonconstant amplitudes. The stricter exterior comparison beats the <strong>upper</strong> interior witness, so a lower minimum cannot occur in the remaining infinite domain.</p>
+<h2 id="5-finite-bridge-with-outward-integer-rotations" data-line="170">5. Finite bridge with outward integer rotations</h2>
+<p data-line="172">On a block $[l,r]$ starting at $l\ge20$, use $w_*=w(l-R)$ for the entire block. The fixed term is $w_<em>G-\Delta(w_</em>-w(0))$. Retain the trigonometric sum $-w_*H\cos(ht)-LP_d(L,t)$ without the tangent. For signed harmonics $a_i\cos(f_i t)$ the piecewise linear interpolation debit with spacing $1/D$ is $\sum_i|a_i|f_i^2/(8D^2)$. The code tries powers of two up to $D=64$, then bisects. For unresolved unit intervals it uses the full section 3 enclosure on that interval.</p>
+<p data-line="174"><a aria-disabled="true" title="Workspace reference (not mirrored publicly) · rotation.cpp">rotation.cpp</a> takes the integer real and imaginary parts of $a_i e^{if_i l}$ at scale $S=2^{48}$ and of $e^{if_i/D}$ at $U=2^{60}$. Arb checks each input coordinate to strictly less than one unit. At every step each stored coordinate has magnitude at most $32S$. The initial Euclidean error is below two units. Rounding the rotation multiplier contributes at most $(\sqrt2/U)(32\sqrt2 S)=64S/U$. Truncating the two output coordinates adds at most $\sqrt2$. Their sum is below three. The exact rotation preserves Euclidean norm, so after $m$ steps the sum of $n$ real coordinates has error at most $n(2+3m)/S$ in physical units. Use the whole block length for $m$ and subtract this error and the interpolation debit from the smallest observed value.</p>
+<p data-line="176">The maximum product sum is $64SU=2^{114}$, inside signed 128-bit range. The maximum accumulated coordinate is $512\cdot32S=2^{62}$, inside signed 64-bit range. All size checks run with assertions enabled. Arb rechecks the first, minimizing and last mesh points of every accepted rotation block. The audit checks all 374 consecutive blocks, including 53 unit intervals read by the rail. The rotation blocks use 1,097,445 nodes counting shared endpoints. Each block beats the corresponding upper interior witness, as does the infinite exterior.</p>
+<h2 id="6-independent-spatial-check" data-line="178">6. Independent spatial check</h2>
+<p data-line="180"><a aria-disabled="true" title="Workspace reference (not mirrored publicly) · spatial.py">spatial.py</a> uses direct digamma, a half-step mesh of spacing $1/32$ on $|v|&lt;1024$, the original signed three taps, independent prime-power enumeration and the full $d+1$ truncated-power spline. It reads each dyadic upper witness from section 3. This second calculation uses no Laplace pulses, interpolation or folded tower.</p>
+<p data-line="182">Continue $w$ by the half-sum at $1/4\pm iz/2$ minus $\log\pi$. For $|\Im z|\le1/4$ the digamma arguments have real part at least $1/8$. Bounding their derivative series by $64+8=72$ and their argument displacement by $1/8$ gives $|w(z)|\le16+|\Re z|$. The lamp is bounded by $5+4\sqrt2$. At every witness $|t|&lt;9$. For $r=2/L$ the kernel is bounded by $e^{dL/8}\min(1,(r/|\Re z-t|)^d)$. The absolute integral along a horizontal strip edge including the factor $1/(2\pi)$ is bounded by</p>
+<p data-line="184">$$
+C=\frac{(5+4\sqrt2)e^{dL/8}}{\pi}
+\left[25\frac{dr}{d-1}+\frac{dr^2}{2(d-2)}\right].
+$$</p>
+<p data-line="189">As in the <a href="3399a3347ed3.html">earlier spatial check</a>, periodize at mesh $1/J$, $J=32$. Uniform convergence follows from decay $O(|v|^{1-d})$. Moving the contour for nonzero Fourier indices $m$ by a quarter unit in the decaying direction bounds the coefficients by $Ce^{-\pi J|m|/2}$. The sum of their magnitudes is at most $2C/(e^{\pi J/2}-1)$ at any offset.</p>
+<p data-line="191">In the discarded mesh tails, $w$ is positive by monotonicity and direct evaluation at the cutoff. Taking the first gain term and the decreasing integral in section 2 gives $w(v)\le w(0)+4+\tfrac12\log(1+4v^2)\le\log|v|$ there, since $w(0)+4+\log 3&lt;0$. Bound each omitted sample by integrating the decreasing majorant over the preceding mesh step in distance from the origin. With $b_0=1024-10$ there is room for the witness displacement and the mesh step. Using $|v|\le 2|v-t|$ in the tails, the two-sided error is at most</p>
+<p data-line="193">$$
+\frac{9r^d}{\pi(d-1)b_0^{d-1}}\left(\log(2b_0)+\frac1{d-1}\right).
+$$</p>
+<p data-line="197">Add both errors before normalizing. Every spatial interval is positive, overlaps the rail bracket and has width less than $1/500$ of the rail lower bound. The primary accuracy claim rests on the full continuous rail enclosure. For $B_4$ the exploratory cutoff 512 was too short to meet this independent width target at $j=5$, so the replay uses 1024 throughout.</p>
+<nav><a href="../index.html">All reports</a><a href="../../kurama-reports.html">Portal</a><a href="../../phoenix.html">Flight of the Phoenix</a></nav></article><script>
+function jump(){const m=location.hash.match(/^#L(\d+)/);if(!m)return;
+const items=[...document.querySelectorAll('[data-line]')].filter(el=>+el.dataset.line<=+m[1]);
+if(items.length) items[items.length-1].scrollIntoView();}
+addEventListener('hashchange',jump);jump();</script></main></body></html>
