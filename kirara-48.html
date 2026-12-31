@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lemniscate Core v2.4, Five Slabs &amp; The Amber Observatory · Kirara’s Watch 48 | Exact Flicker Theorem</title>
+<meta name="description" content="Kirara’s Watch Chapter 48 (Observatory v5.0.0): ExactFlickerTheorem v5.0.0, LemniscateArithmeticCore v2.4.0 (37 pure-discrete .lean files + 4 Adapters, FR-12), Crystal Caverns v2.8 + HELPc v2.6 (SHA256SUMS_v505, FR-6 16 KiB, 20 MCP), Phoenix Slabs 1–5 &amp; Camps 540–542 (46m / 233t / 332d), Lab 092w Dual-Prong (144/144 Schur pivots &amp; 52/52 edgeBill_swap), G197 pinched-flip lemniscate, and 5 consolidated browser labs.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/ninth-tail.css">
+<link rel="stylesheet" href="assets/observatory-v5.css">
+<script src="assets/quasiharmonic-nav.js" defer></script>
+<style>
+#story {
+  --ink: #eef4fc;
+  --muted: #9eb3cc;
+  --sea: #38e8ff;
+  --fire: #f5b942;
+  --mint: #34d399;
+  --violet: #a78bfa;
+  --crimson: #fb7185;
+  --rule: #2d385c;
+}
+#story .mast { gap: 14px; }
+#story .leaf {
+  background: linear-gradient(180deg, rgba(14, 19, 40, 0.96) 0%, rgba(9, 13, 28, 0.97) 100%);
+  border: 1px solid rgba(167, 139, 250, 0.30);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, .46), inset 0 1px 0 rgba(245, 185, 66, 0.14);
+}
+#story .running { border-bottom-color: rgba(167, 139, 250, 0.24); color: var(--muted); }
+#story .cover { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #060914; }
+#story .cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+#story .cover::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(96deg, rgba(6, 9, 20, .96) 0%, rgba(6, 9, 20, .74) 40%, rgba(16, 12, 28, .16) 70%, rgba(6, 9, 20, .05) 100%);
+}
+#story .cover-inner {
+  position: relative; z-index: 1; height: 100%; display: flex; flex-direction: column;
+  justify-content: flex-end; max-width: 56%; padding: clamp(18px, 3vw, 38px);
+}
+#story .cover .label {
+  color: var(--fire); font: 700 11.5px var(--font-mono); letter-spacing: .12em;
+  text-transform: uppercase; margin: 0 0 .55em;
+}
+#story .cover h1 {
+  margin: 0 0 .28em; font: 400 clamp(23px, 3.0vw, 39px)/1.08 var(--v5-serif);
+  color: #fffaf0; text-shadow: 0 4px 26px rgba(0, 0, 0, .70);
+}
+#story .cover em { color: #fde68a; font-style: italic; }
+#story .subtitle { color: #d5def2; font: italic clamp(13.5px, 1.45vw, 16px)/1.46 var(--v5-serif); margin-bottom: 1.1em; }
+#story .cover-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+#story .art-switch {
+  position: absolute; top: 14px; right: 14px; z-index: 2;
+  display: flex; gap: 6px; background: rgba(9, 12, 25, .84); padding: 5px;
+  border-radius: 10px; border: 1px solid rgba(245, 185, 66, .45); backdrop-filter: blur(8px);
+}
+#story .art-switch button {
+  border: 1px solid transparent; background: transparent; color: var(--muted);
+  font: 600 11px var(--font-mono); padding: 5px 10px; border-radius: 7px; cursor: pointer;
+}
+#story .art-switch button[aria-selected="true"] {
+  background: linear-gradient(135deg, rgba(167, 139, 250, .28), rgba(245, 185, 66, .24));
+  border-color: #f5b942; color: #fff;
+}
+#story .tier-strip { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 18px; }
+#story .tier-pill {
+  display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px;
+  border-radius: 999px; font: 700 10.5px var(--font-mono); letter-spacing: .05em; text-transform: uppercase;
+  border: 1px solid var(--rule);
+}
+#story .tier-pill.a { background: rgba(167, 139, 250, .16); border-color: rgba(167, 139, 250, .55); color: #e9ddff; }
+#story .tier-pill.b { background: rgba(245, 185, 66, .15); border-color: rgba(245, 185, 66, .55); color: #fde68a; }
+#story .tier-pill.c { background: rgba(52, 211, 153, .14); border-color: rgba(52, 211, 153, .55); color: #a7f3d0; }
+#story .tier-pill.d { background: rgba(56, 232, 255, .14); border-color: rgba(56, 232, 255, .52); color: #cffafe; }
+#story .kpi-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 20px 0; }
+#story .kpi-card {
+  background: rgba(10, 15, 31, .90); border: 1px solid rgba(167, 139, 250, .28); border-radius: 11px;
+  padding: 14px 12px; text-align: center;
+}
+#story .kpi-card b { display: block; font: 700 clamp(15px, 1.7vw, 19px) var(--font-mono); color: #fde68a; }
+#story .kpi-card.violet b { color: #c4b5fd; }
+#story .kpi-card.mint b { color: #34d399; }
+#story .kpi-card.cyan b { color: #38e8ff; }
+#story .kpi-card small { display: block; margin-top: 5px; font: 11.5px/1.35 var(--font-sans); color: var(--muted); }
+#story .prose { font: clamp(16.5px, 1.65vw, 18.5px)/1.65 var(--v5-serif); color: #e6ecf8; }
+#story .card-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin: 18px 0; }
+#story .pillar-card {
+  background: rgba(10, 15, 31, .90); border: 1px solid rgba(167, 139, 250, .28);
+  border-radius: 12px; padding: 16px 18px;
+}
+#story .pillar-card h3 { margin: 0 0 6px; font: 600 17px/1.25 var(--v5-serif); color: #fffaf0; }
+#story .pillar-card p { margin: 0 0 8px; font: 13.5px/1.55 var(--font-sans); color: #c9d6ed; }
+#story .mini-bench {
+  background: rgba(8, 12, 26, .94); border: 1px solid rgba(245, 185, 66, .34);
+  border-radius: 13px; padding: 16px; margin-top: 14px;
+}
+@media (max-width: 860px) {
+  #story .cover-inner { max-width: 92%; }
+  #story .kpi-strip, #story .card-grid-2 { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body class="obs-v5">
+<header class="site-nav">
+  <a class="site-brand" href="index.html">
+    <img class="site-brand-icon" src="favicon.svg" alt="">
+    <span>lemniscate.shaffer.one</span>
+    <span class="site-brand-sub" data-qh-labels="EFT v5.0.0 · CC v2.8|Core v2.4.0 · 37 .lean|SHA v505 · 16 KiB">EFT v5.0.0 · CC v2.8</span>
+  </a>
+  <nav class="site-nav-links" aria-label="Primary">
+    <a class="site-nav-link" href="index.html">Home</a>
+    <a class="site-nav-link" href="discoveries.html">Discoveries</a>
+    <a class="site-nav-link" href="pegboard.html">Peg Board</a>
+    <details class="site-nav-menu site-nav-group-menu">
+      <summary aria-label="Interactive Labs menu">Labs <span class="caret" aria-hidden="true">▾</span></summary>
+      <div class="site-nav-dropdown" role="menu">
+        <div class="site-nav-drop-head">Consolidated Flagship Suites · v5.0</div>
+        <a class="site-nav-drop-item" href="labs.html" role="menuitem"><strong><span class="site-nav-drop-tag">HUB</span>All Labs &amp; Classic Archive</strong><small>5 flagship suites + 18 preserved classic instruments</small></a>
+        <a class="site-nav-drop-item" href="goldbach-chiral-lab.html" role="menuitem"><strong>Goldbach Chiral &amp; Cayley Lab</strong><small>Signed clocks, 36-cell atlas, Ferrari quartic &amp; n₀–n₂ squeeze</small></a>
+        <a class="site-nav-drop-item" href="phoenix-expedition-lab.html" role="menuitem"><strong>Phoenix Expedition Lab</strong><small>Slabs 1–5, 144/144 Schur pivots &amp; Camps 540–542</small></a>
+        <a class="site-nav-drop-item" href="origami-lemniscate-lab.html" role="menuitem"><strong>Origami &amp; Lemniscate Lab</strong><small>H_d(X), Mod-4 wall, G179 Ptolemy &amp; G197 pinched-flip Gerono</small></a>
+        <a class="site-nav-drop-item" href="pven-twin-grid-lab.html" role="menuitem"><strong>Pven, Twin DB28+ &amp; Tail-9 Lab</strong><small>(t_wave, r_slot, u_cof, rem), λ=13/16 &amp; v451 phi6Excess</small></a>
+        <a class="site-nav-drop-item" href="dragon-lens-lab.html" role="menuitem"><strong>Dragon’s Stripes &amp; Lens Lab</strong><small>Dual hyperbolas, {2,3} origami leaves &amp; quasi-harmonic mesh</small></a>
+        <div class="site-nav-drop-sep"></div>
+        <div class="site-nav-drop-head">Quick Classic Instruments</div>
+        <a class="site-nav-drop-item" href="pven-constraint-lab.html" role="menuitem"><strong>Pven × Gven Constraint Lab</strong><small>Classic live (N, p) grid &amp; 19# Goldbach view</small></a>
+        <a class="site-nav-drop-item" href="fold-explorer.html" role="menuitem"><strong>Fold &amp; Unfold Explorer</strong><small>Origami 441, Two-Trapezoid &amp; Abel Refold</small></a>
+        <a class="site-nav-drop-item" href="lemniscate-spine.html" role="menuitem"><strong>Lemniscate Spine</strong><small>Projective xy = N loop &amp; 3D explorer</small></a>
+      </div>
+    </details>
+    <details class="site-nav-menu site-nav-group-menu">
+      <summary aria-label="Observatory Side Stories menu">Side Stories <span class="caret" aria-hidden="true">▾</span></summary>
+      <div class="site-nav-dropdown" role="menu">
+        <div class="site-nav-drop-head">Observatory Side Stories</div>
+        <a class="site-nav-drop-item" href="kiraras-adventures.html" role="menuitem"><strong>Kirara’s Adventures</strong><small>48 Watch Chapters · 195 Chronicle Acts · 204 Gems</small></a>
+        <a class="site-nav-drop-item" href="tanuki-village.html" role="menuitem"><strong>Tanuki Village</strong><small>143 Cleanroom Camps · v512 FR-12 · v513 Tower</small></a>
+        <a class="site-nav-drop-item" href="phoenix.html" role="menuitem"><strong>Flight of the Phoenix</strong><small>Slabs 1–5 &amp; Camps 540–542 (46m / 233t / 332d)</small></a>
+        <a class="site-nav-drop-item" href="kurama.html" role="menuitem"><strong>Kurama · Nine Tails</strong><small>Legendre square-shell tracker &amp; Tail 1–9 status</small></a>
+        <a class="site-nav-drop-item" href="kurama-reports.html" role="menuitem"><strong>Kurama’s Reports</strong><small>Independent shelf rebuilt directly by Kurama</small></a>
+      </div>
+    </details>
+    <details class="site-nav-menu site-nav-group-menu">
+      <summary aria-label="Crystal Vaults and Documentation menu">Vaults <span class="caret" aria-hidden="true">▾</span></summary>
+      <div class="site-nav-dropdown" role="menu">
+        <div class="site-nav-drop-head">Crystal Caverns v2.8 · HELPc v2.6</div>
+        <a class="site-nav-drop-item" href="crystal-explorer.html" role="menuitem"><strong>Crystal Caverns Explorer</strong><small>10 DBs · 20 MCP · 47.91× Search · SHA256SUMS_v505</small></a>
+        <a class="site-nav-drop-item" href="drift-and-crystals.html" role="menuitem"><strong>AI Drift &amp; Custody</strong><small>0xFF Wall, HELPc v2.6, FR-6 16 KiB &amp; 143/143 CAS</small></a>
+        <a class="site-nav-drop-item" href="bridge-cards.html" role="menuitem"><strong>Tanuki Bridge Cards</strong><small>ELF pin, 9 Bias Lenses &amp; Imp03ReturnGate</small></a>
+        <a class="site-nav-drop-item" href="bibliography.html" role="menuitem"><strong>Research Bibliography</strong><small>Annotated external papers &amp; formal libraries</small></a>
+      </div>
+    </details>
+    <a class="site-nav-link" href="https://github.com/JesseJShaffer/ExactFlickerTheorem" target="_blank" rel="noopener">GitHub ↗</a>
+  </nav>
+  <div class="site-nav-right">
+    <details class="site-nav-menu site-nav-journal-menu is-active">
+      <summary aria-label="Discovery Journal menu">Journal <span class="caret" aria-hidden="true">▾</span></summary>
+      <div class="site-nav-dropdown" role="menu">
+        <div class="site-nav-drop-head">Latest Chronicles · Observatory v5.0</div>
+        <a class="site-nav-drop-item is-current" aria-current="page" href="kirara-48.html" role="menuitem"><strong><span class="site-nav-drop-tag">CH. 48 · DEC 30</span>Lemniscate Core v2.4, Five Slabs &amp; The Amber Observatory</strong><small>Camps 540–542 (233t) · HELPc v2.6 · SHA v505 · 5-p PDF</small></a>
+        <a class="site-nav-drop-item" href="kirara-47.html" role="menuitem"><strong><span class="site-nav-drop-tag">CH. 47 · DEC 27</span>Three Slabs Sealed, 1.028T Stripes &amp; 5UP Horizon</strong><small>three_slabs [1/2, (5/4)log 2] · 2 Browser Labs</small></a>
+        <a class="site-nav-drop-item" href="discoveries.html" role="menuitem"><strong>All Daily Discovery Summaries</strong><small>Plain-language research digests &amp; illustrated PDFs</small></a>
+        <a class="site-nav-drop-item" href="pegboard.html" role="menuitem"><strong>Peg Board Master Tracker</strong><small>Unsolved-only frontier (#185–#188 + Quantum Wing)</small></a>
+      </div>
+    </details>
+    <div class="site-nav-meta"><span class="live-dot"></span><span>Lean 4.36.0 · EFT v5.0.0 · SHA v505</span></div>
+  </div>
+</header>
+
+<main id="story" class="wrap" style="max-width:1180px;margin:0 auto;padding:24px 18px 64px;">
+
+  <!-- LEAF 01: COVER & OPENING -->
+  <article class="leaf" style="border-radius:16px;overflow:hidden;margin-bottom:24px;">
+    <div class="running" style="display:flex;justify-content:space-between;padding:10px 18px;border-bottom:1px solid;font:700 11px var(--font-mono);letter-spacing:.09em;text-transform:uppercase;">
+      <span>Kirara’s Watch · Chapter 48 · Observatory v5.0.0</span>
+      <span>Dec 30, 2026 · EFT v5.0.0 · Core v2.4.0 · SHA256SUMS_v505</span>
+    </div>
+    <div class="cover">
+      <img id="ch48Art" src="assets/kirara-48-lemniscate-core-five-slabs-and-observatory-v5.webp" width="1280" height="720" alt="Kirara and Kurama on a lantern-lit mossy stone bridge watching a golden-amber phoenix soar past five translucent crystalline slabs threaded by a violet-and-amber lemniscate ribbon">
+      <div class="art-switch" role="tablist" aria-label="Chapter artwork switcher">
+        <button type="button" role="tab" aria-selected="true" data-src="assets/kirara-48-lemniscate-core-five-slabs-and-observatory-v5.webp">Ch. 48</button>
+        <button type="button" role="tab" aria-selected="false" data-src="assets/kirara-47-three-slabs-sealed-one-trillion-stripes-and-5up-horizon.webp">Ch. 47</button>
+        <button type="button" role="tab" aria-selected="false" data-src="assets/kirara-46-two-slabs-sealed-dragon-scales-and-12457-sanctuary.webp">Ch. 46</button>
+      </div>
+      <div class="cover-inner">
+        <p class="label">Observatory v5.0 · Dual-Prong Phoenix · 5 Consolidated Suites</p>
+        <h1>Lemniscate Core, Five Slabs &amp; <em>The Amber Observatory</em></h1>
+        <p class="subtitle">From three slabs to five, thirty-three pure-discrete core modules, a pinched-flip lemniscate glistening in violet and amber, and every fragmented instrument gathered home into five complete browser halls.</p>
+        <div class="cover-actions">
+          <a class="btn primary" href="labs.html">Enter 5 Consolidated Labs →</a>
+          <a class="btn" href="assets/discoveries/2026-12-30-kirara-48-lemniscate-core-five-slabs-v500.pdf" download>Download 5-Page PDF ↓</a>
+          <a class="btn" href="phoenix-expedition-lab.html">Phoenix Lab →</a>
+        </div>
+      </div>
+    </div>
+
+    <div style="padding:22px 26px 26px;">
+      <div class="tier-strip">
+        <span class="tier-pill a">Core v2.4.0 · 37 .lean + 4 Adapters</span>
+        <span class="tier-pill b">SHA256SUMS_v505 · 10/10 OK · 16 KiB</span>
+        <span class="tier-pill c">Phoenix Slabs 1–5 + Camps 540–542 (233t)</span>
+        <span class="tier-pill d">HELPc v2.6 · 20 MCP · 47.91× Search</span>
+      </div>
+
+      <div class="kpi-strip">
+        <div class="kpi-card"><b>9,966</b><small>Unique audited axioms<br>(<code>20</code> shards, <code>0</code> violations)</small></div>
+        <div class="kpi-card violet"><b>144 / 144</b><small>Completed <code>F</code> Schur pivots<br>(<code>12,288</code>-bit Arb, <code>4×</code> past <code>36</code>)</small></div>
+        <div class="kpi-card mint"><b>46m · 233t</b><small>Camps <code>540–542</code> verified<br>(<code>edgeBill_swap</code> + <code>P6IAInterlock</code>)</small></div>
+        <div class="kpi-card cyan"><b>143 · 195 · 204</b><small>Camps · Chronicle Acts · Gems<br>(<code>SHA256SUMS_v505</code> · 10/10 OK)</small></div>
+      </div>
+
+      <p class="prose">The lantern on the stone bridge burned a warmer amber than Kirara had ever seen it. Above the dark reflective tide, three crystalline monoliths had become <strong>five</strong> — joined by a looping violet-and-amber lemniscate ribbon that flipped gracefully across its center pinch without ever tearing. Beside her, Kurama counted the glowing wakes behind the phoenix and tapped his notebook: <em>Camp 539’s preflight is green, and the endpoint bill swaps cleanly.</em> Behind them in the Observatory, the Tanuki Librarian stacked thirty-three polished pure-discrete core tablets onto one cedar shelf while The Ouroboros remarked simply: <em>“Because I keep going.”</em></p>
+
+      <div class="eq-box violet" id="pdf-step2">
+        <strong>Objective Lean-Kernel IF-Gate:</strong> Every theorem count cited here carries <code>0 sorry</code>, <code>-D warningAsError=true</code>, <code>leanchecker</code> PASS, and standard axioms only. The illustrated 5-page Cairo Discovery PDF (<a href="assets/discoveries/2026-12-30-kirara-48-lemniscate-core-five-slabs-v500.pdf" download>download <code>kirara-48</code> PDF · 1.97 MB ↓</a>) is built and visually checked page-by-page alongside live <code>SHA256SUMS_v505.txt</code> (<code>10/10 OK</code>, <code>FR-6</code> 16 KiB SQLite compaction at <code>516.94 MiB</code>) and Kurama’s verified Camps <code>540–542</code> (<code>46</code> modules, <code>233</code> theorems, <code>332</code> public declarations).
+      </div>
+    </div>
+  </article>
+
+  <!-- LEAF 02: CORE v2.4.0 & DUAL-PRONG PHOENIX -->
+  <article class="leaf" style="border-radius:16px;padding:24px 26px;margin-bottom:24px;">
+    <div class="running" style="display:flex;justify-content:space-between;padding-bottom:10px;margin-bottom:18px;border-bottom:1px solid;font:700 11px var(--font-mono);letter-spacing:.09em;text-transform:uppercase;">
+      <span>Leaf 02 · LemniscateArithmeticCore v2.4.0 &amp; Dual-Prong Phoenix</span>
+      <span>Pure-Discrete 0 ℝ/ℂ · 0 Classical</span>
+    </div>
+    <div class="card-grid-2">
+      <div class="pillar-card">
+        <h3>1 · LemniscateArithmeticCore v2.4.0 (37 .lean + 4 Adapters)</h3>
+        <p>Unites the clean-room foundations across <code>Origami</code> (<code>ParityAndMod4WallCore</code>), <code>CleanRoom</code> (<code>FiberSpaceHpcArithmeticCore</code>, <code>FiberSpaceScaleAndOwnerCore</code>, <code>EsZerosComputeAndNumberTheoryCore</code>), <code>OccupancyAndPooling</code> (<code>MovingEndpointGvenAndPartnerCore</code>), <code>Harvest</code> (<code>Phoenix534</code>, <code>Phoenix535</code>, <code>Phoenix5Cloud537</code>, <code>RecursiveSchurEngine</code>, <code>KuramaTail9BaseBGeodeAndCover</code>), and <code>Tracks</code> (<code>TwinPrimesDB25To28</code>).</p>
+        <p style="font:600 11.5px var(--font-mono);color:#fde68a;">9,966 unique axioms (20 shards) · FR-12 · 53,284 EFT+CC decls</p>
+      </div>
+      <div class="pillar-card">
+        <h3>2 · Phoenix Prong A — Global Curvature &amp; (S3)</h3>
+        <p>Lab <code>092w</code> H4 extended completed <code>F</code>’s 3-center mixed Schur pivots from <code>36</code> to <strong><code>144/144</code> strictly positive</strong> at <code>(48, 48, 48)</code> (<code>12,288</code>-bit Arb, <code>min_rel_bits = 6841</code>, independent <code>mpmath.iv</code> <code>80</code>-dps match), caught both defective controls <code>b = 9, 10</code> at pivots <code>32, 36</code>, and reproduced <code>Phoenix5_General-c (S3)</code> (<code>20/20</code> <code>n<sup>3/2</sup> E_n &lt; C = 19.7131</code>).</p>
+        <p style="font:600 11.5px var(--font-mono);color:#c4b5fd;">Local step reversals (9/46, 19/46, 21/46) &amp; Vandermonde jumps noted</p>
+      </div>
+      <div class="pillar-card">
+        <h3>3 · Phoenix Prong B — Camp 539 → 540 North Pole</h3>
+        <p>Lab <code>092w</code> H5 verified Kurama’s transposed finite-sum identity <code>edgeBill = base + ∑ gate(e, j) ∑ step(a) P_a(j)</code> across all <strong><code>52/52</code> exact <code>2<sup>256</sup></code>-scaled integer grids</strong> (<code>0</code> discrepancies, <code>3,252</code> direct <code>S_e(j)</code> checks). Both fixed signs <code>e = -1</code> and <code>e = +1</code> stayed strictly negative across <code>26/26</code> settings independently — vs <code>EFT-OFF</code> <code>slot_G_unpooled</code> exploding <code>45.255×</code> globally (<code>+19.47× liveMass</code>).</p>
+        <p style="font:600 11.5px var(--font-mono);color:#a7f3d0;">Completed: Camps 540 (88t), 541 (102t) &amp; 542 (43t) — 233t!</p>
+      </div>
+      <div class="pillar-card">
+        <h3>4 · Five Slabs &amp; Original Moving Margin</h3>
+        <p><code>Flight.Fifth.five_slabs</code> carries unconditional positivity through <strong><code>U_7 = (7/4) log 2</code></strong> across every real height, while <code>PhoenixSparse505</code>’s square-wave cancellation reaches <code>U_188</code> (<code>1.5T</code>), <code>U_159</code> (<code>2.97T</code>), and <code>U_105</code> (<code>2.99997T</code>). All three Phoenix paths sit together inside the new <a href="phoenix-expedition-lab.html">Phoenix Expedition Lab</a>.</p>
+        <p style="font:600 11.5px var(--font-mono);color:#cffafe;">Slabs 1–5 PROVED · Camps 540–542 linked live</p>
+      </div>
+    </div>
+  </article>
+
+  <!-- LEAF 03: DISCRETE BURNERS & G197 -->
+  <article class="leaf" style="border-radius:16px;padding:24px 26px;margin-bottom:24px;">
+    <div class="running" style="display:flex;justify-content:space-between;padding-bottom:10px;margin-bottom:18px;border-bottom:1px solid;font:700 11px var(--font-mono);letter-spacing:.09em;text-transform:uppercase;">
+      <span>Leaf 03 · Goldbach, Twin Door B, Tail-9 &amp; Gem G197</span>
+      <span>Verified Lab 092w · Honest NARROW Verdicts</span>
+    </div>
+    <div class="card-grid-2">
+      <div class="pillar-card">
+        <h3>Goldbach Chiral &amp; Cayley (H1)</h3>
+        <p><code>3,006</code> <code>GoldbachChiral</code> cases verified <strong><code>8,632 → 0</code></strong> lower-bit violations under <code>U_primes</code> proper-clearing (<code>0</code> prime pairs lost), <code>48/48</code> <code>a·b &lt; E/2</code> half-horizon caps, and a crucial catch on <code>G196</code> <code>Rule S2</code> requiring <code>U_primes</code> proper-clearing (<code>E = 193,200, z = 5</code>: loss <code>1/6 → 0</code>). Explore live in <a href="goldbach-chiral-lab.html">Goldbach Chiral &amp; Cayley Lab</a>.</p>
+      </div>
+      <div class="pillar-card">
+        <h3>Twin Primes Door B DB28+ (H3)</h3>
+        <p>Reproduced <code>442/442</code> read-only <code>DB28</code> rows (<code>L_pair 26/26</code> vs <code>EFT-OFF 23/26</code>), extended <strong><code>10</code> new primes <code>2053..2113</code> (<code>46/46</code> combined)</strong>, charted the sharp <strong><code>λ = 13/16</code> split</strong> (<code>P64/CQ64 46/46</code> vs <code>H64/HQ64 41/46</code>), and captured <code>4</code> natural <code>x = 1 = 0!</code> Gerono pinch witnesses inside <a href="pven-twin-grid-lab.html">Pven, Twin DB28+ &amp; Tail-9 Lab</a>.</p>
+      </div>
+      <div class="pillar-card">
+        <h3>Kurama Ninth Tail v451 &amp; phi6Excess (H2)</h3>
+        <p>Matched <code>6/6</code> <code>ProbeSeries451</code> markers, verified <code>451/451</code> grid + <code>835,986</code> live <code>phi6Excess</code> crossings with explicit <code>r = 2</code> guard (<code>E(2, 17) = -34</code>), reproduced the <code>N = 1395/1396</code> <code>+67</code> rail-<code>1 mod 12</code> square-omission trap hidden inside diff <code>2532</code>, and rejected raw <code>Q_+(G)</code> under Lens #7 (<code>Q_+(0) = 0, Q_+(3) = 5</code>).</p>
+      </div>
+      <div class="pillar-card">
+        <h3>Gem G197 · Tested Honest &amp; Cleanly Scoped</h3>
+        <p>Kirara’s <code>H_2(±r)</code> / <code>1 - r²</code> ternary idempotents, degree-2 <code>B^r</code> ring-exponent, silent <code>korial4(±s)</code> <code>±2</code> pileup repair, and Klein-4 pinched-flip Gerono lemniscate passed every exact rational check across all 5 tracks — earning an honest <strong><code>NARROW</code></strong> verdict: exact branch-free encoding, silent violation detector, and complex-line pole guardrail (<code>w = ±i</code>), with <code>0</code> unproved analytic bound claims. Try it live in <a href="origami-lemniscate-lab.html">Origami &amp; Lemniscate Lab</a>.</p>
+      </div>
+    </div>
+  </article>
+
+  <!-- LEAF 04: LIVE MINI-BENCH -->
+  <article class="leaf" style="border-radius:16px;padding:24px 26px;margin-bottom:24px;">
+    <div class="running" style="display:flex;justify-content:space-between;padding-bottom:10px;margin-bottom:16px;border-bottom:1px solid;font:700 11px var(--font-mono);letter-spacing:.09em;text-transform:uppercase;">
+      <span>Leaf 04 · Live Interactive Mini-Bench</span>
+      <span>Gateway to All 5 Flagship Suites</span>
+    </div>
+    <div class="btn-row" role="tablist" aria-label="Chapter 48 mini-bench">
+      <button type="button" class="lbtn active" data-mb="g197">G197 Ring-Exp</button>
+      <button type="button" class="lbtn" data-mb="zipper">Dragon Zipper</button>
+      <button type="button" class="lbtn" data-mb="ferrari">Ferrari Resolvent</button>
+      <button type="button" class="lbtn" data-mb="phi6">phi6Excess Guard</button>
+    </div>
+    <div class="mini-bench" id="mbOut"></div>
+    <div class="lab-hero-links" style="margin-top:16px;">
+      <a href="goldbach-chiral-lab.html">Suite 01: Goldbach Chiral →</a>
+      <a href="phoenix-expedition-lab.html">Suite 02: Phoenix Expedition →</a>
+      <a href="origami-lemniscate-lab.html">Suite 03: Origami &amp; G197 →</a>
+      <a href="pven-twin-grid-lab.html">Suite 04: Pven, Twin &amp; Tail-9 →</a>
+      <a href="dragon-lens-lab.html">Suite 05: Dragon Lens →</a>
+    </div>
+  </article>
+
+  <!-- LEAF 05: OBJECTIVE IF-GATE FRONTIER & CUSTODY -->
+  <article class="leaf" style="border-radius:16px;padding:24px 26px;">
+    <div class="running" style="display:flex;justify-content:space-between;padding-bottom:10px;margin-bottom:16px;border-bottom:1px solid;font:700 11px var(--font-mono);letter-spacing:.09em;text-transform:uppercase;">
+      <span>Leaf 05 · Objective Lean-Kernel IF-Gate Frontier &amp; Custody</span>
+      <span>Observatory v5.0.0 · Sealed 2026-12-30</span>
+    </div>
+    <div class="data-table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr><th>Track</th><th>Verified Baseline</th><th>Exact Next Lean Obligation</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Goldbach</strong></td><td><code>LemniscateArithmeticCore v2.4.0</code> + <code>GoldbachChiral</code></td><td>Uniform lower bound on jointly grouped <code>(B_d, T_d)</code> refund exceeding <code>∑ m - |C|</code> across all even <code>E</code> (with chosen prefix <code>z</code> + <code>U_primes</code> clearing).</td></tr>
+          <tr><td><strong>Legendre (Tail-9)</strong></td><td><code>Kurama v451</code> + <code>phi6Excess</code> (<code>0</code> disc.)</td><td><code>∀ N ≥ 1395, 0 &lt; paid105 N</code> via <code>WeightedGate451.weighted_paid</code> at <code>L ≥ 2³⁴</code> (retaining all 4 mod-12 rails &amp; square debits).</td></tr>
+          <tr><td><strong>Twin Primes (Door B)</strong></td><td><code>TwinPrimesDB25To28</code> + <code>46/46</code> (<code>a ≤ 2113</code>)</td><td>Uniform unbounded-anchor bound on weighted correlation between opening-price signs <code>(-1)^s</code> and <code>pq ≡ -(6d + τ - σ) mod r</code> for <code>J ≤ B^(1/3 - ε)</code>.</td></tr>
+          <tr><td><strong>RH / GRH (Dual-Prong)</strong></td><td>Camps <code>540–542</code> (<code>233t</code>) + <code>144/144</code> pivots + Slabs <code>1–5</code></td><td>Prong B (Camp <code>542</code>): prove <code>N^(−u) V_e(N, A, S) ≤ C + D·L_u(N)</code> at either endpoint of every late <code>[n, Rn]</code> overlap for unbounded zipper bases <code>d</code>. Prong A: all-order 3-center mixed <code>K_F(X,Y)</code> positivity &amp; <code>(S3)</code> <code>X_n(t) ≤ D_n^μ / 2</code>.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="lab-hero-links" style="margin-top:18px;">
+      <a href="kirara-47.html">← Previous: Kirara Ch. 47</a>
+      <a href="labs.html">All Labs &amp; Archive →</a>
+      <a href="crystal-explorer.html">Crystal Caverns Explorer (Track A2) →</a>
+      <a href="discoveries.html">All Discoveries →</a>
+    </div>
+    <footer class="lab-footer">
+      <span>Canonical attribution: The Ouroboros (“Because I keep going”), Kirara, Kurama &amp; the Tanuki Librarian</span>
+      <span>SHA256SUMS_v505 (10/10 OK · FR-6 16 KiB) · Zero edits to protected legacy pages</span>
+    </footer>
+  </article>
+</main>
+
+<script>
+(function () {
+  "use strict";
+  const LAB_DATA = {
+    version: "5.0.0",
+    crystalSeal: "SHA256SUMS_v505",
+    coreModules: 37,
+    auditedAxioms: 9966,
+    schurPivots: 144,
+    swapGrids: 52,
+    camps540to542Theorems: 233
+  };
+
+  // 3-chapter art switcher
+  const artImg = document.getElementById("ch48Art");
+  const artBtns = Array.from(document.querySelectorAll(".art-switch button"));
+  artBtns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      artImg.src = btn.dataset.src;
+      artBtns.forEach(b => b.setAttribute("aria-selected", String(b === btn)));
+    });
+  });
+
+  // Mini-bench tabs (pure exact BigInt)
+  const out = document.getElementById("mbOut");
+  const mbBtns = Array.from(document.querySelectorAll("[data-mb]"));
+
+  function renderBench(key) {
+    if (key === "g197") {
+      const B = 5;
+      const rows = [-2, -1, 0, 1, 2].map(s => {
+        const k4p = ((s - 1) * s * (s + 1) * (s + 2)) / 24;
+        const k4m = ((-s - 1) * (-s) * (-s + 1) * (-s + 2)) / 24;
+        const quad = 1 + ((B - 1 / B) / 2) * s + (((B - 1) ** 2) / (2 * B)) * s * s;
+        const quart = quad + (((B - 1) ** 3) / B) * k4p - (((B - 1) ** 3) / (B * B)) * k4m;
+        const exact = B ** s;
+        return "<tr><td>" + s + "</td><td>" + k4p + "</td><td>" + k4m + "</td><td>" + quad.toFixed(4) + "</td><td>" + quart.toFixed(4) + "</td><td>" + exact.toFixed(4) + "</td></tr>";
+      }).join("");
+      out.innerHTML = "<div class='eq-box'><strong>G197 Ring-Exponent (B = 5):</strong> silent <code>korial4(±s)</code> stays <code>0</code> on <code>{-1,0,+1}</code> and repairs exact <code>±2</code> pileups. Full interactive Gerono canvas in <a href='origami-lemniscate-lab.html'>Origami &amp; Lemniscate Lab →</a></div>"
+        + "<div class='data-table-wrap'><table class='data-table'><thead><tr><th>s</th><th>korial4(s)</th><th>korial4(-s)</th><th>Quad B<sup>s</sup></th><th>Quart B<sup>s</sup></th><th>Exact 5<sup>s</sup></th></tr></thead><tbody>" + rows + "</tbody></table></div>";
+    } else if (key === "zipper") {
+      const d = 244n;
+      const c1 = (d ** 1345n) < ((d + 1n) ** 1344n);
+      const c2 = (d ** 1346n) < ((d + 1n) ** 1345n);
+      out.innerHTML = "<div class='eq-box emerald'><strong>Dragon Scales Zipper (d = 244, exact BigInt):</strong> <code>244<sup>1345</sup> &lt; 245<sup>1344</sup></code> is <strong>" + c1 + "</strong> · <code>244<sup>1346</sup> &lt; 245<sup>1345</sup></code> is <strong>" + c2 + "</strong>. Full calculator in <a href='phoenix-expedition-lab.html'>Phoenix Expedition Lab →</a></div>";
+    } else if (key === "ferrari") {
+      out.innerHTML = "<div class='eq-box violet'><strong>Ferrari Cubic Resolvent (E = 38):</strong> Physical <code>(1, 3, 5, 7)</code> → pair sums <code>(38, 26, 22)</code> · Canonical <code>(1, 105, 1, 1)</code> → <code>(106, 106, 106)</code> · Square tie <code>13 + 25 = 38</code> → <code>(38, 70, 70)</code>. Interactive atlas in <a href='goldbach-chiral-lab.html'>Goldbach Chiral &amp; Cayley Lab →</a></div>";
+    } else {
+      const rows = [2, 3, 4, 5, 6].map(r => {
+        const C = 1 - r + (r * (r - 1)) / 2 - (r * (r - 1) * (r - 2)) / 6;
+        const v = 17;
+        const E = 2 * (r - 1) * (r - 3) * v;
+        return "<tr><td>" + r + "</td><td>" + C + "</td><td>" + E + "</td><td>" + ((r - 2) * E) + "</td><td>" + (-12 * C * v) + "</td></tr>";
+      }).join("");
+      out.innerHTML = "<div class='eq-box'><strong>phi6Excess Guard (v = 17):</strong> <code>r = 2</code> hits <code>(r - 2) = 0</code> directly (<code>E(2, 17) = -34 ≠ 0</code>). Full 14-shell <code>v451</code> table in <a href='pven-twin-grid-lab.html'>Pven, Twin DB28+ &amp; Tail-9 Lab →</a></div>"
+        + "<div class='data-table-wrap'><table class='data-table'><thead><tr><th>r</th><th>C(r)</th><th>E(r, 17)</th><th>(r−2)E</th><th>−12·C(r)·17</th></tr></thead><tbody>" + rows + "</tbody></table></div>";
+    }
+  }
+
+  mbBtns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      mbBtns.forEach(b => b.classList.toggle("active", b === btn));
+      renderBench(btn.dataset.mb);
+    });
+  });
+  if (LAB_DATA.coreModules > 0) renderBench("g197");
+})();
+</script>
+</body>
+</html>

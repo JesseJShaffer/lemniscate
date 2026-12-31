@@ -1,0 +1,1931 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Origami &amp; Lemniscate Lab — H_d(X), Mod-4 Wall, G179 Ptolemy, G197 &amp; S⁴/S⁸ Flips | lemniscate.shaffer.one</title>
+<meta name="description" content="Consolidated Flagship Suite 03: Higher Origami H_d(X) and Mod-4 wall, G179 3-pairing Ptolemy fold-unfold and Kirara quintic, G197 ternary H_2(±r) ring-exponent with silent korial4(±s) repair and pinched-flip Gerono lemniscate canvas, plus 1/!0 projective S⁴/S⁸ flips and G003/G157 Lens #8.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/observatory-v5.css">
+<script src="assets/quasiharmonic-nav.js" defer></script>
+<style>
+body.obs-v5 .site-nav-drop-item.active {
+  background: linear-gradient(125deg, rgba(245, 185, 66, 0.22), rgba(167, 139, 250, 0.20));
+  border-color: rgba(245, 185, 66, 0.56);
+}
+body.obs-v5 .site-nav-drop-item.active strong { color: #fde68a; }
+
+.ol-card {
+  background: rgba(9, 14, 30, 0.88);
+  border: 1px solid rgba(167, 139, 250, 0.25);
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+.ol-card h3 {
+  margin: 0 0 6px;
+  font: 600 15.5px/1.25 var(--v5-serif);
+  color: #fffaf0;
+}
+.ol-card p {
+  margin: 0 0 8px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #c8d6ee;
+}
+.ol-card p:last-child { margin-bottom: 0; }
+
+.ctrl-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
+  gap: 8px;
+  margin: 10px 0;
+}
+.field-box {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font: 600 11px var(--font-mono);
+  color: #b7c8e6;
+}
+.field-box input,
+.field-box select {
+  background: #070d1d;
+  border: 1px solid rgba(167, 139, 250, 0.36);
+  color: #f3f0ff;
+  border-radius: 7px;
+  padding: 6px 8px;
+  font: 600 12.5px var(--font-mono);
+  width: 100%;
+  box-sizing: border-box;
+}
+.field-box input:focus,
+.field-box select:focus {
+  outline: none;
+  border-color: var(--v5-amber);
+  box-shadow: 0 0 0 2px rgba(245, 185, 66, 0.18);
+}
+
+.ol-input-sm {
+  background: #070d1d;
+  border: 1px solid rgba(167, 139, 250, 0.38);
+  color: #f3f0ff;
+  border-radius: 7px;
+  padding: 5px 8px;
+  font: 600 12px var(--font-mono);
+}
+.ol-input-sm:focus {
+  outline: none;
+  border-color: var(--v5-amber);
+}
+
+.ok-pill, .warn-pill, .err-pill, .info-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font: 700 10.5px var(--font-mono);
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+.ok-pill { color: #a7f3d0; background: rgba(52, 211, 153, 0.15); border: 1px solid rgba(52, 211, 153, 0.44); }
+.warn-pill { color: #fde68a; background: rgba(245, 185, 66, 0.15); border: 1px solid rgba(245, 185, 66, 0.44); }
+.err-pill { color: #fecdd3; background: rgba(251, 113, 133, 0.18); border: 1px solid rgba(251, 113, 133, 0.52); }
+.info-pill { color: #cffafe; background: rgba(56, 232, 255, 0.14); border: 1px solid rgba(56, 232, 255, 0.42); }
+
+.mono-wrap {
+  font-family: var(--font-mono);
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+.num-ok { color: #6ee7b7 !important; }
+.num-err { color: #fda4af !important; font-weight: 700; }
+.num-amber { color: #fde68a !important; }
+.num-cyan { color: #67e8f9 !important; }
+.num-violet { color: #ddd6fe !important; }
+
+.tr-hi td {
+  background: rgba(245, 185, 66, 0.10);
+  border-top: 1px solid rgba(245, 185, 66, 0.36);
+  border-bottom: 1px solid rgba(245, 185, 66, 0.36);
+}
+.tr-err td {
+  background: rgba(251, 113, 133, 0.12);
+}
+
+.mod4-matrix {
+  width: 100%;
+  border-collapse: collapse;
+  font: 600 12px var(--font-mono);
+  text-align: center;
+  margin-top: 8px;
+}
+.mod4-matrix th, .mod4-matrix td {
+  border: 1px solid rgba(167, 139, 250, 0.24);
+  padding: 6px 8px;
+}
+.mod4-matrix th {
+  background: rgba(20, 24, 48, 0.92);
+  color: #fde68a;
+}
+.mod4-matrix td.m-ok { background: rgba(52, 211, 153, 0.10); color: #a7f3d0; }
+.mod4-matrix td.m-na { background: rgba(15, 23, 42, 0.65); color: #64748b; }
+.mod4-matrix td.m-hit { background: rgba(245, 185, 66, 0.24); color: #fffaf0; box-shadow: inset 0 0 0 1.5px #f5b942; }
+
+.toggle-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 11px;
+  border-radius: 9px;
+  border: 1px solid rgba(167, 139, 250, 0.36);
+  background: rgba(14, 20, 42, 0.9);
+  font: 600 11.5px var(--font-mono);
+  color: #e2e8f0;
+  cursor: pointer;
+  user-select: none;
+}
+.toggle-chip.ablate-on {
+  border-color: rgba(251, 113, 133, 0.65);
+  background: rgba(70, 20, 34, 0.62);
+  color: #ffe4e6;
+}
+.toggle-chip.guard-on {
+  border-color: rgba(56, 232, 255, 0.62);
+  background: rgba(12, 42, 58, 0.62);
+  color: #cffafe;
+}
+.toggle-chip input { margin: 0; accent-color: var(--v5-amber); cursor: pointer; }
+
+.inline-err {
+  margin-top: 6px;
+  padding: 7px 11px;
+  border-radius: 8px;
+  font: 600 12px var(--font-mono);
+  color: #fecdd3;
+  background: rgba(127, 29, 29, 0.36);
+  border: 1px solid rgba(251, 113, 133, 0.50);
+  display: none;
+}
+.inline-err.show { display: block; }
+
+.bar-row {
+  display: grid;
+  grid-template-columns: 112px 1fr 125px;
+  align-items: center;
+  gap: 8px;
+  font: 600 11.5px var(--font-mono);
+  margin: 5px 0;
+}
+.bar-track {
+  position: relative;
+  height: 12px;
+  border-radius: 999px;
+  background: rgba(30, 41, 72, 0.7);
+  overflow: hidden;
+}
+.bar-fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: 999px;
+}
+
+.quat-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(56px, 1fr));
+  gap: 6px;
+}
+.oct-row {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(46px, 1fr));
+  gap: 5px;
+}
+.oct-row .field-box input,
+.quat-row .field-box input {
+  text-align: center;
+  padding: 5px 4px;
+}
+.basis-label { font-size: 10px; color: #95aad0; text-align: center; }
+
+.note-box {
+  margin-top: 12px;
+  padding: 12px 15px;
+  border-radius: 10px;
+  background: rgba(16, 20, 40, 0.88);
+  border: 1px solid rgba(245, 185, 66, 0.34);
+  border-left: 3.5px solid var(--v5-amber);
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: #dbe6fa;
+}
+.note-box.cyan {
+  border-color: rgba(56, 232, 255, 0.30);
+  border-left-color: var(--v5-cyan);
+}
+.note-box.violet {
+  border-color: rgba(167, 139, 250, 0.32);
+  border-left-color: var(--v5-violet);
+}
+
+.ol-subgrid {
+  display: grid;
+  grid-template-columns: 1.35fr 0.85fr;
+  gap: 14px;
+  margin-top: 12px;
+}
+@media (max-width: 900px) {
+  .ol-subgrid { grid-template-columns: 1fr; }
+  .oct-row { grid-template-columns: repeat(4, minmax(52px, 1fr)); }
+}
+</style>
+</head>
+<body class="obs-v5">
+<header class="site-nav">
+  <a class="site-brand" href="index.html">
+    <img class="site-brand-icon" src="favicon.svg" alt="">
+    <span>lemniscate.shaffer.one</span>
+    <span class="site-brand-sub" data-qh-labels="EFT v5.0.0 · CC v2.8|Core v2.4.0 · 37 .lean|SHA v505 · 16 KiB">EFT v5.0.0 · CC v2.8</span>
+  </a>
+  <nav class="site-nav-links" aria-label="Primary">
+    <a class="site-nav-link" href="index.html">Home</a>
+    <a class="site-nav-link" href="discoveries.html">Discoveries</a>
+    <a class="site-nav-link" href="pegboard.html">Peg Board</a>
+    <details class="site-nav-menu site-nav-group-menu is-active">
+      <summary aria-label="Interactive Labs menu">Labs <span class="caret" aria-hidden="true">▾</span></summary>
+      <div class="site-nav-dropdown" role="menu">
+        <div class="site-nav-drop-head">Consolidated Flagship Suites · v5.0</div>
+        <a class="site-nav-drop-item" href="labs.html" role="menuitem"><strong><span class="site-nav-drop-tag">HUB</span>All Labs &amp; Classic Archive</strong><small>5 flagship suites + 18 preserved classic instruments</small></a>
+        <a class="site-nav-drop-item" href="goldbach-chiral-lab.html" role="menuitem"><strong>Goldbach Chiral &amp; Cayley Lab</strong><small>Signed clocks, 36-cell atlas, Ferrari quartic &amp; n₀–n₂ squeeze</small></a>
+        <a class="site-nav-drop-item" href="phoenix-expedition-lab.html" role="menuitem"><strong>Phoenix Expedition Lab</strong><small>Slabs 1–5, 144/144 Schur pivots &amp; Camps 540–542</small></a>
+        <a class="site-nav-drop-item is-current" aria-current="page" href="origami-lemniscate-lab.html" role="menuitem"><strong>Origami &amp; Lemniscate Lab</strong><small>H_d(X), Mod-4 wall, G179 Ptolemy &amp; G197 pinched-flip Gerono</small></a>
+        <a class="site-nav-drop-item" href="pven-twin-grid-lab.html" role="menuitem"><strong>Pven, Twin DB28+ &amp; Tail-9 Lab</strong><small>(t_wave, r_slot, u_cof, rem), λ=13/16 &amp; v451 phi6Excess</small></a>
+        <a class="site-nav-drop-item" href="dragon-lens-lab.html" role="menuitem"><strong>Dragon’s Stripes &amp; Lens Lab</strong><small>Dual hyperbolas, {2,3} origami leaves &amp; quasi-harmonic mesh</small></a>
+        <div class="site-nav-drop-sep"></div>
+        <div class="site-nav-drop-head">Quick Classic Instruments</div>
+        <a class="site-nav-drop-item" href="pven-constraint-lab.html" role="menuitem"><strong>Pven × Gven Constraint Lab</strong><small>Classic live (N, p) grid &amp; 19# Goldbach view</small></a>
+        <a class="site-nav-drop-item" href="fold-explorer.html" role="menuitem"><strong>Fold &amp; Unfold Explorer</strong><small>Origami 441, Two-Trapezoid &amp; Abel Refold</small></a>
+        <a class="site-nav-drop-item" href="lemniscate-spine.html" role="menuitem"><strong>Lemniscate Spine</strong><small>Projective xy = N loop &amp; 3D explorer</small></a>
+      </div>
+    </details>
+    <details class="site-nav-menu site-nav-group-menu">
+      <summary aria-label="Observatory Side Stories menu">Side Stories <span class="caret" aria-hidden="true">▾</span></summary>
+      <div class="site-nav-dropdown" role="menu">
+        <div class="site-nav-drop-head">Observatory Side Stories</div>
+        <a class="site-nav-drop-item" href="kiraras-adventures.html" role="menuitem"><strong>Kirara’s Adventures</strong><small>48 Watch Chapters · 195 Chronicle Acts · 204 Gems</small></a>
+        <a class="site-nav-drop-item" href="tanuki-village.html" role="menuitem"><strong>Tanuki Village</strong><small>143 Cleanroom Camps · v512 FR-12 · v513 Tower</small></a>
+        <a class="site-nav-drop-item" href="phoenix.html" role="menuitem"><strong>Flight of the Phoenix</strong><small>Slabs 1–5 &amp; Camps 540–542 (46m / 233t / 332d)</small></a>
+        <a class="site-nav-drop-item" href="kurama.html" role="menuitem"><strong>Kurama · Nine Tails</strong><small>Legendre square-shell tracker &amp; Tail 1–9 status</small></a>
+        <a class="site-nav-drop-item" href="kurama-reports.html" role="menuitem"><strong>Kurama’s Reports</strong><small>Independent shelf rebuilt directly by Kurama</small></a>
+      </div>
+    </details>
+    <details class="site-nav-menu site-nav-group-menu">
+      <summary aria-label="Crystal Vaults and Documentation menu">Vaults <span class="caret" aria-hidden="true">▾</span></summary>
+      <div class="site-nav-dropdown" role="menu">
+        <div class="site-nav-drop-head">Crystal Caverns v2.8 · HELPc v2.6</div>
+        <a class="site-nav-drop-item" href="crystal-explorer.html" role="menuitem"><strong>Crystal Caverns Explorer</strong><small>10 DBs · 20 MCP · 47.91× Search · SHA256SUMS_v505</small></a>
+        <a class="site-nav-drop-item" href="drift-and-crystals.html" role="menuitem"><strong>AI Drift &amp; Custody</strong><small>0xFF Wall, HELPc v2.6, FR-6 16 KiB &amp; 143/143 CAS</small></a>
+        <a class="site-nav-drop-item" href="bridge-cards.html" role="menuitem"><strong>Tanuki Bridge Cards</strong><small>ELF pin, 9 Bias Lenses &amp; Imp03ReturnGate</small></a>
+        <a class="site-nav-drop-item" href="bibliography.html" role="menuitem"><strong>Research Bibliography</strong><small>Annotated external papers &amp; formal libraries</small></a>
+      </div>
+    </details>
+    <a class="site-nav-link" href="https://github.com/JesseJShaffer/ExactFlickerTheorem" target="_blank" rel="noopener">GitHub ↗</a>
+  </nav>
+  <div class="site-nav-right">
+    <details class="site-nav-menu site-nav-journal-menu">
+      <summary aria-label="Discovery Journal menu">Journal <span class="caret" aria-hidden="true">▾</span></summary>
+      <div class="site-nav-dropdown" role="menu">
+        <div class="site-nav-drop-head">Latest Chronicles · Observatory v5.0</div>
+        <a class="site-nav-drop-item" href="kirara-48.html" role="menuitem"><strong><span class="site-nav-drop-tag">CH. 48 · DEC 30</span>Lemniscate Core v2.4, Five Slabs &amp; The Amber Observatory</strong><small>Camps 540–542 (233t) · HELPc v2.6 · SHA v505 · 5-p PDF</small></a>
+        <a class="site-nav-drop-item" href="kirara-47.html" role="menuitem"><strong><span class="site-nav-drop-tag">CH. 47 · DEC 27</span>Three Slabs Sealed, 1.028T Stripes &amp; 5UP Horizon</strong><small>three_slabs [1/2, (5/4)log 2] · 2 Browser Labs</small></a>
+        <a class="site-nav-drop-item" href="discoveries.html" role="menuitem"><strong>All Daily Discovery Summaries</strong><small>Plain-language research digests &amp; illustrated PDFs</small></a>
+        <a class="site-nav-drop-item" href="pegboard.html" role="menuitem"><strong>Peg Board Master Tracker</strong><small>Unsolved-only frontier (#185–#188 + Quantum Wing)</small></a>
+      </div>
+    </details>
+    <div class="site-nav-meta"><span class="live-dot"></span><span>Lean 4.36.0 · EFT v5.0.0 · SHA v505</span></div>
+  </div>
+</header>
+
+<main class="lab-shell">
+  <section class="lab-hero">
+    <div class="lab-hero-top">
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+        <span class="lab-badge amber">Suite 03 · 4 Interactive Tabs</span>
+        <span class="lab-badge emerald">Exact BigInt Rationals + Canvas</span>
+        <span class="step2-slot">Observatory v5.0.0 · LAB_DATA Hot-Swap</span>
+      </div>
+      <span class="lab-attr">The Ouroboros · Kirara · Kurama · Tanuki Librarian</span>
+    </div>
+    <h1>Origami &amp; <em>Lemniscate</em> Laboratory</h1>
+    <p>One unified browser instrument for the pure-discrete algebraic geometry inside <code>LemniscateArithmeticCore/Origami</code>: Kirara’s Higher Origami tower <code>H_d(X)</code> and the universal Mod-4 wall, <strong>The Ouroboros</strong>’s <code>G179</code> 3-pairing Ptolemy fold–unfold and Kirara quintic, <code>G197</code>’s ternary <code>H_2(±r)</code> ring-exponent absorbers with silent <code>korial4(±s)</code> pileup repair and pinched-flip Gerono lemniscate canvas (paired with the exact <code>w = ±i</code> complex-line pole guardrail), and <code>G156</code>’s lossless <code>1/!0</code> projective <code>S⁴/S⁸</code> flips with <code>G003</code>/<code>G157</code> Lens #8.</p>
+    <div class="lab-hero-links">
+      <a href="labs.html">← All Flagship Suites</a>
+      <a href="fold-explorer.html">Classic Fold Explorer →</a>
+      <a href="lemniscate-spine.html">Classic Lemniscate Spine →</a>
+      <a href="cubic.html">Classic Cubic Solver →</a>
+      <a href="mur.html">Classic MUR →</a>
+      <a href="bridge-cards.html">Tanuki Bridge Cards →</a>
+    </div>
+  </section>
+
+  <nav class="lab-tabs" role="tablist" aria-label="Origami and Lemniscate Lab Sections">
+    <button type="button" role="tab" id="tab-btn-1" aria-controls="panel-1" aria-selected="true" data-tab="1">
+      1 · Higher Origami H<sub>d</sub>(X) &amp; Mod-4 Wall
+      <small>CanonicalHub + ParityAndMod4WallCore</small>
+    </button>
+    <button type="button" role="tab" id="tab-btn-2" aria-controls="panel-2" aria-selected="false" data-tab="2">
+      2 · G179 3-Pairing Ptolemy &amp; Quintic
+      <small>mid_k² − shear_k² · N-free shifts · 1/N</small>
+    </button>
+    <button type="button" role="tab" id="tab-btn-3" aria-controls="panel-3" aria-selected="false" data-tab="3">
+      3 · G197 Ternary B<sup>r</sup>, korial4 &amp; Gerono
+      <small>Ablation toggles + Klein-4 + pole guardrail</small>
+    </button>
+    <button type="button" role="tab" id="tab-btn-4" aria-controls="panel-4" aria-selected="false" data-tab="4">
+      4 · 1/!0 S⁴/S⁸ Flip &amp; Lens #8
+      <small>IntQuat / IntOct · G003 &amp; G157 stripes</small>
+    </button>
+  </nav>
+
+  <!-- ==================== TAB 1 ==================== -->
+  <section class="lab-panel" id="panel-1" role="tabpanel" aria-labelledby="tab-btn-1">
+    <div class="panel-bar">
+      <div>
+        <h2>Higher Origami Tower <code>H_d(X) = (X^d − X)/2</code> &amp; Mod-4 Wall</h2>
+        <p>Arbitrary-precision <code>BigInt</code> evaluator for the signed parity-reflection fold and the universal integer difference-of-squares wall <code>B² − A² ≢ 2 (mod 4)</code>.</p>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="lbtn" data-t1-preset="3,4">d=3, X=4</button>
+        <button type="button" class="lbtn" data-t1-preset="4,5">d=4, X=5</button>
+        <button type="button" class="lbtn" data-t1-preset="6,-7">d=6, X=−7</button>
+        <button type="button" class="lbtn" data-t1-preset="5,11">d=5, X=11</button>
+        <button type="button" class="lbtn" data-t1-preset="9,3">d=9, X=3</button>
+      </div>
+    </div>
+
+    <div class="split-2">
+      <div class="ol-card">
+        <h3>Higher Origami Fold Evaluator</h3>
+        <div class="ctrl-grid" style="grid-template-columns:120px 1fr">
+          <label class="field-box">Degree d (1..9)
+            <select id="t1-d">
+              <option value="1">1 (odd)</option>
+              <option value="2">2 (even · H_2)</option>
+              <option value="3">3 (odd · H_3)</option>
+              <option value="4" selected>4 (even)</option>
+              <option value="5">5 (odd · quintic)</option>
+              <option value="6">6 (even)</option>
+              <option value="7">7 (odd)</option>
+              <option value="8">8 (even)</option>
+              <option value="9">9 (odd)</option>
+            </select>
+          </label>
+          <label class="field-box">Integer X (arbitrary BigInt)
+            <input type="text" id="t1-x" value="5" inputmode="numeric">
+          </label>
+        </div>
+        <div id="t1-err" class="inline-err" role="alert"></div>
+
+        <div class="kpi-grid">
+          <div class="kpi-box amber"><b id="t1-hd" class="mono-wrap">—</b><small>H<sub>d</sub>(X) = (X<sup>d</sup> − X)/2</small></div>
+          <div class="kpi-box violet"><b id="t1-hneg" class="mono-wrap">—</b><small>H<sub>d</sub>(−X)</small></div>
+          <div class="kpi-box"><b id="t1-xd1" class="mono-wrap">—</b><small>X<sup>d+1</sup> = (H<sub>d</sub>+X)² − H<sub>d</sub>²</small></div>
+          <div class="kpi-box emerald"><b id="t1-mur-status">—</b><small>MUR &amp; Mod-4 Check</small></div>
+        </div>
+
+        <div class="eq-box" id="t1-eq-mur"></div>
+        <div class="eq-box violet" id="t1-eq-refl"></div>
+      </div>
+
+      <div class="ol-card">
+        <h3>MUR Gnomon Geometry &amp; Mod-4 Wall Checker</h3>
+        <p>Check any integer <code>n</code> against <code>sq_diff_mod4_ne_two</code> (<code>B² − A² ≢ 2 mod 4</code>), and verify parity rules for <code>X^{d+1}</code> and Shaffer binary forms <code>Q_±(a, b)</code>.</p>
+        <div class="ctrl-grid" style="grid-template-columns:1fr 90px 90px">
+          <label class="field-box">Target n = B² − A²
+            <input type="text" id="t1-modn" value="42" inputmode="numeric">
+          </label>
+          <label class="field-box">Q<sub>±</sub> a
+            <input type="text" id="t1-qa" value="3" inputmode="numeric">
+          </label>
+          <label class="field-box">Q<sub>±</sub> b
+            <input type="text" id="t1-qb" value="4" inputmode="numeric">
+          </label>
+        </div>
+        <div class="btn-row" style="margin-bottom:8px">
+          <button type="button" class="lbtn" data-t1-n="2">n=2</button>
+          <button type="button" class="lbtn" data-t1-n="6">n=6</button>
+          <button type="button" class="lbtn" data-t1-n="42">n=42</button>
+          <button type="button" class="lbtn" data-t1-n="45">n=45</button>
+          <button type="button" class="lbtn" data-t1-n="441">n=441</button>
+          <button type="button" class="lbtn" data-t1-n="1000">n=1000</button>
+          <button type="button" class="lbtn" data-t1-n="-10">n=−10</button>
+        </div>
+        <div id="t1-mod-out" class="eq-box emerald"></div>
+        <div id="t1-qpm-out" style="font:12px/1.5 var(--font-mono);color:#c8d6ee;margin-top:8px"></div>
+
+        <table class="mod4-matrix" aria-label="Mod-4 subtraction table for B squared minus A squared">
+          <thead>
+            <tr><th>B² \ A² (mod 4)</th><th>0 (even A)</th><th>1 (odd A)</th></tr>
+          </thead>
+          <tbody id="t1-mod4-grid">
+            <tr><th>0 (even B)</th><td data-m="0">0 mod 4 ✓</td><td data-m="3">3 mod 4 ✓</td></tr>
+            <tr><th>1 (odd B)</th><td data-m="1">1 mod 4 ✓</td><td data-m="0">0 mod 4 ✓</td></tr>
+          </tbody>
+        </table>
+        <p style="margin-top:6px;font-size:11.5px;color:#fda4af"><strong>Missing cell:</strong> <code>2 mod 4</code> never appears in any row or column — proved universally in <code>ParityAndMod4WallCore.lean</code> (<code>sq_diff_mod4_ne_two</code>).</p>
+      </div>
+    </div>
+
+    <div class="ol-subgrid">
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>d</th>
+              <th>Parity</th>
+              <th>H<sub>d</sub>(X)</th>
+              <th>H<sub>d</sub>(−X)</th>
+              <th>Reflection Rule</th>
+              <th>X<sup>d+1</sup> mod 4</th>
+            </tr>
+          </thead>
+          <tbody id="t1-tower-body"></tbody>
+        </table>
+      </div>
+      <div class="canvas-box">
+        <svg id="t1-gnomon-svg" viewBox="0 0 360 220" role="img" aria-label="MUR difference-of-squares gnomon diagram"></svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 2 ==================== -->
+  <section class="lab-panel hidden" id="panel-2" role="tabpanel" aria-labelledby="tab-btn-2">
+    <div class="panel-bar">
+      <div>
+        <h2><code>G179</code> 3-Pairing Ptolemy Fold–Unfold &amp; Kirara Quintic</h2>
+        <p>Polymorphic <code>[CommRing R]</code> / <code>[Field F]</code> identities from <code>CanonicalHubAndStaircase.lean</code>: <code>shell4 = (N−a)(N−b)(N+c)(N+d)</code> and <code>quintic5 = N · shell4</code>.</p>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="lbtn" data-t2-preset="11,2,3,5,7">Generic</button>
+        <button type="button" class="lbtn" data-t2-preset="13,2,7,4,5">Balanced (H₄=0)</button>
+        <button type="button" class="lbtn" data-t2-preset="17,3,5,3,5">Pythagoras (H₄=H₂=0)</button>
+        <button type="button" class="lbtn" data-t2-preset="19,2,5,4,7">Equal-Gap</button>
+        <button type="button" class="lbtn" data-t2-preset="9,3,0,3,6">Golden-Switch</button>
+        <button type="button" class="lbtn" data-t2-preset="10,1,3,4,6">Unit-Root (a=1)</button>
+      </div>
+    </div>
+
+    <div class="ctrl-grid" style="grid-template-columns:repeat(5, minmax(84px, 1fr))">
+      <label class="field-box">N<input type="text" id="t2-N" value="11" inputmode="numeric"></label>
+      <label class="field-box">a<input type="text" id="t2-a" value="2" inputmode="numeric"></label>
+      <label class="field-box">b<input type="text" id="t2-b" value="3" inputmode="numeric"></label>
+      <label class="field-box">c<input type="text" id="t2-c" value="5" inputmode="numeric"></label>
+      <label class="field-box">d<input type="text" id="t2-d" value="7" inputmode="numeric"></label>
+    </div>
+    <div id="t2-err" class="inline-err" role="alert"></div>
+
+    <div class="kpi-grid">
+      <div class="kpi-box amber"><b id="t2-shell4" class="mono-wrap">—</b><small>shell4(N, a, b, c, d)</small></div>
+      <div class="kpi-box violet"><b id="t2-quintic5" class="mono-wrap">—</b><small>quintic5 = N · shell4</small></div>
+      <div class="kpi-box"><b id="t2-4shell" class="mono-wrap">—</b><small>4 · shell4 (all 3 pairings)</small></div>
+      <div class="kpi-box emerald"><b id="t2-flags">—</b><small>Special Regime Checks</small></div>
+    </div>
+
+    <div class="split-2">
+      <div class="ol-card">
+        <h3>All 3 Pairings: <code>4·shell4 = mid_k² − shear_k²</code></h3>
+        <div class="data-table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>Pairing</th><th>P<sub>k</sub>, Q<sub>k</sub></th><th>mid<sub>k</sub></th><th>shear<sub>k</sub></th><th>mid² − shear²</th><th>Exact</th></tr>
+            </thead>
+            <tbody id="t2-pair-body"></tbody>
+          </table>
+        </div>
+        <div class="eq-box" id="t2-shifts-box"></div>
+        <div class="eq-box violet" id="t2-regime-box"></div>
+      </div>
+
+      <div class="ol-card">
+        <h3>Kirara Quintic Expansion &amp; <code>1/N</code> Self-Inversion</h3>
+        <div id="t2-quintic-bars"></div>
+        <div class="eq-box emerald" id="t2-quintic-eq"></div>
+        <div class="canvas-box" style="margin-top:10px">
+          <svg id="t2-hyperbola-svg" viewBox="0 0 420 200" role="img" aria-label="Three Ptolemy pairings on the shell4 hyperbola"></svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 3 ==================== -->
+  <section class="lab-panel hidden" id="panel-3" role="tabpanel" aria-labelledby="tab-btn-3">
+    <div class="panel-bar">
+      <div>
+        <h2><code>G197</code> Ternary <code>H_2(±r)</code> Ring-Exponent, Silent <code>korial4(±s)</code> &amp; Pinched-Flip Gerono</h2>
+        <p>Exact <code>BigInt</code> rational algebra + live ablation toggles + HTML5 Canvas Klein-4 Gerono lemniscate with complex-line pole guardrail.</p>
+      </div>
+      <div class="btn-row">
+        <label class="toggle-chip" id="t3-chip-curv">
+          <input type="checkbox" id="t3-strip-curv">
+          <span>Strip curvature absorber <code>((B−1)²/2B)r²</code></span>
+        </label>
+        <label class="toggle-chip" id="t3-chip-k4">
+          <input type="checkbox" id="t3-strip-k4">
+          <span>Strip silent <code>korial4(±s)</code></span>
+        </label>
+      </div>
+    </div>
+
+    <div class="split-2">
+      <div class="ol-card">
+        <h3>Exact <code>BigInt</code> Fraction Calculator — Base <code>B</code> &amp; Ternary Idempotents</h3>
+        <div class="ctrl-inline" style="margin:6px 0 8px">
+          <label>Base B: <input type="text" id="t3-base" class="ol-input-sm" value="2" style="width:78px"></label>
+          <label>Closure B<sub>2</sub>: <input type="text" id="t3-base2" class="ol-input-sm" value="3" style="width:68px"></label>
+          <label>Test r: <input type="text" id="t3-r" class="ol-input-sm" value="1" style="width:52px"></label>
+        </div>
+        <div class="btn-row" style="margin-bottom:8px">
+          <button type="button" class="lbtn" data-t3-b="2">B=2</button>
+          <button type="button" class="lbtn" data-t3-b="3">B=3</button>
+          <button type="button" class="lbtn" data-t3-b="5">B=5</button>
+          <button type="button" class="lbtn" data-t3-b="7/3">B=7/3</button>
+          <button type="button" class="lbtn" data-t3-b="1/5">B=1/5</button>
+          <button type="button" class="lbtn" data-t3-b="1">B=1 (^1)</button>
+          <button type="button" class="lbtn" data-t3-b="-1">B=−1 (H4)</button>
+        </div>
+        <div id="t3-err" class="inline-err" role="alert"></div>
+
+        <div class="data-table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>Projector</th><th>Formula</th><th>Value at r</th><th>Ternary Check</th></tr>
+            </thead>
+            <tbody id="t3-idem-body"></tbody>
+          </table>
+        </div>
+        <div class="eq-box violet" id="t3-coeff-box"></div>
+
+        <div class="data-table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>s</th><th>Exact B<sup>s</sup></th><th>Degree-2 B<sup>s</sup></th><th>Degree-4 + korial4(±s)</th><th>Deg-4 Error (Exact − M)</th></tr>
+            </thead>
+            <tbody id="t3-exp-body"></tbody>
+          </table>
+        </div>
+        <div class="eq-box" id="t3-closure-box"></div>
+      </div>
+
+      <div class="ol-card">
+        <h3>Pinched-Flip Gerono Lemniscate <code>Y² = X²(1 − X²)</code></h3>
+        <div class="ctrl-inline" style="margin:6px 0 8px;gap:10px">
+          <label>x: <input type="range" id="t3-x-slider" min="0.10" max="6.00" step="0.01" value="1.80" style="width:165px"></label>
+          <span id="t3-x-val" class="num-amber">1.80</span>
+          <button type="button" class="lbtn" id="t3-snap-pinch">Snap x = 1 (0!)</button>
+          <button type="button" class="lbtn" id="t3-snap-two">x = 2</button>
+          <button type="button" class="lbtn" id="t3-snap-half">x = 1/2</button>
+        </div>
+        <div class="btn-row" style="margin-bottom:8px">
+          <button type="button" class="lbtn active" data-t3-k4="id">x (id)</button>
+          <button type="button" class="lbtn" data-t3-k4="inv">1/x (0! lobe swap)</button>
+          <button type="button" class="lbtn" data-t3-k4="neg">−x (!0 slope flip)</button>
+          <button type="button" class="lbtn" data-t3-k4="ninv">−1/x (#145 circle switch)</button>
+          <label class="toggle-chip" id="t3-chip-pole" style="margin-left:auto">
+            <input type="checkbox" id="t3-pole-toggle" checked>
+            <span>Complex-Line Pole Guardrail</span>
+          </label>
+        </div>
+
+        <div class="canvas-box">
+          <canvas id="t3-gerono-canvas" width="600" height="390" aria-label="Gerono pinched-flip lemniscate and complex-line pole guardrail"></canvas>
+        </div>
+        <div class="eq-box emerald" id="t3-gerono-readout" style="margin-top:8px"></div>
+        <p style="font-size:11.5px;color:#b7c8e6;margin-top:6px">Real positive bands (<code>x &gt; 0</code>) keep <code>x² + 1 ≥ 1</code> strictly pole-free. On the complex critical line <code>s = 1/2 + it</code>, <code>w(s) = (1−s)/s</code> hits <code>w = ∓i</code> at <code>t = ±1/2</code> so <code>w² + 1 = 0</code> explodes — contrast linear <code>|u₁(w)| = |1 − 2s| = 2|t|</code> and Hermitian norm <code>||q||² + ||p||² = 1/2 + 2t² ≥ 1/2</code>.</p>
+      </div>
+    </div>
+
+    <div class="note-box">
+      <strong>Lab <code>092w</code> Honest Verdict — <code>G197</code> is <code>NARROW</code> Across All 5 Tracks (Zero Algebraic Errors, <code>0</code> Bound Gain):</strong>
+      Every identity above passed exact rational checks across <code>H1–H5</code>, and delivered <strong>zero strict numerical bound gain</strong> over Arm 2 (<code>EFT-ON · WITHOUT G197</code>) on <code>P_{k*}</code>, <code>D(c,1)</code>, <code>T_M(y)</code>, <code>L_pair</code>, or <code>edgeBill</code>.
+      <div class="data-table-wrap" style="margin-top:8px">
+        <table class="data-table">
+          <thead>
+            <tr><th>Component</th><th>Lab 092w Verdict</th><th>Verified Role (KEEP)</th><th>Explicit Exclusion (REJECT)</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>H_2(±r), e_0(r)</code></td>
+              <td><span class="warn-pill">NARROW (KEEP)</span></td>
+              <td>Exact branch-free encoding: <code>55/55</code> Goldbach boards, <code>46/46</code> Door B readings, <code>19,647,958</code> Camp 539 <code>(G, a)</code> triples.</td>
+              <td>Does not tighten <code>P_{k*}</code> or <code>edgeBill</code>; raw <code>e_0(k)</code> fails Lens #7 (<code>e_0(2) = −3</code>).</td>
+            </tr>
+            <tr>
+              <td><code>B^r + korial4(±s)</code></td>
+              <td><span class="warn-pill">NARROW (KEEP)</span></td>
+              <td>Silent <code>±2</code> repair: <code>8,632 → 0</code> Goldbach lower-bit catches; <code>570/570 (+167)</code> Tail-9 pileups; curvature drop breaks <code>963</code> Tail-9 steps &amp; <code>B=−1</code> sign.</td>
+              <td>Raw <code>Q_+(G)</code> fails Lens #7 (<code>Q_+(0) = 0 ≠ 1</code>, <code>Q_+(3) = 5 &gt; 1</code>) as a <code>v451</code> weight.</td>
+            </tr>
+            <tr>
+              <td>Gerono + <code>0! = 1</code></td>
+              <td><span class="warn-pill">NARROW (DIAG)</span></td>
+              <td>Pole-free real ratios: <code>3,559/3,559</code> Tail-9 steps &amp; 4 natural Door B pinch witnesses (<code>2081→2083, 2083→2087, 2089→2099, 2111→2113</code>).</td>
+              <td><code>99.5%–100%</code> Goldbach lobe overlap; <code>folded8</code> (<code>21.73</code>) loses to <code>signed8</code> (<code>21.03</code>) / <code>quantile8</code> (<code>20.39</code>); complex Gerono on <code>Re(s)=1/2</code> hits poles <code>w = ±i</code>.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="margin-top:8px;font-size:12px;color:#cbd8ee"><strong>Next exact Lean obligation (<code>LAW-4</code>, pure-discrete <code>0 ℝ/ℂ</code>):</strong> formalizing ternary <code>H_2(±r)</code> orthogonal idempotents mod <code>2·H_3(r)</code>, quadratic <code>B^r</code> closure + degree-4 <code>korial4(±s)</code> pileup repair, and <code>Y(x)² = X(x)²(1 − X(x)²)</code> with its <code>w² = −1</code> pole witness inside <code>LemniscateArithmeticCore/Origami/</code>.</div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 4 ==================== -->
+  <section class="lab-panel hidden" id="panel-4" role="tabpanel" aria-labelledby="tab-btn-4">
+    <div class="panel-bar">
+      <div>
+        <h2><code>1/!0</code> Projective <code>S⁴/S⁸</code> Flip &amp; <code>0! = 1</code> vs <code>!0</code> Lens #8</h2>
+        <p>Exact pure-integer Cayley cones for <code>IntQuat</code> (<code>ℍℙ¹ ≅ S⁴</code>) and <code>IntOct</code> (<code>𝕆ℙ¹ ≅ S⁸</code>), verifying <code>x_num² + ||y||² = norm²</code> and lossless <code>(p : 0) ↦ (−||p||², 0, +||p||²)</code>.</p>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="lbtn active" id="t4-mode-quat">Quaternion ℍℙ¹ ≅ S⁴</button>
+        <button type="button" class="lbtn" id="t4-mode-oct">Octonion 𝕆ℙ¹ ≅ S⁸</button>
+        <button type="button" class="lbtn" id="t4-flip-btn">Flip (p : q) ↦ (q : p)</button>
+        <button type="button" class="lbtn" id="t4-bang-btn">Set q = 0 (!0 Pole)</button>
+        <button type="button" class="lbtn" id="t4-eq-btn">Equal Norm (0! Equator)</button>
+      </div>
+    </div>
+
+    <div class="split-2">
+      <div class="ol-card">
+        <h3 id="t4-input-head">Projective Pair <code>(p : q)</code> in <code>IntQuat</code> (pure <code>BigInt</code>)</h3>
+        <div style="font:600 11px var(--font-mono);color:#fde68a;margin-top:6px">p components</div>
+        <div id="t4-p-inputs" class="quat-row"></div>
+        <div style="font:600 11px var(--font-mono);color:#67e8f9;margin-top:8px">q components</div>
+        <div id="t4-q-inputs" class="quat-row"></div>
+        <div style="font:600 11px var(--font-mono);color:#c4b5fd;margin-top:10px">Scaling / Associator Test multiplier <code>c</code> (leave <code>c₀=2, cᵢ=0</code> for real integer scale, or add imaginary parts to test associativity!)</div>
+        <div id="t4-c-inputs" class="quat-row"></div>
+        <div id="t4-err" class="inline-err" role="alert"></div>
+
+        <div class="kpi-grid">
+          <div class="kpi-box amber"><b id="t4-xnum" class="mono-wrap">—</b><small>x<sub>num</sub> = ||q||² − ||p||²</small></div>
+          <div class="kpi-box"><b id="t4-norm" class="mono-wrap">—</b><small>norm = ||q||² + ||p||²</small></div>
+          <div class="kpi-box emerald"><b id="t4-pyth">—</b><small>x<sub>num</sub>² + ||y||² = norm²</small></div>
+          <div class="kpi-box violet"><b id="t4-assoc">—</b><small>Left-Scale c Invariance</small></div>
+        </div>
+        <div class="eq-box" id="t4-y-box"></div>
+        <div class="eq-box violet" id="t4-scale-box"></div>
+      </div>
+
+      <div class="ol-card">
+        <h3>Cayley Cone Cross-Section &amp; Lossless <code>!0</code> Flip</h3>
+        <div class="canvas-box">
+          <svg id="t4-cone-svg" viewBox="0 0 420 260" role="img" aria-label="Cayley cone projective sphere cross-section showing (p:q) and its flip (q:p)"></svg>
+        </div>
+        <div class="eq-box emerald" id="t4-flip-box" style="margin-top:10px"></div>
+        <p style="font-size:12px;color:#b7c8e6;margin-top:6px">In <code>ℍℙ¹ ≅ S⁴</code>, multiplication is associative so <strong>every</strong> nonzero quaternion <code>c</code> leaves the projective point unchanged. In <code>𝕆ℙ¹ ≅ S⁸</code>, real scaling <code>c ∈ ℤ</code> is exact, while a 3rd independent hypercomplex octonion <code>c</code> twists <code>y_oct</code> via the associator yet preserves <code>x_num</code>, <code>||y||²</code>, and <code>norm</code> identically (<code>G156</code>).</p>
+      </div>
+    </div>
+
+    <div class="split-2" style="margin-top:14px">
+      <div class="ol-card">
+        <h3><code>G003</code> / <code>G157</code> Lens #8 — <code>0! = 1</code> vs <code>!0</code> vs Real <code>0</code></h3>
+        <div class="data-table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>Symbol</th><th>Domain</th><th>Exact Definition</th><th>Valid Inversion / Action</th></tr>
+            </thead>
+            <tbody id="t4-lens8-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="ol-card">
+        <h3><code>G157</code> Verified Dual Stripes: <code>S<sub>N</sub> · H<sub>N</sub> = (N!)<sup>N+1</sup></code></h3>
+        <div class="ctrl-inline" style="margin-bottom:6px">
+          <label>Inspect N (1..8): <select id="t4-n-select"></select></label>
+          <span id="t4-stripe-badge" class="ok-pill">EXACT</span>
+        </div>
+        <div id="t4-stripe-detail" class="eq-box" style="font-size:11.5px"></div>
+        <div class="data-table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>a</th><th>2a+1</th><th>K(a+1, a+1) = (2a+1)!/a!</th><th>S<sub>2a+1</sub>·H<sub>2a+1</sub> = ((2a+1)!)<sup>2a+2</sup></th></tr>
+            </thead>
+            <tbody id="t4-kor-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="note-box cyan">
+      <strong>Exact Next Lean Obligations (<code>G156</code> / <code>G157</code>):</strong>
+      For <code>G156</code>, compile <code>IntQuat</code> <code>S⁴</code> Cayley-cone left-scaling invariance plus <code>IntOct × ℤ</code> <code>S⁸</code> <code>1/!0</code> conservation (<code>discrete_0rc</code>) alongside the integral/spectral representation of <code>H_N^(q)(u)</code> (<code>analytic_rc</code>). For <code>G157</code>, formalize <code>S_N · H_N = (N!)^{N+1}</code>, <code>N^N / N! = ∏ ((k+1)/k)^k</code>, and the half-factorial K-orial kernel flip <code>∏ qRat a j = H_{2a+1} / K(a+1, a+1)^{2a+2}</code> over <code>ℕ</code>/<code>ℚ</code>.
+    </div>
+  </section>
+
+  <footer class="lab-footer">
+    <span>Canonical attribution: The Ouroboros (“Because I keep going”), Kirara, Kurama &amp; the Tanuki Librarian</span>
+    <span>Suite 03 · Pure Vanilla JS · Exact BigInt Arithmetic · Zero External Dependencies · Observatory v5.0 Prebuild</span>
+  </footer>
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  const LAB_DATA = {
+    version: "5.0.0",
+    suite: "origami-lemniscate-lab",
+    lab092w: {
+      verdict: "NARROW",
+      boundGain: "0",
+      goldbachBoards: 55,
+      goldbachLowerBitFix: "8,632 -> 0",
+      tail9Pileups: "570/570 (+167 six-unit)",
+      tail9CurvBreaks: 963,
+      tail9GeronoRatios: "3,559/3,559",
+      doorBReadings: 46,
+      doorBPinchWitnesses: ["2081->2083", "2083->2087", "2089->2099", "2111->2113"],
+      camp539Triples: "19,647,958",
+      camp539Folded8: "21.73",
+      camp539Signed8: "21.03",
+      camp539Quantile8: "20.39"
+    },
+    lens8Rows: [
+      {
+        sym: "0! = 1",
+        dom: "Finite ℕ / ℚ_{>0}",
+        def: "Empty product (k = 0 base case) & N^0 = 1 multiplicative anchor; fixed point of x ↦ 1/x.",
+        inv: "Self-inverse: 1/1 = 1; Gerono pinch (0, 0) at x = 1 with branch slope +1."
+      },
+      {
+        sym: "!0 (Bang-Zero)",
+        dom: "Profinite ℤ̂ & ℙ¹",
+        def: "Infinite factorial limit lim_{N→∞} N! ∈ ℤ̂ (v_p(!0) = +∞ for every prime p; 0 mod m ∀ m).",
+        inv: "Never divide by real 0! Use 1/N! ∈ ℚ, #136 x ↦ −x, #145 z ↦ −R²/z, or projective (p:q) ↦ (q:p)."
+      },
+      {
+        sym: "0 (Real Void)",
+        dom: "Archimedean ℝ / ℤ",
+        def: "Additive identity of the ring; absorbing element 0 · T = 0 (erases hypercomplex carrier data).",
+        inv: "No multiplicative inverse in ℝ; handle via projective denominator q = 0 in (p:0) ↦ (−||p||², 0, +||p||²)."
+      }
+    ],
+    g157Casoratian: {
+      2: "-0.1994", 3: "-0.5387", 4: "-0.9731", 5: "-1.4763",
+      6: "-2.0318", 7: "-2.6286", 8: "-3.2590"
+    },
+    g157HalfFacK: [1, 6, 60, 840, 15120, 332640],
+    g197TestBases: ["1", "2", "3", "5", "7/3", "1/5", "-1"]
+  };
+
+  /* ==================== Exact BigInt & Rational Helpers ==================== */
+  function absBI(x) { return x < 0n ? -x : x; }
+  function gcdBI(a, b) {
+    a = absBI(a); b = absBI(b);
+    while (b !== 0n) { const t = a % b; a = b; b = t; }
+    return a;
+  }
+  function modPos(x, m) { return ((x % m) + m) % m; }
+  function bigPow(base, exp) {
+    let b = base;
+    let e = typeof exp === "bigint" ? exp : BigInt(exp);
+    if (e < 0n) throw new Error("Negative integer exponent in bigPow");
+    let res = 1n;
+    while (e > 0n) {
+      if (e & 1n) res *= b;
+      e >>= 1n;
+      if (e > 0n) b *= b;
+    }
+    return res;
+  }
+  function rat(n, d = 1n) {
+    if (d === 0n) throw new Error("Division by zero in exact rational");
+    if (n === 0n) return { n: 0n, d: 1n };
+    if (d < 0n) { n = -n; d = -d; }
+    const g = gcdBI(n, d);
+    return { n: n / g, d: d / g };
+  }
+  function ratAdd(a, b) { return rat(a.n * b.d + b.n * a.d, a.d * b.d); }
+  function ratSub(a, b) { return rat(a.n * b.d - b.n * a.d, a.d * b.d); }
+  function ratMul(a, b) { return rat(a.n * b.n, a.d * b.d); }
+  function ratDiv(a, b) {
+    if (b.n === 0n) throw new Error("Rational division by zero");
+    return rat(a.n * b.d, a.d * b.n);
+  }
+  function ratPow(a, e) {
+    if (e === 0) return { n: 1n, d: 1n };
+    if (e > 0) return rat(bigPow(a.n, e), bigPow(a.d, e));
+    if (a.n === 0n) throw new Error("Zero raised to negative power");
+    return rat(bigPow(a.d, -e), bigPow(a.n, -e));
+  }
+  function ratEq(a, b) { return a.n === b.n && a.d === b.d; }
+  function ratIsZero(a) { return a.n === 0n; }
+  function ratStr(a, maxLen = 44) {
+    const s = a.d === 1n ? a.n.toString() : `${a.n}/${a.d}`;
+    return s.length > maxLen ? s.slice(0, maxLen - 6) + "…" + s.slice(-5) + ` (${s.length}ch)` : s;
+  }
+  function fmtBI(x, maxLen = 30) {
+    const s = x.toString();
+    if (s.length <= maxLen) return s.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    return `${s.slice(0, 14)}…${s.slice(-9)} (${s.length}d)`;
+  }
+  function parseBI(raw, label) {
+    const clean = String(raw || "").trim().replace(/[,\s_]/g, "").replace(/\u2212/g, "-");
+    if (!/^[+-]?\d+$/.test(clean)) throw new Error(`${label}: enter a valid integer (got "${raw}")`);
+    return BigInt(clean);
+  }
+  function parseRat(raw, label) {
+    const clean = String(raw || "").trim().replace(/\s+/g, "").replace(/\u2212/g, "-");
+    if (!clean) throw new Error(`${label}: enter an integer or fraction a/b`);
+    if (clean.includes("/")) {
+      const parts = clean.split("/");
+      if (parts.length !== 2) throw new Error(`${label}: use a single slash a/b`);
+      const n = parseBI(parts[0], `${label} numerator`);
+      const d = parseBI(parts[1], `${label} denominator`);
+      if (d === 0n) throw new Error(`${label}: denominator cannot be 0`);
+      return rat(n, d);
+    }
+    return rat(parseBI(clean, label), 1n);
+  }
+  function clearEl(el) { while (el.firstChild) el.removeChild(el.firstChild); }
+  function mk(tag, text, cls) {
+    const e = document.createElement(tag);
+    if (text !== undefined && text !== null) e.textContent = String(text);
+    if (cls) e.className = cls;
+    return e;
+  }
+  function svgEl(tag, attrs = {}) {
+    const e = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, String(v));
+    return e;
+  }
+  function setErr(id, msg) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    if (msg) { el.textContent = msg; el.classList.add("show"); }
+    else { el.textContent = ""; el.classList.remove("show"); }
+  }
+  function isqrtBI(n) {
+    if (n < 0n) throw new Error("sqrt of negative BigInt");
+    if (n < 2n) return n;
+    let x = 1n << ((BigInt(n.toString(2).length) + 1n) >> 1n);
+    while (true) {
+      const y = (x + n / x) >> 1n;
+      if (y >= x) return x;
+      x = y;
+    }
+  }
+  function origamiH(d, X) {
+    return (bigPow(X, d) - X) / 2n;
+  }
+  function factBI(n) {
+    let r = 1n;
+    for (let i = 2; i <= n; i++) r *= BigInt(i);
+    return r;
+  }
+
+  /* ==================== Tab Switching ==================== */
+  const tabBtns = Array.from(document.querySelectorAll(".lab-tabs [role='tab']"));
+  const tabPanels = Array.from(document.querySelectorAll(".lab-panel"));
+  let currentTab = "1";
+
+  function activateTab(n) {
+    currentTab = String(n);
+    tabBtns.forEach(b => {
+      const on = b.dataset.tab === currentTab;
+      b.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    tabPanels.forEach(p => {
+      p.classList.toggle("hidden", p.id !== `panel-${currentTab}`);
+    });
+    if (currentTab === "3") {
+      requestAnimationFrame(drawGerono);
+    }
+  }
+  tabBtns.forEach(b => b.addEventListener("click", () => activateTab(b.dataset.tab)));
+
+  /* ==================== TAB 1: Higher Origami H_d(X) & Mod-4 Wall ==================== */
+  function decomposeSqDiff(n) {
+    if (n === 0n) return { canonical: [0n, 0n], extras: [[0n, 0n]] };
+    const absN = absBI(n);
+    const m = modPos(n, 4n);
+    if (m === 2n) return null;
+    const neg = n < 0n;
+    let canonA, canonB;
+    if (m === 0n) {
+      const k = absN / 4n;
+      canonB = k + 1n;
+      canonA = absBI(k - 1n);
+    } else {
+      canonB = (absN + 1n) / 2n;
+      canonA = (absN - 1n) / 2n;
+    }
+    const pair = neg ? [canonB, canonA] : [canonA, canonB];
+    const extras = [];
+    if (absN <= 100000000n) {
+      const lim = Number(isqrtBI(absN));
+      const step = m === 0n ? 2 : 1;
+      const start = m === 0n ? 2 : 1;
+      for (let d = start; d <= Math.min(lim, 20000); d += step) {
+        const db = BigInt(d);
+        if (absN % db === 0n) {
+          const e = absN / db;
+          if ((e - db) % 2n === 0n) {
+            const B = (e + db) / 2n;
+            const A = (e - db) / 2n;
+            extras.push(neg ? [B, A] : [A, B]);
+            if (extras.length >= 6) break;
+          }
+        }
+      }
+    }
+    return { canonical: pair, extras };
+  }
+
+  function renderGnomonSVG(d, X, hd, xd1) {
+    const svg = document.getElementById("t1-gnomon-svg");
+    clearEl(svg);
+    svg.appendChild(svgEl("rect", { x: 0, y: 0, width: 360, height: 220, fill: "#060b18", rx: 8 }));
+    svg.appendChild(svgEl("text", { x: 16, y: 22, fill: "#fde68a", "font-size": 11.5, "font-family": "monospace", "font-weight": 700 }))
+      .textContent = `MUR Fold Square Geometry (d=${d}, X=${fmtBI(X, 10)})`;
+
+    const H = absBI(hd);
+    const AX = absBI(X);
+    const total = H + AX;
+    const maxPx = 152;
+    let frac = 0.65;
+    if (total > 0n) {
+      const ratioNum = Number((H * 1000n) / total) / 1000;
+      frac = Math.max(0.20, Math.min(0.84, ratioNum));
+    }
+    const inner = Math.round(maxPx * frac);
+    const band = maxPx - inner;
+    const ox = 28, oy = 40;
+
+    svg.appendChild(svgEl("rect", { x: ox, y: oy, width: maxPx, height: maxPx, fill: "rgba(245,185,66,0.22)", stroke: "#f5b942", "stroke-width": 1.6 }));
+    svg.appendChild(svgEl("rect", { x: ox, y: oy + band, width: inner, height: inner, fill: "rgba(167,139,250,0.26)", stroke: "#a78bfa", "stroke-width": 1.6 }));
+    svg.appendChild(svgEl("rect", { x: ox + inner, y: oy, width: band, height: band, fill: "rgba(56,232,255,0.28)", stroke: "#38e8ff", "stroke-width": 1.2 }));
+
+    svg.appendChild(svgEl("text", { x: ox + inner / 2, y: oy + band + inner / 2 + 4, fill: "#ede9fe", "font-size": 11, "text-anchor": "middle", "font-family": "monospace" }))
+      .textContent = "H_d²";
+    if (band >= 20) {
+      svg.appendChild(svgEl("text", { x: ox + inner + band / 2, y: oy + band / 2 + 4, fill: "#cffafe", "font-size": 9.5, "text-anchor": "middle", "font-family": "monospace" }))
+        .textContent = "X²";
+    }
+    svg.appendChild(svgEl("text", { x: ox + inner / 2, y: oy + Math.max(12, band / 2 + 4), fill: "#fde68a", "font-size": 9.5, "text-anchor": "middle", "font-family": "monospace" }))
+      .textContent = band >= 16 ? "X·H_d" : "";
+
+    const rx = 200;
+    const lines = [
+      { y: 66, c: "#c4b5fd", t: `Inner square:  H_d²` },
+      { y: 84, c: "#fde68a", t: `2 side strips: 2·X·H_d` },
+      { y: 102, c: "#67e8f9", t: `Corner cap:    X²` },
+      { y: 128, c: "#6ee7b7", t: `Total L-band:` },
+      { y: 146, c: "#f8fafc", t: `X^(d+1) = ${fmtBI(xd1, 14)}` },
+      { y: 170, c: modPos(xd1, 4n) === 2n ? "#fda4af" : "#a7f3d0", t: `mod 4 = ${modPos(xd1, 4n)} (≠ 2!)` },
+      { y: 196, c: "#94a3b8", t: `Scale clipped for display` }
+    ];
+    lines.forEach(ln => {
+      svg.appendChild(svgEl("text", { x: rx, y: ln.y, fill: ln.c, "font-size": 10.5, "font-family": "monospace" }))
+        .textContent = ln.t;
+    });
+  }
+
+  function updateTab1() {
+    try {
+      const d = parseInt(document.getElementById("t1-d").value, 10);
+      const X = parseBI(document.getElementById("t1-x").value, "X");
+      const n = parseBI(document.getElementById("t1-modn").value, "n");
+      const qa = parseBI(document.getElementById("t1-qa").value, "a");
+      const qb = parseBI(document.getElementById("t1-qb").value, "b");
+      if (absBI(X) > bigPow(10n, 30)) throw new Error("X magnitude capped at 10^30 for responsive display.");
+      setErr("t1-err", "");
+
+      const hd = origamiH(d, X);
+      const hneg = origamiH(d, -X);
+      const xd1 = bigPow(X, d + 1);
+      const murLHS = (hd + X) * (hd + X) - hd * hd;
+      const murOK = murLHS === xd1;
+      const m4 = modPos(xd1, 4n);
+
+      document.getElementById("t1-hd").textContent = fmtBI(hd, 22);
+      document.getElementById("t1-hneg").textContent = fmtBI(hneg, 22);
+      document.getElementById("t1-xd1").textContent = fmtBI(xd1, 22);
+      const stEl = document.getElementById("t1-mur-status");
+      stEl.textContent = (murOK && m4 !== 2n) ? `EXACT · mod 4 = ${m4}` : "MISMATCH";
+
+      document.getElementById("t1-eq-mur").textContent =
+        `(H_${d}(X) + X)² − H_${d}(X)² = (${fmtBI(hd + X, 18)})² − (${fmtBI(hd, 18)})² = ${fmtBI(murLHS, 24)} ${murOK ? "=== X^" + (d + 1) : "≠"}  (2·H_${d}(X) = X^${d} − X = ${fmtBI(2n * hd, 20)})`;
+
+      const isEven = (d % 2) === 0;
+      if (isEven) {
+        const okR = hneg === hd + X;
+        const okSq = hneg * hneg - hd * hd === xd1;
+        document.getElementById("t1-eq-refl").textContent =
+          `EVEN d = ${d}: H_${d}(−X) = H_${d}(X) + X  ⇒  ${fmtBI(hneg, 18)} === ${fmtBI(hd + X, 18)} (${okR ? "EXACT" : "ERR"})  |  H_${d}(−X)² − H_${d}(X)² = ${fmtBI(hneg * hneg - hd * hd, 20)} === X^${d + 1} (${okSq ? "EXACT" : "ERR"})`;
+      } else {
+        const okA = hneg === -hd;
+        document.getElementById("t1-eq-refl").textContent =
+          `ODD d = ${d}: H_${d}(−X) = −H_${d}(X)  ⇒  ${fmtBI(hneg, 18)} === ${fmtBI(-hd, 18)} (${okA ? "EXACT" : "ERR"})  |  H_${d}(−X)² − H_${d}(X)² = 0`;
+      }
+
+      const tbody = document.getElementById("t1-tower-body");
+      clearEl(tbody);
+      for (let k = 1; k <= 9; k++) {
+        const hk = origamiH(k, X);
+        const hnk = origamiH(k, -X);
+        const powk1 = bigPow(X, k + 1);
+        const tr = document.createElement("tr");
+        if (k === d) tr.className = "tr-hi";
+        tr.appendChild(mk("td", `${k}`));
+        tr.appendChild(mk("td", k % 2 === 0 ? "even" : "odd", k % 2 === 0 ? "num-amber" : "num-violet"));
+        tr.appendChild(mk("td", fmtBI(hk, 16)));
+        tr.appendChild(mk("td", fmtBI(hnk, 16)));
+        tr.appendChild(mk("td", k % 2 === 0 ? "H_d(X) + X" : "−H_d(X)"));
+        tr.appendChild(mk("td", `${modPos(powk1, 4n)} mod 4`, "num-ok"));
+        tbody.appendChild(tr);
+      }
+
+      const nm4 = modPos(n, 4n);
+      const outEl = document.getElementById("t1-mod-out");
+      const decomp = decomposeSqDiff(n);
+      Array.from(document.querySelectorAll("#t1-mod4-grid td")).forEach(td => {
+        td.className = Number(td.dataset.m) === Number(nm4) ? "m-hit" : "m-ok";
+      });
+      if (!decomp) {
+        outEl.style.borderLeftColor = "#fb7185";
+        outEl.style.color = "#fecdd3";
+        outEl.textContent = `n = ${fmtBI(n, 24)} ≡ 2 (mod 4)  ⇒  IMPOSSIBLE as B² − A² for any integers A, B (universal Mod-4 Wall: sq_diff_mod4_ne_two).`;
+      } else {
+        outEl.style.borderLeftColor = "#34d399";
+        outEl.style.color = "#a7f3d0";
+        const [A, B] = decomp.canonical;
+        const chk = B * B - A * A === n;
+        const more = decomp.extras.length > 1
+          ? ` | Also: ${decomp.extras.slice(0, 4).map(([ea, eb]) => `${fmtBI(eb, 10)}²−${fmtBI(ea, 10)}²`).join(", ")}`
+          : "";
+        outEl.textContent = `n = ${fmtBI(n, 24)} ≡ ${nm4} (mod 4)  ⇒  ${fmtBI(B, 14)}² − ${fmtBI(A, 14)}² = ${fmtBI(B * B - A * A, 20)} (${chk ? "EXACT" : "ERR"})${more}`;
+      }
+
+      const qp = qa * qa + qa * qb + qb * qb;
+      const qm = qa * qa - qa * qb + qb * qb;
+      const qpm = document.getElementById("t1-qpm-out");
+      qpm.textContent = `Shaffer binary forms at (${fmtBI(qa, 8)}, ${fmtBI(qb, 8)}): Q_+(a,b) = ${fmtBI(qp, 16)} (${modPos(qp, 4n)} mod 4 ≠ 2), Q_−(a,b) = ${fmtBI(qm, 16)} (${modPos(qm, 4n)} mod 4 ≠ 2). Gap carry: a³ − b³ = (a − b)·Q_+ = ${fmtBI((qa - qb) * qp, 18)}.`;
+
+      renderGnomonSVG(d, X, hd, xd1);
+    } catch (e) {
+      setErr("t1-err", e.message);
+    }
+  }
+
+  ["t1-d", "t1-x", "t1-modn", "t1-qa", "t1-qb"].forEach(id => {
+    document.getElementById(id).addEventListener("input", updateTab1);
+    document.getElementById(id).addEventListener("change", updateTab1);
+  });
+  document.querySelectorAll("[data-t1-preset]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const [d, x] = btn.dataset.t1Preset.split(",");
+      document.getElementById("t1-d").value = d;
+      document.getElementById("t1-x").value = x;
+      updateTab1();
+    });
+  });
+  document.querySelectorAll("[data-t1-n]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.getElementById("t1-modn").value = btn.dataset.t1N;
+      updateTab1();
+    });
+  });
+
+  /* ==================== TAB 2: G179 Ptolemy 3-Pairing & Kirara Quintic ==================== */
+  function shell4BI(N, a, b, c, d) { return (N - a) * (N - b) * (N + c) * (N + d); }
+  function quintic5Rat(N, a, b, c, d) {
+    return ratMul(ratMul(ratMul(ratMul(N, ratSub(N, a)), ratSub(N, b)), ratAdd(N, c)), ratAdd(N, d));
+  }
+
+  function renderPtolemySVG(pairs, shell4Val) {
+    const svg = document.getElementById("t2-hyperbola-svg");
+    clearEl(svg);
+    svg.appendChild(svgEl("rect", { x: 0, y: 0, width: 420, height: 200, fill: "#060b18", rx: 8 }));
+    svg.appendChild(svgEl("text", { x: 14, y: 18, fill: "#fde68a", "font-size": 10.5, "font-family": "monospace", "font-weight": 700 }))
+      .textContent = "3 Pairings on mid² − shear² = 4·shell4";
+
+    const cx = 210, cy = 176;
+    const maxS = Math.max(1, ...pairs.map(p => Math.abs(Number(p.shear))));
+    const maxM = Math.max(1, ...pairs.map(p => Math.abs(Number(p.mid))));
+    const sx = 155 / maxS;
+    const sy = 128 / maxM;
+
+    svg.appendChild(svgEl("line", { x1: 24, y1: cy, x2: 396, y2: cy, stroke: "#233356", "stroke-width": 1 }));
+    svg.appendChild(svgEl("line", { x1: cx, y1: 26, x2: cx, y2: 188, stroke: "#233356", "stroke-width": 1 }));
+
+    const fourS = Number(4n * shell4Val);
+    if (isFinite(fourS) && isFinite(sx) && isFinite(sy) && Math.abs(fourS) < 1e14) {
+      let pathD = "";
+      let started = false;
+      for (let i = -40; i <= 40; i++) {
+        const sVal = (i / 40) * maxS * 1.12;
+        const m2 = sVal * sVal + fourS;
+        if (m2 >= 0) {
+          const mVal = Math.sqrt(m2);
+          const px = cx + sVal * sx;
+          const py = cy - mVal * sy;
+          if (py >= 24 && py <= 188) {
+            pathD += (started ? "L" : "M") + px.toFixed(1) + " " + py.toFixed(1) + " ";
+            started = true;
+          } else { started = false; }
+        } else { started = false; }
+      }
+      if (pathD) {
+        svg.appendChild(svgEl("path", { d: pathD, fill: "none", stroke: "rgba(167,139,250,0.52)", "stroke-width": 1.6 }));
+      }
+    }
+
+    const colors = ["#38e8ff", "#f5b942", "#34d399"];
+    pairs.forEach((p, idx) => {
+      const mVal = Number(p.mid);
+      const sVal = Number(p.shear);
+      const px = Math.max(32, Math.min(388, cx + (isFinite(sVal) ? sVal * sx : 0)));
+      const py = Math.max(30, Math.min(182, cy - (isFinite(mVal) ? Math.abs(mVal) * sy : 60)));
+      svg.appendChild(svgEl("line", { x1: px, y1: cy, x2: px, y2: py, stroke: colors[idx], "stroke-dasharray": "3 3", opacity: 0.45 }));
+      svg.appendChild(svgEl("circle", { cx: px, cy: py, r: 5.5, fill: colors[idx], stroke: "#060b18", "stroke-width": 1.4 }));
+      svg.appendChild(svgEl("text", { x: px + (px > 310 ? -62 : 9), y: py + 4, fill: colors[idx], "font-size": 10, "font-family": "monospace", "font-weight": 700 }))
+        .textContent = `P${idx + 1} (${fmtBI(p.shear, 6)}, ${fmtBI(p.mid, 6)})`;
+    });
+    svg.appendChild(svgEl("text", { x: 374, y: cy - 5, fill: "#95aad0", "font-size": 9.5, "font-family": "monospace" })).textContent = "shear";
+    svg.appendChild(svgEl("text", { x: cx + 6, y: 34, fill: "#95aad0", "font-size": 9.5, "font-family": "monospace" })).textContent = "|mid|";
+  }
+
+  function updateTab2() {
+    try {
+      const N = parseBI(document.getElementById("t2-N").value, "N");
+      const a = parseBI(document.getElementById("t2-a").value, "a");
+      const b = parseBI(document.getElementById("t2-b").value, "b");
+      const c = parseBI(document.getElementById("t2-c").value, "c");
+      const d = parseBI(document.getElementById("t2-d").value, "d");
+      setErr("t2-err", "");
+
+      const s4 = shell4BI(N, a, b, c, d);
+      const q5 = N * s4;
+      const fourS = 4n * s4;
+
+      const p1P = (N - a) * (N + c), p1Q = (N - b) * (N + d);
+      const p2P = (N - a) * (N - b), p2Q = (N + c) * (N + d);
+      const p3P = (N - a) * (N + d), p3Q = (N - b) * (N + c);
+      const pairs = [
+        { name: "Pair 1", desc: "(N−a)(N+c), (N−b)(N+d)", P: p1P, Q: p1Q, mid: p1P + p1Q, shear: p1P - p1Q },
+        { name: "Pair 2", desc: "(N−a)(N−b), (N+c)(N+d)", P: p2P, Q: p2Q, mid: p2P + p2Q, shear: p2P - p2Q },
+        { name: "Pair 3", desc: "(N−a)(N+d), (N−b)(N+c)", P: p3P, Q: p3Q, mid: p3P + p3Q, shear: p3P - p3Q }
+      ];
+
+      document.getElementById("t2-shell4").textContent = fmtBI(s4, 22);
+      document.getElementById("t2-quintic5").textContent = fmtBI(q5, 22);
+      document.getElementById("t2-4shell").textContent = fmtBI(fourS, 22);
+
+      const isBal = (a + b) === (c + d);
+      const isPyth = (a === c) && (b === d);
+      const isGap = (b - a) === (d - c);
+      const isGolden = (b === 0n) && (c === a) && (d === 2n * a);
+      const isUnit = (a === 1n || b === 1n || c === -1n || d === -1n);
+      const flags = [];
+      if (isBal) flags.push("Balanced");
+      if (isPyth) flags.push("Pythagoras");
+      if (isGap) flags.push("Equal-Gap");
+      if (isGolden) flags.push("Golden");
+      if (isUnit) flags.push("Unit-Root");
+      document.getElementById("t2-flags").textContent = flags.length ? flags.join(" · ") : "Generic";
+
+      const pBody = document.getElementById("t2-pair-body");
+      clearEl(pBody);
+      pairs.forEach(p => {
+        const diff = p.mid * p.mid - p.shear * p.shear;
+        const ok = diff === fourS;
+        const tr = document.createElement("tr");
+        tr.appendChild(mk("td", p.name, "num-amber"));
+        tr.appendChild(mk("td", `${fmtBI(p.P, 10)}, ${fmtBI(p.Q, 10)}`));
+        tr.appendChild(mk("td", fmtBI(p.mid, 12), "num-cyan"));
+        tr.appendChild(mk("td", fmtBI(p.shear, 12), "num-violet"));
+        tr.appendChild(mk("td", fmtBI(diff, 14)));
+        tr.appendChild(mk("td", ok ? "✓ EXACT" : "ERR", ok ? "num-ok" : "num-err"));
+        pBody.appendChild(tr);
+      });
+
+      const d23 = pairs[1].mid - pairs[2].mid;
+      const d21 = pairs[1].mid - pairs[0].mid;
+      const d13 = pairs[0].mid - pairs[2].mid;
+      const r23 = (a + c) * (b + d);
+      const r21 = (a + d) * (b + c);
+      const r13 = -((a - b) * (c - d));
+      const chordOK = r21 === r23 + (b - a) * (d - c);
+      let crTxt = "cross-ratio denom (a+c)(b+d) = 0";
+      if (r23 !== 0n) {
+        const t = rat(r13, r23);
+        const oneMt = ratSub(rat(1n), t);
+        const interp = ratAdd(ratMul(t, rat(pairs[1].mid)), ratMul(oneMt, rat(pairs[2].mid)));
+        crTxt = `convex t = ${ratStr(t, 18)}, t·mid2+(1−t)·mid3 = ${ratStr(interp, 16)} (${ratEq(interp, rat(pairs[0].mid)) ? "=== mid1 ✓" : "ERR"})`;
+      }
+      document.getElementById("t2-shifts-box").textContent =
+        `N-free shifts: mid2−mid3 = ${fmtBI(d23, 12)} === (a+c)(b+d)=${fmtBI(r23, 12)} | mid2−mid1 = ${fmtBI(d21, 12)} === (a+d)(b+c)=${fmtBI(r21, 12)} | mid1−mid3 = ${fmtBI(d13, 12)} === −(a−b)(c−d)=${fmtBI(r13, 12)} | Ptolemy chord ${chordOK ? "✓" : "ERR"} | ${crTxt}`;
+
+      const regParts = [];
+      if (isGap) {
+        const rhsG = (2n * N * N + 2n * (c - a) * N - (a * c + b * d));
+        const okG = (pairs[0].shear === b * d - a * c) && (fourS + (a * c - b * d) * (a * c - b * d) === rhsG * rhsG);
+        regParts.push(`Equal-Gap: shear1 = b·d − a·c = ${fmtBI(b * d - a * c, 12)} (N-independent!), 4·shell4 + (ac−bd)² = (${fmtBI(rhsG, 14)})² (${okG ? "✓" : "ERR"})`);
+      }
+      if (isGolden) {
+        const gSq = N * N + a * N - a * a;
+        const okGo = s4 + bigPow(a, 4) === gSq * gSq;
+        regParts.push(`Golden-Switch 4D: shell4 + a⁴ = ${fmtBI(s4 + bigPow(a, 4), 16)} === (${fmtBI(gSq, 12)})² (${okGo ? "✓" : "ERR"})`);
+      }
+      regParts.push(`Linear shear1 = (b−a−d+c)N + (bd−ac) = ${fmtBI(pairs[0].shear, 14)} | Balanced kills H₄: ${isBal ? "YES (E₁=0)" : "no"} | Pythagoras kills H₄,H₂: ${isPyth ? "YES (E₁=E₃=0)" : "no"} | Unit-root kills N-term: ${isUnit ? "YES (shell4(1)=0)" : "no"}`);
+      document.getElementById("t2-regime-box").textContent = regParts.join("  ||  ");
+
+      const e1 = (c + d) - (a + b);
+      const e2 = (a * b + c * d) - (a + b) * (c + d);
+      const e3 = a * b * (c + d) - c * d * (a + b);
+      const linC = shell4BI(1n, a, b, c, d);
+      const H5 = origamiH(5, N), H4 = origamiH(4, N), H3 = origamiH(3, N), H2 = origamiH(2, N);
+      const terms = [
+        { label: "2·H₅(N)", val: 2n * H5, color: "#f5b942" },
+        { label: "2·E₁·H₄(N)", val: 2n * e1 * H4, color: "#a78bfa" },
+        { label: "2·E₂·H₃(N)", val: 2n * e2 * H3, color: "#38e8ff" },
+        { label: "2·E₃·H₂(N)", val: 2n * e3 * H2, color: "#34d399" },
+        { label: "shell4(1)·N", val: linC * N, color: "#fb7185" }
+      ];
+      const sumQ5 = terms.reduce((acc, t) => acc + t.val, 0n);
+      const maxAbs = terms.reduce((m, t) => absBI(t.val) > m ? absBI(t.val) : m, 1n);
+
+      const barsEl = document.getElementById("t2-quintic-bars");
+      clearEl(barsEl);
+      terms.forEach(t => {
+        const row = mk("div", "", "bar-row");
+        row.appendChild(mk("span", t.label, t.val === 0n ? "num-ok" : ""));
+        const track = mk("div", "", "bar-track");
+        const pct = maxAbs === 0n ? 0 : Math.max(t.val === 0n ? 0 : 2, Number((absBI(t.val) * 100n) / maxAbs));
+        const fill = mk("div", "", "bar-fill");
+        fill.style.width = `${pct}%`;
+        fill.style.left = "0";
+        fill.style.background = t.val === 0n ? "transparent" : t.color;
+        fill.style.opacity = t.val < 0n ? "0.62" : "0.95";
+        track.appendChild(fill);
+        row.appendChild(track);
+        const vEl = mk("span", t.val === 0n ? "0 (KILLED)" : fmtBI(t.val, 14), t.val === 0n ? "num-ok" : "num-amber");
+        vEl.style.textAlign = "right";
+        row.appendChild(vEl);
+        barsEl.appendChild(row);
+      });
+
+      let invTxt = "Reciprocal self-inversion: skipped (needs N,a,b,c,d ≠ 0 to avoid 1/0).";
+      if (N !== 0n && a !== 0n && b !== 0n && c !== 0n && d !== 0n) {
+        const Nr = rat(N), ar = rat(a), br = rat(b), cr = rat(c), dr = rat(d);
+        const lhs = quintic5Rat(ratDiv(rat(1n), Nr), ar, br, cr, dr);
+        const fac = ratDiv(rat(a * b * c * d), ratPow(Nr, 6));
+        const rhs = ratMul(fac, quintic5Rat(Nr, ratDiv(rat(1n), ar), ratDiv(rat(1n), br), ratDiv(rat(1n), cr), ratDiv(rat(1n), dr)));
+        invTxt = `quintic5(1/N, a,b,c,d) = ${ratStr(lhs, 20)} === (abcd/N⁶)·quintic5(N, 1/a,1/b,1/c,1/d) (${ratEq(lhs, rhs) ? "EXACT ✓" : "ERR"})`;
+      }
+      document.getElementById("t2-quintic-eq").textContent =
+        `Sum of 5 terms = ${fmtBI(sumQ5, 22)} ${sumQ5 === q5 ? "=== quintic5 ✓" : "ERR"}  |  E₁=${fmtBI(e1, 8)}, E₂=${fmtBI(e2, 8)}, E₃=${fmtBI(e3, 8)}, shell4(1)=${fmtBI(linC, 10)}  ||  ${invTxt}`;
+
+      renderPtolemySVG(pairs, s4);
+    } catch (e) {
+      setErr("t2-err", e.message);
+    }
+  }
+
+  ["t2-N", "t2-a", "t2-b", "t2-c", "t2-d"].forEach(id => {
+    document.getElementById(id).addEventListener("input", updateTab2);
+  });
+  document.querySelectorAll("[data-t2-preset]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const [N, a, b, c, d] = btn.dataset.t2Preset.split(",");
+      document.getElementById("t2-N").value = N;
+      document.getElementById("t2-a").value = a;
+      document.getElementById("t2-b").value = b;
+      document.getElementById("t2-c").value = c;
+      document.getElementById("t2-d").value = d;
+      updateTab2();
+    });
+  });
+
+  /* ==================== TAB 3: G197 Ring-Exponent, korial4 & Gerono Canvas ==================== */
+  let activeK4 = "id";
+
+  function korial4Rat(s) {
+    return rat((s - 1n) * s * (s + 1n) * (s + 2n), 24n);
+  }
+  function evalG197Exp(B, sBI, keepCurv, keepK4) {
+    const Binv = ratDiv(rat(1n), B);
+    const oddC = ratDiv(ratSub(B, Binv), rat(2n));
+    const curvC = ratDiv(ratPow(ratSub(B, rat(1n)), 2), ratMul(rat(2n), B));
+    const sR = rat(sBI);
+    let val = ratAdd(rat(1n), ratMul(oddC, sR));
+    if (keepCurv) val = ratAdd(val, ratMul(curvC, ratMul(sR, sR)));
+    if (keepK4) {
+      const cPos = ratDiv(ratPow(ratSub(B, rat(1n)), 3), B);
+      const cNeg = ratDiv(ratPow(ratSub(B, rat(1n)), 3), ratMul(B, B));
+      val = ratAdd(val, ratSub(ratMul(cPos, korial4Rat(sBI)), ratMul(cNeg, korial4Rat(-sBI))));
+    }
+    return val;
+  }
+
+  function updateTab3Algebra() {
+    try {
+      const B = parseRat(document.getElementById("t3-base").value, "Base B");
+      if (ratIsZero(B)) throw new Error("Base B must be nonzero (invertible base).");
+      const B2 = parseRat(document.getElementById("t3-base2").value, "Base B2");
+      if (ratIsZero(B2)) throw new Error("Base B2 must be nonzero.");
+      const rTest = parseBI(document.getElementById("t3-r").value, "r");
+      const keepCurv = !document.getElementById("t3-strip-curv").checked;
+      const keepK4 = !document.getElementById("t3-strip-k4").checked;
+
+      document.getElementById("t3-chip-curv").classList.toggle("ablate-on", !keepCurv);
+      document.getElementById("t3-chip-k4").classList.toggle("ablate-on", !keepK4);
+      setErr("t3-err", "");
+
+      const ePos = rat((rTest * rTest + rTest), 2n);
+      const eZero = rat(1n - rTest * rTest, 1n);
+      const eNeg = rat((rTest * rTest - rTest), 2n);
+      const twoH3 = rTest * rTest * rTest - rTest;
+      const sumIdem = ratAdd(ratAdd(ePos, eZero), eNeg);
+      const diffIdem = ratSub(ePos, eNeg);
+      const isTernary = twoH3 === 0n;
+
+      const idemBody = document.getElementById("t3-idem-body");
+      clearEl(idemBody);
+      [
+        ["e_{+1}(r)", "H_2(−r) = (r² + r)/2", ePos, ratEq(ratMul(ePos, ePos), ePos)],
+        ["e_0(r)", "1 − r²", eZero, ratEq(ratMul(eZero, eZero), eZero)],
+        ["e_{−1}(r)", "H_2(r) = (r² − r)/2", eNeg, ratEq(ratMul(eNeg, eNeg), eNeg)]
+      ].forEach(([name, fm, val, idemOK]) => {
+        const tr = document.createElement("tr");
+        tr.appendChild(mk("td", name, "num-amber"));
+        tr.appendChild(mk("td", fm));
+        tr.appendChild(mk("td", ratStr(val, 16), "num-cyan"));
+        tr.appendChild(mk("td", idemOK ? "e² = e ✓" : "e² ≠ e (2H₃≠0)", idemOK ? "num-ok" : "num-err"));
+        idemBody.appendChild(tr);
+      });
+      const trSum = document.createElement("tr");
+      trSum.className = "tr-hi";
+      trSum.appendChild(mk("td", "Sum / Diff"));
+      trSum.appendChild(mk("td", `2·H₃(r) = r³ − r = ${fmtBI(twoH3, 12)}`));
+      trSum.appendChild(mk("td", `Σ=${ratStr(sumIdem, 8)}, Δ=${ratStr(diffIdem, 8)}`));
+      trSum.appendChild(mk("td", isTernary ? "Tripotent ✓" : "Outside {−1,0,+1}", isTernary ? "num-ok" : "num-err"));
+      idemBody.appendChild(trSum);
+
+      const Binv = ratDiv(rat(1n), B);
+      const oddC = ratDiv(ratSub(B, Binv), rat(2n));
+      const curvC = ratDiv(ratPow(ratSub(B, rat(1n)), 2), ratMul(rat(2n), B));
+      const cPos = ratDiv(ratPow(ratSub(B, rat(1n)), 3), B);
+      const cNeg = ratDiv(ratPow(ratSub(B, rat(1n)), 3), ratMul(B, B));
+      document.getElementById("t3-coeff-box").textContent =
+        `Odd (B−B⁻¹)/2 = ${ratStr(oddC, 18)}  |  Curvature (B−1)²/(2B) = ${keepCurv ? ratStr(curvC, 18) : "STRIPPED (0!)"}  |  korial4 coeffs: +${ratStr(cPos, 16)}, −${ratStr(cNeg, 16)} (${keepK4 ? "ACTIVE" : "STRIPPED"})`;
+
+      const expBody = document.getElementById("t3-exp-body");
+      clearEl(expBody);
+      [-2n, -1n, 0n, 1n, 2n].forEach(sBI => {
+        const exact = ratPow(B, Number(sBI));
+        const deg2 = evalG197Exp(B, sBI, keepCurv, false);
+        const deg4 = evalG197Exp(B, sBI, keepCurv, keepK4);
+        const err4 = ratSub(exact, deg4);
+        const tr = document.createElement("tr");
+        if (!ratIsZero(err4)) tr.className = "tr-err";
+        else if (sBI === 0n) tr.className = "tr-hi";
+        tr.appendChild(mk("td", sBI > 0n ? `+${sBI}` : `${sBI}`, sBI === 0n ? "num-amber" : ""));
+        tr.appendChild(mk("td", ratStr(exact, 16)));
+        tr.appendChild(mk("td", ratStr(deg2, 16), ratEq(exact, deg2) ? "num-ok" : "num-amber"));
+        tr.appendChild(mk("td", ratStr(deg4, 16), ratIsZero(err4) ? "num-ok" : "num-err"));
+        tr.appendChild(mk("td", ratIsZero(err4) ? "0 (EXACT)" : ratStr(err4, 18), ratIsZero(err4) ? "num-ok" : "num-err"));
+        expBody.appendChild(tr);
+      });
+
+      const ep1 = evalG197Exp(B, 1n, keepCurv, false);
+      const em1 = evalG197Exp(B, -1n, keepCurv, false);
+      const prod1m1 = ratMul(ep1, em1);
+      const anchorOK = ratEq(prod1m1, rat(1n));
+      const bProd = ratMul(B, B2);
+      const multOK = ratEq(
+        evalG197Exp(bProd, 1n, keepCurv, false),
+        ratMul(evalG197Exp(B, 1n, keepCurv, false), evalG197Exp(B2, 1n, keepCurv, false))
+      );
+      const clsEl = document.getElementById("t3-closure-box");
+      clsEl.style.borderLeftColor = anchorOK && multOK ? "#34d399" : "#fb7185";
+      clsEl.style.color = anchorOK && multOK ? "#a7f3d0" : "#fecdd3";
+      clsEl.textContent =
+        `B^{+1}·B^{−1} = ${ratStr(prod1m1, 20)} ${anchorOK ? "=== 1 = 0! ✓" : "≠ 1 (BROKEN!)"}  |  Exp_{B·B₂}(1) = Exp_B(1)·Exp_{B₂}(1): ${multOK ? "EXACT ✓" : "BROKEN!"}  |  2(korial4(2)−korial4(−2)) = 2 === (2³−2)/3 ✓`;
+    } catch (e) {
+      setErr("t3-err", e.message);
+    }
+  }
+
+  function geronoCoords(x) {
+    const den = x * x + 1;
+    const X = (x * x - 1) / den;
+    const c = (2 * x) / den;
+    return { X, c, Y: X * c };
+  }
+
+  function drawGerono() {
+    const canvas = document.getElementById("t3-gerono-canvas");
+    if (!canvas) return;
+    const showPole = document.getElementById("t3-pole-toggle").checked;
+    document.getElementById("t3-chip-pole").classList.toggle("guard-on", showPole);
+
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const rectW = Math.max(320, Math.round(canvas.clientWidth || 580));
+    const rectH = showPole ? 430 : 285;
+    if (canvas.width !== Math.round(rectW * dpr) || canvas.height !== Math.round(rectH * dpr)) {
+      canvas.width = Math.round(rectW * dpr);
+      canvas.height = Math.round(rectH * dpr);
+      canvas.style.height = `${rectH}px`;
+    }
+    const ctx = canvas.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, rectW, rectH);
+    ctx.fillStyle = "#060b18";
+    ctx.fillRect(0, 0, rectW, rectH);
+
+    const xVal = parseFloat(document.getElementById("t3-x-slider").value);
+    document.getElementById("t3-x-val").textContent = xVal.toFixed(2);
+    const gH = showPole ? 228 : rectH - 16;
+    const cx = rectW / 2;
+    const cy = gH / 2 + 12;
+    const sx = Math.min(rectW * 0.41, 225);
+    const sy = Math.min(gH * 0.72, 148);
+
+    // Axes
+    ctx.strokeStyle = "rgba(167,139,250,0.22)";
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(22, cy); ctx.lineTo(rectW - 22, cy);
+    ctx.moveTo(cx, 28); ctx.lineTo(cx, gH - 10);
+    ctx.stroke();
+
+    // Branch tangent slopes Y = ±X at 0! pinch
+    ctx.setLineDash([4, 4]);
+    ctx.strokeStyle = "rgba(245,185,66,0.26)";
+    ctx.beginPath();
+    ctx.moveTo(cx - 0.55 * sx, cy - 0.55 * sy); ctx.lineTo(cx + 0.55 * sx, cy + 0.55 * sy);
+    ctx.moveTo(cx - 0.55 * sx, cy + 0.55 * sy); ctx.lineTo(cx + 0.55 * sx, cy - 0.55 * sy);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Full lemniscate using angle theta so curve closes smoothly at X = ±1
+    function plotBranch(a0, a1, stroke) {
+      ctx.beginPath();
+      for (let i = 0; i <= 120; i++) {
+        const th = a0 + (a1 - a0) * (i / 120);
+        const X = Math.sin(th);
+        const Y = Math.sin(th) * Math.cos(th);
+        const px = cx + X * sx;
+        const py = cy - Y * sy;
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.strokeStyle = stroke;
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+    }
+    plotBranch(0, Math.PI, "#f5b942");       // right (+) lobe
+    plotBranch(Math.PI, 2 * Math.PI, "#a78bfa"); // left (−) lobe
+
+    // Title
+    ctx.fillStyle = "#fde68a";
+    ctx.font = "700 11px monospace";
+    ctx.fillText("Gerono Lemniscate  Y² = X²(1 − X²)  ·  Right (+): x > 1  |  Left (−): 0 < x < 1", 14, 18);
+
+    // Klein-4 points
+    const k4Pts = [
+      { key: "id", label: "x", u: xVal, col: "#f5b942" },
+      { key: "inv", label: "1/x", u: 1 / xVal, col: "#38e8ff" },
+      { key: "neg", label: "−x", u: -xVal, col: "#fb7185" },
+      { key: "ninv", label: "−1/x", u: -1 / xVal, col: "#34d399" }
+    ];
+    const basePt = geronoCoords(xVal);
+    // Dashed Klein-4 rectangle
+    ctx.strokeStyle = "rgba(255,255,255,0.22)";
+    ctx.setLineDash([3, 3]);
+    ctx.lineWidth = 1;
+    ctx.strokeRect(
+      cx - Math.abs(basePt.X) * sx,
+      cy - Math.abs(basePt.Y) * sy,
+      2 * Math.abs(basePt.X) * sx,
+      2 * Math.abs(basePt.Y) * sy
+    );
+    ctx.setLineDash([]);
+
+    // 0! = 1 pinch marker at (0, 0)
+    ctx.beginPath();
+    ctx.arc(cx, cy, 5, 0, Math.PI * 2);
+    ctx.fillStyle = "#fffaf0";
+    ctx.fill();
+    ctx.strokeStyle = "#f5b942";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    ctx.fillStyle = "#fde68a";
+    ctx.font = "700 10px monospace";
+    ctx.fillText("0! = 1 pinch (0,0)", cx + 9, cy + 16);
+
+    let selInfo = null;
+    k4Pts.forEach(item => {
+      const pt = geronoCoords(item.u);
+      const px = cx + pt.X * sx;
+      const py = cy - pt.Y * sy;
+      const isAct = item.key === activeK4;
+      ctx.beginPath();
+      ctx.arc(px, py, isAct ? 7.5 : 4.6, 0, Math.PI * 2);
+      ctx.fillStyle = item.col;
+      ctx.fill();
+      ctx.strokeStyle = isAct ? "#fff" : "#060b18";
+      ctx.lineWidth = isAct ? 2 : 1.2;
+      ctx.stroke();
+      ctx.fillStyle = isAct ? "#ffffff" : item.col;
+      ctx.font = isAct ? "700 10.5px monospace" : "600 9.5px monospace";
+      const ox = pt.X >= 0 ? 10 : -36;
+      const oy = pt.Y >= 0 ? -7 : 14;
+      ctx.fillText(item.label, px + ox, py + oy);
+      if (isAct) selInfo = { ...item, pt };
+    });
+
+    // Exact BigInt rational readout at rounded 2-decimal slider x
+    const xScaled = BigInt(Math.round(xVal * 100));
+    const xR = activeK4 === "id" ? rat(xScaled, 100n)
+             : activeK4 === "inv" ? rat(100n, xScaled)
+             : activeK4 === "neg" ? rat(-xScaled, 100n)
+             : rat(-100n, xScaled);
+    const x2 = ratMul(xR, xR);
+    const denR = ratAdd(x2, rat(1n));
+    const XR = ratDiv(ratSub(x2, rat(1n)), denR);
+    const cR = ratDiv(ratMul(rat(2n), xR), denR);
+    const YR = ratMul(XR, cR);
+    const circOK = ratEq(ratAdd(ratMul(XR, XR), ratMul(cR, cR)), rat(1n));
+    const lemOK = ratEq(ratMul(YR, YR), ratMul(ratMul(XR, XR), ratSub(rat(1n), ratMul(XR, XR))));
+    const lobe = absBI(xR.n) === xR.d ? "PINCH (0! = 1)" : (absBI(xR.n) > xR.d ? "Right (+) lobe" : "Left (−) lobe");
+    document.getElementById("t3-gerono-readout").textContent =
+      `Active ${selInfo.label} = ${ratStr(xR, 14)} [${lobe}]  ⇒  X = ${selInfo.pt.X.toFixed(4)}, c = ${selInfo.pt.c.toFixed(4)}, Y = ${selInfo.pt.Y.toFixed(4)}  |  Exact BigInt: X²+c²=1 (${circOK ? "✓" : "ERR"}), Y²=X²(1−X²) (${lemOK ? "✓" : "ERR"})`;
+
+    if (!showPole) return;
+
+    // Panel B: Complex-Line Pole Guardrail
+    const pTop = 250;
+    const pBot = rectH - 26;
+    const pLeft = 48;
+    const pRight = rectW - 18;
+    const pW = pRight - pLeft;
+    const pH = pBot - pTop;
+    const tMin = -1.6, tMax = 1.6, yMax = 5.5;
+    const tx = t => pLeft + ((t - tMin) / (tMax - tMin)) * pW;
+    const ty = v => pBot - (Math.min(v, yMax) / yMax) * pH;
+
+    ctx.strokeStyle = "rgba(167,139,250,0.3)";
+    ctx.beginPath(); ctx.moveTo(14, pTop - 16); ctx.lineTo(rectW - 14, pTop - 16); ctx.stroke();
+    ctx.fillStyle = "#67e8f9";
+    ctx.font = "700 10.5px monospace";
+    ctx.fillText("Complex Critical Line s = 1/2 + it:  |X(w)| Pole at t = ±1/2 vs. Pole-Free Linear & Hermitian", 14, pTop - 2);
+
+    ctx.strokeStyle = "rgba(148,163,184,0.3)";
+    ctx.lineWidth = 1;
+    ctx.strokeRect(pLeft, pTop, pW, pH);
+
+    // Pole asymptotes at t = ±0.5
+    [-0.5, 0.5].forEach((tp, idx) => {
+      const px = tx(tp);
+      ctx.setLineDash([4, 4]);
+      ctx.strokeStyle = "rgba(251,113,133,0.8)";
+      ctx.beginPath(); ctx.moveTo(px, pTop); ctx.lineTo(px, pBot); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = "#fda4af";
+      ctx.font = "700 9.5px monospace";
+      ctx.fillText(idx === 0 ? "t=−½ (w=+i)" : "t=+½ (w=−i)", px - 28, pTop + 12);
+    });
+
+    // Plot |X(w)| = 4|t| / |1 - 4t²| (clipped near poles)
+    ctx.beginPath();
+    let pen = false;
+    for (let i = 0; i <= 400; i++) {
+      const t = tMin + (tMax - tMin) * (i / 400);
+      const denom = Math.abs(1 - 4 * t * t);
+      if (denom < 0.04) { pen = false; continue; }
+      const v = (4 * Math.abs(t)) / denom;
+      if (v > yMax) { pen = false; continue; }
+      const px = tx(t), py = ty(v);
+      if (!pen) { ctx.moveTo(px, py); pen = true; } else { ctx.lineTo(px, py); }
+    }
+    ctx.strokeStyle = "#fb7185";
+    ctx.lineWidth = 2.1;
+    ctx.stroke();
+
+    // Plot pole-free linear |u₁(w)| = |1 - 2s| = 2|t|
+    ctx.beginPath();
+    for (let i = 0; i <= 200; i++) {
+      const t = tMin + (tMax - tMin) * (i / 200);
+      const px = tx(t), py = ty(2 * Math.abs(t));
+      if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.strokeStyle = "#38e8ff";
+    ctx.lineWidth = 2.1;
+    ctx.stroke();
+
+    // Plot pole-free Hermitian ||q||² + ||p||² = 1/2 + 2t²
+    ctx.beginPath();
+    for (let i = 0; i <= 200; i++) {
+      const t = tMin + (tMax - tMin) * (i / 200);
+      const px = tx(t), py = ty(0.5 + 2 * t * t);
+      if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.strokeStyle = "#34d399";
+    ctx.lineWidth = 2.1;
+    ctx.stroke();
+
+    // Legend & ticks
+    ctx.font = "600 9.5px monospace";
+    ctx.fillStyle = "#fda4af"; ctx.fillText("— |X(w)| = 4|t|/|1−4t²| (POLE!)", pLeft + 6, pBot - 10);
+    ctx.fillStyle = "#67e8f9"; ctx.fillText("— |u₁(w)| = 2|t|", pRight - 220, pBot - 22);
+    ctx.fillStyle = "#6ee7b7"; ctx.fillText("— ||q||²+||p||² = ½+2t²", pRight - 220, pBot - 10);
+    [-1.5, -1, -0.5, 0, 0.5, 1, 1.5].forEach(tk => {
+      ctx.fillStyle = "#95aad0";
+      ctx.fillText(tk.toFixed(1), tx(tk) - 9, pBot + 14);
+    });
+    ctx.fillStyle = "#95aad0";
+    ctx.fillText("0", pLeft - 14, pBot + 3);
+    ctx.fillText("5.5", pLeft - 24, pTop + 8);
+  }
+
+  ["t3-base", "t3-base2", "t3-r"].forEach(id => document.getElementById(id).addEventListener("input", updateTab3Algebra));
+  document.getElementById("t3-strip-curv").addEventListener("change", updateTab3Algebra);
+  document.getElementById("t3-strip-k4").addEventListener("change", updateTab3Algebra);
+  document.querySelectorAll("[data-t3-b]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.getElementById("t3-base").value = btn.dataset.t3B;
+      updateTab3Algebra();
+    });
+  });
+  document.getElementById("t3-x-slider").addEventListener("input", drawGerono);
+  document.getElementById("t3-pole-toggle").addEventListener("change", drawGerono);
+  document.getElementById("t3-snap-pinch").addEventListener("click", () => { document.getElementById("t3-x-slider").value = "1.00"; drawGerono(); });
+  document.getElementById("t3-snap-two").addEventListener("click", () => { document.getElementById("t3-x-slider").value = "2.00"; drawGerono(); });
+  document.getElementById("t3-snap-half").addEventListener("click", () => { document.getElementById("t3-x-slider").value = "0.50"; drawGerono(); });
+  document.querySelectorAll("[data-t3-k4]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      activeK4 = btn.dataset.t3K4;
+      document.querySelectorAll("[data-t3-k4]").forEach(b => b.classList.toggle("active", b === btn));
+      drawGerono();
+    });
+  });
+  window.addEventListener("resize", () => { if (currentTab === "3") drawGerono(); });
+
+  /* ==================== TAB 4: 1/!0 Projective S4/S8 Flip & Lens #8 ==================== */
+  let t4Mode = "quat";
+  const qLabels = ["1", "i", "j", "k"];
+  const oLabels = ["e₀", "e₁", "e₂", "e₃", "e₄", "e₅", "e₆", "e₇"];
+  let pState = [1n, 2n, -1n, 1n, 0n, 1n, 0n, -1n];
+  let qState = [2n, 0n, 1n, -1n, 1n, 0n, -1n, 0n];
+  let cState = [2n, 1n, 0n, 0n, 0n, 0n, 1n, 0n];
+
+  function qMul(a, b) {
+    return [
+      a[0]*b[0] - a[1]*b[1] - a[2]*b[2] - a[3]*b[3],
+      a[0]*b[1] + a[1]*b[0] + a[2]*b[3] - a[3]*b[2],
+      a[0]*b[2] - a[1]*b[3] + a[2]*b[0] + a[3]*b[1],
+      a[0]*b[3] + a[1]*b[2] - a[2]*b[1] + a[3]*b[0]
+    ];
+  }
+  function qConj(a) { return [a[0], -a[1], -a[2], -a[3]]; }
+  function qSub(a, b) { return [a[0]-b[0], a[1]-b[1], a[2]-b[2], a[3]-b[3]]; }
+  function qAdd(a, b) { return [a[0]+b[0], a[1]+b[1], a[2]+b[2], a[3]+b[3]]; }
+  function oMul(x, y) {
+    const a = x.slice(0, 4), b = x.slice(4, 8);
+    const c = y.slice(0, 4), d = y.slice(4, 8);
+    const r0 = qSub(qMul(a, c), qMul(qConj(d), b));
+    const r1 = qAdd(qMul(d, a), qMul(b, qConj(c)));
+    return r0.concat(r1);
+  }
+  function oConj(x) { return [x[0], -x[1], -x[2], -x[3], -x[4], -x[5], -x[6], -x[7]]; }
+  function vNorm(x) { return x.reduce((s, v) => s + v * v, 0n); }
+  function vScale(s, x) { return x.map(v => s * v); }
+  function vEq(a, b) { return a.length === b.length && a.every((v, i) => v === b[i]); }
+  function fmtVec(v, labels) {
+    const terms = [];
+    v.forEach((c, i) => {
+      if (c === 0n) return;
+      const absC = absBI(c);
+      const sign = c < 0n ? "−" : (terms.length ? "+" : "");
+      const body = i === 0 ? `${absC}` : (absC === 1n ? labels[i] : `${absC}${labels[i]}`);
+      terms.push(`${sign}${terms.length ? " " : ""}${body}`);
+    });
+    return terms.length ? terms.join(" ") : "0";
+  }
+
+  function buildT4Inputs() {
+    const dim = t4Mode === "quat" ? 4 : 8;
+    const labels = t4Mode === "quat" ? qLabels : oLabels;
+    const cls = t4Mode === "quat" ? "quat-row" : "oct-row";
+    document.getElementById("t4-input-head").textContent =
+      t4Mode === "quat" ? "Projective Pair (p : q) in IntQuat (ℍℙ¹ ≅ S⁴)" : "Projective Pair (p : q) in IntOct (𝕆ℙ¹ ≅ S⁸)";
+    [["t4-p-inputs", pState, "p"], ["t4-q-inputs", qState, "q"], ["t4-c-inputs", cState, "c"]].forEach(([id, arr, prefix]) => {
+      const box = document.getElementById(id);
+      box.className = cls;
+      clearEl(box);
+      for (let i = 0; i < dim; i++) {
+        const wrap = mk("label", "", "field-box");
+        const sp = mk("span", labels[i], "basis-label");
+        const inp = document.createElement("input");
+        inp.type = "text";
+        inp.value = arr[i].toString();
+        inp.dataset.arr = prefix;
+        inp.dataset.idx = String(i);
+        inp.addEventListener("input", updateTab4);
+        wrap.appendChild(sp);
+        wrap.appendChild(inp);
+        box.appendChild(wrap);
+      }
+    });
+  }
+
+  function renderConeSVG(xNum, yNorm, norm, isBang) {
+    const svg = document.getElementById("t4-cone-svg");
+    clearEl(svg);
+    svg.appendChild(svgEl("rect", { x: 0, y: 0, width: 420, height: 260, fill: "#060b18", rx: 8 }));
+    const cx = 210, cy = 136, R = 92;
+    svg.appendChild(svgEl("text", { x: 14, y: 20, fill: "#fde68a", "font-size": 11, "font-family": "monospace", "font-weight": 700 }))
+      .textContent = t4Mode === "quat" ? "S⁴ Cross-Section: (x_num / norm, ||y|| / norm)" : "S⁸ Cross-Section: (x_num / norm, ||y|| / norm)";
+    svg.appendChild(svgEl("circle", { cx, cy, r: R, fill: "rgba(167,139,250,0.08)", stroke: "rgba(167,139,250,0.45)", "stroke-width": 1.6 }));
+    svg.appendChild(svgEl("line", { x1: cx - R - 20, y1: cy, x2: cx + R + 20, y2: cy, stroke: "#233356", "stroke-width": 1 }));
+    svg.appendChild(svgEl("line", { x1: cx, y1: cy - R - 14, x2: cx, y2: cy + R + 14, stroke: "#233356", "stroke-width": 1 }));
+
+    // Anchors: !0 at (-1,0), 0 at (+1,0), 0!=1 equator at (0, ±1)
+    svg.appendChild(svgEl("circle", { cx: cx - R, cy, r: 4.5, fill: "#fb7185" }));
+    svg.appendChild(svgEl("text", { x: cx - R - 52, y: cy + 16, fill: "#fda4af", "font-size": 9.5, "font-family": "monospace" })).textContent = "!0 (q=0)";
+    svg.appendChild(svgEl("circle", { cx: cx + R, cy, r: 4.5, fill: "#38e8ff" }));
+    svg.appendChild(svgEl("text", { x: cx + R - 10, y: cy + 16, fill: "#67e8f9", "font-size": 9.5, "font-family": "monospace" })).textContent = "0 (p=0)";
+    svg.appendChild(svgEl("text", { x: cx - 34, y: cy - R - 6, fill: "#a7f3d0", "font-size": 9.5, "font-family": "monospace" })).textContent = "||p||=||q|| (0!)";
+
+    if (norm > 0n) {
+      const ux = Number((xNum * 10000n) / norm) / 10000;
+      const uy = Math.sqrt(Math.max(0, 1 - ux * ux));
+      const px = cx + ux * R, py = cy - uy * R;
+      const fx = cx - ux * R, fy = cy + uy * R;
+      svg.appendChild(svgEl("line", { x1: px, y1: py, x2: fx, y2: fy, stroke: "rgba(245,185,66,0.55)", "stroke-dasharray": "4 3", "stroke-width": 1.3 }));
+      svg.appendChild(svgEl("circle", { cx: px, cy: py, r: 6.5, fill: "#f5b942", stroke: "#fff", "stroke-width": 1.5 }));
+      svg.appendChild(svgEl("text", { x: px + (ux >= 0 ? 10 : -46), y: py - 8, fill: "#fde68a", "font-size": 10, "font-family": "monospace", "font-weight": 700 })).textContent = "(p : q)";
+      svg.appendChild(svgEl("circle", { cx: fx, cy: fy, r: 5.5, fill: "#34d399", stroke: "#060b18", "stroke-width": 1.3 }));
+      svg.appendChild(svgEl("text", { x: fx + (ux <= 0 ? 10 : -46), y: fy + 14, fill: "#6ee7b7", "font-size": 10, "font-family": "monospace", "font-weight": 700 })).textContent = "(q : p)";
+      if (isBang) {
+        svg.appendChild(svgEl("text", { x: cx - 98, y: 246, fill: "#fda4af", "font-size": 10, "font-family": "monospace", "font-weight": 700 }))
+          .textContent = "Zero division avoided: (−||p||², 0, +||p||²)";
+      }
+    }
+  }
+
+  function updateTab4() {
+    try {
+      const dim = t4Mode === "quat" ? 4 : 8;
+      const labels = t4Mode === "quat" ? qLabels : oLabels;
+      const mul = t4Mode === "quat" ? qMul : oMul;
+      const conj = t4Mode === "quat" ? qConj : oConj;
+
+      document.querySelectorAll("#t4-p-inputs input, #t4-q-inputs input, #t4-c-inputs input").forEach(inp => {
+        const v = parseBI(inp.value, `${inp.dataset.arr}[${inp.dataset.idx}]`);
+        const idx = Number(inp.dataset.idx);
+        if (inp.dataset.arr === "p") pState[idx] = v;
+        else if (inp.dataset.arr === "q") qState[idx] = v;
+        else cState[idx] = v;
+      });
+      setErr("t4-err", "");
+
+      const p = pState.slice(0, dim);
+      const q = qState.slice(0, dim);
+      const c = cState.slice(0, dim);
+      const pN = vNorm(p), qN = vNorm(q), cN = vNorm(c);
+      const xNum = qN - pN;
+      const norm = qN + pN;
+      const y = vScale(2n, mul(conj(q), p));
+      const yN = vNorm(y);
+      const pythOK = xNum * xNum + yN === norm * norm;
+
+      const xFlip = pN - qN;
+      const yFlip = vScale(2n, mul(conj(p), q));
+      const normFlip = pN + qN;
+      const flipOK = (xFlip === -xNum) && vEq(yFlip, conj(y)) && (normFlip === norm);
+
+      // Left-scaling test (c*p, c*q)
+      const cp = mul(c, p), cq = mul(c, q);
+      const cxNum = vNorm(cq) - vNorm(cp);
+      const cNorm = vNorm(cq) + vNorm(cp);
+      const cy = vScale(2n, mul(conj(cq), cp));
+      const cyExp = vScale(cN, y);
+      const exactScale = (cxNum === cN * xNum) && (cNorm === cN * norm) && vEq(cy, cyExp);
+      const normScaleOK = (cxNum === cN * xNum) && (cNorm === cN * norm) && (vNorm(cy) === cN * cN * yN);
+
+      document.getElementById("t4-xnum").textContent = fmtBI(xNum, 16);
+      document.getElementById("t4-norm").textContent = fmtBI(norm, 16);
+      document.getElementById("t4-pyth").textContent = pythOK ? "EXACT ✓" : "ERR";
+      document.getElementById("t4-assoc").textContent = exactScale ? "Exact y✓" : (normScaleOK ? "Associator twist" : "ERR");
+
+      document.getElementById("t4-y-box").textContent =
+        `y = 2·conj(q)·p = ${fmtVec(y, labels)}  |  ||y||² = ${fmtBI(yN, 16)}  |  x_num² + ||y||² = ${fmtBI(xNum * xNum + yN, 20)} === ${fmtBI(norm * norm, 20)}`;
+      document.getElementById("t4-scale-box").textContent = exactScale
+        ? `Left-scale c = ${fmtVec(c, labels)} (||c||² = ${fmtBI(cN, 12)}): (x_num, y, norm) all scale EXACTLY by ||c||²! (${t4Mode === "quat" ? "ℍℙ¹ associative" : "real/subalgebraic match"})`
+        : `Associator Twist in 𝕆ℙ¹! ||c||² = ${fmtBI(cN, 12)}: x_num & norm & ||y||² scale EXACTLY, while y(cp,cq) − ||c||²·y = ${fmtVec(cy.map((v, i) => v - cyExp[i]), labels)}`;
+      document.getElementById("t4-flip-box").textContent =
+        `Flip (q : p): x_num' = ${fmtBI(xFlip, 14)} (= −x_num), y' = ${fmtVec(yFlip, labels)} (= conj(y)), norm' = ${fmtBI(normFlip, 14)}  [${flipOK ? "EXACT ✓" : "ERR"}]${qN === 0n ? "  ·  !0 POLE SAFE: (p:0) ↦ (−||p||², 0, +||p||²)" : ""}`;
+
+      renderConeSVG(xNum, yN, norm, qN === 0n);
+    } catch (e) {
+      setErr("t4-err", e.message);
+    }
+  }
+
+  function renderLens8AndG157() {
+    const lBody = document.getElementById("t4-lens8-body");
+    clearEl(lBody);
+    LAB_DATA.lens8Rows.forEach(row => {
+      const tr = document.createElement("tr");
+      tr.appendChild(mk("td", row.sym, "num-amber"));
+      tr.appendChild(mk("td", row.dom, "num-cyan"));
+      tr.appendChild(mk("td", row.def));
+      tr.appendChild(mk("td", row.inv));
+      lBody.appendChild(tr);
+    });
+
+    const nSel = document.getElementById("t4-n-select");
+    clearEl(nSel);
+    for (let N = 1; N <= 8; N++) {
+      const opt = document.createElement("option");
+      opt.value = String(N);
+      opt.textContent = `N = ${N}`;
+      if (N === 5) opt.selected = true;
+      nSel.appendChild(opt);
+    }
+    function updateStripe() {
+      const N = parseInt(nSel.value, 10);
+      let S = 1n, H = 1n;
+      for (let k = 1; k <= N; k++) { S *= factBI(k); H *= bigPow(BigInt(k), k); }
+      const nFac = factBI(N);
+      const rhs = bigPow(nFac, N + 1);
+      const ok = S * H === rhs;
+      const dFP = rat(bigPow(BigInt(N), N), nFac);
+      const cas = LAB_DATA.g157Casoratian[N] || "—";
+      document.getElementById("t4-stripe-badge").textContent = ok ? "S_N·H_N = (N!)^(N+1) ✓" : "ERR";
+      document.getElementById("t4-stripe-detail").textContent =
+        `S_${N} = ${fmtBI(S, 16)}  |  H_${N} = ${fmtBI(H, 16)}  |  (N!)^{N+1} = ${fmtBI(rhs, 18)}  |  Δ_FP(${N}) = N^N/N! = ${ratStr(dFP, 18)}  |  Casoratian C_FP(${N}) = ${cas}`;
+    }
+    nSel.addEventListener("change", updateStripe);
+    updateStripe();
+
+    const kBody = document.getElementById("t4-kor-body");
+    clearEl(kBody);
+    for (let a = 0; a <= 5; a++) {
+      const m = 2 * a + 1;
+      const K = factBI(m) / factBI(a);
+      let Sm = 1n, Hm = 1n;
+      for (let k = 1; k <= m; k++) { Sm *= factBI(k); Hm *= bigPow(BigInt(k), k); }
+      const okM = Sm * Hm === bigPow(factBI(m), m + 1);
+      const tr = document.createElement("tr");
+      tr.appendChild(mk("td", `${a}`));
+      tr.appendChild(mk("td", `${m}`));
+      tr.appendChild(mk("td", `${fmtBI(K, 12)}${a === 3 ? " (7!/3!)" : ""}`, "num-amber"));
+      tr.appendChild(mk("td", okM ? "EXACT ✓" : "ERR", okM ? "num-ok" : "num-err"));
+      kBody.appendChild(tr);
+    }
+  }
+
+  document.getElementById("t4-mode-quat").addEventListener("click", () => {
+    t4Mode = "quat";
+    document.getElementById("t4-mode-quat").classList.add("active");
+    document.getElementById("t4-mode-oct").classList.remove("active");
+    buildT4Inputs(); updateTab4();
+  });
+  document.getElementById("t4-mode-oct").addEventListener("click", () => {
+    t4Mode = "oct";
+    document.getElementById("t4-mode-oct").classList.add("active");
+    document.getElementById("t4-mode-quat").classList.remove("active");
+    buildT4Inputs(); updateTab4();
+  });
+  document.getElementById("t4-flip-btn").addEventListener("click", () => {
+    const tmp = pState.slice();
+    pState = qState.slice();
+    qState = tmp;
+    buildT4Inputs(); updateTab4();
+  });
+  document.getElementById("t4-bang-btn").addEventListener("click", () => {
+    qState = [0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n];
+    buildT4Inputs(); updateTab4();
+  });
+  document.getElementById("t4-eq-btn").addEventListener("click", () => {
+    qState = pState.slice();
+    buildT4Inputs(); updateTab4();
+  });
+
+  /* ==================== Init ==================== */
+  updateTab1();
+  updateTab2();
+  updateTab3Algebra();
+  buildT4Inputs();
+  updateTab4();
+  renderLens8AndG157();
+  if (LAB_DATA.lab092w.verdict === "NARROW") drawGerono();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1623 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pven, Twin DB28+ &amp; Tail-9 Lab — Flagship Suite 04 | lemniscate.shaffer.one</title>
+<meta name="description" content="Consolidated Flagship Suite 04: full (t_wave, r_slot, u_cof, rem) coordinate grid with Square Cutoff disjoint LPF ownership, Twin Primes Door B DB28+ (46/46 through a=2113, sharp lambda=13/16 cut switcher, 4 natural 0! Gerono pinch witnesses), Kurama Ninth Tail v451 with +67 rail-1 trap and phi6Excess guard, and 5UP factorial/pure-power dual stripes with fLog/pLog/gLog rulers.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/observatory-v5.css">
+<script src="assets/quasiharmonic-nav.js" defer></script>
+<style>
+/* Suite 04 focused additions on top of Observatory v5 tokens */
+body.obs-v5 .site-nav-drop-item.active {
+  background: linear-gradient(125deg, rgba(245, 185, 66, 0.22), rgba(167, 139, 250, 0.20));
+  border-color: rgba(245, 185, 66, 0.60);
+}
+body.obs-v5 .site-nav-drop-item.active strong { color: #fde68a; }
+
+.sub-bar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 10px; padding: 10px 13px; border-radius: 10px; margin: 12px 0;
+  background: rgba(8, 13, 28, 0.90); border: 1px solid rgba(167, 139, 250, 0.24);
+}
+.search-input {
+  background: #070d1d; color: #f3f0ff; border: 1px solid rgba(167, 139, 250, 0.36);
+  border-radius: 8px; padding: 6px 10px; font: 600 12px var(--font-mono); min-width: 190px;
+}
+.pill-tag {
+  display: inline-block; padding: 2px 7px; border-radius: 999px;
+  font: 700 10px var(--font-mono); letter-spacing: 0.04em; white-space: nowrap;
+}
+.pill-ok { color: #a7f3d0; background: rgba(52, 211, 153, 0.14); border: 1px solid rgba(52, 211, 153, 0.44); }
+.pill-warn { color: #fde68a; background: rgba(245, 185, 66, 0.15); border: 1px solid rgba(245, 185, 66, 0.48); }
+.pill-bad { color: #fecdd3; background: rgba(251, 113, 133, 0.16); border: 1px solid rgba(251, 113, 133, 0.50); }
+.pill-info { color: #cffafe; background: rgba(56, 232, 255, 0.14); border: 1px solid rgba(56, 232, 255, 0.42); }
+.pill-violet { color: #e9ddff; background: rgba(167, 139, 250, 0.16); border: 1px solid rgba(167, 139, 250, 0.46); }
+
+.witness-card {
+  background: linear-gradient(155deg, rgba(16, 22, 46, 0.94), rgba(9, 14, 29, 0.96));
+  border: 1px solid rgba(167, 139, 250, 0.30); border-radius: 12px; padding: 14px 16px;
+}
+.witness-card h3 { margin: 0 0 8px; font: 600 15px/1.25 var(--v5-serif); color: #fde68a; }
+.witness-card p { margin: 0 0 8px; font-size: 12.8px; line-height: 1.5; color: #c8d6ee; }
+.witness-card .mono-row {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px;
+  padding: 5px 0; border-bottom: 1px solid rgba(35, 51, 86, 0.65);
+  font: 600 11.8px var(--font-mono); color: #e5edfb;
+}
+.witness-card .mono-row:last-child { border-bottom: none; }
+.witness-card .mono-row span:first-child { color: #95aad0; }
+
+.guard-box {
+  background: linear-gradient(135deg, rgba(50, 22, 34, 0.88), rgba(14, 17, 34, 0.94));
+  border: 1px solid rgba(251, 113, 133, 0.48); border-left: 3.5px solid var(--v5-coral);
+  border-radius: 11px; padding: 12px 15px; margin: 12px 0; font-size: 13px; line-height: 1.55; color: #ffe4e6;
+}
+.guard-box.amber {
+  background: linear-gradient(135deg, rgba(46, 34, 16, 0.88), rgba(14, 17, 34, 0.94));
+  border-color: rgba(245, 185, 66, 0.48); border-left-color: var(--v5-amber); color: #fef3c7;
+}
+.guard-box.emerald {
+  background: linear-gradient(135deg, rgba(16, 42, 36, 0.88), rgba(10, 16, 30, 0.94));
+  border-color: rgba(52, 211, 153, 0.48); border-left-color: var(--v5-emerald); color: #d1fae5;
+}
+.guard-box strong { color: #fff; }
+
+.pinch-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 10px; margin-top: 10px; }
+.pinch-card {
+  background: rgba(12, 18, 38, 0.92); border: 1px solid rgba(56, 232, 255, 0.34);
+  border-radius: 10px; padding: 12px; font-family: var(--font-mono);
+}
+.pinch-card .pinch-head { font-size: 14px; font-weight: 700; color: #cffafe; margin-bottom: 4px; }
+.pinch-card .pinch-sub { font-size: 11.5px; color: #fde68a; margin-bottom: 6px; }
+.pinch-card .pinch-coords { font-size: 11px; color: #cbd8ee; line-height: 1.5; }
+
+.cell-pos { color: #6ee7b7; font-weight: 600; }
+.cell-warn { color: #fde68a; font-weight: 700; }
+.cell-neg { color: #fda4af; font-weight: 700; background: rgba(251, 113, 133, 0.10); }
+.cell-save { color: #6ee7b7; font-weight: 700; background: rgba(52, 211, 153, 0.11); }
+.row-selected td { background: rgba(245, 185, 66, 0.14) !important; }
+.data-table tr.clickable { cursor: pointer; }
+.data-table td.num, .data-table th.num { text-align: right; }
+
+.legend-row {
+  display: flex; flex-wrap: wrap; gap: 12px; align-items: center;
+  margin-top: 8px; font: 600 11px var(--font-mono); color: #cbd8ee;
+}
+.legend-swatch { display: inline-flex; align-items: center; gap: 5px; }
+.legend-swatch i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; }
+
+.lean-list { margin: 8px 0 0; padding-left: 18px; font-size: 12.8px; line-height: 1.6; color: #d6e2f5; }
+.lean-list li { margin-bottom: 5px; }
+.chart-title {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+  gap: 8px; margin-bottom: 6px; font: 700 11.5px var(--font-mono); color: #fde68a;
+  letter-spacing: 0.04em; text-transform: uppercase;
+}
+.chart-sub { font: 500 10.5px var(--font-mono); color: #95aad0; text-transform: none; letter-spacing: 0; }
+.table-scroll-tall { max-height: 410px; overflow-y: auto; }
+.bigint-val { word-break: break-all; font: 600 11.8px/1.45 var(--font-mono); color: #e9ddff; }
+</style>
+</head>
+<body class="obs-v5">
+<header class="site-nav">
+  <a class="site-brand" href="index.html">
+    <img class="site-brand-icon" src="favicon.svg" alt="">
+    <span>lemniscate.shaffer.one</span>
+    <span class="site-brand-sub" data-qh-labels="EFT v5.0.0 · CC v2.8|Core v2.4.0 · 37 .lean|SHA v505 · 16 KiB">EFT v5.0.0 · CC v2.8</span>
+  </a>
+  <nav class="site-nav-links" aria-label="Primary">
+    <a class="site-nav-link" href="index.html">Home</a>
+    <a class="site-nav-link" href="discoveries.html">Discoveries</a>
+    <a class="site-nav-link" href="pegboard.html">Peg Board</a>
+    <details class="site-nav-menu site-nav-group-menu is-active">
+      <summary aria-label="Interactive Labs menu">Labs <span class="caret" aria-hidden="true">▾</span></summary>
+      <div class="site-nav-dropdown" role="menu">
+        <div class="site-nav-drop-head">Consolidated Flagship Suites · v5.0</div>
+        <a class="site-nav-drop-item" href="labs.html" role="menuitem"><strong><span class="site-nav-drop-tag">HUB</span>All Labs &amp; Classic Archive</strong><small>5 flagship suites + 18 preserved classic instruments</small></a>
+        <a class="site-nav-drop-item" href="goldbach-chiral-lab.html" role="menuitem"><strong>Goldbach Chiral &amp; Cayley Lab</strong><small>Signed clocks, 36-cell atlas, Ferrari quartic &amp; n₀–n₂ squeeze</small></a>
+        <a class="site-nav-drop-item" href="phoenix-expedition-lab.html" role="menuitem"><strong>Phoenix Expedition Lab</strong><small>Slabs 1–5, 144/144 Schur pivots &amp; Camps 540–542</small></a>
+        <a class="site-nav-drop-item" href="origami-lemniscate-lab.html" role="menuitem"><strong>Origami &amp; Lemniscate Lab</strong><small>H_d(X), Mod-4 wall, G179 Ptolemy &amp; G197 pinched-flip Gerono</small></a>
+        <a class="site-nav-drop-item is-current" aria-current="page" href="pven-twin-grid-lab.html" role="menuitem"><strong>Pven, Twin DB28+ &amp; Tail-9 Lab</strong><small>(t_wave, r_slot, u_cof, rem), λ=13/16 &amp; v451 phi6Excess</small></a>
+        <a class="site-nav-drop-item" href="dragon-lens-lab.html" role="menuitem"><strong>Dragon’s Stripes &amp; Lens Lab</strong><small>Dual hyperbolas, {2,3} origami leaves &amp; quasi-harmonic mesh</small></a>
+        <div class="site-nav-drop-sep"></div>
+        <div class="site-nav-drop-head">Quick Classic Instruments</div>
+        <a class="site-nav-drop-item" href="pven-constraint-lab.html" role="menuitem"><strong>Pven × Gven Constraint Lab</strong><small>Classic live (N, p) grid &amp; 19# Goldbach view</small></a>
+        <a class="site-nav-drop-item" href="fold-explorer.html" role="menuitem"><strong>Fold &amp; Unfold Explorer</strong><small>Origami 441, Two-Trapezoid &amp; Abel Refold</small></a>
+        <a class="site-nav-drop-item" href="lemniscate-spine.html" role="menuitem"><strong>Lemniscate Spine</strong><small>Projective xy = N loop &amp; 3D explorer</small></a>
+      </div>
+    </details>
+    <details class="site-nav-menu site-nav-group-menu">
+      <summary aria-label="Observatory Side Stories menu">Side Stories <span class="caret" aria-hidden="true">▾</span></summary>
+      <div class="site-nav-dropdown" role="menu">
+        <div class="site-nav-drop-head">Observatory Side Stories</div>
+        <a class="site-nav-drop-item" href="kiraras-adventures.html" role="menuitem"><strong>Kirara’s Adventures</strong><small>48 Watch Chapters · 195 Chronicle Acts · 204 Gems</small></a>
+        <a class="site-nav-drop-item" href="tanuki-village.html" role="menuitem"><strong>Tanuki Village</strong><small>143 Cleanroom Camps · v512 FR-12 · v513 Tower</small></a>
+        <a class="site-nav-drop-item" href="phoenix.html" role="menuitem"><strong>Flight of the Phoenix</strong><small>Slabs 1–5 &amp; Camps 540–542 (46m / 233t / 332d)</small></a>
+        <a class="site-nav-drop-item" href="kurama.html" role="menuitem"><strong>Kurama · Nine Tails</strong><small>Legendre square-shell tracker &amp; Tail 1–9 status</small></a>
+        <a class="site-nav-drop-item" href="kurama-reports.html" role="menuitem"><strong>Kurama’s Reports</strong><small>Independent shelf rebuilt directly by Kurama</small></a>
+      </div>
+    </details>
+    <details class="site-nav-menu site-nav-group-menu">
+      <summary aria-label="Crystal Vaults and Documentation menu">Vaults <span class="caret" aria-hidden="true">▾</span></summary>
+      <div class="site-nav-dropdown" role="menu">
+        <div class="site-nav-drop-head">Crystal Caverns v2.8 · HELPc v2.6</div>
+        <a class="site-nav-drop-item" href="crystal-explorer.html" role="menuitem"><strong>Crystal Caverns Explorer</strong><small>10 DBs · 20 MCP · 47.91× Search · SHA256SUMS_v505</small></a>
+        <a class="site-nav-drop-item" href="drift-and-crystals.html" role="menuitem"><strong>AI Drift &amp; Custody</strong><small>0xFF Wall, HELPc v2.6, FR-6 16 KiB &amp; 143/143 CAS</small></a>
+        <a class="site-nav-drop-item" href="bridge-cards.html" role="menuitem"><strong>Tanuki Bridge Cards</strong><small>ELF pin, 9 Bias Lenses &amp; Imp03ReturnGate</small></a>
+        <a class="site-nav-drop-item" href="bibliography.html" role="menuitem"><strong>Research Bibliography</strong><small>Annotated external papers &amp; formal libraries</small></a>
+      </div>
+    </details>
+    <a class="site-nav-link" href="https://github.com/JesseJShaffer/ExactFlickerTheorem" target="_blank" rel="noopener">GitHub ↗</a>
+  </nav>
+  <div class="site-nav-right">
+    <details class="site-nav-menu site-nav-journal-menu">
+      <summary aria-label="Discovery Journal menu">Journal <span class="caret" aria-hidden="true">▾</span></summary>
+      <div class="site-nav-dropdown" role="menu">
+        <div class="site-nav-drop-head">Latest Chronicles · Observatory v5.0</div>
+        <a class="site-nav-drop-item" href="kirara-48.html" role="menuitem"><strong><span class="site-nav-drop-tag">CH. 48 · DEC 30</span>Lemniscate Core v2.4, Five Slabs &amp; The Amber Observatory</strong><small>Camps 540–542 (233t) · HELPc v2.6 · SHA v505 · 5-p PDF</small></a>
+        <a class="site-nav-drop-item" href="kirara-47.html" role="menuitem"><strong><span class="site-nav-drop-tag">CH. 47 · DEC 27</span>Three Slabs Sealed, 1.028T Stripes &amp; 5UP Horizon</strong><small>three_slabs [1/2, (5/4)log 2] · 2 Browser Labs</small></a>
+        <a class="site-nav-drop-item" href="discoveries.html" role="menuitem"><strong>All Daily Discovery Summaries</strong><small>Plain-language research digests &amp; illustrated PDFs</small></a>
+        <a class="site-nav-drop-item" href="pegboard.html" role="menuitem"><strong>Peg Board Master Tracker</strong><small>Unsolved-only frontier (#185–#188 + Quantum Wing)</small></a>
+      </div>
+    </details>
+    <div class="site-nav-meta"><span class="live-dot"></span><span>Lean 4.36.0 · EFT v5.0.0 · SHA v505</span></div>
+  </div>
+</header>
+
+<main class="lab-shell">
+  <section class="lab-hero">
+    <div class="lab-hero-top">
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+        <span class="lab-badge emerald">Flagship Suite 04 · 4 Tabs</span>
+        <span class="lab-badge cyan">Lab 092w · H2 + H3 Verified</span>
+        <span class="step2-slot">Pure Vanilla JS · BigInt · Zero CDN</span>
+      </div>
+      <span class="lab-attr">The Ouroboros (“Because I keep going”) · Kirara · Kurama · Tanuki Librarian</span>
+    </div>
+    <h1><em>Pven Coordinate Grid</em>, Twin Door B <code>DB28+</code> &amp; Kurama Tail-9</h1>
+    <p>One unified Observatory v5.0 instrument bringing together the exact <code>(t_wave, r_slot, u_cof, rem)</code> modular grid with <strong>Square Cutoff</strong> disjoint LPF first-ownership, verified <strong>Twin Primes Door B <code>DB28+</code></strong> (<code>46/46</code> readings through <code>a = 2113</code>, sharp <code>λ = 13/16</code> cut switcher, and <code>4</code> natural <code>x = 1 = 0!</code> Gerono pinch witnesses), <strong>Kurama Ninth Tail <code>v451</code></strong> (<code>14</code> bank shells, <code>N = 1395/1396</code> <code>+67</code> rail-<code>1</code> trap, <code>phi6Excess</code> guard, and Lens #7 <code>Q_+</code> rejection), and exact <code>BigInt</code> <strong><code>5UP</code> Dual Stripes</strong> with <code>fLog / pLog / gLog</code> rulers.</p>
+    <div class="lab-hero-links">
+      <a href="labs.html">← All 5 Suites Hub</a>
+      <a href="goldbach-chiral-lab.html">Suite 01: Goldbach Chiral →</a>
+      <a href="phoenix-expedition-lab.html">Suite 02: Phoenix →</a>
+      <a href="origami-lemniscate-lab.html">Suite 03: Origami &amp; G197 →</a>
+      <a href="dragon-lens-lab.html">Suite 05: Dragon Lens →</a>
+      <a href="crystal-explorer.html">Crystal Caverns →</a>
+    </div>
+  </section>
+
+  <nav class="lab-tabs" role="tablist" aria-label="Suite 04 Lab Tabs">
+    <button type="button" role="tab" id="tab-btn-grid" aria-controls="panel-grid" aria-selected="true" data-tab="grid">
+      1. Coordinate Grid #010/#013
+      <small>(t_wave, r_slot, u_cof, rem) · √U</small>
+    </button>
+    <button type="button" role="tab" id="tab-btn-twin" aria-controls="panel-twin" aria-selected="false" data-tab="twin">
+      2. Twin Door B DB28+
+      <small>46/46 · λ = 13/16 · 4 Pinch Witnesses</small>
+    </button>
+    <button type="button" role="tab" id="tab-btn-tail9" aria-controls="panel-tail9" aria-selected="false" data-tab="tail9">
+      3. Kurama Tail-9 v451
+      <small>14 Shells · +67 Trap · phi6Excess</small>
+    </button>
+    <button type="button" role="tab" id="tab-btn-fiveup" aria-controls="panel-fiveup" aria-selected="false" data-tab="fiveup">
+      4. 5UP Stripes &amp; Rulers
+      <small>S_N·H_N · Δ_FP · K(a+1,a+1) · D_sand</small>
+    </button>
+  </nav>
+
+  <!-- ==================== TAB 1: COORDINATE GRID ==================== -->
+  <section class="lab-panel" id="panel-grid" role="tabpanel" aria-labelledby="tab-btn-grid">
+    <div class="panel-bar">
+      <div>
+        <h2>Full <code>(t_wave, r_slot, u_cof, rem)</code> Coordinate Grid &amp; Square Cutoff</h2>
+        <p>Exact <code>#010 / #013</code> carrier: <code>n = A · t_wave + r_slot = q · u_cof + rem</code> with disjoint LPF first-ownership under the Square Cutoff <code>q ≤ ⌊√U⌋</code> (zero bare 1D CRT collapse).</p>
+      </div>
+      <div class="btn-row" role="group" aria-label="Anchor presets">
+        <button type="button" class="lbtn" data-anchor="6">6 = 3!</button>
+        <button type="button" class="lbtn" data-anchor="12">12</button>
+        <button type="button" class="lbtn" data-anchor="24">24 = 4!</button>
+        <button type="button" class="lbtn active" data-anchor="30">30 = 5#</button>
+        <button type="button" class="lbtn" data-anchor="60">60</button>
+        <button type="button" class="lbtn" data-anchor="120">120 = 5!</button>
+      </div>
+    </div>
+
+    <div class="sub-bar">
+      <div class="ctrl-inline">
+        <label>Anchor <code>A</code>: <input type="number" id="gridA" min="6" max="120" value="30" style="width:68px"></label>
+        <label>Wave <code>t_wave</code>: <input type="number" id="gridT" min="0" max="40" value="2" style="width:68px"></label>
+        <label>Inspect owner <code>q</code>: <select id="gridQ"></select></label>
+        <label>Rail filter:
+          <select id="gridRail">
+            <option value="all">All slots</option>
+            <option value="units">Unit rails {1,5,7,11}</option>
+            <option value="1">1 mod 12 (χ₄ = +1)</option>
+            <option value="5">5 mod 12 (χ₄ = +1)</option>
+            <option value="7">7 mod 12 (χ₄ = −1)</option>
+            <option value="11">11 mod 12 (χ₄ = −1)</option>
+            <option value="survivor">Survivors (LPF &gt; √U)</option>
+          </select>
+        </label>
+      </div>
+      <div class="ctrl-inline">
+        <label><input type="checkbox" id="gridBareCrt"> Overlay Bare 1D CRT ambiguity (multi-owner overlap)</label>
+      </div>
+    </div>
+
+    <div class="kpi-grid" id="gridKpis"></div>
+
+    <div class="eq-box violet" id="gridEqBox"></div>
+
+    <div class="split-2" style="grid-template-columns: minmax(0, 1.85fr) minmax(260px, 1fr); align-items:start;">
+      <div class="canvas-box">
+        <div class="chart-title">
+          <span>Wave-Tile Matrix · Click Any Tile for Full Carrier Witness</span>
+          <span class="chart-sub" id="gridMatrixSub"></span>
+        </div>
+        <svg id="gridSvg" viewBox="0 0 840 360" role="img" aria-label="Interactive modular wave-tile matrix"></svg>
+        <div class="legend-row">
+          <span class="legend-swatch"><i style="background:#065f46;border:1px solid #34d399"></i>Survivor (prime / LPF &gt; √U)</span>
+          <span class="legend-swatch"><i style="background:#312e81;border:1px solid #a78bfa"></i>Selected owner <code>q</code> = LPF(n)</span>
+          <span class="legend-swatch"><i style="background:#451a03;border:1px solid #f5b942"></i>Divisible by <code>q</code>, owned by smaller LPF</span>
+          <span class="legend-swatch"><i style="background:#4c0519;border:1px dashed #fb7185"></i>CRT multi-owner collision</span>
+          <span class="legend-swatch"><i style="background:#172554;border:1px solid #38e8ff"></i>Rail {1,5} χ₄=+1 / {7,11} χ₄=−1</span>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div class="witness-card" id="gridWitnessCard">
+          <h3>Selected Tile Witness</h3>
+          <p>Click any tile in the wave-tile matrix to inspect its exact <code>#010 / #013</code> decomposition, disjoint LPF owner, cofactor shear, and chiral rail.</p>
+        </div>
+        <div class="witness-card">
+          <h3>Square Cutoff <code>q ≤ ⌊√U⌋</code> &amp; Chiral Rails</h3>
+          <div id="gridOwnerBreakdown"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="guard-box amber" style="margin-top:14px;">
+      <strong>Why Full <code>(t_wave, r_slot, u_cof, rem)</code> Beats Naked CRT:</strong> Under a bare 1D congruence proxy <code>n ≡ 0 (mod q)</code>, every integer divisible by two or more Pvens <code>q₁ &lt; q₂ ≤ ⌊√U⌋</code> is struck multiple times (toggle the overlay above to inspect exact collisions in coral). Through the exact RASTER (<code>#067</code> <code>OMC5iBER</code>), every composite has strictly <strong>one</strong> least prime factor <code>q = LPF(n)</code> with cofactor <code>u_cof = n / q</code> and <code>LPF(u_cof) ≥ q</code>, so <code>Σ<sub>q ≤ √U</sub> |H<sub>q</sub><sup>LPF</sup>| = |A<sub>miss</sub>|</code> identically with zero double-counting. Classic companion instruments: <a href="pven-constraint-lab.html" style="color:#fde68a">Pven × Gven Lab</a> · <a href="grid-explorer.html" style="color:#fde68a">Modular Grid Explorer</a> · <a href="coordinate-grid.html" style="color:#fde68a">Signed Q/r Grid</a>.
+    </div>
+  </section>
+
+  <!-- ==================== TAB 2: TWIN PRIMES DOOR B DB28+ ==================== -->
+  <section class="lab-panel hidden" id="panel-twin" role="tabpanel" aria-labelledby="tab-btn-twin">
+    <div class="panel-bar">
+      <div>
+        <h2>Twin Primes Door B <code>DB28+</code> · <code>46/46</code> Through <code>a = 2113</code></h2>
+        <p>Verified Lab <code>092w</code> Worker H3 data: <code>DB28</code> (<code>26</code> readings, exact CSV reproduction <code>130/130 · 156/156 · 156/156</code>) + <code>10</code> extended primes <code>2053..2113</code> (<code>20</code> readings).</p>
+      </div>
+      <div class="btn-row" role="group" aria-label="Cut lambda switcher">
+        <span style="font:700 11px var(--font-mono);color:#95aad0;margin-right:2px;">Cut λ:</span>
+        <button type="button" class="lbtn" data-lam="7/8">7/8</button>
+        <button type="button" class="lbtn active" data-lam="13/16">13/16 · SHARP</button>
+        <button type="button" class="lbtn" data-lam="3/4">3/4</button>
+      </div>
+    </div>
+
+    <div class="sub-bar">
+      <div class="btn-row" role="group" aria-label="Cohort filter">
+        <button type="button" class="lbtn active" data-cohort="combined">Combined (46)</button>
+        <button type="button" class="lbtn" data-cohort="db28">DB28 (26)</button>
+        <button type="button" class="lbtn" data-cohort="extended">Extended 2053..2113 (20)</button>
+      </div>
+      <div class="ctrl-inline">
+        <label>Profile:
+          <select id="twinProfile">
+            <option value="all">Both (flat + tent)</option>
+            <option value="tent">tent only</option>
+            <option value="flat">flat only</option>
+          </select>
+        </label>
+        <label>Bar Chart View:
+          <select id="twinBarMode">
+            <option value="ablation">EFT-ON L_pair vs EFT-OFF all_debit</option>
+            <option value="cut">Active Cut λ: CQ64 vs HQ64 vs affine</option>
+          </select>
+        </label>
+        <input type="search" id="twinSearch" class="search-input" placeholder="Filter prime a (e.g. 251, 2099)…" aria-label="Filter Door B readings">
+      </div>
+    </div>
+
+    <div class="kpi-grid" id="twinKpis"></div>
+
+    <div class="guard-box emerald" id="twinBoundaryBanner"></div>
+
+    <div class="split-2">
+      <div class="canvas-box">
+        <div class="chart-title">
+          <span id="twinCutChartTitle">Cut-Compression Pass Rates</span>
+          <span class="chart-sub" id="twinCutChartSub"></span>
+        </div>
+        <svg id="twinCutSvg" viewBox="0 0 600 280" role="img" aria-label="Door B cut compression pass rate bar chart"></svg>
+      </div>
+      <div class="canvas-box">
+        <div class="chart-title">
+          <span id="twinBarChartTitle">EFT-ON L_pair vs EFT-OFF all_debit</span>
+          <span class="chart-sub">Signed integer margin (landmarks)</span>
+        </div>
+        <svg id="twinBarSvg" viewBox="0 0 600 280" role="img" aria-label="Landmark sign comparison bar chart"></svg>
+      </div>
+    </div>
+
+    <div class="witness-card" style="margin-top:14px;">
+      <h3>4 Natural Exact <code>x = 1 = 0!</code> Gerono Pinch Witnesses (<code>G197-C</code>)</h3>
+      <p>Where consecutive prime anchors share the same <code>B</code>, the ratio <code>B<sub>next</sub> / B<sub>prev</sub> = 1/1 = 0!</code> hits the exact pole-free pinch point <code>(X, c, Y) = (0, 1, 0)</code> with <code>u₁ = 0</code>. All <code>22</code> consecutive transitions across <code>41..2113</code> stay strictly pole-free (<code>x² + 1 ≥ 2</code>).</p>
+      <div class="pinch-grid" id="twinPinchGrid"></div>
+    </div>
+
+    <div class="data-table-wrap table-scroll-tall" style="margin-top:14px;">
+      <table class="data-table" id="twinTable">
+        <thead>
+          <tr>
+            <th>Anchor <code>a</code></th>
+            <th><code>B</code></th>
+            <th>Profile</th>
+            <th>Cohort</th>
+            <th class="num"><code>J</code></th>
+            <th class="num"><code>all_debit</code> (OFF)</th>
+            <th class="num"><code>L_pair</code> (ON)</th>
+            <th class="num">True <code>Δ</code></th>
+            <th class="num"><code>affine</code></th>
+            <th class="num"><code>P1</code></th>
+            <th class="num"><code>H64</code></th>
+            <th class="num"><code>HQ64</code></th>
+            <th class="num"><code>P64</code></th>
+            <th class="num"><code>CQ64</code></th>
+            <th class="num"><code>ac</code></th>
+          </tr>
+        </thead>
+        <tbody id="twinTbody"></tbody>
+      </table>
+    </div>
+
+    <div class="guard-box amber" style="margin-top:14px;">
+      <strong>Honest <code>G197 = NARROW</code> Verdict on Burner 3 (Twin Door B):</strong> Across all <code>46</code> readings, ternary <code>H₂(±r)</code> (<code>G197-A</code>: <code>0</code> sign discrepancies; silent <code>e₀(0) = 1</code> absorbs zero-hit packets), <code>korial4(±s)</code> (<code>G197-B</code>: exact <code>s = ±2</code> pileup vs <code>s = 0</code> crossing detector on 2-live-slot packets), and <code>gerono_lemniscate_q(x)</code> (<code>G197-C</code>) serve cleanly as an exact branch-free algebraic carrier and diagnostic. Dropping the curvature absorber <code>((B−1)²/(2B)) r²</code> breaks <code>B · B⁻¹ = 1</code> identically (e.g. error <code>63,251.75</code> at <code>B = 503</code>, <code>4,471,109.75</code> at <code>B = 4229</code>). However, because <code>DB28</code>’s 3-slot Boolean marginal collision theorem blocks any function of 1- and 2-slot marginals alone, <code>L_pair(WITH G197) − L_pair(WITHOUT G197) = 0</code> identically across all <code>46</code> readings.
+      <ul class="lean-list">
+        <li><strong>Next Lean obligation 1 (<code>LemniscateArithmeticCore/Origami/</code>, <code>LAW-4</code>):</strong> Formalize ternary <code>H₂(±r)</code> orthogonal idempotents mod <code>2·H₃(r)</code>, degree-2 <code>exp_quad</code> closure, degree-4 <code>korial4(±s)</code> exact <code>±2</code> pileup repair, and Klein-4 Gerono identity <code>Y(x)² = X(x)²(1 − X(x)²)</code> with complex pole witness <code>w² + 1 = 0</code>.</li>
+        <li><strong>Next Lean obligation 2 (<code>TwinPrimesDB25To28</code> bridge):</strong> Connect <code>db28_frozen_parity_deviation_exact</code> and <code>db28_two_slot_antisymmetric_response</code> to the branch-free <code>H₂(±r) / korial4(±s<sub>slot</sub>)</code> carrier.</li>
+        <li><strong>Next Lean obligation 3 (<code>DB28 §5</code> target):</strong> Bound the weighted correlation between preassigned opening-price signs <code>(−1)<sup>s</sup></code> (via exact LPF clock masks and nonconstant frequencies) and the cofactor return progression <code>pq ≡ −(6d + τ − σ) (mod r)</code> uniformly across <code>J ≤ B<sup>1/3 − ε</sup></code> equal log bands.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 3: KURAMA NINTH TAIL v451 & phi6Excess ==================== -->
+  <section class="lab-panel hidden" id="panel-tail9" role="tabpanel" aria-labelledby="tab-btn-tail9">
+    <div class="panel-bar">
+      <div>
+        <h2>Kurama Ninth Tail <code>v451</code> &amp; <code>phi6Excess</code></h2>
+        <p>Finite diagnostic regime: <code>L = Nat.log 2 (start N) ∈ [10, 14] ≪ 2<sup>34</sup></code> (<code>far(L) = 0, hedge(L) = 1</code>). All <code>6/6</code> published <code>ProbeSeries451</code> markers verified exact to the single integer.</p>
+      </div>
+      <div class="btn-row">
+        <span class="pill-tag pill-ok">6/6 ProbeSeries451 Exact</span>
+        <span class="pill-tag pill-info">570/570 ±2 Pileups Repaired</span>
+        <span class="pill-tag pill-violet">3,559/3,559 Gerono Pairs</span>
+      </div>
+    </div>
+
+    <div class="kpi-grid" id="tail9Kpis"></div>
+
+    <!-- +67 Trap Toggle + Rail Chart -->
+    <div class="split-2" style="align-items:start;">
+      <div class="witness-card">
+        <h3><code>N = 1395 / 1396</code> <code>+67</code> Rail-<code>1 mod 12</code> Square-Omission Trap</h3>
+        <p>Omitting <code>67</code> interior prime squares shifts <strong>strictly Rail <code>1 mod 12</code></strong> by <code>+67</code> on both shells, leaving rails <code>5, 7, 11</code> identical — so the difference <code>D(1396) − D(1395)</code> stays completely unchanged, silently hiding the corruption.</p>
+        <div class="sub-bar" style="margin:8px 0;">
+          <div class="btn-row">
+            <button type="button" class="lbtn active" data-trapcut="c_113">c = 113 (−726 / +1806)</button>
+            <button type="button" class="lbtn" data-trapcut="c_T_div_4">c = T//4 (+229 / +6109)</button>
+          </div>
+          <label class="ctrl-inline"><input type="checkbox" id="trapToggle"> Omit 67 interior squares (EFT-OFF trap)</label>
+        </div>
+        <div id="trapReadout"></div>
+      </div>
+
+      <div class="canvas-box">
+        <div class="chart-title">
+          <span>Mod-12 4-Rail Shift (<code>N = 1395</code> &amp; <code>N = 1396</code>)</span>
+          <span class="chart-sub" id="trapChartSub">Exact vs +67 Rail-1 corruption</span>
+        </div>
+        <svg id="trapSvg" viewBox="0 0 600 245" role="img" aria-label="Mod-12 four-rail square omission comparison chart"></svg>
+      </div>
+    </div>
+
+    <!-- phi6Excess Calculator -->
+    <div class="witness-card" style="margin-top:14px;">
+      <h3>Interactive <code>phi6Excess</code> Calculator (Exact <code>BigInt</code>)</h3>
+      <p>Identity: <code>C(r) = 1 − r + C(r,2) − C(r,3) = −(r−1)(r−2)(r−3)/6</code>, <code>E(r, v) = 2(r−1)(r−3) max(v, 0)</code>, <code>(r−2) · E(r, v) = −12 · C(r) · max(v, 0)</code>, and <code>6·π<sub>rank</sub>(r)·v − phi6(r, v) = 3(r−1)(r−2) max(−v, 0) − E(r, v)</code>.</p>
+      <div class="sub-bar">
+        <div class="ctrl-inline">
+          <label>Degree <code>r</code>: <input type="number" id="phi6R" min="2" max="16" value="2" style="width:62px"></label>
+          <label>Value <code>v</code>: <input type="number" id="phi6V" min="-600000" max="600000" value="17" style="width:104px"></label>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="lbtn" data-phi="2,17">r=2, v=17 (Guard)</button>
+          <button type="button" class="lbtn" data-phi="3,100">r=3, v=100</button>
+          <button type="button" class="lbtn" data-phi="4,576844">r=4, v=576844</button>
+          <button type="button" class="lbtn" data-phi="6,-3427">r=6, v=−3427</button>
+          <button type="button" class="lbtn" data-phi="10,19244">r=10, v=19244</button>
+        </div>
+      </div>
+      <div id="phi6GuardBanner"></div>
+      <div class="kpi-grid" id="phi6Kpis"></div>
+      <div class="canvas-box" style="margin-top:8px;">
+        <div class="chart-title">
+          <span>Verified <code>r = 2..12</code> Regime Map (<code>451/451</code> Grid Checks · <code>835,986</code> Live Shell Crossings)</span>
+          <span class="chart-sub"><code>C(r)</code> &amp; <code>E</code> coeff <code>2(r−1)(r−3)</code> · leak active for <code>r ≥ 4</code></span>
+        </div>
+        <svg id="phi6Svg" viewBox="0 0 840 165" role="img" aria-label="phi6Excess regime across r=2 to 12"></svg>
+      </div>
+    </div>
+
+    <!-- 14-Shell Bank Table & Cancellation Plot -->
+    <div class="split-2" style="margin-top:14px; align-items:start;">
+      <div class="canvas-box">
+        <div class="chart-title">
+          <span>14 Bank Shells: Signed <code>best T_M(y)</code> vs Unsigned <code>∑|y_j|</code></span>
+          <span class="chart-sub">Log₁₀ scale · aggregate cancellation <code>15.4098×</code></span>
+        </div>
+        <svg id="tail9ShellSvg" viewBox="0 0 600 260" role="img" aria-label="v451 14-shell log-scale cancellation chart"></svg>
+      </div>
+      <div class="witness-card">
+        <h3>Alternation Trap &amp; Selected Shell Detail (<span id="tail9SelN">N = 30030</span>)</h3>
+        <div class="btn-row" style="margin-bottom:8px;">
+          <button type="button" class="lbtn active" data-altmode="prime">Prime-Rank (−1)<sup>m</sup> (14/14 fail)</button>
+          <button type="button" class="lbtn" data-altmode="offset">Offset (−1)<sup>idx</sup> (10/14 fail)</button>
+        </div>
+        <div id="tail9SelDetail"></div>
+        <div class="guard-box" style="margin:10px 0 0;font-size:12px;">
+          <strong>Prime-Rank Double-Alternation Warning:</strong> Replacing species-degree <code>(−1)<sup>k</sup></code> with prime-rank <code>(−1)<sup>m</sup> y<sub>q_m−1</sub></code> corrupts <strong>14/14</strong> bank shells (e.g. <code>N = 1395: −3427 → +1241</code>, <code>N = 30030: +576844 → +412692</code>). Offset-alternation <code>(−1)<sup>idx</sup></code> equals constant <code>(−1)<sup>h</sup> · boundary</code>, negating all <strong>10</strong> odd-<code>h</code> shells.
+        </div>
+      </div>
+    </div>
+
+    <div class="data-table-wrap table-scroll-tall" style="margin-top:14px;">
+      <table class="data-table" id="tail9Table">
+        <thead>
+          <tr>
+            <th class="num"><code>N</code></th>
+            <th class="num"><code>L</code></th>
+            <th class="num"><code>h</code></th>
+            <th class="num"><code>c</code></th>
+            <th><code>orders</code></th>
+            <th class="num"><code>D(c,1)</code></th>
+            <th class="num"><code>boundary</code></th>
+            <th class="num" id="tail9AltColHead">Prime-Rank Alt</th>
+            <th class="num"><code>series(−1)</code></th>
+            <th class="num"><code>best T_M(y)</code></th>
+            <th class="num"><code>∑|y_j|</code></th>
+            <th class="num"><code>640LT_M/(671mN)</code></th>
+            <th class="num"><code>sqD</code></th>
+            <th><code>±2 (+,−)</code></th>
+          </tr>
+        </thead>
+        <tbody id="tail9Tbody"></tbody>
+      </table>
+    </div>
+
+    <div class="split-2" style="margin-top:14px;">
+      <div class="guard-box">
+        <strong>Lens #7 Raw <code>Q_+(G)</code> Rejection Panel (<code>G197 = NARROW</code>):</strong>
+        Raw <code>Q_+(G) = korial4_q(G)</code> fails the <code>v451</code> admissible depth-weight test (<code>w(0) = 1</code> and <code>|w(k)| ≤ 1</code>) directly:
+        <div class="kpi-grid" style="margin:8px 0 6px;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));">
+          <div class="kpi-box coral"><b>0 ≠ 1</b><small><code>Q_+(0)</code> fails <code>w(0)=1</code></small></div>
+          <div class="kpi-box coral"><b>0 ≠ 1</b><small><code>Q_+(−2) vs Q_+(2)</code></small></div>
+          <div class="kpi-box coral"><b>5 &gt; 1</b><small><code>Q_+(3)</code> fails <code>|w|≤1</code></small></div>
+          <div class="kpi-box coral"><b>−3</b><small><code>e_zero_q(2)</code> fails <code>|w|≤1</code></small></div>
+        </div>
+        At <code>N = 30030</code>, raw <code>Q_+</code> drops <code>D(c, 1)</code> completely and returns <code>−256,767/1</code>. Meanwhile admissible <code>z</code>-charges obey spread <code>1,308,414 ≤ 2 · panels_l1 = 17,396,620</code> (<code>z = −1: 576,844</code>, <code>−1/2: 1,027,567/4</code>, <code>0: −65,921</code>, <code>1: −720,128</code>).
+      </div>
+      <div class="witness-card">
+        <h3>Six-Unit Companion (<code>h = 3</code>, 7 Shells) &amp; Next Lean Obligations</h3>
+        <div id="tail9SixList"></div>
+        <ul class="lean-list" style="margin-top:8px;">
+          <li><strong><code>Kurama451.weighted_prime / weighted_paid</code>:</strong> Construct a uniform all-<code>N</code> witness <code>w : ℕ → ℚ</code> with <code>w 0 = 1</code>, <code>|w k| ≤ 1</code>, and <code>640·L·charge N L w ≤ 671·(turn N · N)</code> for <code>L ≥ 2<sup>34</sup></code> (or localized <code>T_M(y)</code>), bridge <code>N = 1395</code> (or <code>2310</code>) to <code>L ≥ 2<sup>34</sup></code>, and add <code>railAdd N</code> for <code>Kurama438.UniformAllFourRailTail</code>.</li>
+          <li><strong><code>G197</code> narrowed discrete layer:</strong> Formalize <code>H₂(±r)</code> idempotents, <code>korial4(±s)</code> silent <code>±2</code> repair, and pole-free Gerono ratios <code>q<sub>m+1</sub>/q<sub>m</sub> &gt; 1</code> inside <code>LemniscateArithmeticCore/Origami/</code>.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 4: 5UP STRIPES & RULERS ==================== -->
+  <section class="lab-panel hidden" id="panel-fiveup" role="tabpanel" aria-labelledby="tab-btn-fiveup">
+    <div class="panel-bar">
+      <div>
+        <h2><code>5UP</code> Factorial / Pure-Power Dual Stripes &amp; <code>fLog / pLog / gLog</code> Rulers</h2>
+        <p>Live exact <code>BigInt</code> verification of <code>G157</code> (<code>S_N · H_N = (N!)<sup>N+1</sup></code>, <code>Δ_FP(N) = N<sup>N</sup>/N!</code>, half-factorial K-orial flip) plus the <code>2×2</code> Casoratian and sandwich sign table (<code>D_sand ≤ 0</code>).</p>
+      </div>
+      <div class="btn-row">
+        <span class="pill-tag pill-ok">12/12 Mirror Box Exact</span>
+        <span class="pill-tag pill-info">11/11 C_FP &lt; 0</span>
+        <span class="pill-tag pill-warn">7/7 K-orial Flip Exact</span>
+      </div>
+    </div>
+
+    <div class="sub-bar">
+      <div class="ctrl-inline">
+        <label>Stripe index <code>N</code> (1–12): <input type="range" id="fuNRange" min="1" max="12" value="6"><input type="number" id="fuN" min="1" max="12" value="6" style="width:58px"></label>
+        <label>K-orial flip <code>a</code> (0–6): <select id="fuA">
+          <option value="0">a = 0 (K = 1)</option>
+          <option value="1">a = 1 (K = 6)</option>
+          <option value="2">a = 2 (K = 60)</option>
+          <option value="3" selected>a = 3 (K = 840)</option>
+          <option value="4">a = 4 (K = 15,120)</option>
+          <option value="5">a = 5 (K = 332,640)</option>
+          <option value="6">a = 6 (K = 8,648,640)</option>
+        </select></label>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="lbtn" data-fun="4">N = 4</button>
+        <button type="button" class="lbtn" data-fun="6">N = 6</button>
+        <button type="button" class="lbtn" data-fun="8">N = 8</button>
+        <button type="button" class="lbtn" data-fun="12">N = 12</button>
+      </div>
+    </div>
+
+    <div class="kpi-grid" id="fuKpis"></div>
+
+    <div class="split-2" style="align-items:start;">
+      <div class="witness-card" id="fuExactBox"></div>
+      <div class="canvas-box">
+        <div class="chart-title">
+          <span>Dual-Stripe Bit-Length Ascent (<code>N = 1..12</code>)</span>
+          <span class="chart-sub"><code>log₂(H_N)</code> vs <code>log₂(S_N)</code> vs <code>log₂(N!<sup>N+1</sup>)/2</code></span>
+        </div>
+        <svg id="fuSvg" viewBox="0 0 600 250" role="img" aria-label="Superfactorial and hyperfactorial bit-length comparison chart"></svg>
+      </div>
+    </div>
+
+    <div class="data-table-wrap" style="margin-top:14px;">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th class="num"><code>N</code></th>
+            <th class="num"><code>N!</code></th>
+            <th class="num"><code>bitLen(S_N)</code></th>
+            <th class="num"><code>bitLen(H_N)</code></th>
+            <th><code>S_N · H_N = (N!)<sup>N+1</sup></code></th>
+            <th><code>Δ_FP(N) = ∏((k+1)/k)<sup>k</sup></code></th>
+            <th class="num"><code>Δ_FP(N)</code> dec</th>
+            <th class="num"><code>D_pascal = H_N/S_N</code> bits</th>
+            <th class="num"><code>C_FP(N)</code></th>
+          </tr>
+        </thead>
+        <tbody id="fuTbody"></tbody>
+      </table>
+    </div>
+
+    <!-- D_sand <= 0 & Rung Casoratian -->
+    <div class="split-2" style="margin-top:14px; align-items:start;">
+      <div class="witness-card">
+        <h3>Live Exact <code>D_sand(x)</code> &amp; Rung Casoratian Explorer</h3>
+        <p><code>D_sand(x) = (1 + gLogQ(f))/pexp(p+1) − (1 + gLogQ(f+1))/pexp(p) = ((f+1) − p<sub>p+1</sub>) / ((f+1)! · pexp(p+1))</code>. Exact zero set: <code>{1} ∪ [2, 5] ∪ [24, 29]</code>; strictly <code>&lt; 0</code> for all <code>x ≥ 30</code>.</p>
+        <div class="sub-bar" style="margin:8px 0;">
+          <div class="ctrl-inline">
+            <label>Address <code>x</code>: <input type="number" id="dsX" min="1" max="1000000" value="30" style="width:100px"></label>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="lbtn" data-dsx="1">1</button>
+            <button type="button" class="lbtn" data-dsx="4">4</button>
+            <button type="button" class="lbtn" data-dsx="24">24</button>
+            <button type="button" class="lbtn" data-dsx="29">29</button>
+            <button type="button" class="lbtn" data-dsx="30">30</button>
+            <button type="button" class="lbtn" data-dsx="720">720</button>
+            <button type="button" class="lbtn" data-dsx="30030">30030</button>
+          </div>
+        </div>
+        <div id="dsReadout"></div>
+      </div>
+
+      <div class="data-table-wrap" style="margin-top:0;">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Cell <code>[lo, hi]</code></th>
+              <th class="num"><code>(f, p)</code></th>
+              <th class="num"><code>p<sub>p+1</sub></code></th>
+              <th class="num"><code>(f+1)−p<sub>p+1</sub></code></th>
+              <th><code>D_sand</code> sign</th>
+              <th class="num"><code>C(f, 1+gLogQ(f))</code></th>
+            </tr>
+          </thead>
+          <tbody id="dsTbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="guard-box amber" style="margin-top:14px;">
+      <strong>Matched-Scale <code>G157</code> Controls (<code>089</code> Lab) &amp; Smooth Ruler Note:</strong>
+      <div id="fuControlsLine" style="margin:6px 0;font:600 12px var(--font-mono);color:#fef3c7;"></div>
+      Raw step rulers suffer <code>0xFF-10</code> zero-collapse (unit-step Casoratian <code>C(fLog, pLog) = 0</code> on <code>40,309/40,320</code> pairs). Replacing them with the pure-<code>ℚ</code> hyperbola spline <code>RationalPatch</code> (<code>FLogPLogGLogCurves</code>, <code>10</code> pure-<code>ℕ/ℚ</code> modules + <code>1</code> quarantined analytic bridge) achieves <code>40,320/40,320</code> strictly negative <code>Δ²</code> and <code>0/40,320</code> Casoratian zeros. Companion classic explorers: <a href="flog.html" style="color:#fde68a">fLog / pLog / gLog</a> · <a href="progression.html" style="color:#fde68a">Factorial &amp; Primorial Rulers</a> · <a href="shear-clock.html" style="color:#fde68a">5UP Shear Clock</a>.
+    </div>
+  </section>
+
+  <footer class="lab-footer">
+    <span>Canonical attribution: The Ouroboros (“Because I keep going”), Kirara, Kurama &amp; the Tanuki Librarian</span>
+    <span>Suite 04 · Observatory v5.0 Prebuild · Pure Vanilla JS + BigInt · Zero External Deps</span>
+  </footer>
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  const LAB_DATA = {"meta":{"version":"5.0.0","suite":"04","h2Sha256":"7723fe5e483cace3cda4a82fc6d07c24f6e12e7b8385d7023ad9badb85c755a9","h3Sha256":"fbbfc62a19c6298b019de21a604573dcf031bf6b51ddafe5e2d54e138a6e9c74"},"h3Summaries":{"db28":{"total":26,"arm1":{"B0_pass":2,"all_debit_J_log_pass":23,"even_debit_J_log_pass":24},"arm2":{"L_pair_J1_pass":19,"L_pair_J_log_pass":26,"L_pair_eq_Delta_count":10},"cuts":{"7/8":{"aff":24,"P1":26,"H64":26,"HQ64":26,"P64":26,"CQ64":26,"minFlatHQ64":{"a":251,"val":20},"minFlatCQ64":{"a":251,"val":34},"minTentHQ64":{"a":41,"val":22542},"minTentCQ64":{"a":41,"val":22542}},"13/16":{"aff":20,"P1":20,"H64":21,"HQ64":21,"P64":26,"CQ64":26,"minFlatHQ64":{"a":251,"val":-14},"minFlatCQ64":{"a":251,"val":20},"minTentHQ64":{"a":269,"val":-274793},"minTentCQ64":{"a":41,"val":22542}},"3/4":{"aff":20,"P1":20,"H64":20,"HQ64":20,"P64":24,"CQ64":24,"minFlatHQ64":{"a":251,"val":-90},"minFlatCQ64":{"a":251,"val":6},"minTentHQ64":{"a":269,"val":-905837},"minTentCQ64":{"a":269,"val":-116643}}}},"extended":{"total":20,"arm1":{"B0_pass":0,"all_debit_J_log_pass":20,"even_debit_J_log_pass":20},"arm2":{"L_pair_J1_pass":20,"L_pair_J_log_pass":20,"L_pair_eq_Delta_count":0},"cuts":{"7/8":{"aff":20,"P1":20,"H64":20,"HQ64":20,"P64":20,"CQ64":20,"minFlatHQ64":{"a":2053,"val":9282},"minFlatCQ64":{"a":2053,"val":9738},"minTentHQ64":{"a":2069,"val":4505154349},"minTentCQ64":{"a":2069,"val":4675908275}},"13/16":{"aff":20,"P1":20,"H64":20,"HQ64":20,"P64":20,"CQ64":20,"minFlatHQ64":{"a":2099,"val":6692},"minFlatCQ64":{"a":2099,"val":7456},"minTentHQ64":{"a":2099,"val":2920808024},"minTentCQ64":{"a":2099,"val":3348569838}},"3/4":{"aff":20,"P1":20,"H64":20,"HQ64":20,"P64":20,"CQ64":20,"minFlatHQ64":{"a":2069,"val":2904},"minFlatCQ64":{"a":2069,"val":3988},"minTentHQ64":{"a":2069,"val":558960869},"minTentCQ64":{"a":2069,"val":1204719653}}}},"combined":{"total":46,"arm1":{"B0_pass":2,"all_debit_J_log_pass":43,"even_debit_J_log_pass":44},"arm2":{"L_pair_J1_pass":39,"L_pair_J_log_pass":46,"L_pair_eq_Delta_count":10},"cuts":{"7/8":{"aff":44,"P1":46,"H64":46,"HQ64":46,"P64":46,"CQ64":46,"minFlatHQ64":{"a":251,"val":20},"minFlatCQ64":{"a":251,"val":34},"minTentHQ64":{"a":41,"val":22542},"minTentCQ64":{"a":41,"val":22542}},"13/16":{"aff":40,"P1":40,"H64":41,"HQ64":41,"P64":46,"CQ64":46,"minFlatHQ64":{"a":251,"val":-14},"minFlatCQ64":{"a":251,"val":20},"minTentHQ64":{"a":269,"val":-274793},"minTentCQ64":{"a":41,"val":22542}},"3/4":{"aff":40,"P1":40,"H64":40,"HQ64":40,"P64":44,"CQ64":44,"minFlatHQ64":{"a":251,"val":-90},"minFlatCQ64":{"a":251,"val":6},"minTentHQ64":{"a":269,"val":-905837},"minTentCQ64":{"a":269,"val":-116643}}}}},"h3CutFailures":{"13/16":{"CQ64_fail":[],"H64_fail":["251_flat","251_tent","257_tent","269_flat","269_tent"],"HQ64_fail":["251_flat","251_tent","257_tent","269_flat","269_tent"],"P1_fail":["251_flat","251_tent","257_flat","257_tent","269_flat","269_tent"],"P64_fail":[],"affine_fail":["251_flat","251_tent","257_flat","257_tent","269_flat","269_tent"]},"3/4":{"CQ64_fail":["251_tent","269_tent"],"H64_fail":["251_flat","251_tent","257_flat","257_tent","269_flat","269_tent"],"HQ64_fail":["251_flat","251_tent","257_flat","257_tent","269_flat","269_tent"],"P1_fail":["251_flat","251_tent","257_flat","257_tent","269_flat","269_tent"],"P64_fail":["251_tent","269_tent"],"affine_fail":["251_flat","251_tent","257_flat","257_tent","269_flat","269_tent"]},"7/8":{"CQ64_fail":[],"H64_fail":[],"HQ64_fail":[],"P1_fail":[],"P64_fail":[],"affine_fail":["251_flat","251_tent"]}},"h3Pinches":[{"aPrev":2081,"aNext":2083,"B":4177,"ratio":"1/1","X":"0.00000000","c":"1.00000000","Y":"0.00000000","u1":"0.00000000"},{"aPrev":2083,"aNext":2087,"B":4177,"ratio":"1/1","X":"0.00000000","c":"1.00000000","Y":"0.00000000","u1":"0.00000000"},{"aPrev":2089,"aNext":2099,"B":4201,"ratio":"1/1","X":"0.00000000","c":"1.00000000","Y":"0.00000000","u1":"0.00000000"},{"aPrev":2111,"aNext":2113,"B":4229,"ratio":"1/1","X":"0.00000000","c":"1.00000000","Y":"0.00000000","u1":"0.00000000"}],"h3Readings":[{"a":41,"B":83,"p":"flat","c":"DB28","J":4,"B0":18,"allD":96,"evenD":96,"Y":96,"Lp":96,"D":96,"P":0,"LpK":"0.22752271","PK":"0.00000000","netAbs":"0.79591837","ac":"0.59574468","cuts":{"7/8":{"z":75,"late":2,"aff":94,"P1":96,"H64":96,"HQ64":96,"P64":96,"CQ64":96},"13/16":{"z":71,"late":5,"aff":92,"P1":96,"H64":96,"HQ64":96,"P64":96,"CQ64":96},"3/4":{"z":68,"late":9,"aff":91,"P1":96,"H64":96,"HQ64":96,"P64":96,"CQ64":96}}},{"a":41,"B":83,"p":"tent","c":"DB28","J":4,"B0":4337,"allD":22542,"evenD":22542,"Y":22542,"Lp":22542,"D":22542,"P":0,"LpK":"0.24582208","PK":"0.00000000","netAbs":"0.81167239","ac":"0.64785553","cuts":{"7/8":{"z":75,"late":2,"aff":22379,"P1":22542,"H64":22542,"HQ64":22542,"P64":22542,"CQ64":22542},"13/16":{"z":71,"late":5,"aff":22176,"P1":22542,"H64":22542,"HQ64":22542,"P64":22542,"CQ64":22542},"3/4":{"z":68,"late":9,"aff":21965,"P1":22542,"H64":22539,"HQ64":22542,"P64":22542,"CQ64":22542}}},{"a":67,"B":137,"p":"flat","c":"DB28","J":4,"B0":-94,"allD":144,"evenD":144,"Y":166,"Lp":144,"D":144,"P":11,"LpK":"0.15417201","PK":"0.01177703","netAbs":"0.82802548","ac":"0.69032258","cuts":{"7/8":{"z":121,"late":6,"aff":139,"P1":142,"H64":144,"HQ64":144,"P64":144,"CQ64":144},"13/16":{"z":114,"late":6,"aff":139,"P1":142,"H64":144,"HQ64":144,"P64":144,"CQ64":144},"3/4":{"z":107,"late":21,"aff":131,"P1":140,"H64":142,"HQ64":142,"P64":144,"CQ64":144}}},{"a":67,"B":137,"p":"tent","c":"DB28","J":4,"B0":-68942,"allD":78708,"evenD":78708,"Y":91246,"Lp":78708,"D":78708,"P":6269,"LpK":"0.14152746","PK":"0.01127250","netAbs":"0.82098854","ac":"0.65432124","cuts":{"7/8":{"z":121,"late":6,"aff":77330,"P1":78256,"H64":78687,"HQ64":78708,"P64":78708,"CQ64":78708},"13/16":{"z":114,"late":6,"aff":77330,"P1":78256,"H64":78687,"HQ64":78708,"P64":78708,"CQ64":78708},"3/4":{"z":107,"late":21,"aff":73053,"P1":77164,"H64":77677,"HQ64":77848,"P64":78708,"CQ64":78708}}},{"a":79,"B":163,"p":"flat","c":"DB28","J":5,"B0":-233,"allD":72,"evenD":76,"Y":110,"Lp":80,"D":80,"P":19,"LpK":"0.06447357","PK":"0.01531247","netAbs":"0.72515856","ac":"0.58547009","cuts":{"7/8":{"z":143,"late":10,"aff":76,"P1":80,"H64":80,"HQ64":80,"P64":80,"CQ64":80},"13/16":{"z":134,"late":28,"aff":66,"P1":72,"H64":78,"HQ64":78,"P64":80,"CQ64":80},"3/4":{"z":125,"late":50,"aff":51,"P1":59,"H64":76,"HQ64":76,"P64":80,"CQ64":80}}},{"a":79,"B":163,"p":"tent","c":"DB28","J":5,"B0":-197134,"allD":74807,"evenD":76913,"Y":102355,"Lp":79019,"D":79019,"P":13774,"LpK":"0.07515694","PK":"0.01310079","netAbs":"0.73803392","ac":"0.57700282","cuts":{"7/8":{"z":143,"late":10,"aff":77687,"P1":79019,"H64":78868,"HQ64":79019,"P64":79019,"CQ64":79019},"13/16":{"z":134,"late":28,"aff":71263,"P1":77081,"H64":78258,"HQ64":78559,"P64":79019,"CQ64":79019},"3/4":{"z":125,"late":50,"aff":56986,"P1":64627,"H64":77057,"HQ64":77563,"P64":79019,"CQ64":79019}}},{"a":131,"B":263,"p":"flat","c":"DB28","J":5,"B0":-370,"allD":266,"evenD":266,"Y":332,"Lp":266,"D":266,"P":33,"LpK":"0.14027890","PK":"0.01740302","netAbs":"0.75000000","ac":"0.57894737","cuts":{"7/8":{"z":227,"late":35,"aff":247,"P1":256,"H64":264,"HQ64":264,"P64":264,"CQ64":264},"13/16":{"z":211,"late":54,"aff":237,"P1":252,"H64":256,"HQ64":256,"P64":264,"CQ64":264},"3/4":{"z":196,"late":98,"aff":215,"P1":231,"H64":240,"HQ64":240,"P64":264,"CQ64":264}}},{"a":131,"B":263,"p":"tent","c":"DB28","J":5,"B0":-916040,"allD":470529,"evenD":470529,"Y":611203,"Lp":470529,"D":470529,"P":70337,"LpK":"0.11454391","PK":"0.01712259","netAbs":"0.73398149","ac":"0.55919054","cuts":{"7/8":{"z":227,"late":35,"aff":452637,"P1":466145,"H64":468858,"HQ64":470083,"P64":470229,"CQ64":470229},"13/16":{"z":211,"late":54,"aff":436381,"P1":462131,"H64":461629,"HQ64":463081,"P64":470229,"CQ64":470229},"3/4":{"z":196,"late":98,"aff":385695,"P1":421380,"H64":434083,"HQ64":435921,"P64":470023,"CQ64":470127}}},{"a":251,"B":503,"p":"flat","c":"DB28","J":6,"B0":-2369,"allD":-8,"evenD":14,"Y":254,"Lp":36,"D":40,"P":131,"LpK":"0.00647927","PK":"0.02357734","netAbs":"0.72840878","ac":"0.59833102","cuts":{"7/8":{"z":423,"late":108,"aff":-6,"P1":12,"H64":20,"HQ64":20,"P64":34,"CQ64":34},"13/16":{"z":388,"late":238,"aff":-62,"P1":-46,"H64":-14,"HQ64":-14,"P64":19,"CQ64":20},"3/4":{"z":355,"late":390,"aff":-143,"P1":-125,"H64":-90,"HQ64":-90,"P64":5,"CQ64":6}}},{"a":251,"B":503,"p":"tent","c":"DB28","J":6,"B0":-19415748,"allD":-224021,"evenD":-39115,"Y":1797467,"Lp":145791,"D":180635,"P":1010744,"LpK":"0.00331383","PK":"0.02297418","netAbs":"0.73146770","ac":"0.59886865","cuts":{"7/8":{"z":423,"late":108,"aff":-51737,"P1":85201,"H64":57744,"HQ64":73089,"P64":156907,"CQ64":156907},"13/16":{"z":388,"late":238,"aff":-517709,"P1":-337425,"H64":-184555,"HQ64":-152377,"P64":82939,"CQ64":83487},"3/4":{"z":355,"late":390,"aff":-1261364,"P1":-1055458,"H64":-835695,"HQ64":-791699,"P64":-21489,"CQ64":-21035}}},{"a":257,"B":521,"p":"flat","c":"DB28","J":6,"B0":-2499,"allD":48,"evenD":70,"Y":308,"Lp":92,"D":96,"P":130,"LpK":"0.01549019","PK":"0.02188831","netAbs":"0.73347269","ac":"0.59801099","cuts":{"7/8":{"z":437,"late":124,"aff":40,"P1":64,"H64":64,"HQ64":64,"P64":84,"CQ64":84},"13/16":{"z":400,"late":267,"aff":-31,"P1":-12,"H64":12,"HQ64":12,"P64":66,"CQ64":68},"3/4":{"z":366,"late":460,"aff":-132,"P1":-112,"H64":-70,"HQ64":-70,"P64":42,"CQ64":44}}},{"a":257,"B":521,"p":"tent","c":"DB28","J":6,"B0":-22153571,"allD":26531,"evenD":213171,"Y":2094865,"Lp":399811,"D":446943,"P":1034167,"LpK":"0.00786549","PK":"0.02034520","netAbs":"0.72835353","ac":"0.58988293","cuts":{"7/8":{"z":437,"late":124,"aff":186367,"P1":331051,"H64":306172,"HQ64":325181,"P64":398243,"CQ64":398243},"13/16":{"z":400,"late":267,"aff":-413498,"P1":-223568,"H64":-102727,"HQ64":-69109,"P64":288987,"CQ64":297667},"3/4":{"z":366,"late":460,"aff":-1358159,"P1":-1101966,"H64":-824155,"HQ64":-773817,"P64":95053,"CQ64":103827}}},{"a":269,"B":541,"p":"flat","c":"DB28","J":6,"B0":-2668,"allD":42,"evenD":68,"Y":334,"Lp":94,"D":102,"P":146,"LpK":"0.01493300","PK":"0.02319381","netAbs":"0.73795477","ac":"0.59970458","cuts":{"7/8":{"z":453,"late":124,"aff":36,"P1":60,"H64":64,"HQ64":64,"P64":84,"CQ64":84},"13/16":{"z":415,"late":299,"aff":-56,"P1":-26,"H64":-6,"HQ64":-6,"P64":55,"CQ64":56},"3/4":{"z":380,"late":463,"aff":-128,"P1":-100,"H64":-66,"HQ64":-66,"P64":32,"CQ64":34}}},{"a":269,"B":541,"p":"tent","c":"DB28","J":6,"B0":-25340971,"allD":-279541,"evenD":-42811,"Y":2308557,"Lp":193919,"D":315491,"P":1294049,"LpK":"0.00335556","PK":"0.02239214","netAbs":"0.73113306","ac":"0.59373368","cuts":{"7/8":{"z":453,"late":124,"aff":23475,"P1":165461,"H64":172865,"HQ64":192135,"P64":263313,"CQ64":263659},"13/16":{"z":415,"late":299,"aff":-785228,"P1":-549508,"H64":-315440,"HQ64":-274793,"P64":64570,"CQ64":68999},"3/4":{"z":380,"late":463,"aff":-1591536,"P1":-1322299,"H64":-957433,"HQ64":-905837,"P64":-129562,"CQ64":-116643}}},{"a":271,"B":547,"p":"flat","c":"DB28","J":6,"B0":-2597,"allD":260,"evenD":278,"Y":530,"Lp":296,"D":296,"P":135,"LpK":"0.04604966","PK":"0.02100238","netAbs":"0.74612264","ac":"0.60000000","cuts":{"7/8":{"z":458,"late":124,"aff":226,"P1":240,"H64":250,"HQ64":250,"P64":284,"CQ64":284},"13/16":{"z":419,"late":296,"aff":134,"P1":153,"H64":174,"HQ64":174,"P64":265,"CQ64":266},"3/4":{"z":384,"late":460,"aff":40,"P1":73,"H64":88,"HQ64":88,"P64":226,"CQ64":230}}},{"a":271,"B":547,"p":"tent","c":"DB28","J":6,"B0":-25302312,"allD":1986456,"evenD":2206054,"Y":4415984,"Lp":2425652,"D":2425652,"P":1214764,"LpK":"0.04011229","PK":"0.02008819","netAbs":"0.74402206","ac":"0.60139461","cuts":{"7/8":{"z":458,"late":124,"aff":2054597,"P1":2163628,"H64":2195157,"HQ64":2212438,"P64":2376048,"CQ64":2376048},"13/16":{"z":419,"late":296,"aff":1199107,"P1":1347005,"H64":1522352,"HQ64":1557434,"P64":2295983,"CQ64":2299026},"3/4":{"z":384,"late":460,"aff":166349,"P1":456266,"H64":626235,"HQ64":674396,"P64":1937615,"CQ64":1964612}}},{"a":467,"B":937,"p":"flat","c":"DB28","J":6,"B0":-5121,"allD":744,"evenD":814,"Y":1498,"Lp":884,"D":920,"P":377,"LpK":"0.08005988","PK":"0.03414318","netAbs":"0.70844483","ac":"0.56581343","cuts":{"7/8":{"z":777,"late":278,"aff":779,"P1":798,"H64":814,"HQ64":814,"P64":873,"CQ64":874},"13/16":{"z":707,"late":652,"aff":581,"P1":603,"H64":630,"HQ64":630,"P64":791,"CQ64":796},"3/4":{"z":644,"late":1079,"aff":332,"P1":367,"H64":404,"HQ64":404,"P64":641,"CQ64":656}}},{"a":467,"B":937,"p":"tent","c":"DB28","J":6,"B0":-145104618,"allD":17959697,"evenD":19930293,"Y":38417055,"Lp":21900889,"D":22848489,"P":10228679,"LpK":"0.07213815","PK":"0.03369169","netAbs":"0.70570891","ac":"0.55892740","cuts":{"7/8":{"z":777,"late":278,"aff":20623328,"P1":21073416,"H64":21161692,"HQ64":21274653,"P64":22289917,"CQ64":22291229},"13/16":{"z":707,"late":652,"aff":14969233,"P1":15593743,"H64":16283711,"HQ64":16529279,"P64":20250463,"CQ64":20319815},"3/4":{"z":644,"late":1079,"aff":7188130,"P1":8370656,"H64":9139404,"HQ64":9492005,"P64":16226985,"CQ64":16532587}}},{"a":521,"B":1049,"p":"flat","c":"DB28","J":6,"B0":-6289,"allD":1012,"evenD":1106,"Y":1934,"Lp":1196,"D":1228,"P":461,"LpK":"0.08908803","PK":"0.03433911","netAbs":"0.71835415","ac":"0.56524779","cuts":{"7/8":{"z":868,"late":369,"aff":1025,"P1":1053,"H64":1064,"HQ64":1064,"P64":1158,"CQ64":1158},"13/16":{"z":789,"late":799,"aff":787,"P1":815,"H64":858,"HQ64":858,"P64":1025,"CQ64":1030},"3/4":{"z":718,"late":1366,"aff":474,"P1":513,"H64":556,"HQ64":556,"P64":834,"CQ64":842}}},{"a":521,"B":1049,"p":"tent","c":"DB28","J":6,"B0":-228806621,"allD":26063286,"evenD":29087862,"Y":58330796,"Lp":32064146,"D":33465374,"P":16133755,"LpK":"0.06915142","PK":"0.03479501","netAbs":"0.71587079","ac":"0.55781821","cuts":{"7/8":{"z":868,"late":369,"aff":29338643,"P1":29789075,"H64":30139954,"HQ64":30319794,"P64":32238211,"CQ64":32238212},"13/16":{"z":789,"late":799,"aff":21220700,"P1":22465609,"H64":23354232,"HQ64":23705564,"P64":27964930,"CQ64":28070126},"3/4":{"z":718,"late":1366,"aff":8211021,"P1":9669628,"H64":10761528,"HQ64":11289522,"P64":20992745,"CQ64":21188346}}},{"a":1009,"B":2027,"p":"flat","c":"DB28","J":7,"B0":-20436,"allD":2988,"evenD":3212,"Y":5350,"Lp":3432,"D":3496,"P":1181,"LpK":"0.09312832","PK":"0.03204678","netAbs":"0.71235980","ac":"0.55447487","cuts":{"7/8":{"z":1655,"late":1192,"aff":2890,"P1":2919,"H64":2940,"HQ64":2940,"P64":3139,"CQ64":3152},"13/16":{"z":1495,"late":2528,"aff":2156,"P1":2196,"H64":2220,"HQ64":2220,"P64":2574,"CQ64":2602},"3/4":{"z":1351,"late":4426,"aff":1150,"P1":1243,"H64":1230,"HQ64":1230,"P64":1743,"CQ64":1780}}},{"a":1009,"B":2027,"p":"tent","c":"DB28","J":7,"B0":-2725061969,"allD":309104787,"evenD":339366211,"Y":621991629,"Lp":369125383,"D":377612667,"P":156443421,"LpK":"0.07778108","PK":"0.03296533","netAbs":"0.70999747","ac":"0.54941872","cuts":{"7/8":{"z":1655,"late":1192,"aff":329949046,"P1":333002151,"H64":333230191,"HQ64":335351383,"P64":353673393,"CQ64":354373903},"13/16":{"z":1495,"late":2528,"aff":229364289,"P1":235033195,"H64":234488199,"HQ64":238467039,"P64":283216055,"CQ64":286138407},"3/4":{"z":1351,"late":4426,"aff":77219938,"P1":92702006,"H64":82768892,"HQ64":89326831,"P64":161995164,"CQ64":166698557}}},{"a":1031,"B":2063,"p":"flat","c":"DB28","J":7,"B0":-21804,"allD":2590,"evenD":2814,"Y":5030,"Lp":3026,"D":3086,"P":1220,"LpK":"0.07984778","PK":"0.03219243","netAbs":"0.71060855","ac":"0.55137068","cuts":{"7/8":{"z":1684,"late":1222,"aff":2464,"P1":2499,"H64":2516,"HQ64":2516,"P64":2724,"CQ64":2728},"13/16":{"z":1522,"late":2746,"aff":1641,"P1":1689,"H64":1718,"HQ64":1718,"P64":2094,"CQ64":2116},"3/4":{"z":1375,"late":4597,"aff":647,"P1":730,"H64":744,"HQ64":744,"P64":1254,"CQ64":1300}}},{"a":1031,"B":2063,"p":"tent","c":"DB28","J":7,"B0":-2989775164,"allD":274247146,"evenD":304607214,"Y":605938152,"Lp":333872698,"D":341747554,"P":165845503,"LpK":"0.06621944","PK":"0.03289336","netAbs":"0.70829070","ac":"0.54676307","cuts":{"7/8":{"z":1684,"late":1222,"aff":291240482,"P1":295297194,"H64":294211432,"HQ64":296565062,"P64":315996528,"CQ64":316284620},"13/16":{"z":1522,"late":2746,"aff":174414503,"P1":180211791,"H64":181097398,"HQ64":185566002,"P64":235836754,"CQ64":238486632},"3/4":{"z":1375,"late":4597,"aff":19048217,"P1":34659942,"H64":26157723,"HQ64":33304596,"P64":109816981,"CQ64":115549492}}},{"a":2039,"B":4079,"p":"flat","c":"DB28","J":8,"B0":-67915,"allD":10528,"evenD":11234,"Y":17332,"Lp":11836,"D":12116,"P":3402,"LpK":"0.11606095","PK":"0.03335919","netAbs":"0.70473616","ac":"0.54100285","cuts":{"7/8":{"z":3284,"late":4590,"aff":9685,"P1":9767,"H64":9746,"HQ64":9746,"P64":10138,"CQ64":10178},"13/16":{"z":2947,"late":8983,"aff":7267,"P1":7417,"H64":7344,"HQ64":7344,"P64":8011,"CQ64":8078},"3/4":{"z":2644,"late":15953,"aff":3431,"P1":3615,"H64":3532,"HQ64":3532,"P64":4486,"CQ64":4580}}},{"a":2039,"B":4079,"p":"tent","c":"DB28","J":8,"B0":-36462420401,"allD":4777884226,"evenD":5156166970,"Y":8354714946,"Lp":5475348626,"D":5621107330,"P":1788415360,"LpK":"0.10324400","PK":"0.03372263","netAbs":"0.70531025","ac":"0.54244321","cuts":{"7/8":{"z":3284,"late":4590,"aff":4759634123,"P1":4796721694,"H64":4759264698,"HQ64":4791128738,"P64":4959457939,"CQ64":4975969984},"13/16":{"z":2947,"late":8983,"aff":3355418336,"P1":3442392867,"H64":3343733444,"HQ64":3400549514,"P64":3776797847,"CQ64":3813281824},"3/4":{"z":2644,"late":15953,"aff":990712808,"P1":1103254389,"H64":960012520,"HQ64":1053187230,"P64":1616677863,"CQ64":1671668344}}},{"a":2053,"B":4111,"p":"flat","c":"EXT","J":8,"B0":-69879,"allD":10070,"evenD":10790,"Y":17022,"Lp":11410,"D":11686,"P":3476,"LpK":"0.11028446","PK":"0.03359762","netAbs":"0.70433049","ac":"0.53985070","cuts":{"7/8":{"z":3308,"late":4660,"aff":9208,"P1":9282,"H64":9282,"HQ64":9282,"P64":9694,"CQ64":9738},"13/16":{"z":2968,"late":9111,"aff":6768,"P1":6912,"H64":6854,"HQ64":6854,"P64":7509,"CQ64":7582},"3/4":{"z":2663,"late":15911,"aff":2994,"P1":3152,"H64":3104,"HQ64":3104,"P64":4041,"CQ64":4132}}},{"a":2053,"B":4111,"p":"tent","c":"EXT","J":8,"B0":-38093848880,"allD":4592431075,"evenD":4981910927,"Y":8292284091,"Lp":5318740899,"D":5462528495,"P":1849926508,"LpK":"0.09726164","PK":"0.03382885","netAbs":"0.70422808","ac":"0.54020875","cuts":{"7/8":{"z":3308,"late":4660,"aff":4571625739,"P1":4608037268,"H64":4575099343,"HQ64":4607909121,"P64":4780389482,"CQ64":4798008525},"13/16":{"z":2968,"late":9111,"aff":3141917299,"P1":3238606507,"H64":3133708818,"HQ64":3192255305,"P64":3557401741,"CQ64":3595915299},"3/4":{"z":2663,"late":15911,"aff":775353225,"P1":875760400,"H64":746088441,"HQ64":840801405,"P64":1399019639,"CQ64":1448736441}}},{"a":2063,"B":4127,"p":"flat","c":"EXT","J":8,"B0":-69663,"allD":10724,"evenD":11436,"Y":17658,"Lp":12048,"D":12324,"P":3467,"LpK":"0.11573289","PK":"0.03330395","netAbs":"0.70617777","ac":"0.54173642","cuts":{"7/8":{"z":3322,"late":4646,"aff":9832,"P1":9901,"H64":9894,"HQ64":9894,"P64":10323,"CQ64":10368},"13/16":{"z":2980,"late":9073,"aff":7405,"P1":7543,"H64":7492,"HQ64":7492,"P64":8183,"CQ64":8258},"3/4":{"z":2674,"late":16073,"aff":3522,"P1":3672,"H64":3616,"HQ64":3616,"P64":4569,"CQ64":4660}}},{"a":2063,"B":4127,"p":"tent","c":"EXT","J":8,"B0":-38294183170,"allD":4915463053,"evenD":5303754445,"Y":8639296679,"Lp":5640938665,"D":5784513057,"P":1861916813,"LpK":"0.10178995","PK":"0.03359803","netAbs":"0.70566025","ac":"0.54189814","cuts":{"7/8":{"z":3322,"late":4646,"aff":4888602003,"P1":4923517312,"H64":4887357233,"HQ64":4920279867,"P64":5102617425,"CQ64":5119230559},"13/16":{"z":2980,"late":9073,"aff":3458451284,"P1":3553437750,"H64":3449936258,"HQ64":3508670877,"P64":3884699312,"CQ64":3921641557},"3/4":{"z":2674,"late":16073,"aff":1009499689,"P1":1106162377,"H64":971199334,"HQ64":1066265077,"P64":1623843554,"CQ64":1679318527}}},{"a":2069,"B":4139,"p":"flat","c":"EXT","J":8,"B0":-70508,"allD":9970,"evenD":10738,"Y":17178,"Lp":11374,"D":11670,"P":3604,"LpK":"0.10870167","PK":"0.03444354","netAbs":"0.70403379","ac":"0.54140035","cuts":{"7/8":{"z":3331,"late":4474,"aff":9272,"P1":9378,"H64":9336,"HQ64":9336,"P64":9726,"CQ64":9758},"13/16":{"z":2988,"late":9253,"aff":6662,"P1":6802,"H64":6754,"HQ64":6754,"P64":7455,"CQ64":7520},"3/4":{"z":2681,"late":16157,"aff":2792,"P1":2910,"H64":2904,"HQ64":2904,"P64":3883,"CQ64":3988}}},{"a":2069,"B":4139,"p":"tent","c":"EXT","J":8,"B0":-38990908275,"allD":4407073343,"evenD":4824754717,"Y":8278448919,"Lp":5167272355,"D":5318659723,"P":1935687788,"LpK":"0.09223044","PK":"0.03455001","netAbs":"0.70158936","ac":"0.53856753","cuts":{"7/8":{"z":3331,"late":4474,"aff":4473518672,"P1":4515371094,"H64":4473080877,"HQ64":4505154349,"P64":4665249221,"CQ64":4675908275},"13/16":{"z":2988,"late":9253,"aff":2932350075,"P1":3004364545,"H64":2924138389,"HQ64":2986655209,"P64":3363289554,"CQ64":3394616083},"3/4":{"z":2681,"late":16157,"aff":490268032,"P1":583566021,"H64":460518701,"HQ64":558960869,"P64":1137302825,"CQ64":1204719653}}},{"a":2081,"B":4177,"p":"flat","c":"EXT","J":8,"B0":-71698,"allD":10444,"evenD":11186,"Y":17734,"Lp":11808,"D":12100,"P":3645,"LpK":"0.11080023","PK":"0.03420282","netAbs":"0.70529968","ac":"0.54342545","cuts":{"7/8":{"z":3360,"late":4607,"aff":9635,"P1":9716,"H64":9686,"HQ64":9686,"P64":10111,"CQ64":10146},"13/16":{"z":3014,"late":9458,"aff":6985,"P1":7109,"H64":7066,"HQ64":7066,"P64":7788,"CQ64":7852},"3/4":{"z":2704,"late":16030,"aff":3324,"P1":3460,"H64":3422,"HQ64":3422,"P64":4393,"CQ64":4496}}},{"a":2081,"B":4177,"p":"tent","c":"EXT","J":8,"B0":-40497182901,"allD":4688863824,"evenD":5107896690,"Y":8688252694,"Lp":5451596528,"D":5610857256,"P":1999694435,"LpK":"0.09360070","PK":"0.03433358","netAbs":"0.70243555","ac":"0.53951916","cuts":{"7/8":{"z":3360,"late":4607,"aff":4717096929,"P1":4756294609,"H64":4708230916,"HQ64":4741587800,"P64":4921357062,"CQ64":4934979462},"13/16":{"z":3014,"late":9458,"aff":3115443766,"P1":3185004489,"H64":3100441344,"HQ64":3164671880,"P64":3571508176,"CQ64":3606734150},"3/4":{"z":2704,"late":16030,"aff":759398570,"P1":878026384,"H64":720626774,"HQ64":819791032,"P64":1412001706,"CQ64":1468681440}}},{"a":2083,"B":4177,"p":"flat","c":"EXT","J":8,"B0":-71582,"allD":10878,"evenD":11588,"Y":17964,"Lp":12214,"D":12478,"P":3543,"LpK":"0.11468278","PK":"0.03326683","netAbs":"0.70655536","ac":"0.54347895","cuts":{"7/8":{"z":3360,"late":4606,"aff":10025,"P1":10078,"H64":10090,"HQ64":10090,"P64":10564,"CQ64":10606},"13/16":{"z":3014,"late":9457,"aff":7373,"P1":7492,"H64":7456,"HQ64":7456,"P64":8208,"CQ64":8270},"3/4":{"z":2704,"late":16029,"aff":3712,"P1":3866,"H64":3806,"HQ64":3806,"P64":4865,"CQ64":4950}}},{"a":2083,"B":4177,"p":"tent","c":"EXT","J":8,"B0":-40393761375,"allD":5049462177,"evenD":5443913675,"Y":8971862951,"Lp":5793023701,"D":5945020953,"P":1961200387,"LpK":"0.09958923","PK":"0.03371546","netAbs":"0.70582927","ac":"0.54283284","cuts":{"7/8":{"z":3360,"late":4606,"aff":5038516132,"P1":5077995117,"H64":5037323049,"HQ64":5070873909,"P64":5267070981,"CQ64":5282688583},"13/16":{"z":3014,"late":9457,"aff":3438160425,"P1":3535969306,"H64":3424737299,"HQ64":3487857063,"P64":3905692713,"CQ64":3937853775},"3/4":{"z":2704,"late":16029,"aff":1077391359,"P1":1186894724,"H64":1039642840,"HQ64":1137212673,"P64":1762898930,"CQ64":1816367511}}},{"a":2087,"B":4177,"p":"flat","c":"EXT","J":8,"B0":-71529,"allD":10836,"evenD":11550,"Y":17894,"Lp":12176,"D":12440,"P":3529,"LpK":"0.11447297","PK":"0.03317798","netAbs":"0.70634839","ac":"0.54375904","cuts":{"7/8":{"z":3361,"late":4507,"aff":10050,"P1":10104,"H64":10106,"HQ64":10106,"P64":10580,"CQ64":10616},"13/16":{"z":3015,"late":9457,"aff":7335,"P1":7454,"H64":7426,"HQ64":7426,"P64":8150,"CQ64":8222},"3/4":{"z":2705,"late":16029,"aff":3674,"P1":3828,"H64":3774,"HQ64":3774,"P64":4807,"CQ64":4908}}},{"a":2087,"B":4177,"p":"tent","c":"EXT","J":8,"B0":-40319329201,"allD":5013039217,"evenD":5409400431,"Y":8913635741,"Lp":5756837541,"D":5907929245,"P":1950298262,"LpK":"0.09921948","PK":"0.03361352","netAbs":"0.70557565","ac":"0.54317724","cuts":{"7/8":{"z":3361,"late":4507,"aff":5037050377,"P1":5076880523,"H64":5028547336,"HQ64":5061889109,"P64":5260879366,"CQ64":5273357053},"13/16":{"z":3015,"late":9457,"aff":3401888847,"P1":3499642465,"H64":3398107847,"HQ64":3461157115,"P64":3852239019,"CQ64":3890126133},"3/4":{"z":2705,"late":16029,"aff":1044290935,"P1":1153715176,"H64":1009761423,"HQ64":1107528629,"P64":1716394076,"CQ64":1777667241}}},{"a":2089,"B":4201,"p":"flat","c":"EXT","J":8,"B0":-73024,"allD":10278,"evenD":11040,"Y":17734,"Lp":11666,"D":11974,"P":3728,"LpK":"0.10823671","PK":"0.03458824","netAbs":"0.70533286","ac":"0.54387328","cuts":{"7/8":{"z":3379,"late":4592,"aff":9502,"P1":9585,"H64":9568,"HQ64":9568,"P64":10019,"CQ64":10060},"13/16":{"z":3030,"late":9567,"aff":6781,"P1":6927,"H64":6872,"HQ64":6872,"P64":7591,"CQ64":7656},"3/4":{"z":2717,"late":15980,"aff":3218,"P1":3347,"H64":3328,"HQ64":3328,"P64":4348,"CQ64":4436}}},{"a":2089,"B":4201,"p":"tent","c":"EXT","J":8,"B0":-41854022581,"allD":4567186877,"evenD":5000290095,"Y":8694557341,"Lp":5346027801,"D":5513146349,"P":2063685232,"LpK":"0.08960810","PK":"0.03459071","netAbs":"0.70212685","ac":"0.53911878","cuts":{"7/8":{"z":3379,"late":4592,"aff":4615424958,"P1":4655839666,"H64":4612351811,"HQ64":4645688457,"P64":4834027397,"CQ64":4847825875},"13/16":{"z":3030,"late":9567,"aff":2961847271,"P1":3037166893,"H64":2954366753,"HQ64":3018931581,"P64":3416373216,"CQ64":3451942127},"3/4":{"z":2717,"late":15980,"aff":637557119,"P1":762720020,"H64":606526161,"HQ64":705588363,"P64":1330090750,"CQ64":1381836853}}},{"a":2099,"B":4201,"p":"flat","c":"EXT","J":8,"B0":-72954,"allD":10110,"evenD":10876,"Y":17564,"Lp":11510,"D":11810,"P":3727,"LpK":"0.10712825","PK":"0.03468870","netAbs":"0.70525446","ac":"0.54424186","cuts":{"7/8":{"z":3380,"late":4592,"aff":9338,"P1":9421,"H64":9402,"HQ64":9402,"P64":9853,"CQ64":9888},"13/16":{"z":3032,"late":9567,"aff":6617,"P1":6763,"H64":6692,"HQ64":6692,"P64":7395,"CQ64":7456},"3/4":{"z":2719,"late":15783,"aff":3171,"P1":3296,"H64":3268,"HQ64":3268,"P64":4249,"CQ64":4342}}},{"a":2099,"B":4201,"p":"tent","c":"EXT","J":8,"B0":-41660704378,"allD":4479315928,"evenD":4912341252,"Y":8599337400,"Lp":5262051312,"D":5424345272,"P":2060010736,"LpK":"0.08875926","PK":"0.03474786","netAbs":"0.70216872","ac":"0.53957371","cuts":{"7/8":{"z":3380,"late":4592,"aff":4526623881,"P1":4567038589,"H64":4524276181,"HQ64":4557697976,"P64":4747470748,"CQ64":4760251076},"13/16":{"z":3032,"late":9567,"aff":2875117242,"P1":2950343672,"H64":2856111046,"HQ64":2920808024,"P64":3313668801,"CQ64":3348569838},"3/4":{"z":2719,"late":15783,"aff":632527005,"P1":753072556,"H64":592646433,"HQ64":691488646,"P64":1294623291,"CQ64":1356255582}}},{"a":2111,"B":4229,"p":"flat","c":"EXT","J":8,"B0":-73508,"allD":10950,"evenD":11686,"Y":18188,"Lp":12326,"D":12590,"P":3619,"LpK":"0.11331426","PK":"0.03326986","netAbs":"0.70694175","ac":"0.54573631","cuts":{"7/8":{"z":3402,"late":4720,"aff":10068,"P1":10128,"H64":10128,"HQ64":10128,"P64":10629,"CQ64":10666},"13/16":{"z":3051,"late":9594,"aff":7389,"P1":7488,"H64":7472,"HQ64":7472,"P64":8239,"CQ64":8310},"3/4":{"z":2737,"late":16024,"aff":3806,"P1":3941,"H64":3912,"HQ64":3912,"P64":4930,"CQ64":5032}}},{"a":2111,"B":4229,"p":"tent","c":"EXT","J":8,"B0":-42528066854,"allD":5132906598,"evenD":5547244170,"Y":9216521580,"Lp":5912169618,"D":6068823530,"P":2041807491,"LpK":"0.09714334","PK":"0.03354911","netAbs":"0.70537802","ac":"0.54404003","cuts":{"7/8":{"z":3402,"late":4720,"aff":5132003435,"P1":5179363937,"H64":5127183749,"HQ64":5161779844,"P64":5384678939,"CQ64":5400378954},"13/16":{"z":3051,"late":9594,"aff":3467705618,"P1":3550260525,"H64":3452820309,"HQ64":3518554204,"P64":3946430323,"CQ64":3987360618},"3/4":{"z":2737,"late":16024,"aff":1100227674,"P1":1218557295,"H64":1064586912,"HQ64":1166072312,"P64":1777969343,"CQ64":1843258076}}},{"a":2113,"B":4229,"p":"flat","c":"EXT","J":8,"B0":-73483,"allD":10930,"evenD":11666,"Y":18162,"Lp":12306,"D":12570,"P":3616,"LpK":"0.11320135","PK":"0.03326313","netAbs":"0.70691371","ac":"0.54576381","cuts":{"7/8":{"z":3402,"late":4720,"aff":10048,"P1":10108,"H64":10112,"HQ64":10112,"P64":10601,"CQ64":10640},"13/16":{"z":3051,"late":9594,"aff":7369,"P1":7468,"H64":7444,"HQ64":7444,"P64":8205,"CQ64":8274},"3/4":{"z":2737,"late":16024,"aff":3786,"P1":3921,"H64":3898,"HQ64":3898,"P64":4895,"CQ64":4990}}},{"a":2113,"B":4229,"p":"tent","c":"EXT","J":8,"B0":-42489118343,"allD":5114971464,"evenD":5528864108,"Y":9193694726,"Lp":5893412212,"D":6049863372,"P":2039361631,"LpK":"0.09695710","PK":"0.03355112","netAbs":"0.70534844","ac":"0.54400547","cuts":{"7/8":{"z":3402,"late":4720,"aff":5113043277,"P1":5160403779,"H64":5111924378,"HQ64":5146474212,"P64":5361438695,"CQ64":5377339042},"13/16":{"z":3051,"late":9594,"aff":3449149034,"P1":3531681935,"H64":3430382439,"HQ64":3496345424,"P64":3918540563,"CQ64":3958803570},"3/4":{"z":2737,"late":16024,"aff":1083237627,"P1":1201521306,"H64":1053724971,"HQ64":1155377384,"P64":1749238630,"CQ64":1810653700}}}],"h2BankShells":[{"N":1395,"L":10,"h":19,"c":288,"orders":[],"Dc1":229,"Dh1":-886,"boundary":-3427,"seriesNeg1":0,"bestM":512,"bestTM":"9.6484","bestTMq":"1235/128","gateRatio":"0.000137","absY":9737,"innerFringe":53415,"sqD":67,"railsC":{"1":2056,"11":-1243,"5":-771,"7":187},"railsCNoSq":{"1":2123,"11":-1243,"5":-771,"7":187},"offsetAlt":3427,"primeRankAlt":1241,"pm2Pos":5,"pm2Neg":6,"mTurn":481,"panelsL1":18538},{"N":1396,"L":10,"h":19,"c":289,"orders":[],"Dc1":6109,"Dh1":1210,"boundary":2847,"seriesNeg1":0,"bestM":512,"bestTM":"2900.3594","bestTMq":"185623/64","gateRatio":"0.041198","absY":11915,"innerFringe":48211,"sqD":67,"railsC":{"1":-804,"11":3114,"5":4061,"7":-262},"railsCNoSq":{"1":-737,"11":3114,"5":4061,"7":-262},"offsetAlt":-2847,"primeRankAlt":-2119,"pm2Pos":13,"pm2Neg":2,"mTurn":481,"panelsL1":23072},{"N":2000,"L":10,"h":22,"c":414,"orders":[],"Dc1":-2692,"Dh1":-622,"boundary":117,"seriesNeg1":0,"bestM":512,"bestTM":"509.1055","bestTMq":"130331/256","gateRatio":"0.003524","absY":23985,"innerFringe":118545,"sqD":88,"railsC":{"1":-1578,"11":3996,"5":-5659,"7":549},"railsCNoSq":{"1":-1490,"11":3996,"5":-5659,"7":549},"offsetAlt":117,"primeRankAlt":6447,"pm2Pos":13,"pm2Neg":8,"mTurn":689,"panelsL1":38077},{"N":2310,"L":10,"h":23,"c":478,"orders":[],"Dc1":18040,"Dh1":2208,"boundary":-4206,"seriesNeg1":0,"bestM":512,"bestTM":"165.2500","bestTMq":"661/4","gateRatio":"0.000858","absY":38556,"innerFringe":152228,"sqD":101,"railsC":{"1":5842,"11":9128,"5":4336,"7":-1266},"railsCNoSq":{"1":5943,"11":9128,"5":4336,"7":-1266},"offsetAlt":4206,"primeRankAlt":1982,"pm2Pos":12,"pm2Neg":6,"mTurn":795,"panelsL1":65276},{"N":2792,"L":11,"h":25,"c":578,"orders":[],"Dc1":195,"Dh1":1424,"boundary":3311,"seriesNeg1":0,"bestM":1024,"bestTM":"3642.9531","bestTMq":"233149/64","gateRatio":"0.014245","absY":50353,"innerFringe":226077,"sqD":118,"railsC":{"1":-1439,"11":-4205,"5":4370,"7":1469},"railsCNoSq":{"1":-1321,"11":-4205,"5":4370,"7":1469},"offsetAlt":-3311,"primeRankAlt":5405,"pm2Pos":17,"pm2Neg":6,"mTurn":961,"panelsL1":86992},{"N":3000,"L":11,"h":26,"c":621,"orders":[],"Dc1":25229,"Dh1":549,"boundary":19244,"seriesNeg1":0,"bestM":1024,"bestTM":"19266.3809","bestTMq":"9864387/512","gateRatio":"0.065227","absY":67304,"innerFringe":259102,"sqD":123,"railsC":{"1":1858,"11":11184,"5":14382,"7":-2195},"railsCNoSq":{"1":1981,"11":11184,"5":14382,"7":-2195},"offsetAlt":19244,"primeRankAlt":7774,"pm2Pos":21,"pm2Neg":4,"mTurn":1033,"panelsL1":89711},{"N":3275,"L":11,"h":27,"c":677,"orders":[],"Dc1":-22784,"Dh1":-564,"boundary":7407,"seriesNeg1":0,"bestM":1024,"bestTM":"7631.9258","bestTMq":"1953773/256","gateRatio":"0.021656","absY":72473,"innerFringe":332563,"sqD":137,"railsC":{"1":3027,"11":-14993,"5":-2616,"7":-8202},"railsCNoSq":{"1":3164,"11":-14993,"5":-2616,"7":-8202},"offsetAlt":-7407,"primeRankAlt":6567,"pm2Pos":17,"pm2Neg":10,"mTurn":1129,"panelsL1":113199},{"N":5000,"L":12,"h":32,"c":1034,"orders":[],"Dc1":-39823,"Dh1":-5995,"boundary":861,"seriesNeg1":0,"bestM":1024,"bestTM":"2117.5254","bestTMq":"1084173/512","gateRatio":"0.002813","absY":149775,"innerFringe":750725,"sqD":201,"railsC":{"1":-9635,"11":-5917,"5":817,"7":-25088},"railsCNoSq":{"1":-9434,"11":-5917,"5":817,"7":-25088},"offsetAlt":861,"primeRankAlt":29849,"pm2Pos":21,"pm2Neg":4,"mTurn":1723,"panelsL1":250264},{"N":7500,"L":12,"h":37,"c":1552,"orders":[],"Dc1":-27781,"Dh1":-3070,"boundary":-40822,"seriesNeg1":0,"bestM":2048,"bestTM":"558.0381","bestTMq":"571431/1024","gateRatio":"0.000329","absY":304274,"innerFringe":1790628,"sqD":288,"railsC":{"1":5048,"11":-28249,"5":2863,"7":-7443},"railsCNoSq":{"1":5336,"11":-28249,"5":2863,"7":-7443},"offsetAlt":40822,"primeRankAlt":18434,"pm2Pos":24,"pm2Neg":13,"mTurn":2585,"panelsL1":501353},{"N":10000,"L":13,"h":42,"c":2069,"orders":[2],"Dc1":48805,"Dh1":6438,"boundary":-40285,"seriesNeg1":1533,"bestM":2048,"bestTM":"2118.3057","bestTMq":"2169145/1024","gateRatio":"0.000762","absY":576413,"innerFringe":3215353,"sqD":369,"railsC":{"1":-27575,"11":62038,"5":41606,"7":-27264},"railsCNoSq":{"1":-27206,"11":62038,"5":41606,"7":-27264},"offsetAlt":-40285,"primeRankAlt":3227,"pm2Pos":35,"pm2Neg":21,"mTurn":3447,"panelsL1":963372},{"N":15000,"L":13,"h":49,"c":3103,"orders":[],"Dc1":3432,"Dh1":10936,"boundary":-112587,"seriesNeg1":0,"bestM":4096,"bestTM":"1086.5635","bestTMq":"1112641/1024","gateRatio":"0.000174","absY":1083719,"innerFringe":7023915,"sqD":540,"railsC":{"1":-38131,"11":44851,"5":39686,"7":-42974},"railsCNoSq":{"1":-37591,"11":44851,"5":39686,"7":-42974},"offsetAlt":112587,"primeRankAlt":284093,"pm2Pos":37,"pm2Neg":20,"mTurn":5171,"panelsL1":2054691},{"N":19180,"L":13,"h":55,"c":3968,"orders":[2],"Dc1":101866,"Dh1":15138,"boundary":-30880,"seriesNeg1":11833,"bestM":4096,"bestTM":"4493.3296","bestTMq":"9202339/2048","gateRatio":"0.000439","absY":1542088,"innerFringe":11466288,"sqD":667,"railsC":{"1":39342,"11":-39024,"5":-25502,"7":127050},"railsCNoSq":{"1":40009,"11":-39024,"5":-25502,"7":127050},"offsetAlt":30880,"primeRankAlt":-44954,"pm2Pos":49,"pm2Neg":22,"mTurn":6613,"panelsL1":3431020},{"N":20000,"L":14,"h":55,"c":4138,"orders":[2],"Dc1":105722,"Dh1":-65689,"boundary":-151053,"seriesNeg1":-5190,"bestM":4096,"bestTM":"578.5933","bestTMq":"1184959/2048","gateRatio":"0.000056","absY":1931163,"innerFringe":12596935,"sqD":694,"railsC":{"1":-34884,"11":193711,"5":49308,"7":-102413},"railsCNoSq":{"1":-34190,"11":193711,"5":49308,"7":-102413},"offsetAlt":151053,"primeRankAlt":171543,"pm2Pos":48,"pm2Neg":32,"mTurn":6895,"panelsL1":4058395},{"N":30030,"L":14,"h":65,"c":6213,"orders":[2],"Dc1":-251046,"Dh1":-185125,"boundary":576844,"seriesNeg1":5721,"bestM":8192,"bestTM":"577039.4587","bestTMq":"2363553623/4096","gateRatio":"0.024779","absY":3724948,"innerFringe":27827048,"sqD":1004,"railsC":{"1":-187635,"11":-41669,"5":123644,"7":-145386},"railsCNoSq":{"1":-186631,"11":-41669,"5":123644,"7":-145386},"offsetAlt":-576844,"primeRankAlt":412692,"pm2Pos":85,"pm2Neg":19,"mTurn":10355,"panelsL1":8698310}],"h2SixUnitShells":[{"N":1395,"h":3,"c":288,"orders":[2],"boundary":1787,"seriesNeg1":-705,"bestTM":"2224.1641","gateRatio":"0.031616"},{"N":1396,"h":3,"c":289,"orders":[2],"boundary":7650,"seriesNeg1":-2076,"bestTM":"7675.9766","gateRatio":"0.109034"},{"N":2000,"h":3,"c":414,"orders":[2,3],"boundary":3072,"seriesNeg1":-135,"bestTM":"3499.4844","gateRatio":"0.024222"},{"N":2310,"h":3,"c":478,"orders":[2,3],"boundary":11858,"seriesNeg1":3786,"bestTM":"12706.5742","gateRatio":"0.065994"},{"N":2792,"h":3,"c":578,"orders":[2,3],"boundary":-5968,"seriesNeg1":361,"bestTM":"905.2148","gateRatio":"0.003540"},{"N":3000,"h":3,"c":621,"orders":[2,3],"boundary":28792,"seriesNeg1":317,"bestTM":"28795.2305","gateRatio":"0.097488"},{"N":3275,"h":3,"c":677,"orders":[2,3],"boundary":-19604,"seriesNeg1":-1758,"bestTM":"204.1738","gateRatio":"0.000579"}],"h2GuardLeg":{"c_113":{"1395":{"D_exact":-726,"D_no_sq_debit":-659,"c":113,"interior_squares_dropped":67,"rail_1_exact":1582,"rail_1_no_sq":1649,"rails_5_7_11_unchanged":true},"1396":{"D_exact":1806,"D_no_sq_debit":1873,"c":113,"interior_squares_dropped":67,"rail_1_exact":-1747,"rail_1_no_sq":-1680,"rails_5_7_11_unchanged":true},"corruption_hidden_in_diff":true,"diff_exact":2532,"diff_no_sq_debit":2532},"c_T_div_4":{"1395":{"D_exact":229,"D_no_sq_debit":296,"c":288,"interior_squares_dropped":67,"rail_1_exact":2056,"rail_1_no_sq":2123,"rails_5_7_11_unchanged":true},"1396":{"D_exact":6109,"D_no_sq_debit":6176,"c":289,"interior_squares_dropped":67,"rail_1_exact":-804,"rail_1_no_sq":-737,"rails_5_7_11_unchanged":true},"corruption_hidden_in_diff":true,"diff_exact":5880,"diff_no_sq_debit":5880}},"h2Summary":{"sumAbsY":9586703,"sumInnerFringe":65861033,"sumBestTM":"622117.4373","sumBestTMq":"2548193023/4096","ratioAbsY":"15.4098","ratioInner":"105.8659","sumAbsBoundary":993891,"sumMax0Boundary":610631,"maxGateRatio":"0.065227","minGateRatio":"0.000056","pileupsRepaired":570,"pileupPos2":397,"pileupNeg2":173,"geronoPairs":3559,"noCurvErrors":963,"offsetAltMismatch":10,"primeRankMismatch":14,"n30030Z":{"-1":"576844/1","-1/2":"1027567/4","0":"-65921/1","1":"-720128/1"},"n30030Lens7":{"Q_plus_0":"0/1","Q_plus_3":"5/1","Q_plus_neg2":"0/1","Q_plus_pos2":"1/1","distinguishes_pos2_vs_neg2":true,"e_zero_at_k2_fails_abs_le_1_q":"-3/1","fails_abs_le_1_at_3":true,"fails_w0_eq_1":true,"raw_Qplus_charge_drops_Dc1_q":"-256767/1"},"n30030Spread":"1308414/1","n30030TwoPanelsL1":17396620},"h2Phi6ByR":[{"r":2,"C":0,"coeff":-2,"leak":false},{"r":3,"C":0,"coeff":0,"leak":false},{"r":4,"C":-1,"coeff":6,"leak":true},{"r":5,"C":-4,"coeff":16,"leak":true},{"r":6,"C":-10,"coeff":30,"leak":true},{"r":7,"C":-20,"coeff":48,"leak":true},{"r":8,"C":-35,"coeff":70,"leak":true},{"r":9,"C":-56,"coeff":96,"leak":true},{"r":10,"C":-84,"coeff":126,"leak":true},{"r":11,"C":-120,"coeff":160,"leak":true},{"r":12,"C":-165,"coeff":198,"leak":true}],"fiveUpControls":[{"pair":"H_4 (27,648) / S_5 (34,560)","ratio":"0.71640497","note":"Hyperfactorial vs superfactorial matched scale"},{"pair":"6^6 (46,656) / 8! (40,320)","ratio":"3.1084311","note":"Pure power vs factorial anchor"},{"pair":"5^5 (3,125) / 7! (5,040)","ratio":"4.2886146","note":"Pure power vs factorial anchor"}]};
+
+  // ==================== SHARED UTILITIES ====================
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const fmtInt = (n) => {
+    const neg = n < 0;
+    const s = String(neg ? -n : n);
+    return (neg ? "−" : "") + s.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  };
+  const fmtBig = (b) => {
+    const neg = b < 0n;
+    const s = (neg ? -b : b).toString();
+    return (neg ? "−" : "") + s.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  };
+  const fmtBigCompact = (b, maxLen = 28) => {
+    const s = b.toString();
+    if (s.length <= maxLen) return fmtBig(b);
+    return `${s.slice(0, 10)}…${s.slice(-8)} (${s.length} digits)`;
+  };
+  const gcdBig = (a, b) => {
+    a = a < 0n ? -a : a;
+    b = b < 0n ? -b : b;
+    while (b !== 0n) { const t = a % b; a = b; b = t; }
+    return a === 0n ? 1n : a;
+  };
+  const isqrtBig = (n) => {
+    if (n <= 0n) return 0n;
+    if (n < 2n) return n;
+    let x = 1n << BigInt((n.toString(2).length + 1) >> 1);
+    while (true) {
+      const y = (x + n / x) >> 1n;
+      if (y >= x) return x;
+      x = y;
+    }
+  };
+  const fracAdd = (a, b) => {
+    const num = a[0] * b[1] + b[0] * a[1];
+    const den = a[1] * b[1];
+    const g = gcdBig(num, den);
+    return [num / g, den / g];
+  };
+  const fracMul = (a, b) => {
+    const num = a[0] * b[0];
+    const den = a[1] * b[1];
+    const g = gcdBig(num, den);
+    return [num / g, den / g];
+  };
+  const fracPow = (a, k) => {
+    let r = [1n, 1n];
+    for (let i = 0; i < k; i++) r = fracMul(r, a);
+    return r;
+  };
+  const fracFmt = (a) => (a[1] === 1n ? fmtBig(a[0]) : `${fmtBigCompact(a[0], 18)}/${fmtBigCompact(a[1], 18)}`);
+  const fracToDec = (a, digits = 6) => {
+    const neg = a[0] < 0n;
+    const num = neg ? -a[0] : a[0];
+    const scale = 10n ** BigInt(digits);
+    const scaled = (num * scale + a[1] / 2n) / a[1];
+    const whole = scaled / scale;
+    const frac = (scaled % scale).toString().padStart(digits, "0");
+    return (neg ? "−" : "") + whole.toString() + "." + frac;
+  };
+  const factBig = (n) => {
+    let r = 1n;
+    for (let i = 2n; i <= BigInt(n); i++) r *= i;
+    return r;
+  };
+  const primesUpTo = (lim) => {
+    const ps = [];
+    for (let x = 2; x <= lim; x++) {
+      let ok = true;
+      for (const p of ps) {
+        if (p * p > x) break;
+        if (x % p === 0) { ok = false; break; }
+      }
+      if (ok) ps.push(x);
+    }
+    return ps;
+  };
+  const FIRST_PRIMES = primesUpTo(200);
+  const binomBig = (n, k) => {
+    if (k < 0 || k > n) return 0n;
+    let r = 1n;
+    for (let i = 1; i <= k; i++) r = (r * BigInt(n - k + i)) / BigInt(i);
+    return r;
+  };
+  const bitLen = (b) => (b <= 0n ? 0 : b.toString(2).length);
+  const svgEl = (tag, attrs = {}, text = null) => {
+    const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, String(v));
+    if (text !== null) el.textContent = String(text);
+    return el;
+  };
+
+  // ==================== TAB SWITCHING ====================
+  const tabBtns = Array.from(document.querySelectorAll(".lab-tabs button[data-tab]"));
+  const tabPanels = {
+    grid: $("panel-grid"),
+    twin: $("panel-twin"),
+    tail9: $("panel-tail9"),
+    fiveup: $("panel-fiveup"),
+  };
+  function setTab(key) {
+    if (!tabPanels[key]) key = "grid";
+    tabBtns.forEach((btn) => btn.setAttribute("aria-selected", btn.dataset.tab === key ? "true" : "false"));
+    Object.entries(tabPanels).forEach(([k, p]) => p.classList.toggle("hidden", k !== key));
+    if (location.hash.replace("#", "") !== key) history.replaceState(null, "", "#" + key);
+  }
+  tabBtns.forEach((btn) => btn.addEventListener("click", () => setTab(btn.dataset.tab)));
+  const initialHash = location.hash.replace("#", "");
+  if (tabPanels[initialHash]) setTab(initialHash);
+
+  // ==================== TAB 1: COORDINATE GRID #010/#013 ====================
+  const gridState = { A: 30, t: 2, q: 3, rail: "all", bareCrt: false, selectedR: 7 };
+
+  function classifySlot(n, sqCut, owners) {
+    const hits = [];
+    for (const p of owners) {
+      if (n >= p && n % p === 0) hits.push(p);
+    }
+    const lpf = hits.length > 0 ? hits[0] : (n <= 1 ? null : n);
+    const isCompInCut = n > 1 && hits.length > 0 && hits[0] < n;
+    const isUnit = (n % 2 !== 0) && (n % 3 !== 0);
+    const mod12 = ((n % 12) + 12) % 12;
+    const chi4 = (n % 2 === 0) ? 0 : (n % 4 === 1 ? 1 : -1);
+    return { n, hits, lpf, isCompInCut, isSurvivor: n >= 2 && !isCompInCut, isUnit, mod12, chi4, sqCut };
+  }
+
+  function populateGridOwners() {
+    const U = gridState.A * (gridState.t + 1) - 1;
+    const sqCut = Number(isqrtBig(BigInt(Math.max(0, U))));
+    const owners = FIRST_PRIMES.filter((p) => p <= Math.max(2, sqCut));
+    const sel = $("gridQ");
+    const prev = gridState.q;
+    sel.innerHTML = owners.map((p) => `<option value="${p}">${p === 2 ? "2 (even carrier)" : `Pven q = ${p}`}</option>`).join("");
+    if (owners.includes(prev)) gridState.q = prev;
+    else gridState.q = owners.includes(3) ? 3 : owners[0];
+    sel.value = String(gridState.q);
+    return { U, sqCut, owners };
+  }
+
+  function renderGridWitness(slot, U, sqCut) {
+    const A = gridState.A;
+    const t = gridState.t;
+    const r = slot.n - A * t;
+    const q = gridState.q;
+    const uCof = Math.floor(slot.n / q);
+    const rem = slot.n - q * uCof;
+    const lpfText = slot.n < 2 ? "unit / zero (< 2)"
+      : slot.isSurvivor ? `Survivor (${slot.n} prime or LPF > ${sqCut})`
+      : `${slot.lpf} · ${slot.n / slot.lpf} (LPF = ${slot.lpf} ≤ ${sqCut})`;
+    const hitText = slot.hits.length === 0 ? "none ≤ √U" : slot.hits.join(", ");
+    const railTxt = slot.isUnit ? `rail ${slot.mod12} mod 12 · χ₄ = ${slot.chi4 > 0 ? "+1" : "−1"}` : `${slot.mod12} mod 12 (non-unit)`;
+    const crtNote = slot.hits.length >= 2
+      ? `<span class="pill-tag pill-bad">Bare CRT hits ${slot.hits.length}× (${hitText})</span>`
+      : (slot.hits.length === 1 ? `<span class="pill-tag pill-ok">Unique owner ${slot.hits[0]}</span>` : `<span class="pill-tag pill-ok">Unstruck survivor</span>`);
+
+    $("gridWitnessCard").innerHTML = `
+      <h3>Selected Tile: <code>n = ${slot.n}</code></h3>
+      <div class="mono-row"><span>#010 Wave Address</span><span>(${t}, ${r}) → ${A}·${t} + ${r}</span></div>
+      <div class="mono-row"><span>#013 Shear Witness (q=${q})</span><span>(${uCof}, ${rem}) → ${q}·${uCof} + ${rem}</span></div>
+      <div class="mono-row"><span>Square Cutoff</span><span>⌊√${U}⌋ = ${sqCut}</span></div>
+      <div class="mono-row"><span>Disjoint LPF Owner</span><span>${lpfText}</span></div>
+      <div class="mono-row"><span>All Owners ≤ √U</span><span>${hitText}</span></div>
+      <div class="mono-row"><span>Chiral Mod-12 Rail</span><span>${railTxt}</span></div>
+      <div style="margin-top:8px;">${crtNote}</div>
+    `;
+  }
+
+  function renderGrid() {
+    const { U, sqCut, owners } = populateGridOwners();
+    const A = gridState.A;
+    const t = gridState.t;
+    const startN = A * t;
+    const slots = [];
+    const ownerCounts = Object.fromEntries(owners.map((p) => [p, 0]));
+    const rawCounts = Object.fromEntries(owners.map((p) => [p, 0]));
+    const railCounts = { 1: 0, 5: 0, 7: 0, 11: 0 };
+    let disjointComposites = 0, rawStrikes = 0, multiHits = 0, survivors = 0;
+
+    for (let r = 0; r < A; r++) {
+      const sl = classifySlot(startN + r, sqCut, owners);
+      slots.push({ ...sl, r });
+      if (sl.isCompInCut) {
+        disjointComposites++;
+        ownerCounts[sl.lpf]++;
+      } else if (sl.isSurvivor) {
+        survivors++;
+      }
+      for (const p of sl.hits) {
+        if (sl.n > p) { rawStrikes++; rawCounts[p]++; }
+      }
+      if (sl.hits.filter((p) => sl.n > p).length >= 2) multiHits++;
+      if (railCounts[sl.mod12] !== undefined) railCounts[sl.mod12]++;
+    }
+
+    const activeQ = gridState.q;
+    const activeQOwned = ownerCounts[activeQ] || 0;
+    const activeQRaw = rawCounts[activeQ] || 0;
+    const selR = Math.min(gridState.selectedR, A - 1);
+    gridState.selectedR = selR;
+    const selSlot = slots[selR];
+
+    $("gridKpis").innerHTML = `
+      <div class="kpi-box violet"><b>[${startN}, ${U}]</b><small>Wave [A·t, A·(t+1))</small></div>
+      <div class="kpi-box amber"><b>${sqCut}</b><small>Square Cutoff ⌊√U⌋ (${owners.length} owners)</small></div>
+      <div class="kpi-box emerald"><b>${survivors}</b><small>Unstruck Survivors (prime / LPF &gt; √U)</small></div>
+      <div class="kpi-box"><b>${disjointComposites}</b><small>Disjoint Σ |H<sub>q</sub><sup>LPF</sup>|</small></div>
+      <div class="kpi-box ${multiHits > 0 ? "coral" : "emerald"}"><b>${rawStrikes} (+${rawStrikes - disjointComposites})</b><small>Raw CRT Strikes (${multiHits} multi-owner)</small></div>
+      <div class="kpi-box"><b>${railCounts[1]}/${railCounts[5]}/${railCounts[7]}/${railCounts[11]}</b><small>Mod-12 Rails 1 / 5 / 7 / 11</small></div>
+    `;
+
+    const selU = Math.floor(selSlot.n / activeQ);
+    const selRem = selSlot.n - activeQ * selU;
+    $("gridEqBox").textContent =
+      `Active #013 carrier equation:  n = A·t_wave + r_slot = q·u_cof + rem  ⟹  ` +
+      `${selSlot.n} = ${A}·${t} + ${selR} = ${activeQ}·${selU} + ${selRem}  ` +
+      `|  Owner q=${activeQ}: disjoint |H_${activeQ}^LPF| = ${activeQOwned} vs raw strikes = ${activeQRaw}`;
+
+    $("gridMatrixSub").textContent = `A = ${A}, t = ${t}, q = ${activeQ}, √U = ${sqCut}`;
+
+    // Render crisp SVG wave-tile matrix
+    const cols = A <= 12 ? 6 : (A <= 30 ? 10 : (A <= 60 ? 12 : 15));
+    const rows = Math.ceil(A / cols);
+    const padX = 12, padY = 12, gap = 5;
+    const tileW = Math.floor((840 - 2 * padX - (cols - 1) * gap) / cols);
+    const tileH = A <= 30 ? 64 : (A <= 60 ? 48 : 38);
+    const svgH = 2 * padY + rows * tileH + (rows - 1) * gap;
+    const svg = $("gridSvg");
+    svg.setAttribute("viewBox", `0 0 840 ${svgH}`);
+    svg.innerHTML = "";
+
+    const railFilter = gridState.rail;
+    const matchesFilter = (sl) => {
+      if (railFilter === "all") return true;
+      if (railFilter === "units") return sl.isUnit;
+      if (railFilter === "survivor") return sl.isSurvivor;
+      return String(sl.mod12) === railFilter;
+    };
+
+    slots.forEach((sl) => {
+      const col = sl.r % cols;
+      const row = Math.floor(sl.r / cols);
+      const x = padX + col * (tileW + gap);
+      const y = padY + row * (tileH + gap);
+      const uCof = Math.floor(sl.n / activeQ);
+      const rem = sl.n - activeQ * uCof;
+      const divByQ = sl.n >= activeQ && rem === 0 && sl.n > activeQ;
+      const isOwnedByQ = sl.isCompInCut && sl.lpf === activeQ;
+      const isMulti = sl.hits.filter((p) => sl.n > p).length >= 2;
+      const isSel = sl.r === selR;
+      const dim = !matchesFilter(sl);
+
+      let fill = "#0f172e";
+      let stroke = sl.isUnit ? (sl.chi4 > 0 ? "#38e8ff" : "#a78bfa") : "#263557";
+      let dash = "";
+      if (sl.isSurvivor) { fill = "#064e3b"; stroke = "#34d399"; }
+      else if (isOwnedByQ) { fill = "#2e1f68"; stroke = "#a78bfa"; }
+      else if (divByQ) { fill = "#451a03"; stroke = "#f5b942"; }
+      if (gridState.bareCrt && isMulti) { fill = "#4c0519"; stroke = "#fb7185"; dash = "4 2"; }
+      if (isSel) { stroke = "#fde68a"; }
+
+      const g = svgEl("g", { style: `cursor:pointer;opacity:${dim ? 0.22 : 1}` });
+      g.appendChild(svgEl("rect", {
+        x, y, width: tileW, height: tileH, rx: 6,
+        fill, stroke, "stroke-width": isSel ? 2.4 : 1.2,
+        ...(dash ? { "stroke-dasharray": dash } : {}),
+      }));
+      const cx = x + tileW / 2;
+      if (tileH >= 56) {
+        g.appendChild(svgEl("text", { x: x + 6, y: y + 14, fill: "#95aad0", "font-size": 9.5, "font-family": "var(--font-mono)" }, `r=${sl.r}`));
+        if (sl.isUnit) {
+          g.appendChild(svgEl("text", { x: x + tileW - 5, y: y + 14, "text-anchor": "end", fill: sl.chi4 > 0 ? "#67e8f9" : "#fde68a", "font-size": 9.5, "font-weight": 700, "font-family": "var(--font-mono)" }, `m${sl.mod12}`));
+        }
+        g.appendChild(svgEl("text", { x: cx, y: y + 34, "text-anchor": "middle", fill: "#f8fafc", "font-size": 14, "font-weight": 700, "font-family": "var(--font-mono)" }, sl.n));
+        const subLbl = sl.isSurvivor ? "LPF>√U" : (sl.n < 2 ? "base" : `p=${sl.lpf} · (${uCof},${rem})`);
+        g.appendChild(svgEl("text", { x: cx, y: y + 52, "text-anchor": "middle", fill: sl.isSurvivor ? "#a7f3d0" : "#cbd8ee", "font-size": 8.6, "font-family": "var(--font-mono)" }, subLbl));
+      } else {
+        g.appendChild(svgEl("text", { x: cx, y: y + (tileH / 2) + 1, "text-anchor": "middle", fill: "#f8fafc", "font-size": 11.5, "font-weight": 700, "font-family": "var(--font-mono)" }, sl.n));
+        const tag = sl.isSurvivor ? "S" : (sl.n < 2 ? "-" : `p${sl.lpf}`);
+        g.appendChild(svgEl("text", { x: cx, y: y + tileH - 6, "text-anchor": "middle", fill: sl.isSurvivor ? "#a7f3d0" : (divByQ && !isOwnedByQ ? "#fde68a" : "#95aad0"), "font-size": 8.5, "font-family": "var(--font-mono)" }, `${tag} r${sl.r}`));
+      }
+      g.addEventListener("click", () => {
+        gridState.selectedR = sl.r;
+        renderGrid();
+      });
+      svg.appendChild(g);
+    });
+
+    // Owner breakdown
+    const topOwners = owners.slice(0, 8);
+    $("gridOwnerBreakdown").innerHTML = topOwners.map((p) =>
+      `<div class="mono-row"><span>${p === 2 ? "q=2 (even)" : `Pven q=${p}`}</span><span>disjoint ${ownerCounts[p]} / raw ${rawCounts[p]}</span></div>`
+    ).join("") + (owners.length > 8 ? `<div class="mono-row"><span>+ ${owners.length - 8} larger Pvens</span><span>≤ ${sqCut}</span></div>` : "");
+
+    renderGridWitness(selSlot, U, sqCut);
+  }
+
+  document.querySelectorAll("[data-anchor].lbtn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      gridState.A = Number(btn.dataset.anchor);
+      $("gridA").value = gridState.A;
+      document.querySelectorAll("[data-anchor].lbtn").forEach((b) => b.classList.toggle("active", b === btn));
+      gridState.selectedR = Math.min(gridState.selectedR, gridState.A - 1);
+      renderGrid();
+    });
+  });
+  $("gridA").addEventListener("change", () => {
+    gridState.A = Math.max(6, Math.min(120, Number($("gridA").value) || 30));
+    $("gridA").value = gridState.A;
+    document.querySelectorAll("[data-anchor].lbtn").forEach((b) => b.classList.toggle("active", Number(b.dataset.anchor) === gridState.A));
+    renderGrid();
+  });
+  $("gridT").addEventListener("change", () => {
+    gridState.t = Math.max(0, Math.min(40, Number($("gridT").value) || 0));
+    $("gridT").value = gridState.t;
+    renderGrid();
+  });
+  $("gridQ").addEventListener("change", () => { gridState.q = Number($("gridQ").value); renderGrid(); });
+  $("gridRail").addEventListener("change", () => { gridState.rail = $("gridRail").value; renderGrid(); });
+  $("gridBareCrt").addEventListener("change", () => { gridState.bareCrt = $("gridBareCrt").checked; renderGrid(); });
+
+  // ==================== TAB 2: TWIN PRIMES DOOR B DB28+ ====================
+  const twinState = { lam: "13/16", cohort: "combined", profile: "all", barMode: "ablation", q: "" };
+
+  function renderTwin() {
+    const lam = twinState.lam;
+    const coh = twinState.cohort;
+    const sumObj = LAB_DATA.h3Summaries[coh];
+    const cSum = sumObj.cuts[lam];
+    const tot = sumObj.total;
+
+    $("twinKpis").innerHTML = `
+      <div class="kpi-box emerald"><b>${cSum.P64}/${tot} · ${cSum.CQ64}/${tot}</b><small>P64 / CQ64 pass (λ = ${lam})</small></div>
+      <div class="kpi-box ${cSum.HQ64 === tot ? "emerald" : "coral"}"><b>${cSum.H64}/${tot} · ${cSum.HQ64}/${tot}</b><small>H64 / HQ64 pass (λ = ${lam})</small></div>
+      <div class="kpi-box ${cSum.P1 === tot ? "emerald" : "amber"}"><b>${cSum.aff}/${tot} · ${cSum.P1}/${tot}</b><small>affine / P1 pass (λ = ${lam})</small></div>
+      <div class="kpi-box cyan"><b>${sumObj.arm2.L_pair_J_log_pass}/${tot} vs ${sumObj.arm1.all_debit_J_log_pass}/${tot}</b><small>EFT-ON L_pair vs OFF all_debit</small></div>
+      <div class="kpi-box amber"><b>${fmtInt(cSum.minFlatCQ64.val)} (a=${cSum.minFlatCQ64.a})</b><small>Min flat CQ64 at λ = ${lam}</small></div>
+      <div class="kpi-box ${cSum.minTentHQ64.val > 0 ? "emerald" : "coral"}"><b>${fmtInt(cSum.minTentHQ64.val)} (a=${cSum.minTentHQ64.a})</b><small>Min tent HQ64 at λ = ${lam}</small></div>
+    `;
+
+    const banner = $("twinBoundaryBanner");
+    if (lam === "13/16") {
+      banner.className = "guard-box emerald";
+      banner.innerHTML = `<strong>Sharp <code>λ = 13/16</code> Boundary Discovery:</strong> Pooled 64-bin <code>H64 / HQ64</code> drops to <code>41/46</code> (failing <code>251_flat = −14</code>, <code>251_tent = −152,377</code>, <code>257_tent = −69,109</code>, <code>269_flat = −6</code>, <code>269_tent = −274,793</code>), and <code>affine / P1</code> fall to <code>40/46</code>, while the 64-bin antisymmetric slot refinement <strong><code>P64 / CQ64</code> holds <code>46/46</code></strong> (tightest: <code>251_flat = +20</code>, <code>269_tent = +68,999</code>).`;
+    } else if (lam === "7/8") {
+      banner.className = "guard-box emerald";
+      banner.innerHTML = `<strong><code>λ = 7/8</code> Regime:</strong> All five refined metrics (<code>P1, H64, HQ64, P64, CQ64</code>) clear <strong><code>46/46</code></strong> across <code>41..2113</code>; only unrefined <code>affine</code> fails on <code>251_flat (−6)</code> and <code>251_tent (−51,737)</code>.`;
+    } else {
+      banner.className = "guard-box amber";
+      banner.innerHTML = `<strong>Compressed <code>λ = 3/4</code> Regime:</strong> <code>affine / P1 / H64 / HQ64</code> hold <code>40/46</code> while <code>P64 / CQ64</code> still clear <strong><code>44/46</code></strong>, failing solely on <code>251_tent (−21,035)</code> and <code>269_tent (−116,643)</code>. All <code>20/20</code> extended primes <code>2053..2113</code> pass every metric at <code>3/4</code>.`;
+    }
+
+    // SVG #1: Cut-Compression Pass Rates
+    $("twinCutChartTitle").textContent = `Cut-Compression Pass Rates · ${coh.toUpperCase()} (${tot} readings)`;
+    $("twinCutChartSub").textContent = `Active λ = ${lam}`;
+    const cutSvg = $("twinCutSvg");
+    cutSvg.innerHTML = "";
+    const metrics = ["aff", "P1", "H64", "HQ64", "P64", "CQ64"];
+    const mLabels = ["affine", "P1", "H64", "HQ64", "P64", "CQ64"];
+    const lams = ["7/8", "13/16", "3/4"];
+    const lamCols = { "7/8": "#38e8ff", "13/16": "#f5b942", "3/4": "#a78bfa" };
+    const pL = 44, pR = 16, pT = 26, pB = 40;
+    const cW = 600 - pL - pR, cH = 280 - pT - pB;
+    for (let tick = 0; tick <= 4; tick++) {
+      const val = Math.round((tot * tick) / 4);
+      const y = pT + cH - (val / tot) * cH;
+      cutSvg.appendChild(svgEl("line", { x1: pL, y1: y, x2: 600 - pR, y2: y, stroke: "#1f2e4f", "stroke-width": 1 }));
+      cutSvg.appendChild(svgEl("text", { x: pL - 6, y: y + 4, "text-anchor": "end", fill: "#95aad0", "font-size": 10, "font-family": "var(--font-mono)" }, val));
+    }
+    const gW = cW / metrics.length;
+    metrics.forEach((m, mi) => {
+      const gx = pL + mi * gW;
+      const bw = 18;
+      lams.forEach((lv, li) => {
+        const v = sumObj.cuts[lv][m];
+        const bh = (v / tot) * cH;
+        const x = gx + (gW - 3 * bw - 6) / 2 + li * (bw + 3);
+        const y = pT + cH - bh;
+        const isAct = lv === lam;
+        cutSvg.appendChild(svgEl("rect", {
+          x, y, width: bw, height: bh, rx: 3,
+          fill: lamCols[lv], opacity: isAct ? 1 : 0.30,
+          stroke: isAct ? "#fff" : "none", "stroke-width": isAct ? 1.2 : 0,
+        }));
+        if (isAct) {
+          cutSvg.appendChild(svgEl("text", { x: x + bw / 2, y: y - 5, "text-anchor": "middle", fill: "#fde68a", "font-size": 10.5, "font-weight": 700, "font-family": "var(--font-mono)" }, v));
+        }
+      });
+      cutSvg.appendChild(svgEl("text", { x: gx + gW / 2, y: 280 - 18, "text-anchor": "middle", fill: "#e2e8f0", "font-size": 11, "font-weight": 600, "font-family": "var(--font-mono)" }, mLabels[mi]));
+    });
+    lams.forEach((lv, li) => {
+      const lx = pL + li * 92;
+      cutSvg.appendChild(svgEl("rect", { x: lx, y: 6, width: 10, height: 10, rx: 2, fill: lamCols[lv], opacity: lv === lam ? 1 : 0.45 }));
+      cutSvg.appendChild(svgEl("text", { x: lx + 14, y: 15, fill: lv === lam ? "#fde68a" : "#95aad0", "font-size": 10.5, "font-family": "var(--font-mono)" }, `λ=${lv}`));
+    });
+
+    // SVG #2: Landmark sign comparison bar chart
+    const barSvg = $("twinBarSvg");
+    barSvg.innerHTML = "";
+    const landmarks = [
+      { a: 251, p: "tent", label: "251 tent" },
+      { a: 257, p: "tent", label: "257 tent" },
+      { a: 269, p: "tent", label: "269 tent" },
+    ].map((x) => LAB_DATA.h3Readings.find((r) => r.a === x.a && r.p === x.p));
+
+    const series = twinState.barMode === "ablation"
+      ? [
+          { name: "EFT-OFF all_debit", color: "#fb7185", val: (r) => r.allD },
+          { name: "EFT-OFF even_debit", color: "#f5b942", val: (r) => r.evenD },
+          { name: "EFT-ON L_pair", color: "#34d399", val: (r) => r.Lp },
+        ]
+      : [
+          { name: `affine (λ=${lam})`, color: "#fb7185", val: (r) => r.cuts[lam].aff },
+          { name: `HQ64 (λ=${lam})`, color: "#a78bfa", val: (r) => r.cuts[lam].HQ64 },
+          { name: `CQ64 (λ=${lam})`, color: "#34d399", val: (r) => r.cuts[lam].CQ64 },
+        ];
+    $("twinBarChartTitle").textContent = twinState.barMode === "ablation"
+      ? "EFT-ON L_pair vs EFT-OFF Debits (Landmarks)"
+      : `Active Cut λ = ${lam}: CQ64 vs HQ64 vs affine (Landmarks)`;
+
+    let minV = 0, maxV = 0;
+    landmarks.forEach((r) => series.forEach((s) => { const v = s.val(r); minV = Math.min(minV, v); maxV = Math.max(maxV, v); }));
+    const span = (maxV - minV) || 1;
+    const padTop = 30, padBot = 36, padLeft = 64, padRight = 18;
+    const plotW = 600 - padLeft - padRight, plotH = 280 - padTop - padBot;
+    const yOf = (v) => padTop + ((maxV - v) / span) * plotH;
+    const y0 = yOf(0);
+    barSvg.appendChild(svgEl("line", { x1: padLeft, y1: yOf(maxV), x2: 600 - padRight, y2: yOf(maxV), stroke: "#1f2e4f" }));
+    barSvg.appendChild(svgEl("line", { x1: padLeft, y1: yOf(minV), x2: 600 - padRight, y2: yOf(minV), stroke: "#1f2e4f" }));
+    barSvg.appendChild(svgEl("line", { x1: padLeft, y1: y0, x2: 600 - padRight, y2: y0, stroke: "#fde68a", "stroke-width": 1.4 }));
+    barSvg.appendChild(svgEl("text", { x: padLeft - 6, y: yOf(maxV) + 4, "text-anchor": "end", fill: "#95aad0", "font-size": 9.5, "font-family": "var(--font-mono)" }, fmtInt(maxV)));
+    barSvg.appendChild(svgEl("text", { x: padLeft - 6, y: y0 + 4, "text-anchor": "end", fill: "#fde68a", "font-size": 9.5, "font-family": "var(--font-mono)" }, "0"));
+    barSvg.appendChild(svgEl("text", { x: padLeft - 6, y: yOf(minV) + 4, "text-anchor": "end", fill: "#95aad0", "font-size": 9.5, "font-family": "var(--font-mono)" }, fmtInt(minV)));
+
+    const lGW = plotW / landmarks.length;
+    landmarks.forEach((r, gi) => {
+      const gx = padLeft + gi * lGW;
+      const bw = 34;
+      series.forEach((s, si) => {
+        const v = s.val(r);
+        const yv = yOf(v);
+        const top = Math.min(yv, y0);
+        const h = Math.max(2, Math.abs(y0 - yv));
+        const x = gx + (lGW - 3 * bw - 12) / 2 + si * (bw + 6);
+        barSvg.appendChild(svgEl("rect", { x, y: top, width: bw, height: h, rx: 3, fill: s.color, opacity: v >= 0 ? 0.92 : 0.82 }));
+        const shortV = (v < 0 ? "−" : "+") + Math.round(Math.abs(v) / 1000) + "k";
+        barSvg.appendChild(svgEl("text", {
+          x: x + bw / 2, y: v >= 0 ? top - 4 : top + h + 11,
+          "text-anchor": "middle", fill: v >= 0 ? "#e2e8f0" : "#fecdd3",
+          "font-size": 9.2, "font-weight": 700, "font-family": "var(--font-mono)",
+        }, shortV));
+      });
+      barSvg.appendChild(svgEl("text", { x: gx + lGW / 2, y: 280 - 12, "text-anchor": "middle", fill: "#e2e8f0", "font-size": 11, "font-weight": 600, "font-family": "var(--font-mono)" }, `a=${r.a} tent (B=${r.B})`));
+    });
+    series.forEach((s, si) => {
+      const lx = padLeft + si * 165;
+      barSvg.appendChild(svgEl("rect", { x: lx, y: 7, width: 10, height: 10, rx: 2, fill: s.color }));
+      barSvg.appendChild(svgEl("text", { x: lx + 14, y: 16, fill: "#cbd8ee", "font-size": 10, "font-family": "var(--font-mono)" }, s.name));
+    });
+
+    // Gerono pinch cards
+    $("twinPinchGrid").innerHTML = LAB_DATA.h3Pinches.map((w) => `
+      <div class="pinch-card">
+        <div class="pinch-head">${w.aPrev} → ${w.aNext}</div>
+        <div class="pinch-sub">Shared B = ${w.B} · ratio = ${w.ratio} = 0!</div>
+        <div class="pinch-coords">X = ${w.X} · c = ${w.c} · Y = ${w.Y}<br>u₁ = ${w.u1} · exact pinch (0, 1, 0)</div>
+      </div>
+    `).join("");
+
+    // Full 46-reading table
+    const qStr = twinState.q.trim().toLowerCase();
+    const rows = LAB_DATA.h3Readings.filter((r) => {
+      const cohOk = coh === "combined" || (coh === "db28" ? r.c === "DB28" : r.c !== "DB28");
+      const profOk = twinState.profile === "all" || r.p === twinState.profile;
+      const qOk = !qStr || String(r.a).includes(qStr) || String(r.B).includes(qStr) || r.p.includes(qStr) || r.c.toLowerCase().includes(qStr);
+      return cohOk && profOk && qOk;
+    });
+    $("twinTbody").innerHTML = rows.map((r) => {
+      const ct = r.cuts[lam];
+      const cellCls = (v, isSave = false) => (v < 0 ? "num cell-neg" : (isSave ? "num cell-save" : "num"));
+      const saveFlag = ct.HQ64 < 0 && ct.CQ64 >= 0;
+      return `<tr>
+        <td><b>${r.a}</b></td>
+        <td>${r.B}</td>
+        <td>${esc(r.p)}</td>
+        <td><span class="pill-tag ${r.c === "DB28" ? "pill-violet" : "pill-info"}">${esc(r.c)}</span></td>
+        <td class="num">${r.J}</td>
+        <td class="${cellCls(r.allD)}">${fmtInt(r.allD)}</td>
+        <td class="num cell-pos">${fmtInt(r.Lp)}</td>
+        <td class="num">${fmtInt(r.D)}</td>
+        <td class="${cellCls(ct.aff)}">${fmtInt(ct.aff)}</td>
+        <td class="${cellCls(ct.P1)}">${fmtInt(ct.P1)}</td>
+        <td class="${cellCls(ct.H64)}">${fmtInt(ct.H64)}</td>
+        <td class="${cellCls(ct.HQ64)}">${fmtInt(ct.HQ64)}</td>
+        <td class="${cellCls(ct.P64, saveFlag)}">${fmtInt(ct.P64)}</td>
+        <td class="${cellCls(ct.CQ64, saveFlag)}">${fmtInt(ct.CQ64)}</td>
+        <td class="num">${esc(r.ac)}</td>
+      </tr>`;
+    }).join("");
+  }
+
+  document.querySelectorAll("[data-lam].lbtn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      twinState.lam = btn.dataset.lam;
+      document.querySelectorAll("[data-lam].lbtn").forEach((b) => b.classList.toggle("active", b === btn));
+      renderTwin();
+    });
+  });
+  document.querySelectorAll("[data-cohort].lbtn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      twinState.cohort = btn.dataset.cohort;
+      document.querySelectorAll("[data-cohort].lbtn").forEach((b) => b.classList.toggle("active", b === btn));
+      renderTwin();
+    });
+  });
+  $("twinProfile").addEventListener("change", () => { twinState.profile = $("twinProfile").value; renderTwin(); });
+  $("twinBarMode").addEventListener("change", () => { twinState.barMode = $("twinBarMode").value; renderTwin(); });
+  $("twinSearch").addEventListener("input", () => { twinState.q = $("twinSearch").value; renderTwin(); });
+
+  // ==================== TAB 3: KURAMA NINTH TAIL v451 & phi6Excess ====================
+  const tail9State = { trapCut: "c_113", omitSq: false, phiR: 2, phiV: 17, selN: 30030, altMode: "prime" };
+
+  function renderTail9Kpis() {
+    const s = LAB_DATA.h2Summary;
+    $("tail9Kpis").innerHTML = `
+      <div class="kpi-box emerald"><b>${s.sumBestTM}</b><small>∑ best T_M(y) (14 bank shells)</small></div>
+      <div class="kpi-box coral"><b>${fmtInt(s.sumAbsY)}</b><small>Unsigned ∑|y_j| (${s.ratioAbsY}× worse)</small></div>
+      <div class="kpi-box amber"><b>${s.maxGateRatio}</b><small>Max diag 640LT_M/(671mN) (N=3000)</small></div>
+      <div class="kpi-box violet"><b>${s.pileupsRepaired}</b><small>±2 pileups repaired (${s.pileupPos2}+ / ${s.pileupNeg2}−)</small></div>
+      <div class="kpi-box coral"><b>${s.primeRankMismatch}/14 · ${s.offsetAltMismatch}/14</b><small>Prime-rank / Offset alt mismatches</small></div>
+      <div class="kpi-box cyan"><b>${s.noCurvErrors}</b><small>Errors if curvature term dropped</small></div>
+    `;
+  }
+
+  function renderTrap() {
+    const key = tail9State.trapCut;
+    const g = LAB_DATA.h2GuardLeg[key];
+    const r95 = g["1395"];
+    const r96 = g["1396"];
+    const omit = tail9State.omitSq;
+    const d95 = omit ? r95.D_no_sq_debit : r95.D_exact;
+    const d96 = omit ? r96.D_no_sq_debit : r96.D_exact;
+    const diff = d96 - d95;
+    const sh95 = LAB_DATA.h2BankShells.find((s) => s.N === 1395);
+    const sh96 = LAB_DATA.h2BankShells.find((s) => s.N === 1396);
+
+    $("trapReadout").innerHTML = `
+      <div class="mono-row"><span>Cut choice</span><span>${key === "c_113" ? "c = 113" : `c = T//4 (${r95.c}, ${r96.c})`}</span></div>
+      <div class="mono-row"><span>N = 1395 D(c,1)</span><span class="${omit ? "cell-neg" : "cell-pos"}">${fmtInt(d95)} (exact ${fmtInt(r95.D_exact)})</span></div>
+      <div class="mono-row"><span>N = 1396 D(c,1)</span><span class="${omit ? "cell-neg" : "cell-pos"}">${fmtInt(d96)} (exact ${fmtInt(r96.D_exact)})</span></div>
+      <div class="mono-row"><span>Rail 1 mod 12 shift</span><span class="${omit ? "cell-neg" : ""}">${omit ? "+67 injected on BOTH shells" : "0 (exact)"}</span></div>
+      <div class="mono-row"><span>Rails 5, 7, 11 mod 12</span><span>0 shift (bit-identical)</span></div>
+      <div class="mono-row"><span>Diff D(1396) − D(1395)</span><span class="cell-warn">${fmtInt(diff)} == ${fmtInt(g.diff_exact)} (hides corruption!)</span></div>
+    `;
+
+    const svg = $("trapSvg");
+    svg.innerHTML = "";
+    const rails = ["1", "5", "7", "11"];
+    const pL = 56, pR = 16, pT = 26, pB = 34, w = 600 - pL - pR, h = 245 - pT - pB;
+
+    if (key === "c_113") {
+      // Exact c=113 values: show Rail 1 Exact vs No-Sq + D(1395), D(1396), Diff!
+      const items = [
+        { lbl: "1395 Rail 1", exact: r95.rail_1_exact, nosq: r95.rail_1_no_sq },
+        { lbl: "1396 Rail 1", exact: r96.rail_1_exact, nosq: r96.rail_1_no_sq },
+        { lbl: "1395 D(113,1)", exact: r95.D_exact, nosq: r95.D_no_sq_debit },
+        { lbl: "1396 D(113,1)", exact: r96.D_exact, nosq: r96.D_no_sq_debit },
+        { lbl: "Diff (blind!)", exact: g.diff_exact, nosq: g.diff_no_sq_debit },
+      ];
+      $("trapChartSub").textContent = "c = 113 · Rails 5, 7, 11 unchanged";
+      const minV = -2000, maxV = 2800, yOf = (v) => pT + ((maxV - v) / (maxV - minV)) * h;
+      const y0 = yOf(0);
+      svg.appendChild(svgEl("line", { x1: pL, y1: y0, x2: 600 - pR, y2: y0, stroke: "#fde68a", "stroke-width": 1.2 }));
+      svg.appendChild(svgEl("text", { x: pL - 6, y: y0 + 4, "text-anchor": "end", fill: "#fde68a", "font-size": 9.5, "font-family": "var(--font-mono)" }, "0"));
+      const gw = w / items.length;
+      items.forEach((it, i) => {
+        const gx = pL + i * gw;
+        const bw = 28;
+        [
+          { val: it.exact, col: "#34d399", op: omit ? 0.35 : 0.95 },
+          { val: it.nosq, col: i === 4 ? "#f5b942" : "#fb7185", op: omit ? 0.95 : 0.30 },
+        ].forEach((b, bi) => {
+          const yv = yOf(b.val);
+          const top = Math.min(yv, y0), bh = Math.max(2, Math.abs(y0 - yv));
+          const x = gx + (gw - 2 * bw - 6) / 2 + bi * (bw + 6);
+          svg.appendChild(svgEl("rect", { x, y: top, width: bw, height: bh, rx: 3, fill: b.col, opacity: b.op }));
+          if ((bi === 0 && !omit) || (bi === 1 && omit)) {
+            svg.appendChild(svgEl("text", { x: x + bw / 2, y: b.val >= 0 ? top - 4 : top + bh + 10, "text-anchor": "middle", fill: "#f8fafc", "font-size": 9.2, "font-weight": 700, "font-family": "var(--font-mono)" }, b.val));
+          }
+        });
+        svg.appendChild(svgEl("text", { x: gx + gw / 2, y: 245 - 12, "text-anchor": "middle", fill: "#cbd8ee", "font-size": 9.5, "font-family": "var(--font-mono)" }, it.lbl));
+      });
+    } else {
+      $("trapChartSub").textContent = "c = T//4 · All 4 mod-12 rails for 1395 & 1396";
+      const vals = [];
+      rails.forEach((rl) => { vals.push(sh95.railsC[rl], sh95.railsCNoSq[rl], sh96.railsC[rl], sh96.railsCNoSq[rl]); });
+      const minV = Math.min(0, ...vals) - 300, maxV = Math.max(0, ...vals) + 400;
+      const yOf = (v) => pT + ((maxV - v) / (maxV - minV)) * h;
+      const y0 = yOf(0);
+      svg.appendChild(svgEl("line", { x1: pL, y1: y0, x2: 600 - pR, y2: y0, stroke: "#fde68a", "stroke-width": 1.2 }));
+      svg.appendChild(svgEl("text", { x: pL - 6, y: y0 + 4, "text-anchor": "end", fill: "#fde68a", "font-size": 9.5, "font-family": "var(--font-mono)" }, "0"));
+      const gw = w / 4;
+      rails.forEach((rl, ri) => {
+        const gx = pL + ri * gw;
+        const bw = 22;
+        const bars = [
+          { v: omit ? sh95.railsCNoSq[rl] : sh95.railsC[rl], c: rl === "1" && omit ? "#fb7185" : "#38e8ff", lbl: "95" },
+          { v: omit ? sh96.railsCNoSq[rl] : sh96.railsC[rl], c: rl === "1" && omit ? "#f5b942" : "#a78bfa", lbl: "96" },
+        ];
+        bars.forEach((b, bi) => {
+          const yv = yOf(b.v);
+          const top = Math.min(yv, y0), bh = Math.max(2, Math.abs(y0 - yv));
+          const x = gx + (gw - 2 * bw - 8) / 2 + bi * (bw + 8);
+          svg.appendChild(svgEl("rect", { x, y: top, width: bw, height: bh, rx: 3, fill: b.c }));
+          svg.appendChild(svgEl("text", { x: x + bw / 2, y: b.v >= 0 ? top - 4 : top + bh + 10, "text-anchor": "middle", fill: rl === "1" && omit ? "#fecdd3" : "#e2e8f0", "font-size": 9, "font-weight": 700, "font-family": "var(--font-mono)" }, b.v));
+        });
+        svg.appendChild(svgEl("text", { x: gx + gw / 2, y: 245 - 12, "text-anchor": "middle", fill: rl === "1" ? "#fde68a" : "#cbd8ee", "font-size": 10.5, "font-weight": rl === "1" ? 700 : 500, "font-family": "var(--font-mono)" }, `Rail ${rl}${rl === "1" ? " (+67)" : " (0)"}`));
+      });
+    }
+    svg.appendChild(svgEl("text", { x: pL, y: 15, fill: omit ? "#fecdd3" : "#a7f3d0", "font-size": 10.5, "font-weight": 700, "font-family": "var(--font-mono)" }, omit ? "TRAP ACTIVE: 67 interior squares omitted (diff unchanged!)" : "EXACT MODE: all interior squares debited"));
+  }
+
+  function renderPhi6() {
+    const r = BigInt(tail9State.phiR);
+    const v = BigInt(tail9State.phiV);
+    const maxV = v > 0n ? v : 0n;
+    const negMaxV = v < 0n ? -v : 0n;
+    const absV = v < 0n ? -v : v;
+    const rN = Number(r);
+    const cR = 1n - r + binomBig(rN, 2) - binomBig(rN, 3);
+    const E = 2n * (r - 1n) * (r - 3n) * maxV;
+    const lhsId = (r - 2n) * E;
+    const rhsId = -12n * cR * maxV;
+    const phi6 = 6n * (1n - r) * v + binomBig(rN, 2) * (5n * v - absV);
+    const lhsCov = -phi6; // pi_rank(r) == 0 for r >= 2
+    const rhsCov = 3n * (r - 1n) * (r - 2n) * negMaxV - E;
+    const guardOk = lhsId === rhsId && lhsCov === rhsCov && (lhsCov + E >= 0n);
+
+    $("phi6GuardBanner").innerHTML = r === 2n
+      ? `<div class="guard-box"><strong>Explicit <code>r = 2</code> Guard Active (Zero Cancellation Trap):</strong> Here <code>r − 2 = 0</code> and <code>C(2) = 0</code>, yet <strong><code>E(2, ${fmtBig(v)}) = ${fmtBig(E)}</code></strong> (${v === 17n ? "exact −34!" : "nonzero for v > 0!"}). The product reads <code>0 · (${fmtBig(E)}) = 0 = −12 · 0 · ${fmtBig(maxV)}</code>; naive cancellation by <code>r − 2</code> would falsely assert <code>E(2, v) = 0</code>.</div>`
+      : (r === 3n
+        ? `<div class="guard-box emerald"><strong><code>r = 3</code> Exact Vanishing Boundary:</strong> Both <code>C(3) = 0</code> and <code>E(3, ${fmtBig(v)}) = 0</code> vanish cleanly before the <code>r ≥ 4</code> leak activates.</div>`
+        : `<div class="guard-box amber"><strong><code>r = ${r} ≥ 4</code> Leak Regime Active:</strong> <code>C(${r}) = ${fmtBig(cR)} &lt; 0</code> and <code>2(r−1)(r−3) = ${fmtBig(2n * (r - 1n) * (r - 3n))} &gt; 0</code>, producing positive excess <code>E = ${fmtBig(E)}</code> whenever <code>v &gt; 0</code>.</div>`);
+
+    $("phi6Kpis").innerHTML = `
+      <div class="kpi-box violet"><b>${fmtBig(cR)}</b><small>C(${r}) = 1 − r + C(r,2) − C(r,3)</small></div>
+      <div class="kpi-box ${E < 0n ? "coral" : (E > 0n ? "amber" : "emerald")}"><b>${fmtBig(E)}</b><small>E(${r}, ${fmtBig(v)})</small></div>
+      <div class="kpi-box"><b>${fmtBig(phi6)}</b><small>phi6(${r}, ${fmtBig(v)})</small></div>
+      <div class="kpi-box emerald"><b>${fmtBig(lhsId)} == ${fmtBig(rhsId)}</b><small>(r−2)·E == −12·C(r)·max(v,0)</small></div>
+      <div class="kpi-box ${guardOk ? "emerald" : "coral"}"><b>${guardOk ? "EXACT PASS" : "MISMATCH"}</b><small>LHS+E = ${fmtBig(lhsCov + E)} ≥ 0</small></div>
+    `;
+
+    const svg = $("phi6Svg");
+    svg.innerHTML = "";
+    const data = LAB_DATA.h2Phi6ByR;
+    const pL = 52, pR = 16, pT = 22, pB = 34, w = 840 - pL - pR, h = 165 - pT - pB;
+    const maxC = 205, minC = -175;
+    const yOf = (val) => pT + ((maxC - val) / (maxC - minC)) * h;
+    const y0 = yOf(0);
+    svg.appendChild(svgEl("line", { x1: pL, y1: y0, x2: 840 - pR, y2: y0, stroke: "#fde68a", "stroke-width": 1.2 }));
+    const gw = w / data.length;
+    data.forEach((d, i) => {
+      const gx = pL + i * gw;
+      const bw = 20;
+      const yE = yOf(d.coeff), tE = Math.min(yE, y0), hE = Math.max(2, Math.abs(y0 - yE));
+      const yC = yOf(d.C), tC = Math.min(yC, y0), hC = Math.max(2, Math.abs(y0 - yC));
+      const isAct = d.r === Number(r);
+      svg.appendChild(svgEl("rect", { x: gx + 10, y: tE, width: bw, height: hE, rx: 2, fill: d.leak ? "#f5b942" : "#38e8ff", opacity: isAct ? 1 : 0.72, stroke: isAct ? "#fff" : "none" }));
+      svg.appendChild(svgEl("rect", { x: gx + 33, y: tC, width: bw, height: hC, rx: 2, fill: "#a78bfa", opacity: isAct ? 1 : 0.72, stroke: isAct ? "#fff" : "none" }));
+      svg.appendChild(svgEl("text", { x: gx + 20, y: d.coeff >= 0 ? tE - 3 : tE + hE + 9, "text-anchor": "middle", fill: "#fde68a", "font-size": 8.5, "font-family": "var(--font-mono)" }, d.coeff));
+      svg.appendChild(svgEl("text", { x: gx + 43, y: d.C >= 0 ? tC - 3 : tC + hC + 9, "text-anchor": "middle", fill: "#ddd6fe", "font-size": 8.5, "font-family": "var(--font-mono)" }, d.C));
+      svg.appendChild(svgEl("text", { x: gx + gw / 2, y: 165 - 12, "text-anchor": "middle", fill: isAct ? "#fde68a" : (d.leak ? "#fecdd3" : "#a7f3d0"), "font-size": 10.5, "font-weight": 700, "font-family": "var(--font-mono)" }, `r=${d.r}`));
+    });
+    svg.appendChild(svgEl("text", { x: pL, y: 13, fill: "#fde68a", "font-size": 9.8, "font-family": "var(--font-mono)" }, "Gold/Cyan: E coeff 2(r−1)(r−3)  |  Violet: C(r)"));
+  }
+
+  function renderTail9Shells() {
+    const shells = LAB_DATA.h2BankShells;
+    const altMode = tail9State.altMode;
+    $("tail9AltColHead").textContent = altMode === "prime" ? "Prime-Rank Alt" : "Offset (−1)^idx";
+    $("tail9Tbody").innerHTML = shells.map((s) => {
+      const altVal = altMode === "prime" ? s.primeRankAlt : s.offsetAlt;
+      const altBad = altVal !== s.boundary;
+      const sel = s.N === tail9State.selN;
+      return `<tr class="clickable ${sel ? "row-selected" : ""}" data-shelln="${s.N}">
+        <td class="num"><b>${fmtInt(s.N)}</b></td>
+        <td class="num">${s.L}</td>
+        <td class="num">${s.h}</td>
+        <td class="num">${s.c}</td>
+        <td><code>[${s.orders.join(",")}]</code></td>
+        <td class="num">${fmtInt(s.Dc1)}</td>
+        <td class="num ${s.boundary >= 0 ? "cell-pos" : ""}">${fmtInt(s.boundary)}</td>
+        <td class="num ${altBad ? "cell-neg" : "cell-pos"}">${fmtInt(altVal)}</td>
+        <td class="num">${fmtInt(s.seriesNeg1)}</td>
+        <td class="num cell-pos">${s.bestTM}</td>
+        <td class="num">${fmtInt(s.absY)}</td>
+        <td class="num">${s.gateRatio}</td>
+        <td class="num">${s.sqD}</td>
+        <td>(${s.pm2Pos},${s.pm2Neg})</td>
+      </tr>`;
+    }).join("");
+
+    document.querySelectorAll("#tail9Tbody tr[data-shelln]").forEach((tr) => {
+      tr.addEventListener("click", () => { tail9State.selN = Number(tr.dataset.shelln); renderTail9Shells(); });
+    });
+
+    const cur = shells.find((s) => s.N === tail9State.selN) || shells[shells.length - 1];
+    $("tail9SelN").textContent = `N = ${fmtInt(cur.N)}`;
+    $("tail9SelDetail").innerHTML = `
+      <div class="mono-row"><span>Band (h, c) · orders</span><span>(${cur.h}, ${cur.c}) · [${cur.orders.join(", ") || "∅"}]</span></div>
+      <div class="mono-row"><span>Exact boundary / best T_M</span><span>${fmtInt(cur.boundary)} / ${cur.bestTMq} (${cur.bestTM})</span></div>
+      <div class="mono-row"><span>Unsigned ∑|y_j| / inner fringe</span><span>${fmtInt(cur.absY)} / ${fmtInt(cur.innerFringe)}</span></div>
+      <div class="mono-row"><span>Prime-rank alt / Offset alt</span><span class="cell-neg">${fmtInt(cur.primeRankAlt)} / ${fmtInt(cur.offsetAlt)}</span></div>
+      <div class="mono-row"><span>Mod-12 rails D(c,1)</span><span>1:${cur.railsC["1"]} · 5:${cur.railsC["5"]} · 7:${cur.railsC["7"]} · 11:${cur.railsC["11"]}</span></div>
+      <div class="mono-row"><span>If sqD=${cur.sqD} omitted → rail 1</span><span>${cur.railsCNoSq["1"]} (other 3 identical)</span></div>
+    `;
+
+    // Log10 cancellation chart
+    const svg = $("tail9ShellSvg");
+    svg.innerHTML = "";
+    const pL = 44, pR = 14, pT = 24, pB = 42, w = 600 - pL - pR, h = 260 - pT - pB;
+    const maxLog = 7;
+    const yOf = (val) => pT + (1 - Math.max(0, Math.log10(Math.max(1, val))) / maxLog) * h;
+    for (let k = 0; k <= 7; k++) {
+      const y = yOf(10 ** k);
+      svg.appendChild(svgEl("line", { x1: pL, y1: y, x2: 600 - pR, y2: y, stroke: "#1f2e4f" }));
+      svg.appendChild(svgEl("text", { x: pL - 6, y: y + 4, "text-anchor": "end", fill: "#95aad0", "font-size": 9.5, "font-family": "var(--font-mono)" }, `10^${k}`));
+    }
+    const gw = w / shells.length;
+    shells.forEach((s, i) => {
+      const gx = pL + i * gw;
+      const bw = 12;
+      const tm = parseFloat(s.bestTM);
+      const yA = yOf(s.absY), yT = yOf(tm);
+      const isSel = s.N === cur.N;
+      svg.appendChild(svgEl("rect", { x: gx + 5, y: yA, width: bw, height: pT + h - yA, rx: 2, fill: "#fb7185", opacity: isSel ? 1 : 0.65 }));
+      svg.appendChild(svgEl("rect", { x: gx + 19, y: yT, width: bw, height: pT + h - yT, rx: 2, fill: "#34d399", opacity: isSel ? 1 : 0.85, stroke: isSel ? "#fde68a" : "none" }));
+      svg.appendChild(svgEl("text", { x: gx + gw / 2, y: 260 - 18, "text-anchor": "middle", fill: isSel ? "#fde68a" : "#95aad0", "font-size": 8.2, "font-family": "var(--font-mono)", transform: `rotate(-32 ${gx + gw / 2} ${260 - 18})` }, s.N >= 10000 ? (s.N / 1000).toFixed(s.N % 1000 === 0 ? 0 : 1) + "k" : s.N));
+    });
+    svg.appendChild(svgEl("rect", { x: pL, y: 6, width: 10, height: 10, rx: 2, fill: "#fb7185" }));
+    svg.appendChild(svgEl("text", { x: pL + 14, y: 15, fill: "#fecdd3", "font-size": 10, "font-family": "var(--font-mono)" }, "Unsigned ∑|y_j|"));
+    svg.appendChild(svgEl("rect", { x: pL + 130, y: 6, width: 10, height: 10, rx: 2, fill: "#34d399" }));
+    svg.appendChild(svgEl("text", { x: pL + 144, y: 15, fill: "#a7f3d0", "font-size": 10, "font-family": "var(--font-mono)" }, "Signed best T_M(y)"));
+
+    $("tail9SixList").innerHTML = LAB_DATA.h2SixUnitShells.map((x) =>
+      `<div class="mono-row"><span>N=${x.N} (h=3, c=${x.c})</span><span>b=${fmtInt(x.boundary)} · ser=${fmtInt(x.seriesNeg1)} · T_M=${x.bestTM}</span></div>`
+    ).join("");
+  }
+
+  document.querySelectorAll("[data-trapcut].lbtn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      tail9State.trapCut = btn.dataset.trapcut;
+      document.querySelectorAll("[data-trapcut].lbtn").forEach((b) => b.classList.toggle("active", b === btn));
+      renderTrap();
+    });
+  });
+  $("trapToggle").addEventListener("change", () => { tail9State.omitSq = $("trapToggle").checked; renderTrap(); });
+  $("phi6R").addEventListener("input", () => { tail9State.phiR = Math.max(2, Math.min(16, Number($("phi6R").value) || 2)); renderPhi6(); });
+  $("phi6V").addEventListener("input", () => { tail9State.phiV = Math.max(-600000, Math.min(600000, Number($("phi6V").value) || 0)); renderPhi6(); });
+  document.querySelectorAll("[data-phi].lbtn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const [rr, vv] = btn.dataset.phi.split(",").map(Number);
+      tail9State.phiR = rr; tail9State.phiV = vv;
+      $("phi6R").value = rr; $("phi6V").value = vv;
+      renderPhi6();
+    });
+  });
+  document.querySelectorAll("[data-altmode].lbtn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      tail9State.altMode = btn.dataset.altmode;
+      document.querySelectorAll("[data-altmode].lbtn").forEach((b) => b.classList.toggle("active", b === btn));
+      renderTail9Shells();
+    });
+  });
+
+  // ==================== TAB 4: 5UP DUAL STRIPES & RULERS ====================
+  function computeFiveUpRows() {
+    const rows = [];
+    for (let N = 1; N <= 12; N++) {
+      let S = 1n, H = 1n;
+      for (let k = 1; k <= N; k++) {
+        S *= factBig(k);
+        H *= BigInt(k) ** BigInt(k);
+      }
+      const fN = factBig(N);
+      const box = fN ** BigInt(N + 1);
+      const boxOk = (S * H) === box;
+      const gD = gcdBig(BigInt(N) ** BigInt(N), fN);
+      const deltaFP = [(BigInt(N) ** BigInt(N)) / gD, fN / gD];
+      let prodStep = [1n, 1n];
+      for (let k = 1; k < N; k++) prodStep = fracMul(prodStep, fracPow([BigInt(k + 1), BigInt(k)], k));
+      const deltaOk = deltaFP[0] === prodStep[0] && deltaFP[1] === prodStep[1];
+      const dPascal = H / S;
+      let pascalProd = 1n;
+      for (let k = 0; k <= N; k++) pascalProd *= binomBig(N, k);
+      const pascalOk = (H % S === 0n) && (dPascal === pascalProd);
+      let cFP = null;
+      if (N >= 2) {
+        const lnF = (m) => { let s = 0; for (let i = 2; i <= m; i++) s += Math.log(i); return s; };
+        cFP = lnF(N) * ((N + 1) * Math.log(N + 1)) - lnF(N + 1) * (N * Math.log(N));
+      }
+      rows.push({ N, fN, S, H, box, boxOk, deltaFP, deltaOk, dPascal, pascalOk, cFP });
+    }
+    return rows;
+  }
+  const FIVEUP_ROWS = computeFiveUpRows();
+
+  function renderFiveUp() {
+    const N = Math.max(1, Math.min(12, Number($("fuN").value) || 6));
+    const a = Math.max(0, Math.min(6, Number($("fuA").value) || 3));
+    $("fuN").value = N; $("fuNRange").value = N;
+    const row = FIVEUP_ROWS[N - 1];
+
+    // Half-factorial K-orial flip exact BigInt check
+    let qProd = [1n, 1n];
+    for (let j = 0; j <= a; j++) {
+      const fA = factBig(a);
+      qProd = fracMul(qProd, [fA * fA, factBig(a - j) * factBig(a + j + 1)]);
+    }
+    let H2a1 = 1n;
+    for (let k = 1; k <= 2 * a + 1; k++) H2a1 *= BigInt(k) ** BigInt(k);
+    const kHalf = factBig(2 * a + 1) / factBig(a);
+    const rhsDen = kHalf ** BigInt(2 * a + 2);
+    const gRhs = gcdBig(H2a1, rhsDen);
+    const rhsFlip = [H2a1 / gRhs, rhsDen / gRhs];
+    const flipOk = qProd[0] === rhsFlip[0] && qProd[1] === rhsFlip[1];
+
+    const stirling = (Math.E ** N) / Math.sqrt(2 * Math.PI * N);
+    const deltaVal = Number(fracToDec(row.deltaFP, 6).replace("−", "-"));
+
+    $("fuKpis").innerHTML = `
+      <div class="kpi-box emerald"><b>${row.boxOk ? "EXACT PASS" : "FAIL"}</b><small>S<sub>${N}</sub>·H<sub>${N}</sub> === (${N}!)<sup>${N + 1}</sup></small></div>
+      <div class="kpi-box cyan"><b>${fracToDec(row.deltaFP, 4)}</b><small>Δ_FP(${N}) = ${N}<sup>${N}</sup>/${N}! (e-ratio ${(deltaVal / stirling).toFixed(4)})</small></div>
+      <div class="kpi-box violet"><b>${row.pascalOk ? "EXACT PASS" : "FAIL"}</b><small>H<sub>${N}</sub>/S<sub>${N}</sub> = ∏ C(${N},k) (${bitLen(row.dPascal)} bits)</small></div>
+      <div class="kpi-box amber"><b>${fmtBig(kHalf)}</b><small>K(${a + 1},${a + 1}) = (${2 * a + 1})!/${a}!</small></div>
+      <div class="kpi-box ${flipOk ? "emerald" : "coral"}"><b>${flipOk ? "EXACT PASS" : "FAIL"}</b><small>∏ q_j(${a}) = H<sub>${2 * a + 1}</sub>/K<sup>${2 * a + 2}</sup></small></div>
+    `;
+
+    $("fuExactBox").innerHTML = `
+      <h3>Exact <code>BigInt</code> Dual-Stripe Receipt · <code>N = ${N}</code> &amp; <code>a = ${a}</code></h3>
+      <div class="mono-row"><span>N! (master anchor)</span><span>${fmtBig(row.fN)}</span></div>
+      <div class="mono-row"><span>S<sub>${N}</sub> = ∏ k! (${bitLen(row.S)} bits)</span><span class="bigint-val">${fmtBigCompact(row.S)}</span></div>
+      <div class="mono-row"><span>H<sub>${N}</sub> = ∏ k<sup>k</sup> (${bitLen(row.H)} bits)</span><span class="bigint-val">${fmtBigCompact(row.H)}</span></div>
+      <div class="mono-row"><span>Box (${N}!)<sup>${N + 1}</sup> (${bitLen(row.box)} bits)</span><span class="bigint-val">${fmtBigCompact(row.box)}</span></div>
+      <div class="mono-row"><span>Δ_FP(${N}) exact fraction</span><span>${fracFmt(row.deltaFP)} (${row.deltaOk ? "matches ∏((k+1)/k)^k" : "ERR"})</span></div>
+      <div class="mono-row"><span>C_FP(${N}) Casoratian</span><span class="cell-pos">${row.cFP === null ? "n/a (N ≥ 2)" : row.cFP.toFixed(6) + " &lt; 0"}</span></div>
+      <div class="mono-row"><span>Half-factorial flip (a=${a})</span><span>${fracFmt(qProd)}</span></div>
+    `;
+
+    $("fuTbody").innerHTML = FIVEUP_ROWS.map((r) => `
+      <tr class="clickable ${r.N === N ? "row-selected" : ""}" data-furow="${r.N}">
+        <td class="num"><b>${r.N}</b></td>
+        <td class="num">${fmtBig(r.fN)}</td>
+        <td class="num">${bitLen(r.S)}</td>
+        <td class="num">${bitLen(r.H)}</td>
+        <td><span class="pill-tag pill-ok">${r.boxOk ? "EXACT" : "ERR"}</span></td>
+        <td><span class="pill-tag pill-info">${r.deltaOk ? "EXACT" : "ERR"}</span></td>
+        <td class="num">${fracToDec(r.deltaFP, 4)}</td>
+        <td class="num">${bitLen(r.dPascal)} ${r.pascalOk ? "✓" : "✗"}</td>
+        <td class="num ${r.cFP !== null && r.cFP < 0 ? "cell-pos" : ""}">${r.cFP === null ? "—" : r.cFP.toFixed(4)}</td>
+      </tr>
+    `).join("");
+    document.querySelectorAll("#fuTbody tr[data-furow]").forEach((tr) => {
+      tr.addEventListener("click", () => { $("fuN").value = tr.dataset.furow; renderFiveUp(); });
+    });
+
+    // Dual-stripe bit-length SVG
+    const svg = $("fuSvg");
+    svg.innerHTML = "";
+    const pL = 46, pR = 16, pT = 26, pB = 34, w = 600 - pL - pR, h = 250 - pT - pB;
+    const maxB = bitLen(FIVEUP_ROWS[11].H) + 20;
+    const xOf = (n) => pL + ((n - 1) / 11) * w;
+    const yOf = (b) => pT + (1 - b / maxB) * h;
+    for (let k = 0; k <= 4; k++) {
+      const bv = Math.round((maxB * k) / 4);
+      const y = yOf(bv);
+      svg.appendChild(svgEl("line", { x1: pL, y1: y, x2: 600 - pR, y2: y, stroke: "#1f2e4f" }));
+      svg.appendChild(svgEl("text", { x: pL - 6, y: y + 4, "text-anchor": "end", fill: "#95aad0", "font-size": 9.5, "font-family": "var(--font-mono)" }, bv));
+    }
+    const drawCurve = (fn, col, dash = "") => {
+      const pts = FIVEUP_ROWS.map((r) => `${xOf(r.N).toFixed(1)},${yOf(fn(r)).toFixed(1)}`).join(" ");
+      svg.appendChild(svgEl("polyline", { points: pts, fill: "none", stroke: col, "stroke-width": 2.2, ...(dash ? { "stroke-dasharray": dash } : {}) }));
+    };
+    drawCurve((r) => bitLen(r.H), "#f5b942");
+    drawCurve((r) => bitLen(r.box) / 2, "#a78bfa", "5 3");
+    drawCurve((r) => bitLen(r.S), "#38e8ff");
+    FIVEUP_ROWS.forEach((r) => {
+      const sel = r.N === N;
+      svg.appendChild(svgEl("circle", { cx: xOf(r.N), cy: yOf(bitLen(r.H)), r: sel ? 5 : 2.8, fill: "#f5b942" }));
+      svg.appendChild(svgEl("circle", { cx: xOf(r.N), cy: yOf(bitLen(r.S)), r: sel ? 5 : 2.8, fill: "#38e8ff" }));
+      svg.appendChild(svgEl("text", { x: xOf(r.N), y: 250 - 12, "text-anchor": "middle", fill: sel ? "#fde68a" : "#95aad0", "font-size": 10, "font-family": "var(--font-mono)" }, r.N));
+    });
+    svg.appendChild(svgEl("text", { x: pL, y: 15, fill: "#fde68a", "font-size": 10, "font-family": "var(--font-mono)" }, "Gold: H_N bits  |  Violet dashed: ½ box bits  |  Cyan: S_N bits"));
+
+    $("fuControlsLine").innerHTML = LAB_DATA.fiveUpControls.map((c) => `<code>${esc(c.pair)} = ${esc(c.ratio)}</code>`).join(" &nbsp;·&nbsp; ");
+  }
+
+  function evalRulers(xBig) {
+    let f = 1n, fFact = 1n;
+    while (fFact * (f + 1n) <= xBig) { f++; fFact *= f; }
+    let p = 0, pW = 1n;
+    while (p < FIRST_PRIMES.length && pW * BigInt(FIRST_PRIMES[p]) <= xBig) {
+      pW *= BigInt(FIRST_PRIMES[p]); p++;
+    }
+    const pNext = BigInt(FIRST_PRIMES[p]);
+    const pexpNext = pW * pNext;
+    const fNextFact = fFact * (f + 1n);
+    const num = (f + 1n) - pNext;
+    const den = fNextFact * pexpNext;
+    const g = gcdBig(num, den);
+    const dSand = [num / g, den / g];
+    const rungNum = f - (f + 1n) * (f + 1n); // k/(k+1)! - (k+1)/k!
+    const gC = gcdBig(rungNum, fNextFact);
+    const casRung = [rungNum / gC, fNextFact / gC];
+    return { f, p, pNext, pexpNext, fNextFact, num, dSand, casRung };
+  }
+
+  function renderDsand() {
+    const xVal = Math.max(1, Math.min(1000000, Number($("dsX").value) || 30));
+    $("dsX").value = xVal;
+    const ev = evalRulers(BigInt(xVal));
+    const signTxt = ev.num === 0n ? "ZERO (exact zero cell!)" : "STRICTLY &lt; 0";
+    $("dsReadout").innerHTML = `
+      <div class="mono-row"><span>(fLog(x), pLog(x))</span><span>(${ev.f}, ${ev.p}) · p<sub>p+1</sub> = ${ev.pNext}</span></div>
+      <div class="mono-row"><span>Numerator (f+1) − p<sub>p+1</sub></span><span class="${ev.num === 0n ? "cell-warn" : "cell-pos"}">${fmtBig(ev.num)}</span></div>
+      <div class="mono-row"><span>Exact D_sand(${fmtInt(xVal)})</span><span>${fracFmt(ev.dSand)}</span></div>
+      <div class="mono-row"><span>D_sand sign check</span><span class="pill-tag ${ev.num === 0n ? "pill-warn" : "pill-ok"}">${signTxt}</span></div>
+      <div class="mono-row"><span>C(${ev.f}, 1 + gLogQ(${ev.f}))</span><span class="cell-pos">${fracFmt(ev.casRung)} &lt; 0</span></div>
+    `;
+  }
+
+  const DS_CELLS = [
+    [1, 1], [2, 5], [6, 23], [24, 29], [30, 119], [120, 209],
+    [210, 719], [720, 2309], [2310, 5039], [5040, 30029], [30030, 40319], [40320, 100000],
+  ];
+  function renderDsCells() {
+    $("dsTbody").innerHTML = DS_CELLS.map(([lo, hi]) => {
+      const ev = evalRulers(BigInt(lo));
+      return `<tr>
+        <td><code>[${fmtInt(lo)}, ${fmtInt(hi)}]</code></td>
+        <td class="num">(${ev.f}, ${ev.p})</td>
+        <td class="num">${ev.pNext}</td>
+        <td class="num ${ev.num === 0n ? "cell-warn" : "cell-pos"}">${fmtBig(ev.num)}</td>
+        <td><span class="pill-tag ${ev.num === 0n ? "pill-warn" : "pill-ok"}">${ev.num === 0n ? "= 0" : "&lt; 0"}</span></td>
+        <td class="num">${fracFmt(ev.casRung)}</td>
+      </tr>`;
+    }).join("");
+  }
+
+  $("fuNRange").addEventListener("input", () => { $("fuN").value = $("fuNRange").value; renderFiveUp(); });
+  $("fuN").addEventListener("change", renderFiveUp);
+  $("fuA").addEventListener("change", renderFiveUp);
+  document.querySelectorAll("[data-fun].lbtn").forEach((btn) => {
+    btn.addEventListener("click", () => { $("fuN").value = btn.dataset.fun; renderFiveUp(); });
+  });
+  $("dsX").addEventListener("input", renderDsand);
+  document.querySelectorAll("[data-dsx].lbtn").forEach((btn) => {
+    btn.addEventListener("click", () => { $("dsX").value = btn.dataset.dsx; renderDsand(); });
+  });
+
+  // Initial render across all 4 tabs
+  renderGrid();
+  renderTwin();
+  renderTail9Kpis();
+  renderTrap();
+  renderPhi6();
+  renderTail9Shells();
+  renderFiveUp();
+  renderDsand();
+  renderDsCells();
+})();
+</script>
+</body>
+</html>

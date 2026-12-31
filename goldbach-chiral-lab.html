@@ -1,0 +1,1813 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Goldbach Chiral &amp; Cayley Lab — Suite 01 | lemniscate.shaffer.one</title>
+<meta name="description" content="Consolidated Flagship Suite 01: Signed Cayley time and two cofactor clocks, 36-cell chiral species atlas, Physical vs Canonical Ferrari cubic resolvent, exact P6GDepth/P6GUpper/n0-n2 squeeze with Lab 092w H1 receipts, and live OMC 6-cardinality PA-PA conservation.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/observatory-v5.css">
+<script src="assets/quasiharmonic-nav.js" defer></script>
+<style>
+/* Scoped Suite 01 styles — purely local, zero edits to shared CSS */
+body.obs-v5 .site-nav-menu.is-active > summary {
+  color: #fde68a;
+  background: linear-gradient(135deg, rgba(245, 185, 66, 0.18), rgba(167, 139, 250, 0.18));
+  border-color: rgba(245, 185, 66, 0.48);
+}
+body.obs-v5 .site-nav-drop-item.is-current {
+  background: linear-gradient(125deg, rgba(245, 185, 66, 0.18), rgba(167, 139, 250, 0.18));
+  border-color: rgba(245, 185, 66, 0.50);
+}
+body.obs-v5 .site-nav-drop-item.is-current strong { color: #fde68a; }
+
+.sub-card {
+  background: rgba(8, 13, 28, 0.88);
+  border: 1px solid rgba(167, 139, 250, 0.24);
+  border-radius: 12px;
+  padding: 15px 16px;
+}
+.sub-card h3 {
+  margin: 0 0 8px;
+  font: 600 15px/1.25 var(--v5-serif);
+  color: #fffaf0;
+}
+.sub-card p { margin: 0 0 8px; font-size: 13px; line-height: 1.5; color: #c7d5ec; }
+.sub-card p:last-child { margin-bottom: 0; }
+
+.trap-card {
+  margin-top: 14px;
+  background: linear-gradient(135deg, rgba(58, 18, 30, 0.62) 0%, rgba(18, 14, 30, 0.92) 100%);
+  border: 1px solid rgba(251, 113, 133, 0.46);
+  border-left: 4px solid #fb7185;
+  border-radius: 12px;
+  padding: 15px 18px;
+}
+.trap-card h3 { margin: 0 0 6px; font: 600 15px/1.25 var(--v5-serif); color: #fecdd3; }
+.trap-card p { margin: 0 0 8px; font-size: 13px; line-height: 1.5; color: #f1d9df; }
+.trap-card p:last-child { margin-bottom: 0; }
+
+.narrow-card {
+  margin-top: 14px;
+  background: linear-gradient(135deg, rgba(48, 34, 14, 0.56) 0%, rgba(16, 16, 32, 0.92) 100%);
+  border: 1px solid rgba(245, 185, 66, 0.44);
+  border-left: 4px solid #f5b942;
+  border-radius: 12px;
+  padding: 15px 18px;
+}
+.narrow-card h3 { margin: 0 0 6px; font: 600 15px/1.25 var(--v5-serif); color: #fde68a; }
+.narrow-card p { margin: 0 0 7px; font-size: 13px; line-height: 1.5; color: #e9e0cf; }
+
+.pill {
+  display: inline-block; padding: 2px 7px; border-radius: 999px;
+  font: 700 10px var(--font-mono); letter-spacing: 0.04em; text-transform: uppercase;
+  white-space: nowrap;
+}
+.pill.pass { color: #a7f3d0; background: rgba(52, 211, 153, 0.16); border: 1px solid rgba(52, 211, 153, 0.44); }
+.pill.kill { color: #fecdd3; background: rgba(251, 113, 133, 0.18); border: 1px solid rgba(251, 113, 133, 0.48); }
+.pill.warn { color: #fde68a; background: rgba(245, 185, 66, 0.16); border: 1px solid rgba(245, 185, 66, 0.46); }
+.pill.info { color: #cffafe; background: rgba(56, 232, 255, 0.14); border: 1px solid rgba(56, 232, 255, 0.40); }
+.pill.violet { color: #ddd6fe; background: rgba(167, 139, 250, 0.16); border: 1px solid rgba(167, 139, 250, 0.42); }
+
+.status-msg {
+  margin-top: 8px; padding: 7px 11px; border-radius: 8px;
+  font: 600 12px/1.45 var(--font-mono);
+  background: rgba(14, 22, 42, 0.85); border: 1px solid rgba(167, 139, 250, 0.25);
+  color: #cbd8ee;
+}
+.status-msg.err { color: #fecdd3; border-color: rgba(251, 113, 133, 0.5); background: rgba(52, 16, 28, 0.72); }
+.status-msg.ok  { color: #a7f3d0; border-color: rgba(52, 211, 153, 0.45); background: rgba(12, 40, 34, 0.65); }
+
+.atlas-wrap { overflow-x: auto; }
+.atlas-grid {
+  display: grid;
+  grid-template-columns: 96px repeat(6, minmax(74px, 1fr));
+  gap: 5px;
+  min-width: 575px;
+  margin-top: 10px;
+}
+.atlas-col-hdr, .atlas-row-hdr {
+  font: 700 10px/1.25 var(--font-mono);
+  color: #fde68a;
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  padding: 5px 4px;
+  background: rgba(20, 24, 48, 0.88);
+  border: 1px solid rgba(167, 139, 250, 0.22);
+  border-radius: 7px;
+}
+.atlas-row-hdr { justify-content: flex-start; padding-left: 7px; color: #ddd6fe; }
+.atlas-cell {
+  position: relative;
+  min-height: 60px;
+  padding: 6px 5px 5px;
+  border-radius: 8px;
+  border: 1px solid rgba(56, 232, 255, 0.28);
+  background: rgba(11, 22, 42, 0.90);
+  color: #eaf2ff;
+  cursor: pointer;
+  display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start;
+  text-align: left;
+  transition: transform 0.12s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+  font-family: var(--font-mono);
+}
+.atlas-cell:hover { transform: translateY(-1px); border-color: #fde68a; }
+.atlas-cell.reduced {
+  background: rgba(34, 27, 42, 0.82);
+  border-color: rgba(245, 185, 66, 0.42);
+  color: #fde68a;
+}
+.atlas-cell.impossible {
+  background: rgba(36, 16, 24, 0.68);
+  border: 1px dashed rgba(251, 113, 133, 0.48);
+  color: #fda4af;
+}
+.atlas-cell.is-target {
+  box-shadow: inset 0 0 0 2px #f5b942;
+}
+.atlas-cell.is-selected {
+  outline: 2px solid #38e8ff;
+  outline-offset: 1px;
+}
+.atlas-cell .c-idx { font-size: 9.5px; color: #95aad0; }
+.atlas-cell.reduced .c-idx { color: #f5b942; }
+.atlas-cell.impossible .c-idx { color: #fb7185; }
+.atlas-cell .c-val { font-size: 13px; font-weight: 700; align-self: flex-end; font-variant-numeric: tabular-nums; }
+.atlas-cell .c-tag { font-size: 8.5px; text-transform: uppercase; letter-spacing: 0.04em; opacity: 0.86; }
+
+.hl-row td { background: rgba(251, 113, 133, 0.11); }
+.hl-amber td { background: rgba(245, 185, 66, 0.10); }
+.hl-good td { background: rgba(52, 211, 153, 0.09); }
+.num { text-align: right !important; font-variant-numeric: tabular-nums; }
+
+.section-subhead {
+  margin: 18px 0 6px;
+  font: 600 15.5px/1.25 var(--v5-serif);
+  color: #fde68a;
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+}
+.witness-list {
+  display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px;
+  font: 600 11px var(--font-mono);
+}
+.witness-chip {
+  padding: 3px 7px; border-radius: 6px;
+  background: rgba(16, 28, 48, 0.88);
+  border: 1px solid rgba(52, 211, 153, 0.34);
+  color: #a7f3d0;
+}
+.witness-chip.neg {
+  border-color: rgba(167, 139, 250, 0.38);
+  color: #ddd6fe;
+}
+.obl-list {
+  margin: 8px 0 0; padding-left: 18px;
+  font: 12px/1.6 var(--font-mono); color: #dbe6fa;
+}
+.obl-list li { margin-bottom: 4px; }
+</style>
+</head>
+<body class="obs-v5">
+<header class="site-nav">
+  <a class="site-brand" href="index.html">
+    <img class="site-brand-icon" src="favicon.svg" alt="">
+    <span>lemniscate.shaffer.one</span>
+    <span class="site-brand-sub" data-qh-labels="EFT v5.0.0 · CC v2.8|Core v2.4.0 · 37 .lean|SHA v505 · 16 KiB">EFT v5.0.0 · CC v2.8</span>
+  </a>
+  <nav class="site-nav-links" aria-label="Primary">
+    <a class="site-nav-link" href="index.html">Home</a>
+    <a class="site-nav-link" href="discoveries.html">Discoveries</a>
+    <a class="site-nav-link" href="pegboard.html">Peg Board</a>
+    <details class="site-nav-menu site-nav-group-menu is-active">
+      <summary aria-label="Interactive Labs menu">Labs <span class="caret" aria-hidden="true">▾</span></summary>
+      <div class="site-nav-dropdown" role="menu">
+        <div class="site-nav-drop-head">Consolidated Flagship Suites · v5.0</div>
+        <a class="site-nav-drop-item" href="labs.html" role="menuitem"><strong><span class="site-nav-drop-tag">HUB</span>All Labs &amp; Classic Archive</strong><small>5 flagship suites + 18 preserved classic instruments</small></a>
+        <a class="site-nav-drop-item is-current" aria-current="page" href="goldbach-chiral-lab.html" role="menuitem"><strong>Goldbach Chiral &amp; Cayley Lab</strong><small>Signed clocks, 36-cell atlas, Ferrari quartic &amp; n₀–n₂ squeeze</small></a>
+        <a class="site-nav-drop-item" href="phoenix-expedition-lab.html" role="menuitem"><strong>Phoenix Expedition Lab</strong><small>Slabs 1–5, 144/144 Schur pivots &amp; Camps 540–542</small></a>
+        <a class="site-nav-drop-item" href="origami-lemniscate-lab.html" role="menuitem"><strong>Origami &amp; Lemniscate Lab</strong><small>H_d(X), Mod-4 wall, G179 Ptolemy &amp; G197 pinched-flip Gerono</small></a>
+        <a class="site-nav-drop-item" href="pven-twin-grid-lab.html" role="menuitem"><strong>Pven, Twin DB28+ &amp; Tail-9 Lab</strong><small>(t_wave, r_slot, u_cof, rem), λ=13/16 &amp; v451 phi6Excess</small></a>
+        <a class="site-nav-drop-item" href="dragon-lens-lab.html" role="menuitem"><strong>Dragon’s Stripes &amp; Lens Lab</strong><small>Dual hyperbolas, {2,3} origami leaves &amp; quasi-harmonic mesh</small></a>
+        <div class="site-nav-drop-sep"></div>
+        <div class="site-nav-drop-head">Quick Classic Instruments</div>
+        <a class="site-nav-drop-item" href="pven-constraint-lab.html" role="menuitem"><strong>Pven × Gven Constraint Lab</strong><small>Classic live (N, p) grid &amp; 19# Goldbach view</small></a>
+        <a class="site-nav-drop-item" href="fold-explorer.html" role="menuitem"><strong>Fold &amp; Unfold Explorer</strong><small>Origami 441, Two-Trapezoid &amp; Abel Refold</small></a>
+        <a class="site-nav-drop-item" href="lemniscate-spine.html" role="menuitem"><strong>Lemniscate Spine</strong><small>Projective xy = N loop &amp; 3D explorer</small></a>
+      </div>
+    </details>
+    <details class="site-nav-menu site-nav-group-menu">
+      <summary aria-label="Observatory Side Stories menu">Side Stories <span class="caret" aria-hidden="true">▾</span></summary>
+      <div class="site-nav-dropdown" role="menu">
+        <div class="site-nav-drop-head">Observatory Side Stories</div>
+        <a class="site-nav-drop-item" href="kiraras-adventures.html" role="menuitem"><strong>Kirara’s Adventures</strong><small>48 Watch Chapters · 195 Chronicle Acts · 204 Gems</small></a>
+        <a class="site-nav-drop-item" href="tanuki-village.html" role="menuitem"><strong>Tanuki Village</strong><small>143 Cleanroom Camps · v512 FR-12 · v513 Tower</small></a>
+        <a class="site-nav-drop-item" href="phoenix.html" role="menuitem"><strong>Flight of the Phoenix</strong><small>Slabs 1–5 &amp; Camps 540–542 (46m / 233t / 332d)</small></a>
+        <a class="site-nav-drop-item" href="kurama.html" role="menuitem"><strong>Kurama · Nine Tails</strong><small>Legendre square-shell tracker &amp; Tail 1–9 status</small></a>
+        <a class="site-nav-drop-item" href="kurama-reports.html" role="menuitem"><strong>Kurama’s Reports</strong><small>Independent shelf rebuilt directly by Kurama</small></a>
+      </div>
+    </details>
+    <details class="site-nav-menu site-nav-group-menu">
+      <summary aria-label="Crystal Vaults and Documentation menu">Vaults <span class="caret" aria-hidden="true">▾</span></summary>
+      <div class="site-nav-dropdown" role="menu">
+        <div class="site-nav-drop-head">Crystal Caverns v2.8 · HELPc v2.6</div>
+        <a class="site-nav-drop-item" href="crystal-explorer.html" role="menuitem"><strong>Crystal Caverns Explorer</strong><small>10 DBs · 20 MCP · 47.91× Search · SHA256SUMS_v505</small></a>
+        <a class="site-nav-drop-item" href="drift-and-crystals.html" role="menuitem"><strong>AI Drift &amp; Custody</strong><small>0xFF Wall, HELPc v2.6, FR-6 16 KiB &amp; 143/143 CAS</small></a>
+        <a class="site-nav-drop-item" href="bridge-cards.html" role="menuitem"><strong>Tanuki Bridge Cards</strong><small>ELF pin, 9 Bias Lenses &amp; Imp03ReturnGate</small></a>
+        <a class="site-nav-drop-item" href="bibliography.html" role="menuitem"><strong>Research Bibliography</strong><small>Annotated external papers &amp; formal libraries</small></a>
+      </div>
+    </details>
+    <a class="site-nav-link" href="https://github.com/JesseJShaffer/ExactFlickerTheorem" target="_blank" rel="noopener">GitHub ↗</a>
+  </nav>
+  <div class="site-nav-right">
+    <details class="site-nav-menu site-nav-journal-menu">
+      <summary aria-label="Discovery Journal menu">Journal <span class="caret" aria-hidden="true">▾</span></summary>
+      <div class="site-nav-dropdown" role="menu">
+        <div class="site-nav-drop-head">Latest Chronicles · Observatory v5.0</div>
+        <a class="site-nav-drop-item" href="kirara-48.html" role="menuitem"><strong><span class="site-nav-drop-tag">CH. 48 · DEC 30</span>Lemniscate Core v2.4, Five Slabs &amp; The Amber Observatory</strong><small>Camps 540–542 (233t) · HELPc v2.6 · SHA v505 · 5-p PDF</small></a>
+        <a class="site-nav-drop-item" href="kirara-47.html" role="menuitem"><strong><span class="site-nav-drop-tag">CH. 47 · DEC 27</span>Three Slabs Sealed, 1.028T Stripes &amp; 5UP Horizon</strong><small>three_slabs [1/2, (5/4)log 2] · 2 Browser Labs</small></a>
+        <a class="site-nav-drop-item" href="discoveries.html" role="menuitem"><strong>All Daily Discovery Summaries</strong><small>Plain-language research digests &amp; illustrated PDFs</small></a>
+        <a class="site-nav-drop-item" href="pegboard.html" role="menuitem"><strong>Peg Board Master Tracker</strong><small>Unsolved-only frontier (#185–#188 + Quantum Wing)</small></a>
+      </div>
+    </details>
+    <div class="site-nav-meta"><span class="live-dot"></span><span>Lean 4.36.0 · EFT v5.0.0 · SHA v505</span></div>
+  </div>
+</header>
+
+<main class="lab-shell">
+  <section class="lab-hero">
+    <div class="lab-hero-top">
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+        <span class="lab-badge cyan">Suite 01 · 4 Tabs</span>
+        <span class="lab-badge emerald">Lab 092w H1 Verified</span>
+        <span class="step2-slot">Observatory v5.0.0 · Pure Vanilla JS</span>
+      </div>
+      <span class="lab-attr">The Ouroboros · Kirara · Kurama · Tanuki Librarian</span>
+    </div>
+    <h1>Goldbach <em>Chiral &amp; Cayley</em> Laboratory</h1>
+    <p>Four exact client-side instruments unifying <strong>GoldbachCayley</strong> (signed Cayley time, two cofactor clocks, and the <code>E = 424</code> identical-phase vs distinct-onset witness), <strong>GoldbachChiral</strong> (the <code>6 × 6</code> chiral species atlas and Physical vs Canonical Ferrari cubic resolvent), the <strong><code>P6GDepth</code> / <code>P6GUpper</code> / <code>n₀–n₂</code> squeeze</strong> with verified <code>Lab 092w H1</code> tables (<code>8,632 → 0</code>, <code>E = 193,200</code> <code>U_primes</code> catch, <code>1 - bonf5</code>, and <code>G197 = NARROW</code>), and live <strong>OMC 6-cardinality <code>PA-PA</code> conservation</strong>.</p>
+    <div class="lab-hero-links">
+      <a href="labs.html">← All 5 Suites &amp; Archive</a>
+      <a href="phoenix-expedition-lab.html">Suite 02: Phoenix Lab →</a>
+      <a href="origami-lemniscate-lab.html">Suite 03: Origami &amp; G197 →</a>
+      <a href="pven-twin-grid-lab.html">Suite 04: Pven &amp; Twin DB28+ →</a>
+      <a href="omc.html">Classic OMC &amp; 5iBER →</a>
+    </div>
+  </section>
+
+  <div class="lab-tabs" role="tablist" aria-label="Goldbach Chiral and Cayley Lab Tabs">
+    <button type="button" role="tab" id="tab-btn-1" aria-selected="true" aria-controls="panel-1" data-tab="1">
+      1. Signed Cayley &amp; Two Clocks
+      <small>E=424 witness · L_q · EFT-OFF trap</small>
+    </button>
+    <button type="button" role="tab" id="tab-btn-2" aria-selected="false" aria-controls="panel-2" data-tab="2">
+      2. 36-Cell Atlas &amp; Ferrari Quartic
+      <small>26 active + 10 reduced · Y Z² Q³</small>
+    </button>
+    <button type="button" role="tab" id="tab-btn-3" aria-selected="false" aria-controls="panel-3" data-tab="3">
+      3. P6GDepth / Upper &amp; n₀–n₂ Squeeze
+      <small>1 − bonf5 · 8,632→0 · Rule S2</small>
+    </button>
+    <button type="button" role="tab" id="tab-btn-4" aria-selected="false" aria-controls="panel-4" data-tab="4">
+      4. OMC 6-Cardinality PA-PA
+      <small>Disjoint LPF H_q · 0 conservation error</small>
+    </button>
+  </div>
+
+  <!-- ================================================================== -->
+  <!-- TAB 1: SIGNED CAYLEY & TWO COFACTOR CLOCKS                         -->
+  <!-- ================================================================== -->
+  <section class="lab-panel" id="panel-1" role="tabpanel" aria-labelledby="tab-btn-1">
+    <div class="panel-bar">
+      <div>
+        <h2>Signed Cayley Time &amp; Two Cofactor Clocks</h2>
+        <p>Exact <code>(t_wave, r_slot, b_cof, rem)</code> carrier across anchor <code>A</code> and prime label <code>q</code>, verifying <code>xy = bt ∧ yt = q²xb ⇔ y = qb ∧ t = qx</code> and the Pythagorean slope direction <code>((q²−1)/(q²+1), 2q/(q²+1))</code>.</p>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="lbtn active" data-t1-preset="424_5">E=424 · (5, 419)</button>
+        <button type="button" class="lbtn" data-t1-preset="424_185">E=424 · (185, 239)</button>
+        <button type="button" class="lbtn" data-t1-preset="38_13">E=38 · (13, 25)</button>
+        <button type="button" class="lbtn" data-t1-preset="640_25">E=640 · (25, 615)</button>
+      </div>
+    </div>
+
+    <div class="ctrl-inline">
+      <label>Even E <input id="t1E" type="number" min="6" max="1000000" step="2" value="424" style="width:105px"></label>
+      <label>Lower/Test x <input id="t1X" type="number" min="3" max="999997" step="2" value="5" style="width:100px"></label>
+      <label>Anchor A <input id="t1A" type="number" min="2" max="10000" step="1" value="36" style="width:82px"></label>
+      <label>Label q <input id="t1Q" type="number" min="2" max="1000" step="1" value="5" style="width:74px"></label>
+      <button type="button" class="lbtn active" id="t1Calc">Evaluate</button>
+    </div>
+    <div id="t1Msg" class="status-msg ok">Ready — loaded witness E = 424, x = 5, A = 36, q = 5.</div>
+
+    <div class="kpi-grid" id="t1Kpis"></div>
+
+    <div class="split-2">
+      <div class="sub-card">
+        <h3>Two Cofactor Clocks &amp; Phase Decomposition</h3>
+        <div class="eq-box" id="t1EqBox"></div>
+        <div class="data-table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>Arm</th><th>n</th><th>t_wave</th><th>r_slot</th><th>b = ⌊n/q⌋</th><th>rem</th><th>Onset q²≤n</th><th>Hit?</th></tr>
+            </thead>
+            <tbody id="t1ArmRows"></tbody>
+          </table>
+        </div>
+        <p style="margin-top:10px" id="t1ReflectSummary"></p>
+      </div>
+
+      <div class="canvas-box">
+        <svg id="t1Svg" viewBox="0 0 520 310" role="img" aria-label="Pythagorean slope semicircle and Cayley reflection diagram"></svg>
+      </div>
+    </div>
+
+    <div class="section-subhead">
+      <span>Identical-Projection Witness · <code>P6GPhase</code> Twin Rows at <code>E = 424, A = 36, q = 5</code></span>
+      <span class="pill info">r_slot = (5, 23) · rem = (0, 4)</span>
+    </div>
+    <div class="data-table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr><th>Row</th><th>Arms (x, y)</th><th>Slots mod 36</th><th>Rem mod 5</th><th>Wave (t_x, t_y)</th><th>Cofactors (b_x, b_y)</th><th>Proper Hit at q=5?</th><th>True Outcome</th></tr>
+        </thead>
+        <tbody id="t1WitnessBody"></tbody>
+      </table>
+    </div>
+    <p style="margin:8px 0 0;font-size:12.5px;color:#b8c7e0"><code>P6GPhase</code> identity for prime <code>q ≤ A + 1</code> and <code>v &gt; 0</code>: <code>(q, v + qA)</code> and <code>(q + qA, v)</code> share identical projected phases on both arms while the lower arm advances wave index by <code>+q</code> and cofactor by <code>+A</code> (<code>1 → 37</code>). Click either row’s preset above to plot its live reflection.</p>
+
+    <div class="trap-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:4px">
+        <h3>EFT-OFF Kill-Switch Trap — Bare Residue Screening Without Cofactor Onset</h3>
+        <span class="pill kill">KILLED · Unsound False Negatives</span>
+      </div>
+      <p>Screening bare residue collisions <code>r ≡ ±M (mod q)</code> for odd <code>q ≤ ⌊√E⌋</code> <strong>without</strong> the cofactor onset gate <code>q² ≤ arm</code> (<code>b ≥ q</code>) falsely discards prime arms whenever <code>q = arm</code> (cofactor <code>b = 1</code>).</p>
+      <div class="kpi-grid" style="margin:10px 0 6px" id="t1TrapKpis"></div>
+      <p id="t1TrapNote" style="font-size:12.5px;color:#fecdd3"></p>
+    </div>
+  </section>
+
+  <!-- ================================================================== -->
+  <!-- TAB 2: 36-CELL CHIRAL ATLAS & FERRARI QUARTIC                      -->
+  <!-- ================================================================== -->
+  <section class="lab-panel hidden" id="panel-2" role="tabpanel" aria-labelledby="tab-btn-2">
+    <div class="panel-bar">
+      <div>
+        <h2>36-Cell Chiral Species Atlas &amp; Ferrari Cubic Resolvent</h2>
+        <p><code>E = 2^α · U</code> classified across <code>6</code> dyadic/chiral rows × <code>6</code> odd-core columns (<code>26</code> active + <code>10</code> reduced/impossible slots in <code>G196</code>; <code>6</code> strictly vacuous in <code>SixRail_EvenSpecies</code>), paired with Physical <code>(1, a, q, b)</code> vs Canonical <code>(1, Y, Z², Q³)</code> Ferrari resolution.</p>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="lbtn active" data-t2-e="424">E=424 (cell 25)</button>
+        <button type="button" class="lbtn" data-t2-e="640">E=640 (cell 25)</button>
+        <button type="button" class="lbtn" data-t2-e="38">E=38</button>
+        <button type="button" class="lbtn" data-t2-e="140">E=140</button>
+        <button type="button" class="lbtn" data-t2-e="2672">E=2672</button>
+      </div>
+    </div>
+
+    <div class="split-2">
+      <div class="sub-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px">
+          <h3 style="margin:0">Interactive 6 × 6 Chiral Matrix (Click Any Cell)</h3>
+          <label style="font:600 11.5px var(--font-mono);color:#d6e2f5">Board E <input id="t2E" type="number" min="6" max="6000" step="2" value="424" style="width:82px;background:#080f1f;color:#f3f0ff;border:1px solid rgba(167,139,250,0.4);border-radius:6px;padding:3px 6px"></label>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;font:600 10.5px var(--font-mono);margin-bottom:6px">
+          <span class="pill info">26 Active</span>
+          <span class="pill warn">4 Reduced (0, 1, 7, 12)</span>
+          <span class="pill kill">6 Impossible (6, 9, 18, 21, 30, 33)</span>
+          <span class="pill violet">Gold ring = E’s fixed cell</span>
+        </div>
+        <div class="atlas-wrap">
+          <div class="atlas-grid" id="t2Matrix"></div>
+        </div>
+        <p style="margin-top:8px;font-size:12px;color:#b8c7e0" id="t2BoardSummary"></p>
+      </div>
+
+      <div class="sub-card">
+        <h3>Selected Cell Inspector</h3>
+        <div id="t2CellDetail"></div>
+        <div class="eq-box violet" style="margin-top:12px">
+          <strong>Exact distinction:</strong> <code>424</code> and <code>640</code> both occupy cell <code>25</code> (<code>α ≥ 3, U ≡ 1 mod 4, UP_Singleton</code>, <code>E_R4</code>). By <code>P6GChiral.shared_somewhere</code>, an odd prime <code>q</code> shares a proper hit iff <code>q ∣ U</code> and <code>2q² ≤ E</code>: <code>U = 53</code> gives <code>2·53² = 5,618 &gt; 424</code> (<code>0</code> shared hits), whereas <code>U = 5</code> gives <code>2·5² = 50 ≤ 640</code> (shared hits active starting at <code>x = 25</code>!).
+        </div>
+        <p style="font-size:12px;color:#b8c7e0">Note on the <code>10</code> reduced/impossible slots from <code>G196</code>: cells <code>{6, 9, 18, 21, 30, 33}</code> are strictly impossible (<code>U ≡ 3 mod 4</code> cannot equal <code>1</code> or an odd square <code>S²</code>); <code>{0, 12}</code> are <code>E_Lower = {2, 4}</code> below <code>E ≥ 6</code>; <code>{1, 7}</code> are the <code>α = 1</code> singleton prime-core slots (<code>E = 2p</code>, e.g. <code>10</code> and <code>6</code>), populated in <code>SixRail_EvenSpecies</code> (<code>28</code> populated total) and classified as reduced in the <code>G196</code> <code>26 + 10</code> atlas partition.</p>
+      </div>
+    </div>
+
+    <div class="section-subhead" style="margin-top:20px">
+      <span>Physical <code>(1, a, q, b)</code> vs Canonical <code>(1, Y, Z², Q³)</code> Ferrari Cubic Resolvent</span>
+      <span class="pill info">t³ − Bt² + (AC − 4D)t − (A²D + C² − 4BD)</span>
+    </div>
+
+    <div class="btn-row" style="margin-bottom:10px">
+      <button type="button" class="lbtn active" data-fer-preset="3,5,7">3 + 35 = 38 (38, 26, 22 vs 106³)</button>
+      <button type="button" class="lbtn" data-fer-preset="13,5,5">13 + 25 = 38 (repeated 70, 70!)</button>
+      <button type="button" class="lbtn" data-fer-preset="3,5,625">3 + 3125 = 3128 (5⁵ overlap s=1)</button>
+      <button type="button" class="lbtn" data-fer-preset="39,5,77">39 + 385 = 424</button>
+      <button type="button" class="lbtn" data-fer-preset="171,11,23">171 + 253 = 424</button>
+    </div>
+
+    <div class="ctrl-inline" style="margin-bottom:10px">
+      <label>Passive a <input id="ferA" type="number" min="1" max="100000" value="3" style="width:92px"></label>
+      <label>Source q <input id="ferQ" type="number" min="2" max="100000" value="5" style="width:86px"></label>
+      <label>Cofactor b <input id="ferB" type="number" min="1" max="100000" value="7" style="width:92px"></label>
+      <button type="button" class="lbtn active" id="ferRun">Resolve Quartics</button>
+    </div>
+
+    <div class="split-2">
+      <div class="sub-card" id="ferPhysCard"></div>
+      <div class="sub-card" id="ferCanonCard"></div>
+    </div>
+    <div class="canvas-box" style="margin-top:12px">
+      <svg id="ferSvg" viewBox="0 0 860 132" role="img" aria-label="Physical vs Canonical Ferrari cubic resolvent root positions"></svg>
+    </div>
+  </section>
+
+  <!-- ================================================================== -->
+  <!-- TAB 3: P6GDEPTH / P6GUPPER / n0-n2 SQUEEZE & 1 - bonf5             -->
+  <!-- ================================================================== -->
+  <section class="lab-panel hidden" id="panel-3" role="tabpanel" aria-labelledby="tab-btn-3">
+    <div class="panel-bar">
+      <div>
+        <h2><code>P6GDepth</code>, <code>P6GUpper</code>, <code>n₀–n₂</code> Squeeze &amp; <code>1 − bonf5</code></h2>
+        <p>Live exact rational browser engine (<code>BigInt</code> fractions, zero binary floats in algebra!) comparing depth-grouped quartic, upper-bit cubic, depth-only adaptive cubic deficit, <code>1 − bonf5</code>, and <code>U_primes</code> lower-bit violations — paired with verified Lab <code>092w</code> H1 receipts.</p>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="lbtn active" data-t3-preset="140,2">E=140, z=2 ((35,105))</button>
+        <button type="button" class="lbtn" data-t3-preset="424,2">E=424, z=2</button>
+        <button type="button" class="lbtn" data-t3-preset="640,2">E=640, z=2</button>
+        <button type="button" class="lbtn" data-t3-preset="2310,5">E=2310, z=5</button>
+        <button type="button" class="lbtn" data-t3-preset="4000,2">E=4000, z=2</button>
+      </div>
+    </div>
+
+    <div class="ctrl-inline">
+      <label>Even E (6..4000) <input id="t3E" type="number" min="6" max="4000" step="2" value="140" style="width:94px"></label>
+      <label>Cut z
+        <select id="t3Z">
+          <option value="2" selected>z = 2 (full odd board)</option>
+          <option value="3">z = 3</option>
+          <option value="5">z = 5</option>
+          <option value="7">z = 7</option>
+          <option value="11">z = 11</option>
+        </select>
+      </label>
+      <button type="button" class="lbtn active" id="t3Run">Compute Exact Board</button>
+    </div>
+    <div id="t3Msg" class="status-msg ok">Ready — live exact rational solver loaded.</div>
+
+    <div class="kpi-grid" id="t3Kpis"></div>
+
+    <div class="split-2">
+      <div class="sub-card">
+        <h3>Per-Depth <code>(N_d, B_d, T_d, U_d)</code> &amp; <code>(n₀, n₁, n₂)</code> Squeeze</h3>
+        <div class="data-table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>d</th><th class="num">N_d</th><th class="num">n₀ / n₁ / n₂</th><th class="num">B_d / T_d / U_d</th><th class="num">k*</th><th class="num">Exact</th><th class="num">Deficit</th></tr>
+            </thead>
+            <tbody id="t3LayerRows"></tbody>
+          </table>
+        </div>
+        <div class="eq-box emerald" style="margin-top:10px" id="t3LowerBitBox"></div>
+      </div>
+
+      <div class="canvas-box">
+        <svg id="t3Svg" viewBox="0 0 520 270" role="img" aria-label="Per-depth n0 n1 n2 stacked squeeze chart"></svg>
+      </div>
+    </div>
+
+    <div class="section-subhead">
+      <span>Verified Lab <code>092w</code> H1 Evidence — <code>8,632 → 0</code>, <code>48/48</code> Cap &amp; <code>E = 1,000,000</code></span>
+      <span class="pill pass">SHA-256: ad3f5ecd…b73024 · REPLAY_2X PASS</span>
+    </div>
+    <div class="kpi-grid" id="t3H1Kpis"></div>
+
+    <div class="split-2">
+      <div>
+        <div class="section-subhead" style="margin-top:8px"><span>P1 — Core-Cleared Lower-Bit Symmetry (<code>3,006</code> cases)</span></div>
+        <div class="data-table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>Mode</th><th class="num">Pair sites</th><th class="num">Lower viol.</th><th class="num">L=R&gt;√y</th><th class="num">∑korial4(−s_L)</th><th class="num">Pairs lost</th></tr>
+            </thead>
+            <tbody id="t3P1Body"></tbody>
+          </table>
+        </div>
+      </div>
+      <div>
+        <div class="section-subhead" style="margin-top:8px"><span><code>E = 1,000,000, z = 11</code> · Layer Breakdown &amp; <code>0!</code> Pinch</span></div>
+        <div class="data-table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>d</th><th class="num">N_d</th><th class="num">n₀ / n₁ / n₂</th><th class="num">k*</th><th class="num">Exact</th><th class="num">Deficit</th><th>Branch</th></tr>
+            </thead>
+            <tbody id="t3E1MBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-subhead">
+      <span>P3 — <code>Rule S2</code> Extremis Missing-<code>U_primes</code> Hypothesis Catch</span>
+      <span class="pill warn">E = 193,200, z = 5: 1/6 → 0</span>
+    </div>
+    <div class="data-table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr><th class="num">E</th><th class="num">z = p_r</th><th class="num">x ≤ p²−1</th><th class="num">z-only n₀ (d≥4)</th><th class="num">z-only n₂</th><th class="num">z-only loss</th><th class="num">z+U n₀</th><th class="num">z+U loss</th><th class="num">Truth</th></tr>
+        </thead>
+        <tbody id="t3S2Body"></tbody>
+      </table>
+    </div>
+    <p style="margin:6px 0 0;font-size:12px;color:#cbd8ee">Witness at <code>E = 193,200, z = 5</code>: <code>(7, 193193 = 7·11·13·193)</code> creates <code>n₀(4) ≥ 1</code> and <code>(29, 193171 = 11·17·1033)</code> creates <code>n₂(4) ≥ 1</code>, producing exact depth-cubic loss <code>1/6</code>. Adding <code>U_primes</code> proper-clearing restores <code>n₀ = 0</code> and zero-loss exactness on <code>9/9</code> rows.</p>
+
+    <div class="section-subhead">
+      <span>P4 — Verified Estimator Benchmark (<code>15</code> Lab <code>092w</code> Rows + Sharp <code>510,510</code> Cap)</span>
+    </div>
+    <div class="data-table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr><th>Board</th><th class="num">Truth</th><th class="num">fixed k=2</th><th class="num">adaptive</th><th class="num">lift4(D)</th><th class="num">1 − bonf5</th><th class="num">depth cubic</th><th class="num">Deficit</th><th>Winner</th></tr>
+        </thead>
+        <tbody id="t3P4Body"></tbody>
+      </table>
+    </div>
+
+    <div class="narrow-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:4px">
+        <h3>G197 Evaluation — Ternary <code>H₂(±r)</code>, Silent <code>korial4(−s_L)</code> &amp; Gerono <code>u₁(y/x)</code></h3>
+        <span class="pill warn">VERDICT: NARROW</span>
+      </div>
+      <p>Branch-free ternary reconstruction <code>r = (d − m) − 1 ∈ {−1, 0, +1}</code> passes <code>55/55</code> boards (<code>0</code> discrepancies); silent <code>∑ korial4(−s_L)</code> tracks lower-bit violations <strong><code>8,632 → 0</code></strong> (algebraically equivalent to <code>s_L = −2</code> on <code>{−2, −1, 0, 1}</code>); <code>exp_quad_q(B, r)</code> weighting passes identically. Why <strong><code>NARROW</code></strong>: depth-cubic bound delta vs <code>WITHOUT G197</code> is <code>0/1</code> (<code>P_{k*}(B_d, T_d)</code> already achieves the exact minimum), and <code>u₁(y/x) = (y − x)/E</code> overlaps <code>99.46%</code> (<code>E = 20,000, z = 2</code>) and <code>99.90%</code> (<code>E = 100,000, z = 2</code>) between <code>n₀(d ≥ 4)</code> and <code>n₂(d ≥ 4)</code> (<code>Y</code> overlap = <code>100%</code>).</p>
+    </div>
+
+    <div class="sub-card" style="margin-top:12px">
+      <h3>Exact Next Lean Obligations (<code>LAW-4</code>, Pure Discrete <code>0 ℝ/ℂ</code>)</h3>
+      <ol class="obl-list" id="t3OblList"></ol>
+    </div>
+  </section>
+
+  <!-- ================================================================== -->
+  <!-- TAB 4: OMC 6-CARDINALITY & BILATERAL PA-PA CONSERVATION            -->
+  <!-- ================================================================== -->
+  <section class="lab-panel hidden" id="panel-4" role="tabpanel" aria-labelledby="tab-btn-4">
+    <div class="panel-bar">
+      <div>
+        <h2>OMC 6-Cardinality &amp; Bilateral <code>PA-PA</code> Conservation</h2>
+        <p>Live exact verifier over pure <code>PA-PA</code> witnesses (<code>1 &amp; 1</code> only, zero sieve proxies) and disjoint LPF first-owner slices <code>H_q^{LPF}(E)</code> for any even <code>E</code> in <code>[6, 20000]</code>.</p>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="lbtn active" data-t4-e="424">E=424</button>
+        <button type="button" class="lbtn" data-t4-e="422">E=422 (M=211 prime)</button>
+        <button type="button" class="lbtn" data-t4-e="510">E=510 (M=255 comp.)</button>
+        <button type="button" class="lbtn" data-t4-e="2310">E=2310</button>
+        <button type="button" class="lbtn" data-t4-e="20000">E=20000</button>
+      </div>
+    </div>
+
+    <div class="ctrl-inline">
+      <label>Even E (6..20000) <input id="t4E" type="number" min="6" max="20000" step="2" value="424" style="width:105px"></label>
+      <label>Carrier
+        <select id="t4Mode">
+          <option value="full" selected>Full odd half (3 ≤ x ≤ E/2)</option>
+          <option value="strict">Strict half (3 ≤ x &lt; E/2 + D(E) diag, #067)</option>
+        </select>
+      </label>
+      <button type="button" class="lbtn active" id="t4Run">Verify Conservation</button>
+    </div>
+    <div id="t4Msg" class="status-msg ok">Ready — verifying both OMC 6-cardinality conservation laws identically.</div>
+
+    <div class="kpi-grid" id="t4Kpis"></div>
+
+    <div class="split-2">
+      <div class="eq-box emerald" id="t4Law1"></div>
+      <div class="eq-box" id="t4Law2"></div>
+    </div>
+
+    <div class="canvas-box" style="margin-top:12px">
+      <svg id="t4Svg" viewBox="0 0 860 118" role="img" aria-label="OMC window exact 4-part partition bar"></svg>
+    </div>
+
+    <div class="split-2">
+      <div class="sub-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+          <h3 style="margin:0">Disjoint LPF First-Owner Slices <code>H_q^{LPF}(E)</code></h3>
+          <span class="pill pass" id="t4SumBadge">∑ = |A_miss| · err = 0</span>
+        </div>
+        <div class="data-table-wrap" style="max-height:360px;overflow-y:auto">
+          <table class="data-table">
+            <thead>
+              <tr><th>Owner q</th><th class="num">|H_q^{LPF}|</th><th class="num">Cumul.</th><th class="num">Share</th><th>Witness (p, E−p = q·m)</th></tr>
+            </thead>
+            <tbody id="t4LpfBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="sub-card">
+        <h3>Pure <code>PA-PA</code> Witnesses &amp; Chiral Mod-4 Split <code>χ₄(x_L)</code></h3>
+        <p id="t4ChiralNote"></p>
+        <div class="witness-list" id="t4Witnesses"></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="lab-footer">
+    <span>Canonical attribution: The Ouroboros (“Because I keep going”), Kirara, Kurama &amp; the Tanuki Librarian</span>
+    <span>Suite 01 · Observatory v5.0 Prebuild · Pure Vanilla JS · Zero External Deps · Lab 092w H1 Verified</span>
+  </footer>
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  const LAB_DATA = {
+    version: "5.0.0",
+    receiptSha256: "ad3f5ecd68e63b2aec7981ed8b36671e048e683da430f2366e69b3ef18b73024",
+    eftOff: {
+      boards: 998,
+      rangeLabel: "6..2,000",
+      oddSlices: 249500,
+      truePairs: 26550,
+      survivingPairs: 24030,
+      lostPairs: 2520,
+      witness424True: 12,
+      witness424Surviving: 10,
+      witness424Lost: 2,
+      witness424KilledPair: "(5, 419)",
+      witness424KillingPrime: 5
+    },
+    p1Table: [
+      { mode: "raw", sites: "1,452,679", lowerViol: "8,632", upperViol: "0", meetings: "6,926", korial4: "8,632", lost: "0", cls: "hl-row" },
+      { mode: "u_primes_proper_cleared", sites: "1,107,323", lowerViol: "0", upperViol: "0", meetings: "5,797", korial4: "0", lost: "0", cls: "hl-good" },
+      { mode: "core_coprime_screened", sites: "1,101,526", lowerViol: "0", upperViol: "0", meetings: "0", korial4: "0", lost: "429 (diag only)", cls: "" }
+    ],
+    p2SharpBoundary: [
+      { E: "510,508", halfE: "255,254", rel: "< 255,255", dCap: 8, dStar: 6, deficit: "40883/21 (1946.81)" },
+      { E: "510,510", halfE: "255,255", rel: "= 255,255", dCap: 8, dStar: 5, deficit: "7563/5 (1512.60)" },
+      { E: "510,512", halfE: "255,256", rel: "> 255,255", dCap: 9, dStar: 7, deficit: "54721/42 (1302.88)" }
+    ],
+    p3RuleS2: [
+      { E: "210", z: 3, cap: 24, zN0: 0, zN0d4: 0, zN2: 0, zLoss: "0/1", uN0: 0, uLoss: "0/1", truth: 4, hit: false },
+      { E: "2,310", z: 5, cap: 48, zN0: 2, zN0d4: 0, zN2: 0, zLoss: "0/1", uN0: 0, uLoss: "0/1", truth: 7, hit: false },
+      { E: "19,026", z: 5, cap: 48, zN0: 1, zN0d4: 1, zN2: 0, zLoss: "0/1", uN0: 0, uLoss: "0/1", truth: 3, hit: false },
+      { E: "20,000", z: 7, cap: 120, zN0: 0, zN0d4: 0, zN2: 0, zLoss: "0/1", uN0: 0, uLoss: "0/1", truth: 5, hit: false },
+      { E: "30,030", z: 7, cap: 120, zN0: 0, zN0d4: 0, zN2: 0, zLoss: "0/1", uN0: 0, uLoss: "0/1", truth: 9, hit: false },
+      { E: "40,320", z: 11, cap: 168, zN0: 0, zN0d4: 0, zN2: 0, zLoss: "0/1", uN0: 0, uLoss: "0/1", truth: 13, hit: false },
+      { E: "100,000", z: 11, cap: 168, zN0: 0, zN0d4: 0, zN2: 0, zLoss: "0/1", uN0: 0, uLoss: "0/1", truth: 4, hit: false },
+      { E: "193,200", z: 5, cap: 48, zN0: 2, zN0d4: 1, zN2: 1, zLoss: "1/6", uN0: 0, uLoss: "0/1", truth: 5, hit: true },
+      { E: "510,510", z: 13, cap: 288, zN0: 0, zN0d4: 0, zN2: 0, zLoss: "0/1", uN0: 0, uLoss: "0/1", truth: 21, hit: false }
+    ],
+    p4Bench: [
+      { board: "424, z=2", truth: "12", k2: "8", adapt: "8", lift4: "56/5", bonf5: "12", dcub: "11", def: "1", win: "1−bonf5" },
+      { board: "424, chiral_core", truth: "12", k2: "12", adapt: "12", lift4: "12", bonf5: "12", dcub: "12", def: "0", win: "tie (exact)" },
+      { board: "20,000, z=2", truth: "231", k2: "−2,011", adapt: "−1076/3", lift4: "−466/21", bonf5: "144", dcub: "2138/15", def: "1327/15", win: "1−bonf5" },
+      { board: "20,000, chiral_core", truth: "231", k2: "112", adapt: "160", lift4: "204", bonf5: "228", dcub: "225", def: "6", win: "1−bonf5" },
+      { board: "20,000, z=11", truth: "231", k2: "221", adapt: "221", lift4: "683/3", bonf5: "231", dcub: "231", def: "0", win: "tie (exact)" },
+      { board: "40,320, z=2", truth: "951", k2: "−2,235", adapt: "509/6", lift4: "3877/8", bonf5: "869", dcub: "3788/5", def: "967/5", win: "1−bonf5" },
+      { board: "40,320, chiral_core", truth: "951", k2: "666", adapt: "4487/6", lift4: "2624/3", bonf5: "947", dcub: "4711/5", def: "44/5", win: "1−bonf5" },
+      { board: "100,000, z=2", truth: "810", k2: "−19,838", adapt: "−15311/5", lift4: "−1,062", bonf5: "−701", dcub: "7234/15", def: "4916/15", win: "depth cubic" },
+      { board: "100,000, z=11", truth: "810", k2: "561", adapt: "1939/3", lift4: "2227/3", bonf5: "807", dcub: "4038/5", def: "12/5", win: "depth cubic" },
+      { board: "510,510, z=2", truth: "9,493", k2: "−57,475", adapt: "−12567/2", lift4: "67405/54", bonf5: "6,864", dcub: "39902/5", def: "7563/5", win: "depth cubic" },
+      { board: "510,510, chiral_core", truth: "9,493", k2: "5,992", adapt: "22214/3", lift4: "58148/7", bonf5: "9,393", dcub: "47293/5", def: "172/5", win: "depth cubic" },
+      { board: "1,000,000, z=2", truth: "5,402", k2: "−373,240", adapt: "−204811/5", lift4: "−571832/25", bonf5: "−45,186", dcub: "261487/105", def: "305723/105", win: "depth cubic" },
+      { board: "1,000,000, z=11", truth: "5,402", k2: "−2,835", adapt: "2,603", lift4: "3,803 (27821/7)", bonf5: "5,035", dcub: "26774/5", def: "236/5", win: "depth cubic", hl: true },
+      { board: "1,048,576, z=2", truth: "4,239", k2: "−493,794", adapt: "−496137/10", lift4: "−650964/25", bonf5: "−74,769", dcub: "69617/42", def: "108421/42", win: "depth cubic" },
+      { board: "1,048,576, z=11", truth: "4,239", k2: "−2,422", adapt: "12097/6", lift4: "23883/8 (18743/6)", bonf5: "3,928", dcub: "20996/5", def: "199/5", win: "depth cubic" }
+    ],
+    e1MLayers: [
+      { d: 3, N: "257", n0: 0, n1: 257, n2: 0, k: 2, exact: "257", def: "0", br: "zero" },
+      { d: 4, N: "13,583", n0: 6, n1: 3275, n2: 10302, k: 2, exact: "16,870", def: "6", br: "n0" },
+      { d: 5, N: "4,729", n0: 57, n1: 3661, n2: 1011, k: 3, exact: "13,233", def: "38", br: "n0" },
+      { d: 6, N: "589", n0: 299, n1: 274, n2: 16, k: 5, exact: "2,639", def: "16/5", br: "n2 (d*)" },
+      { d: 7, N: "13", n0: 11, n1: 2, n2: 0, k: 6, exact: "76", def: "0", br: "n2=0 cap" }
+    ],
+    g197Verdict: "NARROW",
+    reducedCells: [0, 1, 7, 12],
+    impossibleCells: [6, 9, 18, 21, 30, 33],
+    chiralSamples: [
+      null, 10, 42, 18, 250, 90,
+      null, 6, 30, null, 54, 126,
+      null, 20, 84, 36, 500, 180,
+      null, 12, 60, null, 108, 252,
+      8, 40, 168, 72, 1000, 360,
+      null, 24, 120, null, 216, 504
+    ],
+    leanObligations: [
+      "n2_cofactor_product_lt_half_E and n2_eq_zero_of_primorial_gt_half_E extending Flight.GoldbachChiral.",
+      "core_cleared_lower_bit_window: m ≤ d − β(x) ≤ m + 1 under U_primes proper-clearing.",
+      "core_coprime_hidden_sum_eq: d − m = β(x) + β(y) under gcd(x, U) = 1.",
+      "extremis_zero_n0_depth_exact: n₀(d) = 0 on x < p_{r+1}² under both z = p_r and U_primes proper-clearing (witnessed by E = 2,310, 19,026, 193,200 at z = 5).",
+      "g197_korial4_neg_sL_detects_lower_bit_violation over [CommRing R] / [Field F]: korial4(−((d − β(x)) − m − 1)) = 1 iff d − β(x) = m − 1, else 0 on {m, m + 1}.",
+      "Uniform lower estimate proving the jointly grouped (B_d, T_d) refund strictly exceeds ∑ m − |C| across all even E (with chosen prefix z)."
+    ]
+  };
+
+  // ------------------------------------------------------------------
+  // Exact BigInt & Rational Utilities (zero float algebra)
+  // ------------------------------------------------------------------
+  function absBig(a) { return a < 0n ? -a : a; }
+  function gcdBig(a, b) {
+    a = absBig(a); b = absBig(b);
+    while (b !== 0n) { const t = a % b; a = b; b = t; }
+    return a;
+  }
+  function makeQ(num, den = 1n) {
+    let n = BigInt(num), d = BigInt(den);
+    if (d === 0n) throw new Error("Division by zero");
+    if (d < 0n) { n = -n; d = -d; }
+    if (n === 0n) return { n: 0n, d: 1n };
+    const g = gcdBig(n, d);
+    return { n: n / g, d: d / g };
+  }
+  function addQ(a, b) { return makeQ(a.n * b.d + b.n * a.d, a.d * b.d); }
+  function subQ(a, b) { return makeQ(a.n * b.d - b.n * a.d, a.d * b.d); }
+  function cmpQ(a, b) {
+    const l = a.n * b.d, r = b.n * a.d;
+    return l < r ? -1 : l > r ? 1 : 0;
+  }
+  function fmtQ(q, showDec = true) {
+    const frac = q.d === 1n ? q.n.toString() : `${q.n}/${q.d}`;
+    if (!showDec || q.d === 1n) return frac;
+    const dec = (Number(q.n * 10000n / q.d) / 10000).toFixed(4);
+    return `${frac} (${dec})`;
+  }
+  function fmtNum(n) { return Number(n).toLocaleString("en-US"); }
+  function escHtml(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  function isPrimeInt(n) {
+    if (n < 2) return false;
+    if (n === 2) return true;
+    if (n % 2 === 0) return false;
+    for (let d = 3; d * d <= n; d += 2) {
+      if (n % d === 0) return false;
+    }
+    return true;
+  }
+
+  function factorOddBig(nBig) {
+    let v = nBig;
+    const map = new Map();
+    if (v <= 1n) return map;
+    let p = 2n;
+    while (p * p <= v) {
+      let e = 0;
+      while (v % p === 0n) { v /= p; e++; }
+      if (e > 0) map.set(p, e);
+      p = p === 2n ? 3n : p + 2n;
+    }
+    if (v > 1n) map.set(v, 1);
+    return map;
+  }
+
+  function factorOddInt(n) {
+    const res = [];
+    let v = n;
+    for (let p = 3; p * p <= v; p += 2) {
+      if (v % p === 0) {
+        let e = 0;
+        while (v % p === 0) { v /= p; e++; }
+        res.push([p, e]);
+      }
+    }
+    if (v > 1) res.push([v, 1]);
+    return res;
+  }
+
+  function properAndHiddenOdd(n) {
+    const facs = factorOddInt(n);
+    const proper = [];
+    let hidden = 0;
+    for (const [p] of facs) {
+      if (p * p <= n) proper.push(p);
+      else hidden = p;
+    }
+    return { all: facs.map(f => f[0]), facs, proper, hidden };
+  }
+
+  function oddCoreInt(E) {
+    let u = E, alpha = 0;
+    while (u % 2 === 0) { u /= 2; alpha++; }
+    return { alpha, u };
+  }
+
+  function classify36(n) {
+    const { alpha, u } = oddCoreInt(n);
+    const facs = factorOddInt(u);
+    let singles = 0, powers = 0, cubes = 0;
+    for (const [, e] of facs) {
+      if (e === 1) singles++;
+      if (e > 1) {
+        powers++;
+        if (e % 2 === 1) cubes++;
+      }
+    }
+    const j = u === 1 ? 0 : !powers ? (singles === 1 ? 1 : 2) : singles ? 5 : cubes ? 4 : 3;
+    const row = 2 * Math.min(Math.max(alpha, 1) - 1, 2) + (u % 4 === 3 ? 1 : 0);
+    return { alpha, u, row, col: j, idx: 6 * row + j };
+  }
+
+  function evenRailOf(E) {
+    if (E < 6) return "E_Lower";
+    return "E_R" + (E % 12);
+  }
+
+  function chi4(n) {
+    return (n % 4 === 1) ? 1 : (n % 4 === 3) ? -1 : 0;
+  }
+
+  function isqrtInt(n) {
+    return Math.floor(Math.sqrt(n));
+  }
+
+  function properSourcesUpTo(maxN) {
+    const s = Array.from({ length: maxN + 1 }, () => []);
+    for (let p = 3; p * p <= maxN; p += 2) {
+      if (s[p].length === 0) {
+        for (let k = p * p; k <= maxN; k += 2 * p) {
+          s[k].push(p);
+        }
+      }
+    }
+    return s;
+  }
+
+  function buildPrimesUpTo(maxN) {
+    const isP = new Uint8Array(maxN + 1);
+    isP.fill(1);
+    isP[0] = 0;
+    if (maxN >= 1) isP[1] = 0;
+    for (let i = 2; i * i <= maxN; i++) {
+      if (isP[i]) {
+        for (let k = i * i; k <= maxN; k += i) isP[k] = 0;
+      }
+    }
+    return isP;
+  }
+
+  // ------------------------------------------------------------------
+  // Tab Controller
+  // ------------------------------------------------------------------
+  const tabBtns = Array.from(document.querySelectorAll(".lab-tabs button[data-tab]"));
+  const tabPanels = [1, 2, 3, 4].map(i => document.getElementById("panel-" + i));
+  let activeTab = 1;
+  function selectTab(n) {
+    activeTab = n;
+    tabBtns.forEach(b => b.setAttribute("aria-selected", Number(b.dataset.tab) === n ? "true" : "false"));
+    tabPanels.forEach((p, idx) => p.classList.toggle("hidden", idx + 1 !== n));
+  }
+  tabBtns.forEach(btn => btn.addEventListener("click", () => selectTab(Number(btn.dataset.tab))));
+
+  // ==================================================================
+  // TAB 1: SIGNED CAYLEY & TWO COFACTOR CLOCKS
+  // ==================================================================
+  function renderTab1() {
+    const E = Math.floor(Number(document.getElementById("t1E").value));
+    const xRaw = Math.floor(Number(document.getElementById("t1X").value));
+    const A = Math.floor(Number(document.getElementById("t1A").value));
+    const q = Math.floor(Number(document.getElementById("t1Q").value));
+    const msgEl = document.getElementById("t1Msg");
+
+    if (!Number.isFinite(E) || E < 6 || E % 2 !== 0 || E > 1000000) {
+      msgEl.className = "status-msg err";
+      msgEl.textContent = "Enter an even target E with 6 ≤ E ≤ 1,000,000.";
+      return;
+    }
+    if (!Number.isFinite(xRaw) || xRaw < 3 || xRaw > E - 3 || xRaw % 2 === 0) {
+      msgEl.className = "status-msg err";
+      msgEl.textContent = `Enter an odd arm x with 3 ≤ x ≤ ${E - 3}.`;
+      return;
+    }
+    if (!Number.isFinite(A) || A < 2 || A > 10000) {
+      msgEl.className = "status-msg err";
+      msgEl.textContent = "Enter an anchor A with 2 ≤ A ≤ 10,000.";
+      return;
+    }
+    if (!Number.isFinite(q) || q < 2 || q > 1000) {
+      msgEl.className = "status-msg err";
+      msgEl.textContent = "Enter a label q with 2 ≤ q ≤ 1,000.";
+      return;
+    }
+
+    const x = xRaw;
+    const y = E - x;
+    const qPrime = isPrimeInt(q);
+    const tx = Math.floor(x / A), rx = x % A;
+    const ty = Math.floor(y / A), ry = y % A;
+    const bx = Math.floor(x / q), ex = x % q;
+    const by = Math.floor(y / q), ey = y % q;
+    const onsetX = q * q <= x, onsetY = q * q <= y;
+    const hitX = qPrime && ex === 0 && onsetX;
+    const hitY = qPrime && ey === 0 && onsetY;
+
+    const xInfo = properAndHiddenOdd(x);
+    const yInfo = properAndHiddenOdd(y);
+    const labelSet = new Set([...xInfo.proper, ...yInfo.proper]);
+    const isGoldbach = xInfo.proper.length === 0 && yInfo.proper.length === 0;
+
+    // Oriented active arm for Cayley transfer: prefer the arm hit by q (else larger arm y)
+    let actN = y, pasA = x, actName = "y";
+    if (hitX && !hitY) { actN = x; pasA = y; actName = "x"; }
+    else if (!hitX && !hitY && ex === 0 && ey !== 0) { actN = x; pasA = y; actName = "x"; }
+    const bAct = Math.floor(actN / q);
+    const remAct = actN % q;
+
+    const Eb = BigInt(E), xb = BigInt(pasA), yb = BigInt(actN), qb = BigInt(q);
+    const M2 = xb + yb; // 2*M = E
+    const D2 = yb - xb; // 2*D
+    // Matrix L_q applied to (2M, 2D) gives 2q * (2H', 2D')
+    const q2 = qb * qb;
+    const L11 = q2 + 1n, L12 = q2 - 1n;
+    const twoQ_twoHp = L11 * M2 - L12 * D2;
+    const twoQ_twoDp = L12 * M2 - L11 * D2;
+    const exactDiv = (twoQ_twoHp % (2n * qb) === 0n) && (twoQ_twoDp % (2n * qb) === 0n);
+    const exactTransfer = remAct === 0;
+    const tTrans = qb * xb;
+    const bTrans = BigInt(bAct);
+    const prodOk = exactTransfer && (xb * yb === bTrans * tTrans);
+    const timeOk = exactTransfer && (yb * tTrans === q2 * xb * bTrans);
+    const lineOk = exactTransfer && (L11 * (tTrans + bTrans) - L12 * (tTrans - bTrans) === 2n * qb * Eb);
+    const pythA = q2 - 1n, pythB = 2n * qb, pythC = q2 + 1n;
+    const pythOk = pythA * pythA + pythB * pythB === pythC * pythC;
+
+    msgEl.className = qPrime ? "status-msg ok" : "status-msg err";
+    msgEl.textContent = qPrime
+      ? `E = ${E} = ${x} + ${y} · label q = ${q} (prime) · m = ${labelSet.size} · ${isGoldbach ? "BOTH ARMS PRIME (valid PA-PA pair!)" : "Composite slice (proper hits: [" + [...labelSet].sort((a, b) => a - b).join(", ") + "])"}.`
+      : `Note: q = ${q} is composite — Pythagorean slope identity still holds, but Hit(arm, q) requires q prime.`;
+
+    const kpis = [
+      { v: `${x} + ${y}`, l: "Arms (x, y = E − x)", c: "" },
+      { v: `${rx}, ${ry}`, l: `Slots mod A=${A}`, c: "violet" },
+      { v: `${ex}, ${ey}`, l: `Rem mod q=${q}`, c: "amber" },
+      { v: `${bx}, ${by}`, l: `Cofactors b = ⌊n/q⌋`, c: "amber" },
+      { v: `${pythA}²+${pythB}²=${pythC}²`, l: "Pythagorean triple", c: pythOk ? "emerald" : "coral" },
+      { v: isGoldbach ? "PA-PA" : `m = ${labelSet.size}`, l: isGoldbach ? "Valid prime pair" : "Distinct proper labels", c: isGoldbach ? "emerald" : "coral" }
+    ];
+    document.getElementById("t1Kpis").innerHTML = kpis.map(k =>
+      `<div class="kpi-box ${k.c}"><b>${escHtml(k.v)}</b><small>${escHtml(k.l)}</small></div>`
+    ).join("");
+
+    document.getElementById("t1ArmRows").innerHTML = [
+      { lbl: "x", n: x, t: tx, r: rx, b: bx, e: ex, on: onsetX, hit: hitX, pr: xInfo.proper },
+      { lbl: "y", n: y, t: ty, r: ry, b: by, e: ey, on: onsetY, hit: hitY, pr: yInfo.proper }
+    ].map(row => `
+      <tr class="${row.hit ? "hl-row" : (row.e === 0 && !row.on ? "hl-amber" : "")}">
+        <td><strong>${row.lbl}</strong></td>
+        <td class="num">${row.n}</td>
+        <td class="num">${row.t}</td>
+        <td class="num">${row.r}</td>
+        <td class="num">${row.b}</td>
+        <td class="num">${row.e}</td>
+        <td>${row.on ? `<span class="pill pass">yes (${q*q}≤${row.n})</span>` : `<span class="pill warn">no (${q*q}&gt;${row.n})</span>`}</td>
+        <td>${row.hit ? `<span class="pill kill">PROPER HIT</span>` : (row.e === 0 && qPrime ? `<span class="pill info">cofactor&lt;q (safe)</span>` : `<span class="pill pass">miss</span>`)}</td>
+      </tr>
+    `).join("");
+
+    document.getElementById("t1EqBox").innerHTML =
+      `M = ${E / 2} · D = (${y} − ${x})/2 = ${(y - x) / 2} · s = D/M = ${y - x}/${E} (${((y - x) / E).toFixed(4)})<br>` +
+      `Slope direction: ((q²−1)/(q²+1), 2q/(q²+1)) = (${pythA}/${pythC}, ${pythB}/${pythC})<br>` +
+      `Proper sources: x → {${xInfo.proper.join(", ") || "∅"}} · y → {${yInfo.proper.join(", ") || "∅"}}`;
+
+    if (exactTransfer) {
+      document.getElementById("t1ReflectSummary").innerHTML =
+        `Active arm <code>${actName} = ${actN} = ${q} × ${bAct}</code> transfers <code>(${pasA}, ${actN}) → (${bAct}, ${tTrans})</code>. ` +
+        `Midpoint <code>(H', D') = (${(Number(tTrans + bTrans) / 2)}, ${(Number(tTrans - bTrans) / 2)})</code> · ` +
+        `<code>xy=bt</code>: <span class="pill ${prodOk ? "pass" : "kill"}">${prodOk}</span> · ` +
+        `<code>yt=q²xb</code>: <span class="pill ${timeOk ? "pass" : "kill"}">${timeOk}</span> · ` +
+        `line check: <span class="pill ${lineOk ? "pass" : "kill"}">${lineOk}</span>.`;
+    } else {
+      document.getElementById("t1ReflectSummary").innerHTML =
+        `<code>q = ${q}</code> does not divide <code>${actN}</code> (remainder <code>${remAct}</code>). ` +
+        `<code>L_q(2M, 2D) / 2q = (${twoQ_twoHp}/${2n * qb}, ${twoQ_twoDp}/${2n * qb})</code> ` +
+        `(exact integer half-point: ${exactDiv ? "yes" : "no"}). Stepping odd cofactor by <code>+2</code> moves <code>(ΔH', ΔD') = (−${pythA}, −${pythB})</code>.`;
+    }
+
+    // SVG Right Semicircle + Pythagorean Slope & Reflected Ray
+    const sVal = (actN - pasA) / E;
+    const cVal = Math.sqrt(Math.max(0, 1 - sVal * sVal));
+    const qxDir = Number(pythA) / Number(pythC);
+    const qyDir = Number(pythB) / Number(pythC);
+    const cx = 148, cy = 158, R = 108;
+    const px = cx + R * cVal, py = cy - R * sVal;
+    const dx = cx + R * qxDir, dy = cy - R * qyDir;
+    const tau = 0.5 * Math.log(actN / pasA);
+    // Reflected point on semicircle (using actual transfer if exact, else L_q direction)
+    const refS = exactTransfer
+      ? Number(tTrans - bTrans) / Number(tTrans + bTrans)
+      : Number(twoQ_twoDp) / Number(twoQ_twoHp || 1n);
+    const refC = Math.sqrt(Math.max(0, 1 - Math.min(1, refS * refS)));
+    const rpx = cx + R * refC, rpy = cy - R * Math.max(-1, Math.min(1, refS));
+
+    document.getElementById("t1Svg").innerHTML = `
+      <defs>
+        <linearGradient id="semiGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#38e8ff" stop-opacity="0.22"/>
+          <stop offset="100%" stop-color="#a78bfa" stop-opacity="0.06"/>
+        </linearGradient>
+      </defs>
+      <text x="16" y="22" fill="#fde68a" font-family="monospace" font-size="11.5" font-weight="700">RIGHT SEMICIRCLE (√(1−s²), s) &amp; PYTHAGOREAN q-DIRECTION</text>
+      <path d="M ${cx} ${cy - R} A ${R} ${R} 0 0 1 ${cx} ${cy + R} Z" fill="url(#semiGrad)" stroke="rgba(167,139,250,0.45)" stroke-width="1.3"/>
+      <line x1="${cx - 12}" y1="${cy}" x2="${cx + R + 22}" y2="${cy}" stroke="rgba(149,170,208,0.45)" stroke-dasharray="3,4"/>
+      <line x1="${cx}" y1="${cy - R - 18}" x2="${cx}" y2="${cy + R + 18}" stroke="rgba(149,170,208,0.45)"/>
+      <text x="${cx + R + 26}" y="${cy + 4}" fill="#95aad0" font-family="monospace" font-size="10">sech τ</text>
+      <text x="${cx + 6}" y="${cy - R - 8}" fill="#95aad0" font-family="monospace" font-size="10">s = +1</text>
+      <text x="${cx + 6}" y="${cy + R + 14}" fill="#95aad0" font-family="monospace" font-size="10">s = −1</text>
+
+      <!-- Original arm ray -->
+      <line x1="${cx}" y1="${cy}" x2="${px.toFixed(1)}" y2="${py.toFixed(1)}" stroke="#38e8ff" stroke-width="2.4"/>
+      <circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="5.5" fill="#38e8ff" stroke="#060b18" stroke-width="1.5"/>
+
+      <!-- Pythagorean q-direction -->
+      <line x1="${cx}" y1="${cy}" x2="${dx.toFixed(1)}" y2="${dy.toFixed(1)}" stroke="#f5b942" stroke-width="2" stroke-dasharray="5,3"/>
+      <line x1="${dx.toFixed(1)}" y1="${cy}" x2="${dx.toFixed(1)}" y2="${dy.toFixed(1)}" stroke="rgba(245,185,66,0.45)" stroke-width="1.2"/>
+      <circle cx="${dx.toFixed(1)}" cy="${dy.toFixed(1)}" r="5" fill="#f5b942" stroke="#060b18" stroke-width="1.5"/>
+
+      <!-- Reflected point -->
+      <line x1="${cx}" y1="${cy}" x2="${rpx.toFixed(1)}" y2="${rpy.toFixed(1)}" stroke="#a78bfa" stroke-width="2"/>
+      <circle cx="${rpx.toFixed(1)}" cy="${rpy.toFixed(1)}" r="5" fill="#a78bfa" stroke="#060b18" stroke-width="1.5"/>
+
+      <!-- Readout panel -->
+      <rect x="304" y="42" width="204" height="230" rx="10" fill="rgba(11,17,34,0.92)" stroke="rgba(167,139,250,0.34)"/>
+      <text x="318" y="64" fill="#38e8ff" font-family="monospace" font-size="11" font-weight="700">● Active arm (${actName} = ${actN})</text>
+      <text x="318" y="81" fill="#dbe6fa" font-family="monospace" font-size="10.5">s = (${actN}−${pasA})/${E} = ${sVal.toFixed(4)}</text>
+      <text x="318" y="96" fill="#95aad0" font-family="monospace" font-size="10">τ = ½ ln(y/x) ≈ ${tau.toFixed(4)}</text>
+
+      <text x="318" y="124" fill="#f5b942" font-family="monospace" font-size="11" font-weight="700">● q-direction (q = ${q})</text>
+      <text x="318" y="141" fill="#dbe6fa" font-family="monospace" font-size="10.5">cos = (q²−1)/(q²+1) = ${pythA}/${pythC}</text>
+      <text x="318" y="156" fill="#dbe6fa" font-family="monospace" font-size="10.5">sin = 2q/(q²+1) = ${pythB}/${pythC}</text>
+      <text x="318" y="171" fill="#95aad0" font-family="monospace" font-size="10">(${pythA}, ${pythB}, ${pythC}) exact</text>
+
+      <text x="318" y="199" fill="#c4b5fd" font-family="monospace" font-size="11" font-weight="700">● Reflected s' = (t−b)/(t+b)</text>
+      <text x="318" y="216" fill="#dbe6fa" font-family="monospace" font-size="10.5">${exactTransfer ? `(${bAct}, ${tTrans}) · s' = ${refS.toFixed(4)}` : `L_q image · s' ≈ ${refS.toFixed(4)}`}</text>
+      <text x="318" y="238" fill="#a7f3d0" font-family="monospace" font-size="10">τ + τ' = ln q ≈ ${Math.log(q).toFixed(4)}</text>
+      <text x="318" y="256" fill="#95aad0" font-family="monospace" font-size="9.5">Display logs rounded; gates exact ℤ.</text>
+    `;
+  }
+
+  // Static verified witness table + EFT-OFF card
+  document.getElementById("t1WitnessBody").innerHTML = `
+    <tr class="hl-good">
+      <td>Row 1</td><td><strong>(5, 419)</strong></td><td>5, 23</td><td>0, 4</td><td>0, 11</td><td><strong>1</strong>, 83</td>
+      <td><span class="pill pass">NO (b=1 &lt; 5)</span></td><td><span class="pill pass">Both prime (PA-PA)</span></td>
+    </tr>
+    <tr class="hl-row">
+      <td>Row 2</td><td><strong>(185, 239)</strong></td><td>5, 23</td><td>0, 4</td><td>5, 6</td><td><strong>37</strong>, 47</td>
+      <td><span class="pill kill">YES (185 = 5×37)</span></td><td><span class="pill kill">Composite miss</span></td>
+    </tr>
+  `;
+  const off = LAB_DATA.eftOff;
+  document.getElementById("t1TrapKpis").innerHTML = [
+    { v: fmtNum(off.boards), l: `Even boards (${off.rangeLabel})`, c: "" },
+    { v: fmtNum(off.oddSlices), l: "Odd slices checked", c: "" },
+    { v: fmtNum(off.truePairs), l: "True Goldbach pairs", c: "emerald" },
+    { v: fmtNum(off.survivingPairs), l: "Bare-residue survivors", c: "amber" },
+    { v: fmtNum(off.lostPairs), l: "Valid pairs falsely LOST", c: "coral" },
+    { v: `${off.witness424Surviving}/${off.witness424True}`, l: "E=424 bare survival", c: "coral" }
+  ].map(k => `<div class="kpi-box ${k.c}"><b>${escHtml(k.v)}</b><small>${escHtml(k.l)}</small></div>`).join("");
+  document.getElementById("t1TrapNote").textContent =
+    `Lab 092w H1 Arm 1 (EFT-OFF): On E = 424 (⌊√424⌋ = 20), bare residue screening discards ${off.witness424Lost} valid prime pairs including ${off.witness424KilledPair} (killed by bare q = ${off.witness424KillingPrime} with cofactor b = 1). Total loss across ${off.rangeLabel}: ${fmtNum(off.lostPairs)} / ${fmtNum(off.truePairs)} valid pairs (${(100 * off.lostPairs / off.truePairs).toFixed(2)}%).`;
+
+  const t1Presets = {
+    "424_5": [424, 5, 36, 5],
+    "424_185": [424, 185, 36, 5],
+    "38_13": [38, 13, 12, 5],
+    "640_25": [640, 25, 36, 5]
+  };
+  document.querySelectorAll("[data-t1-preset]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("[data-t1-preset]").forEach(b => b.classList.toggle("active", b === btn));
+      const [e, x, a, q] = t1Presets[btn.dataset.t1Preset];
+      document.getElementById("t1E").value = e;
+      document.getElementById("t1X").value = x;
+      document.getElementById("t1A").value = a;
+      document.getElementById("t1Q").value = q;
+      renderTab1();
+    });
+  });
+  document.getElementById("t1Calc").addEventListener("click", renderTab1);
+  ["t1E", "t1X", "t1A", "t1Q"].forEach(id => document.getElementById(id).addEventListener("change", renderTab1));
+
+  // ==================================================================
+  // TAB 2: 36-CELL CHIRAL ATLAS & FERRARI QUARTIC
+  // ==================================================================
+  const ROW_LABELS = ["α=1, U≡1", "α=1, U≡3", "α=2, U≡1", "α=2, U≡3", "α≥3, U≡1", "α≥3, U≡3"];
+  const COL_LABELS = ["U0 Unit", "UP Prime", "UB Sqfree", "UQ Square", "UC Cube", "UM Mixed"];
+  const COL_RULES = [
+    "U = 1 (pure dyadic power E = 2^α).",
+    "U = q odd prime (k=1, j=0, ℓ=0).",
+    "U = product of ≥2 distinct odd primes (k≥2, j=0, ℓ=0).",
+    "U = S² pure odd square > 1 (k=0, j≥1, ℓ=0).",
+    "U = odd cube family > 1 (k=0, ℓ≥1).",
+    "U = mixed odd core (k≥1 and j+ℓ≥1)."
+  ];
+
+  let selectedCell = 25;
+  let currentT2Freq = new Array(36).fill(0);
+  let currentT2Target = classify36(424).idx;
+  let currentT2E = 424;
+
+  function cellStatus(idx) {
+    if (LAB_DATA.impossibleCells.includes(idx)) return "impossible";
+    if (LAB_DATA.reducedCells.includes(idx)) return "reduced";
+    return "active";
+  }
+
+  function renderCellDetail() {
+    const r = Math.floor(selectedCell / 6), c = selectedCell % 6;
+    const st = cellStatus(selectedCell);
+    const sample = LAB_DATA.chiralSamples[selectedCell];
+    const rail = sample ? evenRailOf(sample) : "—";
+    let statusExplain = "Active chiral cell in both G196 (26+10) and SixRail_EvenSpecies.";
+    if (st === "impossible") {
+      statusExplain = c === 0
+        ? "Mathematically IMPOSSIBLE: U = 1 satisfies U ≡ 1 (mod 4), never U ≡ 3 (mod 4)."
+        : "Mathematically IMPOSSIBLE: every odd square S² satisfies S² ≡ 1 (mod 4), never U ≡ 3 (mod 4).";
+    } else if (selectedCell === 0 || selectedCell === 12) {
+      statusExplain = selectedCell === 0
+        ? "Reduced (E_Lower): singleton E = 2 (α=1, U=1), below the odd-pair horizon E ≥ 6."
+        : "Reduced (E_Lower): singleton E = 4 (α=2, U=1), only 2 + 2 below the odd-pair horizon E ≥ 6.";
+    } else if (selectedCell === 1 || selectedCell === 7) {
+      statusExplain = "Reduced slot in G196’s 26 + 10 partition (α = 1, singleton odd prime U = p, i.e. E = 2p). Populated for E ≥ 6 in SixRail_EvenSpecies (28 populated total).";
+    }
+    const pillCls = st === "active" ? "info" : st === "reduced" ? "warn" : "kill";
+    const hits = currentT2Freq[selectedCell] || 0;
+    document.getElementById("t2CellDetail").innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+        <strong style="font:700 17px var(--font-mono);color:#fffaf0">Cell ${selectedCell} · (${ROW_LABELS[r]} × ${COL_LABELS[c]})</strong>
+        <span class="pill ${pillCls}">${st.toUpperCase()}</span>
+      </div>
+      <p><strong>Odd-core rule:</strong> ${escHtml(COL_RULES[c])}</p>
+      <p><strong>Classification:</strong> ${escHtml(statusExplain)}</p>
+      <div class="kpi-grid" style="margin:10px 0 0">
+        <div class="kpi-box amber"><b>${sample !== null ? fmtNum(sample) : "none"}</b><small>Sample even E</small></div>
+        <div class="kpi-box violet"><b>${escHtml(rail)}</b><small>EvenRailMod12 of sample</small></div>
+        <div class="kpi-box"><b>${fmtNum(hits)}</b><small>Reflected hits (E=${currentT2E})</small></div>
+      </div>
+    `;
+  }
+
+  function renderTab2Matrix() {
+    const E = Math.floor(Number(document.getElementById("t2E").value));
+    if (!Number.isFinite(E) || E < 6 || E % 2 !== 0 || E > 6000) return;
+    currentT2E = E;
+    const tInfo = classify36(E);
+    currentT2Target = tInfo.idx;
+    const src = properSourcesUpTo(E);
+    const freq = new Array(36).fill(0);
+    let sharedHits = 0, totalHits = 0, oddSlices = 0, pairs = 0;
+    for (let x = 3; 2 * x <= E; x += 2) {
+      const y = E - x;
+      oddSlices++;
+      if (src[x].length === 0 && src[y].length === 0) pairs++;
+      for (const [n, a, lower] of [[x, y, true], [y, x, false]]) {
+        for (const q of src[n]) {
+          if (lower && E % q === 0) { sharedHits++; continue; }
+          const b = n / q;
+          const v = q * a + b;
+          freq[classify36(v).idx]++;
+          totalHits++;
+        }
+      }
+    }
+    currentT2Freq = freq;
+    const maxF = Math.max(1, ...freq);
+    let html = `<div class="atlas-col-hdr">6i+j</div>`;
+    for (let c = 0; c < 6; c++) html += `<div class="atlas-col-hdr">${escHtml(COL_LABELS[c])}</div>`;
+    for (let r = 0; r < 6; r++) {
+      html += `<div class="atlas-row-hdr">${escHtml(ROW_LABELS[r])}</div>`;
+      for (let c = 0; c < 6; c++) {
+        const idx = 6 * r + c;
+        const st = cellStatus(idx);
+        const f = freq[idx];
+        const intensity = st === "active" && f > 0 ? 0.14 + 0.42 * (f / maxF) : 0;
+        const bgStyle = st === "active" && f > 0
+          ? `background: linear-gradient(155deg, rgba(56,232,255,${intensity.toFixed(2)}), rgba(167,139,250,${(intensity * 0.72).toFixed(2)}))`
+          : "";
+        const cls = ["atlas-cell", st, idx === tInfo.idx ? "is-target" : "", idx === selectedCell ? "is-selected" : ""].filter(Boolean).join(" ");
+        const disp = st === "impossible" ? "—" : (f > 0 ? fmtNum(f) : "0");
+        const tag = st === "impossible" ? "vacuous" : st === "reduced" ? "red." : (idx === tInfo.idx ? "TARGET" : "act.");
+        html += `<button type="button" class="${cls}" style="${bgStyle}" data-cell="${idx}" aria-label="Cell ${idx} ${st}, ${f} reflected hits">
+          <span class="c-idx">#${idx}</span>
+          <span class="c-val">${disp}</span>
+          <span class="c-tag">${tag}</span>
+        </button>`;
+      }
+    }
+    document.getElementById("t2Matrix").innerHTML = html;
+    document.getElementById("t2Matrix").querySelectorAll("[data-cell]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        selectedCell = Number(btn.dataset.cell);
+        document.querySelectorAll("#t2Matrix .atlas-cell").forEach(el => el.classList.toggle("is-selected", Number(el.dataset.cell) === selectedCell));
+        renderCellDetail();
+      });
+    });
+
+    const coreFacs = factorOddInt(tInfo.u).map(([p]) => p);
+    const sharedPrimes = coreFacs.filter(q => 2 * q * q <= E);
+    document.getElementById("t2BoardSummary").innerHTML =
+      `Board <code>E = ${E} = 2^${tInfo.alpha} × ${tInfo.u}</code> → fixed cell <code>#${tInfo.idx}</code> (<code>${evenRailOf(E)}</code>) · ` +
+      `${fmtNum(oddSlices)} odd slices · <strong>${fmtNum(pairs)}</strong> PA-PA pairs · ${fmtNum(totalHits)} reflected hits · ` +
+      `<strong>${fmtNum(sharedHits)}</strong> shared proper hits (allowed q: {${sharedPrimes.join(", ") || "∅"}}).`;
+    renderCellDetail();
+  }
+
+  document.querySelectorAll("[data-t2-e]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("[data-t2-e]").forEach(b => b.classList.toggle("active", b === btn));
+      document.getElementById("t2E").value = btn.dataset.t2E;
+      selectedCell = classify36(Number(btn.dataset.t2E)).idx;
+      renderTab2Matrix();
+    });
+  });
+  document.getElementById("t2E").addEventListener("change", () => {
+    const E = Math.floor(Number(document.getElementById("t2E").value));
+    if (Number.isFinite(E) && E >= 6 && E <= 6000 && E % 2 === 0) {
+      selectedCell = classify36(E).idx;
+      renderTab2Matrix();
+    }
+  });
+
+  // Ferrari Cubic Resolvent (exact BigInt)
+  function ferrariStats(r1, r2, r3, r4) {
+    const A = r1 + r2 + r3 + r4;
+    const B = r1*r2 + r1*r3 + r1*r4 + r2*r3 + r2*r4 + r3*r4;
+    const C = r1*r2*r3 + r1*r2*r4 + r1*r3*r4 + r2*r3*r4;
+    const D = r1 * r2 * r3 * r4;
+    const c2 = -B;
+    const c1 = A * C - 4n * D;
+    const c0 = -(A * A * D + C * C - 4n * B * D);
+    const p1 = r1 * r2 + r3 * r4;
+    const p2 = r1 * r3 + r2 * r4;
+    const p3 = r1 * r4 + r2 * r3;
+    // Check polynomial identity identically
+    const chk2 = -(p1 + p2 + p3);
+    const chk1 = p1*p2 + p1*p3 + p2*p3;
+    const chk0 = -(p1 * p2 * p3);
+    const ok = chk2 === c2 && chk1 === c1 && chk0 === c0;
+    const roots = [p1, p2, p3];
+    const hasRepeat = p1 === p2 || p1 === p3 || p2 === p3;
+    return { r: [r1, r2, r3, r4], A, B, C, D, c2, c1, c0, roots, ok, hasRepeat };
+  }
+
+  function canonicalRSC(P) {
+    const facs = factorOddBig(P);
+    let Y = 1n, Z = 1n, Q = 1n;
+    let k = 0, j = 0, l = 0, s = 0, Bsq = 0;
+    for (const [p, eRaw] of facs.entries()) {
+      let e = eRaw;
+      if (e === 1) { Y *= p; k++; continue; }
+      if (e % 2 === 1) {
+        Q *= p; l++;
+        if (e >= 5) s++;
+        e -= 3;
+      }
+      if (e > 0) {
+        const half = e / 2;
+        for (let i = 0; i < half; i++) Z *= p;
+        j++; Bsq += half;
+      }
+    }
+    const d = k + j + l - s;
+    const omegaBig = k + 2 * Bsq + 3 * l;
+    return { Y, Z, Q, Z2: Z * Z, Q3: Q * Q * Q, k, j, l, s, Bsq, d, omegaBig };
+  }
+
+  function renderFerrari() {
+    const aN = Math.max(1, Math.floor(Number(document.getElementById("ferA").value) || 3));
+    const qN = Math.max(2, Math.floor(Number(document.getElementById("ferQ").value) || 5));
+    const bN = Math.max(1, Math.floor(Number(document.getElementById("ferB").value) || 7));
+    const a = BigInt(aN), q = BigInt(qN), b = BigInt(bN);
+    const P = a * q * b;
+    const phys = ferrariStats(1n, a, q, b);
+    const rsc = canonicalRSC(P);
+    const canon = ferrariStats(1n, rsc.Y, rsc.Z2, rsc.Q3);
+    const E = a + q * b;
+
+    const fmtPoly = st => `t³ − ${st.B}t² + ${st.c1}t ${st.c0 >= 0n ? "+" : "−"} ${absBig(st.c0)}`;
+
+    document.getElementById("ferPhysCard").innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+        <h3 style="margin:0">Physical Quartic <code>(1, ${a}, ${q}, ${b})</code></h3>
+        <span class="pill ${phys.hasRepeat ? "warn" : "pass"}">${phys.hasRepeat ? "REPEATED ROOT" : "DISTINCT / OK"}</span>
+      </div>
+      <div class="eq-box" style="margin:8px 0">
+        E = a + qb = <strong>${E}</strong> · Product D = aqb = <strong>${P}</strong><br>
+        ${escHtml(fmtPoly(phys))}<br>
+        Roots: <strong>${phys.roots.map(x => x.toString()).join(", ")}</strong> &nbsp; [id check: ${phys.ok ? "EXACT" : "ERR"}]
+      </div>
+      <p style="font-size:12px;color:#cbd8ee">Retains exact orientation, prime source <code>q = ${q}</code>, and cofactor <code>b = ${b}</code>. ${phys.roots[1] === phys.roots[2] ? "Repeated root flags <code>q = b</code> (one prime source, zero triangle area)." : "Three labeled pair-sums recover original target + two Cayley reassemblies."}</p>
+    `;
+
+    document.getElementById("ferCanonCard").innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+        <h3 style="margin:0">Canonical <code>(1, Y, Z², Q³) = (1, ${rsc.Y}, ${rsc.Z2}, ${rsc.Q3})</code></h3>
+        <span class="pill violet">d = ${rsc.d} · Ω = ${rsc.omegaBig}</span>
+      </div>
+      <div class="eq-box violet" style="margin:8px 0">
+        (k, j, ℓ, s, B_sq) = (${rsc.k}, ${rsc.j}, ${rsc.l}, ${rsc.s}, ${rsc.Bsq}) · D = <strong>${P}</strong><br>
+        ${escHtml(fmtPoly(canon))}<br>
+        Roots: <strong>${canon.roots.map(x => x.toString()).join(", ")}</strong> &nbsp; [id check: ${canon.ok ? "EXACT" : "ERR"}]
+      </div>
+      <p style="font-size:12px;color:#cbd8ee">Preserves product <code>D = Y·Z²·Q³</code> and support depth <code>d = k + j + ℓ − s = ${rsc.d}</code> (shared <code>s = ${rsc.s}</code> removes double-counted <code>p^5</code>+ registers!). Note <code>Ω(D) = k + 2B_sq + 3ℓ = ${rsc.omegaBig}</code>.</p>
+    `;
+
+    // Inline SVG root comparison
+    const allVals = [...phys.roots, ...canon.roots].map(Number);
+    const minV = Math.min(...allVals), maxV = Math.max(...allVals);
+    const pad = Math.max(4, (maxV - minV) * 0.14);
+    const lo = minV - pad, hi = maxV + pad;
+    const mapX = v => 76 + ((v - lo) / (hi - lo || 1)) * 736;
+
+    const drawDots = (roots, y, color, label) => {
+      const seen = new Map();
+      let s = `<text x="16" y="${y + 4}" fill="${color}" font-family="monospace" font-size="11" font-weight="700">${label}</text>`;
+      s += `<line x1="76" y1="${y}" x2="812" y2="${y}" stroke="rgba(149,170,208,0.28)" stroke-width="1.5"/>`;
+      roots.forEach((rv, idx) => {
+        const key = rv.toString();
+        const cnt = (seen.get(key) || 0);
+        seen.set(key, cnt + 1);
+        const cx = mapX(Number(rv));
+        const r = 6 + cnt * 4;
+        const fillOp = cnt === 0 ? "1" : "0.28";
+        s += `<circle cx="${cx.toFixed(1)}" cy="${y}" r="${r}" fill="${color}" fill-opacity="${fillOp}" stroke="${color}" stroke-width="1.8"/>`;
+        const ly = cnt === 0 ? y - 14 : (cnt === 1 ? y + 20 : y - 28);
+        if (cnt === 0) {
+          s += `<text x="${cx.toFixed(1)}" y="${ly}" text-anchor="middle" fill="${color}" font-family="monospace" font-size="10.5">${key}</text>`;
+        } else if (cnt === 1) {
+          s += `<text x="${cx.toFixed(1)}" y="${ly}" text-anchor="middle" fill="#fde68a" font-family="monospace" font-size="9.5">mult×${roots.filter(z => z === rv).length}</text>`;
+        }
+        void idx;
+      });
+      return s;
+    };
+
+    document.getElementById("ferSvg").innerHTML = `
+      <text x="16" y="20" fill="#fde68a" font-family="monospace" font-size="11" font-weight="700">FERRARI RESOLVENT ROOTS · PHYSICAL vs CANONICAL (D = ${P})</text>
+      ${drawDots(phys.roots, 52, "#38e8ff", "Phys")}
+      ${drawDots(canon.roots, 98, "#a78bfa", "Canon")}
+    `;
+  }
+
+  document.querySelectorAll("[data-fer-preset]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("[data-fer-preset]").forEach(b => b.classList.toggle("active", b === btn));
+      const [a, q, b] = btn.dataset.ferPreset.split(",");
+      document.getElementById("ferA").value = a;
+      document.getElementById("ferQ").value = q;
+      document.getElementById("ferB").value = b;
+      renderFerrari();
+    });
+  });
+  document.getElementById("ferRun").addEventListener("click", renderFerrari);
+
+  // ==================================================================
+  // TAB 3: P6GDepth / P6GUpper / n0-n2 SQUEEZE & 1 - bonf5
+  // ==================================================================
+  function cubicPayQ(k, B, T) {
+    return makeQ(BigInt(2 * k - 1) * B - T, BigInt(k) * BigInt(k + 1));
+  }
+  function bestCubicQ(B, T) {
+    if (B === 0n) return { k: 2, pay: makeQ(0n) };
+    const k = 2 + Number(T / B);
+    return { k, pay: cubicPayQ(k, B, T) };
+  }
+  function quarticPayQ(D, B, T, U) {
+    if (B === 0n) return makeQ(0n);
+    const Db = BigInt(D);
+    const bAdj = (Db - 2n) * B - T;
+    const tAdj = (Db - 3n) * T - U;
+    let pk = makeQ(0n);
+    if (bAdj > 0n) {
+      const k = 2 + Number(tAdj / bAdj);
+      pk = cubicPayQ(k, bAdj, tAdj);
+    }
+    return addQ(makeQ(B, Db), makeQ(pk.n, pk.d * Db));
+  }
+  function korial4Int(s) {
+    return ((s - 1) * s * (s + 1) * (s + 2)) / 24;
+  }
+
+  function renderTab3Live() {
+    const E = Math.floor(Number(document.getElementById("t3E").value));
+    const z = Number(document.getElementById("t3Z").value);
+    const msgEl = document.getElementById("t3Msg");
+    if (!Number.isFinite(E) || E < 6 || E % 2 !== 0 || E > 4000) {
+      msgEl.className = "status-msg err";
+      msgEl.textContent = "Enter an even E with 6 ≤ E ≤ 4,000 for live exact in-browser computation.";
+      return;
+    }
+
+    const src = properSourcesUpTo(E);
+    const { u: oddU } = oddCoreInt(E);
+    const uPrimes = new Set(factorOddInt(oddU).map(f => f[0]));
+    const excl = new Set();
+    for (let p = 3; p <= z; p += 2) if (isPrimeInt(p)) excl.add(p);
+
+    const byD = new Map();
+    const byE = new Map();
+    let size = 0n, s1 = 0n, s2 = 0n, s3 = 0n, s4 = 0n, s5 = 0n;
+    let truth = 0, rawViol = 0, uViol = 0, rawK4 = 0, uK4 = 0, maxM = 0;
+    let sampleViol = null;
+
+    for (let x = 3; 2 * x <= E; x += 2) {
+      const y = E - x;
+      const sxRaw = src[x];
+      const syRaw = src[y];
+      const isPair = sxRaw.length === 0 && syRaw.length === 0;
+      if (isPair) truth++;
+
+      // Check cleared board (excluded primes <= z)
+      let killed = false;
+      for (const p of sxRaw) if (excl.has(p)) { killed = true; break; }
+      if (!killed) for (const p of syRaw) if (excl.has(p)) { killed = true; break; }
+      if (killed) continue;
+
+      size += 1n;
+      const lbls = new Set([...sxRaw, ...syRaw]);
+      const m = lbls.size;
+      if (m > maxM) maxM = m;
+      const mb = BigInt(m);
+      s1 += mb;
+      if (m >= 2) s2 += mb * (mb - 1n);
+      if (m >= 3) s3 += mb * (mb - 1n) * (mb - 2n);
+      if (m >= 4) s4 += mb * (mb - 1n) * (mb - 2n) * (mb - 3n);
+      if (m >= 5) s5 += mb * (mb - 1n) * (mb - 2n) * (mb - 3n) * (mb - 4n);
+
+      // Compute exact product support d = ω(xy) and arm hidden bits β(x), β(y)
+      const xInfo = properAndHiddenOdd(x);
+      const yInfo = properAndHiddenOdd(y);
+      const dSet = new Set([...xInfo.all, ...yInfo.all]);
+      const d = dSet.size;
+      const bxBit = xInfo.hidden > 0 ? 1 : 0;
+      const byBit = yInfo.hidden > 0 ? 1 : 0;
+
+      // Lower-bit check on pair-bearing sites (m >= 2) — raw vs U_primes proper-cleared
+      if (m >= 2) {
+        const sL = (d - bxBit) - m - 1;
+        const k4 = korial4Int(-sL);
+        if (d - bxBit < m) {
+          rawViol++;
+          if (!sampleViol || (x === 35 && y === 105)) sampleViol = { x, y, m, d, L: xInfo.hidden, R: yInfo.hidden, sL, k4 };
+        }
+        rawK4 += k4;
+
+        let uKilled = false;
+        for (const p of sxRaw) if (uPrimes.has(p)) { uKilled = true; break; }
+        if (!uKilled) for (const p of syRaw) if (uPrimes.has(p)) { uKilled = true; break; }
+        if (!uKilled) {
+          if (d - bxBit < m) uViol++;
+          uK4 += k4;
+        }
+
+        const B = mb * (mb - 1n);
+        const T = B * (mb - 2n);
+        const U = T * (mb - 3n);
+
+        if (!byD.has(d)) byD.set(d, { d, N: 0, n0: 0, n1: 0, n2: 0, B: 0n, T: 0n, U: 0n });
+        const gd = byD.get(d);
+        gd.N++; gd.B += B; gd.T += T; gd.U += U;
+        if (d - m === 0) gd.n0++;
+        else if (d - m === 1) gd.n1++;
+        else gd.n2++;
+
+        const eKey = d - byBit;
+        if (!byE.has(eKey)) byE.set(eKey, { e: eKey, B: 0n, T: 0n });
+        const ge = byE.get(eKey);
+        ge.B += B; ge.T += T;
+      }
+    }
+
+    const base = size - s1;
+    const bonf5 = base + (s2 / 2n) - (s3 / 6n) + (s4 / 24n) - (s5 / 120n);
+    const fixedK2 = addQ(makeQ(base), cubicPayQ(2, s2, s3));
+    const adaptG = bestCubicQ(s2, s3);
+    const adaptScore = addQ(makeQ(base), adaptG.pay);
+
+    // P6GQuartic.rank_cap
+    const lim = BigInt(E / 2) * BigInt(E / 2);
+    let prod = 1n, rankCap = 0;
+    for (let p = 3; ; p += 2) {
+      if (!isPrimeInt(p) || excl.has(p)) continue;
+      if (prod * BigInt(p) > lim) break;
+      prod *= BigInt(p);
+      rankCap++;
+    }
+    if (rankCap < 1) rankCap = 1;
+    const lift4 = addQ(makeQ(base), quarticPayQ(rankCap, s2, s3, s4));
+
+    let depthExact = makeQ(base);
+    let depthCubic = makeQ(base);
+    let totalDef = makeQ(0n);
+    const layers = [...byD.values()].sort((a, b) => a.d - b.d).map(g => {
+      const ex = quarticPayQ(g.d, g.B, g.T, g.U);
+      const cb = bestCubicQ(g.B, g.T);
+      let def = makeQ(0n), br = "zero";
+      if (g.d >= 4) {
+        const f0 = makeQ(2n * BigInt(g.n0), BigInt(g.d - 2));
+        const f2 = makeQ(2n * BigInt(g.d - 3) * BigInt(g.n2), BigInt(g.d * (g.d - 1)));
+        const cmp = cmpQ(f0, f2);
+        def = cmp <= 0 ? f0 : f2;
+        br = cmp < 0 ? "n0" : cmp > 0 ? "n2" : "tie";
+      }
+      depthExact = addQ(depthExact, ex);
+      depthCubic = addQ(depthCubic, cb.pay);
+      totalDef = addQ(totalDef, def);
+      return { ...g, kOpt: cb.k, ex, cb: cb.pay, def, br };
+    });
+
+    let upperExact = makeQ(base);
+    for (const ge of byE.values()) {
+      upperExact = addQ(upperExact, cubicPayQ(Math.max(1, ge.e - 1), ge.B, ge.T));
+    }
+
+    const okExact = depthExact.n === BigInt(truth) && depthExact.d === 1n && upperExact.n === BigInt(truth) && upperExact.d === 1n;
+    const okDef = cmpQ(subQ(depthExact, depthCubic), totalDef) === 0;
+    msgEl.className = (okExact && okDef) ? "status-msg ok" : "status-msg err";
+    msgEl.textContent = `E = ${E}, z = ${z}: depth_total = ${depthExact.n}, upper_total = ${upperExact.n}, truth = ${truth} (${okExact ? "EXACT MATCH" : "MISMATCH"}) · deficit identity = ${okDef ? "EXACT" : "ERR"} · rank_cap D = ${rankCap}, max_m = ${maxM}.`;
+
+    document.getElementById("t3Kpis").innerHTML = [
+      { v: String(truth), l: "Exact Goldbach truth", c: "emerald" },
+      { v: `${depthExact.n} / ${upperExact.n}`, l: "depth_total / upper_total", c: "emerald" },
+      { v: fmtQ(depthCubic, true), l: "depth adaptive cubic", c: "" },
+      { v: fmtQ(totalDef, true), l: "Exact n₀–n₂ deficit", c: "amber" },
+      { v: bonf5.toString(), l: "1 − bonf5 (untagged)", c: "violet" },
+      { v: fmtQ(fixedK2, false), l: `fixed k=2 (adapt k=${adaptG.k})`, c: fixedK2.n > 0n ? "" : "coral" }
+    ].map(k => `<div class="kpi-box ${k.c}"><b>${escHtml(k.v)}</b><small>${escHtml(k.l)}</small></div>`).join("");
+
+    document.getElementById("t3LayerRows").innerHTML = layers.length
+      ? layers.map(g => `
+        <tr class="${g.def.n > 0n ? "hl-amber" : ""}">
+          <td><strong>${g.d}</strong></td>
+          <td class="num">${g.N}</td>
+          <td class="num">${g.n0} / ${g.n1} / ${g.n2}</td>
+          <td class="num">${g.B} / ${g.T} / ${g.U}</td>
+          <td class="num">${g.kOpt}</td>
+          <td class="num">${fmtQ(g.ex, false)}</td>
+          <td class="num">${fmtQ(g.def, false)}${g.def.n > 0n ? ` <span class="pill warn">${g.br}</span>` : ""}</td>
+        </tr>
+      `).join("")
+      : `<tr><td colspan="7" style="text-align:center;color:#95aad0">No pair-bearing composite sites (m ≥ 2) on this cleared board — base A = ${base} is already exact!</td></tr>`;
+
+    document.getElementById("t3LowerBitBox").innerHTML =
+      `<strong>Board lower-bit check (m ≥ 2):</strong> raw violations = <strong>${rawViol}</strong> (∑ korial4(−s_L) = <strong>${rawK4}</strong>) → with <code>U_primes</code> proper-clearing: <strong>${uViol}</strong> (∑ korial4(−s_L) = <strong>${uK4}</strong>)` +
+      (sampleViol
+        ? `<br>Witness: <code>(${sampleViol.x}, ${sampleViol.y})</code> · <code>m=${sampleViol.m}, d=${sampleViol.d}, L=${sampleViol.L}, R=${sampleViol.R}</code> → <code>s_L = ${sampleViol.sL}</code>, <code>korial4(−s_L) = ${sampleViol.k4}</code>!`
+        : `<br>Zero lower-bit violations at E = ${E}, z = ${z}; <code>lift4(D=${rankCap}) = ${fmtQ(lift4, true)}</code>; global adaptive <code>= ${fmtQ(adaptScore, true)}</code>.`);
+
+    // Stacked SVG chart of (n0, n1, n2) per depth d
+    const maxN = Math.max(1, ...layers.map(g => g.N));
+    const plotH = 185, topY = 42, leftX = 48, rightX = 496;
+    const barW = layers.length ? Math.min(54, Math.floor((rightX - leftX) / layers.length) - 14) : 40;
+    let svg = `<text x="16" y="20" fill="#fde68a" font-family="monospace" font-size="11" font-weight="700">PER-DEPTH (n₀, n₁, n₂) SQUEEZE · E = ${E}, z = ${z}</text>`;
+    svg += `<rect x="308" y="8" width="9" height="9" fill="#fb7185"/><text x="321" y="16" fill="#fecdd3" font-family="monospace" font-size="9.5">n₀</text>`;
+    svg += `<rect x="348" y="8" width="9" height="9" fill="#34d399"/><text x="361" y="16" fill="#a7f3d0" font-family="monospace" font-size="9.5">n₁ (0! pinch)</text>`;
+    svg += `<rect x="448" y="8" width="9" height="9" fill="#38e8ff"/><text x="461" y="16" fill="#cffafe" font-family="monospace" font-size="9.5">n₂</text>`;
+    svg += `<line x1="${leftX}" y1="${topY + plotH}" x2="${rightX}" y2="${topY + plotH}" stroke="rgba(149,170,208,0.4)"/>`;
+
+    layers.forEach((g, idx) => {
+      const slot = (rightX - leftX) / layers.length;
+      const x0 = leftX + slot * idx + (slot - barW) / 2;
+      const h2 = (g.n2 / maxN) * plotH;
+      const h1 = (g.n1 / maxN) * plotH;
+      const h0 = (g.n0 / maxN) * plotH;
+      let yCur = topY + plotH;
+      if (h0 > 0) { yCur -= h0; svg += `<rect x="${x0.toFixed(1)}" y="${yCur.toFixed(1)}" width="${barW}" height="${h0.toFixed(1)}" fill="#fb7185" fill-opacity="0.88"/>`; }
+      if (h1 > 0) { yCur -= h1; svg += `<rect x="${x0.toFixed(1)}" y="${yCur.toFixed(1)}" width="${barW}" height="${h1.toFixed(1)}" fill="#34d399" fill-opacity="0.88"/>`; }
+      if (h2 > 0) { yCur -= h2; svg += `<rect x="${x0.toFixed(1)}" y="${yCur.toFixed(1)}" width="${barW}" height="${h2.toFixed(1)}" fill="#38e8ff" fill-opacity="0.88"/>`; }
+      svg += `<text x="${(x0 + barW / 2).toFixed(1)}" y="${topY + plotH + 16}" text-anchor="middle" fill="#dbe6fa" font-family="monospace" font-size="11">d=${g.d}</text>`;
+      svg += `<text x="${(x0 + barW / 2).toFixed(1)}" y="${Math.max(36, yCur - 4).toFixed(1)}" text-anchor="middle" fill="#fde68a" font-family="monospace" font-size="10">${g.N}</text>`;
+    });
+    if (!layers.length) {
+      svg += `<text x="260" y="140" text-anchor="middle" fill="#95aad0" font-family="monospace" font-size="12">No m ≥ 2 sites at E=${E}, z=${z}.</text>`;
+    }
+    svg += `<text x="16" y="259" fill="#95aad0" font-family="monospace" font-size="9.5">n₁ (d−m=1) contributes 0 deficit; deficit = ∑ min(2n₀/(d−2), 2(d−3)n₂/(d(d−1))).</text>`;
+    document.getElementById("t3Svg").innerHTML = svg;
+  }
+
+  document.querySelectorAll("[data-t3-preset]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("[data-t3-preset]").forEach(b => b.classList.toggle("active", b === btn));
+      const [e, z] = btn.dataset.t3Preset.split(",");
+      document.getElementById("t3E").value = e;
+      document.getElementById("t3Z").value = z;
+      renderTab3Live();
+    });
+  });
+  document.getElementById("t3Run").addEventListener("click", renderTab3Live);
+  document.getElementById("t3Z").addEventListener("change", renderTab3Live);
+
+  // Hydrate Lab 092w H1 verified tables from LAB_DATA
+  document.getElementById("t3H1Kpis").innerHTML = [
+    { v: "8,632 → 0", l: "Lower-bit violations (3,006 cases)", c: "emerald" },
+    { v: "48 / 48", l: "a·b < E/2 cap (n₂=0 ≥ d_cap)", c: "emerald" },
+    { v: "1/6 → 0", l: "E=193,200, z=5 Rule S2 catch", c: "amber" },
+    { v: "5,035", l: "1M, z=11 · 1 − bonf5", c: "violet" },
+    { v: "26774/5", l: "1M, z=11 · depth cubic (5354.8)", c: "" },
+    { v: "5,402", l: "1M, z=11 · exact Goldbach truth", c: "emerald" }
+  ].map(k => `<div class="kpi-box ${k.c}"><b>${escHtml(k.v)}</b><small>${escHtml(k.l)}</small></div>`).join("");
+
+  document.getElementById("t3P1Body").innerHTML = LAB_DATA.p1Table.map(r => `
+    <tr class="${r.cls}">
+      <td><code>${escHtml(r.mode)}</code></td>
+      <td class="num">${escHtml(r.sites)}</td>
+      <td class="num"><strong>${escHtml(r.lowerViol)}</strong></td>
+      <td class="num">${escHtml(r.meetings)}</td>
+      <td class="num">${escHtml(r.korial4)}</td>
+      <td class="num">${escHtml(r.lost)}</td>
+    </tr>
+  `).join("");
+
+  document.getElementById("t3E1MBody").innerHTML = LAB_DATA.e1MLayers.map(r => `
+    <tr class="${r.d === 6 ? "hl-amber" : ""}">
+      <td><strong>${r.d}</strong></td>
+      <td class="num">${escHtml(r.N)}</td>
+      <td class="num">${r.n0} / ${r.n1} / ${r.n2}</td>
+      <td class="num">${r.k}</td>
+      <td class="num">${escHtml(r.exact)}</td>
+      <td class="num">${escHtml(r.def)}</td>
+      <td><span class="pill ${r.d === 6 ? "warn" : "info"}">${escHtml(r.br)}</span></td>
+    </tr>
+  `).join("");
+
+  document.getElementById("t3S2Body").innerHTML = LAB_DATA.p3RuleS2.map(r => `
+    <tr class="${r.hit ? "hl-row" : (r.zN0 > 0 ? "hl-amber" : "")}">
+      <td class="num"><strong>${escHtml(r.E)}</strong></td>
+      <td class="num">${r.z}</td>
+      <td class="num">${r.cap}</td>
+      <td class="num">${r.zN0} (${r.zN0d4})</td>
+      <td class="num">${r.zN2}</td>
+      <td class="num"><strong>${escHtml(r.zLoss)}</strong></td>
+      <td class="num">${r.uN0}</td>
+      <td class="num">${escHtml(r.uLoss)}</td>
+      <td class="num">${r.truth}</td>
+    </tr>
+  `).join("");
+
+  document.getElementById("t3P4Body").innerHTML = LAB_DATA.p4Bench.map(r => `
+    <tr class="${r.hl ? "hl-good" : ""}">
+      <td><code>${escHtml(r.board)}</code></td>
+      <td class="num"><strong>${escHtml(r.truth)}</strong></td>
+      <td class="num">${escHtml(r.k2)}</td>
+      <td class="num">${escHtml(r.adapt)}</td>
+      <td class="num">${escHtml(r.lift4)}</td>
+      <td class="num">${escHtml(r.bonf5)}</td>
+      <td class="num"><strong>${escHtml(r.dcub)}</strong></td>
+      <td class="num">${escHtml(r.def)}</td>
+      <td><span class="pill ${r.win.includes("exact") ? "pass" : "violet"}">${escHtml(r.win)}</span></td>
+    </tr>
+  `).join("");
+
+  document.getElementById("t3OblList").innerHTML = LAB_DATA.leanObligations.map(o => `<li>${escHtml(o)}</li>`).join("");
+
+  // ==================================================================
+  // TAB 4: OMC 6-CARDINALITY & BILATERAL PA-PA CONSERVATION
+  // ==================================================================
+  function renderTab4() {
+    const E = Math.floor(Number(document.getElementById("t4E").value));
+    const mode = document.getElementById("t4Mode").value;
+    const msgEl = document.getElementById("t4Msg");
+    if (!Number.isFinite(E) || E < 6 || E % 2 !== 0 || E > 20000) {
+      msgEl.className = "status-msg err";
+      msgEl.textContent = "Enter an even E with 6 ≤ E ≤ 20,000.";
+      return;
+    }
+
+    const M = E / 2;
+    const isP = buildPrimesUpTo(E);
+    const maxHi = mode === "full" ? M : (M - 1);
+    const diagP = (mode === "strict" && M % 2 === 1 && isP[M]) ? 1 : 0;
+
+    let wWin = 0, pLow = 0, pUp = 0, aMiss = 0, cc = 0, wE = 0, upOnly = 0;
+    let chiPlus = 0, chiMinus = 0;
+    const lpfMap = new Map();
+    const witnesses = [];
+
+    for (let x = 3; x <= maxHi; x += 2) {
+      const y = E - x;
+      wWin++;
+      const lx = isP[x] === 1;
+      const ly = isP[y] === 1;
+      if (lx) pLow++;
+      if (ly) pUp++;
+      if (lx && ly) {
+        wE++;
+        if (chi4(x) === 1) chiPlus++; else chiMinus++;
+        if (witnesses.length < 36) witnesses.push({ x, y, s: chi4(x) });
+      } else if (lx && !ly) {
+        aMiss++;
+        // Find exact least prime factor q of composite y
+        let q = 3;
+        while (q * q <= y && y % q !== 0) q += 2;
+        if (!lpfMap.has(q)) lpfMap.set(q, { q, count: 0, witX: x, witY: y, witCof: y / q });
+        lpfMap.get(q).count++;
+      } else if (!lx && ly) {
+        upOnly++;
+      } else {
+        cc++;
+      }
+    }
+
+    const lpfRows = [...lpfMap.values()].sort((a, b) => a.q - b.q);
+    const sumLpf = lpfRows.reduce((acc, r) => acc + r.count, 0);
+    const err1 = pLow - (wE + aMiss);
+    const err1b = aMiss - sumLpf;
+    const err2 = wE - (pLow + pUp - wWin + cc);
+    const errPart = wWin - (wE + aMiss + upOnly + cc);
+    const allZero = err1 === 0 && err1b === 0 && err2 === 0 && errPart === 0;
+    const totalG = wE + diagP;
+
+    msgEl.className = allZero ? "status-msg ok" : "status-msg err";
+    msgEl.textContent = allZero
+      ? `E = ${E} (${mode === "full" ? "full odd half 3..M" : "strict half 3..M−1 + D(E)"}): ALL conservation checks EXACT (0 error). Total Goldbach pairs G(E) = ${fmtNum(totalG)}${diagP ? ` (W=${fmtNum(wE)} + diag ${M}+${M})` : ""}.`
+      : `Conservation mismatch detected (err1=${err1}, err2=${err2}).`;
+
+    document.getElementById("t4Kpis").innerHTML = [
+      { v: fmtNum(wWin), l: "|W_win| window", c: "" },
+      { v: fmtNum(pLow), l: "|P_low| lower primes", c: "violet" },
+      { v: fmtNum(pUp), l: "|P_up| upper primes", c: "violet" },
+      { v: fmtNum(aMiss), l: "|A_miss| = ∑|H_q^LPF|", c: "amber" },
+      { v: fmtNum(cc), l: "|CC| both composite", c: "coral" },
+      { v: fmtNum(wE) + (diagP ? ` (+${diagP})` : ""), l: diagP ? "W(E) (+D diag)" : "W(E) pure PA-PA", c: "emerald" }
+    ].map(k => `<div class="kpi-box ${k.c}"><b>${escHtml(k.v)}</b><small>${escHtml(k.l)}</small></div>`).join("");
+
+    document.getElementById("t4Law1").innerHTML =
+      `<strong>Law 1 (Disjoint LPF Owner Conservation):</strong><br>` +
+      `|P_low| = W(E) + |A_miss| = W(E) + ∑<sub>q≤√E</sub> |H_q<sup>LPF</sup>|<br>` +
+      `${fmtNum(pLow)} = ${fmtNum(wE)} + ${fmtNum(aMiss)} = ${fmtNum(wE)} + ${fmtNum(sumLpf)} &nbsp; <span class="pill ${err1 === 0 && err1b === 0 ? "pass" : "kill"}">err = ${err1} / ${err1b}</span>`;
+
+    document.getElementById("t4Law2").innerHTML =
+      `<strong>Law 2 (Bilateral OMC Inclusion–Exclusion):</strong><br>` +
+      `W(E) = |P_low| + |P_up| − |W_win| + |CC|<br>` +
+      `${fmtNum(wE)} = ${fmtNum(pLow)} + ${fmtNum(pUp)} − ${fmtNum(wWin)} + ${fmtNum(cc)} &nbsp; <span class="pill ${err2 === 0 ? "pass" : "kill"}">err = ${err2}</span>`;
+
+    document.getElementById("t4SumBadge").textContent = `∑|H_q| = ${fmtNum(sumLpf)} = |A_miss| · err = ${err1b}`;
+
+    // 4-part partition SVG bar
+    const tot = Math.max(1, wWin);
+    const barX = 24, barW = 812, barY = 44, barH = 34;
+    const segs = [
+      { label: `PA-PA W=${fmtNum(wE)}`, n: wE, col: "#34d399" },
+      { label: `A_miss=${fmtNum(aMiss)}`, n: aMiss, col: "#f5b942" },
+      { label: `UpOnly=${fmtNum(upOnly)}`, n: upOnly, col: "#38e8ff" },
+      { label: `CC=${fmtNum(cc)}`, n: cc, col: "#a78bfa" }
+    ];
+    let curX = barX;
+    let svg = `<text x="24" y="24" fill="#fde68a" font-family="monospace" font-size="11.5" font-weight="700">EXACT 4-WAY DISJOINT PARTITION OF |W_win| = ${fmtNum(wWin)} (err = ${errPart})</text>`;
+    let legX = 24;
+    segs.forEach(s => {
+      const w = (s.n / tot) * barW;
+      svg += `<rect x="${curX.toFixed(1)}" y="${barY}" width="${Math.max(0, w).toFixed(1)}" height="${barH}" fill="${s.col}" fill-opacity="0.86" stroke="#060b18" stroke-width="1"/>`;
+      curX += w;
+      svg += `<rect x="${legX}" y="94" width="10" height="10" rx="2" fill="${s.col}"/>`;
+      svg += `<text x="${legX + 14}" y="103" fill="#dbe6fa" font-family="monospace" font-size="10.5">${s.label} (${(100 * s.n / tot).toFixed(1)}%)</text>`;
+      legX += 206;
+    });
+    document.getElementById("t4Svg").innerHTML = svg;
+
+    let cum = 0;
+    document.getElementById("t4LpfBody").innerHTML = lpfRows.length
+      ? lpfRows.map(r => {
+        cum += r.count;
+        const pct = aMiss > 0 ? (100 * r.count / aMiss).toFixed(1) + "%" : "0.0%";
+        return `<tr>
+          <td><strong>${r.q}</strong></td>
+          <td class="num">${fmtNum(r.count)}</td>
+          <td class="num">${fmtNum(cum)}</td>
+          <td class="num">${pct}</td>
+          <td><code>(${r.witX}, ${r.witY} = ${r.q}×${r.witCof})</code></td>
+        </tr>`;
+      }).join("")
+      : `<tr><td colspan="5" style="text-align:center;color:#95aad0">Zero composite misses in A_miss (every lower prime pairs with an upper prime!).</td></tr>`;
+
+    document.getElementById("t4ChiralNote").innerHTML =
+      `Pure <code>PA-PA</code> pairs (<code>1 &amp; 1</code> only, zero sieve proxies): <strong>${fmtNum(wE)}</strong>` +
+      (diagP ? ` + diagonal <code>(${M}, ${M})</code>` : "") +
+      `. Uncancelled chiral mod-4 Catalan split on <code>W(E)</code>: <span class="pill pass">χ₄(x_L) = +1: ${fmtNum(chiPlus)}</span> &nbsp; <span class="pill violet">χ₄(x_L) = −1: ${fmtNum(chiMinus)}</span>.` +
+      (wE > 36 ? ` Showing first <code>36</code> of <code>${fmtNum(wE)}</code> pairs:` : "");
+    document.getElementById("t4Witnesses").innerHTML = witnesses.map(w =>
+      `<span class="witness-chip ${w.s < 0 ? "neg" : ""}">(${w.x}, ${w.y}) ${w.s > 0 ? "+" : "−"}</span>`
+    ).join("");
+  }
+
+  document.querySelectorAll("[data-t4-e]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("[data-t4-e]").forEach(b => b.classList.toggle("active", b === btn));
+      document.getElementById("t4E").value = btn.dataset.t4E;
+      renderTab4();
+    });
+  });
+  document.getElementById("t4Run").addEventListener("click", renderTab4);
+  document.getElementById("t4Mode").addEventListener("change", renderTab4);
+
+  // Initial render across all 4 tabs
+  renderTab1();
+  renderTab2Matrix();
+  renderFerrari();
+  renderTab3Live();
+  renderTab4();
+})();
+</script>
+</body>
+</html>
